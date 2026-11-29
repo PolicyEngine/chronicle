@@ -46,27 +46,26 @@
   },
   {
    "package_id": "usda-snap-fy2025-monthly-state-caseloads",
-   "url": "https://www.fns.usda.gov/sites/default/files/resource-files/snap-zip-fy69tocurrent-6.zip",
-   "expected_filename": "snap-zip-fy69tocurrent-6.zip",
-   "destination_path": "db/data/usda_snap/fy69_to_current/snap-zip-fy69tocurrent-6.zip",
+   "url": "https://www.fna.usda.gov/sites/default/files/resource-files/snap-zip-fy69tocurrent-11.zip",
+   "expected_filename": "snap-zip-fy69tocurrent-11.zip",
+   "destination_path": "db/data/usda_snap/fy69_to_current/snap-zip-fy69tocurrent-11.zip",
    "manifest_path": "db/data/usda_snap/fy69_to_current/manifest_fy2025_monthly_source_package.yaml",
    "manifest_year": 2025,
-   "expected_sha256": "3eee091653335a00a80c6fe76b84904b309dddba0c8b63a256b7e079e4101abe",
+   "expected_sha256": "3feaab40ff04c232351fb5cd4f74378cd071c061f87c5e71e4c2e0b1f601a611",
    "r2": {
     "provider": "r2",
     "bucket": "ledger-raw",
-    "key": "raw/usda_snap/usda-snap-fy69-to-current/2024/3eee091653335a00a80c6fe76b84904b309dddba0c8b63a256b7e079e4101abe/snap-zip-fy69tocurrent-6.zip",
-    "uri": "r2://ledger-raw/raw/usda_snap/usda-snap-fy69-to-current/2024/3eee091653335a00a80c6fe76b84904b309dddba0c8b63a256b7e079e4101abe/snap-zip-fy69tocurrent-6.zip"
+    "key": "raw/usda_snap/usda-snap-fy69-to-current/2024/3feaab40ff04c232351fb5cd4f74378cd071c061f87c5e71e4c2e0b1f601a611/snap-zip-fy69tocurrent-11.zip",
+    "uri": "r2://ledger-raw/raw/usda_snap/usda-snap-fy69-to-current/2024/3feaab40ff04c232351fb5cd4f74378cd071c061f87c5e71e4c2e0b1f601a611/snap-zip-fy69tocurrent-11.zip"
    },
    "already_archived": true,
    "archive_member": "FY25.xlsx",
    "post_download_steps": [
     "Verify the fetched outer ZIP against expected_sha256; the matching bytes are already archived at r2.uri and need no manifest change.",
-    "If the mutable publisher URL has different bytes, treat it as a new reviewed artifact: archive it under its new content hash, update both SNAP manifests, inspect the newest numeric FY/month coverage, and update the package label, vintage, generator, and count/value assertions before validation.",
-    "Run: uv run python -m chronicle.sources.admin_packages --package usda-snap-fy2025-monthly-state-caseloads",
+    "If the mutable publisher URL has different bytes, treat it as a new reviewed artifact: archive it under its new content hash, update the SNAP manifests that register this zip (manifest.yaml, manifest_fy2025_monthly_source_package.yaml, manifest_fy2026_monthly_source_package.yaml and ../fy69_to_current_fy2025/manifest.yaml), inspect the newest numeric FY/month coverage, and update the package labels, vintages, generator, and count/value assertions before validation.",
+    "Run: uv run python -m chronicle.sources.admin_packages --package usda-snap-fy2025-monthly-state-caseloads --package usda-snap-fy2026-monthly-state-caseloads",
     "Confirm that only numeric publisher months are emitted; '--' placeholder months must remain absent."
-   ],
-   "note_new_vintage_sha256": "94c6db7563806e682c5bfd82da4fd7529ff3b17cec9d36eb2b1bb5feabc1b063"
+   ]
   },
   {
    "package_id": "census-acs5-b01003-county-2024",

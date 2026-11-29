@@ -34,11 +34,15 @@ GENERATED_BY = "uv run python -m chronicle.sources.admin_packages"
 IRS_PACKAGE_ID = "soi-county-2022"
 PEP_PACKAGE_ID = "census-pep-county-population-2024"
 SNAP_PACKAGE_ID = "usda-snap-fy2025-monthly-state-caseloads"
+SNAP_FY2026_PACKAGE_ID = "usda-snap-fy2026-monthly-state-caseloads"
 
 IRS_PACKAGE_PATH = Path("packages/irs_soi/county_2022/source_package.yaml")
 PEP_PACKAGE_PATH = Path("packages/census/pep_county_2024/source_package.yaml")
 SNAP_PACKAGE_PATH = Path(
     "packages/usda_snap/fy2025_monthly_state_caseloads/source_package.yaml"
+)
+SNAP_FY2026_PACKAGE_PATH = Path(
+    "packages/usda_snap/fy2026_monthly_state_caseloads/source_package.yaml"
 )
 
 
@@ -396,15 +400,71 @@ def build_census_pep_county_package(root: Path = REPO_ROOT) -> dict[str, Any]:
     }
 
 
-def build_usda_snap_monthly_package(root: Path = REPO_ROOT) -> dict[str, Any]:
-    """Build FY2025 monthly SNAP state caseload selectors from FNS cells."""
+# Monthly SNAP measures, in the order each month's record sets are written:
+# (record-set suffix, entity, entity role, column, header row, header,
+# measure id, measure label, concept, unit).
+_SNAP_MONTHLY_MEASURES = (
+    (
+        "households",
+        "household",
+        "snap_household",
+        "B",
+        7,
+        "Household",
+        "participating_households",
+        "Participating households",
+        "usda_snap.monthly_participating_households",
+        "count",
+    ),
+    (
+        "persons",
+        "person",
+        "snap_participant",
+        "C",
+        7,
+        "Persons",
+        "participating_persons",
+        "Participating persons",
+        "usda_snap.monthly_participating_persons",
+        "count",
+    ),
+    (
+        "benefits",
+        "government",
+        "snap_program",
+        "D",
+        6,
+        "Cost",
+        "benefits",
+        "Benefits",
+        "usda_snap.monthly_benefits",
+        "usd",
+    ),
+)
+_SNAP_REGION_SHEETS = ("nero", "maro", "sero", "mwro", "swro", "mpro", "wro")
+_SNAP_NATIONAL_SHEET = "US Summary"
+_SNAP_NATIONAL_HEADING_ROW = 8
+
+
+def build_usda_snap_monthly_package(
+    root: Path = REPO_ROOT, *, fiscal_year: int = 2025
+) -> dict[str, Any]:
+    """Build one fiscal year's monthly SNAP selectors from FNS cells.
+
+    Each published month gives, for each of households, persons and benefit
+    cost, one record set per regional sheet (its state and territory rows)
+    and one record set for the US Summary sheet's national row. Months whose
+    cells are not numbers (the publisher's '--') are skipped, and the blocks'
+    "Total" rows are never read.
+    """
     data_dir = root / "db/data/usda_snap/fy69_to_current"
-    manifest_name = "manifest_fy2025_monthly_source_package.yaml"
+    manifest_name = f"manifest_fy{fiscal_year}_monthly_source_package.yaml"
     manifest = _load_yaml(data_dir / manifest_name)
-    artifact = _year_file(manifest, 2025)
+    artifact = _year_file(manifest, fiscal_year)
+    archive_member = f"FY{fiscal_year % 100:02d}.xlsx"
     archive_path = data_dir / artifact["filename"]
     with ZipFile(archive_path) as archive:
-        workbook_content = archive.read("FY25.xlsx")
+        workbook_content = archive.read(archive_member)
     workbook = load_workbook(BytesIO(workbook_content), read_only=True, data_only=True)
 
     existing = _load_yaml(
@@ -415,179 +475,277 @@ def build_usda_snap_monthly_package(root: Path = REPO_ROOT) -> dict[str, Any]:
         for item in existing["record_sets"]
         if ".state_average_monthly_households." in item["record_set_id"]
     }
-    sheet_order = ["nero", "maro", "sero", "mwro", "swro", "mpro", "wro"]
-    if set(regional_sets) != set(sheet_order):
+    if set(regional_sets) != set(_SNAP_REGION_SHEETS):
         raise ValueError("Unexpected FY2024 SNAP regional source-package inventory")
 
     expected_title = (
         "SNAP Monthly State Participation and Benefit Summary "
-        "P-EBT/Other Excluded - Public Data, Fiscal Year 2025"
+        f"P-EBT/Other Excluded - Public Data, Fiscal Year {fiscal_year}"
     )
-    entity_specs = (
-        {
-            "suffix": "state_households",
-            "entity": "household",
-            "entity_role": "snap_household",
-            "column": "B",
-            "header": "Household",
-            "measure_id": "participating_households",
-            "measure_label": "Participating households",
-            "concept": "usda_snap.monthly_participating_households",
-        },
-        {
-            "suffix": "state_persons",
-            "entity": "person",
-            "entity_role": "snap_participant",
-            "column": "C",
-            "header": "Persons",
-            "measure_id": "participating_persons",
-            "measure_label": "Participating persons",
-            "concept": "usda_snap.monthly_participating_persons",
-        },
-    )
+    national_sheet = workbook[_SNAP_NATIONAL_SHEET]
+    for worksheet in (
+        national_sheet,
+        *(
+            workbook[regional_sets[region]["sheet_name"]]
+            for region in _SNAP_REGION_SHEETS
+        ),
+    ):
+        if worksheet["A2"].value != expected_title:
+            raise ValueError(
+                f"Unexpected FY{fiscal_year} SNAP title on {worksheet.title}"
+            )
+    if (
+        national_sheet.cell(row=_SNAP_NATIONAL_HEADING_ROW, column=1).value
+        != _SNAP_NATIONAL_SHEET
+    ):
+        raise ValueError("Unexpected SNAP US Summary block heading")
 
+    title_guard = {
+        "column": "A",
+        "row": 2,
+        "expected_value": expected_title,
+        "label": "table title",
+    }
     record_sets = []
     for month_offset in range(1, 13):
-        for region in sheet_order:
-            template = regional_sets[region]
-            worksheet = workbook[template["sheet_name"]]
-            if worksheet["A2"].value != expected_title:
-                raise ValueError(f"Unexpected FY2025 SNAP title on {worksheet.title}")
-            for entity_spec in entity_specs:
-                rows = []
-                period: str | None = None
-                source_month_label: str | None = None
-                for template_row in template["rows"]:
-                    heading_row = int(template_row["row_number"]) - 13
-                    month_row = heading_row + month_offset
-                    month_label = worksheet.cell(row=month_row, column=1).value
-                    row_period = _snap_month_period(month_label)
-                    value_column = 2 if entity_spec["column"] == "B" else 3
-                    value = worksheet.cell(row=month_row, column=value_column).value
-                    if not isinstance(value, int | float) or isinstance(value, bool):
-                        continue
-                    if period is not None and period != row_period:
-                        raise ValueError(
-                            f"Inconsistent SNAP month labels on {worksheet.title}"
-                        )
-                    period = row_period
-                    source_month_label = str(month_label)
-                    geography_name = template_row["geography_name"]
-                    if (
-                        worksheet.cell(row=heading_row, column=1).value
-                        != geography_name
-                    ):
-                        raise ValueError(
-                            f"Unexpected geography heading for {geography_name}"
-                        )
-                    rows.append(
-                        {
-                            "value_id": template_row["value_id"],
-                            "label": geography_name,
-                            "ordinal": len(rows),
-                            "row_number": month_row,
-                            "geography_id": template_row["geography_id"],
-                            "geography_level": "state",
-                            "geography_name": geography_name,
-                            "geography_vintage": "current",
-                            "expected_row_header_column": "A",
-                            "expected_row_header": source_month_label,
-                            "guard_cells": [
-                                {
-                                    "column": "A",
-                                    "row": 2,
-                                    "expected_value": expected_title,
-                                    "label": "table title",
-                                },
-                                {
-                                    "column": "A",
-                                    "row": heading_row,
-                                    "expected_value": geography_name,
-                                    "label": "geography block",
-                                },
-                            ],
-                            "table_record_kind": "total",
-                        }
-                    )
-                if not rows:
-                    continue
-                if period is None:
-                    raise AssertionError("Nonempty SNAP row set has no period")
-                period_id = period.replace("-", "_")
-                record_set_id = (
-                    f"usda_snap.month{period_id}.{entity_spec['suffix']}.{region}"
+        month_periods: set[str] = set()
+        for measure in _SNAP_MONTHLY_MEASURES:
+            national = _snap_monthly_national_record_set(
+                national_sheet, month_offset, measure, title_guard
+            )
+            if national is not None:
+                record_sets.append(national)
+                month_periods.add(national["period"])
+            for region in _SNAP_REGION_SHEETS:
+                regional = _snap_monthly_regional_record_set(
+                    workbook[regional_sets[region]["sheet_name"]],
+                    regional_sets[region],
+                    region,
+                    month_offset,
+                    measure,
+                    title_guard,
                 )
-                concept = entity_spec["concept"]
-                record_sets.append(
-                    {
-                        "record_set_id": record_set_id,
-                        "provenance_class": "administrative",
-                        "record_set_spec_id": (
-                            f"usda_snap.monthly_{entity_spec['suffix']}.v1"
-                        ),
-                        "source_record_id_prefix": record_set_id,
-                        "sheet_name": template["sheet_name"],
-                        "period_type": "month",
-                        "period": period,
-                        "geography_id": "0100000US",
-                        "geography_level": "country",
-                        "geography_name": "United States",
-                        "geography_vintage": "current",
-                        "entity": entity_spec["entity"],
-                        "entity_role": entity_spec["entity_role"],
-                        "domain": "supplemental_nutrition_assistance_program",
-                        "groupby_dimension": "usda_snap.state_or_territory",
-                        "rows": rows,
-                        "measures": [
-                            {
-                                "measure_id": entity_spec["measure_id"],
-                                "label": entity_spec["measure_label"],
-                                "ordinal": 0,
-                                "column": entity_spec["column"],
-                                "source_column_id": entity_spec["header"],
-                                "expected_column_header_row": 7,
-                                "expected_column_header": entity_spec["header"],
-                                "concept": concept,
-                                "source_concept": concept,
-                                "concept_relation": "source_label",
-                                "concept_authority": "ledger-us",
-                                "unit": "count",
-                                "aggregation": "sum",
-                                "expected_cell_type": "number",
-                            }
-                        ],
-                    }
-                )
+                if regional is not None:
+                    record_sets.append(regional)
+                    month_periods.add(regional["period"])
+        if len(month_periods) > 1:
+            raise ValueError(f"Inconsistent SNAP month labels: {sorted(month_periods)}")
 
     if not record_sets:
-        raise ValueError("FY2025 SNAP workbook has no numeric monthly caseload rows")
+        raise ValueError(f"FY{fiscal_year} SNAP workbook has no numeric monthly rows")
     latest_period = max(record_set["period"] for record_set in record_sets)
     latest_month = datetime.strptime(latest_period, "%Y-%m").strftime("%B %Y")
 
     return {
         "schema_version": schema_id("source_package"),
-        "package_id": SNAP_PACKAGE_ID,
-        "label": f"USDA FNS SNAP FY2025 monthly state caseloads through {latest_month}",
+        "package_id": f"usda-snap-fy{fiscal_year}-monthly-state-caseloads",
+        "label": (
+            f"USDA FNS SNAP FY{fiscal_year} monthly state and national "
+            f"participation and benefits through {latest_month}"
+        ),
         "fixture": False,
         "generated_by": GENERATED_BY,
-        "dimension_labels": {"usda_snap.state_or_territory": "State or territory"},
+        "dimension_labels": {
+            "usda_snap.state_or_territory": "State or territory",
+            "usda_snap.summary_scope": "SNAP summary scope",
+        },
         "artifact": {
             "source_name": "usda_snap",
-            "source_table": "SNAP FY2025 Monthly State Participation",
+            "source_table": f"SNAP FY{fiscal_year} Monthly State Participation",
             "resource_package": "db",
             "resource_directory": "data/usda_snap/fy69_to_current",
             "manifest": manifest_name,
-            "vintage": f"fiscal_year_2025_through_{latest_period.replace('-', '_')}",
+            "vintage": (
+                f"fiscal_year_{fiscal_year}_through_{latest_period.replace('-', '_')}"
+            ),
             "extracted_at": _artifact_extracted_date(artifact),
             "extraction_method": (
-                "ZIP archive FY25 XLSX member whole-workbook used-range cell parse"
+                f"ZIP archive FY{fiscal_year % 100:02d} XLSX member "
+                "whole-workbook used-range cell parse"
             ),
             "parser": "zip_xlsx_used_range",
-            "archive_member": "FY25.xlsx",
-            "artifact_year": 2025,
+            "archive_member": archive_member,
+            "artifact_year": fiscal_year,
         },
         "record_sets": record_sets,
     }
+
+
+def _snap_monthly_measure(measure: tuple[Any, ...]) -> dict[str, Any]:
+    (_, _, _, column, header_row, header, measure_id, label, concept, unit) = measure
+    return {
+        "measure_id": measure_id,
+        "label": label,
+        "ordinal": 0,
+        "column": column,
+        "source_column_id": header,
+        "expected_column_header_row": header_row,
+        "expected_column_header": header,
+        "concept": concept,
+        "source_concept": concept,
+        "concept_relation": "source_label",
+        "concept_authority": "ledger-us",
+        "unit": unit,
+        "aggregation": "sum",
+        "expected_cell_type": "number",
+    }
+
+
+def _snap_monthly_record_set(
+    record_set_id: str,
+    spec_suffix: str,
+    sheet_name: str,
+    period: str,
+    measure: tuple[Any, ...],
+    groupby_dimension: str,
+    rows: list[dict[str, Any]],
+) -> dict[str, Any]:
+    entity, entity_role = measure[1], measure[2]
+    return {
+        "record_set_id": record_set_id,
+        "provenance_class": "administrative",
+        "record_set_spec_id": f"usda_snap.monthly_{spec_suffix}.v1",
+        "source_record_id_prefix": record_set_id,
+        "sheet_name": sheet_name,
+        "period_type": "month",
+        "period": period,
+        "geography_id": "0100000US",
+        "geography_level": "country",
+        "geography_name": "United States",
+        "geography_vintage": "current",
+        "entity": entity,
+        "entity_role": entity_role,
+        "domain": "supplemental_nutrition_assistance_program",
+        "groupby_dimension": groupby_dimension,
+        "rows": rows,
+        "measures": [_snap_monthly_measure(measure)],
+    }
+
+
+def _snap_numeric(value: Any) -> bool:
+    return isinstance(value, int | float) and not isinstance(value, bool)
+
+
+def _snap_monthly_national_record_set(
+    worksheet: Any,
+    month_offset: int,
+    measure: tuple[Any, ...],
+    title_guard: dict[str, Any],
+) -> dict[str, Any] | None:
+    """The US Summary row of one month, for one measure, if published."""
+    month_row = _SNAP_NATIONAL_HEADING_ROW + month_offset
+    month_label = worksheet.cell(row=month_row, column=1).value
+    period = _snap_month_period(month_label)
+    value_column = _column_number(measure[3])
+    if not _snap_numeric(worksheet.cell(row=month_row, column=value_column).value):
+        return None
+    suffix = f"national_{measure[0]}"
+    record_set_id = f"usda_snap.month{period.replace('-', '_')}.{suffix}"
+    row = {
+        "value_id": "national_total",
+        "label": "US Summary total",
+        "ordinal": 0,
+        "row_number": month_row,
+        "expected_row_header_column": "A",
+        "expected_row_header": str(month_label),
+        "guard_cells": [
+            dict(title_guard),
+            {
+                "column": "A",
+                "row": _SNAP_NATIONAL_HEADING_ROW,
+                "expected_value": _SNAP_NATIONAL_SHEET,
+                "label": "geography block",
+            },
+        ],
+        "table_record_kind": "total",
+    }
+    return _snap_monthly_record_set(
+        record_set_id,
+        suffix,
+        _SNAP_NATIONAL_SHEET,
+        period,
+        measure,
+        "usda_snap.summary_scope",
+        [row],
+    )
+
+
+def _snap_monthly_regional_record_set(
+    worksheet: Any,
+    template: dict[str, Any],
+    region: str,
+    month_offset: int,
+    measure: tuple[Any, ...],
+    title_guard: dict[str, Any],
+) -> dict[str, Any] | None:
+    """One regional sheet's state rows of one month, for one measure.
+
+    Each geography block's heading row sits 13 rows above its "Total" row,
+    whose position the FY2024 annual package records; the block's months
+    follow the heading.
+    """
+    rows = []
+    period: str | None = None
+    value_column = _column_number(measure[3])
+    for template_row in template["rows"]:
+        heading_row = int(template_row["row_number"]) - 13
+        month_row = heading_row + month_offset
+        month_label = worksheet.cell(row=month_row, column=1).value
+        row_period = _snap_month_period(month_label)
+        if not _snap_numeric(worksheet.cell(row=month_row, column=value_column).value):
+            continue
+        if period is not None and period != row_period:
+            raise ValueError(f"Inconsistent SNAP month labels on {worksheet.title}")
+        period = row_period
+        geography_name = template_row["geography_name"]
+        if worksheet.cell(row=heading_row, column=1).value != geography_name:
+            raise ValueError(f"Unexpected geography heading for {geography_name}")
+        rows.append(
+            {
+                "value_id": template_row["value_id"],
+                "label": geography_name,
+                "ordinal": len(rows),
+                "row_number": month_row,
+                "geography_id": template_row["geography_id"],
+                "geography_level": "state",
+                "geography_name": geography_name,
+                "geography_vintage": "current",
+                "expected_row_header_column": "A",
+                "expected_row_header": str(month_label),
+                "guard_cells": [
+                    dict(title_guard),
+                    {
+                        "column": "A",
+                        "row": heading_row,
+                        "expected_value": geography_name,
+                        "label": "geography block",
+                    },
+                ],
+                "table_record_kind": "total",
+            }
+        )
+    if not rows:
+        return None
+    if period is None:
+        raise AssertionError("Nonempty SNAP row set has no period")
+    suffix = f"state_{measure[0]}"
+    record_set_id = f"usda_snap.month{period.replace('-', '_')}.{suffix}.{region}"
+    return _snap_monthly_record_set(
+        record_set_id,
+        suffix,
+        template["sheet_name"],
+        period,
+        measure,
+        "usda_snap.state_or_territory",
+        rows,
+    )
+
+
+def _column_number(column: str) -> int:
+    number = 0
+    for character in column:
+        number = number * 26 + ord(character) - 64
+    return number
 
 
 PACKAGE_BUILDERS: dict[str, tuple[Path, Callable[[Path], dict[str, Any]]]] = {
@@ -598,6 +756,10 @@ PACKAGE_BUILDERS: dict[str, tuple[Path, Callable[[Path], dict[str, Any]]]] = {
     ),
     PEP_PACKAGE_ID: (PEP_PACKAGE_PATH, build_census_pep_county_package),
     SNAP_PACKAGE_ID: (SNAP_PACKAGE_PATH, build_usda_snap_monthly_package),
+    SNAP_FY2026_PACKAGE_ID: (
+        SNAP_FY2026_PACKAGE_PATH,
+        partial(build_usda_snap_monthly_package, fiscal_year=2026),
+    ),
 }
 
 

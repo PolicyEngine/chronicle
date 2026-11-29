@@ -15,9 +15,9 @@ notes: >-
   bytes that ../fy69_to_current_fy2025/manifest.yaml registers, copied
   unchanged. That file was fetched with chronicle fetch-artifact on 2026-11-26
   from www.fna.usda.gov, to which www.fns.usda.gov answers with a 301 redirect.
-  The -6 zip stays in this directory because
-  usda-snap-fy2025-monthly-state-caseloads reads it
-  (manifest_fy2025_monthly_source_package.yaml). The bytes were uploaded to
+  The -6 zip stays in this directory for
+  tests/test_chronicle_449_hhs_ssa_usda.py, which compares the two editions
+  of FY24.xlsx; no package reads it. The bytes were uploaded to
   storage.r2 on 2026-11-27 with chronicle publish-raw and checked there with
   chronicle verify-raw.
 files:
