@@ -3,9 +3,11 @@
 from __future__ import annotations
 
 from copy import deepcopy
+import csv
 import hashlib
 from io import BytesIO
 from pathlib import Path
+import re
 from zipfile import ZipFile
 
 import openpyxl
@@ -24,6 +26,7 @@ from chronicle.source_package import (
     SOURCE_PACKAGE_SCHEMA_VERSION,
     DeclarativeRecordSet,
     SourceArtifactSpec,
+    _mapping_applies_to_year,
     _read_source_artifact_content,
     _render_string,
     _source_artifact_cache_path,
@@ -35,6 +38,7 @@ from chronicle.sources.cells import build_source_cell_key, validate_source_cells
 from chronicle.sources.rows import validate_source_rows
 from chronicle.sources.specs import resolve_source_record
 from chronicle.suite import build_source_suite
+from chronicle.yaml_io import safe_load as safe_load_yaml
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 ALLOWED_PROVENANCE_CLASSES = {
@@ -217,6 +221,145 @@ def test_source_package_rejects_unknown_schema_and_names_both_epochs(tmp_path):
     assert schema_pair.chronicle in message
 
 
+def test_record_set_measure_year_scope_preserves_legacy_layout():
+    package_path = REPO_ROOT / "packages" / "irs_soi" / "table_1_4"
+    package = load_source_package(package_path)
+    legacy_set = package.build_source_record_set_specs(2020)[0]
+    current_set = package.build_source_record_set_specs(2023)[0]
+    legacy_record = package.build_source_record_specs(2020)[0]
+
+    assert len(legacy_set.measures) == 29
+    assert len(current_set.measures) == 37
+    assert legacy_record.layout is not None
+    assert legacy_record.layout.record_set_spec_hash == "22ed3e367531f2331f744623"
+    assert "partnership_net_income_amount" not in {
+        measure.measure_id for measure in legacy_set.measures
+    }
+    assert "partnership_net_income_amount" in {
+        measure.measure_id for measure in current_set.measures
+    }
+
+
+@pytest.mark.parametrize(
+    ("years", "message"),
+    [
+        ([], "non-empty list"),
+        ("2023", "non-empty list"),
+        ([2023, "2024"], "must be integers"),
+        ([True, 2023], "must be integers"),
+        ([2023, 2023], "must be unique"),
+    ],
+)
+def test_record_set_measure_year_scope_rejects_malformed_values(years, message):
+    source_path = REPO_ROOT / "packages" / "irs_soi" / "table_1_4"
+    payload = yaml.safe_load((source_path / "source_package.yaml").read_text())
+    record_set = payload["record_sets"][0]
+    record_set["measures"][-1]["years"] = years
+
+    with pytest.raises(ValueError, match=message):
+        DeclarativeRecordSet(record_set).to_record_set_spec(2020)
+
+
+def test_record_set_measure_year_scope_requires_every_column_mapping():
+    source_path = REPO_ROOT / "packages" / "irs_soi" / "table_1_4"
+    payload = yaml.safe_load((source_path / "source_package.yaml").read_text())
+    record_set = payload["record_sets"][0]
+    record_set["measures"][-1]["years"].append(2024)
+
+    with pytest.raises(ValueError, match="no entry for declared year 2024"):
+        DeclarativeRecordSet(record_set).to_record_set_spec(2020)
+
+
+def test_record_set_measure_year_scope_refuses_a_by_year_map_beyond_its_years():
+    source_path = REPO_ROOT / "packages" / "irs_soi" / "table_1_4"
+    payload = yaml.safe_load((source_path / "source_package.yaml").read_text())
+    record_set = payload["record_sets"][0]
+    record_set["measures"][-1]["years"].remove(2022)
+
+    with pytest.raises(ValueError, match=r"column_by_year maps year\(s\) 2022"):
+        DeclarativeRecordSet(record_set).to_record_set_spec(2023)
+
+
+def test_record_set_measure_year_scope_requires_every_header_year():
+    source_path = REPO_ROOT / "packages" / "irs_soi" / "table_1_4"
+    payload = yaml.safe_load((source_path / "source_package.yaml").read_text())
+    record_set = payload["record_sets"][0]
+    del record_set["measures"][-1]["expected_column_header_by_year"][2022]
+
+    with pytest.raises(
+        ValueError,
+        match="expected_column_header_by_year has no entry for declared year 2022",
+    ):
+        DeclarativeRecordSet(record_set).to_record_set_spec(2023)
+
+
+def test_record_set_measure_year_scope_reads_string_year_keys_and_refuses_bad_maps():
+    payload = {
+        "measure_id": "m",
+        "years": [2021, 2022],
+        "column_by_year": {"2021": "A", "2022": "B"},
+        7: "a key the year scope ignores",
+    }
+    assert _mapping_applies_to_year(payload, year=2021, context="measure")
+    assert not _mapping_applies_to_year(payload, year=2020, context="measure")
+
+    payload["column_by_year"]["2023"] = "C"
+    with pytest.raises(ValueError, match=r"column_by_year maps year\(s\) 2023"):
+        _mapping_applies_to_year(payload, year=2021, context="measure")
+
+    payload["column_by_year"] = ["A", "B"]
+    with pytest.raises(ValueError, match="column_by_year must map years to values"):
+        _mapping_applies_to_year(payload, year=2021, context="measure")
+
+
+def test_record_set_measure_year_scope_is_membership_for_every_small_year_set():
+    """For every non-empty set of 2020-2024 and every year 2019-2025, a measure
+    with ``years`` applies exactly when the year is in the set, and a measure
+    without ``years`` applies to every year."""
+    domain = (2020, 2021, 2022, 2023, 2024)
+    for mask in range(1, 2 ** len(domain)):
+        years = [year for bit, year in enumerate(domain) if mask >> bit & 1]
+        payload = {
+            "measure_id": "m",
+            "years": years,
+            "column_by_year": {year: "A" for year in years},
+        }
+        for year in range(2019, 2026):
+            assert _mapping_applies_to_year(payload, year=year, context="measure") == (
+                year in years
+            )
+    for year in range(2019, 2026):
+        assert _mapping_applies_to_year(
+            {"measure_id": "m"}, year=year, context="measure"
+        )
+
+
+@pytest.mark.parametrize("year", [2021, 2022, 2023])
+def test_table_1_4_entity_legs_sum_over_income_ranges_to_all_returns(year):
+    """Each partnership and S corporation leg's 19 AGI ranges add up to its
+    all-returns row within SOI's rounding: amounts publish in thousands of
+    dollars (at most $500 per row) and return counts as whole numbers."""
+    package = load_source_package(REPO_ROOT / "packages" / "irs_soi" / "table_1_4")
+    facts = package.build_facts(year, cells=package.build_source_cells(year))
+    legs = (
+        "partnership_net_income",
+        "partnership_net_loss",
+        "s_corporation_net_income",
+        "s_corporation_net_loss",
+    )
+    by_measure = {}
+    for fact in facts:
+        *_, income_range, measure = fact.source_record_id.split(".")
+        if measure.startswith(legs):
+            by_measure.setdefault(measure, {})[income_range] = fact.value
+    assert len(by_measure) == 8
+    for measure, by_range in by_measure.items():
+        assert len(by_range) == 20, measure
+        total = by_range.pop("all")
+        tolerance = 10_000 if measure.endswith("_amount") else 10
+        assert abs(sum(by_range.values()) - total) <= tolerance, measure
+
+
 def test_hmrc_packages_preserve_provenance_and_definition_year_metadata():
     """HMRC facts must retain the axes needed to distinguish source claims."""
     hmrc_packages = sorted(
@@ -225,7 +368,7 @@ def test_hmrc_packages_preserve_provenance_and_definition_year_metadata():
 
     assert hmrc_packages
     for path in hmrc_packages:
-        payload = yaml.safe_load(path.read_text())
+        payload = safe_load_yaml(path.read_text())
         artifact = payload["artifact"]
         assert artifact["vintage"]
         assert isinstance(artifact["artifact_year"], int)
@@ -743,7 +886,7 @@ def test_every_source_package_record_set_declares_provenance_class():
             for line in text.splitlines()
             if line.lstrip().startswith("provenance_class:")
         )
-        payload = yaml.safe_load(text)
+        payload = safe_load_yaml(text)
         for index, record_set in enumerate(payload["record_sets"]):
             record_set_count += 1
             record_set_id = record_set.get("record_set_id", f"index {index}")
@@ -1233,9 +1376,14 @@ def test_source_package_path_builds_valid_soi_table_1_4_facts():
 
     assert package.package_id == "soi-table-1-4"
     assert len(cells) == 8109
-    assert len(facts) == 580
+    assert len(facts) == 740
     assert validate_facts(facts).valid
     assert facts[0].source.source_table == "Publication 1304 Table 1.4"
+    assert facts[0].source.url == "https://www.irs.gov/pub/irs-soi/23in14ar.xls"
+    assert (
+        facts[0].source.source_sha256
+        == "b6c1f87fbb5533417e195f6938538e5de09b6a0825a6a54346bf9363a18d96af"
+    )
     assert (
         values_by_record["irs_soi.ty2023.table_1_4.all.alimony_received_amount"].value
         == 6_686_429_000
@@ -1244,9 +1392,59 @@ def test_source_package_path_builds_valid_soi_table_1_4_facts():
         values_by_record["irs_soi.ty2023.table_1_4.all.alimony_paid_amount"].value
         == 7_497_135_000
     )
+    assert (
+        values_by_record[
+            "irs_soi.ty2023.table_1_4.all.partnership_net_income_returns"
+        ].value
+        == 3_266_345
+    )
+    assert (
+        values_by_record[
+            "irs_soi.ty2023.table_1_4.all.partnership_net_income_amount"
+        ].value
+        == 452_077_038_000
+    )
+    assert (
+        values_by_record[
+            "irs_soi.ty2023.table_1_4.all.partnership_net_loss_returns"
+        ].value
+        == 2_103_634
+    )
+    assert (
+        values_by_record[
+            "irs_soi.ty2023.table_1_4.all.partnership_net_loss_amount"
+        ].value
+        == 168_884_100_000
+    )
+    assert (
+        values_by_record[
+            "irs_soi.ty2023.table_1_4.all.s_corporation_net_income_returns"
+        ].value
+        == 4_138_040
+    )
+    assert (
+        values_by_record[
+            "irs_soi.ty2023.table_1_4.all.s_corporation_net_income_amount"
+        ].value
+        == 797_450_861_000
+    )
+    assert (
+        values_by_record[
+            "irs_soi.ty2023.table_1_4.all.s_corporation_net_loss_returns"
+        ].value
+        == 1_415_974
+    )
+    assert (
+        values_by_record[
+            "irs_soi.ty2023.table_1_4.all.s_corporation_net_loss_amount"
+        ].value
+        == 89_543_715_000
+    )
 
 
 def test_bea_nipa_total_wages_package_preserves_bea_concept():
+    # Reads NipaDataA.txt as BEA served it after its 2026-11-25 release; the
+    # package updated in place keeps its ids (chronicle#449).
     package = load_source_package("bea-nipa-total-wages-salaries")
     rows = package.build_source_rows(2024)
     cells = package.build_source_cells(2024, source_rows=rows)
@@ -1255,7 +1453,7 @@ def test_bea_nipa_total_wages_package_preserves_bea_concept():
     records_by_id = {record.source_record_id: record for record in records}
     facts_by_record = {fact.source_record_id: fact for fact in facts}
 
-    assert len(rows) == 559_069
+    assert len(rows) == 561_888
     assert validate_source_rows(rows).valid
     assert validate_source_cells(cells).valid
     assert validate_facts(facts).valid
@@ -1270,7 +1468,7 @@ def test_bea_nipa_total_wages_package_preserves_bea_concept():
     assert records_by_id[value_2018].source_cell_addresses == ("C2", "C1", "B2")
     assert records_by_id[value_2024].source_cell_addresses == ("C4", "C1", "B4")
     assert facts_by_record[value_2018].value == 8_899_824_000_000
-    assert facts_by_record[value_2024].value == 12_387_929_000_000
+    assert facts_by_record[value_2024].value == 12_410_601_000_000
     assert facts_by_record[value_2024].measure.concept == (
         "bea_nipa.wages_and_salaries"
     )
@@ -1292,15 +1490,16 @@ def test_bea_nipa_personal_income_components_keep_broad_concepts_namespaced():
         "bea_nipa.cy2024.personal_dividend_income.b703rc.amount"
     ]
 
-    assert proprietors.value == 2_023_080_000_000
+    # Values from the 2026-11-25 NipaDataA.txt (chronicle#449).
+    assert proprietors.value == 1_915_959_000_000
     assert proprietors.measure.concept == (
         "bea_nipa.proprietors_income_with_inventory_valuation_and_capital_"
         "consumption_adjustments"
     )
     assert proprietors.measure.concept != "self_employment_income"
-    assert interest.value == 1_926_644_000_000
+    assert interest.value == 2_241_138_000_000
     assert interest.measure.concept == "bea_nipa.personal_interest_income"
-    assert dividends.value == 2_218_700_000_000
+    assert dividends.value == 2_134_929_000_000
     assert dividends.measure.concept == "bea_nipa.personal_dividend_income"
 
 
@@ -1311,20 +1510,23 @@ def test_bea_nipa_personal_income_disposition_builds_amounts_and_rates():
 
     assert len(facts) == 6
     assert validate_facts(facts).valid
+    # Values from the 2026-11-25 NipaDataA.txt (chronicle#449).
     assert (
         facts_by_record["bea_nipa.cy2024.personal_income.a065rc.amount"].value
-        == 24_905_900_000_000
+        == 25_043_404_000_000
     )
     assert (
         facts_by_record["bea_nipa.cy2024.personal_current_taxes.w055rc.amount"].value
-        == 2_988_243_000_000
+        == 2_997_932_000_000
     )
     saving_rate = facts_by_record["bea_nipa.cy2024.personal_saving_rate.a072rc.rate"]
-    assert saving_rate.value == 5.4
+    assert saving_rate.value == 6.3
     assert saving_rate.measure.unit == "percent"
 
 
 def test_bea_regional_state_personal_income_components_build_2024_facts():
+    # Values from SAINC.zip of BEA's 2026-09-30 release; the package updated in
+    # place keeps its ids (chronicle#449).
     package = load_source_package("bea-regional-state-personal-income-components-2024")
     facts = package.build_facts(2024)
     facts_by_record = {fact.source_record_id: fact for fact in facts}
@@ -1334,7 +1536,7 @@ def test_bea_regional_state_personal_income_components_build_2024_facts():
     california_wages = facts_by_record[
         "bea_regional.cy2024.state_wages_salaries.ca.amount"
     ]
-    assert california_wages.value == 1_769_665_607_000
+    assert california_wages.value == 1_772_951_494_000
     assert california_wages.geography.id == "0400000US06"
     assert california_wages.measure.concept == "bea_regional.wages_and_salaries"
     assert {
@@ -1351,16 +1553,16 @@ def test_bea_regional_state_personal_income_components_build_2024_facts():
         facts_by_record[
             "bea_regional.cy2024.state_personal_current_transfer_receipts.us.amount"
         ].value
-        == 4_555_385_000_000
+        == 4_546_371_000_000
     )
     assert (
         facts_by_record["bea_regional.cy2024.state_proprietors_income.tx.amount"].value
-        == 273_877_560_000
+        == 268_624_761_000
     )
     california_contributions = facts_by_record[
         "bea_regional.cy2024.state_contributions_for_government_social_insurance.ca.amount"
     ]
-    assert california_contributions.value == 257_766_765_000
+    assert california_contributions.value == 255_561_889_000
     assert (
         california_contributions.measure.concept
         == "bea_regional.contributions_for_government_social_insurance"
@@ -1376,7 +1578,7 @@ def test_bea_regional_state_personal_income_components_build_2024_facts():
     california_residence_adjustment = facts_by_record[
         "bea_regional.cy2024.state_residence_adjustment.ca.amount"
     ]
-    assert california_residence_adjustment.value == -2_475_104_000
+    assert california_residence_adjustment.value == -2_450_365_000
     assert (
         california_residence_adjustment.measure.concept
         == "bea_regional.residence_adjustment"
@@ -1403,29 +1605,30 @@ def test_bea_regional_state_personal_income_components_read_the_requested_year()
     assert len(facts_2023) == len(facts_2025) == 416
     assert {fact.period.value for fact in facts_2023.values()} == {2023}
     us_income = facts_2023["bea_regional.cy2023.state_personal_income.us.amount"]
-    assert us_income.value == 23_577_208_000_000
+    assert us_income.value == 23_637_147_000_000
     assert us_income.layout.source_column_id == "2023"
     assert (
         facts_2023["bea_regional.cy2023.state_wages_salaries.ca.amount"].value
-        == 1_666_632_928_000
+        == 1_667_246_620_000
     )
     assert (
         facts_2023["bea_regional.cy2023.state_residence_adjustment.ca.amount"].value
-        == -2_381_165_000
+        == -2_381_766_000
     )
     assert (
         facts_2025["bea_regional.cy2025.state_personal_income.us.amount"].value
-        == 26_109_831_238_000
+        == 26_326_993_000_000
     )
     for year in (1997, 2026):
         with pytest.raises(ValueError, match=f"No source artifact for year {year}"):
             package.build_facts(year)
 
 
-def test_bea_regional_state_personal_income_components_validate_counts():
+@pytest.mark.parametrize("year", [2023, 2024])
+def test_bea_regional_state_personal_income_components_validate_counts(year):
     report = validate_source_package(
         "bea-regional-state-personal-income-components-2024",
-        year=2024,
+        year=year,
     )
 
     assert report.valid
@@ -1573,6 +1776,13 @@ def test_national_soi_source_package_aliases_validate_fixture_counts():
             "source_record_count": 7,
             "source_region_count": 1,
         },
+        "soi-table-1-3": {
+            "record_set_count": 4,
+            "row_count": 20,
+            "measure_count": 4,
+            "source_record_count": 20,
+            "source_region_count": 4,
+        },
         "soi-table-2-1": {
             "record_set_count": 1,
             "row_count": 1,
@@ -1622,11 +1832,39 @@ def test_national_soi_source_package_aliases_validate_fixture_counts():
             "source_record_count": 1836,
             "source_region_count": 51,
         },
+        "soi-historic-table-2-state-agi-2023": {
+            "record_set_count": 51,
+            "row_count": 510,
+            "measure_count": 204,
+            "source_record_count": 2040,
+            "source_region_count": 51,
+        },
+        "soi-historic-table-2-2023": {
+            "record_set_count": 1,
+            "row_count": 11,
+            "measure_count": 55,
+            "source_record_count": 605,
+            "source_region_count": 1,
+        },
+        "soi-historic-table-2-state-broad-2023": {
+            "record_set_count": 51,
+            "row_count": 51,
+            "measure_count": 3111,
+            "source_record_count": 3111,
+            "source_region_count": 51,
+        },
+        "soi-historic-table-2-state-eitc-2023": {
+            "record_set_count": 51,
+            "row_count": 51,
+            "measure_count": 510,
+            "source_record_count": 510,
+            "source_region_count": 51,
+        },
         "soi-historic-table-2-state-broad-2022": {
             "record_set_count": 51,
             "row_count": 51,
-            "measure_count": 2703,
-            "source_record_count": 2703,
+            "measure_count": 3111,
+            "source_record_count": 3111,
             "source_region_count": 51,
         },
         "soi-historic-table-2-state-eitc-2022": {
@@ -1651,6 +1889,20 @@ def test_national_soi_source_package_aliases_validate_fixture_counts():
             "source_region_count": 1,
         },
         "soi-ira-roth-contributions-2022": {
+            "record_set_count": 1,
+            "row_count": 1,
+            "measure_count": 2,
+            "source_record_count": 2,
+            "source_region_count": 1,
+        },
+        "soi-ira-traditional-contributions-2023": {
+            "record_set_count": 1,
+            "row_count": 1,
+            "measure_count": 2,
+            "source_record_count": 2,
+            "source_region_count": 1,
+        },
+        "soi-ira-roth-contributions-2023": {
             "record_set_count": 1,
             "row_count": 1,
             "measure_count": 2,
@@ -1788,6 +2040,36 @@ def test_census_stc_income_tax_package_builds_state_tax_facts():
     )
 
 
+def test_census_stc_income_tax_package_builds_fy2025_facts():
+    # tests/test_chronicle_449_census.py checks every value against the file.
+    report = validate_source_package("census-stc-individual-income-tax", year=2025)
+    package = load_source_package("census-stc-individual-income-tax")
+    rows = package.build_source_rows(2025)
+    cells = package.build_source_cells(2025, source_rows=rows)
+    facts = package.build_facts(2025, cells=cells, source_rows=rows)
+
+    assert report.valid
+    assert report.counts == {
+        "record_set_count": 46,
+        "row_count": 46,
+        "measure_count": 46,
+        "source_record_count": 46,
+        "source_region_count": 46,
+    }
+    assert len(rows) == 25
+    assert validate_source_rows(rows).valid
+    assert validate_source_cells(cells).valid
+    assert validate_facts(facts).valid
+    assert len(cells) == 106
+    assert len(facts) == 46
+    assert all(fact.source_row_keys for fact in facts)
+    assert all(fact.source.raw_r2_uri for fact in facts)
+    assert {fact.source.source_file for fact in facts} == {"FY2025-Flat-File.txt"}
+    assert {fact.source.source_table for fact in facts} == {
+        "FY2025 STC Flat File item T40 Individual Income Taxes"
+    }
+
+
 def test_federal_reserve_z1_package_builds_net_worth_fact():
     report = validate_source_package(
         "federal-reserve-z1-household-net-worth",
@@ -1828,7 +2110,16 @@ def test_federal_reserve_z1_package_builds_net_worth_fact():
         "A41",
         "C41",
     )
-    assert values_by_record[record_id].value == 169_619_200_000_000
+    # S1M.b of the Z.1 release of 2026-06-11, line 40, the 2024 column. The
+    # release of 2026-03-19 (table B.101) printed 169,619.2 billion.
+    assert values_by_record[record_id].value == 169_760_700_000_000
+    assert values_by_record[record_id].source.source_table == (
+        "Z.1 S1M.b Households and nonprofit organizations"
+    )
+    assert values_by_record[record_id].source.vintage == "z1_2026_06_11"
+    assert values_by_record[record_id].source.source_file == (
+        "federal_reserve_z1_20260611_s1m_b.html"
+    )
     assert values_by_record[record_id].period.value == 2024
     assert values_by_record[record_id].geography.id == "0100000US"
     assert values_by_record[record_id].entity.name == "institutional_sector"
@@ -2051,6 +2342,47 @@ def test_source_package_alias_builds_cms_aca_oep_state_level_2025_facts():
     assert not ca_average_aptc.constraints
 
 
+def test_source_package_alias_builds_cms_aca_oep_state_level_2026_facts():
+    package = load_source_package("cms-aca-oep-state-level-2026")
+    rows = package.build_source_rows(2026)
+    cells = package.build_source_cells(2026, source_rows=rows)
+    records = package.build_source_records(2026, cells=cells, source_rows=rows)
+    facts = package.build_facts(2026, cells=cells, source_rows=rows)
+    records_by_id = {record.source_record_id: record for record in records}
+    values_by_record = {fact.source_record_id: fact for fact in facts}
+
+    assert package.package_id == "cms-aca-oep-state-level-2026"
+    # 51 states and DC, three Total rows and four blank rows.
+    assert len(rows) == 58
+    assert validate_source_rows(rows).valid
+    assert rows[0].values["State_Abrvtn"] == "AK"
+    assert rows[0].values["APTC_Cnsmr_Avg_APTC"] == 947
+    assert validate_source_cells(cells).valid
+    assert len(cells) == 6_372
+    assert len(facts) == 153
+    assert validate_facts(facts).valid
+    assert all(fact.source_row_keys for fact in facts)
+    assert all(fact.source.source_name == "cms_aca" for fact in facts)
+    assert all(fact.source.source_file.endswith(".zip") for fact in facts)
+    assert all(fact.source.raw_r2_uri for fact in facts)
+    assert records_by_id[
+        "cms_aca.oep2026.state_marketplace.ca.average_monthly_aptc"
+    ].source_cell_addresses == ("AP6", "AP1")
+    assert (
+        values_by_record[
+            "cms_aca.oep2026.state_marketplace.ca.marketplace_enrollment"
+        ].value
+        == 1_927_371
+    )
+    ca_average_aptc = values_by_record[
+        "cms_aca.oep2026.state_marketplace.ca.average_monthly_aptc"
+    ]
+    assert ca_average_aptc.value == 579
+    assert ca_average_aptc.geography.id == "0400000US06"
+    assert ca_average_aptc.geography.level == "state"
+    assert not ca_average_aptc.constraints
+
+
 def test_source_package_alias_builds_cms_aca_effectuated_enrollment_2022_facts():
     package = load_source_package("cms-aca-effectuated-enrollment-2022")
     rows = package.build_source_rows(2022)
@@ -2143,6 +2475,49 @@ def test_cms_medicare_trustees_package_builds_part_b_premium_fact():
     assert values_by_record[record_id].measure.unit == "usd"
 
 
+def test_cms_medicare_trustees_2026_package_builds_part_b_premium_fact():
+    package = load_source_package(
+        "cms-medicare-trustees-report-2026-part-b-premium-income"
+    )
+    cells = package.build_source_cells(2026)
+    records = package.build_source_records(2026, cells=cells)
+    facts = package.build_facts(2026, cells=cells)
+    records_by_id = {record.source_record_id: record for record in records}
+    values_by_record = {fact.source_record_id: fact for fact in facts}
+
+    assert (
+        package.package_id == "cms-medicare-trustees-report-2026-part-b-premium-income"
+    )
+    assert len(cells) == 95_544
+    assert validate_source_cells(cells).valid
+    assert len(facts) == 1
+    assert validate_facts(facts).valid
+    assert all(fact.source.source_name == "cms_medicare" for fact in facts)
+    assert all(fact.source.raw_r2_uri for fact in facts)
+
+    record_id = (
+        "cms_medicare.cy2025.part_b_premium_income."
+        "premiums_from_enrollees.actual_amount"
+    )
+    assert records_by_id[record_id].source_cell_addresses == (
+        "E3440",
+        "E1",
+        "A3440",
+        "B3440",
+        "D3440",
+        "F3440",
+    )
+    assert values_by_record[record_id].value == 150_318_000_000
+    assert values_by_record[record_id].measure.concept == (
+        "cms_medicare.part_b_premium_income"
+    )
+    assert values_by_record[record_id].period.value == 2025
+    assert values_by_record[record_id].geography.id == "0100000US"
+    assert values_by_record[record_id].entity.name == "government"
+    assert values_by_record[record_id].filters["amount_basis"] == "actual"
+    assert values_by_record[record_id].measure.unit == "usd"
+
+
 def test_jct_tax_expenditure_package_builds_selected_individual_facts():
     package = load_source_package("jct-tax-expenditures-2024")
     cells = package.build_source_cells(2024)
@@ -2163,29 +2538,34 @@ def test_jct_tax_expenditure_package_builds_selected_individual_facts():
     assert all(fact.source.raw_r2_uri for fact in facts)
 
     expected_values = {
-        "jct.tax_expenditures.cy2024.salt_deduction.revenue_loss": 21_700_000_000,
-        "jct.tax_expenditures.cy2024.medical_expense_deduction.revenue_loss": 11_400_000_000,
-        "jct.tax_expenditures.cy2024.charitable_deduction.revenue_loss": 60_400_000_000,
-        "jct.tax_expenditures.cy2024.deductible_mortgage_interest.revenue_loss": 24_800_000_000,
-        "jct.tax_expenditures.cy2024.qualified_business_income_deduction.revenue_loss": 63_100_000_000,
+        "jct.tax_expenditures.fy2024.salt_deduction.revenue_loss": 21_700_000_000,
+        "jct.tax_expenditures.fy2024.medical_expense_deduction.revenue_loss": 11_400_000_000,
+        "jct.tax_expenditures.fy2024.charitable_deduction.revenue_loss": 60_400_000_000,
+        "jct.tax_expenditures.fy2024.deductible_mortgage_interest.revenue_loss": 24_800_000_000,
+        "jct.tax_expenditures.fy2024.qualified_business_income_deduction.revenue_loss": 63_100_000_000,
         # JCX-48-24 extension (microcosm#514 anchors), FY2024 individuals column:
-        "jct.tax_expenditures.cy2024.self_employed_health_insurance_deduction.revenue_loss": 8_400_000_000,
-        "jct.tax_expenditures.cy2024.health_savings_account_deduction.revenue_loss": 12_200_000_000,
-        "jct.tax_expenditures.cy2024.student_loan_interest_deduction.revenue_loss": 2_400_000_000,
-        "jct.tax_expenditures.cy2024.self_employed_pension_contribution_deduction.revenue_loss": 16_600_000_000,
-        "jct.tax_expenditures.cy2024.traditional_ira_deduction.revenue_loss": 16_000_000_000,
-        "jct.tax_expenditures.cy2024.cdcc_and_employer_child_care_exclusion.revenue_loss": 5_600_000_000,
+        "jct.tax_expenditures.fy2024.self_employed_health_insurance_deduction.revenue_loss": 8_400_000_000,
+        "jct.tax_expenditures.fy2024.health_savings_account_deduction.revenue_loss": 12_200_000_000,
+        "jct.tax_expenditures.fy2024.student_loan_interest_deduction.revenue_loss": 2_400_000_000,
+        "jct.tax_expenditures.fy2024.self_employed_pension_contribution_deduction.revenue_loss": 16_600_000_000,
+        "jct.tax_expenditures.fy2024.traditional_ira_deduction.revenue_loss": 16_000_000_000,
+        "jct.tax_expenditures.fy2024.cdcc_and_employer_child_care_exclusion.revenue_loss": 5_600_000_000,
     }
     assert {record.source_record_id for record in records} == set(expected_values)
     assert {
         record_id: fact.value for record_id, fact in values_by_record.items()
     } == expected_values
 
-    salt = values_by_record["jct.tax_expenditures.cy2024.salt_deduction.revenue_loss"]
+    salt = values_by_record["jct.tax_expenditures.fy2024.salt_deduction.revenue_loss"]
     assert salt.measure.concept == "jct.individual_tax_expenditure_revenue_loss"
     assert salt.measure.source_concept == "jct.individual_income_tax_revenue_loss"
     assert salt.measure.unit == "usd"
+    # JCX-48-24 tabulates fiscal years 2024-2028; the package reads FY2024.
+    assert {(fact.period.type, fact.period.value) for fact in facts} == {
+        ("fiscal_year", 2024)
+    }
     assert salt.period.value == 2024
+    assert salt.layout.record_set_id == "jct.tax_expenditures.fy2024"
     assert salt.geography.id == "0100000US"
     assert salt.entity.name == "tax_unit"
     assert salt.filters["tax_expenditure"] == "salt_deduction"
@@ -2193,7 +2573,7 @@ def test_jct_tax_expenditure_package_builds_selected_individual_facts():
         row
         for row in consumer_rows
         if row["lineage"]["source_record_id"]
-        == "jct.tax_expenditures.cy2024.salt_deduction.revenue_loss"
+        == "jct.tax_expenditures.fy2024.salt_deduction.revenue_loss"
     )
     assert salt_row["universe_constraints"]["constraints"][0]["value"] == (
         "salt_deduction"
@@ -2268,6 +2648,14 @@ def test_jct_obbba_package_builds_no_tax_provision_projection_facts():
             5_876_646,
             ("E3", "E1", "A3", "B3", "D3", "F3"),
             "acf_liheap_fy2024_all_states_national_profile.pdf",
+        ),
+        (
+            "hhs-acf-liheap-fy2025-national-profile",
+            2025,
+            372,
+            5_703_340,
+            ("E5", "E1", "A5", "B5", "D5", "F5"),
+            "acf_liheap_fy2025_all_states_national_profile.pdf",
         ),
     ],
 )
@@ -2482,7 +2870,7 @@ def test_ssa_ssi_table_7b1_source_package_builds_area_category_facts():
     assert package.package_id == "ssa-ssi-table-7b1-2024"
     assert validate_source_cells(cells).valid
     assert validate_facts(facts).valid
-    assert len(cells) == 1_672
+    assert len(cells) == 715
     assert len(facts) == 416
     assert all(fact.source.raw_r2_uri for fact in facts)
 
@@ -2503,7 +2891,7 @@ def test_ssa_ssi_table_7b1_source_package_builds_area_category_facts():
     assert us_payments.measure.concept == "ssa.ssi_payment_amount"
     assert us_payments.constraints == ()
 
-    assert ca_disabled_recipients.value == 849_834
+    assert ca_disabled_recipients.value == 753_206
     assert ca_disabled_recipients.geography.id == "0400000US06"
     assert ca_disabled_recipients.measure.concept == "ssa.ssi_recipient_count"
     assert {
@@ -2511,7 +2899,7 @@ def test_ssa_ssi_table_7b1_source_package_builds_area_category_facts():
         for constraint in ca_disabled_recipients.constraints
     } == {("ssi_category", "==", "disabled")}
 
-    assert ca_disabled_payments.value == 9_834_761_000
+    assert ca_disabled_payments.value == 8_036_411_000
     assert ca_disabled_payments.geography.id == "0400000US06"
 
 
@@ -2554,7 +2942,7 @@ def test_ssa_ssi_monthly_2024_12_package_builds_federal_payment_age_facts():
     # SSA SSI Monthly Statistics, December 2024, Table 1, "Total with—
     # Federal payment" row: persons receiving a federal SSI payment in
     # December 2024, by the three published age groups. These are the
-    # PolicyEngine/populace#470 age-band take-up count targets.
+    # PolicyEngine/microcosm#470 age-band take-up count targets.
     assert all_ages.value == 7_289_843
     assert under_18.value == 1_001_922
     assert aged_18_to_64.value == 3_905_779
@@ -2605,6 +2993,95 @@ def test_ssa_ssi_monthly_2024_12_package_builds_federal_payment_age_facts():
     )
     assert under_18.source.source_sha256 == (
         "44438b49392c2a581a239c7490492152c408213f313f450a762d84281de98e40"
+    )
+
+
+def test_ssa_ssi_monthly_2025_12_source_package_alias_validates_counts():
+    report = validate_source_package("ssa-ssi-monthly-statistics-2025-12", year=2025)
+
+    assert report.valid
+    assert report.counts == {
+        "record_set_count": 1,
+        "row_count": 4,
+        "measure_count": 1,
+        "source_record_count": 4,
+        "source_region_count": 1,
+    }
+
+
+def test_ssa_ssi_monthly_2025_12_package_builds_federal_payment_age_facts():
+    package = load_source_package("ssa-ssi-monthly-statistics-2025-12")
+    rows = package.build_source_rows(2025)
+    cells = package.build_source_cells(2025, source_rows=rows)
+    facts = package.build_facts(2025, cells=cells, source_rows=rows)
+    values_by_record = {fact.source_record_id: fact for fact in facts}
+
+    assert package.package_id == "ssa-ssi-monthly-statistics-2025-12"
+    assert len(rows) == 4
+    assert validate_source_rows(rows).valid
+    assert validate_source_cells(cells).valid
+    assert len(cells) == 35
+    assert len(facts) == 4
+    assert validate_facts(facts).valid
+    assert validate_consumer_fact_contract(facts).valid
+    assert all(fact.source.raw_r2_uri for fact in facts)
+
+    prefix = "ssa_ssi_monthly.month2025_12.ssi_federal_payment_recipients.by_age."
+    all_ages = values_by_record[prefix + "all_ages.recipient_count"]
+    under_18 = values_by_record[prefix + "under_18.recipient_count"]
+    aged_18_to_64 = values_by_record[prefix + "age_18_to_64.recipient_count"]
+    aged_65_or_older = values_by_record[prefix + "age_65_or_older.recipient_count"]
+
+    # SSA SSI Monthly Statistics, December 2025, Table 1, "Total with—
+    # Federal payment" row: persons receiving a federal SSI payment in
+    # December 2025, by the three published age groups.
+    assert all_ages.value == 7_264_734
+    assert under_18.value == 1_015_006
+    assert aged_18_to_64.value == 3_820_243
+    assert aged_65_or_older.value == 2_429_485
+    assert (
+        under_18.value + aged_18_to_64.value + aged_65_or_older.value == all_ages.value
+    )
+
+    assert all_ages.period.type == "month"
+    assert all_ages.period.value == "2025-12"
+    assert all_ages.geography.id == "0100000US"
+    assert all_ages.entity.name == "person"
+    assert all_ages.entity.role == "ssi_recipient"
+    assert all_ages.constraints == ()
+    assert all_ages.layout.table_record_kind == "total"
+
+    assert {
+        (item.variable, item.operator, item.value) for item in under_18.constraints
+    } == {("age", ">=", 0), ("age", "<", 18)}
+    assert {
+        (item.variable, item.operator, item.value) for item in aged_18_to_64.constraints
+    } == {("age", ">=", 18), ("age", "<", 65)}
+    assert {
+        (item.variable, item.operator, item.value)
+        for item in aged_65_or_older.constraints
+    } == {("age", ">=", 65)}
+    assert under_18.layout.groupby_dimension == "age"
+    assert under_18.layout.groupby_value_id == "under_18"
+
+    measure = under_18.measure
+    assert measure.concept == "ssa.ssi_federal_payment_recipient_count"
+    assert measure.source_concept == (
+        "ssa_ssi_monthly.table_1.federal_payment_recipient_count"
+    )
+    assert measure.concept_relation == "exact"
+    assert measure.concept_authority == "ledger-us"
+    assert measure.concept_evidence_url == (
+        "https://www.ssa.gov/policy/docs/statcomps/ssi_monthly/2025-12/table01.html"
+    )
+    assert "federal SSI payment in December 2025" in measure.concept_evidence_notes
+
+    assert under_18.source.source_file == "ssi_monthly_2025_12_table01.csv"
+    assert under_18.source.url == (
+        "https://www.ssa.gov/policy/docs/statcomps/ssi_monthly/2025-12/table01.html"
+    )
+    assert under_18.source.source_sha256 == (
+        "c1a80d0f568f8911c99451d47e2e7e379143d01fe30a8ee73be76c7e6b825e01"
     )
 
 
@@ -2939,17 +3416,217 @@ def test_census_pep_source_package_alias_validates_fixture_counts():
     }
 
 
+def test_census_pep_2025_national_source_package_validates_counts():
+    report = validate_source_package("census-pep-2025-national-age-sex", year=2023)
+
+    assert report.valid
+    assert report.counts == {
+        "record_set_count": 1,
+        "row_count": 19,
+        "measure_count": 1,
+        "source_record_count": 19,
+        "source_region_count": 1,
+    }
+
+
 def test_census_pep_state_source_package_alias_validates_fixture_counts():
     report = validate_source_package("census-pep-2024-state-age-sex", year=2023)
 
     assert report.valid
     assert report.counts == {
         "record_set_count": 51,
-        "row_count": 969,
+        "row_count": 918,
         "measure_count": 51,
-        "source_record_count": 969,
+        "source_record_count": 918,
         "source_region_count": 51,
     }
+
+
+def test_census_pep_2025_state_source_package_validates_counts():
+    report = validate_source_package("census-pep-2025-state-age-sex", year=2023)
+
+    assert report.valid
+    assert report.counts == {
+        "record_set_count": 51,
+        "row_count": 918,
+        "measure_count": 51,
+        "source_record_count": 918,
+        "source_region_count": 51,
+    }
+
+
+def test_census_pep_2025_state_age_bands_source_package_validates_counts():
+    report = validate_source_package("census-pep-2025-state-age-bands", year=2023)
+
+    assert report.valid
+    assert report.counts == {
+        "record_set_count": 51,
+        "row_count": 816,
+        "measure_count": 51,
+        "source_record_count": 816,
+        "source_region_count": 51,
+    }
+
+
+def test_census_pep_2025_state_age_bands_partition_each_state():
+    package = load_source_package("census-pep-2025-state-age-bands")
+    rows = package.build_source_rows(2024)
+    cells = package.build_source_cells(2024, source_rows=rows)
+    facts = package.build_facts(2024, cells=cells, source_rows=rows)
+
+    assert validate_facts(facts).valid
+    assert {fact.period.value for fact in facts} == {2024}
+    values: dict[str, dict[str, float]] = {}
+    bounds: dict[str, dict[str, tuple[int, float]]] = {}
+    for fact in facts:
+        prefix, state, value_id, measure = fact.source_record_id.rsplit(".", 3)
+        assert prefix == "census_pep.v2025.cy2024.state_resident_population_age_bands"
+        assert measure == "population"
+        assert fact.geography.id == f"0400000US{state}"
+        values.setdefault(state, {})[value_id] = float(fact.value)
+        if value_id == "all":
+            continue
+        lower = upper = None
+        for constraint in fact.constraints:
+            if constraint.variable == "age" and constraint.operator == ">=":
+                lower = int(constraint.value)
+            if constraint.variable == "age" and constraint.operator == "<":
+                upper = int(constraint.value)
+        bounds.setdefault(state, {})[value_id] = (
+            lower,
+            float("inf") if upper is None else upper,
+        )
+    assert len(values) == 51
+    for state, state_values in values.items():
+        assert len(state_values) == 16
+        # The state's fifteen age groups tile [0, inf) without a gap or an overlap.
+        edges = sorted(bounds[state].values())
+        assert edges[0][0] == 0 and edges[-1][1] == float("inf")
+        assert all(edges[i][1] == edges[i + 1][0] for i in range(len(edges) - 1))
+        groups_total = sum(v for k, v in state_values.items() if k != "all")
+        assert groups_total == state_values["all"]
+    # SC-EST2025-ALLDATA6, POPESTIMATE2024, SEX 0 and ORIGIN 0 summed over the
+    # six race groups.
+    indiana = values["18"]
+    assert [indiana[f"age_{age}"] for age in range(6)] == [
+        79070,
+        80279,
+        82196,
+        80483,
+        84136,
+        84966,
+    ]
+    assert indiana["6_to_11"] == 532317
+    assert indiana["12_to_17"] == 560707
+    assert indiana["18_to_24"] == 683990
+    assert indiana["75_plus"] == 518414
+    assert indiana["all"] == 6934754
+    assert values["06"]["all"] == 39364774
+    assert sum(state_values["all"] for state_values in values.values()) == 340003797
+
+
+def _census_pep_state_age_ranges(package_id: str) -> dict[tuple, float]:
+    package = load_source_package(package_id)
+    rows = package.build_source_rows(2024)
+    cells = package.build_source_cells(2024, source_rows=rows)
+    ranges: dict[tuple, float] = {}
+    for fact in package.build_facts(2024, cells=cells, source_rows=rows):
+        # A total and a fact bounded only by age >= 0 cover the same range.
+        lower, upper = 0, None
+        for constraint in fact.constraints:
+            if constraint.variable == "age" and constraint.operator == ">=":
+                lower = int(constraint.value)
+            if constraint.variable == "age" and constraint.operator == "<":
+                upper = int(constraint.value)
+        key = (fact.geography.id, fact.period.value, lower, upper)
+        assert key not in ranges
+        ranges[key] = float(fact.value)
+    return ranges
+
+
+def test_census_pep_vintages_give_each_state_age_range_one_number():
+    # Of two vintages' numbers for a line and year, Chronicle keeps the later
+    # (chronicle#397). Vintages 2024 and 2025 both estimate July 1, 2024, so
+    # Vintage 2024 leaves out each state's total, which Vintage 2025 also gives.
+    earlier = _census_pep_state_age_ranges("census-pep-2024-state-age-sex")
+    later = _census_pep_state_age_ranges("census-pep-2025-state-age-bands")
+
+    assert not earlier.keys() & later.keys()
+    assert (len(earlier), len(later)) == (918, 816)
+
+
+def _assert_census_pep_state_facts_equal_direct_csv_sums(
+    package_id: str, csv_path: str, age_groups: dict[str, tuple[int, int]]
+) -> None:
+    # Sum the state ALLDATA6 file with the csv module, apart from Chronicle's
+    # parser and selectors, and compare every fact with that sum. AGE 85 holds
+    # everyone 85 and over.
+    by_age: dict[str, list[int]] = {}
+    with (REPO_ROOT / csv_path).open(newline="", encoding="utf-8") as stream:
+        for row in csv.DictReader(stream):
+            if (row["SUMLEV"], row["SEX"], row["ORIGIN"]) != ("040", "0", "0"):
+                continue
+            ages = by_age.setdefault(f"{int(row['STATE']):02d}", [0] * 86)
+            ages[int(row["AGE"])] += int(row["POPESTIMATE2024"])
+    package = load_source_package(package_id)
+    rows = package.build_source_rows(2024)
+    cells = package.build_source_cells(2024, source_rows=rows)
+    facts = package.build_facts(2024, cells=cells, source_rows=rows)
+
+    compared = set()
+    for fact in facts:
+        _prefix, state, value_id, _measure = fact.source_record_id.rsplit(".", 3)
+        first, last = age_groups[value_id]
+        expected = sum(by_age[state][first : last + 1])
+        assert float(fact.value) == expected, fact.source_record_id
+        # The fact's age bounds name the ages its value sums.
+        bounds = {
+            constraint.operator: int(constraint.value)
+            for constraint in fact.constraints
+            if constraint.variable == "age"
+        }
+        if value_id == "all":
+            assert not bounds, fact.source_record_id
+        elif last == 85:
+            assert bounds == {">=": first}, fact.source_record_id
+        else:
+            assert bounds == {">=": first, "<": last + 1}, fact.source_record_id
+        compared.add((state, value_id))
+    assert len(by_age) == 51
+    assert len(compared) == len(facts) == 51 * len(age_groups)
+
+
+def test_census_pep_2025_state_age_bands_equal_direct_csv_sums():
+    _assert_census_pep_state_facts_equal_direct_csv_sums(
+        "census-pep-2025-state-age-bands",
+        "db/data/census/pep_2025_age_sex/sc-est2025-alldata6.csv",
+        {
+            "all": (0, 85),
+            **{f"age_{age}": (age, age) for age in range(6)},
+            "6_to_11": (6, 11),
+            "12_to_17": (12, 17),
+            "18_to_24": (18, 24),
+            "25_to_34": (25, 34),
+            "35_to_44": (35, 44),
+            "45_to_54": (45, 54),
+            "55_to_64": (55, 64),
+            "65_to_74": (65, 74),
+            "75_plus": (75, 85),
+        },
+    )
+
+
+def test_census_pep_2024_state_age_sex_equal_direct_csv_sums():
+    # Vintage 2024 keeps its eighteen five-year groups. A state total would
+    # fail the lookup below, since Vintage 2025 gives the totals (chronicle#397).
+    _assert_census_pep_state_facts_equal_direct_csv_sums(
+        "census-pep-2024-state-age-sex",
+        "db/data/census/pep_2024_age_sex/sc-est2024-alldata6.csv",
+        {
+            **{f"{age}_to_{age + 4}": (age, age + 4) for age in range(0, 85, 5)},
+            "85_plus": (85, 85),
+        },
+    )
 
 
 def test_census_population_projections_source_package_alias_validates_counts():
@@ -3146,6 +3823,29 @@ def test_census_b01001_female_age_source_package_builds_state_facts():
     assert pr_age_40_to_44.geography.id == "0400000US72"
 
 
+@pytest.mark.parametrize("year", [2024, 2025])
+def test_census_b01001_female_age_later_editions_build_state_facts(year):
+    # tests/test_chronicle_449_census.py checks every value against the file.
+    package = load_source_package(f"census-b01001-female-age-{year}")
+    rows = package.build_source_rows(year)
+    cells = package.build_source_cells(year, source_rows=rows)
+    facts = package.build_facts(year, cells=cells, source_rows=rows)
+
+    assert package.package_id == f"census-b01001-female-age-{year}"
+    assert len(rows) == 468
+    assert validate_source_rows(rows).valid
+    assert validate_source_cells(cells).valid
+    assert validate_facts(facts).valid
+    assert len(cells) == 3_752
+    assert len(facts) == 468
+    assert {fact.geography.level for fact in facts} == {"state"}
+    assert all(fact.source_row_keys for fact in facts)
+    assert all(fact.source.raw_r2_uri for fact in facts)
+    assert {fact.source.source_file for fact in facts} == {
+        f"census_b01001_female_15_44_{year}.json"
+    }
+
+
 def test_census_acs_s2201_source_package_alias_validates_fixture_counts():
     report = validate_source_package(
         "census-acs-s2201-congressional-district-snap-2024",
@@ -3254,6 +3954,19 @@ def test_validate_source_package_reports_cms_aca_oep_2022_counts():
 
 def test_validate_source_package_reports_cms_aca_oep_2025_counts():
     report = validate_source_package("cms-aca-oep-state-level-2025", year=2025)
+
+    assert report.valid
+    assert report.counts == {
+        "record_set_count": 1,
+        "row_count": 51,
+        "measure_count": 3,
+        "source_record_count": 153,
+        "source_region_count": 1,
+    }
+
+
+def test_validate_source_package_reports_cms_aca_oep_2026_counts():
+    report = validate_source_package("cms-aca-oep-state-level-2026", year=2026)
 
     assert report.valid
     assert report.counts == {
@@ -3428,6 +4141,19 @@ def test_cms_medicaid_monthly_dataset_builds_december_2025_state_enrollment_fact
 
 def test_usda_snap_source_package_alias_validates_fixture_counts():
     report = validate_source_package("usda-snap-fy69-to-current", year=2023)
+
+    assert report.valid
+    assert report.counts == {
+        "record_set_count": 24,
+        "row_count": 162,
+        "measure_count": 32,
+        "source_record_count": 216,
+        "source_region_count": 24,
+    }
+
+
+def test_usda_snap_fy2025_source_package_alias_validates_counts():
+    report = validate_source_package("usda-snap-fy69-to-current-fy2025", year=2023)
 
     assert report.valid
     assert report.counts == {
@@ -3725,40 +4451,112 @@ def test_soi_congressional_district_2022_builds_all_return_facts():
     cells = package.build_source_cells(2022, source_rows=rows)
     facts = package.build_facts(2022, cells=cells, source_rows=rows)
     values_by_record = {fact.source_record_id: fact for fact in facts}
+    all_returns = "irs_soi.ty2022.congressional_district_2022.all_returns"
+    # The file's rows as parsed, by STATE, CONG_DISTRICT and agi_stub. The US
+    # row and the state total rows are parsed as before; one gives a fact only
+    # where no other package gives the same quantity (chronicle#449), and a
+    # total that gives none is checked here as a cell of the file, in thousands
+    # for an amount.
+    file_rows = {
+        (
+            row.values["STATE"],
+            row.values["CONG_DISTRICT"],
+            row.values["agi_stub"],
+        ): row.values
+        for row in rows
+    }
 
     assert package.package_id == "soi-congressional-district-2022"
-    assert len(rows) == 4_791
-    assert len(cells) == 79_365
-    assert len(facts) == 26_880
+    assert len(rows) == len(file_rows) == 4_791
+    # 165 header cells and 165 cells for each of the 4,791 selected rows: the
+    # 480 all-class rows, then agi_stub 1 to 9 for the 479 state and district
+    # rows (chronicle#447 item 2.1).
+    assert len(cells) == 790_680
+    # 107 measures at the 436 districts: 62, 15 whose state twin Historic Table
+    # 2's state package reads (chronicle#447 item 2.2) and 30 without one (item
+    # 2.3); then 2 measures at 9 AGI classes for the 436 districts (item 2.1).
+    # The totals no other package gives (chronicle#449): 36 measures at the 51
+    # states and 30 for the United States.
+    assert len(facts) == (107 + 2 * 9) * 436 + 36 * 51 + 30 == 56_366
+    assert len(values_by_record) == len(facts)
     assert validate_source_rows(rows).valid
     assert validate_source_cells(cells).valid
     assert validate_facts(facts).valid
-    assert {fact.geography.level for fact in facts} == {
-        "country",
-        "state",
-        "congressional_district",
-    }
+    assert {
+        level: sum(fact.geography.level == level for fact in facts)
+        for level in {fact.geography.level for fact in facts}
+    } == {"congressional_district": 54_500, "state": 1_836, "country": 30}
+    assert len({fact.geography.id for fact in facts}) == 436 + 51 + 1
     assert all(fact.source_row_keys for fact in facts)
     assert all(fact.source.raw_r2_uri for fact in facts)
 
-    assert (
-        values_by_record[
-            "irs_soi.ty2022.congressional_district_2022.all_returns."
-            "us.adjusted_gross_income"
-        ].value
-        == 14_424_810_411_000
+    def columns(row: str) -> dict[str, tuple[float, str]]:
+        """Value and IRS column of each all-returns fact of a row."""
+        return {
+            measure_id: (fact.value, fact.layout.source_column_id)
+            for record_id, fact in values_by_record.items()
+            if record_id.startswith(f"{all_returns}.{row}.")
+            for measure_id in [record_id.rsplit(".", 1)[1]]
+        }
+
+    us_columns = columns("us")
+    al_01_columns = columns("al_01")
+    assert len(us_columns) == 30
+    assert len(al_01_columns) == 107
+    # US totals that another package gives (Historic Table 2, Publication 1304
+    # or the state data): cells of the file's US row, as published, and no
+    # facts.
+    us_row = file_rows[("US", 0, 0)]
+    us_file_cells = {
+        "return_count": ("N1", 156_342_760),
+        "adjusted_gross_income": ("A00100", 14_424_810_411),
+        "eitc_amount": ("A59660", 58_124_026),
+        # In dollars: the file publishes A59664 unscaled.
+        "eitc_three_or_more_children_amount": ("A59664", 13_600_954_503),
+        "limited_state_local_taxes_returns": ("N18460", 14_777_040),
+        "limited_state_local_taxes_amount": ("A18460", 121_189_294),
+        "premium_tax_credit_returns": ("N85770", 7_713_000),
+        "premium_tax_credit_amount": ("A85770", 53_073_341),
+        "wages_salaries_amount": ("A00200", 9_493_040_700),
+        "standard_deduction_amount": ("A04450", 2_545_798_792),
+        # Schedule A lines 8a, 8b, 8c and 9: Publication 1304 Table 2.1 gives
+        # them for the nation.
+        "mortgage_interest_paid_returns": ("N19300", 11_352_500),
+        "mortgage_interest_paid_amount": ("A19300", 140_135_155),
+        "home_mortgage_personal_seller_amount": ("A19500", 2_583_705),
+        "deductible_points_amount": ("A19530", 1_014_806),
+        "investment_interest_paid_amount": ("A19570", 19_977_693),
+    }
+    for measure_id, (column, published) in us_file_cells.items():
+        assert measure_id not in us_columns, measure_id
+        assert us_row[column] == published, measure_id
+        assert al_01_columns[measure_id][1] == column, measure_id
+    # The IRS guide's columns: limited SALT is Schedule A line 5e (not 5a),
+    # the PTC is the total premium tax credit (not additional Medicare tax),
+    # and N19300/A19300 is line 8a mortgage interest (not the line 10 total).
+    # A district reads them where the US total gives no fact.
+    assert al_01_columns["limited_state_local_taxes_returns"] == (20_610, "N18460")
+    assert al_01_columns["limited_state_local_taxes_amount"] == (
+        131_188_000,
+        "A18460",
     )
-    assert (
-        values_by_record[
-            "irs_soi.ty2022.congressional_district_2022.all_returns.us.eitc_amount"
-        ].value
-        == 58_124_026_000
+    assert al_01_columns["premium_tax_credit_returns"] == (25_680, "N85770")
+    assert al_01_columns["premium_tax_credit_amount"] == (216_553_000, "A85770")
+    assert al_01_columns["eitc_amount"] == (202_256_000, "A59660")
+    assert al_01_columns["mortgage_interest_paid_returns"] == (14_340, "N19300")
+    assert al_01_columns["mortgage_interest_paid_amount"] == (146_558_000, "A19300")
+    assert al_01_columns["home_mortgage_personal_seller_amount"] == (
+        2_598_000,
+        "A19500",
     )
+    assert al_01_columns["deductible_points_amount"] == (655_000, "A19530")
+    assert al_01_columns["investment_interest_paid_amount"] == (15_727_000, "A19570")
+    assert "interest_paid_deduction_amount" not in us_columns
+    assert "interest_paid_deduction_amount" not in al_01_columns
     eitc_three_or_more_amount = values_by_record[
-        "irs_soi.ty2022.congressional_district_2022.all_returns."
-        "us.eitc_three_or_more_children_amount"
+        f"{all_returns}.al_01.eitc_three_or_more_children_amount"
     ]
-    assert eitc_three_or_more_amount.value == 13_600_954_503
+    assert eitc_three_or_more_amount.value == 44_510_318
     assert eitc_three_or_more_amount.layout.source_column_id == "A59664"
     assert eitc_three_or_more_amount.filters["eitc_child_count"] == "3plus"
     assert {
@@ -3767,32 +4565,108 @@ def test_soi_congressional_district_2022_builds_all_return_facts():
     } == {
         ("us.tax.earned_income_credit_qualifying_children", ">=", 3),
     }
-    assert (
-        values_by_record[
-            "irs_soi.ty2022.congressional_district_2022.all_returns."
-            "al_total.return_count"
-        ].value
-        == 2_104_760
-    )
-    al_01_agi = values_by_record[
-        "irs_soi.ty2022.congressional_district_2022.all_returns."
-        "al_01.adjusted_gross_income"
-    ]
-    ca_53_returns = values_by_record[
-        "irs_soi.ty2022.congressional_district_2022.all_returns.ca_53.return_count"
-    ]
+    # Historic Table 2's state package gives Alabama's returns.
+    assert f"{all_returns}.al_total.return_count" not in values_by_record
+    assert file_rows[("AL", 0, 0)]["N1"] == 2_104_760
+    al_01_agi = values_by_record[f"{all_returns}.al_01.adjusted_gross_income"]
+    ca_53_returns = values_by_record[f"{all_returns}.ca_53.return_count"]
 
     assert al_01_agi.value == 22_915_824_000
     assert al_01_agi.geography.id == "5001700US0101"
     assert al_01_agi.geography.name == "Alabama Congressional District 1"
     al_01_taxable_interest = values_by_record[
-        "irs_soi.ty2022.congressional_district_2022.all_returns."
-        "al_01.taxable_interest_amount"
+        f"{all_returns}.al_01.taxable_interest_amount"
     ]
     assert al_01_taxable_interest.value == 135_822_000
     assert al_01_taxable_interest.layout.source_column_id == "A00300"
     assert ca_53_returns.value == 383_160
     assert ca_53_returns.geography.id == "5001700US0653"
+    # A state with one district has only a CONG_DISTRICT 0 row; it is the
+    # district, at large (chronicle#449). A kept state total reads the same
+    # row.
+    wy_returns = values_by_record[f"{all_returns}.wy_00.return_count"]
+    assert wy_returns.value == 280_740 == file_rows[("WY", 0, 0)]["N1"]
+    assert wy_returns.geography.level == "congressional_district"
+    assert wy_returns.geography.id == "5001700US5600"
+    assert wy_returns.geography.vintage == "117th_congress"
+    assert wy_returns.geography.name == "Wyoming Congressional District (at Large)"
+    assert f"{all_returns}.wy_total.return_count" not in values_by_record
+    wy_state = values_by_record[f"{all_returns}.wy_total.standard_deduction_amount"]
+    wy_district = values_by_record[f"{all_returns}.wy_00.standard_deduction_amount"]
+    assert wy_state.value == wy_district.value == 4_929_137_000
+    assert (wy_state.geography.level, wy_state.geography.id) == (
+        "state",
+        "0400000US56",
+    )
+    dc_returns = values_by_record[f"{all_returns}.dc_00.return_count"]
+    assert dc_returns.value == 348_680
+    assert dc_returns.geography.id == "5001700US1198"
+    assert dc_returns.geography.name == (
+        "District of Columbia Delegate District (at Large)"
+    )
+    # State-twin columns (chronicle#447 item 2.2), read as the guide defines.
+    assert al_01_columns["wages_salaries_amount"] == (14_683_856_000, "A00200")
+    assert us_columns["taxes_paid_deduction_amount"] == (123_370_088_000, "A18300")
+    twin_cells = {
+        ("al_01", "itemized_deductions_returns"): (21_080, "N04470"),
+        ("ca_53", "real_estate_taxes_claims"): (52_580, "N18500"),
+        ("ca_53", "taxable_state_local_income_tax_refunds_amount"): (
+            19_584_000,
+            "A00700",
+        ),
+    }
+    for (row, measure_id), expected in twin_cells.items():
+        fact = values_by_record[f"{all_returns}.{row}.{measure_id}"]
+        assert (fact.value, fact.layout.source_column_id) == expected
+    # Historic Table 2's state package gives California's real estate taxes.
+    assert f"{all_returns}.ca_total.real_estate_taxes_claims" not in values_by_record
+    assert file_rows[("CA", 0, 0)]["N18500"] == 2_471_650
+    # First columns without a state twin (chronicle#447 item 2.3).
+    assert al_01_columns["standard_deduction_amount"] == (5_379_844_000, "A04450")
+    assert us_columns["total_tax_liability_returns"] == (121_275_340, "N10300")
+    assert us_columns["total_tax_liability_amount"] == (2_191_736_663_000, "A10300")
+    no_twin_cells = {
+        ("al_01", "net_investment_income_tax_amount"): (35_246_000, "A85300"),
+        ("ca_total", "child_dependent_care_credit_returns"): (561_690, "N07180"),
+        ("ca_53", "self_employed_health_insurance_ald"): (62_106_000, "A03270"),
+    }
+    for (row, measure_id), expected in no_twin_cells.items():
+        fact = values_by_record[f"{all_returns}.{row}.{measure_id}"]
+        assert (fact.value, fact.layout.source_column_id) == expected
+    # AGI classes (chronicle#447 item 2.1): agi_stub 1 is under $1 of AGI and
+    # agi_stub 9 is $500,000 or more.
+    agi_under_1 = "irs_soi.ty2022.congressional_district_2022.agi_under_1"
+    al_under_1 = values_by_record[f"{agi_under_1}.al_01.return_count"]
+    assert al_under_1.value == 5_200
+    assert al_under_1.filters["income_range"] == "under_1"
+    assert {
+        (constraint.variable, constraint.operator, constraint.value)
+        for constraint in al_under_1.constraints
+    } == {("us:statutes/26/62#adjusted_gross_income", "<", 1)}
+    assert (
+        values_by_record[f"{agi_under_1}.al_01.adjusted_gross_income"].value
+        == -193_312_000
+    )
+    # Historic Table 2's state AGI package gives Alabama's classes.
+    assert f"{agi_under_1}.al_total.return_count" not in values_by_record
+    assert file_rows[("AL", 0, 1)]["N1"] == 31_530
+    assert file_rows[("AL", 0, 1)]["A00100"] == -1_042_232
+    ca_12_top = values_by_record[
+        "irs_soi.ty2022.congressional_district_2022.agi_500k_plus.ca_12.return_count"
+    ]
+    assert ca_12_top.value == 23_670
+    assert ca_12_top.geography.id == "5001700US0612"
+    assert {
+        (constraint.variable, constraint.operator, constraint.value)
+        for constraint in ca_12_top.constraints
+    } == {("us:statutes/26/62#adjusted_gross_income", ">=", 500_000)}
+    # No AGI class has a US row in the file, and no TY2022 class keeps a state
+    # total.
+    assert not any(
+        record_id.startswith("irs_soi.ty2022.congressional_district_2022.agi_")
+        and (".us." in record_id or "_total." in record_id)
+        for record_id in values_by_record
+    )
 
 
 def test_soi_historic_table_2_package_builds_2022_national_facts():
@@ -3853,7 +4727,10 @@ def test_soi_historic_table_2_package_builds_2022_national_facts():
     assert schedule_c_returns.value == 30_354_680
     assert partnership_scorp.value == 1_033_254_282_000
     assert medical_dental.value == 80_235_875_000
-    assert qbi.value == 31_307_205_000
+    # A04475, the QBI deduction; A03270 (self-employed health insurance) is
+    # 31_307_205_000.
+    assert qbi.value == 215_679_578_000
+    assert qbi.layout.source_column_id == "A04475"
     assert rental.value == 85_642_801_000
     assert ctc.value == 82_862_736_000
     assert actc.value == 33_857_987_000
@@ -3879,7 +4756,7 @@ def test_soi_historic_table_2_state_broad_package_builds_2022_state_facts():
     assert validate_source_cells(cells).valid
     assert validate_facts(facts).valid
     assert len(cells) == 8_476
-    assert len(facts) == 2_703
+    assert len(facts) == 3_111
 
     ca_returns = values_by_record[
         "irs_soi.ty2022.historic_table_2.state_broad.ca.all.return_count"
@@ -3914,12 +4791,30 @@ def test_soi_historic_table_2_state_broad_package_builds_2022_state_facts():
     assert ca_ptc.value == 6_379_623_000
     assert ca_partnership.value == 125_930_370_000
     assert ca_medical.value == 11_456_144_000
-    assert ca_qbi.value == 4_400_400_000
+    assert ca_qbi.value == 25_995_054_000
+    assert ca_qbi.layout.source_column_id == "A04475"
     assert ca_rental.value == 14_331_993_000
     assert ca_ctc.value == 9_724_583_000
     assert ca_actc.value == 3_605_628_000
     assert ca_returns.geography.id == "0400000US06"
     assert ca_partnership.layout.source_column_id == "A26270"
+
+    # Schedule 1 line 1 and Schedule A lines 7, 8a and 14: the CA cells of
+    # 22in55cmcsv.csv, amounts in thousands of dollars.
+    ca_prefix = "irs_soi.ty2022.historic_table_2.state_broad.ca.all."
+    for measure_id, column, value in (
+        ("taxable_state_local_income_tax_refunds_returns", "N00700", 638_320),
+        ("taxable_state_local_income_tax_refunds_amount", "A00700", 1_061_330_000),
+        ("taxes_paid_deduction_returns", "N18300", 2_836_990),
+        ("taxes_paid_deduction_amount", "A18300", 25_884_637_000),
+        ("mortgage_interest_paid_returns", "N19300", 2_327_780),
+        ("mortgage_interest_paid_amount", "A19300", 35_409_552_000),
+        ("charitable_returns", "N19700", 2_287_850),
+        ("charitable_amount", "A19700", 34_813_548_000),
+    ):
+        fact = values_by_record[ca_prefix + measure_id]
+        assert fact.value == value, measure_id
+        assert fact.layout.source_column_id == column, measure_id
 
 
 def test_soi_historic_table_2_state_agi_package_builds_taxable_interest_facts(
@@ -4027,6 +4922,18 @@ def test_usda_snap_source_package_builds_fy24_national_and_state_facts():
     assert len(cells) == 6_288
     assert len(facts) == 216
     assert all(fact.source.raw_r2_uri for fact in facts)
+    # The package artifact is the FY2024 workbook of the -11 zip, USDA's
+    # figures as of 11/13/2026 (chronicle#449): every fact refers to fiscal
+    # 2024 and cites the workbook's checksum.
+    assert {(fact.period.type, fact.period.value) for fact in facts} == {
+        ("fiscal_year", 2024)
+    }
+    assert {fact.source.vintage for fact in facts} == {
+        "fiscal_year_2024_revised_2026_11_13"
+    }
+    assert all(
+        re.fullmatch(r"[0-9a-f]{64}", fact.source.source_sha256 or "") for fact in facts
+    )
 
     households = (
         "usda_snap.fy2024.national_average_monthly_households."
@@ -4075,18 +4982,21 @@ def test_usda_snap_source_package_builds_fy24_national_and_state_facts():
         "A83",
     )
 
-    assert values_by_record[households].value == pytest.approx(22_200_091.5833)
-    assert values_by_record[persons].value == pytest.approx(41_690_237.75)
-    assert values_by_record[per_person].value == pytest.approx(187.5886)
-    assert values_by_record[benefits].value == 93_847_365_890
+    # The -6 zip printed 22,200,091.5833, 41,690,237.75, 187.5886,
+    # 93,847,365,890 and, for Florida, 6,604,797,454. USDA did not change
+    # California's households or Texas's persons.
+    assert values_by_record[households].value == pytest.approx(22_209_610.0833)
+    assert values_by_record[persons].value == pytest.approx(41_709_123.0833)
+    assert values_by_record[per_person].value == pytest.approx(186.7615)
+    assert values_by_record[benefits].value == 93_475_887_992
     assert values_by_record[ca_households].value == pytest.approx(3_128_639.6667)
     assert values_by_record[tx_persons].value == pytest.approx(3_193_008.5833)
-    assert values_by_record[fl_benefits].value == 6_604_797_454
+    assert values_by_record[fl_benefits].value == 6_548_475_145
     assert values_by_record[ca_households].geography.id == "0400000US06"
     assert values_by_record[tx_persons].geography.id == "0400000US48"
     assert values_by_record[fl_benefits].geography.id == "0400000US12"
     assert values_by_record[benefits].source.source_file == (
-        "snap-zip-fy69tocurrent-6.zip!FY24.xlsx"
+        "snap-zip-fy69tocurrent-11.zip!FY24.xlsx"
     )
     assert not values_by_record[benefits].constraints
 
@@ -4101,6 +5011,13 @@ def test_hhs_acf_tanf_source_package_aliases_validate_fixture_counts():
             "source_region_count": 52,
         },
         "hhs-acf-tanf-caseload-2024": {
+            "record_set_count": 3,
+            "row_count": 53,
+            "measure_count": 8,
+            "source_record_count": 58,
+            "source_region_count": 3,
+        },
+        "hhs-acf-tanf-caseload-2025": {
             "record_set_count": 3,
             "row_count": 53,
             "measure_count": 8,
@@ -4158,7 +5075,8 @@ def test_hhs_acf_tanf_caseload_package_builds_fy24_family_and_recipient_facts():
     assert package.package_id == "hhs-acf-tanf-caseload-2024"
     assert validate_source_cells(cells).valid
     assert validate_facts(facts).valid
-    assert len(cells) == 91_748
+    # ACF's 15-month fiscal year 2024 workbook, read in place (chronicle#449).
+    assert len(cells) == 48_551
     assert len(facts) == 58
     assert all(fact.source.raw_r2_uri for fact in facts)
 
@@ -4173,20 +5091,22 @@ def test_hhs_acf_tanf_caseload_package_builds_fy24_family_and_recipient_facts():
     )
 
     assert records_by_id[total_families].source_cell_addresses == (
-        "D6",
-        "D5",
-        "C6",
-        "C3",
+        "B7",
+        "B6",
+        "A7",
+        "A3",
+        "B5",
+        "A64",
     )
     assert records_by_id[ca_total_families].source_cell_addresses == (
-        "D11",
-        "D5",
+        "B12",
+        "B6",
     )
-    assert values_by_record[total_families].value == pytest.approx(841_208.6666666666)
+    assert values_by_record[total_families].value == pytest.approx(839_119.1666666666)
     assert values_by_record[ca_total_families].value == pytest.approx(290_247.75)
     assert values_by_record[ca_total_families].geography.id == "0400000US06"
     assert values_by_record[ca_total_families].geography.level == "state"
-    assert values_by_record[child_recipients].value == pytest.approx(1_500_843.75)
+    assert values_by_record[child_recipients].value == pytest.approx(1_496_329.25)
     assert values_by_record[child_recipients].entity.name == "person"
     assert values_by_record[child_recipients].geography.id == "0100000US"
     assert not values_by_record[child_recipients].filters
@@ -4266,13 +5186,14 @@ def test_kff_marketplace_effectuated_enrollment_builds_2024_state_facts():
 def test_obr_efo_economy_package_validates_macro_series_counts():
     report = validate_source_package("obr-efo-economy-march-2026", year=2026)
 
+    # chronicle#397: calendar 2024 only; the October 2026 EFO carries 2025 on.
     assert report.valid
     assert report.counts == {
-        "record_set_count": 36,
-        "row_count": 36,
-        "measure_count": 36,
-        "source_record_count": 36,
-        "source_region_count": 36,
+        "record_set_count": 6,
+        "row_count": 6,
+        "measure_count": 6,
+        "source_record_count": 6,
+        "source_region_count": 6,
     }
 
 
@@ -4284,37 +5205,40 @@ def test_obr_efo_economy_package_builds_cell_faithful_macro_facts():
 
     assert validate_source_cells(cells).valid
     assert validate_facts(facts).valid
-    assert len(facts) == 36
+    assert len(facts) == 6
 
     nominal_gdp_2024 = values_by_record[
         "obr.efo_2026_03.economy.nominal_gdp_nsa.cy2024.nominal_gdp_nsa.nominal_gdp_nsa"
     ]
-    cpi_2025 = values_by_record[
-        "obr.efo_2026_03.economy.cpi_inflation.cy2025.cpi_inflation.cpi_inflation"
+    cpi_2024 = values_by_record[
+        "obr.efo_2026_03.economy.cpi_inflation.cy2024.cpi_inflation.cpi_inflation"
     ]
-    bank_rate_2029 = values_by_record[
-        "obr.efo_2026_03.economy.bank_rate.cy2029.bank_rate.bank_rate"
+    bank_rate_2024 = values_by_record[
+        "obr.efo_2026_03.economy.bank_rate.cy2024.bank_rate.bank_rate"
     ]
 
+    assert {fact.period.value for fact in facts} == {2024}
     assert nominal_gdp_2024.value == 2_890_664_000_000
     assert nominal_gdp_2024.period.type == "calendar_year"
     assert nominal_gdp_2024.assertion == "observation"
     assert nominal_gdp_2024.measure.concept == "obr.nominal_gdp_nsa"
-    assert cpi_2025.value == pytest.approx(3.3730368724933735)
-    assert cpi_2025.assertion == "source_projection"
-    assert bank_rate_2029.value == pytest.approx(3.741552661678499)
+    assert cpi_2024.value == pytest.approx(2.5301927741606)
+    assert cpi_2024.assertion == "observation"
+    assert bank_rate_2024.value == pytest.approx(5.111)
 
 
 def test_obr_efo_aggregates_package_validates_fiscal_series_counts():
     report = validate_source_package("obr-efo-aggregates-march-2026", year=2026)
 
+    # chronicle#397: net debt's 2024-25 and the other three lines' 2025-26, the
+    # years the October 2026 EFO does not print.
     assert report.valid
     assert report.counts == {
-        "record_set_count": 21,
-        "row_count": 21,
-        "measure_count": 21,
-        "source_record_count": 21,
-        "source_region_count": 21,
+        "record_set_count": 4,
+        "row_count": 4,
+        "measure_count": 4,
+        "source_record_count": 4,
+        "source_region_count": 4,
     }
 
 
@@ -4326,7 +5250,7 @@ def test_obr_efo_aggregates_package_builds_cell_faithful_fiscal_facts():
 
     assert validate_source_cells(cells).valid
     assert validate_facts(facts).valid
-    assert len(facts) == 21
+    assert len(facts) == 4
 
     psnb_2025 = values_by_record[
         "obr.efo_2026_03.aggregates.public_sector_net_borrowing.fy2025."
@@ -4445,13 +5369,13 @@ def test_render_string_treats_non_integer_year_as_label():
 def test_build_facts_with_label_year_does_not_crash():
     """Building a package with a label year yields facts, not a TypeError.
 
-    The SSA Table 7.B1 manifest carries an ``extracted_targets`` label key in
+    The SSA Table 7.B1 manifest carries a ``source_capture`` label key in
     ``files:`` alongside the numeric ``2024`` key. Building with that label
     must not raise ``year + 1`` TypeError; the package has no label-scoped
     record sets, so it simply builds what it can (see PolicyEngine/chronicle#79).
     """
     package = load_source_package("packages/ssa/ssi_table_7b1_2024")
-    facts = package.build_facts("extracted_targets")
+    facts = package.build_facts("source_capture")
     # Record-set periods are literal 2024, so a label build still resolves them.
     assert facts
     assert all(fact.period.value == 2024 for fact in facts)
