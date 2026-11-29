@@ -560,8 +560,11 @@ package with this repository's trust pins committed in
 `scripts/receipt_pins.py`; see `releases/README.md` (immutable
 post-genesis, like everything under `releases/`) for the schema, offline
 verification procedure, and security limits. The gate surface in that file
-lists every base-checkout file that can decide a verdict: all of `scripts/`,
-the append workflow, the anchors, and the uv inputs that build the gate's
-environment (`pyproject.toml`, `uv.lock`, `uv.toml`, `.python-version`,
-`.venv/`). The gate refuses a pull request that changes any of them together
-with the ledger, and names them when a pull request changes only them.
+lists the base-checkout files the gate reads (its scripts, the trust pins, the
+anchors and the append workflow), plus the files that set up its interpreter
+and environment: `scripts/sitecustomize.py`, `scripts/__pycache__/`,
+`pyproject.toml`, `uv.lock`, `uv.toml`, `.python-version` and `.venv/`. The
+gate refuses a pull request that changes any of them together with the
+ledger, and names them when a pull request changes only them. A new module
+under `scripts/` that shadows one of the gate's imports is not on the surface
+yet.

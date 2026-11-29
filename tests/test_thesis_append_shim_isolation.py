@@ -946,9 +946,9 @@ def test_a_true_append_is_accepted_end_to_end(tmp_path):
 # Files that decide a verdict when they sit in the judging checkout, one per
 # way in: the pins the shim imports, the uv inputs the workflow provisions the
 # judge from, and files that are not there today but would be read if added.
-# Until 2026-09-29 the first three were off the gate surface, so a resolver-
-# shaped append that also edited them was judged as plain data and never named
-# them (PolicyEngine/chronicle#299 review).
+# Before PolicyEngine/chronicle#308 the first three were off the gate surface,
+# so a resolver-shaped append that also edited them was judged as plain data
+# and never named them (PolicyEngine/chronicle#299 review).
 GATE_DECIDERS = (
     "scripts/receipt_pins.py",
     "pyproject.toml",
@@ -956,6 +956,7 @@ GATE_DECIDERS = (
     "uv.toml",
     ".python-version",
     "scripts/sitecustomize.py",
+    "scripts/__pycache__/receipt_pins.cpython-314.pyc",
     ".venv/lib/python3.14/site-packages/zz_injected.pth",
 )
 
@@ -970,6 +971,20 @@ def _change_gate_decider(relative: str):
             handle.write("# a change riding the proposal\n")
 
     return mutate
+
+
+def _force_add(relative: str):
+    """Stage one path even where an ignore file lists it.
+
+    ``__pycache__`` and ``.venv`` are commonly ignored, and the default global
+    ignore file applies even with GIT_CONFIG_GLOBAL unset, so ``git add -A``
+    alone could leave the decider out of the candidate.
+    """
+
+    def stage(root: pathlib.Path) -> None:
+        _git(root, "add", "--force", "--", relative)
+
+    return stage
 
 
 def _copy_existing_gate_deciders(root: pathlib.Path) -> None:
@@ -997,6 +1012,7 @@ def test_an_append_that_also_changes_a_gate_decider_is_refused_as_mixed(
         tmp_path,
         prepare=_copy_existing_gate_deciders,
         mutate=_change_gate_decider(relative),
+        mutate_index=_force_add(relative),
     )
 
     completed = _run_shim(
@@ -1018,7 +1034,7 @@ def test_a_gate_decider_change_alone_is_a_named_gate_only_proposal(tmp_path, rel
     _copy_existing_gate_deciders(clone)
     base = _commit(clone, "deciders in the base")
     _change_gate_decider(relative)(clone)
-    candidate = _commit(clone, f"change {relative}")
+    candidate = _commit(clone, f"change {relative}", _force_add(relative))
 
     completed = _run_shim(
         clone, commit=candidate, base_ref=base, temporary_root=tmp_path / "tmp"
@@ -1043,6 +1059,38 @@ def test_an_append_beside_unchanged_gate_deciders_still_passes(tmp_path):
     assert changed and all(
         path.startswith(("ledger/", "releases/manifests/")) for path in changed
     ), changed
+
+    completed = _run_shim(
+        clone, commit=candidate, base_ref=base, temporary_root=tmp_path / "tmp"
+    )
+
+    assert completed.returncode == 0, completed.stdout + completed.stderr
+    assert completed.stdout == (
+        f"{APPEND_GATE_OK}\n{_subject_line(clone, candidate, base)}\n"
+    )
+    _assert_nothing_left_behind(clone, tmp_path / "tmp")
+
+
+def test_an_append_beside_a_catalog_builder_change_is_still_data(tmp_path):
+    """A script the gate never reads stays off the surface.
+
+    PolicyEngine/chronicle#128 shipped scripts/build_series_catalog.py with the
+    ledger/series_catalog.json it generates, and the catalog tests require the
+    two to land together. With all of scripts/ on the surface, that shape would
+    be refused as mixed and could not be split.
+    """
+
+    builder = "scripts/build_series_catalog.py"
+
+    def prepare(root: pathlib.Path) -> None:
+        (root / "scripts").mkdir(exist_ok=True)
+        shutil.copyfile(ROOT / builder, root / builder)
+
+    clone, base, candidate = _replay_latest_release(
+        tmp_path, prepare=prepare, mutate=_change_gate_decider(builder)
+    )
+    changed = set(_git(clone, "diff", "--name-only", base, candidate).splitlines())
+    assert builder in changed, changed
 
     completed = _run_shim(
         clone, commit=candidate, base_ref=base, temporary_root=tmp_path / "tmp"
@@ -1153,10 +1201,14 @@ def test_the_gate_surface_covers_the_judges_import_path_and_environment():
 
     The judge runs a script in scripts/, so scripts/ is sys.path[0], and both
     pull request jobs also put it on PYTHONPATH, where a sitecustomize.py runs
-    at startup. The whole directory is therefore on the surface, not just the
-    files imported today. The judge's environment comes from the base's own
-    uv project, so its inputs are on the surface too.
+    at startup. Python also loads an unchecked-hash .pyc from
+    scripts/__pycache__ in place of its source. The judge's environment comes
+    from the base's own uv project, so its inputs are on the surface too. The
+    rest of scripts/ is not: the catalog builder ships with the catalog it
+    generates.
     """
+
+    from receipt.append_gate import _matches_surface
 
     from scripts.receipt_pins import APPEND_GATE_SPEC
 
@@ -1167,7 +1219,13 @@ def test_the_gate_surface_covers_the_judges_import_path_and_environment():
     assert 'uv sync --locked --no-dev --project "$base_gate"' in workflow
     assert SHIM.parent.relative_to(ROOT).as_posix() == "scripts"
     for required in (
-        "scripts/**",
+        "scripts/check_thesis_facts_append.py",
+        "scripts/verify_release_chain.py",
+        "scripts/canonical_json.py",
+        "scripts/cut_release_manifest.py",
+        "scripts/receipt_pins.py",
+        "scripts/sitecustomize.py",
+        "scripts/__pycache__/**",
         ".github/workflows/thesis-facts-append.yml",
         "pyproject.toml",
         "uv.lock",
@@ -1177,6 +1235,28 @@ def test_the_gate_surface_covers_the_judges_import_path_and_environment():
         "releases/anchors/**",
     ):
         assert required in APPEND_GATE_SPEC.gate_surface, required
+    assert not _matches_surface(
+        "scripts/build_series_catalog.py", APPEND_GATE_SPEC.gate_surface
+    )
+
+
+@pytest.mark.xfail(
+    strict=True,
+    reason=(
+        "open limit: a new module under scripts/ that shadows one of the gate's "
+        "imports is not on the gate surface; the fix is for the gate to stop "
+        "importing from scripts/"
+    ),
+)
+@pytest.mark.parametrize(
+    "shadow", ["scripts/tempfile.py", "scripts/receipt/__init__.py"]
+)
+def test_a_module_that_shadows_a_gate_import_is_on_the_gate_surface(shadow):
+    from receipt.append_gate import _matches_surface
+
+    from scripts.receipt_pins import APPEND_GATE_SPEC
+
+    assert _matches_surface(shadow, APPEND_GATE_SPEC.gate_surface)
 
 
 def test_the_scratch_directory_is_private_to_the_run(tmp_path):

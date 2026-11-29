@@ -86,17 +86,31 @@ APPEND_GATE_SPEC = AppendGateSpec(
             (f"releases/anchors/{LEDGER_SPEC.producer_public_key_filename}"),
         }
     ),
-    # Every file in the judging (base) checkout that can decide a verdict. A
-    # proposal that changes one of them together with the ledger is refused as
-    # mixed, and a proposal that changes only these is reported by name.
+    # The files in the judging (base) checkout that the gate reads, and the
+    # files that set up its interpreter and environment. A proposal that
+    # changes one of them together with the ledger is refused as mixed, and a
+    # proposal that changes only these is reported by name.
+    #
+    # Not covered: a new module under scripts/ that shadows an import (a
+    # scripts/tempfile.py, or a scripts/receipt/ package). The judge runs a
+    # script there, so scripts/ is sys.path[0], and both pull request jobs
+    # also put it on PYTHONPATH. Listing all of scripts/ would close that, but
+    # it would also refuse a catalog-builder change shipped with its
+    # regenerated ledger/series_catalog.json (as in #128), which the catalog
+    # tests require to land together. The fix is for the gate to stop
+    # importing from scripts/.
     gate_surface=frozenset(
         {
-            # The judge runs scripts/check_thesis_facts_append.py, so scripts/
-            # is sys.path[0], and both pull request jobs also put it on
-            # PYTHONPATH. Any file there can decide the verdict: these pins,
-            # a module that shadows an import (the standard library's
-            # included), or a sitecustomize.py, which runs at startup.
-            "scripts/**",
+            "scripts/check_thesis_facts_append.py",
+            "scripts/verify_release_chain.py",
+            "scripts/canonical_json.py",
+            "scripts/cut_release_manifest.py",
+            "scripts/receipt_pins.py",
+            # Python runs a sitecustomize.py it finds on PYTHONPATH at
+            # startup, and loads an unchecked-hash .pyc from __pycache__ in
+            # place of its source.
+            "scripts/sitecustomize.py",
+            "scripts/__pycache__/**",
             ".github/workflows/thesis-facts-append.yml",
             # `uv sync --locked --no-dev --project <base>` builds the judge's
             # environment from these, including the receipt version that
