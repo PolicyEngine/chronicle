@@ -47,19 +47,23 @@ PACKAGES = {
             "spdep",
             {"CASH", periodic},
             {"2022", "2023", "2024"},
-            36,
+            facts,
             36,
         )
-        for code, periodic in (
-            ("ffa", "CASH_P_FAM_ALL"),
-            ("fol", "CASH_P_OLD_PEN"),
-            ("fsu", "CASH_P_SRV_PEN"),
-            ("fdi", "CASH_P_DIS_PEN"),
-            ("fun", "CASH_P_UNE_FULL"),
-            ("fex", "CASH_P_INC"),
+        # 36 cells, less three years of each CASH total left out as mixed-source:
+        # ES in ffa, fol, fsu, fdi and fun; FR in ffa, fol and fun; LT in fsu, fdi
+        # and fun.
+        for code, periodic, facts in (
+            ("ffa", "CASH_P_FAM_ALL", 30),
+            ("fol", "CASH_P_OLD_PEN", 30),
+            ("fsu", "CASH_P_SRV_PEN", 30),
+            ("fdi", "CASH_P_DIS_PEN", 30),
+            ("fun", "CASH_P_UNE_FULL", 27),
+            ("fex", "CASH_P_INC", 36),
         )
     },
 }
+LEFT_OUT_SERIES = 11
 
 
 @lru_cache
@@ -234,19 +238,28 @@ def _coordinate(cube: dict, cell: tuple[str, ...], item_dimension: str) -> tuple
 
 
 def test_manifest_keys_are_the_keys_publish_raw_expects():
-    # publish-raw --source-id eurostat --package-id <manifest source_id> recomputes each
-    # entry's R2 key and refuses a manifest whose recorded key differs.
+    # publish-raw and verify-raw recompute each entry's R2 key from the manifest's
+    # source_id and package_id and refuse a manifest whose recorded key differs.
     from chronicle.artifacts import build_r2_key
 
     builder = _builder()
     for dataset in builder.DATASETS:
         path = builder.manifest_path(dataset)
         manifest = yaml.safe_load(path.read_text())
-        assert manifest["source_id"] == dataset.manifest_id
+        if dataset is builder.TAXAG:
+            # The shared manifest keeps the legacy header of its earlier vintages, so
+            # the raw-artifact commands need --source-id eurostat and --package-id.
+            assert manifest["source_id"] == dataset.manifest_id
+            assert "package_id" not in manifest
+        else:
+            assert (manifest["source_id"], manifest["package_id"]) == (
+                "eurostat",
+                dataset.manifest_id,
+            )
         for year, entry in manifest["files"].items():
             key = build_r2_key(
                 source_id="eurostat",
-                package_id=manifest["source_id"],
+                package_id=dataset.manifest_id,
                 year=year,
                 sha256=entry["sha256"],
                 filename=entry["filename"],
@@ -284,18 +297,48 @@ def test_package_notes_list_every_provisional_cell():
     for alias, (dataset_id, _year, item_dimension, *_rest) in PACKAGES.items():
         dataset = datasets[alias]
         cube, cells = _decoded_cube(dataset.path)
+        left_out = {(item, geo) for item, geo, _reason in dataset.left_out}
         flagged = sorted(
-            _coordinate(cube, cell, item_dimension)
+            coordinate
             for cell, (_value, status) in cells.items()
-            if status == "p" and _coordinate(cube, cell, item_dimension) not in dataset.excluded
+            if status == "p"
+            and (coordinate := _coordinate(cube, cell, item_dimension)) not in dataset.excluded
+            and coordinate[:2] not in left_out
         )
         note = _package_note(dataset)
         flagged_total += len(flagged)
         assert f"flags {len(flagged)} selected cells provisional" in note, alias
         for item, geo, time in flagged:
             assert f"{geo} {time} {item}" in note, (alias, item, geo, time)
-    # 4 Belgian 2025 contributions, and ES and FR 2024 in each ESSPROS cube.
-    assert flagged_total == 28
+    # 4 Belgian 2025 contributions, and ES and FR 2024 in each ESSPROS cube, less
+    # the 2024 CASH cells of the five Spanish and three French series left out.
+    assert flagged_total == 20
+
+
+def test_mixed_source_series_are_left_out_and_explained():
+    # Chronicle holds administrative and national-accounts totals only. Where a
+    # national ESSPROS methodology estimates part of a series from a survey, the
+    # package selects no year of it and its note says why.
+    datasets = _datasets()
+    left_out_total = 0
+    for alias, (_dataset_id, _year, item_dimension, *_rest) in PACKAGES.items():
+        dataset = datasets[alias]
+        left_out = {(item, geo) for item, geo, _reason in dataset.left_out}
+        left_out_total += len(left_out)
+        _package, rows, facts = _outputs(alias)
+        rows_by_key = {build_source_row_key(row): row for row in rows}
+        selected = {
+            (rows_by_key[key].values[item_dimension], rows_by_key[key].values["geo"])
+            for fact in facts
+            for key in fact.source_row_keys
+        }
+        in_cube = {(row.values[item_dimension], row.values["geo"]) for row in rows}
+        assert left_out <= in_cube, alias
+        assert not selected & left_out, alias
+        note = _package_note(dataset)
+        for item, geo, reason in dataset.left_out:
+            assert f"{geo} {item}: {' '.join(reason.split())}" in note, (alias, item, geo)
+    assert left_out_total == LEFT_OUT_SERIES
 
 
 def test_dimension_and_row_labels_are_the_cube_labels():
@@ -319,3 +362,103 @@ def test_dimension_and_row_labels_are_the_cube_labels():
             for row in record_set["rows"]:
                 label = item_labels[row["expected_row_header"]]
                 assert row["label"] == f"{geo_labels[geo]} {label[:1].lower()}{label[1:]}"
+
+
+def _isolated_builder(tmp_path, monkeypatch):
+    builder = _builder()
+    monkeypatch.setattr(builder, "ROOT", tmp_path)
+    monkeypatch.setattr(builder, "DATA", tmp_path / "db" / "data")
+    return builder
+
+
+def _pin(builder, dataset, content: bytes) -> None:
+    path = builder.manifest_path(dataset)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    digest = hashlib.sha256(content).hexdigest()
+    path.write_text(yaml.safe_dump({"files": {dataset.artifact_year: {"sha256": digest}}}))
+
+
+def test_fetch_refuses_bytes_that_differ_from_a_pinned_vintage(tmp_path, monkeypatch):
+    builder = _isolated_builder(tmp_path, monkeypatch)
+    committed, revised = b'{"pinned": true}', b'{"revised": true}'
+    kept = builder.esspros("ffa", "Family/children function", "CASH_P_FAM_ALL")
+    absent = builder.esspros("fol", "Old age function", "CASH_P_OLD_PEN")
+    _pin(builder, kept, committed)
+    kept.path.write_bytes(committed)
+    # A manifest can pin bytes whose file is not checked out; the pin still binds.
+    _pin(builder, absent, committed)
+    monkeypatch.setattr(builder, "download", lambda dataset: revised)
+
+    for dataset in (kept, absent):
+        with pytest.raises(SystemExit, match="Refusing to overwrite a pinned vintage"):
+            builder.fetch([dataset])
+
+    assert kept.path.read_bytes() == committed
+    assert not absent.path.exists()
+
+
+def test_fetch_writes_nothing_when_any_cube_conflicts(tmp_path, monkeypatch):
+    builder = _isolated_builder(tmp_path, monkeypatch)
+    pinned = builder.esspros("ffa", "Family/children function", "CASH_P_FAM_ALL")
+    new = builder.esspros("fol", "Old age function", "CASH_P_OLD_PEN")
+    _pin(builder, pinned, b"old")
+    monkeypatch.setattr(builder, "download", lambda dataset: b"new")
+
+    with pytest.raises(SystemExit):
+        builder.fetch([new, pinned])
+
+    assert not new.path.exists()
+    assert not pinned.path.exists()
+
+
+def test_fetch_keeps_matching_bytes_and_writes_unpinned_cubes(tmp_path, monkeypatch):
+    builder = _isolated_builder(tmp_path, monkeypatch)
+    pinned = builder.esspros("ffa", "Family/children function", "CASH_P_FAM_ALL")
+    new = builder.esspros("fol", "Old age function", "CASH_P_OLD_PEN")
+    _pin(builder, pinned, b"same")
+    pinned.path.write_bytes(b"same")
+    monkeypatch.setattr(builder, "download", lambda dataset: b"same")
+
+    builder.fetch([pinned, new])
+
+    assert pinned.path.read_bytes() == b"same"
+    assert new.path.read_bytes() == b"same"
+
+
+def test_fetch_and_check_cannot_run_together(monkeypatch):
+    builder = _builder()
+    monkeypatch.setattr(builder, "download", lambda dataset: pytest.fail("downloaded"))
+
+    with pytest.raises(SystemExit) as raised:
+        builder.main(["--fetch", "--check"])
+
+    assert raised.value.code == 2
+
+
+def test_taxag_rebuild_replaces_only_its_own_manifest_entry():
+    builder = _builder()
+    text = builder.manifest_path(builder.TAXAG).read_text()
+    later = "  2027:\n    filename: later.json\n    sha256: later\n"
+    entry = "  2026:\n    filename: rebuilt.json\n"
+
+    rebuilt = builder.replace_file_entry(text + later, 2026, entry)
+
+    assert rebuilt.startswith(text[: text.index("\n  2026:\n") + 1])
+    assert rebuilt.endswith(entry + later)
+    assert yaml.safe_load(rebuilt)["files"].keys() == {2024, 2025, 2026, 2027}
+
+
+def test_check_catches_drift_in_an_esspros_manifest_header(tmp_path, monkeypatch):
+    builder = _builder()
+    dataset = next(d for d in builder.DATASETS if d is not builder.TAXAG)
+    committed = builder.manifest_path(dataset).read_text()
+    content = dataset.path.read_bytes()
+    builder = _isolated_builder(tmp_path, monkeypatch)
+    drifted = builder.manifest_path(dataset)
+    drifted.parent.mkdir(parents=True)
+    drifted.write_text(committed.replace("publisher: Eurostat", "publisher: Someone else"))
+
+    # The ESSPROS manifest renders from the dataset definition alone, so --check
+    # compares the drifted header with the committed one and reports it stale.
+    assert builder.manifest_text(dataset, content) == committed
+    assert drifted.read_text() != builder.manifest_text(dataset, content)

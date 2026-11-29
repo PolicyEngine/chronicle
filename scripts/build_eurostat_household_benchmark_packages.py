@@ -39,6 +39,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 import sys
 import textwrap
 import subprocess
@@ -55,6 +56,7 @@ from chronicle.sources.rows import source_rows_from_json_stat_2  # noqa: E402
 
 PACKAGES = ROOT / "packages"
 DATA = ROOT / "db" / "data"
+SCRIPT = "scripts/build_eurostat_household_benchmark_packages.py"
 API = "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data"
 EXTRACTED_AT = "2026-11-29"
 
@@ -108,6 +110,9 @@ class Dataset:
     # The package and committed cube that keep the excluded coordinates.
     excluded_owner: tuple[str, str] = ("", "")
     vintage_note: str = ""
+    # (item, geo, reason): every year of the series is left out, because its national
+    # methodology estimates or splits part of it with a survey.
+    left_out: tuple[tuple[str, str, str], ...] = ()
 
     @property
     def manifest_id(self) -> str:
@@ -176,8 +181,45 @@ TAXAG = Dataset(
 )
 
 
+ES_EMPLOYER_SURVEY = (
+    "The total includes employers' direct benefits (ESSPROS scheme SCH018), which the "
+    "Spanish Ministry of Labour estimates from INE's Annual Labour Cost Survey "
+    "(Seepros methodology note, section 3, "
+    "https://www.mites.gob.es/estadisticas/seepros/notas_metodologicas.pdf; Eurostat "
+    "data by scheme, https://ec.europa.eu/eurostat/web/social-protection/database/data-scheme)."
+)
+LT_EMPLOYER_SURVEY = (
+    "The total includes lump sums of employers' social benefits (scheme 28), whose "
+    "national-accounts total Statistics Lithuania splits by benefit type with Labour "
+    "Cost Survey shares (ESSPROS quality report for Lithuania, reference year 2023, "
+    "section 2, https://circabc.europa.eu/sd/a/09345275-f896-47d2-b50f-532b3fa0abd3/"
+    "ESSPROS_QUALREP_A_LT_2023.pdf)."
+)
+FR_EMPLOYER_SURVEY = (
+    "The total includes private employers' extra-legal benefits (ESSPROS schemes "
+    "SCH058 and SCH059), whose INSEE national-accounts total DREES splits by benefit "
+    "with INSEE's Ecmoss labour cost and earnings structure surveys (DREES, Comptes de "
+    "la protection sociale, 2025 edition, Annexe 2, p. 167, "
+    "https://www.drees.solidarites-sante.gouv.fr/sites/default/files/2025-12/"
+    "CPS2025%20-%20Annexe%202%20-%20Les%20r%C3%A9gimes%20dans%20les%20comptes%20de%20"
+    "la%20protection%20sociale.pdf)."
+)
+# (function, item, geo) -> the documented reason Chronicle leaves the series out.
+# The verdicts for all 72 series, with sources, are in the chronicle#453 thread.
+LEFT_OUT: dict[tuple[str, str, str], str] = {
+    **{(code, "CASH", "FR"): FR_EMPLOYER_SURVEY for code in ("ffa", "fol", "fun")},
+    **{(code, "CASH", "ES"): ES_EMPLOYER_SURVEY for code in ("ffa", "fol", "fsu", "fdi", "fun")},
+    **{(code, "CASH", "LT"): LT_EMPLOYER_SURVEY for code in ("fsu", "fdi", "fun")},
+}
+
+
 def esspros(code: str, title: str, periodic: str) -> Dataset:
     return Dataset(
+        left_out=tuple(
+            (item, geo, reason)
+            for (function, item, geo), reason in sorted(LEFT_OUT.items())
+            if function == code
+        ),
         dataset_id=f"spr_exp_{code}",
         package_id=f"eurostat-spr-exp-{code}",
         directory=f"spr_exp_{code}",
@@ -234,7 +276,12 @@ def comment(text: str) -> str:
     for paragraph in textwrap.dedent(text).strip().split("\n\n"):
         if lines:
             lines.append("")
-        lines += textwrap.wrap(" ".join(paragraph.split()), width=88, break_on_hyphens=False)
+        lines += textwrap.wrap(
+            " ".join(paragraph.split()),
+            width=88,
+            break_long_words=False,
+            break_on_hyphens=False,
+        )
     return "".join(f"# {line}".rstrip() + "\n" for line in lines)
 
 
@@ -242,15 +289,68 @@ def column_letter(index: int) -> str:
     return chr(ord("A") + index)
 
 
-def fetch(dataset: Dataset) -> None:
+def download(dataset: Dataset) -> bytes:
     # curl uses the system trust store, which some uv-managed Pythons lack.
-    content = subprocess.run(
+    return subprocess.run(
         ["curl", "--fail", "--silent", "--show-error", "--max-time", "120", dataset.source_url],
         check=True,
         capture_output=True,
     ).stdout
-    dataset.path.parent.mkdir(parents=True, exist_ok=True)
-    dataset.path.write_bytes(content)
+
+
+def pinned_sha256(dataset: Dataset) -> str | None:
+    """Return the sha256 the manifest pins for this dataset's vintage, if any."""
+
+    path = manifest_path(dataset)
+    if not path.exists():
+        return None
+    files = (yaml.safe_load(path.read_text()) or {}).get("files") or {}
+    entry = files.get(dataset.artifact_year) or files.get(str(dataset.artifact_year))
+    return (entry or {}).get("sha256")
+
+
+def pin_conflicts(dataset: Dataset, content: bytes) -> list[str]:
+    """Explain why fetched bytes may not be written over this dataset's vintage.
+
+    A pinned vintage never changes: different bytes at the API endpoint are a new
+    vintage, which needs its own artifact year and filename.
+    """
+
+    digest = hashlib.sha256(content).hexdigest()
+    conflicts = []
+    pinned = pinned_sha256(dataset)
+    if pinned is not None and pinned != digest:
+        conflicts.append(
+            f"{dataset.dataset_id}: the API now serves sha256 {digest}, but "
+            f"{manifest_path(dataset).relative_to(ROOT)} pins {pinned} for "
+            f"{dataset.artifact_year}"
+        )
+    if dataset.path.exists() and dataset.path.read_bytes() != content:
+        conflicts.append(
+            f"{dataset.dataset_id}: the API bytes differ from the committed "
+            f"{dataset.path.relative_to(ROOT)}"
+        )
+    return conflicts
+
+
+def fetch(datasets) -> None:
+    """Download every cube, and write only cubes no pinned vintage holds yet."""
+
+    downloads = [(dataset, download(dataset)) for dataset in datasets]
+    conflicts = [
+        conflict
+        for dataset, content in downloads
+        for conflict in pin_conflicts(dataset, content)
+    ]
+    if conflicts:
+        raise SystemExit(
+            "Refusing to overwrite a pinned vintage; give changed bytes a new "
+            "artifact year and filename:\n  " + "\n  ".join(conflicts)
+        )
+    for dataset, content in downloads:
+        if not dataset.path.exists():
+            dataset.path.parent.mkdir(parents=True, exist_ok=True)
+            dataset.path.write_bytes(content)
 
 
 def parsed_rows(dataset: Dataset, path: Path | None = None):
@@ -272,11 +372,12 @@ def parsed_rows(dataset: Dataset, path: Path | None = None):
 
 
 def selected(dataset: Dataset, rows) -> list:
+    left_out = {(item, geo) for item, geo, _ in dataset.left_out}
     chosen = []
     for row in rows:
         values = row.values
         key = (values[dataset.item_dimension], values["geo"], values["time"])
-        if key in dataset.excluded or values.get("value") in (None, ""):
+        if key in dataset.excluded or key[:2] in left_out or values.get("value") in (None, ""):
             continue
         chosen.append(row)
     return chosen
@@ -322,29 +423,49 @@ def manifest_entry(dataset: Dataset, content: bytes) -> dict:
     }
 
 
+FILE_ENTRY = re.compile(r"^  (\d{4}):\n", re.MULTILINE)
+
+
+def replace_file_entry(text: str, year: int, entry: str) -> str:
+    """Put *entry* at *year* under ``files:`` and keep every other entry's text.
+
+    The shared gov_10a_taxag manifest is hand-written for its earlier vintages,
+    so the builder edits only its own year's block, in year order.
+    """
+
+    starts = [(int(match.group(1)), match.start()) for match in FILE_ENTRY.finditer(text)]
+    if not starts:
+        raise SystemExit("The gov_10a_taxag manifest lists no files")
+    bounds = [start for _, start in starts] + [len(text)]
+    blocks = {
+        entry_year: text[bounds[index] : bounds[index + 1]]
+        for index, (entry_year, _) in enumerate(starts)
+    }
+    last = starts[-1][0]
+    if not blocks[last].endswith("\n"):
+        blocks[last] += "\n"
+    blocks[year] = entry.rstrip("\n") + "\n"
+    return text[: starts[0][1]] + "".join(blocks[entry_year] for entry_year in sorted(blocks))
+
+
 def manifest_text(dataset: Dataset, content: bytes) -> str:
-    path = manifest_path(dataset)
-    if path.exists():
-        existing = yaml.safe_load(path.read_text())
-    else:
-        existing = {
-            "source_id": dataset.manifest_id,
-            "source_name": f"Eurostat {dataset.dataset_id}",
+    entry = manifest_entry(dataset, content)
+    if dataset is TAXAG:
+        block = dump({"files": {dataset.artifact_year: entry}})
+        return replace_file_entry(
+            manifest_path(dataset).read_text(), dataset.artifact_year, block.split("\n", 1)[1]
+        )
+    # Each ESSPROS manifest is generated whole, so --check covers its header too.
+    return f"# Generated by {SCRIPT}.\n" + dump(
+        {
+            "source_id": "eurostat",
+            "package_id": dataset.manifest_id,
+            "source_name": f"Eurostat {dataset.dataset_id} {dataset.title}",
             "publisher": "Eurostat",
             "source_page": dataset.page,
-            "files": {},
+            "files": {dataset.artifact_year: entry},
         }
-    if dataset is TAXAG:
-        # Append the new vintage to the hand-written manifest without rewriting it.
-        text = path.read_text()
-        marker = f"\n  {dataset.artifact_year}:\n"
-        if marker in text:
-            text = text[: text.index(marker) + 1]
-        block = dump({"files": {dataset.artifact_year: manifest_entry(dataset, content)}})
-        entry = block.split("\n", 1)[1]
-        return text.rstrip("\n") + "\n" + entry
-    existing["files"] = {dataset.artifact_year: manifest_entry(dataset, content)}
-    return dump(existing)
+    )
 
 
 def record_sets(
@@ -517,6 +638,15 @@ def exclusion_note(dataset: Dataset, rows) -> str:
     return note
 
 
+def left_out_note(dataset: Dataset) -> str:
+    by_geo = sorted(dataset.left_out, key=lambda series: (series[1], series[0]))
+    cells = " ".join(f"{geo} {item}: {reason}" for item, geo, reason in by_geo)
+    return (
+        "Chronicle holds administrative and national-accounts totals only, so it leaves "
+        f"out every year of these series, which the pinned cube still contains. {cells}"
+    )
+
+
 def package_text(dataset: Dataset, content: bytes, rows) -> str:
     cube = json.loads(content)
     header = list(rows[0].values)
@@ -570,6 +700,8 @@ def package_text(dataset: Dataset, content: bytes, rows) -> str:
         notes.append(dataset.vintage_note)
     if dataset.excluded:
         notes.append(exclusion_note(dataset, rows))
+    if dataset.left_out:
+        notes.append(left_out_note(dataset))
     if provisional := provisional_note(dataset, chosen):
         notes.append(provisional)
     return comment("\n\n".join(notes)) + dump(payload)
@@ -589,12 +721,16 @@ def outputs(dataset: Dataset) -> dict[Path, bytes]:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--fetch", action="store_true")
-    parser.add_argument("--check", action="store_true")
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument(
+        "--fetch", action="store_true", help="download cubes no pinned vintage holds, then build"
+    )
+    modes.add_argument(
+        "--check", action="store_true", help="compare the outputs with the committed files"
+    )
     args = parser.parse_args(argv)
     if args.fetch:
-        for dataset in DATASETS:
-            fetch(dataset)
+        fetch(DATASETS)
     stale = []
     for dataset in DATASETS:
         for path, data in outputs(dataset).items():

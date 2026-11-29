@@ -4,8 +4,20 @@
 #
 # Eurostat last updated this cube on 2026-10-26.
 #
-# Eurostat flags 4 selected cells provisional (status p): ES 2024 CASH; FR 2024 CASH; ES
-# 2024 CASH_P_OLD_PEN; FR 2024 CASH_P_OLD_PEN. Each fact's source row keeps the flag.
+# Chronicle holds administrative and national-accounts totals only, so it leaves out every
+# year of these series, which the pinned cube still contains. ES CASH: The total includes
+# employers' direct benefits (ESSPROS scheme SCH018), which the Spanish Ministry of Labour
+# estimates from INE's Annual Labour Cost Survey (Seepros methodology note, section 3,
+# https://www.mites.gob.es/estadisticas/seepros/notas_metodologicas.pdf; Eurostat data by
+# scheme, https://ec.europa.eu/eurostat/web/social-protection/database/data-scheme). FR
+# CASH: The total includes private employers' extra-legal benefits (ESSPROS schemes SCH058
+# and SCH059), whose INSEE national-accounts total DREES splits by benefit with INSEE's
+# Ecmoss labour cost and earnings structure surveys (DREES, Comptes de la protection
+# sociale, 2025 edition, Annexe 2, p. 167,
+# https://www.drees.solidarites-sante.gouv.fr/sites/default/files/2025-12/CPS2025%20-%20Annexe%202%20-%20Les%20r%C3%A9gimes%20dans%20les%20comptes%20de%20la%20protection%20sociale.pdf).
+#
+# Eurostat flags 2 selected cells provisional (status p): ES 2024 CASH_P_OLD_PEN; FR 2024
+# CASH_P_OLD_PEN. Each fact's source row keeps the flag.
 schema_version: ledger.source_package.v1
 package_id: eurostat-spr-exp-fol
 label: Eurostat spr_exp_fol Old age function, 2022-2024, six EU countries
@@ -73,48 +85,6 @@ artifact:
     spdepm: TOTAL
     unit: MIO_EUR
     geo: IE
-    time: '2024'
-  - freq: A
-    spscheme: TOTAL
-    spdep: CASH
-    spdepm: TOTAL
-    unit: MIO_EUR
-    geo: ES
-    time: '2022'
-  - freq: A
-    spscheme: TOTAL
-    spdep: CASH
-    spdepm: TOTAL
-    unit: MIO_EUR
-    geo: ES
-    time: '2023'
-  - freq: A
-    spscheme: TOTAL
-    spdep: CASH
-    spdepm: TOTAL
-    unit: MIO_EUR
-    geo: ES
-    time: '2024'
-  - freq: A
-    spscheme: TOTAL
-    spdep: CASH
-    spdepm: TOTAL
-    unit: MIO_EUR
-    geo: FR
-    time: '2022'
-  - freq: A
-    spscheme: TOTAL
-    spdep: CASH
-    spdepm: TOTAL
-    unit: MIO_EUR
-    geo: FR
-    time: '2023'
-  - freq: A
-    spscheme: TOTAL
-    spdep: CASH
-    spdepm: TOTAL
-    unit: MIO_EUR
-    geo: FR
     time: '2024'
   - freq: A
     spscheme: TOTAL
@@ -368,7 +338,7 @@ record_sets:
   - value_id: cash_p_old_pen_be
     label: Belgium periodic cash benefits - old age pension
     ordinal: 1
-    row_number: 20
+    row_number: 14
     expected_row_header_column: C
     expected_row_header: CASH_P_OLD_PEN
     guard_cells:
@@ -465,42 +435,10 @@ record_sets:
     value: '2022'
     label: Eurostat time
   rows:
-  - value_id: cash_es
-    label: Spain cash benefits
-    ordinal: 0
-    row_number: 8
-    expected_row_header_column: C
-    expected_row_header: CASH
-    guard_cells:
-    - column: A
-      expected_value: A
-      label: Eurostat freq dimension
-    - column: B
-      expected_value: TOTAL
-      label: Eurostat spscheme dimension
-    - column: D
-      expected_value: TOTAL
-      label: Eurostat spdepm dimension
-    - column: E
-      expected_value: MIO_EUR
-      label: Eurostat unit dimension
-    - column: F
-      expected_value: ES
-      label: Eurostat geo dimension
-    - column: G
-      expected_value: '2022'
-      label: Eurostat time dimension
-    filters:
-      spdep: CASH
-    constraints:
-    - variable: spdep
-      operator: ==
-      value: CASH
-      label: ESSPROS expenditure type
   - value_id: cash_p_old_pen_es
     label: Spain periodic cash benefits - old age pension
-    ordinal: 1
-    row_number: 26
+    ordinal: 0
+    row_number: 20
     expected_row_header_column: C
     expected_row_header: CASH_P_OLD_PEN
     guard_cells:
@@ -597,42 +535,10 @@ record_sets:
     value: '2022'
     label: Eurostat time
   rows:
-  - value_id: cash_fr
-    label: France cash benefits
-    ordinal: 0
-    row_number: 11
-    expected_row_header_column: C
-    expected_row_header: CASH
-    guard_cells:
-    - column: A
-      expected_value: A
-      label: Eurostat freq dimension
-    - column: B
-      expected_value: TOTAL
-      label: Eurostat spscheme dimension
-    - column: D
-      expected_value: TOTAL
-      label: Eurostat spdepm dimension
-    - column: E
-      expected_value: MIO_EUR
-      label: Eurostat unit dimension
-    - column: F
-      expected_value: FR
-      label: Eurostat geo dimension
-    - column: G
-      expected_value: '2022'
-      label: Eurostat time dimension
-    filters:
-      spdep: CASH
-    constraints:
-    - variable: spdep
-      operator: ==
-      value: CASH
-      label: ESSPROS expenditure type
   - value_id: cash_p_old_pen_fr
     label: France periodic cash benefits - old age pension
-    ordinal: 1
-    row_number: 29
+    ordinal: 0
+    row_number: 23
     expected_row_header_column: C
     expected_row_header: CASH_P_OLD_PEN
     guard_cells:
@@ -764,7 +670,7 @@ record_sets:
   - value_id: cash_p_old_pen_ie
     label: Ireland periodic cash benefits - old age pension
     ordinal: 1
-    row_number: 23
+    row_number: 17
     expected_row_header_column: C
     expected_row_header: CASH_P_OLD_PEN
     guard_cells:
@@ -864,7 +770,7 @@ record_sets:
   - value_id: cash_lt
     label: Lithuania cash benefits
     ordinal: 0
-    row_number: 14
+    row_number: 8
     expected_row_header_column: C
     expected_row_header: CASH
     guard_cells:
@@ -896,7 +802,7 @@ record_sets:
   - value_id: cash_p_old_pen_lt
     label: Lithuania periodic cash benefits - old age pension
     ordinal: 1
-    row_number: 32
+    row_number: 26
     expected_row_header_column: C
     expected_row_header: CASH_P_OLD_PEN
     guard_cells:
@@ -996,7 +902,7 @@ record_sets:
   - value_id: cash_nl
     label: Netherlands cash benefits
     ordinal: 0
-    row_number: 17
+    row_number: 11
     expected_row_header_column: C
     expected_row_header: CASH
     guard_cells:
@@ -1028,7 +934,7 @@ record_sets:
   - value_id: cash_p_old_pen_nl
     label: Netherlands periodic cash benefits - old age pension
     ordinal: 1
-    row_number: 35
+    row_number: 29
     expected_row_header_column: C
     expected_row_header: CASH_P_OLD_PEN
     guard_cells:
@@ -1160,7 +1066,7 @@ record_sets:
   - value_id: cash_p_old_pen_be
     label: Belgium periodic cash benefits - old age pension
     ordinal: 1
-    row_number: 21
+    row_number: 15
     expected_row_header_column: C
     expected_row_header: CASH_P_OLD_PEN
     guard_cells:
@@ -1257,42 +1163,10 @@ record_sets:
     value: '2023'
     label: Eurostat time
   rows:
-  - value_id: cash_es
-    label: Spain cash benefits
-    ordinal: 0
-    row_number: 9
-    expected_row_header_column: C
-    expected_row_header: CASH
-    guard_cells:
-    - column: A
-      expected_value: A
-      label: Eurostat freq dimension
-    - column: B
-      expected_value: TOTAL
-      label: Eurostat spscheme dimension
-    - column: D
-      expected_value: TOTAL
-      label: Eurostat spdepm dimension
-    - column: E
-      expected_value: MIO_EUR
-      label: Eurostat unit dimension
-    - column: F
-      expected_value: ES
-      label: Eurostat geo dimension
-    - column: G
-      expected_value: '2023'
-      label: Eurostat time dimension
-    filters:
-      spdep: CASH
-    constraints:
-    - variable: spdep
-      operator: ==
-      value: CASH
-      label: ESSPROS expenditure type
   - value_id: cash_p_old_pen_es
     label: Spain periodic cash benefits - old age pension
-    ordinal: 1
-    row_number: 27
+    ordinal: 0
+    row_number: 21
     expected_row_header_column: C
     expected_row_header: CASH_P_OLD_PEN
     guard_cells:
@@ -1389,42 +1263,10 @@ record_sets:
     value: '2023'
     label: Eurostat time
   rows:
-  - value_id: cash_fr
-    label: France cash benefits
-    ordinal: 0
-    row_number: 12
-    expected_row_header_column: C
-    expected_row_header: CASH
-    guard_cells:
-    - column: A
-      expected_value: A
-      label: Eurostat freq dimension
-    - column: B
-      expected_value: TOTAL
-      label: Eurostat spscheme dimension
-    - column: D
-      expected_value: TOTAL
-      label: Eurostat spdepm dimension
-    - column: E
-      expected_value: MIO_EUR
-      label: Eurostat unit dimension
-    - column: F
-      expected_value: FR
-      label: Eurostat geo dimension
-    - column: G
-      expected_value: '2023'
-      label: Eurostat time dimension
-    filters:
-      spdep: CASH
-    constraints:
-    - variable: spdep
-      operator: ==
-      value: CASH
-      label: ESSPROS expenditure type
   - value_id: cash_p_old_pen_fr
     label: France periodic cash benefits - old age pension
-    ordinal: 1
-    row_number: 30
+    ordinal: 0
+    row_number: 24
     expected_row_header_column: C
     expected_row_header: CASH_P_OLD_PEN
     guard_cells:
@@ -1556,7 +1398,7 @@ record_sets:
   - value_id: cash_p_old_pen_ie
     label: Ireland periodic cash benefits - old age pension
     ordinal: 1
-    row_number: 24
+    row_number: 18
     expected_row_header_column: C
     expected_row_header: CASH_P_OLD_PEN
     guard_cells:
@@ -1656,7 +1498,7 @@ record_sets:
   - value_id: cash_lt
     label: Lithuania cash benefits
     ordinal: 0
-    row_number: 15
+    row_number: 9
     expected_row_header_column: C
     expected_row_header: CASH
     guard_cells:
@@ -1688,7 +1530,7 @@ record_sets:
   - value_id: cash_p_old_pen_lt
     label: Lithuania periodic cash benefits - old age pension
     ordinal: 1
-    row_number: 33
+    row_number: 27
     expected_row_header_column: C
     expected_row_header: CASH_P_OLD_PEN
     guard_cells:
@@ -1788,7 +1630,7 @@ record_sets:
   - value_id: cash_nl
     label: Netherlands cash benefits
     ordinal: 0
-    row_number: 18
+    row_number: 12
     expected_row_header_column: C
     expected_row_header: CASH
     guard_cells:
@@ -1820,7 +1662,7 @@ record_sets:
   - value_id: cash_p_old_pen_nl
     label: Netherlands periodic cash benefits - old age pension
     ordinal: 1
-    row_number: 36
+    row_number: 30
     expected_row_header_column: C
     expected_row_header: CASH_P_OLD_PEN
     guard_cells:
@@ -1952,7 +1794,7 @@ record_sets:
   - value_id: cash_p_old_pen_be
     label: Belgium periodic cash benefits - old age pension
     ordinal: 1
-    row_number: 22
+    row_number: 16
     expected_row_header_column: C
     expected_row_header: CASH_P_OLD_PEN
     guard_cells:
@@ -2049,42 +1891,10 @@ record_sets:
     value: '2024'
     label: Eurostat time
   rows:
-  - value_id: cash_es
-    label: Spain cash benefits
-    ordinal: 0
-    row_number: 10
-    expected_row_header_column: C
-    expected_row_header: CASH
-    guard_cells:
-    - column: A
-      expected_value: A
-      label: Eurostat freq dimension
-    - column: B
-      expected_value: TOTAL
-      label: Eurostat spscheme dimension
-    - column: D
-      expected_value: TOTAL
-      label: Eurostat spdepm dimension
-    - column: E
-      expected_value: MIO_EUR
-      label: Eurostat unit dimension
-    - column: F
-      expected_value: ES
-      label: Eurostat geo dimension
-    - column: G
-      expected_value: '2024'
-      label: Eurostat time dimension
-    filters:
-      spdep: CASH
-    constraints:
-    - variable: spdep
-      operator: ==
-      value: CASH
-      label: ESSPROS expenditure type
   - value_id: cash_p_old_pen_es
     label: Spain periodic cash benefits - old age pension
-    ordinal: 1
-    row_number: 28
+    ordinal: 0
+    row_number: 22
     expected_row_header_column: C
     expected_row_header: CASH_P_OLD_PEN
     guard_cells:
@@ -2181,42 +1991,10 @@ record_sets:
     value: '2024'
     label: Eurostat time
   rows:
-  - value_id: cash_fr
-    label: France cash benefits
-    ordinal: 0
-    row_number: 13
-    expected_row_header_column: C
-    expected_row_header: CASH
-    guard_cells:
-    - column: A
-      expected_value: A
-      label: Eurostat freq dimension
-    - column: B
-      expected_value: TOTAL
-      label: Eurostat spscheme dimension
-    - column: D
-      expected_value: TOTAL
-      label: Eurostat spdepm dimension
-    - column: E
-      expected_value: MIO_EUR
-      label: Eurostat unit dimension
-    - column: F
-      expected_value: FR
-      label: Eurostat geo dimension
-    - column: G
-      expected_value: '2024'
-      label: Eurostat time dimension
-    filters:
-      spdep: CASH
-    constraints:
-    - variable: spdep
-      operator: ==
-      value: CASH
-      label: ESSPROS expenditure type
   - value_id: cash_p_old_pen_fr
     label: France periodic cash benefits - old age pension
-    ordinal: 1
-    row_number: 31
+    ordinal: 0
+    row_number: 25
     expected_row_header_column: C
     expected_row_header: CASH_P_OLD_PEN
     guard_cells:
@@ -2348,7 +2126,7 @@ record_sets:
   - value_id: cash_p_old_pen_ie
     label: Ireland periodic cash benefits - old age pension
     ordinal: 1
-    row_number: 25
+    row_number: 19
     expected_row_header_column: C
     expected_row_header: CASH_P_OLD_PEN
     guard_cells:
@@ -2448,7 +2226,7 @@ record_sets:
   - value_id: cash_lt
     label: Lithuania cash benefits
     ordinal: 0
-    row_number: 16
+    row_number: 10
     expected_row_header_column: C
     expected_row_header: CASH
     guard_cells:
@@ -2480,7 +2258,7 @@ record_sets:
   - value_id: cash_p_old_pen_lt
     label: Lithuania periodic cash benefits - old age pension
     ordinal: 1
-    row_number: 34
+    row_number: 28
     expected_row_header_column: C
     expected_row_header: CASH_P_OLD_PEN
     guard_cells:
@@ -2580,7 +2358,7 @@ record_sets:
   - value_id: cash_nl
     label: Netherlands cash benefits
     ordinal: 0
-    row_number: 19
+    row_number: 13
     expected_row_header_column: C
     expected_row_header: CASH
     guard_cells:
@@ -2612,7 +2390,7 @@ record_sets:
   - value_id: cash_p_old_pen_nl
     label: Netherlands periodic cash benefits - old age pension
     ordinal: 1
-    row_number: 37
+    row_number: 31
     expected_row_header_column: C
     expected_row_header: CASH_P_OLD_PEN
     guard_cells:

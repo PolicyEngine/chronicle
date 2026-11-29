@@ -12308,6 +12308,7 @@
       "D2": "D2",
       "D5": "D5",
       "D51": "D51",
+      "D51A_C1": "D51A_C1",
       "D61": "D61",
       "belgium_household_disposable_income_gross": "Disposable income, gross (B.6G)",
       "belgium_household_mixed_income_gross": "Mixed income, gross (B.3G)",
@@ -13266,6 +13267,17 @@
       "91": "Elementary trades and related occupations",
       "92": "Elementary administration and service occupations"
     },
+    "spdep": {
+      "CASH": "CASH",
+      "cash_be": "Belgium cash benefits",
+      "cash_fr": "France cash benefits",
+      "cash_ie": "Ireland cash benefits",
+      "cash_lt": "Lithuania cash benefits",
+      "cash_nl": "Netherlands cash benefits"
+    },
+    "spdepm": {
+      "TOTAL": "TOTAL"
+    },
     "spdeps": {
       "SPR": "SPR"
     },
@@ -13288,6 +13300,9 @@
       "survivors": "Survivors",
       "total": "Total social protection benefits",
       "unemployment": "Unemployment"
+    },
+    "spscheme": {
+      "TOTAL": "TOTAL"
     },
     "state": {
       "all": "All returns"
