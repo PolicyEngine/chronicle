@@ -332,73 +332,53 @@ Microsoft Excel files; complete report as PDF
 
 ---
 
-## ETL Roadmap
+## Chronicle packages
 
-### Currently Implemented
+Chronicle reads these tables as source packages under `packages/irs_soi/`,
+which parse the IRS files with checksum-locked artifacts and source-cell
+lineage. The state-grain packages are:
 
-**`etl_soi_state.py`**: Basic state-level loader for Historic Table 2
+- `soi-historic-table-2-state-broad-2022`: returns, AGI, income sources,
+  itemized deductions, tax and credits by state for tax year 2022
+- `soi-historic-table-2-state-agi-2022` and `soi-historic-table-2-state-agi-2023`:
+  returns and AGI by state and AGI band
+- `soi-historic-table-2-state-eitc-2022`: EITC claims and amounts by state and
+  number of qualifying children
+- `soi-congressional-district-2022`: facts for the 436 congressional districts
+  of the 117th Congress; the 15 columns whose state twin
+  `soi-historic-table-2-state-broad-2022` reads, under the twin's measure ids;
+  30 more columns (deductions, credits and taxes such as the standard
+  deduction, self-employment tax, the education credits and total tax
+  liability); and returns and AGI in the nine AGI classes of
+  `soi-historic-table-2-state-agi-2022` (chronicle#447). The file's United
+  States row and state total rows give a fact only where no other package has
+  a fact with the same semantic key for the tax year, no Historic Table 2
+  package reads the same IRS column, and no Publication 1304 package gives the
+  same tax-form line (chronicle#449; Historic Table 2's files hold every
+  column of the totals that stay, and Publication 1304 prints twelve of the
+  national lines, in columns that no package reads yet): the IRS guide says
+  that state totals within the congressional data may not be comparable to the
+  state totals SOI publishes elsewhere, and points to Historic Table 2 for
+  complete state totals. A jurisdiction with one district has one row in the
+  file; that row is its district (`<state>_00`)
+- `soi-congressional-district-2023`: the same columns and nine AGI classes
+  for tax year 2023 (chronicle#449). Its districts are those of the 118th
+  Congress, as the TY2023 documentation guide says, so the package is its own
+  series: `5001800US` GEOIDs, `118th_congress` vintage and its own
+  `record_set_spec_id`s. The TY2023 state AGI package splits the top class
+  into $500,000 under $1,000,000 and $1,000,000 or more; the district file's
+  top class is the two together. The file's EITC total column (`A59660`)
+  adds the three-or-more-children amount in dollars to the other amounts in
+  thousands, so the package leaves it out until the IRS corrects the file and
+  reads the four EITC amounts by number of children as published
+  (`tests/test_chronicle_soi_geography_2023.py`).
+- `soi-county-2022`: county totals
 
-Variables loaded:
-- `tax_unit_count` (number of returns)
-- `adjusted_gross_income` (total AGI)
-- `income_tax_liability` (total tax)
-
-States covered: Top 5 by population (CA, TX, FL, NY, PA)
-
-Years: 2020-2021
-
-### Phase 1: Expand State Coverage (Priority: High)
-
-Extend to all 50 states + DC:
-- Download and parse CSV files from Historic Table 2
-- Add state FIPS mapping for all jurisdictions
-- Implement automated download from IRS
-
-### Phase 2: Add AGI Bracket Stratification (Priority: High)
-
-Create state x AGI bracket strata:
-- Parse bracket columns from Historic Table 2 CSV
-- Create hierarchical strata (national -> state -> bracket)
-- Enable calibration to income distribution by state
-
-### Phase 3: Income by Source (Priority: Medium)
-
-Add income component breakdowns:
-- Wages and salaries
-- Interest income
-- Dividend income
-- Capital gains (from AGI Percentile tables)
-- Business income
-- Partnership/S-Corp income
-
-Source: AGI Percentile Data by State (Table 2)
-
-### Phase 4: Credits and Deductions (Priority: Medium)
-
-Add refundable credit targets:
-- EITC by state (from EITC statistics)
-- Child Tax Credit by state
-- Additional Child Tax Credit by state
-
-Add deduction targets:
-- Itemized vs. standard deduction counts
-- Itemized deduction amounts by type
-
-Source: State Data FY tables, Publication 1304
-
-### Phase 5: Sub-State Geography (Priority: Low)
-
-Add ZIP code and county level data:
-- County-level income totals
-- ZIP code aggregates for metro areas
-- Migration flow data
-
-### Phase 6: Time Series (Priority: Low)
-
-Backfill historical data:
-- Extend to 1996-present
-- Handle format changes across years
-- Track methodology changes
+The legacy `db/etl_soi_state.py`, `db/etl_soi_credits.py`,
+`db/etl_soi_deductions.py` and `db/etl_soi_income_sources.py` loaders were
+retired because they wrote invented values under IRS source URLs. See
+[US legacy ETL cleanup](../us-legacy-etl-cleanup.md) for the evidence and for
+where each of their series is now published.
 
 ---
 
@@ -451,3 +431,4 @@ Cross-check against:
 ## Changelog
 
 - 2024-12-22: Initial documentation created
+- 2026-10-12: Replaced the ETL roadmap with the Chronicle package list; the legacy state SOI loaders were retired

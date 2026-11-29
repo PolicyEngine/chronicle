@@ -1,6 +1,36 @@
 schema_version: ledger.source_package.v1
 package_id: soi-table-1-4
-label: IRS SOI Publication 1304 Table 1.4 total wages
+label: IRS SOI Publication 1304 Table 1.4 income items by AGI class
+dimension_labels:
+  'agi_lower_usd': 'Adjusted gross income band lower bound'
+  'agi_upper_usd': 'Adjusted gross income band upper bound'
+  'filing_status': 'Filing status'
+  'income_range': 'Income range'
+  'us:statutes/26/62#adjusted_gross_income': 'Adjusted gross income'
+dimension_value_labels:
+  'filing_status':
+    'all': 'All filing statuses'
+  'income_range':
+    '100k_to_200k': '$100,000 under $200,000'
+    '10k_to_15k': '$10,000 under $15,000'
+    '10m_plus': '$10,000,000 or more'
+    '15k_to_20k': '$15,000 under $20,000'
+    '1_5m_to_2m': '$1,500,000 under $2,000,000'
+    '1_to_5k': '$1 under $5,000'
+    '1m_to_1_5m': '$1,000,000 under $1,500,000'
+    '200k_to_500k': '$200,000 under $500,000'
+    '20k_to_25k': '$20,000 under $25,000'
+    '25k_to_30k': '$25,000 under $30,000'
+    '2m_to_5m': '$2,000,000 under $5,000,000'
+    '30k_to_40k': '$30,000 under $40,000'
+    '40k_to_50k': '$40,000 under $50,000'
+    '500k_to_1m': '$500,000 under $1,000,000'
+    '50k_to_75k': '$50,000 under $75,000'
+    '5k_to_10k': '$5,000 under $10,000'
+    '5m_to_10m': '$5,000,000 under $10,000,000'
+    '75k_to_100k': '$75,000 under $100,000'
+    'all': 'All income ranges'
+    'under_1': 'No adjusted gross income'
 artifact:
   source_name: irs_soi
   source_table: Publication 1304 Table 1.4
@@ -852,4 +882,147 @@ record_sets:
           line is the national calibration source for that concept
           (PolicyEngine/populace#451 item 2).
         legal_vintage: tax_year_{year}
+        value_scale: 1000
+      # Table 1.4 publishes separate partnership and S corporation legs from
+      # TY2021 onward. TY2020 combines them, so these measures are deliberately
+      # scoped away from 2020 rather than duplicating the combined values.
+      - measure_id: partnership_net_income_returns
+        label: Returns with partnership net income
+        ordinal: 29
+        years: [2021, 2022, 2023]
+        column: BP
+        column_by_year:
+          2021: BD
+          2022: BP
+          2023: BP
+        expected_column_header_row: 8
+        expected_column_header_by_year:
+          2021: 55
+          2022: 67
+          2023: 67
+        concept: irs_soi.returns_with_partnership_net_income
+        unit: count
+        aggregation: sum
+      - measure_id: partnership_net_income_amount
+        label: Partnership net income
+        ordinal: 30
+        years: [2021, 2022, 2023]
+        column: BQ
+        column_by_year:
+          2021: BE
+          2022: BQ
+          2023: BQ
+        expected_column_header_row: 8
+        expected_column_header_by_year:
+          2021: 56
+          2022: 68
+          2023: 68
+        concept: irs_soi.partnership_net_income
+        unit: usd
+        aggregation: sum
+        value_scale: 1000
+      - measure_id: partnership_net_loss_returns
+        label: Returns with partnership net loss
+        ordinal: 31
+        years: [2021, 2022, 2023]
+        column: BR
+        column_by_year:
+          2021: BF
+          2022: BR
+          2023: BR
+        expected_column_header_row: 8
+        expected_column_header_by_year:
+          2021: 57
+          2022: 69
+          2023: 69
+        concept: irs_soi.returns_with_partnership_net_loss
+        unit: count
+        aggregation: sum
+      - measure_id: partnership_net_loss_amount
+        label: Partnership net loss (positive magnitude)
+        ordinal: 32
+        years: [2021, 2022, 2023]
+        column: BS
+        column_by_year:
+          2021: BG
+          2022: BS
+          2023: BS
+        expected_column_header_row: 8
+        expected_column_header_by_year:
+          2021: 58
+          2022: 70
+          2023: 70
+        concept: irs_soi.partnership_net_loss
+        unit: usd
+        aggregation: sum
+        value_scale: 1000
+      - measure_id: s_corporation_net_income_returns
+        label: Returns with S corporation net income
+        ordinal: 33
+        years: [2021, 2022, 2023]
+        column: BT
+        column_by_year:
+          2021: BH
+          2022: BT
+          2023: BT
+        expected_column_header_row: 8
+        expected_column_header_by_year:
+          2021: 59
+          2022: 71
+          2023: 71
+        concept: irs_soi.returns_with_s_corporation_net_income
+        unit: count
+        aggregation: sum
+      - measure_id: s_corporation_net_income_amount
+        label: S corporation net income
+        ordinal: 34
+        years: [2021, 2022, 2023]
+        column: BU
+        column_by_year:
+          2021: BI
+          2022: BU
+          2023: BU
+        expected_column_header_row: 8
+        expected_column_header_by_year:
+          2021: 60
+          2022: 72
+          2023: 72
+        concept: irs_soi.s_corporation_net_income
+        unit: usd
+        aggregation: sum
+        value_scale: 1000
+      - measure_id: s_corporation_net_loss_returns
+        label: Returns with S corporation net loss
+        ordinal: 35
+        years: [2021, 2022, 2023]
+        column: BV
+        column_by_year:
+          2021: BJ
+          2022: BV
+          2023: BV
+        expected_column_header_row: 8
+        expected_column_header_by_year:
+          2021: 61
+          2022: 73
+          2023: 73
+        concept: irs_soi.returns_with_s_corporation_net_loss
+        unit: count
+        aggregation: sum
+      - measure_id: s_corporation_net_loss_amount
+        label: S corporation net loss (positive magnitude)
+        ordinal: 36
+        years: [2021, 2022, 2023]
+        column: BW
+        column_by_year:
+          2021: BK
+          2022: BW
+          2023: BW
+        expected_column_header_row: 8
+        expected_column_header_by_year:
+          2021: 62
+          2022: 74
+          2023: 74
+        concept: irs_soi.s_corporation_net_loss
+        unit: usd
+        aggregation: sum
         value_scale: 1000

@@ -23,7 +23,7 @@ files:
       published by Opgroeien (the Flemish government agency administering the
       Groeipakket) on its statistics page. These are not resident BE2 counts. Each
       component carries its own published reference basis (end 2025, December 2025,
-      or school year 2025-2026). The basisbedrag child count is published only as
-      "more than 1.6 million" (a rounded lower bound), so it is omitted from the child
-      record set and recorded as a gap; the exact basisbedrag family count (930,010)
-      is published and retained.
+      or school year 2025-2026). The summary page gives a rounded lower bound for
+      the basisbedrag child count and an exact family count (930,010). Only the
+      family count is retained here. The December dashboard child count is in
+      opgroeien-groeipakket-basic-caseload-2025-12.

@@ -45,7 +45,7 @@ record_sets:
   - variable: publication_status
     operator: ==
     value: provisional
-    label: Iriscare publication status
+    label: Publication status
   rows:
   - value_id: entitled_children
     label: Children entitled to child benefit

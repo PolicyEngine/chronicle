@@ -18,10 +18,13 @@ from xml.etree import ElementTree
 from zipfile import ZipFile
 
 import openpyxl
+from openpyxl.cell.cell import MergedCell
 import xlrd
 
+from chronicle.epoch import EMIT_EPOCH, HASH_DOMAINS, Epoch, hash_domain
+
 Scalar = str | int | float | bool | None
-SOURCE_CELL_KEY_PREFIX = "ledger.source_cell.v1"
+SOURCE_CELL_KEY_PREFIX = hash_domain("source_cell")
 
 
 @dataclass(frozen=True)
@@ -99,7 +102,11 @@ class SourceCellReport:
         }
 
 
-def build_source_cell_key(cell: SourceCell) -> str:
+def build_source_cell_key(
+    cell: SourceCell,
+    *,
+    epoch: Epoch = EMIT_EPOCH,
+) -> str:
     """Build a stable key from artifact hash and sheet coordinates."""
     payload = {
         "artifact_sha256": cell.artifact.sha256,
@@ -109,7 +116,7 @@ def build_source_cell_key(cell: SourceCell) -> str:
     }
     raw = json.dumps(payload, sort_keys=True, separators=(",", ":"))
     digest = hashlib.sha256(raw.encode("utf-8")).hexdigest()[:24]
-    return f"{SOURCE_CELL_KEY_PREFIX}:{digest}"
+    return f"{hash_domain('source_cell', epoch)}:{digest}"
 
 
 def source_cells_from_xls(
@@ -145,6 +152,8 @@ def source_cells_from_xlsx(
     artifact: SourceArtifactMetadata,
     *,
     sheets: Sequence[str] = (),
+    read_only: bool = False,
+    coerce_numeric_text: bool = False,
 ) -> list[SourceCell]:
     """Parse all used-range cells from an XLSX workbook.
 
@@ -152,7 +161,23 @@ def source_cells_from_xlsx(
     publisher workbooks carry sheets a package never selects from, and parsing
     them costs a cell record each on every build; naming the sheets a package
     reads keeps that cost proportionate. The default parses everything.
+
+    ``read_only`` streams only the named sheets (openpyxl's read-only mode)
+    instead of loading the whole workbook twice. It emits the same cells, and
+    exists for publisher workbooks too large to load whole on every build, such
+    as DESNZ's 50 MB small-area workbooks of which a package reads two sheets.
+
+    ``coerce_numeric_text`` reads a text cell that holds only a number, such as
+    the "977" that ONS's capital stocks tables store as text, as that number, as
+    the ODS parser's numeric-text mode does. Any other text stays text.
     """
+    if read_only:
+        return _source_cells_from_xlsx_read_only(
+            content,
+            artifact,
+            sheets=sheets,
+            coerce_numeric_text=coerce_numeric_text,
+        )
     value_workbook = openpyxl.load_workbook(BytesIO(content), data_only=True)
     formula_workbook = openpyxl.load_workbook(BytesIO(content), data_only=False)
     if sheets:
@@ -166,14 +191,17 @@ def source_cells_from_xlsx(
         if sheets and sheet.title not in sheets:
             continue
         formula_sheet = formula_workbook[sheet.title]
-        for row_index in range(1, sheet.max_row + 1):
-            for column_index in range(1, sheet.max_column + 1):
+        max_row, max_column = _xlsx_used_range_bounds(sheet)
+        for row_index in range(1, max_row + 1):
+            for column_index in range(1, max_column + 1):
                 cell = sheet.cell(row=row_index, column=column_index)
                 formula_cell = formula_sheet.cell(
                     row=row_index,
                     column=column_index,
                 )
                 raw_value = _xlsx_cell_raw_value(cell.value)
+                if coerce_numeric_text and isinstance(raw_value, str):
+                    raw_value = _coerce_numeric_text(raw_value)
                 formula = (
                     str(formula_cell.value) if formula_cell.data_type == "f" else None
                 )
@@ -193,9 +221,128 @@ def source_cells_from_xlsx(
     return cells
 
 
+# The last column (XFD) and row an .xlsx worksheet can address.
+_XLSX_MAX_COLUMN = 16_384
+_XLSX_MAX_ROW = 1_048_576
+
+
+def _xlsx_used_range_bounds(sheet: Any) -> tuple[int, int]:
+    """Return the (max_row, max_column) of a worksheet's used range.
+
+    This is openpyxl's ``(sheet.max_row, sheet.max_column)`` unless the sheet
+    has a merged range that runs to the worksheet edge. openpyxl fills every
+    position of a merged range with a ``MergedCell`` placeholder, so one
+    footnote row merged across the whole sheet width (``A179:XFD179`` in the
+    IRS's TY2023 ``23in54us.xlsx``) stretches ``max_column`` to 16,384 and the
+    used range to about 70 million empty cells. Such an edge-to-edge range is
+    sheet-width formatting, not table extent: its placeholders do not widen
+    the bounds, while its anchor cell and every other cell still do. Sheets
+    without one keep openpyxl's bounds exactly.
+    """
+    edge_ranges = [
+        cell_range
+        for cell_range in sheet.merged_cells.ranges
+        if cell_range.max_col >= _XLSX_MAX_COLUMN or cell_range.max_row >= _XLSX_MAX_ROW
+    ]
+    if not edge_ranges:
+        return sheet.max_row, sheet.max_column
+
+    def edge_placeholder(row_index: int, column_index: int, cell: Any) -> bool:
+        return isinstance(cell, MergedCell) and any(
+            cell_range.min_row <= row_index <= cell_range.max_row
+            and cell_range.min_col <= column_index <= cell_range.max_col
+            for cell_range in edge_ranges
+        )
+
+    max_row = max_column = 1
+    for (row_index, column_index), cell in sheet._cells.items():
+        if edge_placeholder(row_index, column_index, cell):
+            continue
+        max_row = max(max_row, row_index)
+        max_column = max(max_column, column_index)
+    return max_row, max_column
+
+
+def _source_cells_from_xlsx_read_only(
+    content: bytes,
+    artifact: SourceArtifactMetadata,
+    *,
+    sheets: Sequence[str],
+    coerce_numeric_text: bool = False,
+) -> list[SourceCell]:
+    """Stream the named worksheets' used ranges, as the full parse would emit them."""
+    if not sheets:
+        raise ValueError("A read-only XLSX parse must name the sheets it reads.")
+    value_workbook = openpyxl.load_workbook(
+        BytesIO(content), data_only=True, read_only=True
+    )
+    formula_workbook = openpyxl.load_workbook(
+        BytesIO(content), data_only=False, read_only=True
+    )
+    try:
+        missing = [name for name in sheets if name not in value_workbook.sheetnames]
+        if missing:
+            raise ValueError(
+                f"Artifact declares sheets that the workbook does not carry: {missing}"
+            )
+        cells: list[SourceCell] = []
+        for title in value_workbook.sheetnames:
+            if title not in sheets:
+                continue
+            value_sheet = value_workbook[title]
+            formula_sheet = formula_workbook[title]
+            # A worksheet's <dimension> element is its writer's claim about the
+            # used range, and a writer can understate it. The full parse measures
+            # the cells themselves, so the streamed parse re-measures too rather
+            # than truncate silently: one extra pass over the sheet.
+            value_sheet.reset_dimensions()
+            formula_sheet.reset_dimensions()
+            value_sheet.calculate_dimension(force=True)
+            max_row, max_column = value_sheet.max_row, value_sheet.max_column
+            value_rows = value_sheet.iter_rows(
+                min_row=1, max_row=max_row, min_col=1, max_col=max_column
+            )
+            formula_rows = formula_sheet.iter_rows(
+                min_row=1, max_row=max_row, min_col=1, max_col=max_column
+            )
+            for row_index, (value_row, formula_row) in enumerate(
+                zip(value_rows, formula_rows, strict=True), start=1
+            ):
+                for column_index, (cell, formula_cell) in enumerate(
+                    zip(value_row, formula_row, strict=True), start=1
+                ):
+                    raw_value = _xlsx_cell_raw_value(cell.value)
+                    if coerce_numeric_text and isinstance(raw_value, str):
+                        raw_value = _coerce_numeric_text(raw_value)
+                    formula = (
+                        str(formula_cell.value)
+                        if getattr(formula_cell, "data_type", None) == "f"
+                        else None
+                    )
+                    cells.append(
+                        SourceCell(
+                            artifact=artifact,
+                            sheet_name=title,
+                            row_number=row_index,
+                            column_number=column_index,
+                            address=f"{_excel_column_name(column_index)}{row_index}",
+                            cell_type=_xlsx_cell_type(raw_value),
+                            raw_value=raw_value,
+                            display_value=None if raw_value is None else str(raw_value),
+                            formula=formula,
+                        )
+                    )
+        return cells
+    finally:
+        value_workbook.close()
+        formula_workbook.close()
+
+
 def source_cells_from_ods(
     content: bytes,
     artifact: SourceArtifactMetadata,
+    *,
+    coerce_numeric_text: bool = False,
 ) -> list[SourceCell]:
     """Parse all used-range cells from an ODS workbook."""
     with ZipFile(BytesIO(content)) as archive:
@@ -208,7 +355,7 @@ def source_cells_from_ods(
     cells: list[SourceCell] = []
     for table in spreadsheet.findall("table:table", _ODS_NAMESPACES):
         sheet_name = table.attrib.get(_ods_attr("table", "name"), "Sheet")
-        rows = _ods_rows(table)
+        rows = _ods_rows(table, coerce_numeric_text=coerce_numeric_text)
         max_column = max((len(row) for row in rows), default=0)
         for row_index, row in enumerate(rows, start=1):
             for column_index in range(1, max_column + 1):
@@ -437,6 +584,30 @@ def validate_source_cells(cells: list[SourceCell]) -> SourceCellReport:
                     cell_index=index,
                 )
             )
+        if cell.source_row_key is not None:
+            source_row_pair = HASH_DOMAINS["source_row"]
+            if not isinstance(cell.source_row_key, str):
+                message = (
+                    f"Unsupported source-row key {cell.source_row_key!r}; accepted "
+                    f"prefixes are {source_row_pair.ledger!r} and "
+                    f"{source_row_pair.chronicle!r}"
+                )
+            else:
+                try:
+                    source_row_pair.infer_key_epoch(cell.source_row_key)
+                except ValueError as error:
+                    message = str(error)
+                else:
+                    message = None
+            if message is not None:
+                errors.append(
+                    SourceCellIssue(
+                        code="malformed_source_row_key",
+                        message=message,
+                        source_cell_key=key,
+                        cell_index=index,
+                    )
+                )
 
     for key, indices in key_indices.items():
         if len(indices) > 1:
@@ -580,10 +751,20 @@ def _ods_attr(namespace: str, name: str) -> str:
     return f"{{{_ODS_NAMESPACES[namespace]}}}{name}"
 
 
-def _ods_rows(table: ElementTree.Element) -> list[list[Scalar]]:
+_NUMERIC_TEXT_RE = re.compile(r"-?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?")
+
+
+def _ods_rows(
+    table: ElementTree.Element,
+    *,
+    coerce_numeric_text: bool = False,
+) -> list[list[Scalar]]:
     rows: list[list[Scalar]] = []
     for row in table.findall("table:table-row", _ODS_NAMESPACES):
-        row_values = _ods_row_values(row)
+        row_values = _ods_row_values(
+            row,
+            coerce_numeric_text=coerce_numeric_text,
+        )
         row_repeat = int(row.attrib.get(_ods_attr("table", "number-rows-repeated"), 1))
         if not any(value is not None for value in row_values):
             row_repeat = min(row_repeat, 1)
@@ -594,10 +775,16 @@ def _ods_rows(table: ElementTree.Element) -> list[list[Scalar]]:
     return rows
 
 
-def _ods_row_values(row: ElementTree.Element) -> list[Scalar]:
+def _ods_row_values(
+    row: ElementTree.Element,
+    *,
+    coerce_numeric_text: bool = False,
+) -> list[Scalar]:
     values: list[Scalar] = []
     for cell in row.findall("table:table-cell", _ODS_NAMESPACES):
         raw_value = _ods_cell_raw_value(cell)
+        if coerce_numeric_text and isinstance(raw_value, str):
+            raw_value = _coerce_numeric_text(raw_value)
         column_repeat = int(
             cell.attrib.get(_ods_attr("table", "number-columns-repeated"), 1)
         )
@@ -608,6 +795,16 @@ def _ods_row_values(row: ElementTree.Element) -> list[Scalar]:
     while values and values[-1] is None:
         values.pop()
     return values
+
+
+def _coerce_numeric_text(value: str) -> int | float | str:
+    stripped = value.strip()
+    if _NUMERIC_TEXT_RE.fullmatch(stripped) is None:
+        return value
+    normalized = stripped.replace(",", "")
+    if "." in normalized:
+        return float(normalized)
+    return int(normalized)
 
 
 def _ods_cell_raw_value(cell: ElementTree.Element) -> Scalar:
@@ -958,7 +1155,7 @@ def _delimited_scalar(value: str) -> Scalar:
         return None
     if "_" in stripped:
         return stripped
-    numeric = stripped.replace("$", "").replace(",", "")
+    numeric = stripped.replace("$", "").replace("£", "").replace(",", "")
     if numeric.lstrip("-").isdigit():
         return int(numeric)
     try:

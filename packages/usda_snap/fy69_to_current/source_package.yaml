@@ -1,14 +1,17 @@
 schema_version: ledger.source_package.v1
 package_id: usda-snap-fy69-to-current
 label: USDA FNS SNAP FY69 to current archive FY24 national and state summary
+dimension_labels:
+  'usda_snap.state_or_territory': 'State or territory'
+  'usda_snap.summary_scope': 'SNAP summary scope'
 artifact:
   source_name: usda_snap
   source_table: SNAP Monthly State Participation and Benefit Summary FY69 to current
   resource_package: db
   resource_directory: data/usda_snap/fy69_to_current
   manifest: manifest.yaml
-  vintage: fiscal_year_2024
-  extracted_at: '2026-05-11'
+  vintage: fiscal_year_2024_revised_2026_11_13
+  extracted_at: '2026-11-26'
   extraction_method: ZIP archive XLSX member whole-workbook used-range cell parse
   parser: zip_xlsx_used_range
   archive_member: FY24.xlsx

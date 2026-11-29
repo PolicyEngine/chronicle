@@ -1,6 +1,15 @@
 schema_version: ledger.source_package.v1
 package_id: eurostat-ilc-li02
 label: Eurostat ilc_li02 at-risk-of-poverty rate for Belgium, Germany, and France
+dimension_labels:
+  'age': 'Age'
+  'freq': 'Time frequency'
+  'geo': 'Geopolitical entity (reporting)'
+  'rskpovth': 'Risk of poverty threshold'
+  'sex': 'Sex'
+  'statinfo': 'Statistical information'
+  'time': 'Time'
+  'unit': 'Unit of measure'
 artifact:
   source_name: eurostat
   source_table: Eurostat ilc_li02 At-risk-of-poverty rate by poverty threshold, age and sex - EU-SILC and ECHP surveys for Belgium, Germany, and France
@@ -22,7 +31,7 @@ artifact:
     - {freq: A, statinfo: MED_EI, unit: PC, rskpovth: B_60, sex: T, age: TOTAL, geo: BE, time: "2024"}
     - {freq: A, statinfo: MED_EI, unit: PC, rskpovth: B_60, sex: T, age: TOTAL, geo: DE, time: "2024"}
     - {freq: A, statinfo: MED_EI, unit: PC, rskpovth: B_60, sex: T, age: TOTAL, geo: FR, time: "2024"}
-# EVALUATION-ONLY by class: Ledger ingests everything; the Populace gate decides use.
+# EVALUATION-ONLY by class: Ledger ingests everything; the Microcosm gate decides use.
 record_sets:
   - record_set_id: eurostat.ilc_li02.cy2024.at_risk_of_poverty_rate.country
     provenance_class: survey_aggregate

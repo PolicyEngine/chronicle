@@ -69,6 +69,10 @@ record_sets:
       row: 3
       expected_value: 2025-01
       label: Reference month
+    - column: C
+      row: 3
+      expected_value: regular_payment_snapshot
+      label: Statistical population
   - value_id: female
     label: Women receiving GRAPA in the regular-payment population
     ordinal: 2
@@ -88,6 +92,10 @@ record_sets:
       row: 4
       expected_value: 2025-01
       label: Reference month
+    - column: C
+      row: 4
+      expected_value: regular_payment_snapshot
+      label: Statistical population
   measures:
   - measure_id: beneficiaries
     label: GRAPA beneficiaries in the regular-payment population
