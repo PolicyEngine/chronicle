@@ -7,7 +7,7 @@ class of Chronicle data belongs.
 
 ## Decision Summary
 
-Chronicle uses three storage layers with different jobs.
+Chronicle stores data in two R2 buckets and one relational build artifact.
 
 The raw archive is the immutable source-byte store. It holds exact publisher
 artifacts as fetched: workbooks, CSVs, PDFs, ZIPs, HTML snapshots, and similar
@@ -17,7 +17,7 @@ content-addressed by checksum and should never be overwritten in place.
 The derived archive is the reproducible artifact store. It holds build outputs
 that Chronicle can regenerate from raw bytes, package specs, parser code, and build
 configuration. Examples include parsed-cell or parsed-row Parquet/JSONL files,
-source record outputs, `chronicle.db`, mirror JSONL exports, QA reports, Data
+source record outputs, `chronicle.db`, per-table JSONL exports, QA reports, Data
 Package metadata, and RO-Crate metadata.
 
 Both bucket names are configuration, not constants. The raw archive is
@@ -27,29 +27,35 @@ Both bucket names are configuration, not constants. The raw archive is
 those defaults move to `chronicle-raw` and `chronicle-derived` and why the
 ledger-era buckets are preserved read-only rather than retired.
 
-Supabase/Postgres is the queryable relational registry for accepted Chronicle
-builds. It stores rows that applications, agents, and downstream systems need
-to search and join: source artifacts, source rows/cells, source records,
-aggregate facts, aggregate constraints, concept alignments, lineage edges, build
-metadata, validation status, and object-location pointers. Supabase is not the
-source of raw bytes and should not be hand-edited as the ingestion authority.
+`chronicle.db` is the queryable relational artifact for a build. It holds the rows
+that applications, agents, and downstream systems search and join: source
+artifacts, source rows/cells, source records, aggregate facts, aggregate
+constraints, concept alignments, lineage edges, build metadata, and raw objects'
+R2 locations. `build-suite` writes it, `publish-derived` can store it in
+the derived archive, and `export-db-tables` writes its tables to JSONL for loading
+into other stores.
 
 The deterministic local build remains the authority for source-backed facts.
-Hosted tables mirror accepted build outputs and provide a shared query surface.
+There is no hosted relational mirror. chronicle#351 retired the Supabase mirror
+because its default schema did not exist in the configured project and nothing
+read the copy it once loaded, both checked on 2026-10-12; see
+`docs/supabase-mirror-retirement.md`.
 
 ## Ownership Matrix
 
-| Data class | Git/local package | Raw R2 | Derived R2 | SQLite `chronicle.db` | Supabase/Postgres |
-|------------|-------------------|--------|------------|-----------------------|-------------------|
-| Source package specs | Authoritative YAML and parser code | No | Optional packaged snapshot | No | Metadata only |
-| Raw publisher files | Tiny fixtures only | Authoritative bytes | No | Metadata only | Metadata plus R2 pointer |
-| Source manifests | Authoritative checked metadata | No | Optional snapshot | Metadata loaded into tables | Queryable artifact registry |
-| Parsed source rows/cells | Generated local output | No | Snapshot artifact | Queryable table | Queryable mirror |
-| Source records/facts | Generated local output | No | Snapshot artifact | Queryable table | Queryable mirror |
-| Aggregate constraints | Generated local output | No | Snapshot artifact | Queryable table | Queryable mirror |
-| Build reports and QA | Generated local output | No | Snapshot artifact | Build summary rows | Queryable validation status |
-| Mirror JSONL exports | Generated local output | No | Snapshot artifact | Export source | Bulk-load input |
-| Microcosm active targets | No | No | No | No | Future adapter output outside Chronicle core |
+| Data class | Git/local package | Raw R2 | Derived R2 | SQLite `chronicle.db` |
+|------------|-------------------|--------|------------|-----------------------|
+| Source package specs | Authoritative YAML and parser code | No | Optional packaged snapshot | No |
+| Raw publisher files | Tiny fixtures only | Authoritative bytes | No | Metadata plus R2 pointer |
+| Source manifests | Authoritative checked metadata | No | Optional snapshot | Metadata loaded into tables |
+| Parsed source rows/cells | Generated local output | No | Snapshot artifact | Queryable table |
+| Source records/facts | Generated local output | No | Snapshot artifact | Queryable table |
+| Aggregate constraints | Generated local output | No | Snapshot artifact | Queryable table |
+| Build reports and QA | Generated local output | No | Snapshot artifact | Build summary rows |
+| Per-table JSONL exports | Generated local output | No | Snapshot artifact | Export source |
+| Microcosm active targets | No | No | No | No |
+
+Microcosm active targets are adapter output outside Chronicle core.
 
 ## Object Key Conventions
 
@@ -102,6 +108,12 @@ identifiable at the publisher-fact boundary.
 
 Derived artifacts are reproducible and may be replaced by a new build, but a
 specific `{build_id}` path should be immutable once published.
+
+Raw publisher files tracked in Git must each remain below 100 MiB
+(`100 * 1024 * 1024` bytes), GitHub's individual-file ceiling. Exact publisher
+artifacts at or above that ceiling belong in `ledger-raw`; their checked
+manifests retain the source URL, SHA-256, byte size, and R2 location so builds
+can fetch and verify them without committing the bytes.
 
 ## Publisher Revisions
 
@@ -201,13 +213,14 @@ anything other than a mapping is refused rather than treated as absent —
 reading it as absent would let the next fetch replace the file with a single
 entry.
 
-## Relational Registry Contract
 
-The hosted `chronicle` schema should be the lookup surface for Chronicle, not the place
-where agents invent source facts. Rows should be bulk-loaded from deterministic
-build outputs.
+## Relational Artifact Contract
 
-The registry should expose:
+`chronicle.db` is the lookup surface for Chronicle, not a place where agents invent
+source facts. Every row comes from a deterministic build of checked source
+packages.
+
+The artifact exposes:
 
 - source artifact identity: source name, table/file, URL, vintage, extraction
   date, extraction method, checksum, size, and raw R2 bucket/key/URI;
@@ -219,12 +232,22 @@ The registry should expose:
   filters, units, aggregation semantics, labels, and source provenance;
 - concept alignments, including source concept, canonical concept, relation,
   authority, legal vintage, and evidence;
-- build metadata, validation status, and derived artifact R2 bucket/key/URI.
+- build metadata: build ID, schema version, `created_at` (taken from
+  `SOURCE_DATE_EPOCH`), and row counts.
 
-A deployment migration for the selected Supabase schema must mirror the core
-relational tables and include R2 location fields for raw source artifacts and
-derived build artifacts, so the registry can serve as the shared index over
-both R2 buckets.
+Validation results live beside the database. `build-suite` writes one JSON
+report per stage under `reports/` in its output directory, and
+`reports/build_summary.json` carries the overall `valid` flag with every stage
+report. `publish-derived` uploads every file under its `--dir` except
+`build_artifacts.jsonl`, so publishing the build directory publishes the
+reports too.
+
+`source_artifacts` carries each raw object's R2 bucket, key, and URI when the
+package manifest records them. The schema also defines a `build_artifacts`
+table with the same columns for derived objects, and no build fills it. A
+derived object's R2 location exists only after `publish-derived` uploads it;
+`--build-artifacts-out` writes those rows to a JSONL file and leaves the
+database's `build_artifacts` table empty.
 
 ## Build And Publish Flow
 
@@ -248,7 +271,7 @@ The intended flow is:
    aggregate facts, `chronicle.db`, QA reports, Data Package metadata, and
    RO-Crate metadata. Builds before this rename wrote `ledger.db`; every reader
    still accepts that name.
-4. Export relational mirror files with `uv run chronicle export-db-tables`.
+4. Optionally export `chronicle.db` tables to JSONL with `uv run chronicle export-db-tables`.
 5. Publish derived build outputs to the derived archive:
 
    ```bash
@@ -260,19 +283,9 @@ The intended flow is:
      --build-artifacts-out /tmp/chronicle-build-artifacts.jsonl
    ```
 
-6. Bulk-load or upsert accepted relational rows into Supabase/Postgres:
-
-   ```bash
-   uv run chronicle load-supabase-mirror \
-     --dir /tmp/chronicle-mirror \
-     --build-artifacts /tmp/chronicle-build-artifacts.jsonl
-   ```
-
-The Supabase project must have a deployment migration for the selected schema
-applied and that schema exposed in PostgREST/Data API settings before the REST
-loader can write to it. The load defaults to `ledger`; set
-`CHRONICLE_SCHEMA=chronicle` or pass `--schema chronicle` to target a migrated
-`chronicle` schema. Use `--dry-run` to verify local JSONL files without writing.
+There is no hosted load step. Readers can fetch a published `chronicle.db` from
+the derived archive or build the consumer-fact export
+(`uv run chronicle build-consumer-artifact`).
 
 ## Environment Variable Rename Window
 
@@ -290,7 +303,7 @@ name per process, and it subclasses `FutureWarning` rather than
 `DeprecationWarning` so it actually reaches operators running the CLI.
 
 Two consequences are worth stating outright, because both are the reverse of
-what a naive fallback would do:
+a legacy-first lookup:
 
 - The `CHRONICLE_` name wins even when its value reads false. An operator who
   has migrated can set `CHRONICLE_SOURCE_ARTIFACT_FETCH=0` and have the flag
@@ -305,29 +318,15 @@ what a naive fallback would do:
 | `CHRONICLE_SOURCE_ARTIFACT_FETCH` | `LEDGER_SOURCE_ARTIFACT_FETCH` | Fetch a missing manifest artifact from its `source_url` during a build |
 | `CHRONICLE_PE_US_DATA_ROOT` | `LEDGER_PE_US_DATA_ROOT` | Local checkout root for PE US source inventory |
 | `CHRONICLE_PE_UK_DATA_ROOT` | `LEDGER_PE_UK_DATA_ROOT` | Local checkout root for PE UK source inventory |
-| `CHRONICLE_SCHEMA` | `POLICYENGINE_LEDGER_SCHEMA`, `LEDGER_SCHEMA` | Postgres schema the Supabase client reads and `load-supabase-mirror` writes; defaults to `ledger` |
 | `CHRONICLE_R2_RAW_BUCKET` | `LEDGER_R2_RAW_BUCKET` | Raw R2 archive bucket; defaults to `ledger-raw` |
 | `CHRONICLE_R2_DERIVED_BUCKET` | `LEDGER_R2_DERIVED_BUCKET` | Derived R2 archive bucket; defaults to `ledger-derived` |
+| `CHRONICLE_R2_DERIVED_PREFIX` | `LEDGER_R2_DERIVED_PREFIX` | Derived R2 key prefix; defaults to `derived` |
 
 The two R2 rows are new in this window rather than renamed: those buckets were
 hardcoded before, so the ledger-era spellings are accepted for consistency, not
 because anything ever set them.
 
-Variables carrying none of the three prefixes are read literally. This helper
-renames the ledger-era surface, not every PolicyEngine variable, so
-`POLICYENGINE_SUPABASE_URL`, `POLICYENGINE_SUPABASE_SERVICE_KEY` and
-`POLICYENGINE_TARGETS_SCHEMA` keep their names and gain no aliases.
-
-The hosted schema *value* is a separate migration. `CHRONICLE_SCHEMA` renames
-the variable that overrides the schema; the schema still defaults to `ledger`,
-and the mirror table names are unchanged. Those move in a later slice
-coordinated with the CI writers.
-
-Every reader of the setting resolves it the same way, at call time. That
-includes the writer: `load-supabase-mirror` takes its `--schema` default from
-`CHRONICLE_SCHEMA`, so setting the variable to rehearse a cutover moves the
-mirror load with the client rather than leaving it pointed at `ledger`. An
-explicit `--schema` still wins.
+Variables outside the three prefixes are read literally.
 
 ## Bucket Cutover
 
@@ -340,7 +339,7 @@ deleted, and manifests keep the `storage.r2` URIs they already recorded as
 historical truth. A backfill copies bytes into the new bucket; it never rewrites
 where those bytes were first published. `publish-raw` and `fetch-artifact`
 enforce that: a recorded block that addresses the bytes in hand is preserved
-whichever bucket is configured, and `publish-raw` reports such an entry as
+whichever bucket is configured, and `publish-raw` generally reports such an entry as
 `skipped` (already published under the recorded bucket) rather than restating
 it under a different one, so a sweep over a fully published tree stays green
 after the flip. Bytes that the recorded object does not hold are not that
@@ -446,7 +445,9 @@ flip. They should accept no further writes and should never be deleted.
 
 ## Non-Goals
 
-Supabase should not store large raw binary artifacts. It should point to R2.
+A hosted relational mirror, if one is ever reintroduced, should not store raw
+binary artifacts. It should point to R2. The conditions for reintroducing one
+are in `docs/supabase-mirror-retirement.md`.
 
 Chronicle should not store raw survey or administrative microdata. It reflects
 government statistics releases and the provenance needed to audit those

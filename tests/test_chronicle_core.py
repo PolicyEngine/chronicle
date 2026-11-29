@@ -6,6 +6,8 @@ import hashlib
 import json
 from pathlib import Path
 
+import pytest
+
 from chronicle.core import (
     Aggregation,
     EntityDimension,
@@ -89,6 +91,20 @@ def test_valid_fact_passes_validation():
 
 def test_academic_year_period_type_is_valid():
     fact = _fact(period=PeriodDimension(type="academic_year", value=2024))
+    assert validate_fact(fact) == ()
+
+
+def test_gas_year_period_type_is_valid():
+    fact = _fact(period=PeriodDimension(type="gas_year", value=2024))
+    assert validate_fact(fact) == ()
+
+
+@pytest.mark.parametrize(
+    ("period_type", "value"),
+    (("quarter", "2024-Q1"), ("week", "2026-W36")),
+)
+def test_subannual_period_types_are_valid(period_type, value):
+    fact = _fact(period=PeriodDimension(type=period_type, value=value))
     assert validate_fact(fact) == ()
 
 
@@ -451,7 +467,16 @@ def test_frozen_fixture_bytes_are_unchanged():
             "b0dd06765db7932c16a678b1ab321a7d908af26e2f2014d7da99c0eb5127e401"
         ),
         fixture_root / "consumer_facts.jsonl": (
-            "6123f1cca28ccc72c053b105b8d50b5c25a72a5f5b92e73e7219f32de152a96a"
+            # chronicle#266 re-pinned this from cc18841e… when the rows began
+            # carrying the publisher's geography name, chronicle#265 again
+            # because the sample's own package now declares its dimension
+            # labels, chronicle#281 again for the v4 contract, and chronicle#376
+            # for v5: Table 1.1's "All returns" row now exports the register's
+            # "All returns, total" and keeps the package's row label in
+            # package_dimension_value_labels (a name chronicle#377's review
+            # gave the field). The keys and values in them are unchanged
+            # throughout.
+            "450a22c689b7a086cfc03522aa4492d491efc6875a4661dbd851a2015506897a"
         ),
         fixture_root / "source_cells" / "soi_table_1_1_2023_cells.jsonl": (
             "615639f21ee63e54595c677e24c3eddff484c00a795a2f91b45a8575f021c7e2"

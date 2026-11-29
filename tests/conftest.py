@@ -27,7 +27,7 @@ def pytest_configure(config):
 
     The autouse fixture below runs per test, which is too late for anything a
     module does while being imported. Collection happens after this hook, so
-    clearing here means no module can read an operator's ``LEDGER_SCHEMA``
+    clearing here means no module can read an operator's ledger-era settings
     (warning as it goes, or freezing it into a constant) before a fixture has
     had the chance to isolate it. Modules should resolve settings at call time
     rather than at import; this hook makes that property testable instead of
