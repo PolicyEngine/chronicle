@@ -4,6 +4,16 @@
 #
 # Eurostat last updated this cube on 2026-10-26.
 #
+# FR CASH is kept with an open point: about 0.2% of it in 2022 is SCH053-SCH057
+# miscellaneous allowances. In DREES's open data, each public sub-sector's extra-legal
+# benefits follow one benefit structure, re-estimated each year, whose source the DREES
+# methodology annexes do not name. The quality report names INSEE's national accounts for
+# all schemes. INSEE's Ecmoss survey asks territorial and hospital employers for the
+# family supplement they pay, and the SIASP payroll files record it; no document says
+# DREES uses either. Non-profit institutions' social-exclusion benefits (SCH066), at most
+# 4.8% of the 2022 cell if all of them are cash, come from INSEE's national-accounts
+# balances (DREES, Comptes de la protection sociale, 2025 edition, Annexe 2, p. 167).
+#
 # Eurostat flags 4 selected cells provisional (status p): ES 2024 CASH; FR 2024 CASH; ES
 # 2024 CASH_P_INC; FR 2024 CASH_P_INC. Each fact's source row keeps the flag.
 schema_version: ledger.source_package.v1

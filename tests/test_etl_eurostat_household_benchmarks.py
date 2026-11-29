@@ -19,6 +19,7 @@ import pytest
 import yaml
 
 from chronicle.bundle import BE_BUNDLE_SOURCES
+from chronicle.consumer_contract import consumer_fact_rows
 from chronicle.source_package import (
     SOURCE_PACKAGE_ALIASES,
     load_source_package,
@@ -325,7 +326,7 @@ def test_mixed_source_series_are_left_out_and_explained():
         dataset = datasets[alias]
         left_out = {(item, geo) for item, geo, _reason in dataset.left_out}
         left_out_total += len(left_out)
-        _package, rows, facts = _outputs(alias)
+        package, rows, facts = _outputs(alias)
         rows_by_key = {build_source_row_key(row): row for row in rows}
         selected = {
             (rows_by_key[key].values[item_dimension], rows_by_key[key].values["geo"])
@@ -335,10 +336,46 @@ def test_mixed_source_series_are_left_out_and_explained():
         in_cube = {(row.values[item_dimension], row.values["geo"]) for row in rows}
         assert left_out <= in_cube, alias
         assert not selected & left_out, alias
+        # The parsed source rows keep the whole pinned cube; no source cell or
+        # consumer fact (one per fact) carries a left-out series.
+        cells = package.build_source_cells(PACKAGES[alias][1], source_rows=rows)
+        in_cells = {
+            (rows_by_key[cell.source_row_key].values[item_dimension],
+             rows_by_key[cell.source_row_key].values["geo"])
+            for cell in cells
+            if cell.source_row_key is not None  # the header row
+        }
+        assert in_cells == selected, alias
+        assert not in_cells & left_out, alias
+        assert len(consumer_fact_rows(facts)) == len(facts), alias
         note = _package_note(dataset)
         for item, geo, reason in dataset.left_out:
             assert f"{geo} {item}: {' '.join(reason.split())}" in note, (alias, item, geo)
     assert left_out_total == LEFT_OUT_SERIES
+
+
+def test_notes_give_the_evidence_for_kept_series():
+    # Where a CASH total is left out, the note says, per benefit code, why the
+    # function's periodic code stays; kept series with a documentation gap say so.
+    builder = _builder()
+    datasets = _datasets()
+    left_out = {
+        (dataset.dataset_id.removeprefix("spr_exp_"), geo)
+        for dataset in datasets.values()
+        for _item, geo, _reason in dataset.left_out
+    }
+    assert set(builder.KEPT_EVIDENCE) == left_out
+    for dataset in datasets.values():
+        note = _package_note(dataset)
+        periodic = [item for item in dataset.items if item != "CASH"]
+        for geo, text in dataset.kept_evidence + dataset.open_points:
+            assert f"{geo} {' '.join(text.split())}" in note, (dataset.package_id, geo)
+        for geo, text in dataset.kept_evidence:
+            assert text.startswith(f"{periodic[0]} is kept: "), (dataset.package_id, geo)
+    assert {key for key in builder.OPEN_POINTS} == {
+        ("ffa", "FR"), ("fdi", "FR"), ("fex", "FR"),
+        ("fol", "IE"), ("fsu", "IE"), ("ffa", "IE"),
+    }
 
 
 def test_dimension_and_row_labels_are_the_cube_labels():
@@ -446,6 +483,87 @@ def test_taxag_rebuild_replaces_only_its_own_manifest_entry():
     assert rebuilt.startswith(text[: text.index("\n  2026:\n") + 1])
     assert rebuilt.endswith(entry + later)
     assert yaml.safe_load(rebuilt)["files"].keys() == {2024, 2025, 2026, 2027}
+
+
+def test_taxag_rebuild_keeps_the_committed_manifest_bytes():
+    builder = _builder()
+    text = builder.manifest_path(builder.TAXAG).read_text()
+    content = builder.TAXAG.path.read_bytes()
+
+    assert builder.manifest_text(builder.TAXAG, content) == text
+
+
+@pytest.mark.parametrize(
+    "later",
+    [
+        "  '2027':\n    filename: later.json\n    sha256: later\n",
+        '  "2027":\n    filename: later.json\n    sha256: later\n',
+        "  2027:\n    filename: later.json\n    sha256: later",  # no final newline
+        "  2027:\n    filename: later.json\n    sha256: later\nnotes: kept\n",
+        "  2027:\n    filename: later.json\n\n  # the next vintage\n  2028:\n    filename: x\n",
+    ],
+)
+def test_taxag_rebuild_keeps_every_byte_outside_its_entry(later):
+    builder = _builder()
+    text = builder.manifest_path(builder.TAXAG).read_text()
+    entry = "  2026:\n    filename: rebuilt.json\n"
+    head = text[: text.index("\n  2026:\n") + 1]
+
+    rebuilt = builder.replace_file_entry(text + later, 2026, entry)
+
+    assert rebuilt == head + entry + later
+
+
+def test_taxag_rebuild_inserts_a_missing_year_in_order():
+    builder = _builder()
+    text = "files:\n  2024:\n    filename: a\n  2027:\n    filename: d\nnotes: kept\n"
+
+    rebuilt = builder.replace_file_entry(text, 2026, "  2026:\n    filename: c\n")
+
+    assert rebuilt == (
+        "files:\n  2024:\n    filename: a\n  2026:\n    filename: c\n"
+        "  2027:\n    filename: d\nnotes: kept\n"
+    )
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "files: {2026: {filename: a}}\n",
+        "files:\n  2026:\n    filename: a\n  2026:\n    filename: b\n",
+        "files:\n  2026: {filename: a}\n",
+        "files:\n  latest: 2026\n",
+    ],
+)
+def test_taxag_rebuild_refuses_a_files_block_it_cannot_read(text):
+    builder = _builder()
+
+    with pytest.raises(SystemExit):
+        builder.replace_file_entry(text, 2026, "  2026:\n    filename: c\n")
+
+
+def test_rebuild_refuses_a_changed_cube_under_an_existing_pin(tmp_path, monkeypatch):
+    builder = _isolated_builder(tmp_path, monkeypatch)
+    monkeypatch.setattr(builder, "PACKAGES", tmp_path / "packages")
+    same = builder.esspros("ffa", "Family/children function", "CASH_P_FAM_ALL")
+    changed = builder.esspros("fol", "Old age function", "CASH_P_OLD_PEN")
+    _pin(builder, same, b"same")
+    same.path.write_bytes(b"same")
+    _pin(builder, changed, b"pinned")
+    changed.path.write_bytes(b"a well-formed newer cube")
+    manifests = {
+        path: path.read_bytes() for path in map(builder.manifest_path, (same, changed))
+    }
+    monkeypatch.setattr(builder, "DATASETS", (same, changed))
+    monkeypatch.setattr(builder, "outputs", lambda dataset: pytest.fail("built outputs"))
+
+    for argv in ([], ["--check"]):
+        with pytest.raises(SystemExit, match="changed pinned vintage"):
+            builder.main(argv)
+
+    assert {path: path.read_bytes() for path in manifests} == manifests
+    assert not (tmp_path / "packages").exists()
+    assert builder.pin_mismatches((same,)) == []
 
 
 def test_check_catches_drift_in_an_esspros_manifest_header(tmp_path, monkeypatch):

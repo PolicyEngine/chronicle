@@ -5,16 +5,36 @@
 # Eurostat last updated this cube on 2026-10-26.
 #
 # Chronicle holds administrative and national-accounts totals only, so it leaves out every
-# year of these series, which the pinned cube still contains. ES CASH: The total includes
-# employers' direct benefits (ESSPROS scheme SCH018), which the Spanish Ministry of Labour
-# estimates from INE's Annual Labour Cost Survey (Seepros methodology note, section 3,
-# https://www.mites.gob.es/estadisticas/seepros/notas_metodologicas.pdf; Eurostat data by
-# scheme, https://ec.europa.eu/eurostat/web/social-protection/database/data-scheme). FR
-# CASH: The total includes private employers' extra-legal benefits (ESSPROS schemes SCH058
-# and SCH059), whose INSEE national-accounts total DREES splits by benefit with INSEE's
-# Ecmoss labour cost and earnings structure surveys (DREES, Comptes de la protection
-# sociale, 2025 edition, Annexe 2, p. 167,
+# year of these series: no source cell, fact or consumer fact carries them. The pinned
+# cube, and the source rows parsed from it, still hold every cell. ES CASH: The total
+# includes employers' direct benefits (ESSPROS scheme SCH018), which the Spanish Ministry
+# of Labour estimates from INE's Annual Labour Cost Survey (Seepros methodology note,
+# section 3, https://www.mites.gob.es/estadisticas/seepros/notas_metodologicas.pdf;
+# Eurostat data by scheme,
+# https://ec.europa.eu/eurostat/web/social-protection/database/data-scheme). FR CASH: The
+# total includes private employers' extra-legal benefits (ESSPROS schemes SCH058 and
+# SCH059), whose INSEE national-accounts total DREES splits by benefit with INSEE's Ecmoss
+# labour cost and earnings structure surveys (DREES, Comptes de la protection sociale,
+# 2025 edition, Annexe 2, p. 167,
 # https://www.drees.solidarites-sante.gouv.fr/sites/default/files/2025-12/CPS2025%20-%20Annexe%202%20-%20Les%20r%C3%A9gimes%20dans%20les%20comptes%20de%20la%20protection%20sociale.pdf).
+# ES CASH_P_OLD_PEN is kept: in Eurostat's data by scheme for Spain
+# (https://ec.europa.eu/eurostat/documents/728032/8982469/expend_ES.csv), whose scheme
+# rows sum to these cube cells, the employer schemes SCH017 and SCH018 record no
+# CASH_P_OLD_PEN expenditure in 2022-2024. Their items in this function are SCH018's other
+# old-age allowances (1131121, CASH_LUMP _O). FR CASH_P_OLD_PEN is kept: in the ESSPROS
+# qualitative benefit file for France, 2024 (sheet BENEFIT_desc,
+# https://circabc.europa.eu/sd/a/f54fcc50-ba5b-4f47-945c-029b50ba1e1f/ESSPROS_QUALBEN_A_FR_2024.xlsx),
+# the SCH058 and SCH059 items in this function are lump sums paid to retirees (1131121,
+# CASH_LUMP _O), and none is coded CASH_P_OLD_PEN. Eurostat publishes no French
+# scheme-level data, and the file lists new or updated benefits, so it may not list every
+# benefit.
+#
+# IE CASH and CASH_P_OLD_PEN are kept with an open point: scheme 27 is 22-24% of each in
+# 2022-2024. The CSO derives scheme 27 (government employment) from GFS estimates of
+# general government compensation of employees, with Revenue PMOD payroll data (ESSPROS
+# quality report for Ireland, reference year 2024, table 1.1 and section 3,
+# https://circabc.europa.eu/rest/download/3765c7bd-8457-4b3d-95c0-f35daca4997c), and does
+# not publish the method.
 #
 # Eurostat flags 2 selected cells provisional (status p): ES 2024 CASH_P_OLD_PEN; FR 2024
 # CASH_P_OLD_PEN. Each fact's source row keeps the flag.

@@ -113,6 +113,10 @@ class Dataset:
     # (item, geo, reason): every year of the series is left out, because its national
     # methodology estimates or splits part of it with a survey.
     left_out: tuple[tuple[str, str, str], ...] = ()
+    # (geo, text): why the function's periodic code stays although its CASH total is out.
+    kept_evidence: tuple[tuple[str, str], ...] = ()
+    # (geo, text): kept series whose documentation leaves a gap, with the gap's share.
+    open_points: tuple[tuple[str, str], ...] = ()
 
     @property
     def manifest_id(self) -> str:
@@ -212,6 +216,145 @@ LEFT_OUT: dict[tuple[str, str, str], str] = {
     **{(code, "CASH", "LT"): LT_EMPLOYER_SURVEY for code in ("fsu", "fdi", "fun")},
 }
 
+ES_SCHEMES = "https://ec.europa.eu/eurostat/documents/728032/8982469/expend_ES.csv"
+LT_SCHEMES = "https://ec.europa.eu/eurostat/documents/728032/8982469/expend_LT.csv"
+FR_QUALBEN = (
+    "https://circabc.europa.eu/sd/a/f54fcc50-ba5b-4f47-945c-029b50ba1e1f/"
+    "ESSPROS_QUALBEN_A_FR_2024.xlsx"
+)
+IE_QUALREP = "https://circabc.europa.eu/rest/download/3765c7bd-8457-4b3d-95c0-f35daca4997c"
+
+
+def es_kept(periodic: str, items: str, feeders: str = "") -> str:
+    return (
+        f"{periodic} is kept: in Eurostat's data by scheme for Spain ({ES_SCHEMES}), whose "
+        "scheme rows sum to these cube cells, the employer schemes SCH017 and SCH018 record "
+        f"no {periodic} expenditure in 2022-2024. Their items in this function are {items}."
+        + (f" {periodic} comes from {feeders} only." if feeders else "")
+    )
+
+
+def lt_kept(periodic: str, item: str, feeders: str) -> str:
+    return (
+        f"{periodic} is kept: in Eurostat's data by scheme for Lithuania ({LT_SCHEMES}), "
+        "whose scheme rows sum to these cube cells, scheme 28's only item in this function "
+        f"is {item}, and {periodic} comes from {feeders} in 2022-2024. The 2024 verdict "
+        "assumes the 2023 method; Statistics Lithuania's 2025 early-estimates note lists "
+        "the same sources."
+    )
+
+
+def fr_kept(periodic: str, items: str) -> str:
+    return (
+        f"{periodic} is kept: in the ESSPROS qualitative benefit file for France, 2024 "
+        f"(sheet BENEFIT_desc, {FR_QUALBEN}), the SCH058 and SCH059 items in this function "
+        f"are {items}, and none is coded {periodic}. Eurostat publishes no French "
+        "scheme-level data, and the file lists new or updated benefits, so it may not list "
+        "every benefit."
+    )
+
+
+# (function, geo) -> why the periodic code stays although the CASH total is left out.
+KEPT_EVIDENCE: dict[tuple[str, str], str] = {
+    ("ffa", "ES"): es_kept(
+        "CASH_P_FAM_ALL",
+        "SCH018's maternity and paternity top-ups (1151111, CASH_PER MNTCHB) and other "
+        "family benefits (1151123, CASH_LUMP _O)",
+        "SCH021, SCH030 and SCH034",
+    ),
+    ("fol", "ES"): es_kept(
+        "CASH_P_OLD_PEN", "SCH018's other old-age allowances (1131121, CASH_LUMP _O)"
+    ),
+    ("fsu", "ES"): es_kept(
+        "CASH_P_SRV_PEN",
+        "SCH018's other death and survival benefits (1141122, CASH_LUMP _O)",
+    ),
+    ("fdi", "ES"): es_kept(
+        "CASH_P_DIS_PEN",
+        "SCH018's other disability and accident allowances (1121123, CASH_LUMP _O)",
+    ),
+    ("fun", "ES"): es_kept(
+        "CASH_P_UNE_FULL",
+        "SCH018's partial unemployment top-ups (1161112, CASH_PER PRTUNE) and SCH017's "
+        "redundancy compensation (1161122, CASH_LUMP RED)",
+        "SCH012 and SCH034",
+    ),
+    ("ffa", "FR"): fr_kept("CASH_P_FAM_ALL", "nursery allowances (1151123, CASH_LUMP _O)"),
+    ("fol", "FR"): fr_kept(
+        "CASH_P_OLD_PEN", "lump sums paid to retirees (1131121, CASH_LUMP _O)"
+    ),
+    ("fun", "FR"): fr_kept(
+        "CASH_P_UNE_FULL",
+        "partial unemployment and early retirement benefits (1161112 and 1161113, "
+        "CASH_PER PRTUNE and ERLM), redundancy compensation and other lump sums (1161122 "
+        "and 1161123, CASH_LUMP RED and _O)",
+    ),
+    ("fsu", "LT"): lt_kept(
+        "CASH_P_SRV_PEN",
+        "funeral grants (1141121, CASH_LUMP DTH)",
+        "schemes 10, 11, 12 and 13",
+    ),
+    ("fdi", "LT"): lt_kept(
+        "CASH_P_DIS_PEN",
+        "work-disablement damage compensation (1121123, CASH_LUMP _O)",
+        "schemes 10, 11 and 13, plus scheme 26 from 2023",
+    ),
+    ("fun", "LT"): lt_kept(
+        "CASH_P_UNE_FULL", "severance pay (1161122, CASH_LUMP RED)", "scheme 5 only"
+    ),
+}
+
+FR_PUBLIC_STRUCTURE = (
+    "In DREES's open data, each public sub-sector's extra-legal benefits follow one "
+    "benefit structure, re-estimated each year, whose source the DREES methodology "
+    "annexes do not name. "
+    "The quality report names INSEE's national accounts for all schemes. INSEE's Ecmoss "
+    "survey asks territorial and hospital employers for the family supplement they pay, "
+    "and the SIASP payroll files record it; no document says DREES uses either."
+)
+IE_GOVERNMENT_EMPLOYMENT = (
+    "The CSO derives scheme 27 (government employment) from GFS estimates of general "
+    "government compensation of employees, with Revenue PMOD payroll data (ESSPROS "
+    f"quality report for Ireland, reference year 2024, table 1.1 and section 3, {IE_QUALREP}), "
+    "and does not publish the method."
+)
+# (function, geo) -> a kept series whose documentation leaves a gap, with its share.
+OPEN_POINTS: dict[tuple[str, str], str] = {
+    ("ffa", "FR"): (
+        "CASH_P_FAM_ALL is kept with an open point: about 9% of it in 2022 is the public "
+        "employers' family supplement (supplement familial de traitement, schemes "
+        "SCH053-SCH057, item 1151113). "
+        + FR_PUBLIC_STRUCTURE
+        + " The share is approximate: DREES's lines leave about 0.7 billion euro of the "
+        "2022 cell unexplained."
+    ),
+    ("fdi", "FR"): (
+        "CASH is kept with an open point: about 1% of it in 2022 is SCH053-SCH057 items "
+        "(asbestos early retirement, care allowance and lump sums). " + FR_PUBLIC_STRUCTURE
+    ),
+    ("fex", "FR"): (
+        "CASH is kept with an open point: about 0.2% of it in 2022 is SCH053-SCH057 "
+        "miscellaneous allowances. " + FR_PUBLIC_STRUCTURE + " Non-profit institutions' "
+        "social-exclusion benefits (SCH066), at most 4.8% of the 2022 cell if all of them "
+        "are cash, come "
+        "from INSEE's national-accounts balances (DREES, Comptes de la protection sociale, "
+        "2025 edition, Annexe 2, p. 167)."
+    ),
+    ("fol", "IE"): (
+        "CASH and CASH_P_OLD_PEN are kept with an open point: scheme 27 is 22-24% of each "
+        "in 2022-2024. " + IE_GOVERNMENT_EMPLOYMENT
+    ),
+    ("fsu", "IE"): (
+        "CASH and CASH_P_SRV_PEN are kept with an open point: scheme 27 is 31-51% of CASH "
+        "and about 60% of CASH_P_SRV_PEN in 2022-2024. " + IE_GOVERNMENT_EMPLOYMENT
+    ),
+    ("ffa", "IE"): (
+        "CASH and CASH_P_FAM_ALL are kept with an open point: scheme 27 is 2.7-4.7% of "
+        "CASH in 2022-2024, and its maternity, paternity and adoptive leave top-up for "
+        "public servants is 3.4-5.9% of CASH_P_FAM_ALL. " + IE_GOVERNMENT_EMPLOYMENT
+    ),
+}
+
 
 def esspros(code: str, title: str, periodic: str) -> Dataset:
     return Dataset(
@@ -219,6 +362,12 @@ def esspros(code: str, title: str, periodic: str) -> Dataset:
             (item, geo, reason)
             for (function, item, geo), reason in sorted(LEFT_OUT.items())
             if function == code
+        ),
+        kept_evidence=tuple(
+            (geo, text) for (function, geo), text in sorted(KEPT_EVIDENCE.items()) if function == code
+        ),
+        open_points=tuple(
+            (geo, text) for (function, geo), text in sorted(OPEN_POINTS.items()) if function == code
         ),
         dataset_id=f"spr_exp_{code}",
         package_id=f"eurostat-spr-exp-{code}",
@@ -333,6 +482,35 @@ def pin_conflicts(dataset: Dataset, content: bytes) -> list[str]:
     return conflicts
 
 
+def pin_mismatches(datasets) -> list[str]:
+    """Explain each committed cube whose bytes differ from its manifest pin.
+
+    A rebuild derives each manifest entry from the committed cube, so a changed cube
+    under an existing pin would otherwise re-pin the vintage silently.
+    """
+
+    mismatches = []
+    for dataset in datasets:
+        pinned = pinned_sha256(dataset)
+        if pinned is None:
+            continue
+        if not dataset.path.exists():
+            mismatches.append(
+                f"{dataset.dataset_id}: {manifest_path(dataset).relative_to(ROOT)} pins "
+                f"{pinned} for {dataset.artifact_year}, but "
+                f"{dataset.path.relative_to(ROOT)} is missing"
+            )
+            continue
+        digest = hashlib.sha256(dataset.path.read_bytes()).hexdigest()
+        if digest != pinned:
+            mismatches.append(
+                f"{dataset.dataset_id}: {dataset.path.relative_to(ROOT)} has sha256 "
+                f"{digest}, but {manifest_path(dataset).relative_to(ROOT)} pins {pinned} "
+                f"for {dataset.artifact_year}"
+            )
+    return mismatches
+
+
 def fetch(datasets) -> None:
     """Download every cube, and write only cubes no pinned vintage holds yet."""
 
@@ -423,29 +601,84 @@ def manifest_entry(dataset: Dataset, content: bytes) -> dict:
     }
 
 
-FILE_ENTRY = re.compile(r"^  (\d{4}):\n", re.MULTILINE)
+FILES_KEY = re.compile(r"files:[ \t]*(?:#.*)?\n")
+ENTRY_KEY = re.compile(r"""  (?:(\d{4})|'(\d{4})'|"(\d{4})"):[ \t]*\n""")
+
+
+def indent(line: str) -> int:
+    return len(line) - len(line.lstrip(" "))
 
 
 def replace_file_entry(text: str, year: int, entry: str) -> str:
-    """Put *entry* at *year* under ``files:`` and keep every other entry's text.
+    """Put *entry* at *year* under ``files:`` and keep every other byte of *text*.
 
-    The shared gov_10a_taxag manifest is hand-written for its earlier vintages,
-    so the builder edits only its own year's block, in year order.
+    The shared gov_10a_taxag manifest is hand-written for its earlier vintages, so the
+    builder replaces only its own year's entry, or inserts it in year order, and
+    refuses a ``files:`` block it cannot read line by line.
     """
 
-    starts = [(int(match.group(1)), match.start()) for match in FILE_ENTRY.finditer(text)]
-    if not starts:
-        raise SystemExit("The gov_10a_taxag manifest lists no files")
-    bounds = [start for _, start in starts] + [len(text)]
-    blocks = {
-        entry_year: text[bounds[index] : bounds[index + 1]]
-        for index, (entry_year, _) in enumerate(starts)
-    }
-    last = starts[-1][0]
-    if not blocks[last].endswith("\n"):
-        blocks[last] += "\n"
-    blocks[year] = entry.rstrip("\n") + "\n"
-    return text[: starts[0][1]] + "".join(blocks[entry_year] for entry_year in sorted(blocks))
+    lines = text.splitlines(keepends=True)
+    starts = [index for index, line in enumerate(lines) if FILES_KEY.fullmatch(line)]
+    if len(starts) != 1:
+        raise SystemExit("The gov_10a_taxag manifest needs one block-style files: mapping")
+    start = starts[0]
+    end = next(
+        (
+            index
+            for index in range(start + 1, len(lines))
+            if lines[index].strip() and not lines[index].startswith((" ", "#"))
+        ),
+        len(lines),
+    )
+    headers: dict[int, int] = {}
+    for index in range(start + 1, end):
+        line = lines[index]
+        if not line.strip() or line.lstrip().startswith("#") or indent(line) >= 4:
+            continue
+        match = ENTRY_KEY.fullmatch(line) if indent(line) == 2 else None
+        if match is None:
+            raise SystemExit(f"Unreadable gov_10a_taxag files line {index + 1}: {line!r}")
+        entry_year = int(next(group for group in match.groups() if group))
+        if entry_year in headers:
+            raise SystemExit(f"The gov_10a_taxag manifest lists {entry_year} twice")
+        headers[entry_year] = index
+
+    def span_end(header: int) -> int:
+        last = header
+        for index in range(header + 1, end):
+            if indent(lines[index]) >= 4 and lines[index].strip():
+                last = index
+            elif lines[index].strip():
+                break
+        return last + 1
+
+    new = entry.rstrip("\n") + "\n"
+    if year in headers:
+        first, stop = headers[year], span_end(headers[year])
+    else:
+        earlier = [entry_year for entry_year in headers if entry_year < year]
+        later = [entry_year for entry_year in headers if entry_year > year]
+        if earlier:
+            first = stop = span_end(headers[max(earlier)])
+        elif later:
+            first = stop = headers[min(later)]
+        else:
+            first = stop = start + 1
+        if first and not lines[first - 1].endswith("\n"):
+            new = "\n" + new
+    rebuilt = "".join(lines[:first]) + new + "".join(lines[stop:])
+
+    # The splice must change the year's entry and nothing else that YAML reads.
+    before, after = yaml.safe_load(text) or {}, yaml.safe_load(rebuilt) or {}
+    wanted = yaml.safe_load("files:\n" + new)["files"]
+    old_files = {int(key): value for key, value in (before.get("files") or {}).items()}
+    new_files = {int(key): value for key, value in (after.get("files") or {}).items()}
+    old_files.update({int(key): value for key, value in wanted.items()})
+    if new_files != old_files or {
+        key: value for key, value in after.items() if key != "files"
+    } != {key: value for key, value in before.items() if key != "files"}:
+        raise SystemExit("The gov_10a_taxag splice would change more than its own entry")
+    return rebuilt
 
 
 def manifest_text(dataset: Dataset, content: bytes) -> str:
@@ -641,10 +874,17 @@ def exclusion_note(dataset: Dataset, rows) -> str:
 def left_out_note(dataset: Dataset) -> str:
     by_geo = sorted(dataset.left_out, key=lambda series: (series[1], series[0]))
     cells = " ".join(f"{geo} {item}: {reason}" for item, geo, reason in by_geo)
+    kept = " ".join(f"{geo} {text}" for geo, text in dataset.kept_evidence)
     return (
         "Chronicle holds administrative and national-accounts totals only, so it leaves "
-        f"out every year of these series, which the pinned cube still contains. {cells}"
+        "out every year of these series: no source cell, fact or consumer fact carries "
+        "them. The pinned cube, and the source rows parsed from it, still hold every "
+        f"cell. {cells}" + (f" {kept}" if kept else "")
     )
+
+
+def open_points_note(dataset: Dataset) -> str:
+    return " ".join(f"{geo} {text}" for geo, text in dataset.open_points)
 
 
 def package_text(dataset: Dataset, content: bytes, rows) -> str:
@@ -702,6 +942,8 @@ def package_text(dataset: Dataset, content: bytes, rows) -> str:
         notes.append(exclusion_note(dataset, rows))
     if dataset.left_out:
         notes.append(left_out_note(dataset))
+    if dataset.open_points:
+        notes.append(open_points_note(dataset))
     if provisional := provisional_note(dataset, chosen):
         notes.append(provisional)
     return comment("\n\n".join(notes)) + dump(payload)
@@ -731,15 +973,20 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     if args.fetch:
         fetch(DATASETS)
+    if mismatches := pin_mismatches(DATASETS):
+        raise SystemExit(
+            "Refusing to rebuild over a changed pinned vintage; give changed bytes a new "
+            "artifact year and filename:\n  " + "\n  ".join(mismatches)
+        )
+    built = {path: data for dataset in DATASETS for path, data in outputs(dataset).items()}
     stale = []
-    for dataset in DATASETS:
-        for path, data in outputs(dataset).items():
-            if args.check:
-                if not path.exists() or path.read_bytes() != data:
-                    stale.append(path)
-                continue
-            path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_bytes(data)
+    for path, data in built.items():
+        if args.check:
+            if not path.exists() or path.read_bytes() != data:
+                stale.append(path)
+            continue
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(data)
     for path in stale:
         print(f"stale: {path.relative_to(ROOT)}", file=sys.stderr)
     return 1 if stale else 0
