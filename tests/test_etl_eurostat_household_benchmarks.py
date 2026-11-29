@@ -180,3 +180,142 @@ def test_blank_eurostat_cells_are_left_out():
         for item in ("D613CS", "D613CN")
         for year in ("2022", "2023", "2024", "2025")
     }
+
+
+def _decoded_cube(path: Path) -> tuple[dict, dict[tuple[str, ...], tuple[object, object]]]:
+    """Decode a JSON-stat 2.0 cube row-major, without Chronicle's parser.
+
+    Returns the cube and {(code per dimension, in cube order): (value, status)} for
+    every published cell.
+    """
+    cube = json.loads(path.read_bytes())
+    codes = []
+    for name in cube["id"]:
+        index = cube["dimension"][name]["category"]["index"]
+        codes.append(sorted(index, key=index.get) if isinstance(index, dict) else index)
+    values, statuses = cube["value"], cube.get("status", {})
+    cells = {}
+    for flat in range(_product(cube["size"])):
+        coordinate, rest = [], flat
+        for position in reversed(range(len(codes))):
+            rest, offset = divmod(rest, cube["size"][position])
+            coordinate.append(codes[position][offset])
+        value = values.get(str(flat)) if isinstance(values, dict) else values[flat]
+        if value is not None:
+            status = statuses.get(str(flat)) if isinstance(statuses, dict) else None
+            cells[tuple(reversed(coordinate))] = (value, status)
+    return cube, cells
+
+
+def _product(sizes: list[int]) -> int:
+    total = 1
+    for size in sizes:
+        total *= size
+    return total
+
+
+def _datasets():
+    return {dataset.package_id: dataset for dataset in _builder().DATASETS}
+
+
+def _package_note(dataset) -> str:
+    path = REPO_ROOT / "packages" / "eurostat" / dataset.directory / "source_package.yaml"
+    lines = []
+    for line in path.read_text().splitlines():
+        if not line.startswith("#"):
+            break
+        lines.append(line.lstrip("#").strip())
+    return " ".join(" ".join(lines).split())
+
+
+def _coordinate(cube: dict, cell: tuple[str, ...], item_dimension: str) -> tuple[str, str, str]:
+    by_name = dict(zip(cube["id"], cell))
+    return by_name[item_dimension], by_name["geo"], by_name["time"]
+
+
+def test_manifest_keys_are_the_keys_publish_raw_expects():
+    # publish-raw --source-id eurostat --package-id <manifest source_id> recomputes each
+    # entry's R2 key and refuses a manifest whose recorded key differs.
+    from chronicle.artifacts import build_r2_key
+
+    builder = _builder()
+    for dataset in builder.DATASETS:
+        path = builder.manifest_path(dataset)
+        manifest = yaml.safe_load(path.read_text())
+        assert manifest["source_id"] == dataset.manifest_id
+        for year, entry in manifest["files"].items():
+            key = build_r2_key(
+                source_id="eurostat",
+                package_id=manifest["source_id"],
+                year=year,
+                sha256=entry["sha256"],
+                filename=entry["filename"],
+                package_path=path,
+            )
+            assert entry["storage"]["r2"]["key"] == key, (path, year)
+            assert entry["storage"]["r2"]["uri"] == f"r2://ledger-raw/{key}"
+
+
+def test_taxag_2026_note_discloses_the_values_it_leaves_with_the_2025_vintage():
+    directory = REPO_ROOT / "db" / "data" / "eurostat" / "gov_10a_taxag"
+    old_cube, old_cells = _decoded_cube(directory / "gov_10a_taxag_2022_2025.json")
+    new_cube, new_cells = _decoded_cube(directory / "gov_10a_taxag_household_2022_2025.json")
+    old = {
+        _coordinate(old_cube, cell, "na_item"): value for cell, (value, _) in old_cells.items()
+    }
+    new = {
+        _coordinate(new_cube, cell, "na_item"): value for cell, (value, _) in new_cells.items()
+    }
+    excluded = {("D51A_C1", "BE", year) for year in ("2022", "2023", "2024", "2025")}
+    revised = {key for key in excluded if old[key] != new[key]}
+    note = _package_note(_datasets()["eurostat-gov-10a-taxag-2026"])
+
+    # Eurostat's November 2026 cube revises Belgium's 2024 and 2025 household income tax.
+    assert {year for _item, _geo, year in revised} == {"2024", "2025"}
+    assert f"revises {len(revised)} of them" in note
+    for item, geo, year in sorted(excluded):
+        listed = f"{year} {old[(item, geo, year)]} -> {new[(item, geo, year)]}"
+        assert (listed in note) == ((item, geo, year) in revised), listed
+
+
+def test_package_notes_list_every_provisional_cell():
+    datasets = _datasets()
+    flagged_total = 0
+    for alias, (dataset_id, _year, item_dimension, *_rest) in PACKAGES.items():
+        dataset = datasets[alias]
+        cube, cells = _decoded_cube(dataset.path)
+        flagged = sorted(
+            _coordinate(cube, cell, item_dimension)
+            for cell, (_value, status) in cells.items()
+            if status == "p" and _coordinate(cube, cell, item_dimension) not in dataset.excluded
+        )
+        note = _package_note(dataset)
+        flagged_total += len(flagged)
+        assert f"flags {len(flagged)} selected cells provisional" in note, alias
+        for item, geo, time in flagged:
+            assert f"{geo} {time} {item}" in note, (alias, item, geo, time)
+    # 4 Belgian 2025 contributions, and ES and FR 2024 in each ESSPROS cube.
+    assert flagged_total == 28
+
+
+def test_dimension_and_row_labels_are_the_cube_labels():
+    datasets = _datasets()
+    for alias, (_dataset_id, _year, item_dimension, *_rest) in PACKAGES.items():
+        dataset = datasets[alias]
+        cube = json.loads(dataset.path.read_bytes())
+        package = yaml.safe_load(
+            (
+                REPO_ROOT / "packages" / "eurostat" / dataset.directory / "source_package.yaml"
+            ).read_text()
+        )
+        geo_labels = cube["dimension"]["geo"]["category"]["label"]
+        item_labels = cube["dimension"][item_dimension]["category"]["label"]
+
+        assert package["dimension_labels"] == {
+            name: cube["dimension"][name]["label"] for name in package["dimension_labels"]
+        }
+        for record_set in package["record_sets"]:
+            geo = record_set["geography_id"]
+            for row in record_set["rows"]:
+                label = item_labels[row["expected_row_header"]]
+                assert row["label"] == f"{geo_labels[geo]} {label[:1].lower()}{label[1:]}"

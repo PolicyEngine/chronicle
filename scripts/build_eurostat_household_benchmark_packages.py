@@ -11,31 +11,34 @@ Run from the repository root:
 the default rebuilds the manifests and source packages from the committed cubes, and
 ``--check`` fails if a committed file differs from the rebuild.
 
-These packages hold administrative and national-accounts totals for Belgium, France,
-Ireland, Lithuania, the Netherlands and Spain, in the categories that EU tax-benefit
-microsimulation validation tables (the JRC EUROMOD country reports' Annex 3) compare
-against:
+These packages hold administrative and national-accounts totals of household income
+tax, social contributions and social protection cash benefits for Belgium, France,
+Ireland, Lithuania, the Netherlands and Spain:
 
 * ``gov_10a_taxag`` (general government, S13, million euro, 2022-2025): taxes on
   individual or household income including holding gains (D51A_C1), compulsory
   employers' actual social contributions (D611C), and compulsory actual social
   contributions by employees (D613CE), the self-employed (D613CS) and the non-employed
-  (D613CN). Belgium's D51A_C1 stays with ``eurostat-gov-10a-taxag-2025``.
+  (D613CN). Belgium's D51A_C1 stays with ``eurostat-gov-10a-taxag-2025``; the generated
+  package note lists the values this newer cube revises.
 * ESSPROS cash benefits by function (all schemes, million euro, 2022-2024): all cash
-  benefits of each function (CASH) and its main periodic cash benefit: family or child
+  benefits of each function (CASH) and its main periodic cash benefit (CASH_P_*): family or child
   allowance (``spr_exp_ffa``), old-age pension (``spr_exp_fol``), survivors' pension
   (``spr_exp_fsu``), disability pension (``spr_exp_fdi``), full unemployment benefit
   (``spr_exp_fun``) and income support (``spr_exp_fex``).
 
-Every fact is one published Eurostat cell; nothing is summed or converted. Blank cells
-(Eurostat publishes none for the Netherlands' self-employed and non-employed
-contributions) are not selected.
+Every fact is one published Eurostat cell, rescaled from million euro to euro by the
+declared ``value_scale``; nothing is summed. Blank cells (Eurostat publishes none for the
+Netherlands' self-employed and non-employed contributions) are not selected. Dimension and
+row labels are the cube's own labels, and each package note lists the selected cells that
+Eurostat flags provisional.
 """
 
 from __future__ import annotations
 
 import argparse
 import hashlib
+import json
 import sys
 import textwrap
 import subprocess
@@ -46,6 +49,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+from chronicle.artifacts import build_r2_key  # noqa: E402
 from chronicle.sources.cells import SourceArtifactMetadata  # noqa: E402
 from chronicle.sources.rows import source_rows_from_json_stat_2  # noqa: E402
 
@@ -63,17 +67,6 @@ GEOS = {
     "NL": "Netherlands",
 }
 
-DIMENSION_LABELS = {
-    "freq": "Time frequency",
-    "geo": "Geopolitical entity (reporting)",
-    "na_item": "National accounts indicator (ESA 2010)",
-    "sector": "Sector",
-    "spdep": "Type of expenditure",
-    "spdepm": "Means-testing",
-    "spscheme": "Social protection scheme",
-    "time": "Time",
-    "unit": "Unit of measure",
-}
 DIMENSION_CONSTRAINT_LABELS = {
     "freq": "Eurostat frequency",
     "unit": "Eurostat source unit",
@@ -88,12 +81,6 @@ DIMENSION_CONSTRAINT_LABELS = {
 
 
 @dataclass(frozen=True)
-class Item:
-    code: str
-    label: str
-
-
-@dataclass(frozen=True)
 class Dataset:
     dataset_id: str
     package_id: str
@@ -103,7 +90,7 @@ class Dataset:
     filename: str
     title: str
     item_dimension: str
-    items: tuple[Item, ...]
+    items: tuple[str, ...]  # item codes, in request order
     years: tuple[str, ...]
     fixed: dict[str, str]  # dimension -> code, in request order before the item
     fixed_after: dict[str, str] = field(default_factory=dict)  # after the item
@@ -118,12 +105,23 @@ class Dataset:
     source_concept: str = ""
     concept_notes: str = ""
     excluded: frozenset[tuple[str, str, str]] = frozenset()  # (item, geo, time)
+    # The package and committed cube that keep the excluded coordinates.
+    excluded_owner: tuple[str, str] = ("", "")
+    vintage_note: str = ""
+
+    @property
+    def manifest_id(self) -> str:
+        """The id of the manifest in db/data/eurostat/<data_directory>.
+
+        publish-raw takes it as --package-id, and every entry's R2 key carries it.
+        """
+        return f"eurostat-{self.data_directory.replace('_', '-')}"
 
     @property
     def query(self) -> list[tuple[str, str]]:
         params = [("format", "JSON"), ("lang", "en")]
         params += list(self.fixed.items())
-        params += [(self.item_dimension, item.code) for item in self.items]
+        params += [(self.item_dimension, code) for code in self.items]
         params += list(self.fixed_after.items())
         params += [("geo", geo) for geo in GEOS]
         params += [("time", year) for year in self.years]
@@ -153,13 +151,7 @@ TAXAG = Dataset(
     filename="gov_10a_taxag_household_2022_2025.json",
     title="Main national accounts tax aggregates",
     item_dimension="na_item",
-    items=(
-        Item("D51A_C1", "taxes on individual or household income including holding gains"),
-        Item("D611C", "compulsory employers' actual social contributions"),
-        Item("D613CE", "compulsory employees' actual social contributions"),
-        Item("D613CS", "compulsory actual social contributions by the self-employed"),
-        Item("D613CN", "compulsory actual social contributions by the non-employed"),
-    ),
+    items=("D51A_C1", "D611C", "D613CE", "D613CS", "D613CN"),
     years=("2022", "2023", "2024", "2025"),
     fixed={"freq": "A", "unit": "MIO_EUR", "sector": "S13"},
     record_set_stem="eurostat.gov_10a_taxag.cy{year}.household_tax_and_contribution_revenue.{geo}",
@@ -176,10 +168,15 @@ TAXAG = Dataset(
         "categories received by general government (S13)."
     ),
     excluded=frozenset(("D51A_C1", "BE", year) for year in ("2022", "2023", "2024", "2025")),
+    excluded_owner=("eurostat-gov-10a-taxag-2025", "gov_10a_taxag_2022_2025.json"),
+    vintage_note=(
+        "Artifact year 2026 names this retrieval of the 2022-2025 cube, because "
+        "eurostat-gov-10a-taxag-2025 already holds the July 2026 retrieval."
+    ),
 )
 
 
-def esspros(code: str, title: str, periodic: Item) -> Dataset:
+def esspros(code: str, title: str, periodic: str) -> Dataset:
     return Dataset(
         dataset_id=f"spr_exp_{code}",
         package_id=f"eurostat-spr-exp-{code}",
@@ -189,7 +186,7 @@ def esspros(code: str, title: str, periodic: Item) -> Dataset:
         filename=f"spr_exp_{code}_cash_2022_2024.json",
         title=title,
         item_dimension="spdep",
-        items=(Item("CASH", "cash benefits"), periodic),
+        items=("CASH", periodic),
         years=("2022", "2023", "2024"),
         fixed={"freq": "A", "spscheme": "TOTAL"},
         fixed_after={"spdepm": "TOTAL", "unit": "MIO_EUR"},
@@ -214,20 +211,12 @@ def esspros(code: str, title: str, periodic: Item) -> Dataset:
 
 DATASETS = (
     TAXAG,
-    esspros(
-        "ffa",
-        "Family/children function",
-        Item("CASH_P_FAM_ALL", "family or child allowance"),
-    ),
-    esspros("fol", "Old age function", Item("CASH_P_OLD_PEN", "old-age pension")),
-    esspros("fsu", "Survivors function", Item("CASH_P_SRV_PEN", "survivors' pension")),
-    esspros("fdi", "Disability function", Item("CASH_P_DIS_PEN", "disability pension")),
-    esspros(
-        "fun",
-        "Unemployment function",
-        Item("CASH_P_UNE_FULL", "full unemployment benefit"),
-    ),
-    esspros("fex", "Social exclusion n.e.c. function", Item("CASH_P_INC", "income support")),
+    esspros("ffa", "Family/children function", "CASH_P_FAM_ALL"),
+    esspros("fol", "Old age function", "CASH_P_OLD_PEN"),
+    esspros("fsu", "Survivors function", "CASH_P_SRV_PEN"),
+    esspros("fdi", "Disability function", "CASH_P_DIS_PEN"),
+    esspros("fun", "Unemployment function", "CASH_P_UNE_FULL"),
+    esspros("fex", "Social exclusion n.e.c. function", "CASH_P_INC"),
 )
 
 
@@ -264,12 +253,12 @@ def fetch(dataset: Dataset) -> None:
     dataset.path.write_bytes(content)
 
 
-def parsed_rows(dataset: Dataset):
-    content = dataset.path.read_bytes()
+def parsed_rows(dataset: Dataset, path: Path | None = None):
+    content = (path or dataset.path).read_bytes()
     artifact = SourceArtifactMetadata(
         source_name="eurostat",
         source_table=dataset.title,
-        source_file=dataset.filename,
+        source_file=(path or dataset.path).name,
         url=dataset.source_url,
         vintage="",
         sha256=hashlib.sha256(content).hexdigest(),
@@ -293,9 +282,21 @@ def selected(dataset: Dataset, rows) -> list:
     return chosen
 
 
+def manifest_path(dataset: Dataset) -> Path:
+    return DATA / "eurostat" / dataset.data_directory / "manifest.yaml"
+
+
 def manifest_entry(dataset: Dataset, content: bytes) -> dict:
     digest = hashlib.sha256(content).hexdigest()
-    key = f"raw/eurostat/{dataset.package_id}/{dataset.artifact_year}/{digest}/{dataset.filename}"
+    # The key publish-raw --source-id eurostat --package-id <manifest id> expects.
+    key = build_r2_key(
+        source_id="eurostat",
+        package_id=dataset.manifest_id,
+        year=dataset.artifact_year,
+        sha256=digest,
+        filename=dataset.filename,
+        package_path=manifest_path(dataset),
+    )
     geos = ", ".join(GEOS.values())
     return {
         "filename": dataset.filename,
@@ -322,12 +323,12 @@ def manifest_entry(dataset: Dataset, content: bytes) -> dict:
 
 
 def manifest_text(dataset: Dataset, content: bytes) -> str:
-    path = DATA / "eurostat" / dataset.data_directory / "manifest.yaml"
+    path = manifest_path(dataset)
     if path.exists():
         existing = yaml.safe_load(path.read_text())
     else:
         existing = {
-            "source_id": f"eurostat-{dataset.dataset_id.replace('_', '-')}",
+            "source_id": dataset.manifest_id,
             "source_name": f"Eurostat {dataset.dataset_id}",
             "publisher": "Eurostat",
             "source_page": dataset.page,
@@ -346,14 +347,15 @@ def manifest_text(dataset: Dataset, content: bytes) -> str:
     return dump(existing)
 
 
-def record_sets(dataset: Dataset, rows, header: list[str]) -> list[dict]:
+def record_sets(
+    dataset: Dataset, rows, header: list[str], item_labels: dict[str, str]
+) -> list[dict]:
     item_column = column_letter(header.index(dataset.item_dimension))
     guard_dimensions = [
         name
         for name in header[: header.index("value")]
         if name not in (dataset.item_dimension, "time")
     ]
-    item_labels = {item.code: item.label for item in dataset.items}
     # The parser's cell grid holds the header on row 1 and then only the selected
     # observations, in cube order.
     cell_rows = {id(row): index for index, row in enumerate(rows, start=2)}
@@ -463,10 +465,67 @@ def record_sets(dataset: Dataset, rows, header: list[str]) -> list[dict]:
     return sets
 
 
-def package_text(dataset: Dataset, rows) -> str:
+def lower_first(label: str) -> str:
+    return label[:1].lower() + label[1:]
+
+
+def observation_key(dataset: Dataset, row) -> tuple[str, str, str]:
+    return (row.values[dataset.item_dimension], row.values["geo"], row.values["time"])
+
+
+def provisional_note(dataset: Dataset, chosen) -> str:
+    flagged = [row for row in chosen if row.values.get("status") == "p"]
+    if not flagged:
+        return ""
+    cells = "; ".join(
+        f"{geo} {time} {item}"
+        for item, geo, time in sorted(observation_key(dataset, row) for row in flagged)
+    )
+    return (
+        f"Eurostat flags {len(flagged)} selected cells provisional (status p): {cells}. "
+        "Each fact's source row keeps the flag."
+    )
+
+
+def exclusion_note(dataset: Dataset, rows) -> str:
+    owner, filename = dataset.excluded_owner
+    _, owner_rows = parsed_rows(dataset, dataset.path.parent / filename)
+    owner_values = {
+        observation_key(dataset, row): row.values.get("value") for row in owner_rows
+    }
+    revised = [
+        (key, owner_values[key], row.values.get("value"))
+        for row in rows
+        if (key := observation_key(dataset, row)) in dataset.excluded
+        and str(owner_values.get(key)) != str(row.values.get("value"))
+    ]
+    items = sorted({item for item, _, _ in dataset.excluded})
+    geos = sorted({geo for _, geo, _ in dataset.excluded})
+    years = sorted({time for _, _, time in dataset.excluded})
+    note = (
+        f"{', '.join(geos)} {', '.join(items)} observations for {years[0]}-{years[-1]} stay "
+        f"with {owner} ({filename}), so this vintage selects disjoint coordinates."
+    )
+    if revised:
+        changes = "; ".join(
+            f"{time} {old} -> {new}" for (_, _, time), old, new in sorted(revised)
+        )
+        note += (
+            f" This cube revises {len(revised)} of them (million euro, {owner} -> this "
+            f"cube): {changes}. Chronicle keeps the {owner} values for those coordinates."
+        )
+    return note
+
+
+def package_text(dataset: Dataset, content: bytes, rows) -> str:
+    cube = json.loads(content)
     header = list(rows[0].values)
     chosen = selected(dataset, rows)
     dimensions = header[: header.index("value")]
+    item_labels = {
+        code: lower_first(cube["dimension"][dataset.item_dimension]["category"]["label"][code])
+        for code in dataset.items
+    }
     payload = {
         "schema_version": "ledger.source_package.v1",
         "package_id": dataset.package_id,
@@ -474,7 +533,9 @@ def package_text(dataset: Dataset, rows) -> str:
             f"Eurostat {dataset.dataset_id} {dataset.title}, "
             f"{dataset.years[0]}-{dataset.years[-1]}, six EU countries"
         ),
-        "dimension_labels": {name: DIMENSION_LABELS[name] for name in sorted(dimensions)},
+        "dimension_labels": {
+            name: cube["dimension"][name]["label"] for name in sorted(dimensions)
+        },
         "artifact": {
             "source_name": "eurostat",
             "source_table": (
@@ -497,28 +558,31 @@ def package_text(dataset: Dataset, rows) -> str:
                 {name: row.values[name] for name in dimensions} for row in chosen
             ],
         },
-        "record_sets": record_sets(dataset, chosen, header),
+        "record_sets": record_sets(dataset, chosen, header, item_labels),
     }
-    note = """
-    Generated by scripts/build_eurostat_household_benchmark_packages.py; edit the script, not
-    this file. One fact per published Eurostat cell; blank cells are not selected.
-    """
+    notes = [
+        "Generated by scripts/build_eurostat_household_benchmark_packages.py; edit the "
+        "script, not this file. One fact per published Eurostat cell, scaled from million "
+        "euro to euro; blank cells are not selected.",
+        f"Eurostat last updated this cube on {cube['updated'][:10]}.",
+    ]
+    if dataset.vintage_note:
+        notes.append(dataset.vintage_note)
     if dataset.excluded:
-        note += (
-            "\n\nBelgium's D51A_C1 observations for 2022-2025 stay with "
-            "eurostat-gov-10a-taxag-2025, so this vintage selects disjoint coordinates."
-        )
-    return comment(note) + dump(payload)
+        notes.append(exclusion_note(dataset, rows))
+    if provisional := provisional_note(dataset, chosen):
+        notes.append(provisional)
+    return comment("\n\n".join(notes)) + dump(payload)
 
 
 def outputs(dataset: Dataset) -> dict[Path, bytes]:
     content, rows = parsed_rows(dataset)
     return {
-        DATA / "eurostat" / dataset.data_directory / "manifest.yaml": manifest_text(
+        manifest_path(dataset): manifest_text(
             dataset, content
         ).encode(),
         PACKAGES / "eurostat" / dataset.directory / "source_package.yaml": package_text(
-            dataset, rows
+            dataset, content, rows
         ).encode(),
     }
 
