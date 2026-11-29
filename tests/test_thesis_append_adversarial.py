@@ -558,7 +558,20 @@ def test_full_ci_fact_validation_accepts_an_explicit_correction():
     current = effective_current_rows([*rows, correction])
     report = validate_facts([_to_aggregate_fact(row) for row in current])
     assert report.valid, report.to_dict()
-    assert len(current) == len(rows)
+    # The correction replaces the original one for one. Compare with the
+    # ledger's own current view, not its row count: once the ledger holds a
+    # real correction (Thesis's six first-print corrections, 2026-10-19), the
+    # current view is already shorter than the file.
+    assert len(current) == len(effective_current_rows(rows))
+    assert original not in current
+    assert correction in current
+    # And independently of effective_current_rows: check_rows makes every
+    # superseding row name the active version, so each one retires exactly
+    # one distinct row, and the synthetic correction retires the original.
+    superseding = sum(
+        1 for row in rows if (row.get("assertionVersion") or {}).get("supersedes")
+    )
+    assert len(current) == len(rows) - superseding
 
 
 def test_correction_chain_cannot_restore_a_superseded_legacy_value():
@@ -763,9 +776,19 @@ def test_binding_pair_presence_and_shape_are_enforced(
 )
 def test_full_file_check_alone_rejects_joint_manifest_and_file_rewrite(tmp_path):
     lines = _read_lines()
-    rewritten = json.loads(lines[0])
+    rows = [json.loads(line) for line in lines]
+    named = {(row.get("assertionVersion") or {}).get("supersedes") for row in rows}
+    # A row that no later row names: this mode does catch a rewrite that breaks
+    # a supersede link, whatever the manifest says.
+    target = next(
+        index
+        for index, row in enumerate(rows)
+        if "assertionVersion" not in row
+        and expected_assertion_version_id(row) not in named
+    )
+    rewritten = rows[target]
     rewritten["value"] += 1
-    lines[0] = _json_line(rewritten)
+    lines[target] = _json_line(rewritten)
     manifest = _rehash_manifest(lines)
     _write_checker_fixture(tmp_path, "\n".join(lines) + "\n", manifest)
     _init_fixture_repo(tmp_path)

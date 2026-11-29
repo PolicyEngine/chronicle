@@ -10,17 +10,52 @@ period tokens silently stripped).
 
 from __future__ import annotations
 
+import copy
+import datetime as dt
 import doctest
+import hashlib
 import json
 import pathlib
+import re
 import sys
+import tempfile
+import uuid
 
 import pytest
+from hypothesis import HealthCheck, assume, find, given, settings
+from hypothesis import event as hypothesis_event
+from hypothesis import strategies as st
+
+# receipt's effective-id rule (private; effective_current_rows uses it, and
+# check_rows reserves the same id inline after requiring an explicit id to
+# equal the content address): the differential oracle for the generator's.
+from receipt.append_gate import _effective_assertion_id
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import build_series_catalog as bsc  # noqa: E402
+import check_thesis_facts_append as gate  # noqa: E402
+
+# The curated map of reviewed period strips (canonical concept -> identifier
+# field -> strip shape -> spelling -> classify_segments kinds) that
+# test_committed_catalog_is_current_and_valid audits the committed catalog
+# against; its "comment" says how to extend it.
+REVIEWED_STRIPPED_SEGMENTS_PATH = (
+    ROOT / "tests" / "fixtures" / "series_catalog"
+    / "reviewed_stripped_segments.json"
+)
+REVIEWED_STRIPPED_FIXTURE = json.loads(
+    REVIEWED_STRIPPED_SEGMENTS_PATH.read_text(encoding="utf-8")
+)
+REVIEWED_STRIPS: dict[str, dict[str, dict[str, dict[str, list[str]]]]] = (
+    REVIEWED_STRIPPED_FIXTURE["strips"]
+)
+# The reviewed identity anchor (see test_identity_uuid_map_matches_reviewed_
+# anchor and build_series_catalog.identity_anchor_problems).
+IDENTITY_ANCHOR_PATH = (
+    ROOT / "tests" / "fixtures" / "series_catalog" / "identity_anchor.json"
+)
 
 PERIOD_SEGMENTS = [
     "fy2026",
@@ -466,6 +501,115 @@ def test_unit_conflict_is_a_hard_error(tmp_path: pathlib.Path) -> None:
         _build(tmp_path, rows)
 
 
+@pytest.mark.parametrize(
+    "unit",
+    [
+        "thousands",
+        "millions",
+        "usd_millions",
+        "usd_billions",
+        "billions USD",
+        "gbp_billions",
+        "million_cubic_feet",
+        "Trillions",
+        "THOUSANDS",
+        "Millions",
+        "Usd_Billions",
+    ],
+)
+def test_a_current_observation_in_a_scaled_unit_is_refused(
+    tmp_path: pathlib.Path, unit: str
+) -> None:
+    with pytest.raises(SystemExit, match="carries a scale word"):
+        _build(tmp_path, [_row("agency.level", unit=unit)])
+
+
+def test_a_restated_observation_passes_the_scale_refusal(
+    tmp_path: pathlib.Path,
+) -> None:
+    scaled = _row("agency.level", unit="millions")
+    scaled["assertionVersion"] = {"id": "av-1"}
+    restated = _row("agency.level", unit="count")
+    restated["assertionVersion"] = {
+        "id": "av-2",
+        "supersedes": "av-1",
+        "relation": "unit_restatement",
+    }
+    catalog, _ = _build(tmp_path, [scaled, restated])
+    (row,) = catalog["series"]
+    assert row["unit"] == "count"
+    # One scaled row left current elsewhere still stops the build.
+    with pytest.raises(SystemExit, match="agency.other.*carries a scale word"):
+        _build(tmp_path, [scaled, restated, _row("agency.other", unit="thousands")])
+
+
+# Spelled out so the property below doesn't take its answer from SCALE_WORD.
+_SCALED_UNITS = ["thousands", "Millions", "usd_billions", "TRILLION"]
+_PLAIN_UNITS = ["count", "usd", "percent", None]
+
+
+@settings(max_examples=100, deadline=None)
+@given(
+    st.lists(
+        st.lists(
+            st.sampled_from(_SCALED_UNITS + _PLAIN_UNITS),
+            min_size=1,
+            max_size=4,
+        ),
+        min_size=1,
+        max_size=4,
+    )
+)
+def test_a_catalog_builds_exactly_when_no_current_unit_is_scaled(
+    chains: list[list[str | None]],
+) -> None:
+    # The invariant, for every otherwise valid journal: a build succeeds
+    # exactly when no row of the current view carries a scale word, whatever
+    # the superseded rows carry and wherever the scaled row sits.
+    rows = []
+    for series, units in enumerate(chains):
+        previous = None
+        for version, unit in enumerate(units):
+            row = _row(f"agency.s{series}", unit=unit)
+            own = f"av-{series}-{version}"
+            row["assertionVersion"] = {"id": own, "supersedes": previous}
+            previous = own
+            rows.append(row)
+    current = {units[-1] for units in chains}
+    with tempfile.TemporaryDirectory() as name:
+        if current.intersection(_SCALED_UNITS):
+            with pytest.raises(SystemExit, match="carries a scale word"):
+                _build(pathlib.Path(name), rows)
+        else:
+            catalog, _ = _build(pathlib.Path(name), rows)
+            assert {row["unit"] for row in catalog["series"]} == current
+
+
+def test_a_docket_only_series_keeps_its_scaled_target_unit(
+    tmp_path: pathlib.Path,
+) -> None:
+    # A contract registers in this unit, and contracts keep their units. The
+    # series' first observation stores the base unit.
+    seed = {
+        "series": [
+            {
+                "series": "agency.level",
+                "cadence": "monthly",
+                "extras": {"country": "US", "targetUnit": "millions"},
+            }
+        ]
+    }
+    bystander = _row("agency.other")
+    catalog, _ = _build(tmp_path, [bystander], docket=seed)
+    row = next(r for r in catalog["series"] if r["concept"] == "agency.level")
+    assert row["status"] == "docket-only" and row["unit"] == "millions"
+    catalog, _ = _build(
+        tmp_path, [bystander, _row("agency.level", unit="count")], docket=seed
+    )
+    row = next(r for r in catalog["series"] if r["concept"] == "agency.level")
+    assert row["status"] != "docket-only" and row["unit"] == "count"
+
+
 def test_uuid_validation_requires_canonical_and_parsed_uniqueness() -> None:
     base = "abcd1234-ab12-4ab1-8ab1-abcd1234abcd"
     catalog = {
@@ -762,6 +906,7 @@ def test_committed_catalog_is_current_and_valid() -> None:
         bsc.DOCKET_SEED,
         bsc.ExistingCatalog(bsc.CATALOG),
         registry,
+        bsc.ENTITY_FOLDS,
     )
     assert not plan["mints"] and not plan["supersedes"] and not plan["dropped"]
     catalog["uuid_registry_sha256"] = registry.sha256()
@@ -774,29 +919,29 @@ def test_committed_catalog_is_current_and_valid() -> None:
     # digit run 2374 trips the year hint; it is an identifier, not a date,
     # and stays in the identity because the observation was recorded so.
     assert committed["suspect_segments"] == ["LNU02374597"]
-    # Pin extended 2026-09-04 to the catalog at 55bbf3d. Spellings first seen:
-    # week_2026-07-13 at c2aa68d (va.vba.mmwr.claims_inventory: the VA MMWR
-    # publication date for the week ending 2026-07-11, the row's own period,
-    # so a period spelling of this row and not a colliding label; the strip
-    # stands), week_2026-08-15 at 54dbabc8 and week_2026-08-22 at 55bbf3d.
-    # Occurrences as of 55bbf3d: both August keys map to
-    # dol.eta.continued_claims.sa (joined week_2026-08-15 at d77afe2) and
-    # us.dol.initial_claims.sa.
-    # EVERY stripped spelling is auditable, mapped to the canonical
-    # concepts it touched — a statute or edition label colliding with a
-    # period spelling can only be caught here.
-    assert sorted(committed["stripped_segments"]) == [
-        "2026-05", "2026-06", "2026-06-18", "2026-07", "2026_05",
-        "2026_06", "2026_06_18", "2026_07", "2026_q2", "after_june_2026",
-        "after_mpc_june_2026", "april_2026", "feb_2026",
-        "february_to_april_2026", "fy2024", "fy2025", "july_2026",
-        "june_2026", "may_2026", "q1_2026", "week_2026-06-13",
-        "week_2026-06-20", "week_2026-06-27", "week_2026-07-04",
-        "week_2026-07-11", "week_2026-07-13", "week_2026-07-18",
-        "week_2026-07-25", "week_2026-08-01", "week_2026-08-08",
-        "week_2026-08-15", "week_2026-08-22", "week_2026_06_13",
-        "week_ending_2026_06_06",
-    ]
+    # EVERY stripped spelling is audited, mapped to the canonical concepts
+    # it touched: a statute or edition label colliding with a period
+    # spelling can only be caught here. Until 2026-09-30 this was an exact
+    # list of spellings, so every append that recorded the next weekly
+    # claims print (week_2026-08-29, ...) failed this required check and
+    # the resolver merged past it. The audit now asks the question the list
+    # stood for, strip by strip: has a curator already decided that this
+    # concept's segments in this identifier field and shape (same kept
+    # segments, same position, same spelling template) are period labels,
+    # and does every observation behind the strip spell its own declared
+    # period directly? New concepts, new templates, a period spelled in a
+    # new field or position, overlap strips, and reviewed strips that
+    # disappear or change kind still fail. See REVIEWED_STRIPPED_SEGMENTS_PATH.
+    problems = bsc.stripped_segment_review_problems(
+        committed["stripped_segments"],
+        plan["strips"],
+        REVIEWED_STRIPS,
+    )
+    assert problems == [], (
+        "unreviewed period strips — review each and record it in "
+        f"{REVIEWED_STRIPPED_SEGMENTS_PATH.relative_to(ROOT)}:\n"
+        + "\n".join(problems)
+    )
     assert committed["stripped_segments"]["after_mpc_june_2026"] == [
         "boe.bank_rate"
     ]
@@ -807,7 +952,1136 @@ def test_committed_catalog_is_current_and_valid() -> None:
     assert committed["docket_seed_sha256"] is not None
     assert committed["uuid_registry_sha256"] == registry.sha256()
     assert bsc.DOCKET_SEED.exists()
-    assert len(committed["series"]) == 228
+    # 228 -> 221 at the d353 entity fold (2026-10-12): seven hand-recorded
+    # May 2026 lineages folded into their economy/aggregate siblings.
+    assert committed["entity_folds_sha256"] == bsc.hashlib.sha256(
+        bsc.ENTITY_FOLDS.read_bytes()
+    ).hexdigest()
+    assert len(committed["series"]) == 221
+
+
+# --- The stripped-segment audit ---------------------------------------------
+
+
+CLAIMS = "us.dol.initial_claims.sa"
+CONTINUED = "dol.eta.continued_claims.sa"
+RID = "source_record_id"
+CONCEPT_FIELD = "measure.concept"
+
+
+def _committed_build() -> tuple[dict, dict]:
+    committed = json.loads(bsc.CATALOG.read_text(encoding="utf-8"))
+    _, plan = bsc.build_catalog(
+        bsc.OBSERVATIONS,
+        bsc.DOCKET_SEED,
+        bsc.ExistingCatalog(bsc.CATALOG),
+        bsc.UuidRegistry.load(bsc.UUID_REGISTRY),
+        bsc.ENTITY_FOLDS,
+    )
+    return committed, plan
+
+
+def _pairs(stripped: dict) -> set[tuple[str, str]]:
+    return {(s, c) for s, concepts in stripped.items() for c in concepts}
+
+
+def _names(problems: list[str], spelling: str, concept: str) -> list[str]:
+    return [p for p in problems if p.startswith(f"{spelling!r} on {concept!r}")]
+
+
+def _strips(records: dict) -> dict:
+    """Nest ``{(concept, field, shape, spelling): kinds}`` records as a
+    ``strips`` map (concept -> field -> shape -> spelling -> kinds)."""
+    out: dict = {}
+    for (concept, field, shape, spelling), kinds in records.items():
+        out.setdefault(concept, {}).setdefault(field, {}).setdefault(
+            shape, {}
+        )[spelling] = sorted(kinds)
+    return out
+
+
+def _segments(records) -> dict[str, list[str]]:
+    """The catalog ``stripped_segments`` those records amount to."""
+    out: dict[str, set[str]] = {}
+    for concept, _, _, spelling in records:
+        out.setdefault(spelling, set()).add(concept)
+    return {s: sorted(out[s]) for s in sorted(out)}
+
+
+def test_reviewed_stripped_segments_fixture_is_wellformed() -> None:
+    fixture = REVIEWED_STRIPPED_FIXTURE
+    assert set(fixture) == {
+        "comment", "reviewed_catalog_commit", "notes", "strips",
+    }
+    reviewed = fixture["strips"]
+    committed = json.loads(bsc.CATALOG.read_text(encoding="utf-8"))
+    row_concepts = {row["concept"] for row in committed["series"]}
+    assert list(reviewed) == sorted(reviewed)
+    assert set(reviewed) <= row_concepts
+    for concept, by_field in reviewed.items():
+        assert by_field and list(by_field) == sorted(by_field), concept
+        assert set(by_field) <= set(bsc.IDENTIFIER_FIELDS), concept
+        for field, by_shape in by_field.items():
+            assert by_shape and list(by_shape) == sorted(by_shape), field
+            for shape, by_spelling in by_shape.items():
+                slots = bsc.shape_slot_templates(shape)
+                assert slots, shape
+                assert by_spelling and list(by_spelling) == sorted(
+                    by_spelling
+                ), shape
+                for spelling, kinds in by_spelling.items():
+                    assert bsc._is_strippable_spelling(spelling), spelling
+                    assert bsc.period_spelling_template(spelling) in slots, (
+                        shape, spelling,
+                    )
+                    assert kinds and kinds == sorted(set(kinds)), kinds
+                    assert set(kinds) <= {"derived", "overlap"}, kinds
+    records = bsc.strip_records(reviewed)
+    assert set(fixture["notes"]) <= {spelling for *_, spelling in records}
+    # The June 13 initial-claims pair is one observation's week, spelled
+    # with hyphens in its source_record_id and underscores in its concept;
+    # both are kept, in their own fields and shapes, and both are overlap
+    # strips (see the fixture notes).
+    assert {
+        key: kinds for key, kinds in records.items()
+        if key[3] in ("week_2026-06-13", "week_2026_06_13")
+    } == {
+        (CLAIMS, CONCEPT_FIELD, f"{CLAIMS}.{{P:week_9999_99_99}}",
+         "week_2026_06_13"): {"overlap"},
+        (CLAIMS, RID, f"{CLAIMS}.{{P:week_9999-99-99}}",
+         "week_2026-06-13"): {"overlap"},
+    }
+    rows = [
+        json.loads(line)
+        for line in bsc.OBSERVATIONS.read_text(encoding="utf-8").splitlines()
+        if "week_2026-06-13" in line or "week_2026_06_13" in line
+    ]
+    # One observation, though a later row may restate it in another unit.
+    assert len({row["source_record_id"] for row in rows}) == 1
+    for row in rows:
+        assert row["source_record_id"].endswith(".week_2026-06-13")
+        assert row["measure"]["concept"].endswith(".week_2026_06_13")
+        assert row["period"] == {"type": "month", "value": "2026-06"}
+
+
+def test_strips_match_an_independent_replay() -> None:
+    """Differential: re-derive every strip from the committed ledger with
+    classify_segments and period_spelling_template alone (its identifier
+    field, its shape, and its kinds), resolving each observation to its
+    catalog row through that row's concept and aliases at the same
+    geography and entity, and require the builder's plan and the catalog
+    to agree. A row an active entity fold absorbs (its geography and
+    entity are the fold's, and its concept is one of the fold's declared
+    absorbed_names, all read straight from the seed) resolves at the
+    fold's survivor entity."""
+    from check_thesis_facts_append import effective_current_rows
+
+    committed, plan = _committed_build()
+    owners: dict[tuple[str, str, str], set[str]] = {}
+    for row in committed["series"]:
+        dims = (
+            bsc._geo_key(row.get("geography")),
+            bsc._entity_key(row.get("entity")),
+        )
+        for name in [row["concept"], *row["aliases"]]:
+            owners.setdefault((name, *dims), set()).add(row["concept"])
+    rows = [
+        json.loads(line)
+        for line in bsc.OBSERVATIONS.read_text(encoding="utf-8").splitlines()
+        if line.strip()
+    ]
+    seed = json.loads(bsc.ENTITY_FOLDS.read_text(encoding="utf-8"))
+    active = [fold for fold in seed["folds"] if not fold.get("undone")]
+    replay: dict[tuple[str, str, str, str], set[str]] = {}
+    folded = 0
+    for obs in effective_current_rows(rows):
+        period = obs.get("period") or {}
+        raw = obs["measure"]["concept"]
+        dims = (
+            bsc._geo_key(obs.get("geography") or None),
+            bsc._entity_key(obs.get("entity") or None),
+        )
+        pattern_concept = bsc.concept_for(bsc.family_pattern(raw, period))
+        survivors = {
+            bsc._entity_key(fold["survivor_entity"])
+            for fold in active
+            if dims == (
+                bsc._geo_key(fold["geography"]),
+                bsc._entity_key(fold["absorbed_entity"]),
+            )
+            and pattern_concept in fold["absorbed_names"]
+        }
+        if survivors:
+            (survivor,) = survivors
+            dims = (dims[0], survivor)
+            folded += 1
+        (canonical,) = owners.get((pattern_concept, *dims)) or owners[
+            (raw, *dims)
+        ]
+        for field, identifier in (
+            (CONCEPT_FIELD, raw), (RID, obs["source_record_id"]),
+        ):
+            classified = bsc.classify_segments(identifier, period)
+            shape = ".".join(
+                segment if kind == "kept"
+                else "{P:" + bsc.period_spelling_template(segment) + "}"
+                for segment, kind in classified
+            )
+            for segment, kind in classified:
+                if kind != "kept":
+                    replay.setdefault(
+                        (canonical, field, shape, segment), set()
+                    ).add(kind)
+    assert active and folded >= len(active)  # the folds are exercised
+    assert plan["strips"] == _strips(replay)
+    assert _segments(replay) == committed["stripped_segments"]
+
+
+@pytest.mark.parametrize("continued_claims_printed", [False, True])
+def test_committed_audit_fails_on_corrupted_catalogs(
+    continued_claims_printed: bool,
+) -> None:
+    # Each corruption must add a problem naming its pair, whatever else the
+    # committed catalog is waiting on (that is the committed test's job).
+    committed, plan = _committed_build()
+    segments = {s: list(c) for s, c in committed["stripped_segments"].items()}
+    live = bsc.strip_records(plan["strips"])
+    audit = bsc.stripped_segment_review_problems
+    claims_shape = f"{CLAIMS}.{{P:week_9999-99-99}}"
+    # A week no initial-claims print has reached: a year past the latest
+    # week this concept's source_record_id strips, so the cases below keep
+    # naming an unprinted week as weekly claims prints land
+    # (week_2026-09-19, the original choice, was printed at d7e45bc5).
+    printed_weeks = sorted(
+        spelling[len("week_"):]
+        for concept, field, shape, spelling in live
+        if (concept, field, shape) == (CLAIMS, RID, claims_shape)
+    )
+    unprinted_week = "week_" + (
+        dt.date.fromisoformat(printed_weeks[-1]) + dt.timedelta(weeks=52)
+    ).isoformat()
+    # Only the initial-claims pair need be unprinted: another concept may
+    # print that week first (continued claims, parametrized below), which
+    # is a valid strip and must not break this self-test.
+    assert CLAIMS not in segments.get(unprinted_week, [])
+    if continued_claims_printed:
+        continued_shape = f"{CONTINUED}.{{P:week_9999-99-99}}.first_print"
+        assert (CONTINUED, RID, continued_shape) in {k[:3] for k in live}
+        before = audit(segments, _strips(live), REVIEWED_STRIPS)
+        live[(CONTINUED, RID, continued_shape, unprinted_week)] = {"derived"}
+        segments.setdefault(unprinted_week, []).append(CONTINUED)
+        assert audit(segments, _strips(live), REVIEWED_STRIPS) == before
+        assert unprinted_week in segments
+    baseline = set(audit(segments, _strips(live), REVIEWED_STRIPS))
+
+    def corrupt(spelling, concept, strip_kinds, field, shape, *,
+                in_plan=True):
+        bad_segments = {s: list(c) for s, c in segments.items()}
+        if concept not in bad_segments.get(spelling, []):
+            bad_segments.setdefault(spelling, []).append(concept)
+        bad = dict(live)
+        if in_plan:
+            bad[(concept, field, shape, spelling)] = set(strip_kinds)
+        return _names(
+            sorted(
+                set(audit(bad_segments, _strips(bad), REVIEWED_STRIPS))
+                - baseline
+            ),
+            spelling, concept,
+        )
+
+    # A reviewed spelling disappears.
+    gone = {k: v for k, v in live.items() if k[3] != "after_mpc_june_2026"}
+    assert _names(
+        audit(_segments(gone), _strips(gone), REVIEWED_STRIPS),
+        "after_mpc_june_2026", "boe.bank_rate",
+    )
+    # A concept strips for the first time, as the 2026-09-24 proposal (#289)
+    # did when abs.labour.unemployment_rate took its first print beside the
+    # already-observed abs.labour.unemployment_rate.australia.
+    never = "corrupt.never_observed.rate"
+    assert corrupt(
+        "2026_08", never, ["derived"], RID, f"{never}.{{P:9999_99}}"
+    )
+    # A reviewed concept strips a spelling template it never used.
+    assert corrupt(
+        "2026_08", CLAIMS, ["derived"], RID, f"{CLAIMS}.{{P:9999_99}}"
+    )
+    # A reviewed concept and template in a new shape: the review of #309 at
+    # 0852fcd6 (its period spelled inside measure.concept, where it moves
+    # the family pattern), in the other field, or beside a new kept segment.
+    cpi = "abs.cpi.all_groups.yoy"
+    cpi_rid = f"{cpi}.{{P:9999_99}}.first_print"
+    assert (cpi, RID, cpi_rid, "2026_08") in live
+    for field, shape in (
+        (CONCEPT_FIELD, "abs.cpi.{P:9999_99}.all_groups.yoy"),
+        (CONCEPT_FIELD, cpi_rid),
+        (RID, f"{cpi}.{{P:9999_99}}.revised"),
+    ):
+        named = corrupt("2026_09", cpi, ["derived"], field, shape)
+        assert named and f"first strip in {field} shape {shape!r}" in (
+            named[0]
+        ), named
+    assert not corrupt("2026_09", cpi, ["derived"], RID, cpi_rid)
+    # A reviewed concept and shape, but an overlap strip.
+    assert corrupt(unprinted_week, CLAIMS, ["overlap"], RID, claims_shape)
+    # A reviewed strip that an observation now reaches as an overlap.
+    assert corrupt(
+        "week_2026-08-22", CLAIMS, ["derived", "overlap"], RID, claims_shape
+    )
+    # A statute label on a reviewed concept.
+    assert corrupt(
+        "section_2026", "boe.bank_rate", ["derived"], RID,
+        "boe.bank_rate.{P:section_9999}",
+    )
+    # A plan strip whose spelling fills no slot of its (reviewed) shape.
+    assert corrupt("2026_08", CLAIMS, ["derived"], RID, claims_shape) == [
+        f"'2026_08' on '{CLAIMS}': stripped spelling fills no slot of its "
+        f"source_record_id shape '{claims_shape}'"
+    ]
+    # A non-period spelling is refused even when a curator listed it.
+    bogus_key = (
+        "boe.bank_rate", RID, "boe.bank_rate.{P:section_9999}",
+        "section_2026",
+    )
+    bogus_live = {**live, bogus_key: {"derived"}}
+    bogus_reviewed = _strips(
+        {**bsc.strip_records(REVIEWED_STRIPS), bogus_key: {"derived"}}
+    )
+    assert set(audit(
+        _segments(bogus_live), _strips(bogus_live), bogus_reviewed
+    )) - baseline == {
+        "'section_2026' on 'boe.bank_rate': stripped spelling is not a "
+        "period token"
+    }
+    # The catalog claims a strip the build plan does not make.
+    assert corrupt(
+        unprinted_week, CLAIMS, ["derived"], RID, claims_shape,
+        in_plan=False,
+    )
+    # And the routine case the exact list used to reject passes.
+    assert not corrupt(unprinted_week, CLAIMS, ["derived"], RID, claims_shape)
+
+
+def test_a_reviewed_template_in_a_new_concept_position_needs_review(
+    tmp_path: pathlib.Path,
+) -> None:
+    """Regression from the review of #309 at 0852fcd6, on the real ledger:
+    a copy of the 2026-08 ABS CPI first print moved to 2026-09, with the
+    period also spelled INSIDE measure.concept. The builder folds it into
+    the reviewed identity (family pattern abs.cpi.{P}.all_groups.yoy,
+    canonical concept abs.cpi.all_groups.yoy: no mint), so an audit keyed
+    on concept and spelling template alone let the slot borrow the
+    source_record_id decision. Scoped by field and shape, it is reported,
+    and only the new measure.concept shape is."""
+    _, committed_plan = _committed_build()
+    committed = json.loads(bsc.CATALOG.read_text(encoding="utf-8"))
+    baseline = set(bsc.stripped_segment_review_problems(
+        committed["stripped_segments"], committed_plan["strips"],
+        REVIEWED_STRIPS,
+    ))
+    text = bsc.OBSERVATIONS.read_text(encoding="utf-8")
+    (source,) = [
+        json.loads(line) for line in text.splitlines()
+        if json.loads(line)["source_record_id"]
+        == "abs.cpi.all_groups.yoy.2026_08.first_print"
+    ]
+    assert source["period"] == {"type": "month", "value": "2026-08"}
+    row = json.loads(json.dumps(source))
+    row.pop("assertionVersion", None)
+    row["period"]["value"] = "2026-09"
+    row["measure"]["concept"] = "abs.cpi.2026_09.all_groups.yoy"
+    row["source_record_id"] = "abs.cpi.all_groups.yoy.2026_09.first_print"
+    observations = tmp_path / "obs.jsonl"
+    observations.write_text(text + json.dumps(row) + "\n", encoding="utf-8")
+    catalog, plan = bsc.build_catalog(
+        observations,
+        bsc.DOCKET_SEED,
+        bsc.ExistingCatalog(bsc.CATALOG),
+        bsc.UuidRegistry.load(bsc.UUID_REGISTRY),
+        bsc.ENTITY_FOLDS,
+    )
+    assert not plan["mints"] and not plan["supersedes"]
+    assert not plan["dropped"]
+    (series,) = [
+        s for s in catalog["series"] if s["concept"] == "abs.cpi.all_groups.yoy"
+    ]
+    assert "abs.cpi.{P}.all_groups.yoy" in series["family_patterns"]
+    cpi = plan["strips"]["abs.cpi.all_groups.yoy"]
+    assert cpi[RID]["abs.cpi.all_groups.yoy.{P:9999_99}.first_print"][
+        "2026_09"
+    ] == ["derived"]
+    problems = bsc.stripped_segment_review_problems(
+        catalog["stripped_segments"], plan["strips"], REVIEWED_STRIPS
+    )
+    assert set(problems) - baseline == {
+        "'2026_09' on 'abs.cpi.all_groups.yoy': first strip in "
+        "measure.concept shape 'abs.cpi.{P:9999_99}.all_groups.yoy' for "
+        "this concept — confirm it is a period label, not a statute, "
+        "cohort, or edition label, and add it to the reviewed map"
+    }
+
+
+def _successor(period: dict) -> dict | None:
+    ptype, value = period.get("type"), str(period.get("value"))
+    if ptype == "week_ending":
+        end = dt.date.fromisoformat(value) + dt.timedelta(days=7)
+        return {"type": ptype, "value": end.isoformat()}
+    if ptype in ("month", "quarter"):
+        year, month = map(int, value.split("-"))
+        month += 1 if ptype == "month" else 3
+        year, month = year + (month - 1) // 12, (month - 1) % 12 + 1
+        return {"type": ptype, "value": f"{year}-{month:02d}"}
+    if ptype in ("fiscal_year", "year", "calendar_year", "tax_year"):
+        return {"type": ptype, "value": str(int(value) + 1)}
+    return None
+
+
+def _month_styles(spelling: str) -> tuple[str, ...]:
+    """How each month word of ``spelling`` is written: ``full``, ``abbrev``,
+    or ``either`` for ``may``, which is both."""
+    return tuple(
+        "either" if word == "may"
+        else "full" if word in bsc.MONTHS_FULL
+        else "abbrev"
+        for word in bsc._MONTH_WORD_RE.findall(spelling)
+    )
+
+
+def _respell(identifier: str, period: dict, successor: dict) -> str | None:
+    """``identifier`` with each strip of ``period`` rewritten as the same
+    template's spelling of ``successor``, month words kept full or
+    abbreviated as they were; None if any strip has no such spelling (an
+    overlap strip). ``may`` is both styles, so its successor is written in
+    full (``june``, not ``jun``); either is a continuation of the shape."""
+    variants = bsc.period_token_variants(successor)
+    parts = []
+    for segment, kind in bsc.classify_segments(identifier, period):
+        if kind == "kept":
+            parts.append(segment)
+            continue
+        template = bsc.period_spelling_template(segment)
+        styles = _month_styles(segment)
+        same = [
+            v for v in variants
+            if bsc.period_spelling_template(v) == template
+            and all(
+                "either" in (a, b) or a == b
+                for a, b in zip(styles, _month_styles(v))
+            )
+        ]
+        if len(same) > 1:
+            same = [v for v in same if "abbrev" not in _month_styles(v)]
+        if kind != "derived" or len(same) != 1:
+            return None
+        parts.append(same[0])
+    return ".".join(parts)
+
+
+def test_next_period_of_every_committed_series_passes_the_audit(
+    tmp_path: pathlib.Path,
+) -> None:
+    """The append the exact list rejected, on real data: for EVERY current
+    observation whose source_record_id strips a period and whose strips are
+    all direct spellings of its period, append the NEXT period written the
+    same way. The rebuilt catalog grows new spellings and lands them on the
+    existing identities, and with the committed strips taken as reviewed,
+    none of the new ones needs review. (Whether the committed strips ARE
+    reviewed is the committed test's question; on a clean branch the two
+    maps agree.)"""
+    from check_thesis_facts_append import effective_current_rows
+
+    rows = [
+        json.loads(line)
+        for line in bsc.OBSERVATIONS.read_text(encoding="utf-8").splitlines()
+        if line.strip()
+    ]
+    appended = []
+    eligible = 0
+    for obs in effective_current_rows(rows):
+        period = obs.get("period") or {}
+        successor = _successor(period)
+        kinds = [
+            kind
+            for identifier in (obs["source_record_id"], obs["measure"]["concept"])
+            for _, kind in bsc.classify_segments(identifier, period)
+            if kind != "kept"
+        ]
+        if successor is None or not any(
+            kind != "kept"
+            for _, kind in bsc.classify_segments(obs["source_record_id"], period)
+        ) or set(kinds) != {"derived"}:
+            continue
+        eligible += 1
+        rid = _respell(obs["source_record_id"], period, successor)
+        concept = _respell(obs["measure"]["concept"], period, successor)
+        if rid is None or concept is None:
+            continue
+        nxt = json.loads(json.dumps(obs))
+        nxt.pop("assertionVersion", None)
+        nxt["period"] = successor
+        nxt["source_record_id"] = rid
+        nxt["measure"]["concept"] = concept
+        appended.append(nxt)
+    # Every eligible observation, month names included; most of the ledger.
+    assert len(appended) == eligible >= 200
+    observations = tmp_path / "obs.jsonl"
+    observations.write_text(
+        bsc.OBSERVATIONS.read_text(encoding="utf-8")
+        + "".join(json.dumps(r) + "\n" for r in appended),
+        encoding="utf-8",
+    )
+    catalog, plan = bsc.build_catalog(
+        observations,
+        bsc.DOCKET_SEED,
+        bsc.ExistingCatalog(bsc.CATALOG),
+        bsc.UuidRegistry.load(bsc.UUID_REGISTRY),
+        bsc.ENTITY_FOLDS,
+    )
+    assert not plan["mints"] and not plan["supersedes"]
+    assert not plan["dropped"] and not plan["enrich_retires"]
+    committed = json.loads(bsc.CATALOG.read_text(encoding="utf-8"))
+    new_pairs = _pairs(catalog["stripped_segments"]) - _pairs(
+        committed["stripped_segments"]
+    )
+    assert len(new_pairs) >= 50
+    _, committed_plan = _committed_build()
+    # Every new strip lands in a shape its concept already strips in.
+    assert {key[:3] for key in bsc.strip_records(plan["strips"])} == {
+        key[:3] for key in bsc.strip_records(committed_plan["strips"])
+    }
+    assert bsc.stripped_segment_review_problems(
+        catalog["stripped_segments"],
+        plan["strips"],
+        committed_plan["strips"],
+    ) == []
+
+
+def _strip_builds(
+    tmp_path: pathlib.Path,
+    base: list[dict],
+    appended: list[dict],
+    reviewed: dict | None = None,
+) -> tuple[dict, dict, list[str]]:
+    """Build ``base`` (its strips become the reviewed map unless one is
+    given), append ``appended``, rebuild on the first build's catalog, and
+    audit the result. UUID staging is not under test here, so the builds
+    skip ``main`` (and its git calls) and inherit from the catalog alone.
+    Returns the reviewed map, the rebuilt catalog, and the problems."""
+    first, first_plan = _build(tmp_path, base, docket=SEED)
+    if reviewed is None:
+        reviewed = first_plan["strips"]
+    catalog, plan = _build(
+        tmp_path, [*base, *appended], existing=first, docket=SEED
+    )
+    problems = bsc.stripped_segment_review_problems(
+        catalog["stripped_segments"], plan["strips"], reviewed
+    )
+    return reviewed, catalog, problems
+
+
+def _strip_audit(
+    tmp_path: pathlib.Path,
+    base: list[dict],
+    appended: list[dict],
+    reviewed: dict | None = None,
+) -> list[str]:
+    return _strip_builds(tmp_path, base, appended, reviewed)[2]
+
+
+def _weekly(end: str, role: str = "ui_claimant") -> dict:
+    return _row(
+        CLAIMS,
+        rid=f"{CLAIMS}.week_{end}",
+        unit="count",
+        period={"type": "week_ending", "value": end},
+        entity={"name": "person", "role": role},
+    )
+
+
+def test_strip_audit_passes_the_next_print(tmp_path: pathlib.Path) -> None:
+    def monthly(value: str) -> dict:
+        return _row(
+            "census.m3.orders_mom",
+            rid=f"census.m3.orders_mom.{value.replace('-', '_')}",
+            period={"type": "month", "value": value},
+        )
+
+    assert _strip_audit(
+        tmp_path,
+        [_weekly("2026-08-15"), _weekly("2026-08-22"), monthly("2026-06")],
+        [_weekly("2026-08-29"), _weekly("2026-09-05"), monthly("2026-07")],
+    ) == []
+
+
+def test_strip_audit_flags_a_label_on_a_new_concept(
+    tmp_path: pathlib.Path,
+) -> None:
+    # A statute label that spells its row's own period: mechanically a
+    # period, and only a curator can say otherwise. Its concept has never
+    # stripped, so nothing reviewed covers it.
+    statute = _row(
+        "treasury.debt_limit.suspension_act",
+        rid="treasury.debt_limit.suspension_act.2026_09.first_print",
+        period={"type": "month", "value": "2026-09"},
+    )
+    problems = _strip_audit(tmp_path, [_weekly("2026-08-22")], [statute])
+    assert problems == [
+        "'2026_09' on 'treasury.debt_limit.suspension_act': first strip in "
+        "source_record_id shape "
+        "'treasury.debt_limit.suspension_act.{P:9999_99}.first_print' for "
+        "this concept — confirm it is a period label, not a statute, "
+        "cohort, or edition label, and add it to the reviewed map"
+    ]
+
+
+def test_strip_audit_flags_a_new_template_on_a_reviewed_concept(
+    tmp_path: pathlib.Path,
+) -> None:
+    ending = _row(
+        CLAIMS,
+        rid=f"{CLAIMS}.week_ending_2026_08_29",
+        unit="count",
+        period={"type": "week_ending", "value": "2026-08-29"},
+        entity={"name": "person", "role": "ui_claimant"},
+    )
+    problems = _strip_audit(tmp_path, [_weekly("2026-08-22")], [ending])
+    assert len(problems) == 1
+    assert _names(problems, "week_ending_2026_08_29", CLAIMS)
+    assert (
+        f"first strip in source_record_id shape "
+        f"'{CLAIMS}.{{P:week_ending_9999_99_99}}'"
+    ) in problems[0]
+
+
+@pytest.mark.parametrize(
+    ("concept", "rid", "field", "shape"),
+    [
+        # The review of #309 at 0852fcd6: the period also spelled inside
+        # measure.concept, where it moves the family pattern but not the
+        # canonical concept.
+        ("agency.2026_09.rate", "agency.rate.2026_09",
+         CONCEPT_FIELD, "agency.{P:9999_99}.rate"),
+        # The very shape string of the reviewed source_record_id strips,
+        # but in the other field.
+        ("agency.rate.2026_09", "agency.rate.2026_09",
+         CONCEPT_FIELD, "agency.rate.{P:9999_99}"),
+        # A new kept segment beside a reviewed slot (a revision).
+        ("agency.rate", "agency.rate.2026_09.revised",
+         RID, "agency.rate.{P:9999_99}.revised"),
+        # The reviewed template in a new position of source_record_id.
+        ("agency.rate", "agency.2026_09.rate",
+         RID, "agency.{P:9999_99}.rate"),
+    ],
+)
+def test_strip_audit_flags_a_reviewed_template_in_a_new_shape(
+    tmp_path: pathlib.Path, concept: str, rid: str, field: str, shape: str,
+) -> None:
+    def monthly(value: str, concept: str, rid: str) -> dict:
+        return _row(concept, rid=rid, period={"type": "month", "value": value})
+
+    # Reviewed: agency.rate's source_record_id strips, in shape
+    # agency.rate.{P:9999_99}.
+    base = [
+        monthly("2026-07", "agency.rate", "agency.rate.2026_07"),
+        monthly("2026-08", "agency.rate", "agency.rate.2026_08"),
+    ]
+    _, catalog, problems = _strip_builds(
+        tmp_path, base, [monthly("2026-09", concept, rid)]
+    )
+    # Every case folds into the reviewed identity, so nothing but the
+    # strip audit sees it.
+    assert [row["concept"] for row in catalog["series"]].count(
+        "agency.rate"
+    ) == 1
+    assert problems == [
+        f"'2026_09' on 'agency.rate': first strip in {field} shape "
+        f"{shape!r} for this concept — confirm it is a period label, not a "
+        "statute, cohort, or edition label, and add it to the reviewed map"
+    ]
+
+
+def test_strip_audit_flags_an_overlap_strip_on_a_reviewed_template(
+    tmp_path: pathlib.Path,
+) -> None:
+    # The June 13 defect again: a weekly print declared as a month, on a
+    # second entity of the reviewed concept.
+    monthly = _row(
+        CLAIMS,
+        rid=f"{CLAIMS}.week_2026-09-12",
+        unit="count",
+        period={"type": "month", "value": "2026-09"},
+        entity={"name": "person", "role": "ui_initial_claimant"},
+    )
+    problems = _strip_audit(tmp_path, [_weekly("2026-08-22")], [monthly])
+    assert problems == [
+        f"'week_2026-09-12' on '{CLAIMS}': unreviewed overlap strip "
+        f"(kinds ['overlap']) in source_record_id shape "
+        f"'{CLAIMS}.{{P:week_9999-99-99}}' — the identifier names a window "
+        "that only overlaps its row's declared period; review it"
+    ]
+
+
+def test_strip_audit_flags_a_reviewed_strip_reached_by_overlap(
+    tmp_path: pathlib.Path,
+) -> None:
+    # Same spelling, same concept, same shape, already reviewed — but this
+    # observation declares a month, so the reviewed strip gains a kind.
+    monthly = _row(
+        CLAIMS,
+        rid=f"{CLAIMS}.week_2026-08-22",
+        unit="count",
+        period={"type": "month", "value": "2026-08"},
+        entity={"name": "person", "role": "ui_initial_claimant"},
+    )
+    problems = _strip_audit(tmp_path, [_weekly("2026-08-22")], [monthly])
+    assert len(problems) == 1
+    assert "gained kinds ['overlap']" in problems[0]
+
+
+def test_strip_audit_flags_a_reviewed_strip_that_is_gone(
+    tmp_path: pathlib.Path,
+) -> None:
+    claims_shape = f"{CLAIMS}.{{P:week_9999-99-99}}"
+    reviewed = _strips({
+        (CLAIMS, RID, claims_shape, "week_2026-08-22"): {"derived"},
+        (CONTINUED, RID, f"{CONTINUED}.{{P:week_9999-99-99}}.first_print",
+         "week_2026-08-29"): {"derived"},
+        # Still stripped, but no longer in this shape.
+        (CLAIMS, CONCEPT_FIELD, claims_shape, "week_2026-08-22"): {
+            "derived"
+        },
+    })
+    problems = _strip_audit(
+        tmp_path, [_weekly("2026-08-22")], [], reviewed=reviewed
+    )
+    assert problems == [
+        "'week_2026-08-22' on 'us.dol.initial_claims.sa': reviewed strip in "
+        f"measure.concept shape '{claims_shape}' is gone from the catalog "
+        "— a superseded observation, curation, or a builder change; "
+        "re-review and update the reviewed map",
+        "'week_2026-08-29' on 'dol.eta.continued_claims.sa': reviewed strip "
+        "in source_record_id shape "
+        f"'{CONTINUED}.{{P:week_9999-99-99}}.first_print' is gone from the "
+        "catalog — a superseded observation, curation, or a builder "
+        "change; re-review and update the reviewed map",
+    ]
+
+
+# --- Properties of the stripped-segment audit --------------------------------
+#
+# Invariants, for every input:
+#  T1  a spelling's template depends only on how it is written, never on the
+#      period it names (same family, any two dates -> same template);
+#  T2  different ways of writing a period get different templates;
+#  T3  every family used below spells its own period directly;
+#  T4  an identifier's strip shape depends only on its kept segments, where
+#      its period sits, and how it is written: never on the period named,
+#      and different positions or templates give different shapes;
+#  A1  routine continuation passes: appending further periods of observed
+#      series, each written as that series already writes them, never
+#      creates a problem (end to end, through the real builder);
+#  A2  soundness: a strip on a concept with no reviewed strip in its field
+#      and shape (a new concept, a new template, the period spelled in a
+#      new field or position, a new kept segment), or with an unreviewed
+#      overlap kind, is always reported by name (end to end);
+#  A3  persistence: every reviewed strip missing from the plan is reported;
+#  A4  monotone in review: reviewing more live strips never adds problems,
+#      and reviewing every live strip as it is leaves none;
+#  A5  the output is sorted and independent of input ordering;
+#  A6  exactness: the strips the audit names are exactly those a direct
+#      reading of the rule names (a differential against a reference
+#      model, in both directions).
+# Runs are derandomized so the required check stays deterministic.
+
+AUDIT_SETTINGS = settings(
+    derandomize=True,
+    deadline=None,
+    max_examples=60,
+    suppress_health_check=[HealthCheck.too_slow],
+)
+
+_DATES = st.dates(min_value=dt.date(1901, 1, 1), max_value=dt.date(2998, 12, 1))
+
+
+def _month(d: dt.date) -> str:
+    return bsc.MONTHS_FULL[d.month - 1]
+
+
+def _quarter(d: dt.date) -> int:
+    return (d.month - 1) // 3 + 1
+
+
+def _week(d: dt.date) -> dict:
+    return {"type": "week_ending", "value": d.isoformat()}
+
+
+def _monthly(d: dt.date) -> dict:
+    return {"type": "month", "value": f"{d:%Y-%m}"}
+
+
+def _quarterly(d: dt.date) -> dict:
+    return {"type": "quarter", "value": f"{d:%Y-%m}"}
+
+
+# family -> (spelling of a date, the period that spelling denotes directly)
+FAMILIES = {
+    "week_iso": (lambda d: f"week_{d.isoformat()}", _week),
+    "week_us": (lambda d: f"week_{d:%Y_%m_%d}", _week),
+    "week_ending_iso": (lambda d: f"week_ending_{d.isoformat()}", _week),
+    "week_ending_us": (lambda d: f"week_ending_{d:%Y_%m_%d}", _week),
+    "month_iso": (lambda d: f"{d:%Y-%m}", _monthly),
+    "month_us": (lambda d: f"{d:%Y_%m}", _monthly),
+    "month_name": (lambda d: f"{_month(d)}_{d.year}", _monthly),
+    "month_abbrev": (
+        lambda d: f"{bsc.MONTHS_ABBREV[d.month - 1]}_{d.year}", _monthly,
+    ),
+    "quarter_q_first": (lambda d: f"q{_quarter(d)}_{d.year}", _quarterly),
+    "quarter_year_first": (lambda d: f"{d.year}_q{_quarter(d)}", _quarterly),
+    "fiscal": (
+        lambda d: f"fy{d.year}",
+        lambda d: {"type": "fiscal_year", "value": d.year},
+    ),
+    "annual": (
+        lambda d: f"{d.year}",
+        lambda d: {"type": "year", "value": str(d.year)},
+    ),
+}
+# Spellings only the overlap grammar produces (never a direct variant).
+SHAPES_ONLY = {
+    "day_iso": lambda d: d.isoformat(),
+    "day_us": lambda d: f"{d:%Y_%m_%d}",
+    "after_month": lambda d: f"after_{_month(d)}_{d.year}",
+    "after_mpc_month": lambda d: f"after_mpc_{_month(d)}_{d.year}",
+    "month_range": lambda d: f"january_to_{_month(d)}_{d.year}",
+}
+ALL_SHAPES = {name: spell for name, (spell, _) in FAMILIES.items()}
+ALL_SHAPES.update(SHAPES_ONLY)
+# Full and abbreviated month names deliberately share one template.
+SAME_TEMPLATE = {frozenset({"month_name", "month_abbrev"})}
+
+
+@AUDIT_SETTINGS
+@given(st.sampled_from(sorted(ALL_SHAPES)), _DATES, _DATES)
+def test_template_depends_only_on_the_spelling_family(name, d1, d2) -> None:
+    spell = ALL_SHAPES[name]
+    first, second = spell(d1), spell(d2)
+    assert bsc._is_strippable_spelling(first)
+    assert bsc.period_spelling_template(first) == bsc.period_spelling_template(
+        second
+    )
+
+
+@AUDIT_SETTINGS
+@given(
+    st.sampled_from(sorted(ALL_SHAPES)),
+    st.sampled_from(sorted(ALL_SHAPES)),
+    _DATES,
+    _DATES,
+)
+def test_template_separates_spelling_families(a, b, d1, d2) -> None:
+    same = bsc.period_spelling_template(
+        ALL_SHAPES[a](d1)
+    ) == bsc.period_spelling_template(ALL_SHAPES[b](d2))
+    assert same == (a == b or frozenset({a, b}) in SAME_TEMPLATE)
+
+
+@AUDIT_SETTINGS
+@given(st.sampled_from(sorted(FAMILIES)), _DATES)
+def test_every_family_spells_its_period_directly(name, d) -> None:
+    spell, period = FAMILIES[name]
+    assert spell(d) in bsc.period_token_variants(period(d))
+    assert bsc.classify_segments(f"x.{spell(d)}", period(d)) == [
+        ("x", "kept"), (spell(d), "derived"),
+    ]
+
+
+# Where a period can sit in an identifier around the kept segments a.b.c.
+POSITIONS = {
+    "before": lambda p: f"{p}.a.b.c",
+    "inside": lambda p: f"a.{p}.b.c",
+    "after": lambda p: f"a.b.c.{p}",
+    "twice": lambda p: f"a.{p}.b.{p}",
+}
+
+
+@AUDIT_SETTINGS
+@given(
+    st.sampled_from(sorted(FAMILIES)),
+    st.sampled_from(sorted(FAMILIES)),
+    st.sampled_from(sorted(POSITIONS)),
+    st.sampled_from(sorted(POSITIONS)),
+    _DATES,
+    _DATES,
+)
+def test_strip_shape_is_the_identifier_up_to_calendar_values(
+    a, b, at_a, at_b, d1, d2,
+) -> None:
+    def shape(name: str, at: str, d: dt.date) -> str:
+        spell, period = FAMILIES[name]
+        return bsc.strip_shape(POSITIONS[at](spell(d)), period(d))
+
+    first = shape(a, at_a, d1)
+    template = bsc.period_spelling_template(FAMILIES[a][0](d1))
+    assert first == POSITIONS[at_a]("{P:%s}" % template)
+    assert bsc.shape_slot_templates(first) == [template] * (
+        2 if at_a == "twice" else 1
+    )
+    same_family = a == b or frozenset({a, b}) in SAME_TEMPLATE
+    assert (first == shape(b, at_b, d2)) == (same_family and at_a == at_b)
+
+
+def _step(name: str, d: dt.date, n: int) -> dt.date:
+    """A date in the n-th period after the one holding d, for ``name``."""
+    if name.startswith("week"):
+        return d + dt.timedelta(days=7 * n)
+    if name in ("fiscal", "annual"):
+        return dt.date(d.year + n, 1, 1)
+    months = 3 if name.startswith("quarter") else 1
+    total = d.year * 12 + d.month - 1 + months * n
+    return dt.date(total // 12, total % 12 + 1, 1)
+
+
+CONCEPT_POOL = [f"agency{i}.series{i}.rate" for i in range(6)]
+
+_series = st.lists(
+    st.tuples(
+        st.sampled_from(CONCEPT_POOL),
+        st.sampled_from(sorted(FAMILIES)),
+        st.dates(min_value=dt.date(2000, 1, 1), max_value=dt.date(2090, 1, 1)),
+        st.integers(min_value=1, max_value=3),  # observed periods
+        st.integers(min_value=1, max_value=3),  # appended periods
+        st.booleans(),  # the period is also spelled in measure.concept
+    ),
+    min_size=1,
+    max_size=4,
+    unique_by=lambda spec: spec[0],
+)
+
+
+def _series_rows(specs, appended: bool) -> list[dict]:
+    rows = []
+    for concept, name, start, observed, extra, in_concept in specs:
+        spell, period = FAMILIES[name]
+        steps = range(observed, observed + extra) if appended else range(
+            observed
+        )
+        for n in steps:
+            d = _step(name, start, n)
+            rows.append(_row(
+                f"{concept}.{spell(d)}" if in_concept else concept,
+                rid=f"{concept}.{spell(d)}.first_print",
+                period=period(d),
+            ))
+    return rows
+
+
+@AUDIT_SETTINGS
+@given(_series)
+def test_routine_appends_never_need_review(specs) -> None:
+    with tempfile.TemporaryDirectory() as tmp:
+        reviewed, catalog, problems = _strip_builds(
+            pathlib.Path(tmp),
+            _series_rows(specs, appended=False),
+            _series_rows(specs, appended=True),
+        )
+    assert problems == []
+    # Not vacuous: every appended period adds a strip nobody reviewed.
+    new_pairs = _pairs(catalog["stripped_segments"]) - {
+        (spelling, concept)
+        for concept, _, _, spelling in bsc.strip_records(reviewed)
+    }
+    assert len(new_pairs) >= sum(extra for *_, extra, _ in specs)
+
+
+# The period each family's spelling only overlaps: coarser than its own.
+COARSER = {
+    "week": _monthly,
+    "month": _quarterly,
+    "quarter": lambda d: {"type": "year", "value": str(d.year)},
+    "fiscal": lambda d: {"type": "year", "value": str(d.year)},
+}
+
+
+@AUDIT_SETTINGS
+@given(
+    _series,
+    st.sampled_from(["new_concept", "new_template", "new_shape", "overlap"]),
+    st.data(),
+)
+def test_unreviewed_strips_are_always_reported(specs, novelty, data) -> None:
+    concept, family, start, observed, _, _ = specs[0]
+    other = {"name": "person", "role": "second_entity"}
+    if novelty == "new_concept":
+        concept = "novel.series.rate"
+        name = data.draw(st.sampled_from(sorted(FAMILIES)), label="family")
+        d = data.draw(_DATES, label="date")
+        spelling = FAMILIES[name][0](d)
+        row = _row(
+            concept, rid=f"{concept}.{spelling}", period=FAMILIES[name][1](d)
+        )
+    elif novelty == "new_template":
+        seen = bsc.period_spelling_template(FAMILIES[family][0](start))
+        fresh = [
+            f for f in sorted(FAMILIES)
+            if bsc.period_spelling_template(FAMILIES[f][0](start)) != seen
+        ]
+        name = data.draw(st.sampled_from(fresh), label="fresh family")
+        spelling = FAMILIES[name][0](start)
+        row = _row(
+            concept, rid=f"{concept}.{spelling}",
+            period=FAMILIES[name][1](start), entity=other,
+        )
+    elif novelty == "new_shape":
+        # The next period, spelled the reviewed way, but somewhere no
+        # reviewed strip of this concept sits: inside measure.concept (the
+        # review of #309 at 0852fcd6; the row then folds into the reviewed
+        # identity) or beside a new kept segment of source_record_id.
+        spell, period = FAMILIES[family]
+        d = _step(family, start, observed)
+        spelling = spell(d)
+        agency, rest = concept.split(".", 1)
+        raw, rid = data.draw(st.sampled_from([
+            (f"{agency}.{spelling}.{rest}", f"{concept}.{spelling}.first_print"),
+            (concept, f"{concept}.{spelling}.revised"),
+        ]), label="where")
+        row = _row(raw, rid=rid, period=period(d))
+    else:
+        if family == "annual":  # a bare year overlaps nothing; use a month
+            family, concept = "month_us", "novel.series.rate"
+        # Either the very spelling already reviewed (it gains a kind) or a
+        # later period in the reviewed template (a new overlap strip): both
+        # must be reported once an observation reaches them by overlap.
+        when = _step(family, start, data.draw(
+            st.sampled_from([0, 7]), label="periods after the first"
+        ))
+        spelling = FAMILIES[family][0](when)
+        coarser = COARSER[family.split("_")[0]](when)
+        row = _row(
+            concept, rid=f"{concept}.{spelling}", period=coarser, entity=other
+        )
+    with tempfile.TemporaryDirectory() as tmp:
+        problems = _strip_audit(
+            pathlib.Path(tmp), _series_rows(specs, appended=False), [row]
+        )
+    assert _names(problems, spelling, concept), (novelty, spelling, problems)
+
+
+_KINDS = st.sampled_from([["derived"], ["overlap"], ["derived", "overlap"]])
+# Where a strip is recorded: field, and what follows the period slot.
+_PLACES = [(CONCEPT_FIELD, ""), (RID, ".first_print"), (RID, ".flash")]
+
+
+def _record(concept, name, d, place, kinds):
+    spelling = ALL_SHAPES[name](d)
+    field, suffix = place
+    template = bsc.period_spelling_template(spelling)
+    shape = f"{concept}.{{P:{template}}}{suffix}"
+    return (concept, field, shape, spelling), frozenset(kinds)
+
+
+_live_records = st.lists(
+    st.builds(
+        _record,
+        st.sampled_from(CONCEPT_POOL),
+        st.sampled_from(sorted(ALL_SHAPES)),
+        _DATES,
+        st.sampled_from(_PLACES),
+        _KINDS,
+    ),
+    max_size=8,
+).map(dict)
+
+
+def _subset(records: dict, keys) -> dict:
+    return _strips({key: records[key] for key in keys})
+
+
+@AUDIT_SETTINGS
+@given(_live_records, st.data())
+def test_audit_is_monotone_in_review_and_order_free(records, data) -> None:
+    keys = sorted(records)
+    subsets = st.lists(st.sampled_from(keys), unique=True) if keys else (
+        st.just([])
+    )
+    chosen = data.draw(subsets, label="reviewed")
+    more = data.draw(subsets, label="more reviewed")
+    live, segments = _strips(records), _segments(records)
+    audit = bsc.stripped_segment_review_problems
+    fewer = audit(segments, live, _subset(records, chosen))
+    most = audit(segments, live, _subset(records, set(chosen) | set(more)))
+    assert set(most) <= set(fewer)  # A4
+    assert audit(segments, live, live) == []  # A4
+    assert fewer == sorted(fewer)  # A5
+
+    def reverse(nested):
+        if isinstance(nested, dict):
+            return {k: reverse(nested[k]) for k in reversed(list(nested))}
+        return nested
+
+    shuffled_segments = {
+        s: segments[s][::-1] for s in reversed(list(segments))
+    }
+    assert audit(
+        shuffled_segments, reverse(live), reverse(
+            _subset(records, chosen[::-1])
+        )
+    ) == fewer  # A5
+    # A3: a reviewed strip that is not live is reported as gone.
+    ghost_key = ("ghost.series", RID, "ghost.series.{P:fy9999}", "fy1999")
+    ghost = _strips({
+        **{key: records[key] for key in chosen}, ghost_key: {"derived"},
+    })
+    reported = _names(audit(segments, live, ghost), "fy1999", "ghost.series")
+    assert len(reported) == 1 and "is gone" in reported[0]
+
+
+@AUDIT_SETTINGS
+@given(_live_records, st.data())
+def test_audit_names_exactly_what_the_rule_names(records, data) -> None:
+    """A6: a reference model of the rule, read straight off its statement,
+    names the same (spelling, concept) pairs as the audit. Reviewed strips
+    are drawn from the live ones (possibly with fewer kinds) plus strays
+    that are not live, so every branch of the rule is exercised."""
+    keys = sorted(records)
+    chosen = data.draw(
+        st.lists(st.sampled_from(keys), unique=True) if keys else st.just([]),
+        label="reviewed",
+    )
+    reviewed = {}
+    for key in chosen:
+        kinds = sorted(records[key])
+        reviewed[key] = frozenset(
+            data.draw(st.sampled_from([kinds, kinds[:1]]), label="kinds")
+        )
+    strays = data.draw(_live_records, label="stray reviews")
+    reviewed.update({k: v for k, v in strays.items() if k not in records})
+    shapes = {key[:3] for key in reviewed}
+    expected = set()
+    for key, kinds in records.items():
+        concept, _, _, spelling = key
+        if key in reviewed:
+            unreviewed = kinds - reviewed[key]
+        else:
+            unreviewed = (kinds - {"derived"}) or (
+                set() if key[:3] in shapes else {"new shape"}
+            )
+        if unreviewed:
+            expected.add((spelling, concept))
+    expected |= {
+        (spelling, concept)
+        for concept, _, _, spelling in reviewed.keys() - records.keys()
+    }
+    problems = bsc.stripped_segment_review_problems(
+        _segments(records), _strips(records), _strips(reviewed)
+    )
+    named = {
+        (spelling, concept)
+        for spelling, concept in _pairs(_segments({**records, **reviewed}))
+        if _names(problems, spelling, concept)
+    }
+    assert named == expected
+    assert len(problems) == len(set(problems))
 
 
 def test_rebuild_without_prior_catalog_is_gated(
@@ -867,7 +2141,7 @@ def test_mint_never_reuses_a_bound_uuid(tmp_path: pathlib.Path) -> None:
             },
         ]
     }
-    with pytest.raises(SystemExit, match="already binds"):
+    with pytest.raises(SystemExit, match=r"already knows \(first bound to"):
         _build(
             tmp_path,
             [_row("new.one"), _row("new.two")],
@@ -1149,27 +2423,18 @@ def test_identity_uuid_map_matches_reviewed_anchor() -> None:
     """The registry's introduction commit cannot be continuity-checked by
     the append-only gate (there is no prior registry to extend), so the
     identity->uuid map verified by the adversarial review of PR #128 is
-    pinned here. Changing any live binding — or adding or retiring one —
-    must edit this constant in the same diff, making wholesale remints
-    impossible to slip through as regeneration noise.
+    pinned in IDENTITY_ANCHOR_PATH. Changing any live binding — or adding or
+    retiring one — must move that pin in the same diff, making wholesale
+    remints impossible to slip through as regeneration noise.
 
-    Update the constant only alongside registry events that justify it.
+    Move the pin only alongside registry events that justify it: by hand,
+    with move null and a dated entry in the history below, or by the Thesis
+    resolver in its own append proposal, with a move record that
+    identity_anchor_problems re-derives (fresh-UUID mints and same-UUID
+    placeholder enrichments only).
     """
-    import hashlib
-
     catalog = json.loads(bsc.CATALOG.read_text(encoding="utf-8"))
-    lines = sorted(
-        json.dumps(
-            [
-                row["uuid"],
-                row["concept"],
-                bsc._geo_key(row.get("geography")),
-                bsc._entity_key(row.get("entity")),
-            ]
-        )
-        for row in catalog["series"]
-    )
-    digest = hashlib.sha256("\n".join(lines).encode()).hexdigest()
+    anchor = json.loads(IDENTITY_ANCHOR_PATH.read_text(encoding="utf-8"))
     # Updated 2026-08-05 alongside five registry events: two docket
     # placeholders enriched by their first observations (retire+succeeds,
     # UUIDs preserved: bls.jolts.hires_rate,
@@ -1262,8 +2527,376 @@ def test_identity_uuid_map_matches_reviewed_anchor() -> None:
     # is not involved), which is why the three Colorado-named concepts carry
     # country-level geography: the observations were recorded that way. The
     # other 211 live bindings are byte-unchanged (219 -> 228).
-    assert digest == (
-        "da63b697ad0e4444d4f834671fc15e979c67b47545aba836fb6f043d75e8404d"
+    # Updated 2026-10-12 alongside seven registry retire events (Max's
+    # ruling d353, ledger/seeds/entity_folds.json): the entity-drift families
+    # of docs/catalog-curation-backlog.md fold into their economy/aggregate
+    # lineages. Retired, with their rows' observations joining the survivor:
+    # 8dbbd54f (bls.cps.unemployment_rate person/civilian_labor_force),
+    # 3e796803 (bls.cpi.u.headline_mom household/cpi_u_all_items), d85c3c7f
+    # (bls.cpi.u.core_mom household/cpi_u_less_food_energy), e8e6e43e
+    # (bls.import_price_index.all_imports_mom household/all_imports),
+    # d0212a1e (census.housing_starts.saar dwelling/housing_start), 978252a9
+    # (fed.g17.capacity_utilization.total_industry institutional_sector) and
+    # d5634fc4 (fed.g17.industrial_production.total_index_mom
+    # institutional_sector). No mint, no supersede; the other 221 live
+    # bindings keep their UUIDs (228 -> 221).
+    # Updated 2026-10-18 to the catalog at dd929cba (chronicle#361, manifest
+    # 0024-b2328c1685c09fd7) alongside its ten registry events: five
+    # geography-free docket placeholders enriched by their FY2026 first
+    # prints through retire+succeeds pairs that keep each UUID and take the
+    # observation's U.S. country (vintage current) geography and economy
+    # aggregate entity: usaspending.dod.new_prime_awards (8146ecb0),
+    # prime_award_transactions (82ff2d7f), prime_contract_obligations
+    # (11ea0d3d), small_business_contract_obligation_share (91e3b668) and
+    # unique_prime_contract_recipients (96d17026). Recomputed with this
+    # test's algorithm, 8c4a0f86 gives the previous pin exactly and the delta
+    # to dd929cba is those five tuples re-keyed with the same UUIDs. No mint,
+    # no supersede; the other 216 bindings are unchanged; 221 rows.
+    # Updated 2026-10-19 to the catalog at 61475bf8 (chronicle#369, Thesis
+    # resolver run 39198762190) alongside its ten registry events: five more
+    # country-level docket placeholders, whose retired identities carry
+    # vintage-null U.S. country geography and no entity, enriched by their
+    # FY2026 first prints through retire+succeeds pairs that keep each UUID
+    # and re-key to the observation's vintage-current geography and economy
+    # aggregate entity: usaspending.cdfi.assistance_transaction_obligations
+    # (69834e1f), dhs.title_vi.award_transaction_obligations (e64ea5db),
+    # dod.prime_award_obligations (a2649fd9), ntia.broadband_al11038_obligations
+    # (f37307e0) and usfs.minnesota_place_of_performance_obligations
+    # (720be189). Recomputed with this test's algorithm, 7adcc72f gives the
+    # previous pin exactly and the delta to 61475bf8 is those five tuples
+    # re-keyed with the same UUIDs. No mint, no supersede; the other 216
+    # bindings are unchanged; 221 rows.
+    # Moved 2026-10-19 from a literal here to IDENTITY_ANCHOR_PATH, unchanged
+    # (d5b88530...), so the Thesis resolver can pin the anchor its own
+    # first observations move in the same proposal, under a move record
+    # this test re-derives. Twice in three days (chronicle#361, #369) an
+    # append merged with this test red and held every other pull request
+    # into the branch until a curation PR (#363, #371) moved the literal.
+    # From here on, machine moves are recorded in the fixture and its git
+    # history; hand moves keep being explained here.
+    assert bsc.identity_anchor_problems(catalog["series"], anchor) == []
+
+
+# --- Machine moves of the identity anchor -----------------------------------
+
+_ANCHOR_CONCEPTS = ["a.series", "b.series", "c.series"]
+_ANCHOR_FULL_GEOS = [
+    {"level": "country", "id": "US", "vintage": "current"},
+    {"level": "country", "id": "US", "vintage": None},
+    {"level": "state", "id": "MN", "vintage": "current"},
+]
+_ANCHOR_ENTITIES = [
+    {"name": "economy", "role": "aggregate"},
+    {"name": "person", "role": "civilian_labor_force"},
+]
+_ANCHOR_MUTATIONS = [
+    "drop_event",
+    "wrong_origin",
+    "mint_reuses_uuid",
+    "remint_full_identity",
+    "enrich_full_identity",
+    "enrich_changes_concept",
+    "enrich_unadmitted_geography",
+    "mint_placeholder",
+    "unsorted_events",
+    "unknown_mover",
+    "stale_pin",
+    "repeated_row",
+    "mint_existing_identity",
+    "two_mints_one_identity",
+    "enrich_onto_bound_identity",
+]
+
+
+def _anchor_uuid(index: int) -> str:
+    return f"{index:08x}-0000-4000-8000-000000000000"
+
+
+def _admitted_geographies(placeholder: dict | None) -> list[dict]:
+    return [
+        geo for geo in _ANCHOR_FULL_GEOS
+        if placeholder is None
+        or (
+            (placeholder["level"], placeholder["id"]) == (geo["level"], geo["id"])
+            and placeholder["vintage"] in (None, geo["vintage"])
+        )
+    ]
+
+
+def _anchor_append(data: st.DataObject) -> tuple[list, list, list]:
+    """A prior catalog, the catalog one append makes of it, and the events
+    a machine move records for that append: placeholder enrichments under
+    the same UUID and concept, and mints of full identities under fresh
+    UUIDs."""
+    def key(concept, geography, entity) -> str:
+        return json.dumps(
+            [concept, bsc._geo_key(geography), bsc._entity_key(entity)]
+        )
+
+    # As in a real catalog, every (concept, geography, entity) is bound once.
+    prior, held = [], set()
+    for index in range(data.draw(st.integers(0, 6), label="rows")):
+        placeholder = data.draw(st.booleans(), label="placeholder")
+        row = {
+            "uuid": _anchor_uuid(index),
+            "concept": data.draw(st.sampled_from(_ANCHOR_CONCEPTS)),
+            "geography": data.draw(st.sampled_from(
+                [None, *_ANCHOR_FULL_GEOS] if placeholder
+                else _ANCHOR_FULL_GEOS
+            )),
+            "entity": None if placeholder else data.draw(
+                st.sampled_from(_ANCHOR_ENTITIES)
+            ),
+        }
+        if key(row["concept"], row["geography"], row["entity"]) in held:
+            continue
+        held.add(key(row["concept"], row["geography"], row["entity"]))
+        prior.append(row)
+    current = [dict(row) for row in prior]
+    events = []
+    for row in current:
+        options = [
+            (geography, entity)
+            for geography in _admitted_geographies(row["geography"])
+            for entity in _ANCHOR_ENTITIES
+            if key(row["concept"], geography, entity) not in held
+        ]
+        if row["entity"] is not None or not options or not data.draw(
+            st.booleans()
+        ):
+            continue
+        geography, entity = data.draw(st.sampled_from(options))
+        held.add(key(row["concept"], geography, entity))
+        events.append({
+            "event": "enrich", "uuid": row["uuid"], "concept": row["concept"],
+            "geography": geography, "entity": entity,
+            "placeholder_geography": row["geography"],
+        })
+        row["geography"], row["entity"] = geography, entity
+    for index in range(data.draw(st.integers(0, 3), label="mints")):
+        mint = {
+            "uuid": _anchor_uuid(100 + index),
+            "concept": data.draw(st.sampled_from(_ANCHOR_CONCEPTS)),
+            "geography": data.draw(st.sampled_from(_ANCHOR_FULL_GEOS)),
+            "entity": data.draw(st.sampled_from(_ANCHOR_ENTITIES)),
+        }
+        if key(mint["concept"], mint["geography"], mint["entity"]) in held:
+            continue
+        held.add(key(mint["concept"], mint["geography"], mint["entity"]))
+        current.append(mint)
+        events.append({"event": "mint", **mint})
+    events.sort(key=lambda event: (event["concept"], event["uuid"]))
+    return prior, current, events
+
+
+def _machine_anchor(prior: list, current: list, events: list) -> dict:
+    return {
+        "comment": "c",
+        "sha256": bsc.identity_anchor_digest(bsc.identity_anchor_lines(current)),
+        "move": {
+            "by": "thesis-resolver",
+            "run_url": "https://github.com/ThesisInstitute/thesis/actions/runs/1",
+            "from_sha256": bsc.identity_anchor_digest(
+                bsc.identity_anchor_lines(prior)
+            ),
+            "events": events,
+        },
+    }
+
+
+@settings(max_examples=300, deadline=None)
+@given(data=st.data())
+def test_a_machine_move_of_sanctioned_events_is_accepted(
+    data: st.DataObject,
+) -> None:
+    """Completeness: any append made only of fresh-UUID mints and
+    same-UUID placeholder enrichments can be recorded as a machine move
+    that identity_anchor_problems accepts, and recording no move at all
+    for it is refused (the pin moved)."""
+    prior, current, events = _anchor_append(data)
+    assume(events)
+    assert bsc.identity_anchor_problems(
+        current, _machine_anchor(prior, current, events)
+    ) == []
+    stale = {
+        "comment": "c",
+        "sha256": bsc.identity_anchor_digest(bsc.identity_anchor_lines(prior)),
+        "move": None,
+    }
+    assert bsc.identity_anchor_problems(current, stale)
+
+
+@pytest.mark.parametrize("mutation", _ANCHOR_MUTATIONS)
+@settings(
+    max_examples=120,
+    deadline=None,
+    suppress_health_check=[HealthCheck.filter_too_much],
+)
+@given(data=st.data())
+def test_a_machine_move_cannot_hide_any_other_binding_change(
+    mutation: str, data: st.DataObject,
+) -> None:
+    """Soundness: every way a recorded move can misstate its append — an
+    unrecorded change, a remint or reused UUID, an entity change on a full
+    identity, a concept change, an unadmitted geography, a placeholder
+    mint, a wrong origin, unsorted events, an unknown mover, a stale pin, a
+    repeated row, or a mint of an identity already bound — is reported.
+    Parametrized, so a mutation Hypothesis can never exercise fails."""
+    prior, current, events = _anchor_append(data)
+    enriched = [e for e in events if e["event"] == "enrich"]
+    mints = [e for e in events if e["event"] == "mint"]
+    full = [row for row in current if row["entity"] is not None
+            and row["uuid"] not in {e["uuid"] for e in events}]
+    placeholders = [row for row in current if row["entity"] is None]
+    if mutation == "drop_event":
+        assume(events)
+        dropped = data.draw(st.sampled_from(events))
+        events = [e for e in events if e is not dropped]
+    elif mutation == "wrong_origin":
+        assume(events)
+        prior = current
+    elif mutation == "mint_reuses_uuid":
+        assume(mints and prior)
+        mint = data.draw(st.sampled_from(mints))
+        reused = data.draw(st.sampled_from(prior))["uuid"]
+        for row in current:
+            if row["uuid"] == mint["uuid"] and row["concept"] == mint["concept"]:
+                row["uuid"] = reused
+        mint["uuid"] = reused
+        events.sort(key=lambda e: (e["concept"], e["uuid"]))
+    elif mutation == "remint_full_identity":
+        assume(full)
+        row = data.draw(st.sampled_from(full))
+        row["uuid"] = _anchor_uuid(999)
+        events.append({"event": "mint", **{k: row[k] for k in (
+            "uuid", "concept", "geography", "entity")}})
+        events.sort(key=lambda e: (e["concept"], e["uuid"]))
+    elif mutation == "enrich_full_identity":
+        assume(full)
+        row = data.draw(st.sampled_from(full))
+        old_geography = row["geography"]
+        row["entity"] = next(
+            e for e in _ANCHOR_ENTITIES if e != row["entity"]
+        )
+        events.append({
+            "event": "enrich", "uuid": row["uuid"], "concept": row["concept"],
+            "geography": row["geography"], "entity": row["entity"],
+            "placeholder_geography": old_geography,
+        })
+        events.sort(key=lambda e: (e["concept"], e["uuid"]))
+    elif mutation == "enrich_changes_concept":
+        assume(enriched)
+        target = data.draw(st.sampled_from(enriched))
+        renamed = "z.renamed"
+        for row in current:
+            if row["uuid"] == target["uuid"]:
+                row["concept"] = renamed
+        target["concept"] = renamed
+        events.sort(key=lambda e: (e["concept"], e["uuid"]))
+    elif mutation == "enrich_unadmitted_geography":
+        assume(enriched)
+        target = data.draw(st.sampled_from(enriched))
+        assume(target["placeholder_geography"] is not None)
+        unadmitted = [
+            geo for geo in _ANCHOR_FULL_GEOS
+            if geo not in _admitted_geographies(target["placeholder_geography"])
+        ]
+        assume(unadmitted)
+        geography = data.draw(st.sampled_from(unadmitted))
+        for row in current:
+            if row["uuid"] == target["uuid"]:
+                row["geography"] = geography
+        target["geography"] = geography
+    elif mutation == "mint_placeholder":
+        assume(mints)
+        mint = data.draw(st.sampled_from(mints))
+        for row in current:
+            if row["uuid"] == mint["uuid"]:
+                row["entity"] = None
+        mint["entity"] = None
+    elif mutation == "unsorted_events":
+        assume(len({(e["concept"], e["uuid"]) for e in events}) > 1)
+        events = list(reversed(events))
+    elif mutation == "unknown_mover":
+        assume(events)
+    elif mutation == "stale_pin":
+        assume(placeholders and events)
+    elif mutation == "repeated_row":
+        # A second copy of a mint's row: the digest (over the list) moves,
+        # the set the undo works on does not.
+        assume(mints)
+        row = data.draw(st.sampled_from(
+            [r for r in current if r["uuid"] in {m["uuid"] for m in mints}]
+        ))
+        current.append(dict(row))
+    elif mutation == "mint_existing_identity":
+        assume(full)
+        row = data.draw(st.sampled_from(full))
+        twin = {**row, "uuid": _anchor_uuid(998)}
+        current.append(twin)
+        events.append({"event": "mint", **{k: twin[k] for k in (
+            "uuid", "concept", "geography", "entity")}})
+        events.sort(key=lambda e: (e["concept"], e["uuid"]))
+    elif mutation == "two_mints_one_identity":
+        # Both rows are minted in this move, so neither is in the prior
+        # catalog the mint-collision check reads.
+        assume(mints)
+        mint = data.draw(st.sampled_from(mints))
+        twin = {k: mint[k] for k in ("concept", "geography", "entity")}
+        twin["uuid"] = _anchor_uuid(997)
+        current.append(twin)
+        events.append({"event": "mint", **twin})
+        events.sort(key=lambda e: (e["concept"], e["uuid"]))
+    elif mutation == "enrich_onto_bound_identity":
+        # A placeholder enriched onto an identity another row already binds.
+        assume(enriched and full)
+        event = data.draw(st.sampled_from(enriched))
+        bound = data.draw(st.sampled_from(full))
+        assume(bound["concept"] == event["concept"])
+        assume(bound["geography"] in _admitted_geographies(
+            event["placeholder_geography"]))
+        for row in current:
+            if row["uuid"] == event["uuid"]:
+                row["geography"], row["entity"] = (
+                    bound["geography"], bound["entity"]
+                )
+        event["geography"], event["entity"] = bound["geography"], bound["entity"]
+    anchor = _machine_anchor(prior, current, events)
+    if mutation == "unknown_mover":
+        anchor["move"]["by"] = "someone-else"
+    if mutation == "stale_pin":
+        row = data.draw(st.sampled_from(placeholders))
+        row["entity"] = _ANCHOR_ENTITIES[0]
+        row["geography"] = _ANCHOR_FULL_GEOS[0]
+    hypothesis_event(mutation)
+    assert bsc.identity_anchor_problems(current, anchor), mutation
+
+
+def test_identity_anchor_fixture_shape_is_enforced() -> None:
+    """A fixture with extra or missing keys, a malformed pin, or a move
+    without events is reported rather than read leniently."""
+    series = [{"uuid": _anchor_uuid(0), "concept": "a.series",
+               "geography": _ANCHOR_FULL_GEOS[0],
+               "entity": _ANCHOR_ENTITIES[0]}]
+    pin = bsc.identity_anchor_digest(bsc.identity_anchor_lines(series))
+    good = {"comment": "c", "sha256": pin, "move": None}
+    assert bsc.identity_anchor_problems(series, good) == []
+    assert bsc.identity_anchor_problems(series, {**good, "extra": 1})
+    assert bsc.identity_anchor_problems(series, {**good, "sha256": pin.upper()})
+    no_events = {**good, "move": {
+        "by": "thesis-resolver", "run_url": None, "from_sha256": pin,
+        "events": [],
+    }}
+    assert bsc.identity_anchor_problems(series, no_events) == [
+        "identity anchor move records no events"
+    ]
+    bad_url = {**good, "move": {
+        "by": "thesis-resolver", "run_url": "http://example.com",
+        "from_sha256": pin, "events": [],
+    }}
+    assert (
+        "identity anchor move run_url is not a GitHub URL"
+        in bsc.identity_anchor_problems(series, bad_url)
     )
 
 
@@ -1349,6 +2982,18 @@ def test_literal_placeholder_segment_is_reserved(
             tmp_path,
             [_row("agency.rate", rid="agency.rate.{P}.first_print")],
         )
+    # Strip shapes write a stripped segment as {P:<template>}; a literal
+    # one would let a kept segment pass for a stripped one.
+    with pytest.raises(SystemExit, match="reserved placeholder"):
+        _build(tmp_path, [_row("agency.{P:9999_99}.rate")])
+    with pytest.raises(SystemExit, match="reserved placeholder"):
+        _build(
+            tmp_path,
+            [_row("agency.rate", rid="agency.rate.{P:fy9999}.first_print")],
+        )
+    # Braces elsewhere are ordinary characters.
+    catalog, _ = _build(tmp_path, [_row("agency.{Q}.rate")])
+    assert "agency.{Q}.rate" in {row["concept"] for row in catalog["series"]}
 
 
 @pytest.mark.parametrize(
@@ -2188,6 +3833,494 @@ def test_assertion_version_preconditions(tmp_path: pathlib.Path) -> None:
         _build(tmp_path, [f])
 
 
+# The append gate (receipt check_rows) gives EVERY journal row one effective
+# assertion version id: its explicit assertionVersion.id, or, for a row
+# without one (the whole immutable prefix), its recomputed av2 content
+# address. It reserves every such id and a correction names one of them.
+# The generator's preconditions must accept whatever the gate accepts; on
+# journals whose explicit ids are their content addresses (the gate's first
+# row rule), refuse a duplicate id, a self-link, an unresolvable link and a
+# cycle exactly when the gate refuses for that reason; and with any defects
+# at all, refuse only what the gate refuses. 2026-09-29 repro: six
+# corrections of the June 2026 Table A-19 prefix rows passed the gate and
+# were refused here as superseding an "unknown version", which would have
+# failed every later resolver append.
+
+PREFIX_LINE_COUNT = json.loads(
+    (ROOT / "ledger" / "immutable_prefix.json").read_text(encoding="utf-8")
+)["prefixLineCount"]
+
+
+def _address(row: dict) -> str:
+    return _effective_assertion_id(row, gate.APPEND_GATE_SPEC)
+
+
+def _journal_row(
+    record: str,
+    value: float,
+    supersedes: str | None = None,
+    *,
+    versioned: bool = True,
+) -> dict:
+    """A row check_rows accepts; ``versioned=False`` is a prefix-style row."""
+    row = _row("agency.rate", rid=record)
+    row["value"] = value
+    row.update(
+        retrievedAt="2026-06-01T00:00:00Z",
+        sourceVintage="first_print",
+        ledgerRepoSha="0" * 40,
+        responseArchive={"sha256": "0" * 64},
+    )
+    if versioned:
+        # The content address excludes the link, so relinking keeps the id.
+        row["assertionVersion"] = {
+            "id": gate.expected_assertion_version_id(row),
+            "supersedes": supersedes,
+        }
+    return row
+
+
+def _gate_refusal(rows: list[dict], prefix_count: int) -> str | None:
+    try:
+        gate.check_rows([json.dumps(row) for row in rows], prefix_count)
+    except gate.AppendError as exc:
+        return str(exc)
+    return None
+
+
+GENERATOR_REASONS = {
+    "duplicates row": "duplicate",
+    "supersedes itself": "self",
+    "supersedes unknown version": "unknown",
+    "supersede cycle": "cycle",
+}
+
+
+def _generator_refusal(rows: list[dict]) -> str | None:
+    """The generator's refusal reason, or its raw message if unclassified."""
+    try:
+        bsc.check_assertion_versions(rows)
+    except SystemExit as exc:
+        message = str(exc)
+        return next(
+            (reason for text, reason in GENERATOR_REASONS.items()
+             if text in message),
+            message,
+        )
+    return None
+
+
+GATE_LINK_REFUSAL = re.compile(r"line (\d+) supersedes (\S+) but ")
+
+
+def _gate_reason(rows: list[dict], refusal: str | None) -> str | None:
+    """Classify the gate's refusal by the generator's reasons.
+
+    The gate names only the first line it refuses. A restated id is a
+    duplicate. A refused link is classified by where its target lies among
+    the gate's own effective ids: this row (self), no row (unknown), or a
+    row whose chain leads back here (cycle). Every other refusal (a link to
+    a non-active, other-record or later version outside a cycle, a missing
+    link) is a rule the gate alone enforces, which the generator must
+    accept: None. So is an explicit id that is not the content address,
+    but the generator trusts explicit ids, so such a journal can still be
+    refused there for a duplicate or orphaned link; journals with one are
+    held only to containment.
+    """
+    if refusal is None:
+        return None
+    if " restates assertion version " in refusal:
+        return "duplicate"
+    match = GATE_LINK_REFUSAL.match(refusal)
+    if match is None:
+        return None
+    ids = [_address(row) for row in rows]
+    own, target = ids[int(match[1]) - 1], match[2]
+    if target == own:
+        return "self"
+    if target not in ids:
+        return "unknown"
+    links = {
+        ids[index]: (row.get("assertionVersion") or {}).get("supersedes")
+        for index, row in enumerate(rows)
+    }
+    cursor, seen = target, set()
+    while cursor is not None and cursor not in seen:
+        if cursor == own:
+            return "cycle"
+        seen.add(cursor)
+        cursor = links.get(cursor)
+    return None
+
+
+def _relink(row: dict, target: str | None) -> None:
+    row["assertionVersion"]["supersedes"] = target
+
+
+def test_live_ledger_reserves_the_gates_ids() -> None:
+    # Regression on the live ledger: the gate accepts it, and every row,
+    # the prefix rows without assertionVersion included, gets the gate's
+    # effective id. test_committed_catalog_is_current_and_valid pins the
+    # catalog bytes, which this change leaves identical.
+    lines = bsc.OBSERVATIONS.read_text(encoding="utf-8").splitlines()
+    rows = [json.loads(line) for line in lines]
+    assert all(
+        "assertionVersion" not in row for row in rows[:PREFIX_LINE_COUNT]
+    )
+    gate.check_rows(lines, PREFIX_LINE_COUNT)
+    assert bsc.check_assertion_versions(rows) == [_address(r) for r in rows]
+
+
+def test_correction_of_a_prefix_row_is_accepted_like_the_gate(
+    tmp_path: pathlib.Path,
+) -> None:
+    # The 2026-09-29 repro on the live ledger. SYNTHETIC corrections: Chronicle
+    # stores these series in no unit called persons, so their unit moves on any
+    # ledger, and each archive digest is synthetic so no real correction can
+    # share its content address. Each supersedes the active version of its
+    # record. Later months join these series as they print, and the catalog
+    # refuses a series in two units, so every current record of the six moves,
+    # not only June's.
+    lines = bsc.OBSERVATIONS.read_text(encoding="utf-8").splitlines()
+    rows = [json.loads(line) for line in lines]
+    june = [
+        row for row in rows[:PREFIX_LINE_COUNT]
+        if row["source_record_id"].startswith(
+            "bls.cps.employed_people_by_occupation."
+        )
+        and row["source_record_id"].endswith(".june_2026.first_print")
+    ]
+    assert len(june) == 6
+    assert all("assertionVersion" not in row for row in june)
+    # The 2026-11-08 restatement moved June's active version off the prefix
+    # row. Dropping every later version of those six records makes each June
+    # correction below name the prefix row's av2 address, the case this test
+    # exists for.
+    june_records = {row["source_record_id"] for row in june}
+    rows = [
+        row for line, row in enumerate(rows)
+        if line < PREFIX_LINE_COUNT or row["source_record_id"] not in june_records
+    ]
+    active = {
+        row["source_record_id"]: row
+        for row in rows
+        if row["source_record_id"].startswith(
+            "bls.cps.employed_people_by_occupation."
+        )
+    }
+    assert {row["source_record_id"] for row in june} <= set(active)
+    originals = {row["source_record_id"]: row for row in june}
+    corrections = []
+    for record, current in active.items():
+        original = originals.get(record)
+        correction = copy.deepcopy(current if original is None else original)
+        if original is not None:
+            correction["value"] = round(original["value"] * 1000)
+        correction["measure"]["unit"] = "persons"
+        digest = hashlib.sha256(
+            f"synthetic correction of {record}".encode()
+        ).hexdigest()
+        correction["responseArchive"]["sha256"] = digest
+        projection = correction.get("sourceBindingProjection")
+        if projection is not None:
+            projection["responseSha256"] = digest
+            projection["unit"] = "persons"
+        correction["assertionVersion"] = {
+            "id": gate.expected_assertion_version_id(correction),
+            "supersedes": _address(current),
+        }
+        corrections.append(correction)
+    journal = rows + corrections
+    prefix_ids = {_address(row) for row in rows[:PREFIX_LINE_COUNT]}
+    assert sum(
+        c["assertionVersion"]["supersedes"] in prefix_ids for c in corrections
+    ) == 6
+
+    assert _gate_refusal(journal, PREFIX_LINE_COUNT) is None
+    ids = bsc.check_assertion_versions(journal)
+    assert ids == [_address(row) for row in journal]
+
+    observations = tmp_path / "obs.jsonl"
+    observations.write_text(
+        "".join(json.dumps(row) + "\n" for row in journal), encoding="utf-8"
+    )
+    catalog, plan = bsc.build_catalog(
+        observations,
+        bsc.DOCKET_SEED,
+        bsc.ExistingCatalog(bsc.CATALOG),
+        bsc.UuidRegistry.load(bsc.UUID_REGISTRY),
+        entity_folds_path=bsc.ENTITY_FOLDS,
+    )
+    # No identity moves: no lineage is minted, superseded, retired, revived
+    # or dropped, and every series matches the committed catalog apart from
+    # its unit.
+    for kind in (
+        "mints", "supersedes", "dropped", "retire_pending", "revives",
+        "enrich_retires",
+    ):
+        assert not plan[kind], (kind, plan[kind])
+    committed_series = json.loads(bsc.CATALOG.read_text(encoding="utf-8"))["series"]
+    committed = {
+        series["uuid"]: {k: v for k, v in series.items() if k != "unit"}
+        for series in committed_series
+    }
+    assert {
+        series["uuid"]: {k: v for k, v in series.items() if k != "unit"}
+        for series in catalog["series"]
+    } == committed
+    occupations = [
+        series for series in catalog["series"]
+        if series["status"] == "observed"
+        and series["concept"].startswith(
+            "bls.cps.employed_people_by_occupation."
+        )
+    ]
+    assert len(occupations) >= 6
+    assert all(series["unit"] == "persons" for series in occupations)
+    # No other series' unit moves.
+    committed_units = {series["uuid"]: series["unit"] for series in committed_series}
+    assert {
+        series["uuid"] for series in catalog["series"]
+        if series["unit"] != committed_units[series["uuid"]]
+    } == {series["uuid"] for series in occupations}
+    assert catalog["observation_rows"] == len(journal)
+    # Each correction replaces its target, so the current count is the
+    # live ledger's.
+    assert catalog["current_assertion_rows"] == len(
+        gate.effective_current_rows(rows)
+    )
+
+
+def test_every_rows_effective_id_is_reserved() -> None:
+    # A row without assertionVersion reserves its content address exactly
+    # as the gate does, so two identical such rows, a versioned re-append
+    # of one, and an A -> B -> A restore of one all collide. So does an
+    # A -> B -> A restore among versioned rows.
+    legacy = _journal_row("rec.a", 1.0, versioned=False)
+    reissued = copy.deepcopy(legacy)
+    reissued["assertionVersion"] = {"id": _address(legacy), "supersedes": None}
+    b = _journal_row("rec.a", 2.0, _address(legacy))
+    restore = copy.deepcopy(legacy)
+    restore["assertionVersion"] = {
+        "id": _address(legacy), "supersedes": _address(b)
+    }
+    a2 = _journal_row("rec.b", 1.0)
+    b2 = _journal_row("rec.b", 2.0, _address(a2))
+    back = _journal_row("rec.b", 1.0, _address(b2))
+    for journal, prefix, match in (
+        ([legacy, copy.deepcopy(legacy)], 2, "row 1: .* duplicates row 0"),
+        ([legacy, reissued], 1, "row 1: .* duplicates row 0"),
+        ([legacy, b, restore], 1, "row 2: .* duplicates row 0"),
+        ([a2, b2, back], 0, "row 2: .* duplicates row 0"),
+    ):
+        assert _gate_reason(journal, _gate_refusal(journal, prefix)) == (
+            "duplicate"
+        )
+        with pytest.raises(SystemExit, match=match):
+            bsc.check_assertion_versions(journal)
+
+
+def test_link_refusals_fire_where_the_gate_refuses() -> None:
+    legacy = _journal_row("rec.a", 1.0, versioned=False)
+    unknown = _journal_row("rec.a", 2.0, "av2:" + "f" * 64)
+    # A near miss: the address the prefix row would have at another value.
+    near = _journal_row("rec.a", 2.0, _address(dict(legacy, value=3.0)))
+    itself = _journal_row("rec.a", 2.0)
+    _relink(itself, _address(itself))
+    x, y = (_journal_row(f"rec.{n}", 1.0) for n in "xy")
+    _relink(x, _address(y))
+    _relink(y, _address(x))
+    two_cycle = [legacy, x, y]
+    p, q, r = (_journal_row(f"rec.{n}", 1.0) for n in "pqr")
+    _relink(p, _address(q))
+    _relink(q, _address(r))
+    _relink(r, _address(p))
+    three_cycle = [legacy, p, q, r]
+    for journal, match, reason in (
+        ([legacy, unknown], "supersedes unknown version", "unknown"),
+        ([legacy, near], "supersedes unknown version", "unknown"),
+        ([legacy, itself], "supersedes itself", "self"),
+        (two_cycle, "supersede cycle", "cycle"),
+        (three_cycle, "supersede cycle", "cycle"),
+    ):
+        assert _gate_reason(journal, _gate_refusal(journal, 1)) == reason
+        with pytest.raises(SystemExit, match=match):
+            bsc.check_assertion_versions(journal)
+
+
+@st.composite
+def _gate_valid_journals(draw) -> tuple[list[dict], int]:
+    """A journal check_rows accepts: prefix-style rows without
+    assertionVersion, then versioned appends, each a new record or a
+    correction of a record's active version (a prefix row's by its
+    content address)."""
+    prefix = draw(st.integers(0, 4))
+    steps = draw(st.lists(st.one_of(st.none(), st.integers(0, 7)), max_size=8))
+    rows: list[dict] = []
+    active: dict[str, str] = {}
+    for _ in range(prefix):
+        row = _journal_row(f"rec.{len(active)}", float(len(rows)),
+                           versioned=False)
+        rows.append(row)
+        active[row["source_record_id"]] = _address(row)
+    for step in steps:
+        if step is None or not active:
+            record, supersedes = f"rec.{len(active)}", None
+        else:
+            record = sorted(active)[step % len(active)]
+            supersedes = active[record]
+        row = _journal_row(record, float(len(rows)), supersedes)
+        rows.append(row)
+        active[record] = _address(row)
+    return rows, prefix
+
+
+MUTATIONS = (
+    "unknown", "self", "cycle", "relink", "unlink", "duplicate", "restore"
+)
+# An explicit id that is not the row's content address: the gate refuses
+# it outright, and only containment is claimed for it.
+ANY_MUTATION = (*MUTATIONS, "reid")
+
+
+def _mutate(draw, kind: str, rows: list[dict], prefix: int):
+    """Apply one defect. Only ``supersedes`` changes, which leaves every id
+    alone, or a row is added: a copy of any row, or an A -> B -> A
+    restore. The exception is "reid", which rewrites one explicit id to
+    another row's id or to an address no row has."""
+    ids = [_address(row) for row in rows]
+    versioned = [i for i, row in enumerate(rows) if "assertionVersion" in row]
+    if kind == "unknown" and versioned:
+        target = "av2:" + hashlib.sha256(
+            draw(st.binary(min_size=1, max_size=8))
+        ).hexdigest()
+        _relink(rows[draw(st.sampled_from(versioned))], target)
+    elif kind == "self" and versioned:
+        i = draw(st.sampled_from(versioned))
+        _relink(rows[i], ids[i])
+    elif kind == "cycle" and len(versioned) >= 2:
+        ring = sorted(draw(st.lists(st.sampled_from(versioned), min_size=2,
+                                    max_size=3, unique=True)))
+        for a, b in zip(ring, ring[1:] + ring[:1]):
+            _relink(rows[a], ids[b])
+    elif kind == "relink" and versioned and len(rows) >= 2:
+        # Any other row, earlier or later: the valid target, a stale or
+        # other-record version, or a forward link that may close a cycle.
+        i = draw(st.sampled_from(versioned))
+        j = draw(st.sampled_from([k for k in range(len(rows)) if k != i]))
+        _relink(rows[i], ids[j])
+    elif kind == "unlink" and versioned:
+        _relink(rows[draw(st.sampled_from(versioned))], None)
+    elif kind == "duplicate" and rows:
+        j = draw(st.integers(0, len(rows) - 1))
+        at = draw(st.integers(j + 1, len(rows)))
+        rows.insert(at, copy.deepcopy(rows[j]))
+        prefix += at < prefix
+    elif kind == "restore":
+        versions: dict[str, list[int]] = {}
+        for i, row in enumerate(rows):
+            versions.setdefault(row["source_record_id"], []).append(i)
+        chains = [v for _, v in sorted(versions.items()) if len(v) >= 2]
+        if chains:
+            chain = draw(st.sampled_from(chains))
+            first = copy.deepcopy(rows[chain[0]])
+            first["assertionVersion"] = {
+                "id": ids[chain[0]], "supersedes": ids[chain[-1]]
+            }
+            rows.append(first)
+    elif kind == "reid" and versioned:
+        i = draw(st.sampled_from(versioned))
+        stray = "av2:" + hashlib.sha256(
+            draw(st.binary(min_size=1, max_size=8))
+        ).hexdigest()
+        rows[i]["assertionVersion"]["id"] = draw(st.sampled_from([*ids, stray]))
+    return rows, prefix
+
+
+@st.composite
+def _mutated_journals(draw, max_mutations: int, kinds=MUTATIONS):
+    rows, prefix = draw(_gate_valid_journals())
+    rows = copy.deepcopy(rows)
+    kinds = draw(st.lists(st.sampled_from(kinds), max_size=max_mutations))
+    for kind in kinds:
+        before = json.dumps(rows, sort_keys=True)
+        rows, prefix = _mutate(draw, kind, rows, prefix)
+        # A mutation whose precondition fails changes nothing.
+        changed = json.dumps(rows, sort_keys=True) != before
+        hypothesis_event(f"mutation {kind}: {'applied' if changed else 'no-op'}")
+    return rows, prefix
+
+
+PROPERTY_SETTINGS = settings(
+    max_examples=400, deadline=None, derandomize=True, database=None
+)
+# The journals the refusal property compares, which its reach check also reads.
+ONE_DEFECT_JOURNALS = _mutated_journals(max_mutations=1)
+
+
+@PROPERTY_SETTINGS
+@given(_gate_valid_journals())
+def test_gate_accepted_journals_pass_the_preconditions(journal) -> None:
+    # Invariant: the gate accepts => the generator accepts, and both assign
+    # every row the same effective id.
+    rows, prefix = journal
+    assert _gate_refusal(rows, prefix) is None
+    assert bsc.check_assertion_versions(rows) == [_address(r) for r in rows]
+
+
+@PROPERTY_SETTINGS
+@given(ONE_DEFECT_JOURNALS)
+def test_generator_refuses_iff_the_gate_does_for_that_reason(journal) -> None:
+    # Invariant, on journals with at most one defect: the generator refuses
+    # for reason R exactly when the gate's refusal classifies as R, and
+    # accepts every journal the gate accepts or refuses for its own rules.
+    rows, prefix = journal
+    refusal = _gate_refusal(rows, prefix)
+    reason = _generator_refusal(rows)
+    hypothesis_event(f"generator refusal: {reason}")
+    hypothesis_event(f"gate: {'refused' if refusal else 'accepted'}")
+    assert reason == _gate_reason(rows, refusal), refusal
+
+
+# Each class the property above compares: every generator reason, a journal
+# both accept, and one only the gate refuses, for its own rules.
+JOURNAL_CLASSES = {
+    **{
+        reason: lambda journal, reason=reason: (
+            _generator_refusal(journal[0]) == reason
+        )
+        for reason in GENERATOR_REASONS.values()
+    },
+    "accepted": lambda journal: _gate_refusal(*journal) is None,
+    "gate only": lambda journal: (
+        _gate_refusal(*journal) is not None
+        and _generator_refusal(journal[0]) is None
+    ),
+}
+
+
+@pytest.mark.parametrize("name", sorted(JOURNAL_CLASSES))
+def test_the_mutation_strategy_reaches_every_class(name: str) -> None:
+    # A strategy that never produced a class would leave the property above
+    # passing without ever comparing the two refusals there.
+    find(ONE_DEFECT_JOURNALS, JOURNAL_CLASSES[name], settings=PROPERTY_SETTINGS)
+
+
+@PROPERTY_SETTINGS
+@given(_mutated_journals(max_mutations=3, kinds=ANY_MUTATION))
+def test_generator_refusals_are_gate_refusals(journal) -> None:
+    # Invariant, with several defects, ids rewritten away from their content
+    # addresses included: every generator refusal is a gate refusal, and a
+    # gate refusal for a generator reason is refused here.
+    rows, prefix = journal
+    refusal = _gate_refusal(rows, prefix)
+    generator = _generator_refusal(rows)
+    if generator is not None:
+        assert refusal is not None
+    if _gate_reason(rows, refusal) is not None:
+        assert generator is not None
+
+
 def test_cross_dimension_ambiguous_alias_never_steals(
     tmp_path: pathlib.Path,
 ) -> None:
@@ -2480,3 +4613,1734 @@ def test_stale_catalog_uuid_after_supersede_fails_before_write(
         bsc.main(argv)
     assert (tmp_path / "catalog.json").read_bytes() == catalog_before
     assert (tmp_path / "registry.jsonl").read_bytes() == registry_before
+
+
+# --- curated entity folds (Max's ruling d353, 2026-09-27) -------------------
+
+HAND_ENTITY = {"name": "person", "role": "civilian_labor_force"}
+ECONOMY = {"name": "economy", "role": "aggregate"}
+US_IDENTITY = {"level": "country", "id": "0100000US", "vintage": "current"}
+FOLD_NOTE = "test fold: hand-recorded rows join the resolver lineage"
+
+
+def _fold_month(value: str) -> dict:
+    return {"type": "month", "value": value}
+
+
+def _drift_rows(hand_months=("2026-05",), economy_months=("2026-06", "2026-07")):
+    """One series recorded twice: hand rows with a bespoke entity, resolver
+    rows with economy/aggregate — the shape of the seven families."""
+    rows = []
+    for month in hand_months:
+        rows.append(_row(
+            "bls.cps.unemployment_rate",
+            rid=f"bls.cps.unemployment_rate.{month}.hand",
+            period=_fold_month(month),
+            entity=dict(HAND_ENTITY),
+            source_concept="bls.cps.unemployment_rate",
+        ))
+    for month in economy_months:
+        rows.append(_row(
+            f"bls.cps.unemployment_rate.{month}",
+            rid=f"bls.cps.unemployment_rate.{month}.first_print",
+            period=_fold_month(month),
+            source_concept="UNRATE",
+        ))
+    return rows
+
+
+def _fold(**overrides) -> dict:
+    fold = {
+        "concept": "bls.cps.unemployment_rate",
+        "geography": dict(US_IDENTITY),
+        "absorbed_entity": dict(HAND_ENTITY),
+        "survivor_entity": dict(ECONOMY),
+        "note": FOLD_NOTE,
+    }
+    fold.update(overrides)
+    fold.setdefault("absorbed_names", [fold["concept"]])
+    return fold
+
+
+# The hand lineage of the industrial-production fixtures after its curated
+# same-dimension merge: its concept, its observed spelling, the merged
+# spelling and that spelling's observed form.
+IP_ABSORBED_NAMES = [
+    "fed.g17.ip.mom", "fed.g17.ip.mom.may_2026",
+    "us.frb.ip.mom", "us.frb.ip.mom.2026_04",
+]
+
+
+def _write_folds(tmp_path: pathlib.Path, folds: list, **doc_overrides) -> bytes:
+    doc = {"schemaVersion": bsc.ENTITY_FOLDS_SCHEMA, "folds": folds}
+    doc.update(doc_overrides)
+    (tmp_path / "seeds").mkdir(exist_ok=True)
+    raw = (json.dumps(doc, indent=2) + "\n").encode()
+    (tmp_path / "seeds" / "entity_folds.json").write_bytes(raw)
+    return raw
+
+
+def _observed(tmp_path: pathlib.Path, concept: str) -> list[dict]:
+    catalog = json.loads((tmp_path / "catalog.json").read_text())
+    return [
+        r for r in catalog["series"]
+        if r["concept"] == concept and r["status"] == "observed"
+    ]
+
+
+def _uuid_for(rows: list[dict], entity: dict) -> str:
+    (row,) = [r for r in rows if r["entity"] == entity]
+    return row["uuid"]
+
+
+def _without_digests(catalog: dict) -> dict:
+    """A catalog minus the commitments an undo legitimately changes."""
+    return {
+        k: v for k, v in catalog.items()
+        if k not in ("entity_folds_sha256", "uuid_registry_sha256")
+    }
+
+
+def _folded_repo(tmp_path: pathlib.Path, rows=None) -> tuple[list[str], str, str]:
+    """A repo whose two drift lineages were folded; returns argv and the
+    survivor and absorbed uuids."""
+    argv = _repo(tmp_path, rows or _drift_rows())
+    assert bsc.main(argv) == 0
+    before = _observed(tmp_path, "bls.cps.unemployment_rate")
+    survivor = _uuid_for(before, ECONOMY)
+    absorbed = _uuid_for(before, HAND_ENTITY)
+    _write_folds(tmp_path, [_fold()])
+    assert bsc.main(argv + ["--allow-remint", "--remint-note", FOLD_NOTE]) == 0
+    return argv, survivor, absorbed
+
+
+def test_entity_fold_joins_the_lineages_and_retires_the_absorbed_binding(
+    tmp_path: pathlib.Path,
+) -> None:
+    argv = _repo(tmp_path, _drift_rows())
+    assert bsc.main(argv) == 0
+    before = _observed(tmp_path, "bls.cps.unemployment_rate")
+    assert len(before) == 2
+    survivor = _uuid_for(before, ECONOMY)
+    absorbed = _uuid_for(before, HAND_ENTITY)
+    seed = _write_folds(tmp_path, [_fold()])
+    registry_before = (tmp_path / "registry.jsonl").read_bytes()
+    # A first fold retires a live binding: refused without the ceremony,
+    # pending under --check, and nothing written.
+    assert bsc.main(argv) == 1
+    assert bsc.main(argv + ["--check"]) == 1
+    assert (tmp_path / "registry.jsonl").read_bytes() == registry_before
+    assert bsc.main(argv + ["--allow-remint", "--remint-note", FOLD_NOTE]) == 0
+
+    (row,) = _observed(tmp_path, "bls.cps.unemployment_rate")
+    assert row["uuid"] == survivor and row["entity"] == ECONOMY
+    assert row["observation_count"] == 3
+    assert row["first_observed_period"] == "2026-05"
+    assert row["last_observed_period"] == "2026-07"
+    assert set(row["source_concepts"]) == {"UNRATE", "bls.cps.unemployment_rate"}
+    catalog = json.loads((tmp_path / "catalog.json").read_text())
+    assert catalog["entity_folds_sha256"] == bsc.hashlib.sha256(seed).hexdigest()
+    assert absorbed not in {r["uuid"] for r in catalog["series"]}
+
+    lines = (tmp_path / "registry.jsonl").read_text().splitlines()
+    retire = json.loads(lines[-1])
+    assert retire["retired"] is True and retire["uuid"] == absorbed
+    assert retire["entity"] == HAND_ENTITY and retire["note"] == FOLD_NOTE
+    assert len(lines) == len(registry_before.decode().splitlines()) + 1
+
+    assert bsc.main(argv + ["--check"]) == 0
+    catalog_bytes = (tmp_path / "catalog.json").read_bytes()
+    registry_bytes = (tmp_path / "registry.jsonl").read_bytes()
+    assert bsc.main(argv) == 0
+    assert (tmp_path / "catalog.json").read_bytes() == catalog_bytes
+    assert (tmp_path / "registry.jsonl").read_bytes() == registry_bytes
+
+
+def test_entity_fold_never_writes_the_observation_journal(
+    tmp_path: pathlib.Path,
+) -> None:
+    rows = _drift_rows()
+    journal = "".join(json.dumps(r) + "\n" for r in rows).encode()
+    argv, _, _ = _folded_repo(tmp_path, rows)
+    assert (tmp_path / "obs.jsonl").read_bytes() == journal
+    assert bsc.main(argv) == 0
+    assert (tmp_path / "obs.jsonl").read_bytes() == journal
+
+
+def test_entity_fold_seed_cannot_silently_vanish(tmp_path: pathlib.Path) -> None:
+    argv, _, _ = _folded_repo(tmp_path)
+    (tmp_path / "seeds" / "entity_folds.json").unlink()
+    with pytest.raises(SystemExit, match="entity-fold seed missing"):
+        bsc.main(argv)
+    with pytest.raises(SystemExit, match="entity-fold seed missing"):
+        bsc.main(argv + ["--check"])
+
+
+def test_an_undone_fold_revives_the_absorbed_uuid(
+    tmp_path: pathlib.Path,
+) -> None:
+    argv, survivor, absorbed = _folded_repo(tmp_path)
+    undone = _write_folds(tmp_path, [{**_fold(), "undone": True}])
+    # Removing a fold moves observations between lineages: a ceremony.
+    registry_bytes = (tmp_path / "registry.jsonl").read_bytes()
+    assert bsc.main(argv) == 1
+    assert (tmp_path / "registry.jsonl").read_bytes() == registry_bytes
+    assert bsc.main(argv + ["--allow-remint", "--remint-note", "undo"]) == 0
+    rows = _observed(tmp_path, "bls.cps.unemployment_rate")
+    assert _uuid_for(rows, ECONOMY) == survivor
+    assert _uuid_for(rows, HAND_ENTITY) == absorbed
+    revive = json.loads(
+        (tmp_path / "registry.jsonl").read_text().splitlines()[-1]
+    )
+    assert revive["revived"] is True and revive["uuid"] == absorbed
+    catalog = json.loads((tmp_path / "catalog.json").read_text())
+    assert catalog["entity_folds_sha256"] == bsc.hashlib.sha256(undone).hexdigest()
+    assert bsc.main(argv + ["--check"]) == 0
+
+
+def test_entity_fold_matching_no_current_row_is_inert(
+    tmp_path: pathlib.Path,
+) -> None:
+    # A later correction can leave the absorbed entity with no current row;
+    # that must never block regeneration (the Thesis resolver regenerates on
+    # every append).
+    argv, survivor, _ = _folded_repo(tmp_path)
+    registry_bytes = (tmp_path / "registry.jsonl").read_bytes()
+    (tmp_path / "obs.jsonl").write_text(
+        "".join(json.dumps(r) + "\n" for r in _drift_rows(hand_months=())),
+        encoding="utf-8",
+    )
+    assert bsc.main(argv) == 0
+    (row,) = _observed(tmp_path, "bls.cps.unemployment_rate")
+    assert row["uuid"] == survivor and row["observation_count"] == 2
+    assert (tmp_path / "registry.jsonl").read_bytes() == registry_bytes
+    assert bsc.main(argv + ["--check"]) == 0
+
+
+def test_entity_fold_reaches_rows_spelled_by_a_curated_alias(
+    tmp_path: pathlib.Path,
+) -> None:
+    # The shape of census.housing_starts.saar and the G.17 industrial
+    # production pair: the hand lineage already absorbed a second spelling by
+    # a same-dimension curated merge, and those rows must fold too.
+    sector = {"name": "institutional_sector", "role": "total_industrial_production"}
+    rows = [
+        _row("fed.g17.ip.mom.may_2026", rid="fed.g17.ip.mom.may_2026.hand",
+             period=_fold_month("2026-05"), entity=dict(sector)),
+        _row("us.frb.ip.mom.2026_04", rid="us.frb.ip.mom.2026_04.hand",
+             period=_fold_month("2026-04"), entity=dict(sector)),
+        _row("fed.g17.ip.mom.2026-06", rid="fed.g17.ip.mom.2026-06.first_print",
+             period=_fold_month("2026-06"), source_concept="INDPRO"),
+    ]
+    argv = _repo(tmp_path, rows)
+    assert bsc.main(argv) == 0
+    catalog = json.loads((tmp_path / "catalog.json").read_text())
+    spelled = next(r for r in catalog["series"] if r["concept"] == "us.frb.ip.mom")
+    hand = next(
+        r for r in catalog["series"]
+        if r["concept"] == "fed.g17.ip.mom" and r["entity"] == sector
+    )
+    catalog["series"].remove(spelled)
+    hand["aliases"] = sorted({*hand["aliases"], "us.frb.ip.mom"})
+    (tmp_path / "catalog.json").write_text(
+        json.dumps(catalog, indent=2) + "\n", encoding="utf-8"
+    )
+    assert bsc.main(argv + ["--allow-remint", "--remint-note", "spelling"]) == 0
+    economy = _uuid_for(_observed(tmp_path, "fed.g17.ip.mom"), ECONOMY)
+
+    _write_folds(tmp_path, [_fold(
+        concept="fed.g17.ip.mom", absorbed_entity=sector,
+        absorbed_names=IP_ABSORBED_NAMES,
+    )])
+    assert bsc.main(argv + ["--allow-remint", "--remint-note", FOLD_NOTE]) == 0
+    (row,) = _observed(tmp_path, "fed.g17.ip.mom")
+    assert row["uuid"] == economy and row["observation_count"] == 3
+    assert "us.frb.ip.mom.{P}" in row["family_patterns"]
+    assert not _observed(tmp_path, "us.frb.ip.mom")
+    assert bsc.main(argv + ["--check"]) == 0
+
+
+def test_appends_after_a_fold_never_touch_the_registry(
+    tmp_path: pathlib.Path,
+) -> None:
+    # The Thesis resolver regenerates the catalog on every append and refuses
+    # any registry change other than a first observation's mint. A later
+    # print of a folded series, carrying either entity, must regenerate with
+    # the registry byte-unchanged.
+    argv, survivor, absorbed = _folded_repo(tmp_path)
+    registry_bytes = (tmp_path / "registry.jsonl").read_bytes()
+    later = _drift_rows(hand_months=("2026-09",), economy_months=("2026-08",))
+    with (tmp_path / "obs.jsonl").open("a", encoding="utf-8") as journal:
+        for row in later:
+            journal.write(json.dumps(row) + "\n")
+    assert bsc.main(argv) == 0
+    assert (tmp_path / "registry.jsonl").read_bytes() == registry_bytes
+    (row,) = _observed(tmp_path, "bls.cps.unemployment_rate")
+    assert row["uuid"] == survivor and row["observation_count"] == 5
+    assert row["last_observed_period"] == "2026-09"
+    catalog = json.loads((tmp_path / "catalog.json").read_text())
+    assert absorbed not in {r["uuid"] for r in catalog["series"]}
+    assert bsc.main(argv + ["--check"]) == 0
+
+
+def test_undoing_a_fold_restores_earlier_spelling_merges(
+    tmp_path: pathlib.Path,
+) -> None:
+    # The absorbed lineage had already absorbed a second spelling by a
+    # same-dimension curated merge. Removing the fold must revive exactly the
+    # absorbed identity, with that spelling back inside it, and must not
+    # revive the spelling's own long-retired identity.
+    sector = {"name": "institutional_sector", "role": "total_industrial_production"}
+    rows = [
+        _row("fed.g17.ip.mom.may_2026", rid="fed.g17.ip.mom.may_2026.hand",
+             period=_fold_month("2026-05"), entity=dict(sector)),
+        _row("us.frb.ip.mom.2026_04", rid="us.frb.ip.mom.2026_04.hand",
+             period=_fold_month("2026-04"), entity=dict(sector)),
+        _row("fed.g17.ip.mom.2026-06", rid="fed.g17.ip.mom.2026-06.first_print",
+             period=_fold_month("2026-06"), source_concept="INDPRO"),
+    ]
+    argv = _repo(tmp_path, rows)
+    assert bsc.main(argv) == 0
+    catalog = json.loads((tmp_path / "catalog.json").read_text())
+    spelled = next(r for r in catalog["series"] if r["concept"] == "us.frb.ip.mom")
+    hand = next(
+        r for r in catalog["series"]
+        if r["concept"] == "fed.g17.ip.mom" and r["entity"] == sector
+    )
+    catalog["series"].remove(spelled)
+    hand["aliases"] = sorted({*hand["aliases"], "us.frb.ip.mom"})
+    (tmp_path / "catalog.json").write_text(
+        json.dumps(catalog, indent=2) + "\n", encoding="utf-8"
+    )
+    assert bsc.main(argv + ["--allow-remint", "--remint-note", "spelling"]) == 0
+    prefold = json.loads((tmp_path / "catalog.json").read_text())
+    _write_folds(tmp_path, [_fold(
+        concept="fed.g17.ip.mom", absorbed_entity=sector,
+        absorbed_names=IP_ABSORBED_NAMES,
+    )])
+    assert bsc.main(argv + ["--allow-remint", "--remint-note", FOLD_NOTE]) == 0
+    lines_before_undo = (tmp_path / "registry.jsonl").read_text().splitlines()
+
+    _write_folds(
+        tmp_path,
+        [{**_fold(
+            concept="fed.g17.ip.mom", absorbed_entity=sector,
+            absorbed_names=IP_ABSORBED_NAMES,
+        ), "undone": True}],
+    )
+    assert bsc.main(argv + ["--allow-remint", "--remint-note", "undo"]) == 0
+    lines = (tmp_path / "registry.jsonl").read_text().splitlines()
+    events = [json.loads(line) for line in lines[len(lines_before_undo):]]
+    assert [(e.get("revived"), e["uuid"]) for e in events] == [(True, hand["uuid"])]
+    restored = _observed(tmp_path, "fed.g17.ip.mom")
+    (back,) = [r for r in restored if r["entity"] == sector]
+    assert back["uuid"] == hand["uuid"] and back["observation_count"] == 2
+    assert "us.frb.ip.mom.{P}" in back["family_patterns"]
+    assert not _observed(tmp_path, "us.frb.ip.mom")
+    undone = json.loads((tmp_path / "catalog.json").read_text())
+    assert undone["ambiguous_aliases"] == []
+    assert _without_digests(undone) == _without_digests(prefold)
+    assert bsc.main(argv + ["--check"]) == 0
+
+
+def test_retargeting_a_fold_needs_the_ceremony(tmp_path: pathlib.Path) -> None:
+    # Moving a fold's survivor from one existing lineage to another plans no
+    # registry event, yet moves observations between UUIDs.
+    household = {"name": "household", "role": "aggregate"}
+    rows = _drift_rows() + [
+        _row("bls.cps.unemployment_rate", rid="bls.cps.unemployment_rate.2026-08.hh",
+             period=_fold_month("2026-08"), entity=dict(household)),
+    ]
+    argv, survivor, _ = _folded_repo(tmp_path, rows)
+    household_uuid = _uuid_for(_observed(tmp_path, "bls.cps.unemployment_rate"), household)
+    catalog_bytes = (tmp_path / "catalog.json").read_bytes()
+    registry_bytes = (tmp_path / "registry.jsonl").read_bytes()
+    _write_folds(tmp_path, [_fold(survivor_entity=dict(household))])
+    assert bsc.main(argv) == 1
+    assert (tmp_path / "catalog.json").read_bytes() == catalog_bytes
+    assert (tmp_path / "registry.jsonl").read_bytes() == registry_bytes
+    assert bsc.main(argv + ["--check"]) == 1
+    assert bsc.main(argv + ["--allow-remint", "--remint-note", "retarget"]) == 0
+    rows_after = _observed(tmp_path, "bls.cps.unemployment_rate")
+    counts = {r["uuid"]: r["observation_count"] for r in rows_after}
+    assert counts == {survivor: 2, household_uuid: 2}
+    assert (tmp_path / "registry.jsonl").read_bytes() == registry_bytes
+
+
+def test_a_folded_rows_own_entity_is_still_validated(
+    tmp_path: pathlib.Path,
+) -> None:
+    rows = _drift_rows()
+    argv, _, _ = _folded_repo(tmp_path, rows)
+    rows[0]["entity"] = {**HAND_ENTITY, "bogus": "x"}
+    (tmp_path / "obs.jsonl").write_text(
+        "".join(json.dumps(r) + "\n" for r in rows), encoding="utf-8"
+    )
+    with pytest.raises(SystemExit, match="entity.bogus is not an identity field"):
+        bsc.main(argv)
+
+
+@pytest.mark.parametrize("versioned", [True, False])
+def test_a_correction_superseding_an_absorbed_row_regenerates(
+    tmp_path: pathlib.Path, versioned: bool
+) -> None:
+    # An absorbed row corrected by an appended superseding row, with its own
+    # entity or the survivor's, keeps one lineage and no registry event. The
+    # absorbed row may predate assertion versioning, as the seven
+    # hand-recorded May 2026 prefix rows do; a correction then names its
+    # content address.
+    rows = _drift_rows()
+    if versioned:
+        rows[0]["assertionVersion"] = {"id": "av-test:hand-may", "supersedes": None}
+    original = _address(rows[0])
+    argv, survivor, absorbed = _folded_repo(tmp_path, rows)
+    registry_bytes = (tmp_path / "registry.jsonl").read_bytes()
+    for entity, version in ((HAND_ENTITY, "av-test:fix-1"), (ECONOMY, "av-test:fix-2")):
+        correction = json.loads(json.dumps(rows[0]))
+        correction["value"] = 4.4
+        correction["entity"] = dict(entity)
+        previous = original if version.endswith("1") else "av-test:fix-1"
+        correction["assertionVersion"] = {"id": version, "supersedes": previous}
+        with (tmp_path / "obs.jsonl").open("a", encoding="utf-8") as journal:
+            journal.write(json.dumps(correction) + "\n")
+        assert bsc.main(argv) == 0
+        (row,) = _observed(tmp_path, "bls.cps.unemployment_rate")
+        assert row["uuid"] == survivor and row["observation_count"] == 3
+        assert (tmp_path / "registry.jsonl").read_bytes() == registry_bytes
+        assert bsc.main(argv + ["--check"]) == 0
+    catalog = json.loads((tmp_path / "catalog.json").read_text())
+    assert absorbed not in {r["uuid"] for r in catalog["series"]}
+
+
+def test_retired_identities_never_capture_rows_without_an_undone_fold(
+    tmp_path: pathlib.Path,
+) -> None:
+    # The review's append-only replay: a household lineage retired by an
+    # ordinary curated correction, a curated alias held only on the economy
+    # row, then a new household row spelled by that alias. With no fold
+    # undone, the row must mint its own identity, never revive the retired
+    # one.
+    household = {"name": "household", "role": "aggregate"}
+    rows = [
+        _row("a.one", rid="a.one.2026-05", period=_fold_month("2026-05"),
+             entity=dict(household)),
+        _row("a.one", rid="a.one.2026-06", period=_fold_month("2026-06")),
+    ]
+    rows[0]["assertionVersion"] = {"id": "av-test:a-may", "supersedes": None}
+    argv = _repo(tmp_path, rows)
+    assert bsc.main(argv) == 0
+    household_uuid = _uuid_for(_observed(tmp_path, "a.one"), household)
+    # Retire the household lineage by an appended correction that moves its
+    # only row to the economy entity; the journal stays append-only.
+    correction = json.loads(json.dumps(rows[0]))
+    correction["entity"] = {"name": "economy", "role": "aggregate"}
+    correction["assertionVersion"] = {"id": "av-test:a-may-fix", "supersedes": "av-test:a-may"}
+    with (tmp_path / "obs.jsonl").open("a", encoding="utf-8") as journal:
+        journal.write(json.dumps(correction) + "\n")
+    assert bsc.main(argv + [
+        "--allow-remint", "--remint-note",
+        "household lineage corrected away by a curated correction",
+    ]) == 0
+    catalog = json.loads((tmp_path / "catalog.json").read_text())
+    (economy,) = [r for r in catalog["series"] if r["concept"] == "a.one"]
+    economy["aliases"] = sorted({*economy["aliases"], "b.one"})
+    (tmp_path / "catalog.json").write_text(
+        json.dumps(catalog, indent=2) + "\n", encoding="utf-8"
+    )
+    registry_lines = (tmp_path / "registry.jsonl").read_text().splitlines()
+    with (tmp_path / "obs.jsonl").open("a", encoding="utf-8") as journal:
+        journal.write(json.dumps(_row(
+            "b.one", rid="b.one.2026-07", period=_fold_month("2026-07"),
+            entity=dict(household),
+        )) + "\n")
+    assert bsc.main(argv) == 0
+    events = [
+        json.loads(line)
+        for line in (tmp_path / "registry.jsonl").read_text().splitlines()[
+            len(registry_lines):
+        ]
+    ]
+    assert [(e["concept"], "revived" in e) for e in events] == [("b.one", False)]
+    catalog = json.loads((tmp_path / "catalog.json").read_text())
+    assert household_uuid not in {r["uuid"] for r in catalog["series"]}
+
+
+def test_a_fold_cannot_be_deleted_while_head_holds_it(
+    tmp_path: pathlib.Path,
+) -> None:
+    import subprocess
+
+    argv, _, _ = _folded_repo(tmp_path)
+    for command in (
+        ["git", "init", "-q"],
+        ["git", "add", "-A"],
+        ["git", "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "f"],
+    ):
+        subprocess.run(command, cwd=tmp_path, check=True)
+    _write_folds(tmp_path, [])
+    with pytest.raises(SystemExit, match="mark it undone|marking it undone"):
+        bsc.main(argv + ["--allow-remint", "--remint-note", "delete"])
+    _write_folds(tmp_path, [{**_fold(), "undone": True}])
+    assert bsc.main(argv + ["--allow-remint", "--remint-note", "undo"]) == 0
+
+
+def test_unobserved_curated_aliases_round_trip_through_undo(
+    tmp_path: pathlib.Path,
+) -> None:
+    # absorbed_names records every name of the absorbed lineage, so a curated
+    # alias no row spells moves to the survivor and back again.
+    argv = _repo(tmp_path, _drift_rows())
+    assert bsc.main(argv) == 0
+    catalog = json.loads((tmp_path / "catalog.json").read_text())
+    hand = next(
+        r for r in catalog["series"]
+        if r["concept"] == "bls.cps.unemployment_rate" and r["entity"] == HAND_ENTITY
+    )
+    hand["aliases"] = sorted({*hand["aliases"], "labor.market.unemployment_rate"})
+    (tmp_path / "catalog.json").write_text(
+        json.dumps(catalog, indent=2) + "\n", encoding="utf-8"
+    )
+    prefold = json.loads((tmp_path / "catalog.json").read_text())
+    names = ["bls.cps.unemployment_rate", "labor.market.unemployment_rate"]
+    _write_folds(tmp_path, [_fold(absorbed_names=names)])
+    assert bsc.main(argv + ["--allow-remint", "--remint-note", FOLD_NOTE]) == 0
+    (folded,) = _observed(tmp_path, "bls.cps.unemployment_rate")
+    assert "labor.market.unemployment_rate" in folded["aliases"]
+    _write_folds(tmp_path, [{**_fold(absorbed_names=names), "undone": True}])
+    assert bsc.main(argv + ["--allow-remint", "--remint-note", "undo"]) == 0
+    rows = _observed(tmp_path, "bls.cps.unemployment_rate")
+    by_entity = {r["entity"]["name"]: r for r in rows}
+    assert "labor.market.unemployment_rate" not in by_entity["economy"]["aliases"]
+    assert "labor.market.unemployment_rate" in by_entity["person"]["aliases"]
+    undone = json.loads((tmp_path / "catalog.json").read_text())
+    assert _without_digests(undone) == _without_digests(prefold)
+    assert bsc.main(argv + ["--check"]) == 0
+
+
+def test_a_fold_never_captures_a_spelling_only_the_survivor_holds(
+    tmp_path: pathlib.Path,
+) -> None:
+    # The round-5 review's replay: b.one is curated on the economy survivor
+    # alone; a new person row spelled b.one is a new identity, not part of
+    # the absorbed lineage.
+    argv, survivor, _ = _folded_repo(tmp_path)
+    catalog = json.loads((tmp_path / "catalog.json").read_text())
+    (economy,) = [
+        r for r in catalog["series"] if r["concept"] == "bls.cps.unemployment_rate"
+    ]
+    economy["aliases"] = sorted({*economy["aliases"], "b.one"})
+    (tmp_path / "catalog.json").write_text(
+        json.dumps(catalog, indent=2) + "\n", encoding="utf-8"
+    )
+    registry_lines = (tmp_path / "registry.jsonl").read_text().splitlines()
+    with (tmp_path / "obs.jsonl").open("a", encoding="utf-8") as journal:
+        journal.write(json.dumps(_row(
+            "b.one", rid="b.one.2026-08", period=_fold_month("2026-08"),
+            entity=dict(HAND_ENTITY),
+        )) + "\n")
+    assert bsc.main(argv) == 0
+    (row,) = _observed(tmp_path, "bls.cps.unemployment_rate")
+    assert row["uuid"] == survivor and row["observation_count"] == 3
+    events = [
+        json.loads(line)
+        for line in (tmp_path / "registry.jsonl").read_text().splitlines()[
+            len(registry_lines):
+        ]
+    ]
+    assert [(e["concept"], e["entity"]) for e in events] == [("b.one", HAND_ENTITY)]
+
+
+def test_a_fold_refuses_names_already_held_in_the_survivor_slice(
+    tmp_path: pathlib.Path,
+) -> None:
+    # A name on both lineages makes undo inexact; resolve it before folding.
+    argv = _repo(tmp_path, _drift_rows())
+    assert bsc.main(argv) == 0
+    catalog = json.loads((tmp_path / "catalog.json").read_text())
+    for row in catalog["series"]:
+        if row["concept"] == "bls.cps.unemployment_rate":
+            row["aliases"] = sorted({*row["aliases"], "labor.market.unemployment_rate"})
+    (tmp_path / "catalog.json").write_text(
+        json.dumps(catalog, indent=2) + "\n", encoding="utf-8"
+    )
+    names = ["bls.cps.unemployment_rate", "labor.market.unemployment_rate"]
+    _write_folds(tmp_path, [_fold(absorbed_names=names)])
+    with pytest.raises(SystemExit, match="already belong to a row in the survivor"):
+        bsc.main(argv + ["--allow-remint", "--remint-note", FOLD_NOTE])
+
+
+@pytest.mark.parametrize("edit", ["drop", "move"])
+def test_a_standing_fold_refuses_inconsistent_spelling_ownership(
+    tmp_path: pathlib.Path, edit: str
+) -> None:
+    # The round-6 review's replay: after the fold, a hand edit takes an
+    # absorbed name off the survivor (and, for "move", gives it to another
+    # economy series). Folded rows must not follow it.
+    argv = _repo(tmp_path, _drift_rows() + [
+        _row("other.series", rid="other.series.2026-06", period=_fold_month("2026-06")),
+    ])
+    assert bsc.main(argv) == 0
+    catalog = json.loads((tmp_path / "catalog.json").read_text())
+    hand = next(
+        r for r in catalog["series"]
+        if r["concept"] == "bls.cps.unemployment_rate" and r["entity"] == HAND_ENTITY
+    )
+    hand["aliases"] = sorted({*hand["aliases"], "labor.market.unemployment_rate"})
+    (tmp_path / "catalog.json").write_text(
+        json.dumps(catalog, indent=2) + "\n", encoding="utf-8"
+    )
+    names = ["bls.cps.unemployment_rate", "labor.market.unemployment_rate"]
+    _write_folds(tmp_path, [_fold(absorbed_names=names)])
+    assert bsc.main(argv + ["--allow-remint", "--remint-note", FOLD_NOTE]) == 0
+    catalog = json.loads((tmp_path / "catalog.json").read_text())
+    for row in catalog["series"]:
+        if row["concept"] == "bls.cps.unemployment_rate":
+            row["aliases"] = [a for a in row["aliases"] if a != names[1]]
+        if edit == "move" and row["concept"] == "other.series":
+            row["aliases"] = sorted({*row["aliases"], names[1]})
+    (tmp_path / "catalog.json").write_text(
+        json.dumps(catalog, indent=2) + "\n", encoding="utf-8"
+    )
+    with pytest.raises(SystemExit, match="must hold every absorbed name alone"):
+        bsc.main(argv)
+
+
+def test_a_fold_must_declare_exactly_the_absorbed_names(
+    tmp_path: pathlib.Path,
+) -> None:
+    argv = _repo(tmp_path, _drift_rows())
+    assert bsc.main(argv) == 0
+    catalog = json.loads((tmp_path / "catalog.json").read_text())
+    hand = next(
+        r for r in catalog["series"]
+        if r["concept"] == "bls.cps.unemployment_rate" and r["entity"] == HAND_ENTITY
+    )
+    hand["aliases"] = ["labor.market.unemployment_rate"]
+    (tmp_path / "catalog.json").write_text(
+        json.dumps(catalog, indent=2) + "\n", encoding="utf-8"
+    )
+    _write_folds(tmp_path, [_fold()])
+    with pytest.raises(SystemExit, match="absorbed_names must be exactly"):
+        bsc.main(argv + ["--allow-remint", "--remint-note", FOLD_NOTE])
+
+
+def test_entity_fold_naming_an_unbound_identity_is_refused(
+    tmp_path: pathlib.Path,
+) -> None:
+    argv = _repo(tmp_path, _drift_rows())
+    assert bsc.main(argv) == 0
+    typo = {"name": "person", "role": "civilian_labour_force"}
+    _write_folds(tmp_path, [_fold(absorbed_entity=typo)])
+    with pytest.raises(SystemExit, match="registry has never bound"):
+        bsc.main(argv + ["--allow-remint", "--remint-note", FOLD_NOTE])
+
+
+def test_entity_fold_without_a_committed_survivor_is_refused(
+    tmp_path: pathlib.Path,
+) -> None:
+    argv = _repo(tmp_path, _drift_rows())
+    assert bsc.main(argv) == 0
+    _write_folds(
+        tmp_path,
+        [_fold(survivor_entity={"name": "household", "role": "aggregate"})],
+    )
+    with pytest.raises(SystemExit, match="no committed observed catalog row"):
+        bsc.main(argv + ["--allow-remint", "--remint-note", FOLD_NOTE])
+
+
+@pytest.mark.parametrize(
+    ("folds", "doc", "match"),
+    [
+        ([_fold()], {"extra": 1}, "unknown fields"),
+        ([_fold()], {"schemaVersion": "v0"}, "schemaVersion must be"),
+        ([_fold()], {"comment": 3}, "comment must be a string"),
+        ([{k: v for k, v in _fold().items() if k != "note"}], {}, "exactly the fields"),
+        ([{**_fold(), "extra": 1}], {}, "exactly the fields"),
+        ([{**_fold(), "undone": False}], {}, "undone must be true"),
+        ([_fold(absorbed_names=[])], {}, "absorbed_names must be a sorted list"),
+        ([_fold(absorbed_names=["z.one", "bls.cps.unemployment_rate"])], {},
+         "absorbed_names must be a sorted list"),
+        ([_fold(absorbed_names=["a.other"])], {}, "must include the concept"),
+        ([{**_fold(), "undone": "yes"}], {}, "undone must be true"),
+        ([_fold(note="  ")], {}, "note must be a nonempty string"),
+        ([_fold(survivor_entity=dict(HAND_ENTITY))], {}, "into itself"),
+        ([_fold(), _fold()], {}, "repeats the fold"),
+        (
+            [
+                _fold(),
+                _fold(
+                    absorbed_entity=dict(ECONOMY),
+                    survivor_entity={"name": "household", "role": "aggregate"},
+                ),
+            ],
+            {},
+            "both absorbed and a survivor",
+        ),
+        ([_fold(geography={"level": "country"})], {}, "geography.id is required"),
+        ([_fold(absorbed_entity={"name": "person"})], {}, "absorbed_entity.role"),
+        ([_fold(concept="bls.cps.unemployment_rate.{P}")], {}, "concept"),
+    ],
+)
+def test_entity_fold_seed_schema_is_closed(
+    tmp_path: pathlib.Path, folds: list, doc: dict, match: str
+) -> None:
+    argv = _repo(tmp_path, _drift_rows())
+    assert bsc.main(argv) == 0
+    _write_folds(tmp_path, folds, **doc)
+    with pytest.raises(SystemExit, match=match):
+        bsc.main(argv + ["--allow-remint", "--remint-note", FOLD_NOTE])
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        '{"schemaVersion": "chronicle_entity_folds_v1", "folds": [], "folds": []}',
+        '{"schemaVersion": "chronicle_entity_folds_v1", "folds": [NaN]}',
+        '{"schemaVersion": "chronicle_entity_folds_v1", "folds": [Infinity]}',
+    ],
+    ids=["duplicate-key", "nan", "infinity"],
+)
+def test_entity_fold_seed_must_be_strict_json(
+    tmp_path: pathlib.Path, text: str
+) -> None:
+    argv = _repo(tmp_path, _drift_rows())
+    assert bsc.main(argv) == 0
+    (tmp_path / "seeds").mkdir()
+    (tmp_path / "seeds" / "entity_folds.json").write_text(text, encoding="utf-8")
+    with pytest.raises(SystemExit, match="not strict JSON"):
+        bsc.main(argv)
+
+
+def test_entity_fold_default_path_sits_beside_the_catalog(
+    tmp_path: pathlib.Path,
+) -> None:
+    # The Thesis resolver runs the generator with no arguments inside a
+    # staged tree; the seed must resolve from the catalog's own directory.
+    argv, _, _ = _folded_repo(tmp_path)
+    explicit = argv + ["--entity-folds", str(tmp_path / "seeds" / "entity_folds.json")]
+    assert bsc.main(explicit + ["--check"]) == 0
+    assert bsc.main(argv + ["--check"]) == 0
+    assert bsc.ENTITY_FOLDS == bsc.CATALOG.parent / "seeds" / "entity_folds.json"
+
+
+@settings(
+    max_examples=40,
+    deadline=None,
+    suppress_health_check=[HealthCheck.function_scoped_fixture],
+)
+@given(
+    hand=st.sets(st.sampled_from(["2026-01", "2026-02", "2026-03", "2026-04", "2026-05"]),
+                 min_size=1, max_size=3),
+    economy=st.sets(st.sampled_from(["2026-04", "2026-05", "2026-06", "2026-07", "2026-08"]),
+                    min_size=1, max_size=3),
+)
+def test_entity_fold_invariants_hold_for_any_split(
+    tmp_path_factory: pytest.TempPathFactory, hand: set, economy: set
+) -> None:
+    """For every split of one series across two entities (months may
+    overlap): the fold conserves observations, mints nothing, keeps the
+    survivor's UUID, retires exactly the absorbed one, is byte-idempotent,
+    and marking the fold undone revives exactly the absorbed UUID."""
+    tmp_path = tmp_path_factory.mktemp("fold")
+    rows = _drift_rows(hand_months=sorted(hand), economy_months=sorted(economy))
+    argv = _repo(tmp_path, rows)
+    assert bsc.main(argv) == 0
+    before = json.loads((tmp_path / "catalog.json").read_text())
+    unfolded = _observed(tmp_path, "bls.cps.unemployment_rate")
+    survivor, absorbed = _uuid_for(unfolded, ECONOMY), _uuid_for(unfolded, HAND_ENTITY)
+
+    _write_folds(tmp_path, [_fold()])
+    assert bsc.main(argv + ["--allow-remint", "--remint-note", FOLD_NOTE]) == 0
+    after = json.loads((tmp_path / "catalog.json").read_text())
+
+    def observed_total(catalog: dict) -> int:
+        return sum(
+            r["observation_count"] for r in catalog["series"]
+            if r["status"] == "observed"
+        )
+
+    assert observed_total(after) == after["current_assertion_rows"] == len(rows)
+    assert observed_total(before) == observed_total(after)
+    before_uuids = {r["uuid"] for r in before["series"]}
+    after_uuids = {r["uuid"] for r in after["series"]}
+    assert before_uuids - after_uuids == {absorbed}
+    assert after_uuids <= before_uuids
+    (row,) = _observed(tmp_path, "bls.cps.unemployment_rate")
+    assert row["uuid"] == survivor
+    assert row["observation_count"] == len(rows)
+    assert row["first_observed_period"] == min(hand | economy)
+    assert row["last_observed_period"] == max(hand | economy)
+    events = [
+        json.loads(line)
+        for line in (tmp_path / "registry.jsonl").read_text().splitlines()
+    ]
+    assert [e["uuid"] for e in events if e.get("retired")] == [absorbed]
+    assert not any("supersedes" in e for e in events)
+
+    snapshot = (tmp_path / "catalog.json").read_bytes()
+    assert bsc.main(argv) == 0
+    assert (tmp_path / "catalog.json").read_bytes() == snapshot
+
+    _write_folds(tmp_path, [{**_fold(), "undone": True}])
+    assert bsc.main(argv + ["--allow-remint", "--remint-note", "undo"]) == 0
+    restored = _observed(tmp_path, "bls.cps.unemployment_rate")
+    assert {r["uuid"] for r in restored} == {survivor, absorbed}
+    # Undo is exact: the catalog is the pre-fold catalog again.
+    undone = json.loads((tmp_path / "catalog.json").read_text())
+    assert _without_digests(undone) == _without_digests(before)
+    assert bsc.main(argv + ["--check"]) == 0
+
+
+# --- chained placeholder enrichment (2026-10-16) ----------------------------
+#
+# A docket placeholder can be enriched more than once. The geography-free
+# placeholder becomes a geography-only one when its docket entry learns a
+# country, and that one becomes the observed identity when the first print
+# lands. Each hop is a retire + succeeds pair carrying one UUID. The guard is
+# the LIVE binding of the row's own key. uuid_owner records first ownership
+# and never moves, so it names the first hop's predecessor, never the
+# second's: requiring it (the guard before this fix) refused every second
+# hop. Thesis run 38962977031 hit exactly that on
+# usaspending.dod.prime_award_obligations.
+
+DOD = "usaspending.dod.prime_award_obligations"
+CHAIN_NOTE = "docket placeholder enriched by first observed identity"
+US_UNDECLARED = {"level": "country", "id": "0100000US", "vintage": None}
+U3 = "cccccccc-3333-4333-8333-333333333333"
+U4 = "eeeeeeee-5555-4555-8555-555555555555"
+
+
+def _key(fields: dict) -> tuple[str, str, str]:
+    return bsc.UuidRegistry.entry_key(fields)
+
+
+def _owner(registry: bsc.UuidRegistry, row_uuid: str):
+    return registry.uuid_owner.get(uuid.UUID(row_uuid).int)
+
+
+def _plan_events(plan: dict) -> list[dict]:
+    """Every registry event a plan stages, in main's order."""
+    return (
+        plan["enrich_retires"] + plan["mints"] + plan["revives"]
+        + plan["supersedes"] + plan["retire_pending"]
+    )
+
+
+def _event_kind(event: dict) -> str:
+    # Planned events carry absent markers as None; rendered lines omit them.
+    for marker in ("succeeds", "supersedes", "retired", "revived", "reclaimed"):
+        if event.get(marker) is not None:
+            return marker
+    return "mint"
+
+
+def _registry_lines(tmp_path: pathlib.Path) -> list[dict]:
+    return [
+        json.loads(line)
+        for line in (tmp_path / "registry.jsonl").read_text().splitlines()
+    ]
+
+
+def _dod_observation() -> dict:
+    """The FY2026 first print as Thesis records it (registered snapshot)."""
+    return _row(
+        f"{DOD}.fy2026",
+        rid=f"{DOD}.fy2026.registered_query_snapshot",
+        unit="usd",
+        period={"type": "year", "value": "2026"},
+    )
+
+
+def _dod_chain() -> list[dict]:
+    """Registry lines 196, 249 and 250 for a2649fd9, with U1 for the UUID."""
+    return [
+        _mint(DOD, U1),
+        dict(_mint(DOD, U1), retired=True, note=CHAIN_NOTE),
+        dict(
+            _mint(DOD, U1, geography=US_UNDECLARED),
+            succeeds={"concept": DOD, "geography": None, "entity": None},
+        ),
+    ]
+
+
+def _docket_row(concept: str, row_uuid: str, geography: dict | None) -> dict:
+    return {
+        "uuid": row_uuid,
+        "concept": concept,
+        "geography": geography,
+        "entity": None,
+        "aliases": [],
+        "status": "docket-only",
+    }
+
+
+def test_a_placeholder_enriched_once_is_enriched_again(
+    tmp_path: pathlib.Path,
+) -> None:
+    # Production repro (Thesis run 38962977031, 2026-10-16). The catalog
+    # still holds the geography-only placeholder docket-only; its first
+    # print must take the second hop instead of falling through to the
+    # UUID-reuse refusal.
+    registry = _registry(tmp_path, _dod_chain())
+    geo_key = _key({"concept": DOD, "geography": US_UNDECLARED, "entity": None})
+    # The trap: the live placeholder holds U1 without having first owned it.
+    assert registry.is_live(geo_key) and registry.binding(geo_key) == U1
+    assert _owner(registry, U1) != geo_key
+    existing = {
+        "series": [
+            _docket_row(DOD, U1, dict(bsc.COUNTRY_GEOGRAPHY["US"]))
+        ]
+    }
+    catalog, plan = _build(
+        tmp_path, [_dod_observation()], existing=existing,
+        registry_entries=_dod_chain(),
+    )
+    (row,) = catalog["series"]
+    assert (row["concept"], row["uuid"], row["status"]) == (DOD, U1, "observed")
+    assert row["entity"] == ECONOMY
+    # Exactly the pair the diagnosis's patched generator wrote (and that
+    # thesis#362's append guard admits): retire the geography-only
+    # placeholder, then succeed it at the observed identity, one UUID.
+    assert [
+        bsc.UuidRegistry.render_entry(e) for e in _plan_events(plan)
+    ] == [
+        bsc.UuidRegistry.render_entry(e)
+        for e in (
+            dict(_mint(DOD, U1, geography=US_UNDECLARED), retired=True,
+                 note=CHAIN_NOTE),
+            dict(
+                _mint(DOD, U1, geography=US_IDENTITY, entity=ECONOMY),
+                succeeds={"concept": DOD, "geography": US_UNDECLARED,
+                          "entity": None},
+            ),
+        )
+    ]
+    assert not plan["dropped"]
+    staged = registry.stage(_plan_events(plan))
+    observed_key = _key(row)
+    assert staged.is_live(observed_key) and staged.binding(observed_key) == U1
+    assert not staged.is_live(geo_key) and geo_key in staged.consumed
+    assert [k for k, e in staged.live_bindings() if e["uuid"] == U1] == [
+        observed_key
+    ]
+    assert bsc.registry_agreement_problems(catalog, staged) == []
+
+
+def test_placeholder_chain_keeps_one_uuid_through_main(
+    tmp_path: pathlib.Path,
+) -> None:
+    # The same chain end to end through main: the docket entry starts with
+    # no country, learns "US" (first hop, docket to docket), then its first
+    # print lands (second hop). Neither hop needs a ceremony flag, the UUID
+    # never changes, and --check passes after each.
+    entry = {"series": DOD, "cadence": "annual",
+             "extras": {"targetUnit": "billions USD"}}
+    bystander = _row("bls.cps.unemployment_rate")
+    argv = _repo(tmp_path, [bystander], seed={"series": [entry]})
+
+    def rows_by_concept() -> dict[str, dict]:
+        catalog = json.loads((tmp_path / "catalog.json").read_text())
+        return {r["concept"]: r for r in catalog["series"]}
+
+    assert bsc.main(argv) == 0
+    placeholder = rows_by_concept()[DOD]
+    assert placeholder["status"] == "docket-only"
+    assert placeholder["geography"] is None
+    lineage = placeholder["uuid"]
+    bystander_uuid = rows_by_concept()["bls.cps.unemployment_rate"]["uuid"]
+
+    entry["extras"]["country"] = "US"
+    (tmp_path / "seed.json").write_text(
+        json.dumps({"series": [entry]}), encoding="utf-8"
+    )
+    assert bsc.main(argv) == 0
+    country = rows_by_concept()[DOD]
+    assert (country["uuid"], country["status"]) == (lineage, "docket-only")
+    assert country["geography"] == bsc.COUNTRY_GEOGRAPHY["US"]
+    assert bsc.main(argv + ["--check"]) == 0
+
+    (tmp_path / "obs.jsonl").write_text(
+        "".join(json.dumps(r) + "\n" for r in [bystander, _dod_observation()]),
+        encoding="utf-8",
+    )
+    assert bsc.main(argv) == 0
+    observed = rows_by_concept()[DOD]
+    assert (observed["uuid"], observed["status"]) == (lineage, "observed")
+    assert observed["entity"] == ECONOMY
+    assert rows_by_concept()["bls.cps.unemployment_rate"]["uuid"] == (
+        bystander_uuid
+    )
+    assert bsc.main(argv + ["--check"]) == 0
+
+    events = _registry_lines(tmp_path)
+    assert [
+        (e["geography"], e["entity"], _event_kind(e))
+        for e in events
+        if e["concept"] == DOD
+    ] == [
+        (None, None, "mint"),
+        (None, None, "retired"),
+        (US_UNDECLARED, None, "succeeds"),
+        (US_UNDECLARED, None, "retired"),
+        (US_IDENTITY, ECONOMY, "succeeds"),
+    ]
+    assert {e["uuid"] for e in events if e["concept"] == DOD} == {lineage}
+    assert not any(
+        _event_kind(e) in ("supersedes", "reclaimed") for e in events
+    )
+    catalog_bytes = (tmp_path / "catalog.json").read_bytes()
+    registry_bytes = (tmp_path / "registry.jsonl").read_bytes()
+    assert bsc.main(argv) == 0
+    assert (tmp_path / "catalog.json").read_bytes() == catalog_bytes
+    assert (tmp_path / "registry.jsonl").read_bytes() == registry_bytes
+
+
+# Each stage is (docket entry declares a country, observation present).
+_CHAINS = (
+    ((False, False), (True, False)),
+    ((False, False), (False, True)),
+    ((True, False), (True, True)),
+    ((False, False), (True, False), (True, True)),
+)
+
+
+@settings(
+    max_examples=60,
+    deadline=None,
+    suppress_health_check=[HealthCheck.function_scoped_fixture],
+)
+@given(
+    chain=st.sampled_from(_CHAINS),
+    country=st.sampled_from(sorted(bsc.COUNTRY_GEOGRAPHY)),
+    vintage=st.sampled_from(["current", "2020", None]),
+    entity=st.sampled_from([ECONOMY, HAND_ENTITY]),
+)
+def test_any_placeholder_chain_keeps_one_uuid_and_passes_check(
+    tmp_path_factory: pytest.TempPathFactory,
+    chain: tuple,
+    country: str,
+    vintage: str | None,
+    entity: dict,
+) -> None:
+    """For every chain of placeholder enrichments the builder can reach
+    (geography-free -> country, geography-free -> observed, country ->
+    observed, and all three hops), in any country, at any observed
+    vintage and entity: every hop writes exactly one retire + succeeds
+    pair handing over the binding it retired, needs no ceremony flag,
+    keeps the lineage's one UUID, leaves exactly one live binding for it
+    (at the row's identity), leaves unrelated series untouched, passes
+    --check, and is byte-idempotent."""
+    tmp_path = tmp_path_factory.mktemp("chain")
+    concept = "agency.chain.series"
+    neighbour = {"series": "agency.chain.neighbour", "cadence": "monthly",
+                 "extras": {"country": "US", "targetUnit": "percent"}}
+    bystander = _row("bls.cps.unemployment_rate")
+    observation = _row(
+        concept,
+        geography={**bsc.COUNTRY_GEOGRAPHY[country], "vintage": vintage},
+        entity=entity,
+    )
+
+    def write_stage(stage: tuple[bool, bool]) -> None:
+        declares_country, observed = stage
+        extras = {"targetUnit": "percent"}
+        if declares_country:
+            extras["country"] = country
+        seed = {"series": [
+            {"series": concept, "cadence": "monthly", "extras": extras},
+            neighbour,
+        ]}
+        (tmp_path / "seed.json").write_text(json.dumps(seed), encoding="utf-8")
+        rows = [bystander] + ([observation] if observed else [])
+        (tmp_path / "obs.jsonl").write_text(
+            "".join(json.dumps(r) + "\n" for r in rows), encoding="utf-8"
+        )
+
+    def catalog_rows() -> list[dict]:
+        return json.loads((tmp_path / "catalog.json").read_text())["series"]
+
+    argv = _repo(tmp_path, [])
+    write_stage(chain[0])
+    assert bsc.main(argv) == 0
+    (first,) = [r for r in catalog_rows() if r["concept"] == concept]
+    lineage = first["uuid"]
+    others = {
+        _key(r): r["uuid"] for r in catalog_rows() if r["concept"] != concept
+    }
+    for stage in chain[1:]:
+        before = len(_registry_lines(tmp_path))
+        write_stage(stage)
+        assert bsc.main(argv) == 0  # no --allow-remint
+        (row,) = [r for r in catalog_rows() if r["concept"] == concept]
+        assert row["uuid"] == lineage
+        assert row["status"] == ("observed" if stage[1] else "docket-only")
+        hop = _registry_lines(tmp_path)[before:]
+        assert [_event_kind(e) for e in hop] == ["retired", "succeeds"]
+        assert {e["uuid"] for e in hop} == {lineage}
+        assert _key(hop[1]["succeeds"]) == _key(hop[0])
+        assert _key(hop[1]) == _key(row)
+        assert {
+            _key(r): r["uuid"] for r in catalog_rows() if r["concept"] != concept
+        } == others
+        registry = bsc.UuidRegistry.load(tmp_path / "registry.jsonl")
+        assert [
+            k for k, e in registry.live_bindings() if e["uuid"] == lineage
+        ] == [_key(row)]
+        assert bsc.main(argv + ["--check"]) == 0
+        snapshot = (
+            (tmp_path / "catalog.json").read_bytes(),
+            (tmp_path / "registry.jsonl").read_bytes(),
+        )
+        assert bsc.main(argv) == 0
+        assert (
+            (tmp_path / "catalog.json").read_bytes(),
+            (tmp_path / "registry.jsonl").read_bytes(),
+        ) == snapshot
+    assert {
+        e["uuid"] for e in _registry_lines(tmp_path) if e["concept"] == concept
+    } == {lineage}
+
+
+def _stale_after_chain(scenario: str):
+    """(registry events, stale docket-only row, observed identity): the
+    DOD chain (geography-free -> geography-only, U1) and then whatever made
+    the committed catalog's row stale."""
+    chain = _dod_chain()
+    observed_economy = {"concept": DOD, "geography": US_IDENTITY,
+                        "entity": ECONOMY}
+    observed_hand = dict(observed_economy, entity=HAND_ENTITY)
+    geo_row = dict(bsc.COUNTRY_GEOGRAPHY["US"])
+    handed_on = chain + [
+        dict(_mint(DOD, U1, geography=US_UNDECLARED), retired=True,
+             note=CHAIN_NOTE),
+        dict(observed_economy, uuid=U1,
+             succeeds={"concept": DOD, "geography": US_UNDECLARED,
+                       "entity": None}),
+    ]
+    if scenario == "superseded":
+        # A curated remint moved the placeholder to U2; the row kept U1.
+        events = chain + [
+            dict(_mint(DOD, U2, geography=US_UNDECLARED), supersedes=U1,
+                 note="curated remint of the placeholder"),
+        ]
+        return events, _docket_row(DOD, U1, geo_row), observed_economy
+    if scenario == "retired":
+        # The docket entry was withdrawn (gated retire); the row lingers.
+        events = chain + [
+            dict(_mint(DOD, U1, geography=US_UNDECLARED), retired=True,
+                 note="docket entry withdrawn"),
+        ]
+        return events, _docket_row(DOD, U1, geo_row), observed_economy
+    if scenario == "handed over":
+        # The placeholder already took its second hop; the row predates it.
+        return handed_on, _docket_row(DOD, U1, geo_row), observed_hand
+    if scenario == "reclaimed":
+        # After the hand-over the observation was withdrawn and the
+        # placeholder re-established on a fresh UUID; the row kept U1.
+        events = handed_on + [
+            dict(observed_economy, uuid=U1, retired=True,
+                 note="observation withdrawn upstream"),
+            dict(_mint(DOD, U2, geography=US_UNDECLARED), reclaimed=True,
+                 note="placeholder re-established after handover"),
+        ]
+        return events, _docket_row(DOD, U1, geo_row), observed_hand
+    if scenario == "chain root":
+        # The row is the geography-free placeholder the first hop retired.
+        return chain, _docket_row(DOD, U1, None), observed_economy
+    if scenario == "another series' uuid":
+        # The row carries a UUID that another live series holds.
+        events = chain + [_mint("agency.other", U3)]
+        return events, _docket_row(DOD, U3, geo_row), observed_economy
+    raise AssertionError(scenario)
+
+
+@pytest.mark.parametrize(
+    "scenario",
+    ["superseded", "retired", "handed over", "reclaimed", "chain root",
+     "another series' uuid"],
+)
+def test_stale_rows_after_a_chain_are_still_refused(
+    tmp_path: pathlib.Path, scenario: str
+) -> None:
+    # The case the dropped owner check was written for: a catalog row that
+    # no longer carries its key's LIVE binding. With the owner check gone,
+    # the live-binding conditions alone must refuse each one at plan time
+    # with the ceremony diagnostic, and main must leave both artifacts
+    # byte-untouched.
+    events, stale_row, observed = _stale_after_chain(scenario)
+    registry = _registry(tmp_path, events)
+    stale_key = _key(stale_row)
+    assert not (
+        registry.is_live(stale_key)
+        and registry.binding(stale_key) == stale_row["uuid"]
+    )
+    observation = _row(
+        DOD, geography=dict(observed["geography"], name="United States"),
+        entity=observed["entity"],
+    )
+    with pytest.raises(SystemExit, match="explicit ceremony"):
+        _build(
+            tmp_path, [observation], existing={"series": [stale_row]},
+            registry_entries=events,
+        )
+    argv = _repo(tmp_path, [observation], seed={"series": []})
+    _registry(tmp_path, events)
+    (tmp_path / "catalog.json").write_text(
+        json.dumps({"series": [stale_row]}) + "\n", encoding="utf-8"
+    )
+    catalog_before = (tmp_path / "catalog.json").read_bytes()
+    registry_before = (tmp_path / "registry.jsonl").read_bytes()
+    with pytest.raises(SystemExit, match="explicit ceremony"):
+        bsc.main(argv)
+    assert (tmp_path / "catalog.json").read_bytes() == catalog_before
+    assert (tmp_path / "registry.jsonl").read_bytes() == registry_before
+
+
+def test_a_returned_placeholder_never_hands_over_twice(
+    tmp_path: pathlib.Path,
+) -> None:
+    # Independent-review counterexample (chronicle#360, 2026-10-18). A
+    # placeholder B hands U1 to its observed identity C. The observation is
+    # withdrawn and the docket loses its country (fresh placeholder A/U2),
+    # then the country returns and B takes U2 from A. B is live and bound
+    # to U2, but it is still consumed: it already handed over once, and the
+    # grammar never lets a predecessor hand over twice. When C's
+    # observation returns, the builder must refuse at plan time, naming the
+    # cause. Without the consumed check it planned retire(B/U2) + C
+    # succeeds B, which staging rejected. Base refused too (B never
+    # first-owned U2), but with a remint message that blamed a supersede
+    # nobody made. The diagnostic names the cause and prescribes nothing:
+    # the right curation depends on the lineage (a delta review showed that
+    # deleting the placeholder's row loses curated aliases held only there,
+    # and that a consumed observed identity reclaims rather than revives).
+    concept = "agency.lineage"
+    bystander = _row("bls.cps.unemployment_rate")
+    observed = _row(concept)
+
+    def stage(country: bool, rows: list[dict]) -> None:
+        extras = {"targetUnit": "percent"}
+        if country:
+            extras["country"] = "US"
+        seed = {"series": [
+            {"series": concept, "cadence": "monthly", "extras": extras},
+        ]}
+        (tmp_path / "seed.json").write_text(json.dumps(seed), encoding="utf-8")
+        (tmp_path / "obs.jsonl").write_text(
+            "".join(json.dumps(r) + "\n" for r in rows), encoding="utf-8"
+        )
+
+    argv = _repo(tmp_path, [])
+    remint = ["--allow-remint", "--remint-note", "observation withdrawn"]
+    stage(True, [bystander])
+    assert bsc.main(argv) == 0  # mint B/U1
+    stage(True, [bystander, observed])
+    assert bsc.main(argv) == 0  # retire B, C succeeds B with U1
+    stage(False, [bystander])
+    assert bsc.main(argv + remint) == 0  # mint A/U2, retire C
+    stage(True, [bystander])
+    assert bsc.main(argv) == 0  # retire A, B succeeds A with U2
+    assert bsc.main(argv + ["--check"]) == 0
+    a_key = (concept, bsc._geo_key(None), bsc._entity_key(None))
+    b_key = (concept, bsc._geo_key(US_UNDECLARED), bsc._entity_key(None))
+    c_key = (concept, bsc._geo_key(US_IDENTITY), bsc._entity_key(ECONOMY))
+    assert [
+        (_key(e), _event_kind(e))
+        for e in _registry_lines(tmp_path)
+        if e["concept"] == concept
+    ] == [
+        (b_key, "mint"),
+        (b_key, "retired"),
+        (c_key, "succeeds"),
+        (a_key, "mint"),
+        (c_key, "retired"),
+        (a_key, "retired"),
+        (b_key, "succeeds"),
+    ]
+    registry = bsc.UuidRegistry.load(tmp_path / "registry.jsonl")
+    u2 = registry.binding(a_key)
+    assert registry.is_live(b_key) and registry.binding(b_key) == u2
+    assert b_key in registry.consumed  # the state the live binding misses
+
+    stage(True, [bystander, observed])
+    catalog_before = (tmp_path / "catalog.json").read_bytes()
+    registry_before = (tmp_path / "registry.jsonl").read_bytes()
+    for flags in ([], remint):
+        with pytest.raises(SystemExit, match="hands over at most once"):
+            bsc.main(argv + flags)
+        assert (tmp_path / "catalog.json").read_bytes() == catalog_before
+        assert (tmp_path / "registry.jsonl").read_bytes() == registry_before
+
+    # One curation that resolves this lineage (no curated aliases on B, and
+    # C has an unconsumed retired binding): delete B's catalog row and
+    # rerun with --allow-remint. C revives its own U1; B's U2 retires.
+    catalog = json.loads(catalog_before)
+    catalog["series"] = [
+        r for r in catalog["series"] if r["concept"] != concept
+    ]
+    (tmp_path / "catalog.json").write_text(
+        json.dumps(catalog, indent=2) + "\n", encoding="utf-8"
+    )
+    assert bsc.main(argv) == 1  # retiring B's live binding is gated
+    assert bsc.main(argv + remint) == 0
+    assert bsc.main(argv + ["--check"]) == 0
+    registry = bsc.UuidRegistry.load(tmp_path / "registry.jsonl")
+    u1 = registry.binding(c_key)
+    assert registry.is_live(c_key) and u1 != u2
+    assert not registry.is_live(b_key) and registry.binding(b_key) == u2
+    assert [
+        (_key(e), _event_kind(e))
+        for e in _registry_lines(tmp_path)[len(registry_before.splitlines()):]
+    ] == [(c_key, "revived"), (b_key, "retired")]
+    (row,) = [
+        r for r in json.loads((tmp_path / "catalog.json").read_text())["series"]
+        if r["concept"] == concept
+    ]
+    assert (row["uuid"], row["status"], _key(row)) == (u1, "observed", c_key)
+
+
+def test_a_docket_alias_never_plans_a_cross_concept_hop(
+    tmp_path: pathlib.Path,
+) -> None:
+    # Independent-review finding (chronicle#360, LOW, pre-existing): a
+    # docket entry naming a placeholder by its curated alias keys the
+    # docket row under the alias, so the planned succeeds crossed concepts
+    # and died only in staging replay. The builder now refuses at plan time
+    # naming the cause, and the remedy it names (call the docket entry by
+    # the placeholder's own concept) enriches cleanly.
+    existing = {"series": [
+        dict(_docket_row("agency.a", U1, None), aliases=["agency.b"]),
+    ]}
+    entry = {"series": "agency.b", "cadence": "monthly",
+             "extras": {"country": "US", "targetUnit": "percent"}}
+    with pytest.raises(SystemExit, match="never crosses concepts") as refused:
+        _build(
+            tmp_path, [], existing=existing,
+            registry_entries=[_mint("agency.a", U1)],
+            docket={"series": [entry]},
+        )
+    assert "name the docket entry 'agency.a'" in str(refused.value)
+    catalog, plan = _build(
+        tmp_path, [], existing=existing,
+        registry_entries=[_mint("agency.a", U1)],
+        docket={"series": [dict(entry, series="agency.a")]},
+    )
+    (row,) = catalog["series"]
+    assert (row["concept"], row["uuid"], row["status"]) == (
+        "agency.a", U1, "docket-only"
+    )
+    assert [_event_kind(e) for e in _plan_events(plan)] == [
+        "retired", "succeeds"
+    ]
+    staged = _registry(tmp_path, [_mint("agency.a", U1)]).stage(
+        _plan_events(plan)
+    )
+    assert bsc.registry_agreement_problems(catalog, staged) == []
+
+
+# A small identity universe for generated registry histories: two concepts
+# (so a row can carry another series' UUID), geographies at every
+# refinement level, three entities, and six UUIDs (so stale rows collide
+# with known values).
+_GEN_CONCEPT, _GEN_OTHER = "agency.lineage", "agency.elsewhere"
+_PLACEHOLDER_GEOS = (
+    None,
+    {"level": "country", "id": "0100000US", "vintage": None},
+    {"level": "country", "id": "0100000US", "vintage": "current"},
+    {"level": "country", "id": "0100000US", "vintage": "2020"},
+    {"level": "country", "id": "GB", "vintage": None},
+)
+_OBSERVED_GEOS = (
+    {"level": "country", "id": "0100000US", "vintage": "current"},
+    {"level": "country", "id": "0100000US", "vintage": "2020"},
+    {"level": "country", "id": "GB", "vintage": "current"},
+)
+_GEN_GEOS = _PLACEHOLDER_GEOS + _OBSERVED_GEOS[2:]
+_GEN_ENTITIES = (None, ECONOMY, HAND_ENTITY)
+_GEN_UUIDS = (
+    U1, U2, U3, U4,
+    "ffffffff-6666-4666-8666-666666666666",
+    "abababab-7777-4777-8777-777777777777",
+)
+_GEN_IDENTS = tuple(
+    {"concept": concept, "geography": geography, "entity": entity}
+    for concept in (_GEN_CONCEPT, _GEN_OTHER)
+    for geography in _GEN_GEOS
+    for entity in _GEN_ENTITIES
+)
+
+
+def _ident(entry: dict) -> dict:
+    return {key: entry[key] for key in ("concept", "geography", "entity")}
+
+
+def _refines(placeholder: dict | None, geography: dict | None) -> bool:
+    """Whether an enrichment hop from ``placeholder`` to ``geography`` is
+    plausible. Used only to steer generation toward chains; the registry
+    grammar alone decides what a history may contain."""
+    if placeholder is None:
+        return True
+    geography = geography or {}
+    return (placeholder["level"], placeholder["id"]) == (
+        geography.get("level"), geography.get("id")
+    ) and placeholder["vintage"] in (None, geography.get("vintage"))
+
+
+def _generated_registry(data: st.DataObject) -> bsc.UuidRegistry:
+    """A registry grown from random events that the grammar accepts.
+
+    Each step draws a move the current state allows: mint an unbound
+    identity on an unused UUID, retire a live binding, revive a retired
+    one, supersede or reclaim onto an unused UUID, take an enrichment hop
+    (retire an entity-less binding and succeed it at a refinement), or
+    return (mint a coarser placeholder and hop it onto a retired key that
+    already handed over).
+    The move is kept only if UuidRegistry accepts it, so every history is
+    one the grammar itself admits. Hops chain, so placeholders enriched
+    once, twice and three times occur alongside stale, superseded,
+    retired, handed-over and reclaimed keys, and keys that handed over and
+    then returned as a later hop's successor (live, but consumed)."""
+    registry = bsc.UuidRegistry(pathlib.Path("generated.jsonl"), b"")
+    for _ in range(data.draw(st.integers(1, 12), label="steps")):
+        held = list(registry.latest.values())
+        live = [e for e in held if not e.get("retired")]
+        retired = [e for e in held if e.get("retired")]
+        consumed = [e for e in retired if _key(e) in registry.consumed]
+        unbound = [i for i in _GEN_IDENTS if _key(i) not in registry.latest]
+        unused = [u for u in _GEN_UUIDS if _owner(registry, u) is None]
+        moves = []
+        if unbound and unused:
+            moves += ["mint", "mint"]
+        if live:
+            moves += ["retire"]
+        if live and unused:
+            moves += ["supersede"]
+        if retired:
+            moves += ["revive"]
+        if consumed and unused:
+            moves += ["reclaim"]
+        if any(e["entity"] is None for e in live):
+            moves += ["hop", "hop", "hop"]
+        # A consumed placeholder can take a lineage again as a later hop's
+        # successor (main writes this when a docket entry loses its
+        # country, which mints a fresh coarser placeholder, and regains
+        # it): mint a coarser placeholder and hop it straight onto the key.
+        returns = [
+            (coarser, entry)
+            for entry in consumed
+            if entry["entity"] is None
+            for coarser in unbound
+            if coarser["concept"] == entry["concept"]
+            and coarser["entity"] is None
+            and _key(coarser) != _key(entry)
+            and _refines(coarser["geography"], entry["geography"])
+        ]
+        if returns and unused:
+            moves += ["return", "return"]
+        if not moves:
+            break
+        move = data.draw(st.sampled_from(moves))
+        if move == "mint":
+            # Placeholders (entity-less) are minted twice as often.
+            pool = [i for i in unbound if i["entity"] is None] * 2 + unbound
+            events = [dict(data.draw(st.sampled_from(pool)),
+                           uuid=data.draw(st.sampled_from(unused)))]
+        elif move == "retire":
+            entry = data.draw(st.sampled_from(live))
+            events = [dict(_ident(entry), uuid=entry["uuid"], retired=True,
+                           note="generated retirement")]
+        elif move == "supersede":
+            entry = data.draw(st.sampled_from(live))
+            events = [dict(_ident(entry),
+                           uuid=data.draw(st.sampled_from(unused)),
+                           supersedes=entry["uuid"],
+                           note="generated curated remint")]
+        elif move == "revive":
+            entry = data.draw(st.sampled_from(retired))
+            events = [dict(_ident(entry), uuid=entry["uuid"], revived=True)]
+        elif move == "reclaim":
+            entry = data.draw(st.sampled_from(consumed))
+            events = [dict(_ident(entry),
+                           uuid=data.draw(st.sampled_from(unused)),
+                           reclaimed=True,
+                           note="generated reclaim after handover")]
+        elif move == "return":
+            coarser, entry = data.draw(st.sampled_from(returns))
+            fresh = data.draw(st.sampled_from(unused))
+            events = [
+                dict(coarser, uuid=fresh),
+                dict(coarser, uuid=fresh, retired=True, note=CHAIN_NOTE),
+                dict(_ident(entry), uuid=fresh, succeeds=coarser),
+            ]
+        else:
+            entry = data.draw(st.sampled_from(
+                [e for e in live if e["entity"] is None]
+            ))
+            targets = [
+                ident for ident in _GEN_IDENTS
+                if ident["concept"] == entry["concept"]
+                and _key(ident) != _key(entry)
+                and _refines(entry["geography"], ident["geography"])
+            ]
+            # Entity-less targets are weighted up so hops chain, and retired
+            # ones further still so lineages return onto keys that already
+            # handed over (live again, but consumed).
+            retired_keys = {_key(e) for e in retired}
+            target = data.draw(st.sampled_from(
+                [t for t in targets if _key(t) in retired_keys] * 6
+                + [t for t in targets if t["entity"] is None] * 3
+                + targets
+            ))
+            events = [
+                dict(_ident(entry), uuid=entry["uuid"], retired=True,
+                     note=CHAIN_NOTE),
+                dict(target, uuid=entry["uuid"], succeeds=_ident(entry)),
+            ]
+        try:
+            registry = registry.stage(events)
+        except SystemExit:
+            continue
+    return registry
+
+
+@settings(max_examples=400, deadline=None)
+@given(data=st.data())
+def test_a_live_binding_its_key_never_first_owned_came_by_succeeds(
+    data: st.DataObject,
+) -> None:
+    """Why the owner check was redundant where it was right. In every
+    history the grammar admits, a live binding (K, U) either has K as U's
+    first owner, or K's binding was established by a succeeds event. So
+    the conjunct uuid_owner[U] == K, on top of the live-binding
+    conditions, refused nothing but enrichment chains."""
+    registry = _generated_registry(data)
+    for key, entry in registry.live_bindings():
+        if _owner(registry, entry["uuid"]) == key:
+            continue
+        establishing = [
+            e for e in registry.entries
+            if _key(e) == key and _event_kind(e) not in ("retired", "revived")
+        ]
+        assert _event_kind(establishing[-1]) == "succeeds", (key, entry)
+
+
+@settings(
+    max_examples=400,
+    deadline=None,
+    suppress_health_check=[HealthCheck.function_scoped_fixture],
+)
+@given(data=st.data())
+def test_enrichment_is_planned_exactly_when_the_grammar_admits_it(
+    tmp_path_factory: pytest.TempPathFactory, data: st.DataObject
+) -> None:
+    """Differential: plan-time guard vs. the registry grammar.
+
+    For any history the grammar admits, any docket-only row (live, live
+    but already handed over, stale, superseded, retired, handed over,
+    reclaimed, the root of a chain, or carrying another series' UUID) and
+    any observation of its concept:
+
+    * completeness: the builder plans the retire + succeeds pair exactly
+      when UuidRegistry would accept that very pair (so no enrichment
+      chain is refused);
+    * soundness: everything the builder plans stages cleanly and agrees
+      with the catalog it built (so no stale row slips through);
+    * a refusal is a plan-time diagnostic, never a crash;
+    * when no enrichment is planned, the row takes its own key's binding
+      or a UUID new to the registry, never a UUID another key holds.
+    """
+    tmp_path = tmp_path_factory.mktemp("differential")
+    registry = _generated_registry(data)
+    (tmp_path / "registry.jsonl").write_bytes(registry.raw)
+    placeholders = [
+        e for e in registry.latest.values()
+        if e["concept"] == _GEN_CONCEPT and e["entity"] is None
+    ]
+    # Steer toward rows at keys the history holds, carrying their last
+    # binding: live ones (the chained case lives here), live ones that
+    # already handed over (consumed), and stale ones (retired, handed
+    # over). Any geography with any UUID stays possible.
+    live = [e for e in placeholders if not e.get("retired")]
+    candidates = (
+        [(e["geography"], e["uuid"]) for e in live] * 8
+        + [(e["geography"], e["uuid"]) for e in live
+           if _key(e) in registry.consumed] * 16
+        + [(e["geography"], e["uuid"]) for e in placeholders] * 2
+        + [(g, u) for g in _PLACEHOLDER_GEOS for u in _GEN_UUIDS]
+    )
+    geography, row_uuid = data.draw(st.sampled_from(candidates))
+    placeholder = {"concept": _GEN_CONCEPT, "geography": geography,
+                   "entity": None}
+    # Observations that refine the row's geography are weighted up; any
+    # observed geography stays possible (cross-country, vintage clash).
+    observed = {
+        "concept": _GEN_CONCEPT,
+        "geography": data.draw(st.sampled_from(
+            [g for g in _OBSERVED_GEOS if _refines(geography, g)] * 3
+            + list(_OBSERVED_GEOS)
+        )),
+        "entity": data.draw(st.sampled_from((ECONOMY, HAND_ENTITY))),
+    }
+    retire = dict(placeholder, uuid=row_uuid, retired=True, note=CHAIN_NOTE)
+    succeed = dict(observed, uuid=row_uuid, succeeds=placeholder)
+    try:
+        registry.stage([retire, succeed])
+        admitted = True
+    except SystemExit:
+        admitted = False
+    observation = _row(
+        _GEN_CONCEPT,
+        geography=dict(observed["geography"], name=None),
+        entity=observed["entity"],
+    )
+    try:
+        catalog, plan = _build(
+            tmp_path, [observation],
+            existing={"series": [_docket_row(_GEN_CONCEPT, row_uuid,
+                                             geography)]},
+        )
+    except SystemExit as exc:
+        assert not admitted, exc
+        assert any(
+            diagnostic in str(exc)
+            for diagnostic in (
+                "explicit ceremony",
+                "superseding UUIDs must be new",
+                "hands over at most once",
+            )
+        ), exc
+        return
+    hop = [e for e in plan["mints"] if "succeeds" in e]
+    assert bool(hop) == admitted
+    (row,) = catalog["series"]
+    if admitted:
+        assert row["uuid"] == row_uuid
+        assert [
+            bsc.UuidRegistry.render_entry(e)
+            for e in plan["enrich_retires"] + hop
+        ] == [bsc.UuidRegistry.render_entry(e) for e in (retire, succeed)]
+    else:
+        assert row["uuid"] == registry.binding(_key(observed)) or (
+            _owner(registry, row["uuid"]) is None
+        )
+    # main attaches the ceremony note to gated events before staging.
+    for event in plan["supersedes"] + plan["retire_pending"]:
+        event["note"] = "generated ceremony"
+    staged = registry.stage(_plan_events(plan))
+    assert bsc.registry_agreement_problems(catalog, staged) == []
+
+
+def test_a_malformed_event_kind_is_reported_not_raised() -> None:
+    series = [{"uuid": _anchor_uuid(0), "concept": "a.series",
+               "geography": _ANCHOR_FULL_GEOS[0], "entity": _ANCHOR_ENTITIES[0]}]
+    pin = bsc.identity_anchor_digest(bsc.identity_anchor_lines(series))
+    for kind in (["mint"], {"x": 1}, None, 3):
+        anchor = {"comment": "c", "sha256": pin, "move": {
+            "by": "thesis-resolver", "run_url": None, "from_sha256": pin,
+            "events": [{"event": kind}],
+        }}
+        assert any(
+            "malformed event" in problem
+            for problem in bsc.identity_anchor_problems(series, anchor)
+        ), kind
+
+
+def test_a_self_consistent_move_with_a_false_origin_is_caught_against_the_base(
+) -> None:
+    """The 2026-10-19 review's case: the base holds (u_old, a); the change
+    remints it as (u_new, a) and records one "mint u_new" whose from_sha256
+    is the current catalog minus u_new. identity_anchor_problems accepts the
+    record (it is consistent with itself); the base comparison does not."""
+    geo, ent = _ANCHOR_FULL_GEOS[0], _ANCHOR_ENTITIES[0]
+    base_rows = [{"uuid": _anchor_uuid(1), "concept": "a.series",
+                  "geography": geo, "entity": ent}]
+    current = [{"uuid": _anchor_uuid(2), "concept": "a.series",
+                "geography": geo, "entity": ent}]
+    forged = {
+        "comment": "c",
+        "sha256": bsc.identity_anchor_digest(bsc.identity_anchor_lines(current)),
+        "move": {
+            "by": "thesis-resolver", "run_url": None,
+            "from_sha256": bsc.identity_anchor_digest([]),
+            "events": [{"event": "mint", "uuid": _anchor_uuid(2),
+                        "concept": "a.series", "geography": geo,
+                        "entity": ent}],
+        },
+    }
+    assert bsc.identity_anchor_problems(current, forged) == []
+    base_anchor = {
+        "comment": "c",
+        "sha256": bsc.identity_anchor_digest(bsc.identity_anchor_lines(base_rows)),
+        "move": None,
+    }
+    problems = bsc.identity_anchor_continuity_problems(
+        base_anchor, forged, {_anchor_uuid(1)}
+    )
+    assert problems and "but the base pins" in problems[0]
+    # A mint of a UUID the base registry holds is a revive, never a mint.
+    revived = json.loads(json.dumps(forged))
+    revived["move"]["events"][0]["uuid"] = _anchor_uuid(1)
+    assert any(
+        "reuses a UUID the base registry already holds" in problem
+        for problem in bsc.identity_anchor_continuity_problems(
+            base_anchor, revived, {_anchor_uuid(1)}
+        )
+    )
+
+
+@settings(max_examples=300, deadline=None)
+@given(data=st.data())
+def test_a_machine_move_continues_the_base_exactly_when_it_starts_from_its_pin(
+    data: st.DataObject,
+) -> None:
+    prior, current, events = _anchor_append(data)
+    assume(events)
+    anchor = _machine_anchor(prior, current, events)
+    base_anchor = {"comment": "c", "sha256": anchor["move"]["from_sha256"],
+                   "move": None}
+    prior_uuids = {row["uuid"] for row in prior}
+    assert bsc.identity_anchor_continuity_problems(
+        base_anchor, anchor, prior_uuids
+    ) == []
+    # Any base pin other than the move's origin (and other than the new pin,
+    # which would mean the change leaves the pin alone) is not continued.
+    other = data.draw(st.sampled_from(["f" * 64, "0" * 64]))
+    assume(other not in (base_anchor["sha256"], anchor["sha256"]))
+    assert bsc.identity_anchor_continuity_problems(
+        {**base_anchor, "sha256": other}, anchor, prior_uuids
+    )
+    # With no base fixture at all, a machine move has nothing to continue.
+    assert bsc.identity_anchor_continuity_problems(None, anchor, prior_uuids)
+    # A pin the change leaves alone carries the base's record over.
+    assert bsc.identity_anchor_continuity_problems(anchor, anchor, prior_uuids) == []
+
+
+def test_the_anchor_continuity_cli(tmp_path: pathlib.Path) -> None:
+    geo, ent = _ANCHOR_FULL_GEOS[0], _ANCHOR_ENTITIES[0]
+    prior = [{"uuid": _anchor_uuid(1), "concept": "a.series",
+              "geography": None, "entity": None}]
+    current = [{"uuid": _anchor_uuid(1), "concept": "a.series",
+                "geography": geo, "entity": ent}]
+    events = [{"event": "enrich", "uuid": _anchor_uuid(1), "concept": "a.series",
+               "geography": geo, "entity": ent, "placeholder_geography": None}]
+    anchor = _machine_anchor(prior, current, events)
+    anchor_path = tmp_path / "anchor.json"
+    anchor_path.write_text(json.dumps(anchor))
+    base_path = tmp_path / "base-anchor.json"
+    registry_path = tmp_path / "base-registry.jsonl"
+    registry_path.write_text(json.dumps({"uuid": _anchor_uuid(1)}) + "\n")
+    argv = ["--verify-anchor-move-from", str(base_path), "--anchor",
+            str(anchor_path), "--anchor-base-registry", str(registry_path)]
+    base_path.write_text(json.dumps(
+        {"comment": "c", "sha256": anchor["move"]["from_sha256"], "move": None}
+    ))
+    assert bsc.main(argv) == 0
+    base_path.write_text(json.dumps(
+        {"comment": "c", "sha256": "e" * 64, "move": None}
+    ))
+    assert bsc.main(argv) == 1
+    base_path.write_text("")
+    assert bsc.main(argv) == 1
+    # No identity anchor fixture at all (a base before it): nothing to check.
+    missing = ["--verify-anchor-move-from", str(base_path), "--anchor",
+               str(tmp_path / "absent.json")]
+    assert bsc.main(missing) == 0

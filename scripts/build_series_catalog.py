@@ -48,9 +48,21 @@ identity and are reported in ``suspect_segments`` for curation. No strip
 is invisible either way: every distinct stripped spelling is published in
 ``stripped_segments``, because a statute, cohort, or edition label that
 happens to spell the row's own period is mechanically indistinguishable
-from a period label — the audit list is where a curator catches that. A
-malformed period (month 13, an impossible week date) is a hard error, so
-corrupt metadata can never manufacture strippable tokens.
+from a period label — the audit list is where a curator catches that. The
+test suite checks every strip against a curated map of reviewed decisions
+(``stripped_segment_review_problems``). A decision covers one identifier
+field of one concept in one ``strip_shape``: the field's family pattern
+with each ``{P}`` written ``{P:<template>}``, so it fixes every kept
+segment, where each stripped segment sits, and how it is spelled up to
+the digits and month words ``period_spelling_template`` normalizes. A
+strip that only continues a reviewed decision (same concept, same field,
+same shape, a direct spelling of its own row's period) passes, so the
+next weekly or monthly print does not re-open a question already
+answered. Every other strip still needs a curator, including an
+already-approved spelling template that turns up in a new field or
+position. A malformed period (month 13, an impossible week date) is a
+hard error, so corrupt metadata can never manufacture strippable
+tokens.
 
 Aliases are curated identity statements, not derived data. Observed concept
 spellings of one identity become aliases automatically; everything else in
@@ -78,6 +90,42 @@ by hand: delete the absorbed row, add its concept to the survivor's
 identity's observations inherit the survivor's UUID and the registry gains
 a retire line for the absorbed binding (its old UUID goes dormant with
 it).
+
+Curated entity folds cover the one merge that recipe cannot express: two
+committed lineages of one series whose rows carry different entities (a
+hand-recorded early row and a resolver row written with the default
+``economy/aggregate``). Alias inheritance never crosses an entity slice, so
+regeneration would restore the split. The seed at
+``ledger/seeds/entity_folds.json`` (``chronicle_entity_folds_v1``) lists
+folds as (concept, geography, absorbed_entity, survivor_entity,
+absorbed_names, note), optionally marked ``undone``. Before identities are
+grouped, every current row of that concept and geography carrying the
+absorbed entity and spelled by one of the absorbed names is read as carrying
+the survivor entity; the observation file itself is never changed. The absorbed row's
+curated names join the survivor's ``aliases``, its live binding is retired
+with the ``--remint-note``, and the survivor keeps its UUID. The catalog
+commits to the seed as ``entity_folds_sha256`` (absent when there is no
+seed). Once a committed catalog declares it, regenerating without the seed
+is a hard error, because it would silently split the folded lineages again.
+Any change to the seed (a new fold, a retargeted survivor, an undone fold)
+is an identity change: it needs ``--allow-remint --remint-note`` even when
+it plans no registry event, because it moves observations between
+lineages. (The comparison is with the committed catalog's
+``entity_folds_sha256``; like every generated artifact, that header is
+trusted not to be hand-edited.) Undo a fold by marking it ``undone: true``;
+deleting the entry is refused while git HEAD still holds it. An undone fold
+stops folding, its absorbed identity revives with its original UUID, rows
+spelled by the names it had absorbed by earlier same-dimension merges rejoin
+it, and the fold's ``absorbed_names`` move back off the survivor. Only an
+undone fold's absorbed identity can be rejoined this way, and no UUID
+crosses entities. Each fold declares ``absorbed_names``, the absorbed row's
+concept and aliases, checked for equality against that row while it is
+committed: folding matches only those spellings, so a spelling only the
+survivor holds never pulls an absorbed-entity row across. A fold that
+matches no current row is inert rather than an error, so a correction that
+supersedes absorbed rows never makes the fold itself fail. A fold must name
+an absorbed identity the registry has bound and a survivor the committed
+catalog holds, so a mistyped fold is refused instead of ignored.
 
 Inputs are pinned: the observation JSONL (``observations_sha256``), the
 committed docket seed at ``ledger/seeds/thesis_docket_series.json``
@@ -112,6 +160,15 @@ OBSERVATIONS = ROOT / "ledger" / "official_observations.jsonl"
 CATALOG = ROOT / "ledger" / "series_catalog.json"
 DOCKET_SEED = ROOT / "ledger" / "seeds" / "thesis_docket_series.json"
 UUID_REGISTRY = ROOT / "ledger" / "series_uuid_registry.jsonl"
+IDENTITY_ANCHOR = (
+    ROOT / "tests" / "fixtures" / "series_catalog" / "identity_anchor.json"
+)
+ENTITY_FOLDS = ROOT / "ledger" / "seeds" / "entity_folds.json"
+ENTITY_FOLDS_SCHEMA = "chronicle_entity_folds_v1"
+ENTITY_FOLD_FIELDS = (
+    "concept", "geography", "absorbed_entity", "survivor_entity",
+    "absorbed_names", "note",
+)
 
 GENERATOR_VERSION = 3
 
@@ -303,6 +360,93 @@ def is_period_segment(segment: str) -> bool:
     [False, False, False, False, False, False, False, False, False, False, False]
     """
     return parse_period_token(segment) is not None
+
+
+_MONTH_WORD_RE = re.compile(r"(?<![a-z])(%s)(?![a-z])" % _MONTH_ALT)
+
+
+def period_spelling_template(segment: str) -> str:
+    """The way a period spelling is written, with its calendar values
+    abstracted: every digit becomes ``9`` and every month word, full or
+    abbreviated, ``<month>`` ("may" is both, so the two styles cannot be
+    told apart for every month), wherever they occur, qualifiers included
+    (``after_2024_mpc_june_2026`` and ``after_2025_mpc_may_2026`` share a
+    template). Separators and other literal words (``week_``, ``ending_``,
+    ``after_``, ``mpc_``, ``fy``, ``q``, ``_to_``) are kept. So two
+    spellings share a template exactly when they agree after that
+    normalization, whatever period they name. Templates fill the slots of
+    a ``strip_shape``; a concept's identifier field in one shape is the
+    unit a curator reviews in ``stripped_segment_review_problems``.
+
+    >>> period_spelling_template("week_2026-08-29")
+    'week_9999-99-99'
+    >>> period_spelling_template("week_2026_06_13")
+    'week_9999_99_99'
+    >>> sorted({period_spelling_template(s) for s in (
+    ...     "may_2026", "june_2026", "jun_2026", "sept_2026")})
+    ['<month>_9999']
+    >>> period_spelling_template("after_mpc_june_2026")
+    'after_mpc_<month>_9999'
+    >>> period_spelling_template("february_to_april_2026")
+    '<month>_to_<month>_9999'
+    >>> [period_spelling_template(s) for s in ("fy2024", "2026_q2", "2026")]
+    ['fy9999', '9999_q9', '9999']
+    """
+    return re.sub(r"\d", "9", _MONTH_WORD_RE.sub("<month>", segment))
+
+
+# The identifier fields whose period segments are stripped, named by their
+# path in an observation row.
+IDENTIFIER_FIELDS = ("measure.concept", "source_record_id")
+
+
+def strip_shape(identifier: str, period: dict | None = None) -> str:
+    """``family_pattern`` with each ``{P}`` written ``{P:<template>}``, the
+    ``period_spelling_template`` of the segment it replaced.
+
+    Two identifiers share a shape exactly when they have the same kept
+    segments, stripped slots in the same positions, and the same
+    normalized template in each slot: they differ only in what the
+    template abstracts (digits, and month words, full or abbreviated, also
+    inside a slot's qualifier). One concept's shape in one identifier field
+    is the unit a curator reviews in ``stripped_segment_review_problems``. Literal ``{P}`` and
+    ``{P:...}`` segments are reserved (``_reserved_segment_problem``), so a
+    shape never confuses a kept segment with a stripped one.
+
+    >>> strip_shape("abs.cpi.all_groups.yoy.2026_08.first_print",
+    ...             {"type": "month", "value": "2026-08"})
+    'abs.cpi.all_groups.yoy.{P:9999_99}.first_print'
+    >>> strip_shape("abs.cpi.2026_09.all_groups.yoy",
+    ...             {"type": "month", "value": "2026-09"})
+    'abs.cpi.{P:9999_99}.all_groups.yoy'
+    >>> strip_shape("boe.bank_rate.after_mpc_june_2026",
+    ...             {"type": "month", "value": "2026-06"})
+    'boe.bank_rate.{P:after_mpc_<month>_9999}'
+    >>> strip_shape("agency.rate.2025_12", {"type": "month", "value": "2026-06"})
+    'agency.rate.2025_12'
+    """
+    return _strip_shape(classify_segments(identifier, period))
+
+
+def _strip_shape(classified: list[tuple[str, str]]) -> str:
+    return ".".join(
+        segment if kind == "kept"
+        else "{P:%s}" % period_spelling_template(segment)
+        for segment, kind in classified
+    )
+
+
+def shape_slot_templates(shape: str) -> list[str]:
+    """The spelling templates of a ``strip_shape``'s stripped slots, in order.
+
+    >>> shape_slot_templates("x.{P:9999_99}.y.{P:<month>_9999}.first_print")
+    ['9999_99', '<month>_9999']
+    """
+    return [
+        segment[len("{P:"):-1]
+        for segment in shape.split(".")
+        if segment.startswith("{P:") and segment.endswith("}")
+    ]
 
 
 def period_token_variants(period: dict) -> set[str]:
@@ -571,6 +715,269 @@ def canonical_uuid_problem(value: object) -> str | None:
     return None
 
 
+def load_entity_folds(path: pathlib.Path | None) -> tuple[list[dict], bytes | None]:
+    """The curated entity-fold seed: (folds, raw bytes), or ([], None).
+
+    Strict JSON, closed-world keys, and the same identity-field rules as
+    observation rows, so a fold can only name an identity a row could carry.
+    """
+    if path is None or not path.exists():
+        return [], None
+    raw = path.read_bytes()
+    try:
+        doc = json.loads(
+            raw.decode("utf-8"),
+            object_pairs_hook=_reject_duplicate_keys,
+            parse_constant=_reject_json_constants,
+        )
+    except (UnicodeDecodeError, ValueError) as exc:
+        raise SystemExit(f"entity folds {path}: not strict JSON ({exc})")
+    if not isinstance(doc, dict):
+        raise SystemExit(f"entity folds {path}: must be a JSON object")
+    unknown = set(doc) - {"schemaVersion", "comment", "folds"}
+    if unknown:
+        raise SystemExit(f"entity folds {path}: unknown fields {sorted(unknown)}")
+    if doc.get("schemaVersion") != ENTITY_FOLDS_SCHEMA:
+        raise SystemExit(
+            f"entity folds {path}: schemaVersion must be {ENTITY_FOLDS_SCHEMA!r}"
+        )
+    if "comment" in doc and not isinstance(doc["comment"], str):
+        raise SystemExit(f"entity folds {path}: comment must be a string")
+    folds = doc.get("folds")
+    if not isinstance(folds, list):
+        raise SystemExit(f"entity folds {path}: folds must be a list")
+    seen: set[tuple[str, str, str]] = set()
+    absorbed_keys: set[tuple[str, str, str]] = set()
+    survivor_keys: set[tuple[str, str, str]] = set()
+    for index, fold in enumerate(folds):
+        where = f"entity folds {path}: fold {index}"
+        if not isinstance(fold, dict):
+            raise SystemExit(f"{where} must be an object")
+        if not set(ENTITY_FOLD_FIELDS) <= set(fold) or (
+            set(fold) - set(ENTITY_FOLD_FIELDS) - {"undone"}
+        ):
+            raise SystemExit(
+                f"{where} must have exactly the fields {list(ENTITY_FOLD_FIELDS)}"
+                " (plus an optional undone: true)"
+            )
+        if "undone" in fold and fold["undone"] is not True:
+            raise SystemExit(f"{where}: undone must be true when present")
+        concept = fold["concept"]
+        if not isinstance(concept, str) or not concept:
+            raise SystemExit(f"{where}: concept must be a nonempty string")
+        for problem in (
+            _reserved_segment_problem(concept),
+            _cosmetic_problem(concept),
+        ):
+            if problem:
+                raise SystemExit(f"{where}: concept {problem}")
+        problem = _dimension_problem(
+            fold["geography"], ("level", "id", "vintage", "name"),
+            "geography", ("level", "id"),
+        )
+        if problem or fold["geography"] is None:
+            raise SystemExit(f"{where}: {problem or 'geography is required'}")
+        for side in ("absorbed_entity", "survivor_entity"):
+            problem = _dimension_problem(
+                fold[side], ("name", "role"), side, ("name", "role")
+            )
+            if problem or fold[side] is None:
+                raise SystemExit(f"{where}: {problem or side + ' is required'}")
+        if not _usable_note(fold["note"]):
+            raise SystemExit(f"{where}: note must be a nonempty string")
+        names = fold["absorbed_names"]
+        if (
+            not isinstance(names, list)
+            or not names
+            or not all(isinstance(n, str) and n for n in names)
+            or names != sorted(set(names))
+        ):
+            raise SystemExit(
+                f"{where}: absorbed_names must be a sorted list of distinct "
+                "nonempty strings"
+            )
+        if concept not in names:
+            raise SystemExit(f"{where}: absorbed_names must include the concept")
+        for name in names:
+            for problem in (_reserved_segment_problem(name), _cosmetic_problem(name)):
+                if problem:
+                    raise SystemExit(f"{where}: absorbed name {problem}")
+        geo_key = _geo_key(fold["geography"])
+        absorbed_key = (concept, geo_key, _entity_key(fold["absorbed_entity"]))
+        survivor_key = (concept, geo_key, _entity_key(fold["survivor_entity"]))
+        if absorbed_key == survivor_key:
+            raise SystemExit(f"{where} folds an entity into itself")
+        if absorbed_key in seen:
+            raise SystemExit(f"{where} repeats the fold of {absorbed_key}")
+        seen.add(absorbed_key)
+        if not fold.get("undone"):
+            absorbed_keys.add(absorbed_key)
+            survivor_keys.add(survivor_key)
+    chained = absorbed_keys & survivor_keys
+    if chained:
+        raise SystemExit(
+            f"entity folds {path}: {sorted(chained)} is both absorbed and a "
+            "survivor — fold straight into the final survivor"
+        )
+    return folds, raw
+
+
+def entity_fold_key(fold: dict) -> tuple[str, str, str]:
+    """The absorbed identity a fold names: its key in a seed."""
+    return (
+        fold["concept"],
+        _geo_key(fold["geography"]),
+        _entity_key(fold["absorbed_entity"]),
+    )
+
+
+def prepare_entity_folds(
+    folds: list[dict], existing: "ExistingCatalog", registry: "UuidRegistry"
+) -> tuple[
+    dict[tuple[str, str], dict[str, dict]],
+    dict[tuple[str, str], list[tuple[str, tuple[str, str, str], set[str]]]],
+]:
+    """Validate folds against committed state and move naming memory.
+
+    Returns the row matcher for active folds: (geo_key, absorbed entity_key)
+    -> concept spelling -> fold. The spellings are exactly the fold's declared
+    ``absorbed_names`` (checked against the absorbed row while it is still
+    committed), so alias-spelled absorbed rows fold too, and a spelling only
+    the survivor holds never pulls an absorbed-entity row across.
+
+    Also returns the return index for folds marked ``undone``: (geo_key,
+    absorbed entity_key) -> [(fold concept, survivor key, absorbed names)].
+    Only those entries let a row rejoin a retired identity through names held
+    in another entity slice; nothing else does.
+    """
+    matcher: dict[tuple[str, str], dict[str, dict]] = {}
+    returns: dict[
+        tuple[str, str], list[tuple[str, tuple[str, str, str], set[str]]]
+    ] = {}
+    for fold in folds:
+        concept = fold["concept"]
+        geo_key = _geo_key(fold["geography"])
+        absorbed_key = entity_fold_key(fold)
+        survivor_key = (concept, geo_key, _entity_key(fold["survivor_entity"]))
+        survivor = existing.by_identity.get(survivor_key)
+        if survivor is None or survivor.get("status") != "observed":
+            raise SystemExit(
+                f"entity fold {absorbed_key} -> {survivor_key}: the survivor "
+                "has no committed observed catalog row"
+            )
+        if registry.latest.get(absorbed_key) is None:
+            raise SystemExit(
+                f"entity fold {absorbed_key}: the registry has never bound "
+                "the absorbed identity — check the concept, geography and "
+                "entity spelling"
+            )
+        declared = set(fold["absorbed_names"])
+        if fold.get("undone"):
+            returns.setdefault((geo_key, absorbed_key[2]), []).append(
+                (concept, survivor_key, declared)
+            )
+            continue
+        absorbed = existing.by_identity.get(absorbed_key)
+        survivor_slice = existing.by_dim.get((geo_key, survivor_key[2]), [])
+        moved = declared - {concept}
+        if absorbed is not None:
+            held = {absorbed["concept"], *absorbed.get("aliases", [])}
+            if declared != held:
+                raise SystemExit(
+                    f"entity fold {absorbed_key}: absorbed_names must be "
+                    f"exactly the absorbed row's names {sorted(held)}, got "
+                    f"{sorted(declared)}"
+                )
+            # Shared ownership would make the undo inexact: the builder could
+            # not tell which of the survivor's names were its own.
+            shared = sorted(
+                name
+                for row in survivor_slice
+                for name in moved & {row["concept"], *row.get("aliases", [])}
+            )
+            if shared:
+                raise SystemExit(
+                    f"entity fold {absorbed_key}: {shared} already belong to "
+                    "a row in the survivor's slice; resolve that ownership "
+                    "before folding"
+                )
+            existing.absorb(absorbed_key, survivor)
+        else:
+            # While a fold stands, the survivor alone holds the moved names;
+            # a hand edit that gives one to another series would route folded
+            # rows to that series.
+            missing = sorted(moved - set(survivor.get("aliases", [])))
+            elsewhere = sorted(
+                name
+                for row in survivor_slice
+                if row is not survivor
+                for name in moved & {row["concept"], *row.get("aliases", [])}
+            )
+            if missing or elsewhere:
+                raise SystemExit(
+                    f"entity fold {absorbed_key}: the survivor must hold every "
+                    f"absorbed name alone; missing {missing}, held elsewhere "
+                    f"{elsewhere}"
+                )
+        slot = matcher.setdefault((geo_key, absorbed_key[2]), {})
+        for name in declared:
+            slot[name] = fold
+    return matcher, returns
+
+
+def apply_entity_folds(
+    rows: list[dict], matcher: dict[tuple[str, str], dict[str, dict]]
+) -> tuple[list[dict], Counter]:
+    """Rows with folded entities read as their survivor entity.
+
+    Matched rows are copied, never mutated, so the observation journal and
+    every caller's rows keep the entity they were recorded with. Returns the
+    rows and a count of folded rows per absorbed identity.
+    """
+    if not matcher:
+        return rows, Counter()
+    applied: Counter = Counter()
+    out: list[dict] = []
+    for index, row in enumerate(rows):
+        slot = matcher.get(
+            (_geo_key(row.get("geography")), _entity_key(row.get("entity")))
+        )
+        fold = None
+        if slot:
+            measure = row.get("measure") or {}
+            concept = concept_for(
+                family_pattern(measure.get("concept", ""), row.get("period") or {})
+            )
+            fold = slot.get(concept)
+        if fold is None:
+            out.append(row)
+            continue
+        # The fold replaces this entity, so validate it first: build_identities
+        # only ever sees the survivor's entity for this row.
+        problem = _dimension_problem(
+            row.get("entity"), ("name", "role"), "entity", ("name", "role")
+        )
+        if problem:
+            raise SystemExit(f"observation row {index}: {problem}")
+        folded = dict(row)
+        folded["entity"] = dict(fold["survivor_entity"])
+        out.append(folded)
+        applied[(
+            fold["concept"],
+            _geo_key(fold["geography"]),
+            _entity_key(fold["absorbed_entity"]),
+        )] += 1
+    return out, applied
+
+
+# Chronicle stores plain numbers (Max, 2026-10-21): 7716000 in count, not 7.716
+# in millions, with the printed pair in source.recorded_value and
+# source.recorded_unit. This reads current observations only. A superseded row
+# keeps the unit it was written in, and a docket-only row's unit is the unit a
+# forecast contract registers in.
+SCALE_WORD = re.compile(r"thousand|million|billion|trillion", re.IGNORECASE)
+
+
 def build_identities(rows: list[dict]) -> dict[tuple[str, str, str], dict]:
     """Group observation rows by (concept, geography, entity) identity."""
     identities: dict[tuple[str, str, str], dict] = {}
@@ -614,6 +1021,13 @@ def build_identities(rows: list[dict]) -> dict[tuple[str, str, str], dict]:
             raise SystemExit(
                 f"observation row {index}: measure.unit must be a nonempty "
                 "string or null"
+            )
+        if unit is not None and SCALE_WORD.search(unit):
+            raise SystemExit(
+                f"observation row {index} ({rid}): unit {unit!r} carries a "
+                "scale word. Chronicle stores plain numbers: store the value "
+                "in its base unit, with the printed pair in "
+                "source.recorded_value and source.recorded_unit"
             )
         raw_source_concept = measure.get("source_concept")
         if raw_source_concept is not None and (
@@ -675,6 +1089,7 @@ def build_identities(rows: list[dict]) -> dict[tuple[str, str, str], dict]:
                 "rid_patterns": set(),
                 "suspects": set(),
                 "stripped": set(),
+                "strips": {},
                 "geo_names": set(),
                 "units": Counter(),
                 "period_types": Counter(),
@@ -703,13 +1118,16 @@ def build_identities(rows: list[dict]) -> dict[tuple[str, str, str], dict]:
                 f"identity {key}: {sorted(ident['geo_names'])} — one "
                 "level/id/vintage cannot display as two places"
             )
-        for identifier in (concept_raw, rid):
-            ident["stripped"].update(
-                segment
-                for segment, kind in classify_segments(identifier, period)
-                if kind in ("derived", "overlap")
-            )
-        ident["units"][measure.get("unit")] += 1
+        for field, identifier in zip(IDENTIFIER_FIELDS, (concept_raw, rid)):
+            classified = classify_segments(identifier, period)
+            shape = _strip_shape(classified)
+            for segment, kind in classified:
+                if kind in ("derived", "overlap"):
+                    ident["stripped"].add(segment)
+                    ident["strips"].setdefault(
+                        (field, shape, segment), set()
+                    ).add(kind)
+        ident["units"][unit] += 1
         ident["period_types"][period.get("type")] += 1
         source = row.get("source") or {}
         if isinstance(source.get("source_name"), str):
@@ -740,9 +1158,11 @@ class ExistingCatalog:
         self.by_identity: dict[tuple[str, str, str], dict] = {}
         self.by_dim: dict[tuple[str, str], list[dict]] = {}
         self.docket_rows: list[dict] = []
+        self.entity_folds_sha256: str | None = None
         if not path.exists():
             return
         catalog = json.loads(path.read_text(encoding="utf-8"))
+        self.entity_folds_sha256 = catalog.get("entity_folds_sha256")
         for row in catalog.get("series", []):
             for alias in row.get("aliases", []):
                 problem = _reserved_segment_problem(alias)
@@ -761,6 +1181,9 @@ class ExistingCatalog:
             self.by_dim.setdefault((key[1], key[2]), []).append(row)
             if row.get("status") == "docket-only":
                 self.docket_rows.append(row)
+        self._index_names()
+
+    def _index_names(self) -> None:
         alias_holders = Counter(
             alias for row in self.rows for alias in row.get("aliases", [])
         )
@@ -773,6 +1196,63 @@ class ExistingCatalog:
             for alias, count in alias_holders.items()
             if count > 1 or alias in canonical
         }
+
+    def returning_concept(
+        self,
+        key: tuple[str, str, str],
+        names: set[str],
+        registry: "UuidRegistry",
+        returns: dict[
+            tuple[str, str], list[tuple[str, tuple[str, str, str], set[str]]]
+        ],
+    ) -> tuple[str, set[str], str] | None:
+        """The identity an undone fold hands back to a row of its own entity.
+
+        Used only when ``match`` found nothing in the row's own slice, and
+        only for folds marked ``undone`` (``returns``). If one of the row's
+        names is among the fold's declared ``absorbed_names`` and the
+        registry holds the fold's absorbed identity retired, the row rejoins
+        it (directly, or through a spelling it had absorbed by an earlier
+        same-dimension merge). The UUID stays in the row's own slice. Returns
+        (concept, the declared names, the survivor's uuid): the builder moves
+        the declared names back from the survivor onto the revived identity.
+        """
+        _, geo_key, entity_key = key
+        hits: dict[str, tuple[set[str], str]] = {}
+        for concept, survivor_key, declared in returns.get((geo_key, entity_key), []):
+            if not names & declared:
+                continue
+            survivor = self.by_identity.get(survivor_key)
+            if survivor is None:
+                continue
+            candidate = (concept, geo_key, entity_key)
+            if registry.latest.get(candidate) is not None and not registry.is_live(
+                candidate
+            ):
+                hits[concept] = (set(declared), survivor["uuid"])
+        if len(hits) != 1:
+            return None
+        ((concept, (declared, source_uuid)),) = hits.items()
+        return concept, declared, source_uuid
+
+    def absorb(self, absorbed_key: tuple[str, str, str], survivor: dict) -> None:
+        """Fold a committed row into ``survivor``'s naming memory.
+
+        The absorbed row's concept and curated aliases become survivor
+        aliases, and the row leaves every index, so the two-UUID guard never
+        sees both priors and the absorbed binding retires through the
+        ordinary liveness check.
+        """
+        absorbed = self.by_identity.pop(absorbed_key)
+        self.rows.remove(absorbed)
+        self.by_dim[(absorbed_key[1], absorbed_key[2])].remove(absorbed)
+        if absorbed in self.docket_rows:
+            self.docket_rows.remove(absorbed)
+        names = {absorbed["concept"], *absorbed.get("aliases", [])}
+        survivor["aliases"] = sorted(
+            (set(survivor.get("aliases", [])) | names) - {survivor["concept"]}
+        )
+        self._index_names()
 
     def _row_names(self, row: dict) -> set[str]:
         return {row["concept"], *row.get("aliases", [])} - self.ambiguous_names
@@ -855,6 +1335,12 @@ def _cosmetic_problem(value: str) -> str | None:
     return None
 
 
+# ``{P}`` marks a stripped segment in a family pattern and ``{P:<template>}``
+# one in a strip shape; a literal segment of either form would make those
+# derived strings ambiguous.
+_RESERVED_SEGMENT_RE = re.compile(r"\{P(?::.*)?\}")
+
+
 def _reserved_segment_problem(identifier: object) -> str | None:
     """Why an identifier is unusable as a concept/series name, else None."""
     if not isinstance(identifier, str) or not identifier:
@@ -867,10 +1353,15 @@ def _reserved_segment_problem(identifier: object) -> str | None:
     cosmetic = _cosmetic_problem(identifier)
     if cosmetic:
         return f"identifier {identifier!r} {cosmetic}"
-    if "{P}" in identifier.split("."):
+    reserved = [
+        segment for segment in identifier.split(".")
+        if _RESERVED_SEGMENT_RE.fullmatch(segment)
+    ]
+    if reserved:
         return (
             f"identifier {identifier!r} contains the reserved placeholder "
-            "segment '{P}' — family patterns are derived, never supplied"
+            f"segment {reserved[0]!r} — family patterns and strip shapes "
+            "are derived, never supplied"
         )
     return None
 
@@ -1436,18 +1927,131 @@ def _registry_event(
     }
 
 
+def _append_gate_helpers():
+    """Import the append gate's supersede-aware view and content address."""
+    try:
+        from check_thesis_facts_append import (
+            effective_current_rows,
+            expected_assertion_version_id,
+        )
+    except ImportError as exc:  # pragma: no cover - environment guard
+        raise SystemExit(
+            "cannot import the append gate's content address and "
+            "supersede-aware current view from "
+            f"check_thesis_facts_append (receipt package required): {exc}"
+        )
+    return effective_current_rows, expected_assertion_version_id
+
+
+def effective_assertion_version_id(row: dict, index: int) -> str:
+    """Return the assertion version id the append gate assigns ``row``.
+
+    Mirrors receipt's ``_effective_assertion_id``: a versioned row is
+    addressed by its explicit ``assertionVersion.id``, and a row with no
+    ``assertionVersion`` (every row of the immutable prefix predates
+    versioning) by its recomputed av2 content address. A correction of a
+    prefix row names that address in ``supersedes``. ``index`` only
+    labels refusals.
+    """
+    version = row.get("assertionVersion")
+    if version is None:
+        _, content_address = _append_gate_helpers()
+        try:
+            return content_address(row)
+        except (AttributeError, TypeError, ValueError) as exc:
+            raise SystemExit(
+                f"observation row {index}: cannot compute the content "
+                f"address of a row without assertionVersion: {exc}"
+            ) from None
+    if not isinstance(version, dict) or not isinstance(
+        version.get("id"), str
+    ) or not version["id"]:
+        raise SystemExit(
+            f"observation row {index}: assertionVersion must carry a "
+            "nonempty string id"
+        )
+    return version["id"]
+
+
+def check_assertion_versions(rows: list[dict]) -> list[str]:
+    """Enforce the append gate's supersede preconditions; return every id.
+
+    The gate (receipt ``check_rows``) reserves the effective id of EVERY
+    row, versioned or not, and a correction names the effective id of the
+    version it replaces. This check reserves the same ids, so a
+    gate-accepted correction of a prefix row is accepted here too. It
+    refuses the part of the gate's rules the current view relies on: two
+    rows with one effective id (identical unversioned rows, or a row
+    restating an earlier row's exact addressed content), a link to no
+    row's id, a self-link and a cycle. The gate refuses each of these as
+    well. Its other rules (an explicit id equals the content address; a
+    link names the active version of the same record, on an earlier line,
+    so no version is superseded twice) are the gate's alone.
+    """
+    ids: list[str] = []
+    owner: dict[str, int] = {}
+    links: dict[str, str] = {}
+    for index, row in enumerate(rows):
+        vid = effective_assertion_version_id(row, index)
+        if vid in owner:
+            raise SystemExit(
+                f"observation row {index}: assertion version {vid!r} "
+                f"duplicates row {owner[vid]}"
+            )
+        owner[vid] = index
+        ids.append(vid)
+        version = row.get("assertionVersion")
+        supersedes = version.get("supersedes") if version is not None else None
+        if supersedes is not None:
+            if not isinstance(supersedes, str) or not supersedes:
+                raise SystemExit(
+                    f"observation row {index}: assertionVersion.supersedes "
+                    "must be a nonempty string"
+                )
+            if supersedes == vid:
+                raise SystemExit(
+                    f"observation row {index}: assertionVersion {vid!r} "
+                    "supersedes itself"
+                )
+            links[vid] = supersedes
+    for vid, target in links.items():
+        if target not in owner:
+            raise SystemExit(
+                f"assertionVersion {vid!r} supersedes unknown version "
+                f"{target!r}"
+            )
+    for start in links:
+        seen_chain = {start}
+        cursor = links.get(start)
+        while cursor is not None:
+            if cursor in seen_chain:
+                raise SystemExit(
+                    f"assertionVersion supersede cycle through {cursor!r}"
+                )
+            seen_chain.add(cursor)
+            cursor = links.get(cursor)
+    return ids
+
+
 def build_catalog(
     observations_path: pathlib.Path,
     docket_path: pathlib.Path | None,
     existing: ExistingCatalog,
     registry: UuidRegistry,
+    entity_folds_path: pathlib.Path | None = None,
 ) -> tuple[dict, dict]:
     """Build the catalog and the identity plan.
 
     The plan records every registry-affecting outcome: ``mints`` (new
     identity bindings to append), ``supersedes`` (identities whose UUID
     changes — these require ``--allow-remint``), and ``dropped`` (existing
-    rows whose UUID would vanish from the catalog — also gated).
+    rows whose UUID would vanish from the catalog — also gated). It also
+    carries ``strips``, the input ``stripped_segment_review_problems``
+    audits: every strip behind the catalog's ``stripped_segments``, keyed
+    canonical concept -> identifier field (``IDENTIFIER_FIELDS``) ->
+    ``strip_shape`` -> spelling, giving the ``classify_segments`` kinds
+    (``derived``, ``overlap``) under which the current observations
+    stripped it. It never affects the catalog bytes.
     """
     raw = observations_path.read_bytes()
     observation_lines = raw.decode().split("\n")
@@ -1468,66 +2072,21 @@ def build_catalog(
     # the ledger's aggregate-fact validation uses), or superseded
     # assertions would keep stale identities alive forever. The imported
     # helper assumes append-gate-validated input; standalone runs get the
-    # same preconditions enforced here (unique ids, resolvable links, no
-    # cycles).
-    seen_ids: dict[str, int] = {}
-    links: dict[str, str] = {}
-    for index, row in enumerate(rows):
-        version = row.get("assertionVersion")
-        if version is None:
-            continue
-        if not isinstance(version, dict) or not isinstance(
-            version.get("id"), str
-        ) or not version["id"]:
-            raise SystemExit(
-                f"observation row {index}: assertionVersion must carry a "
-                "nonempty string id"
-            )
-        vid = version["id"]
-        if vid in seen_ids:
-            raise SystemExit(
-                f"observation row {index}: assertionVersion id {vid!r} "
-                f"duplicates row {seen_ids[vid]}"
-            )
-        seen_ids[vid] = index
-        supersedes = version.get("supersedes")
-        if supersedes is not None:
-            if not isinstance(supersedes, str) or not supersedes:
-                raise SystemExit(
-                    f"observation row {index}: assertionVersion.supersedes "
-                    "must be a nonempty string"
-                )
-            if supersedes == vid:
-                raise SystemExit(
-                    f"observation row {index}: assertionVersion {vid!r} "
-                    "supersedes itself"
-                )
-            links[vid] = supersedes
-    for vid, target in links.items():
-        if target not in seen_ids:
-            raise SystemExit(
-                f"assertionVersion {vid!r} supersedes unknown version "
-                f"{target!r}"
-            )
-    for start in links:
-        seen_chain = {start}
-        cursor = links.get(start)
-        while cursor is not None:
-            if cursor in seen_chain:
-                raise SystemExit(
-                    f"assertionVersion supersede cycle through {cursor!r}"
-                )
-            seen_chain.add(cursor)
-            cursor = links.get(cursor)
-    try:
-        from check_thesis_facts_append import effective_current_rows
-    except ImportError as exc:  # pragma: no cover - environment guard
-        raise SystemExit(
-            "cannot import the supersede-aware current view from "
-            f"check_thesis_facts_append (receipt package required): {exc}"
-        )
+    # preconditions it relies on from check_assertion_versions.
+    check_assertion_versions(rows)
+    effective_current_rows, _ = _append_gate_helpers()
     current_rows = effective_current_rows(rows)
-    identities = build_identities(current_rows)
+    folds, folds_raw = load_entity_folds(entity_folds_path)
+    if folds_raw is None and existing.entity_folds_sha256 is not None:
+        raise SystemExit(
+            f"entity-fold seed missing: {entity_folds_path} — the committed "
+            "catalog declares entity_folds_sha256, and regenerating without "
+            "the seed would split the folded lineages again. To undo a fold, "
+            "mark it undone: true in the seed; never delete the file."
+        )
+    fold_matcher, fold_returns = prepare_entity_folds(folds, existing, registry)
+    identity_rows, folds_applied = apply_entity_folds(current_rows, fold_matcher)
+    identities = build_identities(identity_rows)
 
     # Canonicalize each observed bucket through the existing catalog: an
     # exact identity hit, a same-dimension curated-alias hit, or a
@@ -1535,12 +2094,27 @@ def build_catalog(
     # canonical concept (curation owns naming; observed spellings become
     # aliases). Buckets landing on the same canonical identity merge.
     canonical: dict[tuple[str, str, str], dict] = {}
+    # Names an undone fold moves back: onto the returning identity, and off
+    # the row (by uuid) that held them while the fold stood.
+    returned_names: dict[tuple[str, str, str], set[str]] = {}
+    released_names: dict[str, set[str]] = {}
     for key in sorted(identities):
         ident = identities[key]
         concept, geo_key, entity_key = key
         names = ident["concepts"] | {concept}
         prior = existing.match(key, names, ident["geography"], ident["entity"])
         canon_concept = prior["concept"] if prior else concept
+        returning = (
+            existing.returning_concept(key, names, registry, fold_returns)
+            if prior is None
+            else None
+        )
+        if returning is not None:
+            canon_concept, linking, source_uuid = returning
+            returned_names.setdefault(
+                (canon_concept, geo_key, entity_key), set()
+            ).update(linking)
+            released_names.setdefault(source_uuid, set()).update(linking)
         canon_key = (canon_concept, geo_key, entity_key)
         bucket = canonical.setdefault(
             canon_key,
@@ -1552,6 +2126,7 @@ def build_catalog(
                 "rid_patterns": set(),
                 "suspects": set(),
                 "stripped": set(),
+                "strips": {},
                 "geo_names": set(),
                 "units": Counter(),
                 "period_types": Counter(),
@@ -1576,6 +2151,8 @@ def build_catalog(
         bucket["rid_patterns"] |= ident["rid_patterns"]
         bucket["suspects"] |= ident["suspects"]
         bucket["stripped"] |= ident["stripped"]
+        for strip, kinds in ident["strips"].items():
+            bucket["strips"].setdefault(strip, set()).update(kinds)
         bucket["geo_names"] |= ident["geo_names"]
         if len(bucket["geo_names"]) > 1:
             raise SystemExit(
@@ -1621,14 +2198,21 @@ def build_catalog(
         entity: dict | None,
         row_uuid: str,
     ) -> bool:
-        """Plan a retire + succeeds pair when ``prior`` is a genuine
-        placeholder whose live binding owns ``row_uuid``; True if planned.
+        """Plan a retire + succeeds pair when ``prior`` is a docket
+        placeholder that holds ``row_uuid`` live and may hand it over to
+        ``canon_key``; True if planned.
+
+        A placeholder that holds ``row_uuid`` live but may not hand it over
+        (``canon_key`` is another concept, or the placeholder already
+        handed over once) raises a diagnostic naming that cause. Every
+        caller would refuse such a row anyway, since the UUID is
+        registered, but with a UUID-reuse or remint message that misstates
+        why.
         """
         prior_own_key = UuidRegistry.entry_key(prior)
-        owner_key = registry.uuid_owner.get(uuid_module.UUID(row_uuid).int)
         prior_geo = prior.get("geography") or None
         geo = geography or {}
-        enrichment_shaped = (
+        placeholder_shaped = (
             prior.get("status") == "docket-only"
             and prior.get("entity") is None
             and (
@@ -1641,23 +2225,56 @@ def build_catalog(
                 )
             )
         )
-        # uuid_owner records FIRST ownership and never moves, so alone it
-        # would accept a stale catalog row still carrying a UUID its key
-        # has since superseded away from. The contract is about the LIVE
-        # binding: demand it be row_uuid itself. Staging replay would
-        # reject such a plan anyway; this fails at plan time instead.
+        # The contract is the LIVE binding plus the grammar's hand-over
+        # rules. The row's own key must be live and bound to row_uuid right
+        # now: that refuses a stale row still carrying a UUID its key has
+        # since superseded away from, and a key that was retired, handed
+        # over or reclaimed. Staging replay would reject each of these
+        # plans anyway; this fails at plan time instead. Historical
+        # ownership (uuid_owner) is not part of the contract: it records
+        # FIRST ownership and never moves, so a placeholder that was itself
+        # the successor of an earlier enrichment never owns its UUID and
+        # could never be enriched again.
         if not (
-            enrichment_shaped
-            and owner_key == prior_own_key
+            placeholder_shaped
             and registry.is_live(prior_own_key)
             and registry.binding(prior_own_key) == row_uuid
         ):
             return False
+        # Lineage never crosses concepts. Observed buckets always take the
+        # prior's concept; a docket entry matched through a curated alias
+        # can name another one, and the grammar refuses that succeeds.
+        if prior.get("concept") != canon_key[0]:
+            raise SystemExit(
+                f"identity {canon_key} matches docket placeholder "
+                f"{prior_own_key} (uuid {row_uuid}) only through the "
+                f"curated alias {canon_key[0]!r}; lineage never crosses "
+                "concepts, so the placeholder cannot be enriched into it — "
+                f"name the docket entry {prior['concept']!r}, the "
+                "placeholder's own concept"
+            )
+        # A key hands over at most once. One that handed over and later
+        # returned as the successor of another hop is live again, but it
+        # stays consumed and the grammar refuses it as a predecessor. How
+        # to resolve that depends on the lineage (curated aliases, whether
+        # the observed identity has a binding of its own), so the
+        # diagnostic names the cause and prescribes no recipe.
+        if prior_own_key in registry.consumed:
+            raise SystemExit(
+                f"identity {canon_key} would take uuid {row_uuid} from docket "
+                f"placeholder {prior_own_key}, which already handed a lineage "
+                "over once and remains consumed; a placeholder hands over at "
+                "most once, so it cannot hand this one over — this lineage "
+                "needs explicit curation"
+            )
         # Docket-placeholder enrichment: the binding MOVES to the observed
         # identity via an explicit retire + succeeds pair. UUID continuity
         # is preserved, so no ceremony flag is needed — this holds for the
-        # first enrichment and for a re-enrichment after a withdraw/reclaim
-        # cycle (the grammar accepts succeeds on a retired successor key).
+        # first enrichment, for a chain of them (a geography-free
+        # placeholder enriched to a geography-only one, then to the
+        # observed identity), and for a re-enrichment after a
+        # withdraw/reclaim cycle (the grammar accepts succeeds on a retired
+        # successor key).
         plan["enrich_retires"].append(
             dict(
                 _registry_event(
@@ -1777,7 +2394,8 @@ def build_catalog(
                 return row_uuid
             raise SystemExit(
                 f"identity {canon_key} would mint uuid {row_uuid}, which "
-                f"the registry already binds to {owner_key} — UUID reuse "
+                f"the registry already knows (first bound to {owner_key}) "
+                "— UUID reuse "
                 "requires an explicit ceremony (merge via curated alias + "
                 "--allow-remint, or placeholder enrichment)"
             )
@@ -1788,6 +2406,8 @@ def build_catalog(
 
     all_suspects: set[str] = set()
     stripped_map: dict[str, set[str]] = {}
+    # concept -> identifier field -> strip shape -> spelling -> kinds
+    strips: dict[str, dict[str, dict[str, dict[str, set[str]]]]] = {}
     for canon_key in sorted(canonical):
         bucket = canonical[canon_key]
         concept, _, _ = canon_key
@@ -1796,11 +2416,20 @@ def build_catalog(
             resolve_uuid(canon_key, prior, bucket["geography"], bucket["entity"]),
             canon_key,
         )
-        curated_aliases = set(prior.get("aliases", [])) if prior else set()
+        curated_aliases = (
+            set(prior.get("aliases", [])) - released_names.get(prior["uuid"], set())
+            if prior
+            else set()
+        )
+        curated_aliases |= returned_names.get(canon_key, set())
         aliases = sorted((bucket["concepts"] | curated_aliases) - {concept})
         all_suspects.update(bucket["suspects"])
         for segment in bucket["stripped"]:
             stripped_map.setdefault(segment, set()).add(concept)
+        for (field, shape, segment), kinds in bucket["strips"].items():
+            strips.setdefault(concept, {}).setdefault(field, {}).setdefault(
+                shape, {}
+            ).setdefault(segment, set()).update(kinds)
         series.append({
             "uuid": row_uuid,
             "concept": concept,
@@ -2044,6 +2673,11 @@ def build_catalog(
         "docket_seed_sha256": (
             hashlib.sha256(docket_raw).hexdigest() if docket_raw else None
         ),
+        **(
+            {"entity_folds_sha256": hashlib.sha256(folds_raw).hexdigest()}
+            if folds_raw is not None
+            else {}
+        ),
         "uuid_registry_sha256": None,
         "suspect_segments": sorted(all_suspects),
         "stripped_segments": {
@@ -2052,6 +2686,22 @@ def build_catalog(
         },
         "ambiguous_aliases": ambiguous_aliases,
         "series": series,
+    }
+    plan["entity_folds_applied"] = {
+        json.dumps(list(key)): count for key, count in sorted(folds_applied.items())
+    }
+    plan["strips"] = {
+        concept: {
+            field: {
+                shape: {
+                    segment: sorted(by_segment[segment])
+                    for segment in sorted(by_segment)
+                }
+                for shape, by_segment in sorted(by_shape.items())
+            }
+            for field, by_shape in sorted(by_field.items())
+        }
+        for concept, by_field in sorted(strips.items())
     }
     return catalog, plan
 
@@ -2132,6 +2782,459 @@ def registry_agreement_problems(
     return problems
 
 
+def _is_strippable_spelling(segment: str) -> bool:
+    # A grammar token, or the bare year period_token_variants derives for
+    # annual rows (bare years are deliberately outside the grammar).
+    return is_period_segment(segment) or (
+        segment.isascii() and segment.isdigit() and len(segment) == 4
+        and _valid_year(int(segment))
+    )
+
+
+def strip_records(
+    strips: dict[str, dict[str, dict[str, dict[str, list[str]]]]],
+) -> dict[tuple[str, str, str, str], set[str]]:
+    """Flatten a ``strips`` map (concept -> field -> shape -> spelling ->
+    kinds) to ``{(concept, field, shape, spelling): kinds}``."""
+    return {
+        (concept, field, shape, spelling): set(kinds)
+        for concept, by_field in strips.items()
+        for field, by_shape in by_field.items()
+        for shape, by_spelling in by_shape.items()
+        for spelling, kinds in by_spelling.items()
+    }
+
+
+def stripped_segment_review_problems(
+    stripped_segments: dict[str, list[str]],
+    strips: dict[str, dict[str, dict[str, dict[str, list[str]]]]],
+    reviewed: dict[str, dict[str, dict[str, dict[str, list[str]]]]],
+) -> list[str]:
+    """Period strips in a catalog that no curator has reviewed.
+
+    ``stripped_segments`` is the catalog's audit map (spelling -> canonical
+    concepts) and ``strips`` the build plan's account of the same strips:
+    canonical concept -> identifier field -> ``strip_shape`` -> spelling ->
+    ``classify_segments`` kinds. ``reviewed`` has the shape of ``strips``:
+    the decisions a curator has made, with the kinds each strip had when
+    reviewed.
+
+    A decision covers one field of one concept in one shape. A strip
+    outside ``reviewed`` needs no new review only when it continues one:
+    the same concept already has a reviewed strip in the SAME field and
+    the SAME shape (so the identifier differs from a reviewed one only in
+    the digits and month words of its stripped segments: in practice the
+    next week or month, written the same way, in the same place), and
+    every current observation behind it spells its own declared period
+    directly (kind ``derived`` only). Everything else is reported, one
+    line per problem, sorted:
+
+    * a reviewed strip that is gone (superseded observations, curation, or
+      a builder change);
+    * a reviewed strip that gained a kind it was not reviewed under;
+    * a strip in a shape its concept has no reviewed strip of, in that
+      field — a new series, a new identifier shape (a period spelled in a
+      new field or position, a new spelling template, a new kept segment),
+      or a statute, cohort, or edition label that happens to spell the
+      row's own period, which only a curator can tell apart;
+    * an unreviewed ``overlap`` strip, where identifier and declared period
+      disagree in granularity (the case ``classify_segments`` flags as
+      mechanically ambiguous);
+    * a stripped spelling that is not a period token or does not fill a
+      slot of its shape, or a strip the plan and the catalog disagree
+      about.
+
+    >>> shape = "us.dol.initial_claims.sa.{P:week_9999-99-99}"
+    >>> reviewed = {"us.dol.initial_claims.sa": {"source_record_id": {
+    ...     shape: {"week_2026-08-22": ["derived"]}}}}
+    >>> segments = {
+    ...     "week_2026-08-22": ["us.dol.initial_claims.sa"],
+    ...     "week_2026-08-29": ["us.dol.initial_claims.sa"],
+    ... }
+    >>> strips = {"us.dol.initial_claims.sa": {"source_record_id": {shape: {
+    ...     "week_2026-08-22": ["derived"], "week_2026-08-29": ["derived"]}}}}
+    >>> stripped_segment_review_problems(segments, strips, reviewed)
+    []
+    >>> by_spelling = strips["us.dol.initial_claims.sa"]["source_record_id"]
+    >>> by_spelling[shape]["week_2026-08-29"] = ["overlap"]
+    >>> stripped_segment_review_problems(segments, strips, reviewed)
+    ... # doctest: +ELLIPSIS
+    ["'week_2026-08-29' on 'us.dol.initial_claims.sa': unreviewed overlap..."]
+    """
+    problems: list[str] = []
+    catalog_pairs = {
+        (spelling, concept)
+        for spelling, concepts in stripped_segments.items()
+        for concept in concepts
+    }
+    live = strip_records(strips)
+    decided = strip_records(reviewed)
+    reviewed_shapes = {key[:3] for key in decided}
+    plan_pairs = {(spelling, concept) for concept, _, _, spelling in live}
+
+    def report(spelling: str, concept: str, message: str) -> None:
+        problems.append(f"{spelling!r} on {concept!r}: {message}")
+
+    for spelling, concept in catalog_pairs ^ plan_pairs:
+        where = "catalog" if (spelling, concept) in catalog_pairs else (
+            "build plan"
+        )
+        report(spelling, concept, f"strip appears only in the {where}")
+    for concept, field, shape, spelling in decided.keys() - live.keys():
+        report(
+            spelling, concept,
+            f"reviewed strip in {field} shape {shape!r} is gone from the "
+            "catalog — a superseded observation, curation, or a builder "
+            "change; re-review and update the reviewed map",
+        )
+    for key, kinds in live.items():
+        concept, field, shape, spelling = key
+        if (spelling, concept) not in catalog_pairs:
+            continue
+        where = f"{field} shape {shape!r}"
+        if not _is_strippable_spelling(spelling):
+            report(spelling, concept, "stripped spelling is not a period token")
+        if period_spelling_template(spelling) not in shape_slot_templates(
+            shape
+        ):
+            report(
+                spelling, concept,
+                f"stripped spelling fills no slot of its {where}",
+            )
+        if key in decided:
+            gained = kinds - decided[key]
+            if gained:
+                report(
+                    spelling, concept,
+                    f"reviewed strip in {where} gained kinds "
+                    f"{sorted(gained)} — an observation now spells this "
+                    "period through a different declared period; review it",
+                )
+            continue
+        if kinds - {"derived"}:
+            report(
+                spelling, concept,
+                f"unreviewed overlap strip (kinds {sorted(kinds)}) in "
+                f"{where} — the identifier names a window that only "
+                "overlaps its row's declared period; review it",
+            )
+        if key[:3] not in reviewed_shapes:
+            report(
+                spelling, concept,
+                f"first strip in {where} for this concept — confirm it is "
+                "a period label, not a statute, cohort, or edition label, "
+                "and add it to the reviewed map",
+            )
+    return sorted(set(problems))
+
+
+# Who may record a machine move of the identity anchor. A move is accepted
+# only when identity_anchor_problems re-derives it, so the name is
+# provenance, not authority.
+IDENTITY_ANCHOR_MOVERS = ("thesis-resolver",)
+IDENTITY_ANCHOR_KEYS = {"comment", "sha256", "move"}
+IDENTITY_ANCHOR_MOVE_KEYS = {"by", "from_sha256", "run_url", "events"}
+IDENTITY_ANCHOR_EVENT_KEYS = {
+    "mint": {"event", "uuid", "concept", "geography", "entity"},
+    "enrich": {
+        "event", "uuid", "concept", "geography", "entity",
+        "placeholder_geography",
+    },
+}
+_SHA256_HEX = re.compile(r"[0-9a-f]{64}")
+
+
+def identity_anchor_line(
+    uuid: str, concept: str, geography: dict | None, entity: dict | None,
+) -> str:
+    """One catalog row's identity tuple as the anchor digests it."""
+    return json.dumps([uuid, concept, _geo_key(geography), _entity_key(entity)])
+
+
+def identity_anchor_lines(series: list[dict]) -> list[str]:
+    """The sorted identity tuples of a catalog's rows."""
+    return sorted(
+        identity_anchor_line(
+            row["uuid"], row["concept"], row.get("geography"),
+            row.get("entity"),
+        )
+        for row in series
+    )
+
+
+def identity_anchor_digest(lines: list[str]) -> str:
+    """The anchor digest of sorted identity tuples."""
+    return hashlib.sha256("\n".join(sorted(lines)).encode()).hexdigest()
+
+
+def _geography_admits(placeholder: dict | None, observed: dict) -> bool:
+    # The enrichment rule of _plan_enrichment: the placeholder has no
+    # geography yet, or the observed level and id with no vintage or the
+    # same vintage.
+    if placeholder is None:
+        return True
+    return (placeholder.get("level"), placeholder.get("id")) == (
+        observed.get("level"), observed.get("id"),
+    ) and placeholder.get("vintage") in (None, observed.get("vintage"))
+
+
+def _full_identity_part(value: object, keys: tuple[str, ...]) -> bool:
+    return (
+        isinstance(value, dict)
+        and set(value) == set(keys)
+        and all(isinstance(value[key], str) and value[key] for key in keys[:2])
+    )
+
+
+def identity_anchor_problems(series: list[dict], anchor: dict) -> list[str]:
+    """Why ``series`` does not match the reviewed identity anchor.
+
+    ``anchor`` is tests/fixtures/series_catalog/identity_anchor.json.
+    ``sha256`` is the identity_anchor_digest of the catalog's rows, so
+    changing any live binding, or adding or retiring one, moves it and must
+    be pinned in the same diff. ``move`` says who moved it last:
+
+    * ``null``: a curator, who reviewed the diff. The reasons are in the
+      comment history of test_identity_uuid_map_matches_reviewed_anchor.
+    * a machine move: ``by`` (one of IDENTITY_ANCHOR_MOVERS), ``run_url``,
+      ``from_sha256`` and ``events``. It stands only when undoing its events
+      on the current tuples gives exactly ``from_sha256``, and every event is
+      one a first observation may cause: a ``mint`` of a full identity (a
+      geography and an entity) under a UUID the prior tuples do not hold, or
+      an ``enrich`` of a docket placeholder (no entity) whose
+      ``placeholder_geography`` admits the new geography, re-keyed under the
+      same UUID and concept. Relative to ``from_sha256``, a remint, a
+      supersede, a retire, an entity change on a full identity or any
+      unrecorded change is reported.
+
+    This function sees only the current catalog, so it cannot tell whether
+    ``from_sha256`` is where the branch really was: a record that names a
+    false origin is consistent with itself. identity_anchor_continuity_
+    problems closes that, and CI runs it against the comparison base.
+
+    >>> geo = {"level": "country", "id": "US", "vintage": "current"}
+    >>> ent = {"name": "economy", "role": "aggregate"}
+    >>> before = [{"uuid": "u1", "concept": "a", "geography": None,
+    ...            "entity": None}]
+    >>> after = [{"uuid": "u1", "concept": "a", "geography": geo,
+    ...           "entity": ent}]
+    >>> move = {"by": "thesis-resolver", "run_url": None,
+    ...         "from_sha256": identity_anchor_digest(
+    ...             identity_anchor_lines(before)),
+    ...         "events": [{"event": "enrich", "uuid": "u1", "concept": "a",
+    ...                     "geography": geo, "entity": ent,
+    ...                     "placeholder_geography": None}]}
+    >>> anchor = {"comment": "c", "sha256": identity_anchor_digest(
+    ...     identity_anchor_lines(after)), "move": move}
+    >>> identity_anchor_problems(after, anchor)
+    []
+    >>> move["events"][0]["concept"] = "b"
+    >>> identity_anchor_problems(after, anchor)[0]
+    'identity anchor move: enrich of u1 (b) is not a current catalog row'
+    """
+    if not isinstance(anchor, dict) or set(anchor) != IDENTITY_ANCHOR_KEYS:
+        keys = sorted(IDENTITY_ANCHOR_KEYS)
+        return [f"identity anchor fixture must hold exactly {keys}"]
+    pinned = anchor["sha256"]
+    if not isinstance(pinned, str) or not _SHA256_HEX.fullmatch(pinned):
+        return ["identity anchor sha256 is not a lowercase hex SHA-256"]
+    current = identity_anchor_lines(series)
+    problems: list[str] = []
+    digest = identity_anchor_digest(current)
+    if digest != pinned:
+        problems.append(
+            f"identity anchor moved: the catalog digests to {digest}, the "
+            f"fixture pins {pinned}. Review the binding changes and pin the "
+            "new digest with move null, explaining it in the test's history"
+        )
+    move = anchor["move"]
+    if move is None:
+        return problems
+    if not isinstance(move, dict) or set(move) != IDENTITY_ANCHOR_MOVE_KEYS:
+        keys = sorted(IDENTITY_ANCHOR_MOVE_KEYS)
+        return problems + [f"identity anchor move must hold exactly {keys}"]
+    if move["by"] not in IDENTITY_ANCHOR_MOVERS:
+        problems.append(f"identity anchor move by unknown mover {move['by']!r}")
+    run_url = move["run_url"]
+    if run_url is not None and not (
+        isinstance(run_url, str) and run_url.startswith("https://github.com/")
+    ):
+        problems.append("identity anchor move run_url is not a GitHub URL")
+    origin = move["from_sha256"]
+    if not isinstance(origin, str) or not _SHA256_HEX.fullmatch(origin):
+        return problems + ["identity anchor move from_sha256 is not a SHA-256"]
+    events = move["events"]
+    if not isinstance(events, list) or not events:
+        return problems + ["identity anchor move records no events"]
+    # The digest covers the list, duplicates included, while the undo below
+    # works on sets, so a repeated row or a UUID on two rows would let a
+    # move hide a change. A machine move needs every row to be distinct.
+    current_uuids = [json.loads(line)[0] for line in current]
+    current_identities = [json.dumps(json.loads(line)[1:]) for line in current]
+    if (
+        len(set(current)) != len(current)
+        or len(set(current_uuids)) != len(current_uuids)
+        or len(set(current_identities)) != len(current_identities)
+    ):
+        repeated = (
+            "identity anchor move over a catalog that repeats a row, a UUID "
+            "or an identity"
+        )
+        return problems + [repeated]
+    current_set = set(current)
+    prior = set(current)
+    seen: set[str] = set()
+    order: list[tuple[str, str]] = []
+    mints: list[str] = []
+    for event in events:
+        kind = event.get("event") if isinstance(event, dict) else None
+        if (
+            not isinstance(kind, str)
+            or kind not in IDENTITY_ANCHOR_EVENT_KEYS
+            or set(event) != IDENTITY_ANCHOR_EVENT_KEYS[kind]
+        ):
+            problems.append(
+                f"identity anchor move: malformed event {event!r}"
+            )
+            continue
+        uuid, concept = event["uuid"], event["concept"]
+        if not (isinstance(uuid, str) and isinstance(concept, str)):
+            problems.append(f"identity anchor move: malformed event {event!r}")
+            continue
+        order.append((concept, uuid))
+        label = f"{kind} of {uuid} ({concept})"
+        if uuid in seen:
+            problems.append(f"identity anchor move: {label} repeats a UUID")
+            continue
+        seen.add(uuid)
+        geography, entity = event["geography"], event["entity"]
+        if not (
+            _full_identity_part(geography, ("level", "id", "vintage"))
+            and _full_identity_part(entity, ("name", "role"))
+        ):
+            problems.append(
+                f"identity anchor move: {label} does not land on a full "
+                "identity (a geography and an entity)"
+            )
+            continue
+        after = identity_anchor_line(uuid, concept, geography, entity)
+        if after not in current_set:
+            problems.append(
+                f"identity anchor move: {label} is not a current catalog row"
+            )
+            continue
+        prior.discard(after)
+        if kind == "mint":
+            mints.append(uuid)
+            continue
+        placeholder = event["placeholder_geography"]
+        if placeholder is not None and not _full_identity_part(
+            placeholder, ("level", "id", "vintage")
+        ):
+            problems.append(
+                f"identity anchor move: {label} has a malformed "
+                "placeholder_geography"
+            )
+            continue
+        if not _geography_admits(placeholder, geography):
+            problems.append(
+                f"identity anchor move: {label} lands on a geography its "
+                "placeholder does not admit"
+            )
+            continue
+        prior.add(identity_anchor_line(uuid, concept, placeholder, None))
+    if order != sorted(order):
+        problems.append(
+            "identity anchor move events are not sorted by (concept, uuid)"
+        )
+    # Defensive: with rows, UUIDs and identities unique in the current
+    # catalog (checked above), a mint cannot reuse a prior UUID or identity;
+    # these checks keep that true if the uniqueness rule is ever relaxed.
+    prior_uuids = [json.loads(line)[0] for line in prior]
+    prior_identities = {json.dumps(json.loads(line)[1:]) for line in prior}
+    for uuid in mints:
+        if uuid in prior_uuids:
+            problems.append(
+                f"identity anchor move: mint of {uuid} reuses a UUID the "
+                "prior catalog holds"
+            )
+    for event in events:
+        if isinstance(event, dict) and event.get("event") == "mint":
+            identity = json.dumps([
+                event.get("concept"),
+                _geo_key(event.get("geography")),
+                _entity_key(event.get("entity")),
+            ])
+            if identity in prior_identities:
+                problems.append(
+                    f"identity anchor move: mint of {event.get('uuid')} repeats "
+                    "an identity the prior catalog already binds"
+                )
+    if len(prior_uuids) != len(set(prior_uuids)):
+        problems.append(
+            "identity anchor move: undoing its events leaves a UUID on two "
+            "identities"
+        )
+    if identity_anchor_digest(sorted(prior)) != origin:
+        problems.append(
+            "identity anchor move: undoing its events does not give "
+            f"from_sha256 {origin}"
+        )
+    return problems
+
+
+def identity_anchor_continuity_problems(
+    base_anchor: dict | None,
+    anchor: dict,
+    base_registry_uuids: set[str] | None = None,
+) -> list[str]:
+    """Why a machine move does not continue from the comparison base.
+
+    ``base_anchor`` is the base commit's identity_anchor.json (None when it
+    has none) and ``base_registry_uuids`` every UUID in the base's registry.
+    A move that changes the pin must start from the base's pin, and none of
+    its mints may take a UUID the base registry already holds (a retired
+    UUID brought back is a revive, a curator's call). A pin the change
+    leaves alone carries the base's record over and needs nothing here.
+
+    >>> base = {"sha256": "a" * 64, "move": None}
+    >>> moved = {"sha256": "b" * 64, "move": {"from_sha256": "c" * 64,
+    ...                                       "events": []}}
+    >>> identity_anchor_continuity_problems(base, moved)  # doctest: +ELLIPSIS
+    ['identity anchor move starts from ccc... but the base pins aaa...']
+    """
+    move = anchor.get("move") if isinstance(anchor, dict) else None
+    if not isinstance(move, dict):
+        return []
+    base_pin = base_anchor.get("sha256") if isinstance(base_anchor, dict) else None
+    if base_pin is not None and anchor.get("sha256") == base_pin:
+        return []
+    problems: list[str] = []
+    origin = move.get("from_sha256")
+    if base_pin is None:
+        problems.append(
+            "identity anchor move with no base pin to continue: the base "
+            "has no identity anchor fixture"
+        )
+    elif origin != base_pin:
+        problems.append(
+            f"identity anchor move starts from {origin} but the base pins "
+            f"{base_pin}"
+        )
+    for event in move.get("events") or []:
+        if (
+            isinstance(event, dict)
+            and event.get("event") == "mint"
+            and base_registry_uuids is not None
+            and event.get("uuid") in base_registry_uuids
+        ):
+            problems.append(
+                f"identity anchor move: mint of {event.get('uuid')} reuses a "
+                "UUID the base registry already holds"
+            )
+    return problems
+
+
 def git_head_bytes(path: pathlib.Path) -> bytes | None:
     """The file's committed HEAD content, or None when unavailable."""
     try:
@@ -2158,6 +3261,32 @@ def append_only_problem(base: bytes, current: bytes) -> str | None:
         "registry is not an append-only extension of its prior committed "
         "content: existing lines were edited or removed"
     )
+
+
+def _check_entity_folds_vs_head(path: pathlib.Path) -> None:
+    """Refuse a seed that drops a fold its committed HEAD version holds.
+
+    Undo a fold by marking it ``undone: true``; deleting the entry would drop
+    the record the builder needs to hand absorbed spellings back.
+    """
+    head = git_head_bytes(path)
+    if head is None:
+        return
+    try:
+        head_folds = json.loads(head.decode("utf-8")).get("folds") or []
+        head_keys = {entity_fold_key(f) for f in head_folds}
+    except (UnicodeDecodeError, ValueError, AttributeError, KeyError, TypeError):
+        return  # the committed seed is malformed; the loader reports that
+    current_keys: set[tuple[str, str, str]] = set()
+    if path.exists():
+        current = json.loads(path.read_text(encoding="utf-8"))
+        current_keys = {entity_fold_key(f) for f in current.get("folds") or []}
+    dropped = sorted(head_keys - current_keys)
+    if dropped:
+        raise SystemExit(
+            f"entity folds {path}: {dropped} are folds at HEAD but missing "
+            "now — undo a fold by marking it undone: true, never by deleting it"
+        )
 
 
 def _check_registry_vs_head(registry: UuidRegistry) -> None:
@@ -2189,6 +3318,16 @@ def main(argv: list[str] | None = None) -> int:
         ),
     )
     parser.add_argument(
+        "--entity-folds",
+        type=pathlib.Path,
+        default=None,
+        help=(
+            "curated entity-fold seed (default: seeds/entity_folds.json "
+            "beside the catalog, i.e. ledger/seeds/entity_folds.json for "
+            "the committed catalog)"
+        ),
+    )
+    parser.add_argument(
         "--check",
         action="store_true",
         help="fail if the committed catalog is not current for these inputs",
@@ -2216,7 +3355,58 @@ def main(argv: list[str] | None = None) -> int:
             "this against the PR base's registry), then exit"
         ),
     )
+    parser.add_argument(
+        "--verify-anchor-move-from",
+        type=pathlib.Path,
+        default=None,
+        metavar="BASE_ANCHOR",
+        help=(
+            "verify a machine move in --anchor starts from BASE_ANCHOR's pin "
+            "(an empty file: the base has none) and mints no UUID in "
+            "--anchor-base-registry (CI runs this against the comparison "
+            "base), then exit"
+        ),
+    )
+    parser.add_argument("--anchor", type=pathlib.Path, default=IDENTITY_ANCHOR)
+    parser.add_argument(
+        "--anchor-base-registry", type=pathlib.Path, default=None,
+        metavar="BASE_REGISTRY",
+    )
     args = parser.parse_args(argv)
+
+    if args.verify_anchor_move_from is not None:
+        if not args.anchor.exists():
+            print("identity anchor vs base: ok (no identity anchor fixture)")
+            return 0
+        anchor = json.loads(args.anchor.read_text(encoding="utf-8"))
+        base_raw = (
+            args.verify_anchor_move_from.read_text(encoding="utf-8")
+            if args.verify_anchor_move_from.exists()
+            else ""
+        )
+        base_anchor = json.loads(base_raw) if base_raw.strip() else None
+        base_uuids = None
+        if args.anchor_base_registry is not None:
+            base_uuids = set()
+            if args.anchor_base_registry.exists():
+                for line in args.anchor_base_registry.read_text(
+                    encoding="utf-8"
+                ).splitlines():
+                    if line.strip():
+                        entry = json.loads(line)
+                        if isinstance(entry, dict) and isinstance(
+                            entry.get("uuid"), str
+                        ):
+                            base_uuids.add(entry["uuid"])
+        problems = identity_anchor_continuity_problems(
+            base_anchor, anchor, base_uuids
+        )
+        for problem in problems:
+            sys.stderr.write(problem + "\n")
+        if problems:
+            return 1
+        print("identity anchor vs base: ok")
+        return 0
 
     if args.verify_registry_append_only is not None:
         registry = UuidRegistry.load(args.registry)
@@ -2247,7 +3437,13 @@ def main(argv: list[str] | None = None) -> int:
     _check_registry_vs_head(registry)
 
     existing = ExistingCatalog(args.catalog)
-    catalog, plan = build_catalog(args.observations, args.docket, existing, registry)
+    entity_folds = args.entity_folds or (
+        args.catalog.parent / "seeds" / "entity_folds.json"
+    )
+    _check_entity_folds_vs_head(entity_folds)
+    catalog, plan = build_catalog(
+        args.observations, args.docket, existing, registry, entity_folds
+    )
 
     identity_changes = [
         f"remint {UuidRegistry.entry_key(e)}: {e['supersedes']} -> {e['uuid']}"
@@ -2260,6 +3456,13 @@ def main(argv: list[str] | None = None) -> int:
         f"dropped {key}: uuid {row_uuid} would vanish from the catalog"
         for key, row_uuid in plan["dropped"]
     ]
+    if existing.entity_folds_sha256 != catalog.get("entity_folds_sha256"):
+        identity_changes.append(
+            "entity-fold seed changed: "
+            f"{existing.entity_folds_sha256 or 'none'} -> "
+            f"{catalog.get('entity_folds_sha256') or 'none'} (folds move "
+            "observations between lineages)"
+        )
     if not existing.rows and registry.latest:
         # Without the prior catalog, curated naming and aliases are gone: a
         # renamed identity re-keys away from its registry binding and would
