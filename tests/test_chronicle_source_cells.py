@@ -4,10 +4,12 @@ from __future__ import annotations
 
 from dataclasses import replace
 from io import BytesIO
+from zipfile import ZIP_DEFLATED, ZipFile
 
 import openpyxl
 import pytest
 
+from chronicle.epoch import HASH_DOMAINS
 from chronicle.harness import (
     build_fixture_source_cell_file,
     validate_fixture_source_cells,
@@ -21,6 +23,7 @@ from chronicle.sources.cells import (
     load_source_cells_jsonl,
     source_cells_from_delimited_text,
     source_cells_from_html_tables_and_text,
+    source_cells_from_ods,
     source_cells_from_xlsx,
     validate_source_cells,
 )
@@ -29,7 +32,125 @@ from chronicle.sources.rows import (
     source_cells_from_source_rows,
     source_rows_from_delimited_text,
 )
-from chronicle.sources.specs import resolve_source_record
+from chronicle.sources.specs import (
+    CellSelectorSpec,
+    resolve_cell_selector,
+    resolve_source_record,
+)
+
+
+def test_ods_numeric_text_mode_coerces_formatted_numbers_only():
+    artifact = SourceArtifactMetadata(
+        source_name="hmrc",
+        source_table="test",
+        source_file="test.ods",
+        url="https://example.test/test.ods",
+        vintage="test",
+        sha256="abc123",
+        size_bytes=10,
+        extracted_at="2026-09-03",
+        extraction_method="test",
+    )
+    content = BytesIO()
+    with ZipFile(content, "w", ZIP_DEFLATED) as archive:
+        archive.writestr(
+            "content.xml",
+            """<?xml version="1.0" encoding="UTF-8"?>
+<office:document-content
+    xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0"
+    xmlns:table="urn:oasis:names:tc:opendocument:xmlns:table:1.0"
+    xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0">
+  <office:body>
+    <office:spreadsheet>
+      <table:table table:name="Table_1">
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>119,258</text:p></table:table-cell>
+          <table:table-cell office:value-type="string"><text:p>-12.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="string"><text:p>[Fewer than 1]</text:p></table:table-cell>
+        </table:table-row>
+      </table:table>
+    </office:spreadsheet>
+  </office:body>
+</office:document-content>
+""",
+        )
+
+    uncoerced = source_cells_from_ods(content.getvalue(), artifact)
+    cells = source_cells_from_ods(
+        content.getvalue(),
+        artifact,
+        coerce_numeric_text=True,
+    )
+
+    assert [cell.raw_value for cell in uncoerced] == [
+        "119,258",
+        "-12.5",
+        "[Fewer than 1]",
+    ]
+    assert [cell.raw_value for cell in cells] == [119_258, -12.5, "[Fewer than 1]"]
+    assert [cell.cell_type for cell in cells] == ["number", "number", "text"]
+
+
+@pytest.mark.parametrize("read_only", [False, True], ids=["full", "read_only"])
+def test_xlsx_numeric_text_mode_coerces_numeric_text_only(read_only):
+    """ONS's capital stocks tables store most figures as text, such as '977'."""
+    artifact = SourceArtifactMetadata(
+        source_name="ons",
+        source_table="test",
+        source_file="test.xlsx",
+        url="https://example.test/test.xlsx",
+        vintage="test",
+        sha256="abc123",
+        size_bytes=10,
+        extracted_at="2026-11-12",
+        extraction_method="test",
+    )
+    workbook = openpyxl.Workbook()
+    sheet = workbook.active
+    sheet.title = "1.1.1"
+    sheet.append(["Households", "MJY2", "3636", " 1,234 ", "-12.5", 16, "z", None])
+    content = BytesIO()
+    workbook.save(content)
+
+    uncoerced = source_cells_from_xlsx(
+        content.getvalue(), artifact, sheets=("1.1.1",), read_only=read_only
+    )
+    cells = source_cells_from_xlsx(
+        content.getvalue(),
+        artifact,
+        sheets=("1.1.1",),
+        read_only=read_only,
+        coerce_numeric_text=True,
+    )
+
+    assert [cell.raw_value for cell in uncoerced] == [
+        "Households",
+        "MJY2",
+        "3636",
+        " 1,234 ",
+        "-12.5",
+        16,
+        "z",
+    ]
+    assert [cell.raw_value for cell in cells] == [
+        "Households",
+        "MJY2",
+        3636,
+        1234,
+        -12.5,
+        16,
+        "z",
+    ]
+    assert [cell.cell_type for cell in cells] == [
+        "text",
+        "text",
+        "number",
+        "number",
+        "number",
+        "number",
+        "text",
+    ]
+    assert [cell.display_value for cell in cells][2:5] == ["3636", "1234", "-12.5"]
 
 
 def test_build_soi_table_1_1_source_cells_preserves_workbook_used_range():
@@ -65,6 +186,25 @@ def test_fixture_source_cells_validate():
     assert report.counts["by_sheet"] == {"TBL11": 1932}
 
 
+def test_source_cell_validation_accepts_both_row_epochs_and_rejects_unknown():
+    cell = build_soi_table_1_1_source_cells(2023)[0]
+    pair = HASH_DOMAINS["source_row"]
+
+    for prefix in pair.accepted:
+        accepted = replace(cell, source_row_key=f"{prefix}:same-payload")
+        assert validate_source_cells([accepted]).valid
+
+    report = validate_source_cells(
+        [replace(cell, source_row_key="future.source_row.v9:same-payload")]
+    )
+
+    assert not report.valid
+    error = report.errors[0]
+    assert error.code == "malformed_source_row_key"
+    assert pair.ledger in error.message
+    assert pair.chronicle in error.message
+
+
 def test_source_record_selector_guard_fails_on_changed_row_header():
     cells = build_soi_table_1_1_source_cells(2023)
     spec = build_soi_table_1_1_source_record_specs(2023)[0]
@@ -75,6 +215,45 @@ def test_source_record_selector_guard_fails_on_changed_row_header():
 
     with pytest.raises(ValueError, match="expected row header"):
         resolve_source_record(cells, bad_spec)
+
+
+def test_column_header_guard_matches_a_delimited_year_header_text():
+    # Package YAML renders a digit-only string such as '2024' to the integer
+    # 2024, while a delimited file's header row keeps the text '2024'. A guard
+    # expecting 2024 matches that text, and nothing looser.
+    artifact = SourceArtifactMetadata(
+        source_name="bea",
+        source_table="test",
+        source_file="test.csv",
+        url="https://example.test/test.csv",
+        vintage="test",
+        sha256="abc123",
+        size_bytes=10,
+        extracted_at="2026-09-25",
+        extraction_method="test",
+    )
+    rows = source_rows_from_delimited_text(
+        b"Item,2023,2024,02024,2024.0\nReturns,1,2,3,4\n",
+        artifact,
+        sheet_name="test",
+    )
+    cells = source_cells_from_source_rows(rows, selected_rows=())
+
+    def selector(column: str, header):
+        return CellSelectorSpec(
+            selector_id=f"test.{column}",
+            sheet_name="test",
+            address=f"{column}2",
+            expected_cell_type="number",
+            expected_column_header_address=f"{column}1",
+            expected_column_header=header,
+        )
+
+    assert resolve_cell_selector(cells, selector("C", 2024)).raw_value == 2
+    assert resolve_cell_selector(cells, selector("C", "2024")).raw_value == 2
+    for column, header in (("B", 2024), ("D", 2024), ("E", 2024), ("C", True)):
+        with pytest.raises(ValueError, match="expected column header"):
+            resolve_cell_selector(cells, selector(column, header))
 
 
 def test_delimited_source_row_selection_requires_exact_match():
@@ -304,3 +483,111 @@ def test_source_cells_from_xlsx_rejects_a_sheet_the_workbook_does_not_carry():
             artifact,
             sheets=("UKPC", "Renamed_by_publisher"),
         )
+
+
+def _test_artifact() -> SourceArtifactMetadata:
+    return SourceArtifactMetadata(
+        source_name="irs_soi",
+        source_table="test",
+        source_file="test.xlsx",
+        url="https://example.test/test.xlsx",
+        vintage="test",
+        sha256="abc123",
+        size_bytes=10,
+        extracted_at="2026-09-27",
+        extraction_method="test",
+    )
+
+
+def _workbook_bytes(data_extent: tuple[int, int], merged: list[str]) -> bytes:
+    workbook = openpyxl.Workbook()
+    sheet = workbook.active
+    for row in range(1, data_extent[0] + 1):
+        for column in range(1, data_extent[1] + 1):
+            sheet.cell(row=row, column=column, value=row * 100 + column)
+    for cell_range in merged:
+        sheet.merge_cells(cell_range)
+    buffer = BytesIO()
+    workbook.save(buffer)
+    return buffer.getvalue()
+
+
+def test_source_cells_from_xlsx_ignores_a_row_merged_to_the_sheet_edge():
+    """23in54us.xlsx (TY2023) merges its footnote row A179:XFD179. openpyxl
+    fills all 16,384 columns with MergedCell placeholders, so the used range
+    grew to ~70 million cells; the parse now stops at the file's own cells."""
+    content = _workbook_bytes((4, 5), ["A6:XFD6"])
+
+    cells = source_cells_from_xlsx(content, _test_artifact())
+
+    assert {(cell.row_number, cell.column_number) for cell in cells} == {
+        (row, column) for row in range(1, 7) for column in range(1, 6)
+    }
+    assert {cell.address: cell.raw_value for cell in cells}["C2"] == 203
+
+
+def test_xlsx_used_range_bounds_equal_openpyxl_without_an_edge_merge():
+    """Invariant: a sheet with no merged range reaching column XFD or the last
+    row keeps openpyxl's (max_row, max_column), whether its merged ranges sit
+    inside the data or run past it; with one, only its placeholders stop
+    counting."""
+    from chronicle.sources.cells import _xlsx_used_range_bounds
+
+    layouts = [
+        ((rows, columns), merged)
+        for rows in (1, 3)
+        for columns in (1, 4)
+        for merged in (
+            [],
+            ["A1:B1"],
+            [f"A{rows + 2}:F{rows + 2}"],
+            [f"B{rows + 1}:B{rows + 4}"],
+            ["C2:H9"],
+        )
+    ]
+    for extent, merged in layouts:
+        sheet = openpyxl.load_workbook(BytesIO(_workbook_bytes(extent, merged))).active
+        assert _xlsx_used_range_bounds(sheet) == (sheet.max_row, sheet.max_column), (
+            extent,
+            merged,
+        )
+
+        edge = openpyxl.load_workbook(
+            BytesIO(_workbook_bytes(extent, [*merged, "A20:XFD20"]))
+        ).active
+        assert edge.max_column == 16_384
+        assert _xlsx_used_range_bounds(edge) == (
+            max(sheet.max_row, 20),
+            sheet.max_column,
+        ), (extent, merged)
+
+
+def test_xlsx_used_range_bounds_ignore_a_column_merged_to_the_last_row():
+    """The row edge works like the column edge. A stub stands in for the
+    sheet: openpyxl would materialise over a million MergedCells for a real
+    A1:A1048576 merge."""
+    from types import SimpleNamespace
+
+    from openpyxl.cell.cell import MergedCell
+    from openpyxl.worksheet.cell_range import CellRange
+
+    from chronicle.sources.cells import _xlsx_used_range_bounds
+
+    real = openpyxl.Workbook().active
+    cells = {
+        (row, column): real.cell(row=row, column=column)
+        for row in (1, 2, 3)
+        for column in (1, 2)
+    }
+    cells.update(
+        {(row, 4): MergedCell(real, row=row, column=4) for row in range(5, 60)}
+    )
+    cells[(4, 4)] = real.cell(row=4, column=4)  # the merge's anchor
+    sheet = SimpleNamespace(
+        merged_cells=SimpleNamespace(ranges=[CellRange("D4:D1048576")]),
+        _cells=cells,
+        max_row=1_048_576,
+        max_column=4,
+    )
+
+    assert _xlsx_used_range_bounds(sheet) == (4, 4)

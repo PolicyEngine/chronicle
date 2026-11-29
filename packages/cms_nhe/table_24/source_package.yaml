@@ -1,6 +1,11 @@
 schema_version: ledger.source_package.v1
 package_id: cms-nhe-table-24
 label: CMS NHE Table 24 employer-sponsored insurance premium contributions
+dimension_labels:
+  'cms_nhe.esi_premium_contributor': 'Premium contributor'
+dimension_value_labels:
+  'esi_employer_sector':
+    'private': 'Private employers'
 artifact:
   source_name: cms_nhe
   source_table: 'Employer-Sponsored Private Health Insurance: Calendar Years 1987-2024'
@@ -19,7 +24,7 @@ record_sets:
   # filings into a constructed account (same genus as BEA NIPA): model
   # output, not source records. Note the standing tension with
   # cms-nhe-historical-service-source (classified administrative for its
-  # Medicaid Title XIX line) — revisit both in the populace gate review.
+  # Medicaid Title XIX line) — revisit both in the Microcosm gate review.
   provenance_class: model_output
   record_set_spec_id: cms_nhe.esi_employer_contribution_premiums.v1
   source_record_id_prefix: cms_nhe.cy{year}.esi_employer_contribution_premiums
@@ -93,7 +98,7 @@ record_sets:
   # filings into a constructed account (same genus as BEA NIPA): model
   # output, not source records. Note the standing tension with
   # cms-nhe-historical-service-source (classified administrative for its
-  # Medicaid Title XIX line) — revisit both in the populace gate review.
+  # Medicaid Title XIX line) — revisit both in the Microcosm gate review.
   provenance_class: model_output
   record_set_spec_id: cms_nhe.esi_private_employer_contribution_premiums.v1
   source_record_id_prefix: cms_nhe.cy{year}.esi_private_employer_contribution_premiums

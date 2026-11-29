@@ -6,12 +6,23 @@
 # artifact. One record set per age keeps single-age facts identity-distinct
 # (age enters fact filters; sex enters fact filters for the cloned
 # Female/Male sheets; geography enters via per-row overrides).
+# Area names are ONS's capitals in title case, so E12000006 is 'East' as
+# ONS writes it here; the register supplies 'East of England' (chronicle#281).
 ---
 schema_version: ledger.source_package.v1
 package_id: ons-mye-2024-uk
 label: >-
   ONS mid-2024 population estimates: UK, constituent countries and regions of England, by
   single year of age (MYE2 persons)
+dimension_labels:
+  'age': 'Age'
+  'sex': 'Sex'
+dimension_value_labels:
+  'age':
+    '90_plus': '90 and over'
+  'sex':
+    'female': 'Female'
+    'male': 'Male'
 artifact:
   source_name: ons
   source_table: >-
@@ -26,242 +37,6 @@ artifact:
   parser: xlsx_used_range
   artifact_year: 2024
 record_sets:
-- record_set_id: ons.mid2024.mye2_persons.uk.all_ages
-  provenance_class: census
-  record_set_spec_id: ons.mye2_persons.uk.all_ages.v1
-  source_record_id_prefix: ons.mid2024.mye2_persons.uk.all_ages
-  sheet_name: MYE2 - Persons
-  period_type: calendar_year
-  period: 2024
-  geography_id: K02000001
-  geography_level: country
-  geography_name: United Kingdom
-  geography_vintage: gss_2024
-  entity: person
-  entity_role: resident_population
-  domain: resident_population
-  groupby_dimension: age
-  rows:
-  - value_id: uk
-    label: United Kingdom
-    ordinal: 0
-    row_number: 9
-    expected_row_header_column: A
-    expected_row_header: K02000001
-    geography_id: K02000001
-    geography_level: country
-    geography_name: United Kingdom
-    geography_vintage: gss_2024
-    table_record_kind: total
-    guard_cells:
-    - column: B
-      row: 9
-      expected_value: UNITED KINGDOM
-      label: geography name
-  - value_id: wales
-    label: Wales
-    ordinal: 1
-    row_number: 345
-    expected_row_header_column: A
-    expected_row_header: W92000004
-    geography_id: W92000004
-    geography_level: country
-    geography_name: Wales
-    geography_vintage: gss_2024
-    table_record_kind: total
-    guard_cells:
-    - column: B
-      row: 345
-      expected_value: WALES
-      label: geography name
-  - value_id: scotland
-    label: Scotland
-    ordinal: 2
-    row_number: 368
-    expected_row_header_column: A
-    expected_row_header: S92000003
-    geography_id: S92000003
-    geography_level: country
-    geography_name: Scotland
-    geography_vintage: gss_2024
-    table_record_kind: total
-    guard_cells:
-    - column: B
-      row: 368
-      expected_value: SCOTLAND
-      label: geography name
-  - value_id: northern_ireland
-    label: Northern Ireland
-    ordinal: 3
-    row_number: 401
-    expected_row_header_column: A
-    expected_row_header: N92000002
-    geography_id: N92000002
-    geography_level: country
-    geography_name: Northern Ireland
-    geography_vintage: gss_2024
-    table_record_kind: total
-    guard_cells:
-    - column: B
-      row: 401
-      expected_value: NORTHERN IRELAND
-      label: geography name
-  - value_id: e12000001
-    label: North East
-    ordinal: 4
-    row_number: 13
-    expected_row_header_column: A
-    expected_row_header: E12000001
-    geography_id: E12000001
-    geography_level: region
-    geography_name: North East
-    geography_vintage: gss_2024
-    table_record_kind: total
-    guard_cells:
-    - column: B
-      row: 13
-      expected_value: NORTH EAST
-      label: geography name
-  - value_id: e12000002
-    label: North West
-    ordinal: 5
-    row_number: 27
-    expected_row_header_column: A
-    expected_row_header: E12000002
-    geography_id: E12000002
-    geography_level: region
-    geography_name: North West
-    geography_vintage: gss_2024
-    table_record_kind: total
-    guard_cells:
-    - column: B
-      row: 27
-      expected_value: NORTH WEST
-      label: geography name
-  - value_id: e12000003
-    label: Yorkshire And The Humber
-    ordinal: 6
-    row_number: 66
-    expected_row_header_column: A
-    expected_row_header: E12000003
-    geography_id: E12000003
-    geography_level: region
-    geography_name: Yorkshire and the Humber
-    geography_vintage: gss_2024
-    table_record_kind: total
-    guard_cells:
-    - column: B
-      row: 66
-      expected_value: YORKSHIRE AND THE HUMBER
-      label: geography name
-  - value_id: e12000004
-    label: East Midlands
-    ordinal: 7
-    row_number: 84
-    expected_row_header_column: A
-    expected_row_header: E12000004
-    geography_id: E12000004
-    geography_level: region
-    geography_name: East Midlands
-    geography_vintage: gss_2024
-    table_record_kind: total
-    guard_cells:
-    - column: B
-      row: 84
-      expected_value: EAST MIDLANDS
-      label: geography name
-  - value_id: e12000005
-    label: West Midlands
-    ordinal: 8
-    row_number: 124
-    expected_row_header_column: A
-    expected_row_header: E12000005
-    geography_id: E12000005
-    geography_level: region
-    geography_name: West Midlands
-    geography_vintage: gss_2024
-    table_record_kind: total
-    guard_cells:
-    - column: B
-      row: 124
-      expected_value: WEST MIDLANDS
-      label: geography name
-  - value_id: e12000006
-    label: East
-    ordinal: 9
-    row_number: 159
-    expected_row_header_column: A
-    expected_row_header: E12000006
-    geography_id: E12000006
-    geography_level: region
-    geography_name: East of England
-    geography_vintage: gss_2024
-    table_record_kind: total
-    guard_cells:
-    - column: B
-      row: 159
-      expected_value: EAST
-      label: geography name
-  - value_id: e12000007
-    label: London
-    ordinal: 10
-    row_number: 210
-    expected_row_header_column: A
-    expected_row_header: E12000007
-    geography_id: E12000007
-    geography_level: region
-    geography_name: London
-    geography_vintage: gss_2024
-    table_record_kind: total
-    guard_cells:
-    - column: B
-      row: 210
-      expected_value: LONDON
-      label: geography name
-  - value_id: e12000008
-    label: South East
-    ordinal: 11
-    row_number: 244
-    expected_row_header_column: A
-    expected_row_header: E12000008
-    geography_id: E12000008
-    geography_level: region
-    geography_name: South East
-    geography_vintage: gss_2024
-    table_record_kind: total
-    guard_cells:
-    - column: B
-      row: 244
-      expected_value: SOUTH EAST
-      label: geography name
-  - value_id: e12000009
-    label: South West
-    ordinal: 12
-    row_number: 315
-    expected_row_header_column: A
-    expected_row_header: E12000009
-    geography_id: E12000009
-    geography_level: region
-    geography_name: South West
-    geography_vintage: gss_2024
-    table_record_kind: total
-    guard_cells:
-    - column: B
-      row: 315
-      expected_value: SOUTH WEST
-      label: geography name
-  measures:
-  - measure_id: population
-    label: Resident population
-    ordinal: 0
-    column: D
-    source_column_id: population
-    concept: ons.mid_year_population_estimate
-    unit: count
-    aggregation: sum
-    expected_cell_type: number
-    expected_column_header_row: 8
-    expected_column_header: All ages
 - record_set_id: ons.mid2024.mye2_persons.uk.age_0
   provenance_class: census
   record_set_spec_id: ons.mye2_persons.uk.age_0.v1
@@ -493,7 +268,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -818,7 +593,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -1143,7 +918,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -1468,7 +1243,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -1793,7 +1568,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -2118,7 +1893,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -2443,7 +2218,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -2768,7 +2543,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -3093,7 +2868,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -3418,7 +3193,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -3743,7 +3518,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -4068,7 +3843,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -4393,7 +4168,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -4718,7 +4493,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -5043,7 +4818,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -5368,7 +5143,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -5693,7 +5468,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -6018,7 +5793,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -6343,7 +6118,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -6668,7 +6443,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -6993,7 +6768,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -7318,7 +7093,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -7643,7 +7418,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -7968,7 +7743,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -8293,7 +8068,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -8618,7 +8393,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -8943,7 +8718,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -9268,7 +9043,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -9593,7 +9368,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -9918,7 +9693,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -10243,7 +10018,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -10568,7 +10343,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -10893,7 +10668,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -11218,7 +10993,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -11543,7 +11318,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -11868,7 +11643,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -12193,7 +11968,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -12518,7 +12293,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -12843,7 +12618,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -13168,7 +12943,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -13493,7 +13268,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -13818,7 +13593,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -14143,7 +13918,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -14468,7 +14243,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -14793,7 +14568,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -15118,7 +14893,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -15443,7 +15218,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -15768,7 +15543,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -16093,7 +15868,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -16418,7 +16193,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -16743,7 +16518,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -17068,7 +16843,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -17393,7 +17168,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -17718,7 +17493,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -18043,7 +17818,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -18368,7 +18143,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -18693,7 +18468,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -19018,7 +18793,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -19343,7 +19118,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -19668,7 +19443,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -19993,7 +19768,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -20318,7 +20093,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -20643,7 +20418,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -20968,7 +20743,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -21293,7 +21068,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -21618,7 +21393,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -21943,7 +21718,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -22268,7 +22043,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -22593,7 +22368,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -22918,7 +22693,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -23243,7 +23018,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -23568,7 +23343,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -23893,7 +23668,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -24218,7 +23993,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -24543,7 +24318,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -24868,7 +24643,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -25193,7 +24968,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -25518,7 +25293,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -25843,7 +25618,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -26168,7 +25943,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -26493,7 +26268,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -26818,7 +26593,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -27143,7 +26918,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -27468,7 +27243,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -27793,7 +27568,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -28118,7 +27893,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -28443,7 +28218,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -28768,7 +28543,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -29093,7 +28868,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -29418,7 +29193,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -29743,7 +29518,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -30007,7 +29782,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: total
     guard_cells:
@@ -30313,7 +30088,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -30645,7 +30420,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -30977,7 +30752,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -31309,7 +31084,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -31641,7 +31416,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -31973,7 +31748,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -32305,7 +32080,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -32637,7 +32412,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -32969,7 +32744,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -33301,7 +33076,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -33633,7 +33408,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -33965,7 +33740,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -34297,7 +34072,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -34629,7 +34404,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -34961,7 +34736,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -35293,7 +35068,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -35625,7 +35400,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -35957,7 +35732,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -36289,7 +36064,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -36621,7 +36396,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -36953,7 +36728,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -37285,7 +37060,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -37617,7 +37392,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -37949,7 +37724,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -38281,7 +38056,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -38613,7 +38388,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -38945,7 +38720,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -39277,7 +39052,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -39609,7 +39384,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -39941,7 +39716,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -40273,7 +40048,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -40605,7 +40380,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -40937,7 +40712,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -41269,7 +41044,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -41601,7 +41376,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -41933,7 +41708,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -42265,7 +42040,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -42597,7 +42372,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -42929,7 +42704,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -43261,7 +43036,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -43593,7 +43368,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -43925,7 +43700,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -44257,7 +44032,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -44589,7 +44364,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -44921,7 +44696,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -45253,7 +45028,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -45585,7 +45360,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -45917,7 +45692,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -46249,7 +46024,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -46581,7 +46356,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -46913,7 +46688,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -47245,7 +47020,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -47577,7 +47352,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -47909,7 +47684,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -48241,7 +48016,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -48573,7 +48348,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -48905,7 +48680,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -49237,7 +49012,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -49569,7 +49344,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -49901,7 +49676,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -50233,7 +50008,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -50565,7 +50340,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -50897,7 +50672,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -51229,7 +51004,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -51561,7 +51336,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -51893,7 +51668,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -52225,7 +52000,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -52557,7 +52332,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -52889,7 +52664,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -53221,7 +52996,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -53553,7 +53328,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -53885,7 +53660,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -54217,7 +53992,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -54549,7 +54324,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -54881,7 +54656,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -55213,7 +54988,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -55545,7 +55320,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -55877,7 +55652,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -56209,7 +55984,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -56541,7 +56316,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -56873,7 +56648,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -57205,7 +56980,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -57537,7 +57312,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -57869,7 +57644,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -58201,7 +57976,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -58533,7 +58308,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -58865,7 +58640,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -59197,7 +58972,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -59529,7 +59304,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -59861,7 +59636,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -60193,7 +59968,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -60464,7 +60239,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: total
     guard_cells:
@@ -60770,7 +60545,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -61102,7 +60877,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -61434,7 +61209,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -61766,7 +61541,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -62098,7 +61873,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -62430,7 +62205,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -62762,7 +62537,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -63094,7 +62869,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -63426,7 +63201,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -63758,7 +63533,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -64090,7 +63865,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -64422,7 +64197,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -64754,7 +64529,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -65086,7 +64861,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -65418,7 +65193,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -65750,7 +65525,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -66082,7 +65857,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -66414,7 +66189,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -66746,7 +66521,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -67078,7 +66853,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -67410,7 +67185,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -67742,7 +67517,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -68074,7 +67849,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -68406,7 +68181,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -68738,7 +68513,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -69070,7 +68845,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -69402,7 +69177,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -69734,7 +69509,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -70066,7 +69841,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -70398,7 +70173,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -70730,7 +70505,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -71062,7 +70837,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -71394,7 +71169,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -71726,7 +71501,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -72058,7 +71833,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -72390,7 +72165,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -72722,7 +72497,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -73054,7 +72829,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -73386,7 +73161,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -73718,7 +73493,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -74050,7 +73825,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -74382,7 +74157,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -74714,7 +74489,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -75046,7 +74821,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -75378,7 +75153,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -75710,7 +75485,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -76042,7 +75817,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -76374,7 +76149,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -76706,7 +76481,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -77038,7 +76813,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -77370,7 +77145,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -77702,7 +77477,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -78034,7 +77809,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -78366,7 +78141,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -78698,7 +78473,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -79030,7 +78805,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -79362,7 +79137,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -79694,7 +79469,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -80026,7 +79801,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -80358,7 +80133,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -80690,7 +80465,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -81022,7 +80797,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -81354,7 +81129,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -81686,7 +81461,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -82018,7 +81793,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -82350,7 +82125,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -82682,7 +82457,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -83014,7 +82789,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -83346,7 +83121,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -83678,7 +83453,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -84010,7 +83785,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -84342,7 +84117,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -84674,7 +84449,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -85006,7 +84781,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -85338,7 +85113,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -85670,7 +85445,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -86002,7 +85777,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -86334,7 +86109,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -86666,7 +86441,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -86998,7 +86773,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -87330,7 +87105,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -87662,7 +87437,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -87994,7 +87769,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -88326,7 +88101,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -88658,7 +88433,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -88990,7 +88765,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -89322,7 +89097,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -89654,7 +89429,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -89986,7 +89761,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -90318,7 +90093,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
@@ -90650,7 +90425,7 @@ record_sets:
     expected_row_header: E12000006
     geography_id: E12000006
     geography_level: region
-    geography_name: East of England
+    geography_name: East
     geography_vintage: gss_2024
     table_record_kind: detail
     guard_cells:
