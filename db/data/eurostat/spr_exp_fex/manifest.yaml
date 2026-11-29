@@ -1,0 +1,24 @@
+source_id: eurostat-spr-exp-fex
+source_name: Eurostat spr_exp_fex
+publisher: Eurostat
+source_page: https://ec.europa.eu/eurostat/databrowser/view/spr_exp_fex/default/table?lang=en
+files:
+  2024:
+    filename: spr_exp_fex_cash_2022_2024.json
+    source_url: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/spr_exp_fex?format=JSON&lang=en&freq=A&spscheme=TOTAL&spdep=CASH&spdep=CASH_P_INC&spdepm=TOTAL&unit=MIO_EUR&geo=BE&geo=ES&geo=FR&geo=IE&geo=LT&geo=NL&time=2022&time=2023&time=2024
+    source_table: Eurostat spr_exp_fex Social exclusion n.e.c. function for Belgium, Spain, France, Ireland,
+      Lithuania, Netherlands
+    sha256: aa2e644f174f340848a8f0e19b49f461adc9c779007b2a53db553eba0e1d54c3
+    size_bytes: 4915
+    retrieved_at: '2026-11-29'
+    storage:
+      r2:
+        provider: r2
+        bucket: ledger-raw
+        key: raw/eurostat/eurostat-spr-exp-fex/2024/aa2e644f174f340848a8f0e19b49f461adc9c779007b2a53db553eba0e1d54c3/spr_exp_fex_cash_2022_2024.json
+        uri: r2://ledger-raw/raw/eurostat/eurostat-spr-exp-fex/2024/aa2e644f174f340848a8f0e19b49f461adc9c779007b2a53db553eba0e1d54c3/spr_exp_fex_cash_2022_2024.json
+    source_urls:
+    - https://ec.europa.eu/eurostat/databrowser/view/spr_exp_fex/default/table?lang=en
+    - https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/spr_exp_fex?format=JSON&lang=en&freq=A&spscheme=TOTAL&spdep=CASH&spdep=CASH_P_INC&spdepm=TOTAL&unit=MIO_EUR&geo=BE&geo=ES&geo=FR&geo=IE&geo=LT&geo=NL&time=2022&time=2023&time=2024
+    notes: Real Eurostat dissemination API bytes for the filtered request in source_url; hash-pinned and
+      content-addressed. Different bytes at the mutable API endpoint are a new vintage, never a pin update.

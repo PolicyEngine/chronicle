@@ -1196,11 +1196,18 @@ SOURCE_PACKAGE_ALIASES = {
     "eurostat-ert-bil-eur-a-usd": Path("eurostat/ert_bil_eur_a_usd"),
     "eurostat-gov-10a-taxag": Path("eurostat/gov_10a_taxag"),
     "eurostat-gov-10a-taxag-2025": Path("eurostat/gov_10a_taxag_2025"),
+    "eurostat-gov-10a-taxag-2026": Path("eurostat/gov_10a_taxag_2026"),
     "eurostat-spr-exp-func": Path("eurostat/spr_exp_func"),
     "eurostat-spr-exp-func-2024": Path("eurostat/spr_exp_func_2024"),
     "eurostat-nasa-10-nf-tr": Path("eurostat/nasa_10_nf_tr"),
     "eurostat-ilc-li02": Path("eurostat/ilc_li02"),
     "eurostat-ilc-di01": Path("eurostat/ilc_di01"),
+    "eurostat-spr-exp-fdi": Path("eurostat/spr_exp_fdi"),
+    "eurostat-spr-exp-fex": Path("eurostat/spr_exp_fex"),
+    "eurostat-spr-exp-ffa": Path("eurostat/spr_exp_ffa"),
+    "eurostat-spr-exp-fol": Path("eurostat/spr_exp_fol"),
+    "eurostat-spr-exp-fsu": Path("eurostat/spr_exp_fsu"),
+    "eurostat-spr-exp-fun": Path("eurostat/spr_exp_fun"),
     "kff-marketplace-effectuated-enrollment": Path(
         "kff/marketplace_effectuated_enrollment"
     ),

@@ -1,0 +1,24 @@
+source_id: eurostat-spr-exp-fsu
+source_name: Eurostat spr_exp_fsu
+publisher: Eurostat
+source_page: https://ec.europa.eu/eurostat/databrowser/view/spr_exp_fsu/default/table?lang=en
+files:
+  2024:
+    filename: spr_exp_fsu_cash_2022_2024.json
+    source_url: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/spr_exp_fsu?format=JSON&lang=en&freq=A&spscheme=TOTAL&spdep=CASH&spdep=CASH_P_SRV_PEN&spdepm=TOTAL&unit=MIO_EUR&geo=BE&geo=ES&geo=FR&geo=IE&geo=LT&geo=NL&time=2022&time=2023&time=2024
+    source_table: Eurostat spr_exp_fsu Survivors function for Belgium, Spain, France, Ireland, Lithuania,
+      Netherlands
+    sha256: 33ff5fe298baaacebb6cbeaeeff163773a5960ff6ff0b24b2c1aa42ee33e80d4
+    size_bytes: 4880
+    retrieved_at: '2026-11-29'
+    storage:
+      r2:
+        provider: r2
+        bucket: ledger-raw
+        key: raw/eurostat/eurostat-spr-exp-fsu/2024/33ff5fe298baaacebb6cbeaeeff163773a5960ff6ff0b24b2c1aa42ee33e80d4/spr_exp_fsu_cash_2022_2024.json
+        uri: r2://ledger-raw/raw/eurostat/eurostat-spr-exp-fsu/2024/33ff5fe298baaacebb6cbeaeeff163773a5960ff6ff0b24b2c1aa42ee33e80d4/spr_exp_fsu_cash_2022_2024.json
+    source_urls:
+    - https://ec.europa.eu/eurostat/databrowser/view/spr_exp_fsu/default/table?lang=en
+    - https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/spr_exp_fsu?format=JSON&lang=en&freq=A&spscheme=TOTAL&spdep=CASH&spdep=CASH_P_SRV_PEN&spdepm=TOTAL&unit=MIO_EUR&geo=BE&geo=ES&geo=FR&geo=IE&geo=LT&geo=NL&time=2022&time=2023&time=2024
+    notes: Real Eurostat dissemination API bytes for the filtered request in source_url; hash-pinned and
+      content-addressed. Different bytes at the mutable API endpoint are a new vintage, never a pin update.

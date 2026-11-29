@@ -1,0 +1,24 @@
+source_id: eurostat-spr-exp-ffa
+source_name: Eurostat spr_exp_ffa
+publisher: Eurostat
+source_page: https://ec.europa.eu/eurostat/databrowser/view/spr_exp_ffa/default/table?lang=en
+files:
+  2024:
+    filename: spr_exp_ffa_cash_2022_2024.json
+    source_url: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/spr_exp_ffa?format=JSON&lang=en&freq=A&spscheme=TOTAL&spdep=CASH&spdep=CASH_P_FAM_ALL&spdepm=TOTAL&unit=MIO_EUR&geo=BE&geo=ES&geo=FR&geo=IE&geo=LT&geo=NL&time=2022&time=2023&time=2024
+    source_table: Eurostat spr_exp_ffa Family/children function for Belgium, Spain, France, Ireland, Lithuania,
+      Netherlands
+    sha256: 7eb24b6a81900c41752af166b5999a17e9f505afc3cbf3a2260aabac6dca66be
+    size_bytes: 4882
+    retrieved_at: '2026-11-29'
+    storage:
+      r2:
+        provider: r2
+        bucket: ledger-raw
+        key: raw/eurostat/eurostat-spr-exp-ffa/2024/7eb24b6a81900c41752af166b5999a17e9f505afc3cbf3a2260aabac6dca66be/spr_exp_ffa_cash_2022_2024.json
+        uri: r2://ledger-raw/raw/eurostat/eurostat-spr-exp-ffa/2024/7eb24b6a81900c41752af166b5999a17e9f505afc3cbf3a2260aabac6dca66be/spr_exp_ffa_cash_2022_2024.json
+    source_urls:
+    - https://ec.europa.eu/eurostat/databrowser/view/spr_exp_ffa/default/table?lang=en
+    - https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/spr_exp_ffa?format=JSON&lang=en&freq=A&spscheme=TOTAL&spdep=CASH&spdep=CASH_P_FAM_ALL&spdepm=TOTAL&unit=MIO_EUR&geo=BE&geo=ES&geo=FR&geo=IE&geo=LT&geo=NL&time=2022&time=2023&time=2024
+    notes: Real Eurostat dissemination API bytes for the filtered request in source_url; hash-pinned and
+      content-addressed. Different bytes at the mutable API endpoint are a new vintage, never a pin update.
