@@ -17,18 +17,14 @@ cover the published months only.
 The expected values are read from the publisher workbooks directly with
 zipfile and openpyxl, and the geography blocks are found by their names, not
 through Chronicle's parsers or the packages' row numbers.
-
-Chronicle stores the publisher's months only. A calendar-year figure (the
-sum or mean of twelve months that span two fiscal-year files) is a consumer's
-alignment, declared and computed outside Chronicle;
-``test_calendar_2025_sums_of_published_months`` checks only that the published
-months reproduce the figures such a consumer reports.
 """
 
 from __future__ import annotations
 
 import hashlib
 import io
+import re
+import shutil
 import zipfile
 from collections import Counter, defaultdict
 from datetime import datetime
@@ -46,6 +42,7 @@ from chronicle.sources.admin_packages import (
     PACKAGE_BUILDERS,
     SNAP_FY2026_PACKAGE_ID,
     SNAP_PACKAGE_ID,
+    build_usda_snap_monthly_package,
 )
 from chronicle.sources.cells import validate_source_cells
 from chronicle.suite import build_source_suite
@@ -381,40 +378,18 @@ def test_states_sum_to_the_us_summary_row(built, package_id):
     assert dict(states) == national
 
 
-def test_calendar_2025_sums_of_published_months(built):
-    """January to December 2025 spans FY25.xlsx (January to September) and
-    FY26.xlsx (October to December). Without Guam and the Virgin Islands, the
-    50 states and DC paid $93,520,727,617 in 2025, the denominator the raw CPS
-    ASEC comparison in calibration-diagnostics reports. Chronicle stores no
-    such figure; the sums here are of the published months."""
-    months = {f"2025-{month:02d}" for month in range(1, 13)}
-    facts = [
-        fact
+def test_each_month_of_2025_is_published_once(built):
+    """January to September 2025 are in FY25.xlsx and October to December in
+    FY26.xlsx. Across the two packages each of those months has exactly one
+    month's facts, as published."""
+    counts = Counter(
+        fact.period.value
         for package_id in PACKAGES
         for fact in built[package_id][2]
-        if fact.period.value in months
-    ]
-    sums: dict[tuple[str, bool], int] = defaultdict(int)
-    geographies: dict[tuple[str, bool], Counter] = defaultdict(Counter)
-    national: dict[str, int] = defaultdict(int)
-    for fact in facts:
-        if fact.geography.level == "country":
-            national[fact.measure.concept] += fact.value
-            continue
-        excluded = fact.geography.id in {GUAM, VIRGIN_ISLANDS}
-        sums[(fact.measure.concept, excluded)] += fact.value
-        geographies[(fact.measure.concept, excluded)][fact.geography.id] += 1
+        if fact.period.value.startswith("2025-")
+    )
 
-    benefits = "usda_snap.monthly_benefits"
-    households = "usda_snap.monthly_participating_households"
-    persons = "usda_snap.monthly_participating_persons"
-    assert {len(counts) for key, counts in geographies.items() if not key[1]} == {51}
-    assert all(set(counts.values()) == {12} for counts in geographies.values())
-    assert sums[(benefits, False)] == 93_520_727_617
-    assert sums[(households, False)] == 266_533_785
-    assert sums[(persons, False)] == 495_648_835
-    assert sums[(benefits, False)] + sums[(benefits, True)] == 93_723_130_243
-    assert national[benefits] == 93_723_130_243
+    assert counts == {f"2025-{month:02d}": FACTS_PER_MONTH for month in range(1, 13)}
 
 
 def test_fy2026_total_row_and_september_are_not_facts(built, books):
@@ -511,6 +486,47 @@ def test_fy2025_revision_from_the_6_zip(built):
         "2025-02",
         "2025-03",
     }
+
+
+@pytest.mark.parametrize(
+    ("block", "column"),
+    (
+        ("Puerto Rico", "B"),
+        ("American Samoa", "C"),
+        ("Commonwealth of Northern Mariana Islands", "D"),
+    ),
+)
+def test_generator_refuses_a_published_block_without_a_geography_row(
+    tmp_path, block, column
+):
+    """The geography rows come from the FY2024 annual package, which has none
+    for the three territories that print '--'. If a later workbook prints a
+    number in one of their blocks, the generator raises rather than skip it.
+    The copy here differs from FY25.xlsx in one month cell of that block."""
+    data_dir = tmp_path / "db" / "data" / "usda_snap" / "fy69_to_current"
+    template_dir = tmp_path / "packages" / "usda_snap" / "fy69_to_current"
+    data_dir.mkdir(parents=True)
+    template_dir.mkdir(parents=True)
+    shutil.copy(DATA_DIR / "manifest_fy2025_monthly_source_package.yaml", data_dir)
+    shutil.copy(
+        PACKAGES_ROOT / "usda_snap" / "fy69_to_current" / "source_package.yaml",
+        template_dir,
+    )
+    book = _book("FY25.xlsx")
+    sheet_name, heading_row = _blocks(book)[block]
+    address = f"{column}{heading_row + 1}"
+    assert book[sheet_name][address].value == "--"
+    book[sheet_name][address] = 1
+    content = io.BytesIO()
+    book.save(content)
+    with zipfile.ZipFile(data_dir / ZIP.name, "w") as archive:
+        archive.writestr("FY25.xlsx", content.getvalue())
+
+    with pytest.raises(
+        ValueError,
+        match=re.escape(f"SNAP sheet {sheet_name} block {block!r} has numeric"),
+    ):
+        build_usda_snap_monthly_package(tmp_path)
 
 
 def _leaves(node, path=()):

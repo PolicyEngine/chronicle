@@ -94,9 +94,7 @@ def test_snap_generator_takes_the_fiscal_year():
     periods = {record_set["period"] for record_set in package["record_sets"]}
 
     assert package["package_id"] == SNAP_FY2026_PACKAGE_ID
-    assert PACKAGE_BUILDERS[SNAP_FY2026_PACKAGE_ID][1].keywords == {
-        "fiscal_year": 2026
-    }
+    assert PACKAGE_BUILDERS[SNAP_FY2026_PACKAGE_ID][1].keywords == {"fiscal_year": 2026}
     assert package["artifact"]["artifact_year"] == 2026
     assert package["artifact"]["archive_member"] == "FY26.xlsx"
     assert package["artifact"]["manifest"] == (

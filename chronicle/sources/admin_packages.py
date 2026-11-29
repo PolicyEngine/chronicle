@@ -499,6 +499,7 @@ def build_usda_snap_monthly_package(
         != _SNAP_NATIONAL_SHEET
     ):
         raise ValueError("Unexpected SNAP US Summary block heading")
+    _snap_require_mapped_blocks(workbook, regional_sets)
 
     title_guard = {
         "column": "A",
@@ -569,6 +570,46 @@ def build_usda_snap_monthly_package(
         },
         "record_sets": record_sets,
     }
+
+
+def _snap_require_mapped_blocks(
+    workbook: Any, regional_sets: dict[str, dict[str, Any]]
+) -> None:
+    """Fail closed on a published block that has no geography row.
+
+    The geography rows come from the FY2024 annual package, which has none for
+    Puerto Rico, American Samoa or the Northern Mariana Islands: their blocks
+    print '--' in every month. A block on a regional sheet (a name in column A
+    with "Total" 13 rows below) that is neither a mapped geography nor the
+    sheet's own regional-office total, and that has a number in a month row of
+    columns B to D, would otherwise be skipped silently.
+    """
+    for region in _SNAP_REGION_SHEETS:
+        template = regional_sets[region]
+        sheet_name = template["sheet_name"]
+        known = {row["geography_name"] for row in template["rows"]} | {sheet_name}
+        rows = [
+            (tuple(row) + (None,) * 4)[:4]
+            for row in workbook[sheet_name].iter_rows(
+                min_col=1, max_col=4, values_only=True
+            )
+        ]
+        for index, row in enumerate(rows):
+            name = row[0]
+            if (
+                not isinstance(name, str)
+                or name in known
+                or index + 13 >= len(rows)
+                or rows[index + 13][0] != "Total"
+            ):
+                continue
+            for month_row in rows[index + 1 : index + 13]:
+                if any(_snap_numeric(value) for value in month_row[1:4]):
+                    raise ValueError(
+                        f"SNAP sheet {sheet_name} block {name!r} has numeric "
+                        "month cells but no geography row in the FY2024 "
+                        "template; map the block before generating"
+                    )
 
 
 def _snap_monthly_measure(measure: tuple[Any, ...]) -> dict[str, Any]:

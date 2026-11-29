@@ -9,9 +9,11 @@ notes: >-
   snap-zip-fy69tocurrent-11.zip. Its sheets are dated 11/13/2026 and hold
   households, persons and benefit cost for every month of fiscal year 2025,
   October 2024 to September 2025, for the states, DC, Guam and the Virgin
-  Islands and in the US Summary sheet. Puerto Rico, American Samoa and the
-  Northern Mariana Islands print '--' in every month, and those cells are not
-  emitted as facts. Until this edition the package read FY25.xlsx of
+  Islands and in the US Summary sheet. The US Summary row covers the 50
+  states, DC, Guam and the Virgin Islands. Puerto Rico, American Samoa and the
+  Northern Mariana Islands print '--' in every month, and their blocks emit no
+  facts; the generator raises if any of those blocks ever carries a number.
+  Until this edition the package read FY25.xlsx of
   snap-zip-fy69tocurrent-6.zip (sha256
   3eee091653335a00a80c6fe76b84904b309dddba0c8b63a256b7e079e4101abe), which
   held October 2024 to March 2025. The zip bytes are the bytes that
