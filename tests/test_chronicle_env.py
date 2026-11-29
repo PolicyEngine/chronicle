@@ -9,12 +9,8 @@ variable in the rename window from the ambient environment first.
 
 from __future__ import annotations
 
-import importlib
-import json
 import os
 from pathlib import Path
-import subprocess
-import sys
 
 import pytest
 
@@ -27,9 +23,7 @@ from chronicle.artifacts import (
 from chronicle.env import (
     CHRONICLE_ENV_PREFIX,
     ChronicleEnvDeprecationWarning,
-    DEFAULT_CHRONICLE_SCHEMA,
     LEGACY_ENV_PREFIXES,
-    default_chronicle_schema,
     env_flag,
     env_names,
     env_value,
@@ -57,7 +51,7 @@ def test_every_test_runs_with_the_rename_window_cleared():
     """Isolation is suite-wide (tests/conftest.py), not module-scoped.
 
     Modules well outside this one assert the defaults these variables override
-    — the raw and derived bucket names, the Supabase schema — so an operator's
+    — the raw and derived bucket names — so an operator's
     shell must not reach any test.
     """
     leaked = sorted(
@@ -120,14 +114,14 @@ def test_ledger_name_alone_still_works_and_warns(monkeypatch):
 
 
 def test_policyengine_ledger_name_alone_still_works_and_warns(monkeypatch):
-    monkeypatch.setenv("POLICYENGINE_LEDGER_SCHEMA", "ledger")
+    monkeypatch.setenv("POLICYENGINE_LEDGER_PE_US_DATA_ROOT", "ledger")
 
     with pytest.warns(ChronicleEnvDeprecationWarning) as warnings_raised:
-        assert env_value("CHRONICLE_SCHEMA") == "ledger"
+        assert env_value("CHRONICLE_PE_US_DATA_ROOT") == "ledger"
 
     message = str(warnings_raised[0].message)
-    assert "POLICYENGINE_LEDGER_SCHEMA" in message
-    assert "CHRONICLE_SCHEMA" in message
+    assert "POLICYENGINE_LEDGER_PE_US_DATA_ROOT" in message
+    assert "CHRONICLE_PE_US_DATA_ROOT" in message
 
 
 def test_deprecation_warning_is_raised_once_per_process(monkeypatch, recwarn):
@@ -242,7 +236,7 @@ def test_db_cli_parser_builds_with_the_env_backed_defaults(monkeypatch, capsys):
     """The db CLI builds its parser before dispatching any subcommand.
 
     Its --pe-us-root/--pe-uk-root defaults call into the env helper, so an
-    import error there breaks `chronicle init`, `load` and `stats` alike while
+    import error there breaks `chronicle init` and `source-stats` alike while
     the rest of the test suite stays green.
     """
     import db.cli
@@ -254,88 +248,9 @@ def test_db_cli_parser_builds_with_the_env_backed_defaults(monkeypatch, capsys):
         db.cli.main()
 
     assert exit_info.value.code == 0
-    assert "Manage Chronicle target input data" in capsys.readouterr().out
-
-
-@pytest.mark.parametrize(
-    "name",
-    ["CHRONICLE_SCHEMA", "POLICYENGINE_LEDGER_SCHEMA", "LEDGER_SCHEMA"],
-)
-def test_supabase_schema_honors_every_name_in_the_window(monkeypatch, name):
-    """Set after import and still honored: the schema is read at call time."""
-    import db.supabase_client
-
-    monkeypatch.setenv(name, "chronicle_probe")
-
-    assert db.supabase_client.chronicle_schema() == "chronicle_probe"
-    assert default_chronicle_schema() == "chronicle_probe"
-
-
-def test_supabase_schema_default_is_unchanged():
-    import db.supabase_client
-
-    # The hosted schema name itself is out of this slice; only the variable
-    # that overrides it moved.
-    assert DEFAULT_CHRONICLE_SCHEMA == "ledger"
-    assert default_chronicle_schema() == "ledger"
-    assert db.supabase_client.chronicle_schema() == "ledger"
-    assert db.supabase_client.targets_schema() == "targets"
-
-
-@pytest.mark.parametrize(
-    "schema_env",
-    ["CHRONICLE_SCHEMA", "POLICYENGINE_LEDGER_SCHEMA", "LEDGER_SCHEMA"],
-)
-def test_supabase_schema_compatibility_aliases_honor_import_time_environment(
-    schema_env,
-):
-    """Deprecated exports retain the environment snapshot existing importers use."""
-    environment = os.environ.copy()
-    for name in (*env_names("CHRONICLE_SCHEMA"), "POLICYENGINE_TARGETS_SCHEMA"):
-        environment.pop(name, None)
-    environment[schema_env] = "chronicle_import_probe"
-    environment["POLICYENGINE_TARGETS_SCHEMA"] = "targets_import_probe"
-    script = (
-        "import json; "
-        "from db.supabase_client import LEDGER_SCHEMA, TARGETS_SCHEMA; "
-        "print(json.dumps([LEDGER_SCHEMA, TARGETS_SCHEMA]))"
+    assert (
+        "Manage Chronicle's local source-artifact database" in capsys.readouterr().out
     )
-
-    completed = subprocess.run(
-        [sys.executable, "-c", script],
-        cwd=Path(__file__).resolve().parents[1],
-        env=environment,
-        check=True,
-        capture_output=True,
-        text=True,
-    )
-
-    assert json.loads(completed.stdout) == [
-        "chronicle_import_probe",
-        "targets_import_probe",
-    ]
-
-
-def test_supabase_schema_is_not_bound_at_import(monkeypatch):
-    """Compatibility constants do not freeze the runtime schema resolver.
-
-    The deprecated names expose only stable defaults for existing importers.
-    Query code calls the functions, which still honor an environment change
-    made after module import.
-    """
-    import db.supabase_client
-
-    assert db.supabase_client.LEDGER_SCHEMA == "ledger"
-    assert db.supabase_client.TARGETS_SCHEMA == "targets"
-
-    monkeypatch.setenv("CHRONICLE_SCHEMA", "chronicle_probe")
-    monkeypatch.setenv("POLICYENGINE_TARGETS_SCHEMA", "targets_probe")
-    unreloaded = importlib.import_module("db.supabase_client")
-
-    assert unreloaded.chronicle_schema() == "chronicle_probe"
-    assert unreloaded.targets_schema() == "targets_probe"
-    assert unreloaded.LEDGER_SCHEMA == "ledger"
-    assert unreloaded.TARGETS_SCHEMA == "targets"
 
 
 # ---------------------------------------------------------------------------

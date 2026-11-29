@@ -3,7 +3,7 @@
 # is the publisher artifact and facts come from its prose via the
 # html_tables_and_text document_numbers lane (hhs_acf_liheap precedent).
 # All four figures are at the August 2025 reference point (month 2025-08);
-# policyengine-uk-data declares them at calendar 2025, a populace-side timing
+# policyengine-uk-data declares them at calendar 2025, a Microcosm-side timing
 # call. The ESA total is published as '1 million' (parsed 1,000,000);
 # uk-data's 999,000 is Stat-Xplore precision for the same series - the
 # publisher-emitted value is what lands here, and the delta is enumerated in
@@ -18,6 +18,17 @@
 schema_version: ledger.source_package.v1
 package_id: dwp-benefit-statistics-february-2026
 label: 'DWP benefit statistics February 2026: ESA and JSA claimants at August 2025'
+dimension_labels:
+  'dwp.benefit_line': 'Benefit statistics line'
+  'dwp.esa_claim_type': 'ESA claim type'
+  'benefit_line': 'Benefit line'
+dimension_value_labels:
+  'benefit_line':
+    'jobseekers_allowance': 'Jobseeker''s Allowance'
+  'esa_claim_type':
+    'all': 'All ESA claimants'
+    'contributions_based': 'Contributions-based ESA'
+    'income_related': 'Income-related ESA'
 artifact:
   source_name: dwp
   source_table: 'DWP benefit statistics: February 2026'

@@ -15,6 +15,8 @@ import unicodedata
 
 import yaml
 
+from chronicle.yaml_io import SafeLoader
+
 
 class ArtifactFilenameError(ValueError):
     """Raised when a filename is not a bare name inside a package directory."""
@@ -158,7 +160,7 @@ def matching_directory_entry(directory: Any, filename: Any) -> Any | None:
     return matches[0] if matches else None
 
 
-class StrictManifestLoader(yaml.SafeLoader):
+class StrictManifestLoader(SafeLoader):
     """A YAML loader that refuses a mapping with duplicate keys.
 
     PyYAML keeps the last of two equal keys, so ``files:`` recorded twice, or
