@@ -34,14 +34,57 @@ Netherlands' self-employed and non-employed contributions) are not selected. Dim
 row labels are the cube's own labels, and each package note lists the selected cells that
 Eurostat flags provisional.
 
-Chronicle holds administrative and national-accounts totals only. ``LEFT_OUT`` lists the
-ESSPROS series a package selects no year of, because a national methodology estimates or
-splits part of the series with a survey, or because no document names the input of an
-allocation inside it. ``KEPT_EVIDENCE`` says why a function's periodic code stays when its
-CASH total goes, and ``OPEN_POINTS`` gives each kept series whose documentation leaves a
-gap, with the gap's share. The ESSPROS packages declare ``source_rows: selected``: a build
-parses the whole pinned cube, then keeps source rows only for the selected cells, so no
-source row, ledger row, source cell, fact or consumer fact carries a left-out series.
+These packages hold administrative and national-accounts totals only. The rule below
+decides which ESSPROS series the six cash-benefit packages select. The gov_10a_taxag facts
+are Eurostat's national-accounts receipts of general government by tax and contribution
+type, and their national sources were not reviewed amount by amount. The rule does not
+sort Chronicle's earlier ESSPROS packages, eurostat-spr-exp-func and
+eurostat-spr-exp-func-2024.
+
+The ESSPROS cash-benefit packages keep a country's series only if three things hold for
+every amount in it in 2022-2024: a published document names an administrative, accounting
+or national-accounts source for the amount; where the amount is divided between benefits
+or functions, a document states the division or names the data it was computed from; and
+no document ties a survey, a sample-based model or a collection that covers only some
+units by design to the amount, by saying that it supplies, estimates or divides the
+amount, or that it may do so without saying which amounts.
+
+A series leaves, for every year and however small the amount, when
+
+1. a document calls the amount's source a survey, or a collection that covers only some
+   units by design, and ties that source to the amount; or the document that describes how
+   the amount is compiled says that a survey or a sample-based model estimates or divides
+   it, or may do so without saying which amounts. A survey that is one input of the
+   national accounts as a whole, or that gives first estimates until accounts arrive,
+   counts only when a document ties it to the amount;
+2. a document or the published figures show that a key divides the amount, and no document
+   names what the key was computed from. A source named for a scheme's total does not name
+   the key's input. Shares carried forward from earlier years count as named only if a
+   document names the source of the earlier shares;
+3. no document names a source for the amount. A source counts as administrative or
+   accounting when it is a public body's, a regulator's or a scheme manager's own
+   accounts, records, returns or budget, also where the quality report types it "Budget
+   data", "Statistical data" or "Statistics data" or gives no type.
+
+A series stays, with an open point that gives the share affected, when the source and the
+key's input are named and only the method or the size is unpublished. That covers a
+missing or late administrative reporter, a provisional or budget figure from a named
+administrative source (Eurostat's provisional flags are listed in each package note), and
+an amount repeated or projected from earlier years whose source a document names. Where
+documents differ, the one closest to the amount decides: first a document that names the
+benefit or the transaction, then one that names its scheme in the accounts ESSPROS is
+compiled from, then one on a related dataset or module; the note reports each. Whether a
+published comparison uses a series plays no part.
+
+"No document" and "unpublished" mean that the review found none in the public documents it
+could open.
+
+``LEFT_OUT`` gives each series that leaves, with its ground (1, 2 or 3 above), its source
+and its share. ``KEPT_EVIDENCE`` says why a function's periodic code stays when its CASH
+total leaves, and ``OPEN_POINTS`` gives the open points of the series that stay. The ESSPROS
+packages declare ``source_rows: selected``: a build parses the whole pinned cube, then
+keeps source rows only for the selected cells, so no source row, ledger row, source cell,
+fact or consumer fact carries a left-out series.
 """
 
 from __future__ import annotations
@@ -69,6 +112,17 @@ DATA = ROOT / "db" / "data"
 SCRIPT = "scripts/build_eurostat_household_benchmark_packages.py"
 API = "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data"
 EXTRACTED_AT = "2026-11-29"
+
+# The docstring states the leave-out rule; each ESSPROS package note repeats this paragraph.
+KEEP_RULE = " ".join(
+    next(
+        paragraph
+        for paragraph in __doc__.split("\n\n")
+        if paragraph.startswith(
+            "The ESSPROS cash-benefit packages keep a country's series only if"
+        )
+    ).split()
+)
 
 GEOS = {
     "BE": "Belgium",
@@ -120,14 +174,18 @@ class Dataset:
     # The package and committed cube that keep the excluded coordinates.
     excluded_owner: tuple[str, str] = ("", "")
     vintage_note: str = ""
-    # (item, geo, reason): every year of the series is left out, because its national
-    # methodology estimates or splits part of it with a survey, or because no document
-    # names the input of an allocation inside it. The item is CASH or a periodic code.
-    left_out: tuple[tuple[str, str, str], ...] = ()
-    # (geo, text): why the function's periodic code stays although its CASH total is out.
+    # (geo, items, reason): the rule in the module docstring leaves every year of these
+    # series out. The items are CASH, the periodic code or both.
+    left_out: tuple[tuple[str, tuple[str, ...], str], ...] = ()
+    # (geo, text): why the function's periodic code stays although its CASH total leaves.
     kept_evidence: tuple[tuple[str, str], ...] = ()
-    # (geo, text): kept series whose documentation leaves a gap, with the gap's share.
-    open_points: tuple[tuple[str, str], ...] = ()
+    # (geo, items, text): an open point of kept series, with the share it affects.
+    open_points: tuple[tuple[str, tuple[str, ...], str], ...] = ()
+
+    @property
+    def left_out_series(self) -> frozenset[tuple[str, str]]:
+        """The (item, geo) of every series left out."""
+        return frozenset((item, geo) for geo, items, _ in self.left_out for item in items)
 
     @property
     def manifest_id(self) -> str:
@@ -196,192 +254,539 @@ TAXAG = Dataset(
 )
 
 
-ES_EMPLOYER_SURVEY = (
-    "The total includes employers' direct benefits (ESSPROS scheme SCH018), which the "
-    "Spanish Ministry of Labour estimates from INE's Annual Labour Cost Survey "
-    "(Seepros methodology note, section 3, "
-    "https://www.mites.gob.es/estadisticas/seepros/notas_metodologicas.pdf; Eurostat "
-    "data by scheme, https://ec.europa.eu/eurostat/web/social-protection/database/data-scheme)."
+CIRCABC = "https://circabc.europa.eu/rest/download"
+SCHEMES = "https://ec.europa.eu/eurostat/documents/728032/8982469"
+BE_SCHEMES = f"{SCHEMES}/expend_BE.csv"
+ES_SCHEMES = f"{SCHEMES}/expend_ES.csv"
+IE_SCHEMES = f"{SCHEMES}/expend_IE.csv"
+LT_SCHEMES = f"{SCHEMES}/expend_LT.csv"
+NL_SCHEMES = f"{SCHEMES}/expend_NL.csv"
+
+BE_QUALREP_2022 = f"{CIRCABC}/3fdd32ed-9413-4408-8dc6-73e9fa9e22bc"
+BE_QUALREP_2023 = f"{CIRCABC}/463b6290-0fc4-4c71-add9-d2d336bcddd0"
+BE_QUALREP = f"{CIRCABC}/9b997432-8eea-420d-b394-f71ec1f3d79f"
+BE_INVENTORY_2024 = "https://www.lachambre.be/flwb/pdf/56/1279/56K1279002.pdf"
+BE_INVENTORY_2022 = "https://www.lachambre.be/flwb/pdf/55/3646/55K3646002.pdf"
+BE_ECONOMIC_ACCOUNTS = (
+    "https://socialsecurity.belgium.be/sites/default/files/content/docs/nl/"
+    "sz-in-kaart-brengen/ecorek/verklarende-nota-economische-rekeningen-nl.pdf"
 )
-LT_EMPLOYER_SURVEY = (
-    "The total includes lump sums of employers' social benefits (scheme 28), whose "
-    "national-accounts total Statistics Lithuania splits by benefit type with Labour "
-    "Cost Survey shares (ESSPROS quality report for Lithuania, reference year 2023, "
-    "section 2, https://circabc.europa.eu/sd/a/09345275-f896-47d2-b50f-532b3fa0abd3/"
-    "ESSPROS_QUALREP_A_LT_2023.pdf)."
+BE_BUDGET_2022 = "https://www.dekamer.be/FLWB/PDF/55/3271/55K3271001.pdf"
+BE_BUDGET_2023 = (
+    "https://socialsecurity.belgium.be/sites/default/files/content/docs/nl/"
+    "sz-in-kaart-brengen/budget/at_begroting_2024_-_versie_2023.11.09.pdf"
 )
-FR_EMPLOYER_SURVEY = (
-    "The total includes private employers' extra-legal benefits (ESSPROS schemes "
-    "SCH058 and SCH059), whose INSEE national-accounts total DREES splits by benefit "
-    "with INSEE's Ecmoss labour cost and earnings structure surveys (DREES, Comptes de "
-    "la protection sociale, 2025 edition, Annexe 2, p. 167, "
-    "https://www.drees.solidarites-sante.gouv.fr/sites/default/files/2025-12/"
-    "CPS2025%20-%20Annexe%202%20-%20Les%20r%C3%A9gimes%20dans%20les%20comptes%20de%20"
-    "la%20protection%20sociale.pdf)."
+BE_BUDGET_2024 = "https://www.dekamer.be/FLWB/PDF/56/0852/56K0852001.pdf"
+BE_VADE_MECUM = (
+    "https://socialsecurity.belgium.be/sites/default/files/content/docs/fr/publications/"
+    "vademecum/vademecum2025_fr.pdf"
 )
+BE_ESSPROS_2023 = (
+    "https://socialsecurity.belgium.be/sites/default/files/content/docs/en/publications/"
+    "esspros/2026-01-16_essobs_data_2023_-_eng_update_03-02.pdf"
+)
+
+ES_QUALREP_2022 = f"{CIRCABC}/1928fe73-b721-4969-9d5f-a6409fdb5655"
+ES_QUALREP_2023 = f"{CIRCABC}/5cce9991-aba4-466b-b1d9-ccb0fee33e6b"
+ES_QUALREP = f"{CIRCABC}/76e0af10-e913-4451-8a90-996ccc7f548d"
+ES_SEEPROS = "https://www.mites.gob.es/estadisticas/seepros/notas_metodologicas.pdf"
+ES_MINIMUM_INCOME = (
+    "https://www.dsca.gob.es/sites/default/files/derechos-sociales/INFORME_RRMM2024.pdf"
+)
+
 FR_ANNEXE_2 = (
     "https://www.drees.solidarites-sante.gouv.fr/sites/default/files/2025-12/"
     "CPS2025%20-%20Annexe%202%20-%20Les%20r%C3%A9gimes%20dans%20les%20comptes%20de%20"
     "la%20protection%20sociale.pdf"
 )
+FR_CPS = (
+    "https://drees.solidarites-sante.gouv.fr/sites/default/files/2026-03/"
+    "La%20protection%20sociale%20en%20France%20et%20en%20Europe%20en%202024.pdf"
+)
 FR_OPEN_DATA = (
     "https://data.drees.solidarites-sante.gouv.fr/api/explore/v2.1/catalog/datasets/"
     "305_les-comptes-de-la-protection-sociale/exports/csv?delimiter=%3B"
 )
-FR_PUBLIC_ALLOCATION = (
-    "The series includes public employers' extra-legal benefits (ESSPROS schemes "
-    "SCH053-SCH057). In DREES's open data by regime (Comptes de la protection sociale, "
-    f"dataset 305, {FR_OPEN_DATA}), each public sub-sector's extra-legal benefits follow "
-    "one benefit structure, re-estimated each year, and no DREES or INSEE document names "
-    "the input of that allocation (DREES methodology annex, 2025 edition, Annexe 2, "
-    f"p. 165, {FR_ANNEXE_2})."
+FR_INSURER_DATA = (
+    "https://data.drees.solidarites-sante.gouv.fr/explore/dataset/"
+    "4161_couverture-des-risques-sociaux-a-partir-des-donnees-acpr/"
 )
-# (function, item, geo) -> the documented reason Chronicle leaves the series out.
-# The verdicts for all 72 series, with sources, are in the chronicle#453 thread.
-LEFT_OUT: dict[tuple[str, str, str], str] = {
-    **{(code, "CASH", "FR"): FR_EMPLOYER_SURVEY for code in ("ffa", "fol", "fun")},
-    **{(code, "CASH", "ES"): ES_EMPLOYER_SURVEY for code in ("ffa", "fol", "fsu", "fdi", "fun")},
-    **{(code, "CASH", "LT"): LT_EMPLOYER_SURVEY for code in ("fsu", "fdi", "fun")},
-    ("ffa", "CASH_P_FAM_ALL", "FR"): (
-        FR_PUBLIC_ALLOCATION
-        + " Their family supplement (supplement familial de traitement, item 1151113, "
-        "DREES line E11-30.5.11) is 9.2%, 8.9% and 8.8% of the 2022-2024 cells; a "
-        "reconciliation of the cells against DREES's lines suggests they also hold the "
-        "public employers' family increases (majorations familiales, E11-30.5.12), which "
-        "would take the share to 13.2%, 12.9% and 12.8%."
-    ),
-    ("fdi", "CASH", "FR"): (
-        FR_PUBLIC_ALLOCATION
-        + " Their items in this function (asbestos early retirement, care allowance and "
-        "lump sums) are about 1.1% of the 2022 cell."
-    ),
-    ("fex", "CASH", "FR"): (
-        FR_PUBLIC_ALLOCATION
-        + " Their miscellaneous allowances are about 0.2% of the 2022 cell. Non-profit "
-        "institutions' social-exclusion cash (SCH066) comes from INSEE's national-accounts "
-        "balances (Annexe 2, p. 167), and no document names the input for the item; it is "
-        "at most "
-        "4.8%, 5.3% and 5.4% of the 2022-2024 cells if all of DREES's line E11-60.9 for "
-        "these institutions is cash."
-    ),
-}
-
-ES_SCHEMES = "https://ec.europa.eu/eurostat/documents/728032/8982469/expend_ES.csv"
-LT_SCHEMES = "https://ec.europa.eu/eurostat/documents/728032/8982469/expend_LT.csv"
-NL_SCHEMES = "https://ec.europa.eu/eurostat/documents/728032/8982469/expend_NL.csv"
-BE_SCHEMES = "https://ec.europa.eu/eurostat/documents/728032/8982469/expend_BE.csv"
+FR_INSURER_RETURNS = (
+    "https://drees.solidarites-sante.gouv.fr/sources-outils-et-enquetes/"
+    "donnees-sur-la-situation-financiere-des-organismes-complementaires"
+)
 FR_QUALBEN = (
     "https://circabc.europa.eu/sd/a/f54fcc50-ba5b-4f47-945c-029b50ba1e1f/"
     "ESSPROS_QUALBEN_A_FR_2024.xlsx"
 )
-IE_QUALREP = "https://circabc.europa.eu/rest/download/3765c7bd-8457-4b3d-95c0-f35daca4997c"
-NL_QUALREP = "https://circabc.europa.eu/rest/download/0386c7e7-559c-4973-967c-d4d4af95ee4f"
+FR_QUALSCH = (
+    "https://circabc.europa.eu/sd/a/0145f851-88f3-42ad-9fab-8425e5a365d7/"
+    "ESSPROS_QUALSCH_A_FR_2024.xlsx"
+)
+FR_QUALREP = (
+    "https://circabc.europa.eu/sd/a/635a5270-8b76-4b51-9c01-13c5b431764d/"
+    "ESSPROS_QUALREP_A_FR_2024.pdf"
+)
+
+IE_QUALREP = f"{CIRCABC}/3765c7bd-8457-4b3d-95c0-f35daca4997c"
+IE_QUALBEN = f"{CIRCABC}/aa51a227-3b3d-4e31-9572-3398574e3de4"
+IE_PENSION_BENEFICIARIES = f"{CIRCABC}/53904462-c8ae-4b26-bb2d-915748421d37"
+IE_EDP_INVENTORY = (
+    "https://www.cso.ie/en/media/csoie/methods/governmentfinancestatisticsannual/"
+    "EDP_Inventory_October_2018.pdf"
+)
+IE_BACKGROUND_NOTES = (
+    "https://www.cso.ie/en/releasesandpublications/ep/p-spei/"
+    "socialprotectionexpenditureinireland2024/backgroundnotes/"
+)
+
+LT_QUALREP_2022 = f"{CIRCABC}/301cb87a-0924-4441-bb89-a3fa1b17157e"
+LT_QUALREP_2023 = (
+    "https://circabc.europa.eu/sd/a/09345275-f896-47d2-b50f-532b3fa0abd3/"
+    "ESSPROS_QUALREP_A_LT_2023.pdf"
+)
+LT_QUALREP = f"{CIRCABC}/7f91cbe5-b143-4bde-89cf-ff045b622467"
+LT_PENSION_BENEFICIARIES = f"{CIRCABC}/1bb65c42-9cc9-410f-9e3f-ae4c67251590"
+LT_UNEMPLOYMENT_2022 = f"{CIRCABC}/24051841-994b-4dab-b57f-2348b512985d"
+LT_UNEMPLOYMENT_2023 = f"{CIRCABC}/ea7d3b3e-9465-4351-82fc-d45734c8a208"
+
+NL_QUALREP_2023 = f"{CIRCABC}/9fdb4ae9-a7c9-483f-a959-d0dba922b841"
+NL_QUALREP = f"{CIRCABC}/0386c7e7-559c-4973-967c-d4d4af95ee4f"
 NL_ASA = "https://www.cbs.nl/-/media/_pdf/2021/39/asa-inventory-nl-2021.pdf"
-BE_QUALREP = "https://circabc.europa.eu/rest/download/9b997432-8eea-420d-b394-f71ec1f3d79f"
+NL_EARLY_ESTIMATES = (
+    f"{CIRCABC}/baa91027-f837-4e10-acaf-2512a3a56739, "
+    f"{CIRCABC}/e52520ef-204e-44b5-97c1-a6294a797e43 and "
+    f"{CIRCABC}/01e0a0e4-6a8b-43f4-8f55-cd9edc8ffc80"
+)
+NL_PENSION_BENEFICIARIES = (
+    f"{CIRCABC}/0fd95e4a-0baa-4798-ae4f-973fabd21f83 and "
+    f"{CIRCABC}/08c4f6a9-e6ca-4119-b0cb-1095c36a791f"
+)
+NL_STATLINE = "https://opendata.cbs.nl/ODataApi/odata/85141NED/DataProperties"
+NL_MUNICIPAL_FINANCES = (
+    "https://www.cbs.nl/nl-nl/onze-diensten/methoden/onderzoeksomschrijvingen/"
+    "korte-onderzoeksomschrijvingen/financien-gemeenten"
+)
 
+# Shares are percentages of the cells for 2022, 2023 and 2024, in that order. For BE, ES,
+# IE, LT and NL they come from Eurostat's data by scheme, whose rows sum to these cubes'
+# cells. Eurostat publishes no French data by scheme, so the French shares compare the
+# cubes' cells with DREES's open data by regime (dataset 305). DREES's function totals
+# equal Eurostat's published totals by type (dissemination API; the pinned cubes hold no
+# function totals) to the cent for family, disability (E11-12 plus E11-13), unemployment
+# and social exclusion, and for old age and survivors only taken together.
 
-def es_kept(periodic: str, items: str, feeders: str = "") -> str:
-    return (
-        f"{periodic} is kept: in Eurostat's data by scheme for Spain ({ES_SCHEMES}), whose "
-        "scheme rows sum to these cube cells, the employer schemes SCH017 and SCH018 record "
-        f"no {periodic} expenditure in 2022-2024. Their items in this function are {items}."
-        + (f" {periodic} comes from {feeders} only." if feeders else "")
-    )
-
-
-def lt_kept(periodic: str, item: str, feeders: str) -> str:
-    return (
-        f"{periodic} is kept: in Eurostat's data by scheme for Lithuania ({LT_SCHEMES}), "
-        "whose scheme rows sum to these cube cells, scheme 28's only item in this function "
-        f"is {item}, and {periodic} comes from {feeders} in 2022-2024. The 2024 verdict "
-        "assumes the 2023 method; Statistics Lithuania's 2025 early-estimates note lists "
-        "the same sources."
-    )
-
-
-# Eurostat publishes no French data by scheme. The French verdicts reconcile the cube
-# cells with DREES's open data by regime, whose function totals equal the cube's to the
-# cent for 2022-2024. DREES books the private employer sector (SCH016, SCH058 and SCH059
-# together) as one regime, so where a sector line falls inside a cell the note gives the
-# line's share as the bound on any SCH058 or SCH059 amount.
-FR_SCH016 = (
-    "which DREES assigns to the large public firms' direct schemes (SCH016; Annexe 2, "
-    f"p. 166, {FR_ANNEXE_2}) and the ESSPROS qualitative benefit file for France, 2024 "
-    f"(sheet BENEFIT_desc, {FR_QUALBEN}), codes to SCH016"
+BE_TAX_CREDITS = (
+    f"in Eurostat's data by scheme ({BE_SCHEMES}). The ESSPROS quality report for Belgium, "
+    f"reference year 2024 (table 1.1, p. 6, {BE_QUALREP}), names the Chamber's inventory of "
+    'tax expenditures as the scheme\'s source and types it "Budget data"; the amounts equal, '
+    "to rounding, the inventory's lines for income years 2021-2023 (DOC 56 1279/002, pp. 30 "
+    "and 41). The "
+    'inventory takes its personal income tax figures, "selon le cas", from a '
+    "micro-simulation on a representative sample or from "
+    f"assessment statistics (DOC 56 1279/002, p. 9, section 15, {BE_INVENTORY_2024}; DOC 55 "
+    f"3646/002, p. 7, section 15, {BE_INVENTORY_2022}). Its notes (DOC 56 1279/002, p. 26) "
+    "do not say which lines use which, so a sample-based model may estimate the amount "
+    "(ground 1)."
+)
+ES_EMPLOYER_SURVEY = (
+    "The total includes employers' direct benefits (schemes 17 and 18, one entry in the "
+    "reports). The ESSPROS quality reports for Spain type their sources \"Survey and "
+    "administrative data\": INE's Annual Labour Cost Survey, ministry statistics and the Tax "
+    f"Agency's redundancy compensation data (table 1.1, p. 2; 2024, {ES_QUALREP}). The "
+    f"Seepros methodology note (section 3, p. 4, {ES_SEEPROS}) estimates them from that survey "
+    "and from redundancy data of the tax agency and the Basque and Navarrese governments. The "
+    f"2023 report (section 3, p. 10, {ES_QUALREP_2023}) names the survey as scheme 18's main "
+    "source and lists its items in this function (ground 1). The reports say that the two "
+    "schemes' \"social assistance benefits data are based on\" the survey and divide them "
+    'between functions with "a ratio established in previous years" (section 2: 2022, p. 7, '
+    f"{ES_QUALREP_2022}; 2023, p. 8; 2024, pp. 7-8, which adds data of the insurance and "
+    f"pension funds directorate). In Eurostat's data by scheme ({ES_SCHEMES}), "
+)
+ES_CASH_CARRIED = (
+    ', divided between items and functions by "the distribution by item/function of previous '
+    'exercises" (2024 report, section 4.2, p. 24; section 2, p. 8); no document names the '
+    "source of that distribution (ground 2)."
+)
+ES_CARRIED = (
+    f"in Eurostat's data by scheme ({ES_SCHEMES}). National accounts and COFOG data give "
+    "the schemes' totals, and the division between items and functions is estimated from "
+    '"variations by item/function of previous exercises" (ESSPROS quality reports for '
+    f"Spain, section 2, p. 8: 2022, {ES_QUALREP_2022}; 2023, {ES_QUALREP_2023}; 2024, "
+    f"{ES_QUALREP}). The 2022 report (section 3bis, pp. 14-15) says scheme 31's items other "
+    'than dependency care keep the "weights of the previous year". The reports (table 1.1, '
+    "part 2, p. 5) list the Ministry of Health's annual reports \"Families and Infancy\" and "
+    '"Social Inclusion". The Seepros methodology note for 2020-2024 (section 3, p. 4, '
+    f"{ES_SEEPROS}) says that general-government benefits come from IGAE, COFOG and INE data "
+    "and, after that paragraph, that divisions by type of benefit use the Ministry of "
+    "Health's information under the same two headings; neither names these items or the "
+    "source of the shares carried forward. In the published figures one factor a year moves "
+    "all of scheme 30's cash items, and all of scheme 31's except care, in 2022, 2023 and "
+    "2024. No document names what the division that is carried forward was computed from "
+    "(ground 2)."
+)
+FR_BY_REGIME = (
+    "DREES's open data by regime (Comptes de la protection sociale, dataset 305, "
+    f"{FR_OPEN_DATA})"
+)
+FR_EMPLOYER_SURVEY = (
+    "The total includes private employers' extra-legal benefits (schemes SCH058 and "
+    "SCH059), whose total, INSEE's estimate of the imputed contributions that match them, is "
+    "divided by benefit with INSEE's Ecmoss labour cost and earnings structure surveys "
+    f"(ground 1; DREES methodology annex, 2025 edition, Annexe 2, p. 167, {FR_ANNEXE_2})."
+)
+FR_PUBLIC_ALLOCATION = (
+    "The series includes public employers' extra-legal benefits (schemes SCH053-SCH057). "
+    f"In {FR_BY_REGIME}, each public sub-sector's extra-legal benefits follow one benefit "
+    "structure, family supplement and increases taken together, which changes each year, and "
+    "the review found no DREES or INSEE document that names what it was computed from (ground "
+    f"2; DREES methodology annex, 2025 edition, Annexe 2, p. 165, {FR_ANNEXE_2}, names no "
+    "source for them). The ESSPROS quality report for France, reference year 2024 (table "
+    f"1.1, p. 2, {FR_QUALREP}), lists INSEE's national accounts for \"All schemes; at detailed "
+    "level or on aggregation of schemes\" and DGFiP's accounts, administrative data, for "
+    "public administration schemes; we read these as the sources of the schemes as a whole. "
 )
 
 
-# (function, geo) -> why the periodic code stays although the CASH total is left out.
+def fr_employer(line: str, shares: str) -> str:
+    return (
+        f"{FR_EMPLOYER_SURVEY} In {FR_BY_REGIME}, the private employer sector's line {line}, "
+        "which also covers SCH016 and so bounds the share, is "
+        f"{shares} of the 2022-2024 cells."
+    )
+
+
+IE_SCHEME_27 = (
+    f"in Eurostat's data by scheme ({IE_SCHEMES}). There, survivors' pensions are 16.7031% "
+    "of the scheme's old-age and survivors' pensions in every year 2011-2024, to four "
+    "decimal places. We read the "
+    "constant share as a key that divides one total, and no document names what it was "
+    "computed from (ground 2). The ESSPROS quality report for Ireland, reference year 2024 "
+    f"({IE_QUALREP}), lists \"GFS data, Revenue administrative data on employment\" for all "
+    "benefits of scheme 27 (table 1.2, p. 4) and, in a row for both pension items, derives the "
+    'scheme from "GFS estimates for CoE of General Government" (section 3, p. 9). They name '
+    "the source of the amounts, not of their division; a reading that takes them as the "
+    "source of each item keeps the series."
+)
+LT_EMPLOYER_SURVEY = (
+    f"in Eurostat's data by scheme ({LT_SCHEMES}). Table 1.1 of the ESSPROS quality reports "
+    "for Lithuania types scheme 28's sources administrative data and national accounts; "
+    "section 2 says the scheme's total is national-accounts amounts adjusted by subsector and "
+    'the amounts by benefit type are estimated from the "distribution of relevant benefits in '
+    'the LCS data", which we read as the Labour Cost Survey (ground 1; 2022, p. 9, '
+    f"{LT_QUALREP_2022}; 2023, p. 9, {LT_QUALREP_2023}; 2024, p. 7, {LT_QUALREP})."
+)
+NL_PENSIONS = (
+    f"in Eurostat's data by scheme ({NL_SCHEMES}). CBS's ASA inventory 2021 ({NL_ASA}), which "
+    "describes the final estimate for 2018 (p. 14), types the De Nederlandsche Bank data DS.8 "
+    '"Primary/Survey, partial data collection above certain threshold" (p. 40) and takes the '
+    "pension benefits (D.6221) of pension funds and insurers from them, the life insurers' "
+    "part with a ratio from supervisory data (DS.26) (section 41, p. 119): ground 1. It calls "
+    "the collection scheduled to start in 2022 a survey too (p. 15); the threshold wording is "
+    "documented for the earlier collection only. Ground 2 applies as well: the ESSPROS "
+    "quality report for the Netherlands, reference year 2023 (section 3, p. 5, "
+    f'{NL_QUALREP_2023}), calls the division between functions "our estimation" and names no '
+    "input, and in 2022-2024 the old-age, survivors' and disability shares of schemes 1 and "
+    "4 differ by less than 0.01 percentage points. Other documents carry other labels. The "
+    f"quality reports for 2023 and 2024 (table 1.1, p. 2; 2024, {NL_QUALREP}) list the "
+    'national accounts for all schemes, "Administrative data, annual report" of the civil '
+    "servants' fund ABP for scheme 2 and \"Statistics of the Dutch Central Bank\" for schemes "
+    f"2-5. CBS's early-estimates notes ({NL_EARLY_ESTIMATES}, p. 2) type ABP and De "
+    'Nederlandsche Bank (schemes 2-5) "Administrative data"; its pension-beneficiaries reports '
+    f"({NL_PENSION_BENEFICIARIES}, p. 2) do so for ABP (scheme 2) and De Nederlandsche Bank "
+    "(schemes 3-5) and give schemes 1 and 6 to the national accounts. The notes describe "
+    "early estimates and the reports beneficiaries."
+)
+NL_WWB = (
+    f"in Eurostat's data by scheme ({NL_SCHEMES}). CBS says the benefit of a scheme with "
+    f"several functions is divided over them (StatLine 85141NED, {NL_STATLINE}), and no "
+    "document names what the division was computed from (ground 2); the unemployment part "
+    "is 15.9% of the scheme's cash in each of 2022, 2023 and 2024. The scheme's total has a "
+    "named source, local government data (DS.12 and DS.14; CBS, ASA inventory 2021, section "
+    f"43, p. 121, {NL_ASA}). The inventory types DS.12 \"Administrative/Survey based on "
+    "administration\" (p. 41); CBS's description of its municipal finances statistics says "
+    "they are compiled from administrative data of all municipalities "
+    f"({NL_MUNICIPAL_FINANCES})."
+)
+NL_WUV_WUBO = (
+    "their survivors' and disability amounts keep nearly the same ratio in each year, and no "
+    "document states the division."
+)
+
+# (function, items, geo) -> the documented reason the series leave, by the rule in the
+# module docstring. chronicle#453 holds the review of all 72 series.
+LEFT_OUT: dict[tuple[str, tuple[str, ...], str], str] = {
+    ("ffa", ("CASH",), "BE"): (
+        "The dependent-children tax credit (scheme 81) is 2.92%, 2.60% and 2.90% of the "
+        "2022-2024 cells " + BE_TAX_CREDITS
+    ),
+    ("fex", ("CASH",), "BE"): (
+        "The low-income and work-bonus tax credits (scheme 81) are 18.6%, 23.3% and 21.6% of "
+        "the 2022-2024 cells " + BE_TAX_CREDITS
+    ),
+    ("ffa", ("CASH",), "ES"): (
+        ES_EMPLOYER_SURVEY
+        + "scheme 18 is 2.1%, 1.5% and 1.5% of the 2022-2024 cells. The 2024 report (section "
+        "2, p. 7) estimates childbirth pay in schemes 19, 23 and 25 from the labour cost "
+        "surveys too; it is 0.9% of each cell, with no amount recorded in scheme 25. Schemes "
+        "30 and 31 are 32.2%, 32.8% and 33.5%" + ES_CASH_CARRIED
+    ),
+    ("fol", ("CASH",), "ES"): (
+        ES_EMPLOYER_SURVEY
+        + "scheme 18 is 0.38%, 0.22% and 0.22% of the 2022-2024 cells. Schemes 30 and 31, "
+        "without scheme 31's care allowance, are 0.47%, 0.45% and 0.45%"
+        + ES_CASH_CARRIED
+        + " The care allowance (1132114), 0.86%, 0.98% and 0.98%, has a named source, "
+        "IMSERSO's report on dependency care (table 1.2, p. 6). Scheme 25 is 0.005%, 0.004% "
+        "and 0.004%, divided as in CASH_P_SRV_PEN of the survivors function (ground 2)."
+    ),
+    ("fsu", ("CASH",), "ES"): (
+        ES_EMPLOYER_SURVEY
+        + "scheme 18 is 0.093%, 0.055% and 0.055% of the 2022-2024 cells. Scheme 30 is 0.34%, "
+        "0.34% and 0.35%"
+        + ES_CASH_CARRIED
+        + " Scheme 25 is 0.003%, 0.003% and 0.002%, divided as in CASH_P_SRV_PEN (ground 2)."
+    ),
+    ("fdi", ("CASH",), "ES"): (
+        ES_EMPLOYER_SURVEY
+        + "scheme 18 is 0.13%, 0.08% and 0.08% of the 2022-2024 cells. Schemes 30 and 31, "
+        "without scheme 31's care allowance, are 1.34%, 1.33% and 1.44%"
+        + ES_CASH_CARRIED
+        + " The care allowance (1122113), 2.40%, 2.77% and 2.91%, has a named source, "
+        "IMSERSO's report on dependency care (table 1.2, p. 6)."
+    ),
+    ("fun", ("CASH",), "ES"): (
+        ES_EMPLOYER_SURVEY
+        + "scheme 18's partial unemployment top-ups are 0.22%, 0.18% and 0.15% of the "
+        "2022-2024 cells. Scheme 17's redundancy compensation is 21.7%, 21.7% and 23.4%. The "
+        f"2022 report (p. 18, {ES_QUALREP_2022}) cites the ministry's Statistics of dismissals "
+        "and their cost for that item (1161122); the review found no such statement for 2023 or "
+        "2024, where the documents name the survey and the redundancy data side by side and "
+        "none says which gives the amount, so for those years the survey may estimate it "
+        "(ground 1). Scheme 30 is 0.003%"
+        + ES_CASH_CARRIED
+    ),
+    ("ffa", ("CASH_P_FAM_ALL",), "ES"): (
+        "Scheme 30 is 58.2%, 59.3% and 60.5% of the 2022-2024 cells " + ES_CARRIED
+    ),
+    ("fol", ("CASH_P_OLD_PEN",), "ES"): (
+        "Schemes 30 and 31 are 0.13%, 0.12% and 0.12% of the 2022-2024 cells "
+        + ES_CARRIED
+        + " Scheme 25, divided as in CASH_P_SRV_PEN of the survivors function (ground 2), is "
+        "0.005%, 0.005% and 0.004%."
+    ),
+    ("fdi", ("CASH_P_DIS_PEN",), "ES"): (
+        "Schemes 30 and 31 are 0.43%, 0.40% and 0.45% of the 2022-2024 cells " + ES_CARRIED
+    ),
+    ("fex", ("CASH", "CASH_P_INC"), "ES"): (
+        "Schemes 30 and 31 are 44.9%, 38.3% and 37.2% of CASH, and scheme 31 42.6%, 36.6% and "
+        "35.7% of CASH_P_INC, for 2022-2024 "
+        + ES_CARRIED
+        + " Scheme 31's income support equals the regional minimum-income spending that the "
+        "Ministry of Social Rights publishes in 2011, 2012, 2013 and 2015 (2024 report, table "
+        f"9, p. 44, {ES_MINIMUM_INCOME}); in 2014 and from 2016 the two differ, and in "
+        "2022-2024 they are 1,740.4, 1,743.8 and 1,945.0 million euro in ESSPROS and 1,729.0, "
+        "1,649.5 and 1,572.4 in the report."
+    ),
+    ("fsu", ("CASH_P_SRV_PEN",), "ES"): (
+        "Scheme 25 is 0.003%, 0.003% and 0.002% of the 2022-2024 cells in Eurostat's data by "
+        f"scheme ({ES_SCHEMES}). There, its survivors' pensions divided by its old-age "
+        "pensions (0.1448, 0.1376 and 0.1319) round to the same four decimals as scheme 19's "
+        "non-means-tested survivors' pensions divided by its old-age and anticipated old-age "
+        "pensions, and we read the match as a key. No document states "
+        "that division (ground 2): the ESSPROS quality report for Spain, reference year 2024, "
+        "names the national accounts for scheme 25 (table 1.1, p. 3) and a source of the "
+        f"breakdown of pensions for scheme 23 only (table 1.2, p. 6, {ES_QUALREP}). Scheme "
+        "19's source is typed administrative data (table 1.1, p. 3); a reading that takes the "
+        "matching figures as naming the key's input keeps the series."
+    ),
+    ("ffa", ("CASH",), "FR"): (
+        fr_employer("E11-30.9", "4.8%, 4.9% and 4.9%")
+        + " Public employers' family supplement and increases, 9.1%, 9.1% and 9.0%, meet "
+        "ground 2, as in CASH_P_FAM_ALL."
+    ),
+    ("fol", ("CASH",), "FR"): fr_employer("E11-21.9", "0.79%, 0.80% and 0.77%"),
+    ("fun", ("CASH",), "FR"): fr_employer("E11-42.9", "15.3%, 15.7% and 15.4%"),
+    ("ffa", ("CASH_P_FAM_ALL",), "FR"): (
+        FR_PUBLIC_ALLOCATION
+        + "Their family supplement and family increases (lines E11-30.5.11 and E11-30.5.12) "
+        "are 13.2%, 12.9% and 12.8% of the 2022-2024 cells; the supplement's own line is "
+        "9.2%, 8.9% and 8.8%, and two sub-sectors (S13112, ODAC, and S13141, social security "
+        "bodies) have no amount on it. The ESSPROS qualitative benefit file for France, 2024 "
+        f"({FR_QUALBEN}), puts both in item 1151113, which it codes FAM_ALL."
+    ),
+    ("fdi", ("CASH",), "FR"): (
+        FR_PUBLIC_ALLOCATION
+        + "Their asbestos early retirement, care allowance and lump sums are about 1.08%, "
+        "1.06% and 1.07% of the 2022-2024 cells."
+    ),
+    ("fex", ("CASH",), "FR"): (
+        FR_PUBLIC_ALLOCATION
+        + "Their miscellaneous allowances are 0.23%, 0.26% and 0.41% of the 2022-2024 cells. "
+        "Non-profit institutions' cash (SCH066) comes from INSEE's national-accounts balances "
+        "(Annexe 2, p. 167), and no document names what its item was computed from. The two "
+        "together have upper bounds of 2.7%, 1.4% and 3.0%: the cash lump sums Eurostat "
+        "publishes for the function, less the end-of-year and exceptional aid (lines E11-60.1.03 and "
+        "E11-60.3), which the ESSPROS qualitative benefit file for France, 2024 "
+        f"({FR_QUALBEN}), codes to that type."
+    ),
+    ("fol", ("CASH", "CASH_P_OLD_PEN"), "IE"): (
+        "Scheme 27 (government employment) is 22.8%, 22.3% and 23.4% of CASH and 23.3%, 22.7% "
+        "and 23.9% of CASH_P_OLD_PEN for 2022-2024 " + IE_SCHEME_27
+    ),
+    ("fsu", ("CASH", "CASH_P_SRV_PEN"), "IE"): (
+        "Scheme 27 (government employment) is 50.6%, 31.3% and 32.5% of CASH and 59.4%, 60.0% "
+        "and 59.6% of CASH_P_SRV_PEN for 2022-2024 "
+        + IE_SCHEME_27
+        + " Scheme 24's survivors' benefits are 8.1%, 44.4% and 42.2% of CASH. The same "
+        'report types their source, a Pensions Authority collection, "Administrative data" '
+        "(table 1.1, p. 2); the pension-beneficiaries quality report, reference year 2024 "
+        f'(table 1.2, p. 3, {IE_PENSION_BENEFICIARIES}), calls their value "an estimate".'
+    ),
+    ("fsu", ("CASH",), "LT"): (
+        "Employers' social benefits (scheme 28) are 10.7%, 11.6% and 12.7% of the 2022-2024 "
+        "cells " + LT_EMPLOYER_SURVEY
+    ),
+    ("fdi", ("CASH",), "LT"): (
+        "Employers' social benefits (scheme 28) are 0.85%, 1.00% and 0.93% of the 2022-2024 "
+        "cells "
+        + LT_EMPLOYER_SURVEY
+        + " Scheme 6 is 0.19%, 0.88% and 0.69% of the cells; table 1.1 of the same reports "
+        'names for it the "Social services survey", a survey, beside three administrative '
+        "reports and does not say which gives its cash items; the 2023 report (p. 5) says "
+        "2022 survey data were used for 2023."
+    ),
+    ("fun", ("CASH",), "LT"): (
+        "Employers' social benefits (scheme 28) are 31.1%, 30.2% and 28.8% of the 2022-2024 "
+        "cells "
+        + LT_EMPLOYER_SURVEY
+        + " Scheme 20 is 3.1%, 0.1% and 2.3% of the cells; table 1.1 of the same reports "
+        'names for it the "Social services survey", a survey, beside administrative data, and '
+        "section 2 uses the survey to divide services. For its cash here, a training "
+        "allowance, the unemployment-recipients quality reports name the Employment Service, "
+        f'"Administrative data" (2022, p. 2, {LT_UNEMPLOYMENT_2022}; 2023, section 1.1, '
+        f"{LT_UNEMPLOYMENT_2023})."
+    ),
+    ("fol", ("CASH", "CASH_P_OLD_PEN"), "NL"): (
+        "Pension funds and insurers (schemes 1-5) are 44.5%, 45.4% and 44.8% of CASH, which "
+        "equals CASH_P_OLD_PEN (scheme 1 alone 6.9%, 6.9% and 6.4%; scheme 6, pension funds "
+        "outside supervision, another 0.4%, 0.6% and 0.6%), for 2022-2024 " + NL_PENSIONS
+    ),
+    ("fsu", ("CASH", "CASH_P_SRV_PEN"), "NL"): (
+        "Pension funds and insurers (schemes 1-5) are 93.5%, 93.6% and 93.5% of CASH and "
+        "94.3%, 94.4% and 94.3% of CASH_P_SRV_PEN (scheme 1 alone 16.5%, 16.3% and 15.4% of "
+        "CASH and 16.6%, 16.4% and 15.5% of CASH_P_SRV_PEN) for 2022-2024 "
+        + NL_PENSIONS
+        + " The war-victims schemes Wuv and Wubo (schemes 40 and 41) are 1.2%, 1.1% and 0.9% "
+        "of CASH and 1.2%, 1.1% and 1.0% of CASH_P_SRV_PEN; " + NL_WUV_WUBO
+    ),
+    ("fdi", ("CASH", "CASH_P_DIS_PEN"), "NL"): (
+        "Pension funds and insurers (schemes 1-5) are 3.5%, 3.6% and 3.2% of CASH and of "
+        "CASH_P_DIS_PEN (scheme 1 alone 0.43%, 0.39% and 0.35%) for 2022-2024 "
+        + NL_PENSIONS
+        + " The war-victims schemes Wuv and Wubo (schemes 40 and 41) are 0.4%, 0.3% and 0.3%; "
+        + NL_WUV_WUBO
+    ),
+    ("fun", ("CASH", "CASH_P_UNE_FULL"), "NL"): (
+        "Social assistance under the Participation Act (WWB, scheme 44) is 19.5%, 19.6% and "
+        "14.2% of CASH, which equals CASH_P_UNE_FULL, for 2022-2024 " + NL_WWB
+    ),
+    ("fex", ("CASH", "CASH_P_INC"), "NL"): (
+        "Social assistance under the Participation Act (WWB, scheme 44) is 40.2%, 34.9% and "
+        "40.2% of CASH and 42.1%, 36.7% and 42.9% of CASH_P_INC for 2022-2024 " + NL_WWB
+    ),
+}
+
+
+FR_SCH016 = (
+    "We read them as the direct schemes of large public firms (SCH016): the ESSPROS "
+    f"qualitative scheme file for France, 2024 ({FR_QUALSCH}), says SCH016 mainly provides "
+    "old-age and survivors' pensions, and DREES's methodology annex describes those firms' "
+    f"direct schemes (2025 edition, Annexe 2, p. 166, {FR_ANNEXE_2}). The two documents "
+    "differ on which firms' pensions the direct schemes hold, and DREES does not state the "
+    "attribution."
+)
+
+
+def lt_kept(periodic: str, item: str, feeders: str, more: str = "") -> str:
+    return (
+        f"in Eurostat's data by scheme ({LT_SCHEMES}), scheme 28's only item in this function "
+        f"is {item}, and in 2022-2024 {periodic} comes from {feeders}. Table 1.1 of the "
+        f"ESSPROS quality reports for Lithuania for 2022 ({LT_QUALREP_2022}), 2023 "
+        f"({LT_QUALREP_2023}) and 2024 ({LT_QUALREP}, issued in September 2026) types the "
+        f"sources of these schemes administrative data in each year.{more}"
+    )
+
+
+# (function, geo) -> why the periodic code stays although the CASH total leaves.
 KEPT_EVIDENCE: dict[tuple[str, str], str] = {
-    ("ffa", "ES"): es_kept(
-        "CASH_P_FAM_ALL",
-        "SCH018's maternity and paternity top-ups (1151111, CASH_PER MNTCHB) and other "
-        "family benefits (1151123, CASH_LUMP _O)",
-        "SCH021, SCH030 and SCH034",
+    ("ffa", "BE"): (
+        f"in Eurostat's data by scheme ({BE_SCHEMES}), scheme 81's item in this function "
+        "(1151123, CASH_LUMP _O) is a tax credit outside CASH_P_FAM_ALL, which comes from "
+        "schemes 20, 88, 89, 90 and 92."
     ),
-    ("fol", "ES"): es_kept(
-        "CASH_P_OLD_PEN", "SCH018's other old-age allowances (1131121, CASH_LUMP _O)"
+    ("fex", "BE"): (
+        f"in Eurostat's data by scheme ({BE_SCHEMES}), scheme 81's item in this function "
+        "(1182121, CASH_LUMP _O) is outside CASH_P_INC, which comes from scheme 55 only."
     ),
-    ("fsu", "ES"): es_kept(
-        "CASH_P_SRV_PEN",
-        "SCH018's other death and survival benefits (1141122, CASH_LUMP _O)",
-    ),
-    ("fdi", "ES"): es_kept(
-        "CASH_P_DIS_PEN",
-        "SCH018's other disability and accident allowances (1121123, CASH_LUMP _O)",
-    ),
-    ("fun", "ES"): es_kept(
-        "CASH_P_UNE_FULL",
-        "SCH018's partial unemployment top-ups (1161112, CASH_PER PRTUNE) and SCH017's "
-        "redundancy compensation (1161122, CASH_LUMP RED)",
-        "SCH012 and SCH034",
+    ("fun", "ES"): (
+        f"in Eurostat's data by scheme ({ES_SCHEMES}), the employer schemes' items in this "
+        "function are scheme 18's partial unemployment top-ups (1161112, CASH_PER PRTUNE) and "
+        "scheme 17's redundancy compensation (1161122, CASH_LUMP RED). CASH_P_UNE_FULL comes "
+        "from schemes 12 (99.5%, 99.6% and 99.85% of the 2022-2024 cells) and 34 only. The "
+        f"ESSPROS quality reports for Spain (table 1.1, p. 2: 2022, {ES_QUALREP_2022}; 2023, "
+        f"{ES_QUALREP_2023}; 2024, {ES_QUALREP}) type both schemes' budget settlements "
+        "administrative data."
     ),
     ("fol", "FR"): (
-        "CASH_P_OLD_PEN is kept: DREES's open data by regime (Comptes de la protection "
-        f"sociale, dataset 305, {FR_OPEN_DATA}) rebuild the 2022-2024 cells exactly from "
-        "direct-right pensions and the old-age minimum (lines E11-21.1 and E11-21.2), less "
-        "the small amounts ESSPROS books under survivors and care. The private employer "
-        "sector's other old-age benefits (line E11-21.9), which hold the SCH058 and SCH059 "
-        "lump sums, fall outside the cells. The sector's only amount inside them is its "
-        "normal pensions (line E11-21.1.11), 0.56%, 0.52% and 0.51% of the cells, "
-        + FR_SCH016
-        + "."
+        f"in {FR_BY_REGIME}, the lump sums of schemes SCH058 and SCH059 are on the private "
+        "employer sector's line E11-21.9, outside the cells, and the public employers' "
+        "extra-legal schemes SCH053-SCH057 have no old-age line. Lines E11-21.1 and E11-21.2 "
+        "exceed the 2022-2024 cells by 166.85, 170.81 and 175.27 million euro. By amount, "
+        "ESSPROS books under survivors line E11-21.2.06 (old-age minimum paid with a "
+        "survivor's pension: 164.16, 159.93 and 162.03) and another 1.29, 9.35 and 11.69; the "
+        "remaining 1.40, 1.53 and 1.55 we read as care. No DREES line isolates the last two. "
+        "The private employer sector's only amount inside the cells is its normal pensions "
+        "(line E11-21.1.11), 0.56%, 0.52% and 0.51%. " + FR_SCH016
     ),
     ("fdi", "FR"): (
-        "CASH_P_DIS_PEN is kept: the public employers' items in this function (SCH053-SCH057: "
-        "asbestos early retirement, care allowance and lump sums) are coded CASH_PER ERRC, "
-        "CASH_PER CARE and CASH_LUMP _O, not DIS_PEN, in the ESSPROS qualitative benefit "
-        f"file for France, 2024 ({FR_QUALBEN}); together they equal about 1.2% of the 2022 "
-        "cell. In "
-        f"DREES's open data (dataset 305, {FR_OPEN_DATA}), the private employer sector's "
+        "the ESSPROS qualitative benefit file for France, 2024 "
+        f"({FR_QUALBEN}), codes the public employers' items in this function (SCH053-SCH057: "
+        "asbestos early retirement, care allowance and lump sums) CASH_PER ERRC, CASH_PER CARE "
+        f"and CASH_LUMP _O, outside DIS_PEN. In {FR_BY_REGIME}, the private employer sector's "
         "amounts in the function are disability pensions, work-injury annuities and small "
-        "lump sums (lines E11-12.1.21, E11-13.2.11, E11-12.9 and E11-13.9), 0.46%, 0.45% "
-        "and 0.46% of the 2022-2024 cells, and they bound any SCH058 or SCH059 amount; DREES "
-        "assigns the pensions and annuities to the large public firms' direct schemes "
-        f"(SCH016; Annexe 2, p. 166, {FR_ANNEXE_2})."
-    ),
-    ("fex", "FR"): (
-        "CASH_P_INC is kept: the social exclusion function equals DREES's poverty and "
-        f"exclusion risk (line E11-6, dataset 305, {FR_OPEN_DATA}) to the cent in "
-        "2022-2024, and the private employer sector (SCH058, SCH059) has no amount in it. "
-        "The public employers' (SCH053-SCH057) and non-profit institutions' (SCH066) cash "
-        "items in this function are miscellaneous social-assistance allowances, coded "
-        "CASH_LUMP _O in the ESSPROS qualitative benefit file for France, 2024 "
-        f"({FR_QUALBEN}), so they are outside CASH_P_INC. DREES books them on line "
-        "E11-60.9 with State and municipal aid, so its open data cannot confirm that "
-        "coding; together they equal 5.5%, 5.9% and 6.1% of the 2022-2024 cells."
+        "lump sums (lines E11-12.1.21, E11-13.2.11, E11-12.9 and E11-13.9), 0.46%, 0.45% and "
+        "0.46% of the 2022-2024 cells; the same file lists no disability item for SCH058 or "
+        "SCH059. " + FR_SCH016
     ),
     ("fun", "FR"): (
-        "CASH_P_UNE_FULL is kept: the 2022-2024 cells equal the sum of DREES's ARE, ASR, "
-        "ASS and ASP lines and insurers' unemployment benefits (lines E11-42.1.01, .02, "
-        f".05, .09 and .08, dataset 305, {FR_OPEN_DATA}) within 0.22 million euro. The "
-        "private employer sector's only unemployment line (E11-42.9), which holds the "
-        "SCH058 and SCH059 benefits, falls outside the cells."
+        "the 2022-2024 cells equal the sum of DREES's ARE, ASR, ASS and ASP lines and "
+        "insurers' unemployment benefits (lines E11-42.1.01, .02, .05, .09 and .08) within "
+        f"0.22, 0.10 and 0.06 million euro in {FR_BY_REGIME}. The private employer sector's "
+        "only unemployment line (E11-42.9), which holds the SCH058 and SCH059 benefits, is "
+        "outside the cells."
+    ),
+    ("fex", "FR"): (
+        "the 2022-2024 cells equal, to rounding, lines E11-60.1.01, E11-60.1.02, E11-60.2.01 "
+        f"and E11-60.6.01 in {FR_BY_REGIME} plus the asylum seekers' allowance (489, 428 and "
+        f"367 million euro; DREES, Comptes de la protection sociale 2025, table 4, p. 203, "
+        f"{FR_CPS}). The public employers' (SCH053-SCH057) and non-profit institutions' "
+        "(SCH066) items are coded CASH_LUMP _O in the ESSPROS qualitative benefit file for "
+        f"France, 2024 ({FR_QUALBEN}), and sit on line E11-60.9; the only part of that line "
+        "inside the cells is the asylum seekers' allowance. The private employer sector "
+        "(SCH058, SCH059) has no amount in the function."
     ),
     ("fsu", "LT"): lt_kept(
         "CASH_P_SRV_PEN",
         "funeral grants (1141121, CASH_LUMP DTH)",
         "schemes 10, 11, 12 and 13",
+        " Scheme 10 is 94.4%, 96.0% and 95.5% of the cells. Section 2 of the reports (2022, p. "
+        '8; 2023, p. 8; 2024, p. 6) lists its survivors\' pensions (1141111, "optional data") '
+        "among the codes of an estimated breakdown and describes a division of disability and "
+        "old-age pensions only. The pension-beneficiaries quality report for 2024 (p. 8, "
+        f"{LT_PENSION_BENEFICIARIES}) records all of scheme 10's survivors' pension "
+        "beneficiaries in the survivors function, so we read the survivors' pensions as "
+        "undivided between functions.",
     ),
     ("fdi", "LT"): lt_kept(
         "CASH_P_DIS_PEN",
@@ -389,113 +794,383 @@ KEPT_EVIDENCE: dict[tuple[str, str], str] = {
         "schemes 10, 11 and 13, plus scheme 26 from 2023",
     ),
     ("fun", "LT"): lt_kept(
-        "CASH_P_UNE_FULL", "severance pay (1161122, CASH_LUMP RED)", "scheme 5 only"
+        "CASH_P_UNE_FULL",
+        "severance pay (1161122, CASH_LUMP RED)",
+        "scheme 5 only",
+        " The 2024 cell, 468.1 million euro, has one decimal; the reports give no reason.",
     ),
 }
 
-IE_GOVERNMENT_EMPLOYMENT = (
-    "The CSO derives scheme 27 (government employment) from GFS estimates of general "
-    "government compensation of employees, with Revenue PMOD payroll data (ESSPROS "
-    f"quality report for Ireland, reference year 2024, table 1.1 and section 3, {IE_QUALREP}), "
-    "and does not publish the method."
+BE_PENSION_KEYS = (
+    "The ESSPROS quality report for Belgium, reference year 2024 (section 2, pp. 15-19, "
+    f"{BE_QUALREP}; the 2022 and 2023 reports carry the same entries for schemes 6, 49 and "
+    f"84, {BE_QUALREP_2022} and {BE_QUALREP_2023}), states how payments that arrive undivided "
+    "are divided between old age and survivors: in scheme 6 by the \"distribution of the "
+    "retirement pensions and the survivor pensions\", in scheme 84 in the same way as the "
+    "pensions the Federal Pension Service pays, and for scheme 49's \"payments of incomes\" "
+    "(items 1131111 and 1141111), which we read as annuities, in proportion to life and death "
+    'benefits. Table 1.1 (p. 4) names two sources for scheme 49, FSMA, "Administrative data", '
+    "and the National Bank of Belgium's supervision of insurers (\"Domaine de contrôle\"), "
+    '"Statistical data"; the report does not say which gives the life and death benefits. The '
+    "amounts divided are unpublished, so the shares are upper bounds. With only partial data "
+    "for 2023, scheme 82's amount is estimated from the five preceding years without 2020 (p. "
+    "18). "
 )
-NL_PENSION_FUNDS = (
-    "The quality reports for the Netherlands, reference years 2022-2024 (table 1.1; 2024: "
-    f"{NL_QUALREP}), name the national accounts and De Nederlandsche Bank's statistics as "
-    "the source for these schemes, with ABP's annual report for ABP, and type none of them "
-    "a survey. In the national accounts the paying funds and insurers report their own "
-    "gross benefits to DNB (CBS, ASA inventory 2021, section 41, printed p. 118, "
-    f"{NL_ASA}). DNB grosses up the institutions outside its statistical return, and CBS "
-    "splits the pension total across old age, survivors and disability; neither method "
-    "nor its size is published. Any grossed-up amount sits in the funds and insurers "
-    "other than ABP"
+BE_SCHEME_39 = (
+    "Section 2 of the reports for 2022, 2023 and 2024 (pp. 15-16; 2022, "
+    f"{BE_QUALREP_2022}; 2023, {BE_QUALREP_2023}) carries one entry for scheme 39: as \"some "
+    "data is no longer available for 2018\", an estimate on the trend of previous years "
+    "distributes war victims' benefits, 2017 was estimated on the last years' results, and "
+    "civilian victims' benefits are half disability and half survivors, with no year given. "
+    "The half is a stated division. The scheme's sources are named (Federal Pension Service, "
+    "administrative data, and the war-pensions budget, budget data; 2024 report, table 1.1, "
+    "p. 3); table 1.2 (p. 12) lists three Federal Pension Service accounts and that budget for "
+    "the disability and survivors functions, without naming items. The report dates the gap: "
+    "table 1.1 (part 2, pp. 7 and 9), under problems that \"lead to estimation of data\", "
+    "records \"Partial information received for 2017 and 2018\" for the war pensions and "
+    "nothing for later years. The inputs to the 2018 trend are unpublished, and the reports do "
+    "not say whether it still divides the 2022-2024 amounts. In Eurostat's data the survivors' "
+    "share of the scheme's pensions falls every year, from 38.4% in 2018 to 28.3% in 2024, "
+    "which fits reported amounts and a continued trend alike. "
 )
-NL_WWB = (
-    "social assistance under the Participation Act (WWB, scheme 44), whose total the "
-    "national accounts take from municipal accounts (CBS, ASA inventory 2021, section 43, "
-    f"printed p. 121, {NL_ASA}), is split between unemployment and social exclusion by a "
-    "CBS key that is not published; the unemployment part is about 15.9% of WWB cash in "
-    f"each year (Eurostat data by scheme for the Netherlands, {NL_SCHEMES})"
+BE_SCHEME_39_READINGS = (
+    "The named accounts, the gap dated to 2017 and 2018 and the stated half keep these series: "
+    "neither a document nor the figures show that the trend divides the 2022-2024 amounts. If "
+    "it does, ground 2 leaves them out, because no document names what it was computed from."
 )
-BE_SCH049 = (
-    "second-pillar annuities (scheme 49, from FSMA and National Bank of Belgium returns) "
-    "are split between old age and survivors in proportion to life and death benefits "
-    f"(ESSPROS quality report for Belgium, reference year 2024, section 2, {BE_QUALREP}); "
-    f"in Eurostat's data by scheme for Belgium ({BE_SCHEMES})"
+BE_SCHEME_85 = (
+    " Table 1.1 (p. 6) names two sources for scheme 85 (Flemish social protection): the "
+    "agency's annual report, \"Administrative data\", and Statbel's population figures and "
+    'labour force survey, "Statistics data". Table 1.2 (p. 14) and section 2 (p. 19) tie the '
+    "second to receipts only (2121005, 2122005 and 2123005). The documents that name the items "
+    "keep the series; a strict reading takes the scheme's label and leaves CASH out. Scheme 85 "
+    "is "
 )
-# (function, geo) -> a kept series whose documentation leaves a gap, with its share.
-OPEN_POINTS: dict[tuple[str, str], str] = {
-    ("fol", "BE"): (
-        "CASH and CASH_P_OLD_PEN are kept with an open point: "
-        + BE_SCH049
-        + ", scheme 49's old-age annuities are 3.23%, 3.44% and 3.11% of CASH_P_OLD_PEN and "
-        "2.84%, 3.03% and 2.71% of CASH in 2022-2024."
+BE_MISSING_2023 = (
+    " The federal ministry's brochure on the 2023 data (p. 8, "
+    f"{BE_ESSPROS_2023}) says data for a number of schemes \"were not provided to us\" for "
+    "2023, that no estimates were made for them, and that they are a very small part of the "
+    "total; it names no scheme."
+)
+FR_TABLE_1_2 = (
+    "For schemes 10, 19, 27, 28 and 52 the national accounts give the sum of benefits and "
+    "social security accounts divide it by item and by scheme (ESSPROS quality report for "
+    f"France, reference year 2024, table 1.2, p. 4, {FR_QUALREP}); the method and the "
+    "amounts are unpublished. We read the schemes as part of DREES's two groups \"Autres "
+    'régimes spéciaux" and "Autres régimes non salariés" in dataset 305, which are at most '
+)
+FR_INSURERS = (
+    "compiled from returns to the regulator ACPR (DREES methodology annex, 2025 edition, "
+    f"Annexe 2, pp. 165-166, {FR_ANNEXE_2}); the ESSPROS quality report for France, 2024 "
+    f"(table 1.1, pp. 2-3, {FR_QUALREP}), lists the ACPR data, \"Data filled by insurers, "
+    'mainly for control purpose", for schemes 60 to 62, and the qualitative scheme file for '
+    f"2024 ({FR_QUALSCH}) lists insurers' collective contracts as schemes 99 to 102. The "
+    "provisional 2024 account still holds estimates for insurers and pension funds (Comptes "
+    f"de la protection sociale 2025, Annexe 3, p. 168, {FR_CPS})."
+)
+IE_PAYMENTS_FILE = (
+    f"in Eurostat's data by scheme ({IE_SCHEMES}). The CSO divides them between functions by "
+    "each recipient's primary payment, from a payments file (ESSPROS quality report for "
+    f"Ireland, reference year 2024, {IE_QUALREP}, section 3, pp. 8-10, which moves them from "
+    "benefits in kind to cash and revises 2019 to 2024; table 1.2, p. 4, describes the "
+    "division of the items in kind); the method is not published in more detail."
+)
+LT_SCHEME_10 = (
+    f"in Eurostat's data by scheme ({LT_SCHEMES}). The ESSPROS quality reports for Lithuania "
+    f"(section 2; 2022, p. 8, {LT_QUALREP_2022}; 2023, p. 8, {LT_QUALREP_2023}; 2024, p. 6, "
+    f"{LT_QUALREP}) say the scheme's disability and old-age pensions are divided with data on "
+    "beneficiaries under and of retirement age, which the pension-beneficiaries quality report "
+    f"for 2024 (p. 2, {LT_PENSION_BENEFICIARIES}) takes from the State Social Insurance Fund "
+    'Board, "Administrative data"; the amount divided is unpublished, so the share is an upper '
+    "bound."
+)
+LT_SCHEME_11 = (
+    f"the pension-beneficiaries quality report for 2024 (p. 8, {LT_PENSION_BENEFICIARIES}) records "
+    "beneficiaries of schemes 10, 11 and 13 by age in the disability or old-age function, and "
+    "no document says whether the ministry's data on amounts are divided so."
+)
+LT_SCHEME_2 = (
+    "Scheme 2 falls from 111.06 million euro in 2023 to 60.97 in 2024 in Eurostat's data by "
+    f"scheme ({LT_SCHEMES}). The ESSPROS quality report for Lithuania, reference year 2024 "
+    f"({LT_QUALREP}), describes no method change (section 3bis) and no revision (section 3). "
+    'Table 1.1 (part 2, p. 4) marks the sources of schemes 2 and 7 "No estimation of data".'
+)
+
+# (function, items, geo) -> a gap in the documents on kept series, with its share.
+OPEN_POINTS: dict[tuple[str, tuple[str, ...], str], str] = {
+    ("fol", ("CASH", "CASH_P_OLD_PEN"), "BE"): (
+        f"in Eurostat's data by scheme ({BE_SCHEMES}), scheme 6 is 49.8%, 50.4% and 49.5% of "
+        "CASH and 53.7%, 54.3% and 53.7% of CASH_P_OLD_PEN in 2022-2024, scheme 84 29.6%, "
+        "28.7% and 29.4% of CASH and 33.5%, 32.6% and 33.6% of CASH_P_OLD_PEN, and scheme 49's "
+        "annuities 2.84%, 3.03% and 2.71% of CASH and 3.23%, 3.44% and 3.11% of "
+        "CASH_P_OLD_PEN. "
+        + BE_PENSION_KEYS
+        + "That scheme is 0.003-0.004% of CASH and 0.004-0.005% of CASH_P_OLD_PEN. Scheme 49, "
+        "lump sums included, is 10.9%, 11.0% and 11.3% of CASH. Scheme 83, whose unallocated "
+        "spending is spread in proportion to its benefits (pp. 18-19), is 0.2% of CASH. Table "
+        "1.1 (pp. 3-4) names the paying bodies of schemes 29, 30, 45 and 51 and leaves their "
+        "type blank; they are 0.49%, 0.47% and 0.43% of CASH and 0.56%, 0.53% and 0.49% of "
+        "CASH_P_OLD_PEN."
+        + BE_SCHEME_85
+        + "1.10%, 1.15% and 1.11% of CASH."
+        + BE_MISSING_2023
     ),
-    ("fsu", "BE"): (
-        "CASH and CASH_P_SRV_PEN are kept with an open point: "
-        + BE_SCH049
-        + ", scheme 49's survivors' annuities are 0.91%, 1.32% and 0.92% of CASH_P_SRV_PEN "
-        "and 0.86%, 1.23% and 0.87% of CASH in 2022-2024."
+    ("fsu", ("CASH", "CASH_P_SRV_PEN"), "BE"): (
+        f"in Eurostat's data by scheme ({BE_SCHEMES}), scheme 6 is 62.7%, 62.6% and 62.4% of "
+        "CASH and 62.9%, 63.1% and 62.6% of CASH_P_SRV_PEN in 2022-2024, scheme 84 20.6%, "
+        "19.8% and 20.9% of CASH and 21.9%, 21.2% and 22.2% of CASH_P_SRV_PEN, and scheme 49's "
+        "annuities 0.86%, 1.23% and 0.87% of CASH and 0.91%, 1.32% and 0.92% of "
+        "CASH_P_SRV_PEN. "
+        + BE_PENSION_KEYS
+        + "That scheme is 0.008-0.009% of CASH and of CASH_P_SRV_PEN. Scheme 49, lump sums "
+        "included, is 3.1%, 3.9% and 3.1% of CASH. Table 1.1 (pp. 3-4) names the paying bodies "
+        "of schemes 29, 30, 33, 34, 44, 45, 46 and 51 and leaves their type blank; they are "
+        "1.00%, 0.98% and 0.94% of CASH and 1.03%, 1.00% and 0.96% of CASH_P_SRV_PEN. Scheme "
+        "39 is 0.31%, 0.27% and 0.25% of CASH and 0.32%, 0.28% and 0.26% of CASH_P_SRV_PEN. "
+        + BE_SCHEME_39
+        + BE_SCHEME_39_READINGS
+        + BE_MISSING_2023
     ),
-    ("fsu", "FR"): (
-        "CASH and CASH_P_SRV_PEN are kept with an open point: the private extra-legal "
-        "schemes SCH058 and SCH059 have no survivors item, and in DREES's open data by "
-        f"regime (dataset 305, {FR_OPEN_DATA}) the private employer sector's survivors "
-        "amounts are reversion pensions and small lump sums (lines E11-22.1.11 and "
-        "E11-22.9), "
+    ("fdi", ("CASH", "CASH_P_DIS_PEN"), "BE"): (
+        f"in Eurostat's data by scheme ({BE_SCHEMES}), schemes 1 and 3 are 67.1% and 4.1%, "
+        "67.3% and 4.2%, and 67.7% and 4.2% of CASH in 2022-2024 (69.3% and 4.2%, 69.2% and "
+        "4.3%, and 69.5% and 4.3% of CASH_P_DIS_PEN). The ESSPROS quality report for Belgium, "
+        f"reference year 2024 (table 1.1, part 2, p. 7, {BE_QUALREP}), marks their economic "
+        'accounts "Temporary estimation"; the federal note on those accounts (December 2024, '
+        f"pp. 1-3, {BE_ECONOMIC_ACCOUNTS}) says they start from budget figures the social "
+        "security institutions supply, with realisations known to 2022 and 2023 provisional; "
+        "that edition stops at 2023. Table 1.1 (p. 2) also names the federal Vade Mecum, "
+        '"Statistics data", for schemes 1, 3 and 53, and table 1.2 (p. 11) lists it beside the '
+        "economic accounts for disability. Scheme 53 (allowances for disabled people) is "
+        "20.7%, 21.1% and 21.0% of CASH and 21.3%, 21.7% and 21.6% of CASH_P_DIS_PEN; for 2022 "
+        "and 2023 its cells match, to 0.01 million euro, table 3.2 of the Vade Mecum 2025 (p. "
+        f"156, {BE_VADE_MECUM}) less the allowance for older people, and that table's source is "
+        "the federal social security ministry. Scheme 39 is 0.49%, 0.45% and 0.41% of CASH and "
+        "0.48%, 0.44% and 0.41% of CASH_P_DIS_PEN. "
+        + BE_SCHEME_39
+        + BE_SCHEME_39_READINGS
+        + " Scheme 82's 2023 estimate from the five preceding years (p. 18) is about 0.01% of "
+        "each series. Scheme 83's unallocated spending, spread in proportion to its benefits "
+        "(pp. 18-19), is inside its 1.52%, 1.50% and 1.42% of CASH, and scheme 87's item keyed "
+        "by type of help (p. 19) is 0.002% or less of CASH. Table 1.1 (pp. 3-4) names the "
+        "paying bodies of schemes 29, 34 and 44 and leaves their type blank; they are 0.10%, "
+        "0.13% and 0.11% of CASH and of CASH_P_DIS_PEN."
+        + BE_SCHEME_85
+        + "1.16%, 0.86% and 0.78% of CASH."
+        + BE_MISSING_2023
+    ),
+    ("fun", ("CASH", "CASH_P_UNE_FULL"), "BE"): (
+        "schemes 10 and 38 are all of CASH_P_UNE_FULL, and scheme 10 is 86.4%, 86.6% and 84.7% "
+        f"of CASH, in 2022-2024 in Eurostat's data by scheme ({BE_SCHEMES}). The ESSPROS "
+        f"quality report for Belgium, reference year 2024 ({BE_QUALREP}), names two sources for "
+        "scheme 10, the economic accounts and the National Employment Office, both "
+        '"Administrative data" (table 1.1, p. 2), and the economic accounts and the federal '
+        "Vade Mecum for scheme 38, 0.007% of CASH_P_UNE_FULL (table 1.2, p. 12). It marks the "
+        'economic accounts "Temporary estimation" (table 1.1, part 2, p. 7); the federal note '
+        f"on those accounts (December 2024, pp. 1-3, {BE_ECONOMIC_ACCOUNTS}) says they start "
+        "from budget figures the social security institutions supply, with realisations known "
+        "to 2022 and 2023 provisional; that edition stops at 2023. In CASH, scheme 13 is 1.6%, "
+        "2.9% and 2.1% of the 2022-2024 cells. The quality report sets the expenditure of its "
+        "item 1161114 equal to receipts (section 2, p. 15, and section 3bis, as a 2024 change "
+        "of method) and does not describe the earlier method; the 2022 and 2023 reports "
+        f"({BE_QUALREP_2022} and {BE_QUALREP_2023}) list no estimate for the scheme."
+        + BE_MISSING_2023
+    ),
+    ("ffa", ("CASH_P_FAM_ALL",), "BE"): (
+        "schemes 19 and 20 are 0.15% of each 2022-2024 cell in Eurostat's data by scheme "
+        f"({BE_SCHEMES}; all of it scheme 20). The ESSPROS quality report for Belgium, "
+        f"reference year 2024 ({BE_QUALREP}), says one of their six sources, for the "
+        "Brussels-Capital Region, is missing and that no estimate was made for it (section 2, "
+        "p. 15; table 1.1, part 2, p. 8); the 2022 and 2023 reports carry the same entry "
+        f"({BE_QUALREP_2022} and {BE_QUALREP_2023}). A missing administrative reporter keeps "
+        "the series; a strict reading counts the scheme as a collection that covers only some "
+        "units by design and leaves it out. Schemes 88, 89 and 90 rest on accounting data and "
+        "scheme 92, 12.2%, 12.3% and 12.0%, on budget data (table 1.1, pp. 6-7)."
+        + BE_MISSING_2023
+    ),
+    ("fex", ("CASH_P_INC",), "BE"): (
+        "all of the 2022-2024 cells (100%) are scheme 55. The ESSPROS quality report for "
+        "Belgium, reference year 2024 (table 1.1, p. 4, and table 1.2, p. 13, "
+        f"{BE_QUALREP}), names three sources for it: the National Bank of Belgium's Belgostat, "
+        '"Statistical data"; the social security budget exposé, "Budget data"; and '
+        'CAAMI-MediPrima, "Administrative data". It does not say which gives this item. By our '
+        "comparison, the cells match, to 0.01 million euro, the federal budget's reimbursement "
+        "lines, integration "
+        "income plus the subsidies under the law of 2 April 1965: 2022 as provisional "
+        f"realisations (DOC 55 3271/001, p. 190, table VI.1, {BE_BUDGET_2022}), 2023 as the "
+        "adjusted 2023 estimate of the exposé for the 2024 budget, November 2023 version (p. "
+        '67, table VI.1, column "Adaptation / Aanpassing", 1,701.1 million euro; its '
+        f'"Contrôle budgétaire" column is 1,695.2; {BE_BUDGET_2023}), and 2024 as provisional '
+        f"realisations (DOC 56 0852/001, p. 240, table VI.1, {BE_BUDGET_2024}). The last "
+        "document's table of federal transfers to local authorities (p. 169, table 5) gives "
+        "1,543.5 and 489.8 for 2023, 2,033.3 together. The lines are the federal subsidy that "
+        "reimburses part of the municipal centres' spending (p. 237), not that spending, and "
+        "the integration-income line excludes aid to Ukrainians (table VI.1, note 1)."
+        + BE_MISSING_2023
+    ),
+    ("fol", ("CASH_P_OLD_PEN",), "FR"): (
+        "the pensions that insurers and supplementary-pension bodies pay (line E11-21.1.32 in "
+        f"{FR_BY_REGIME}) are 1.56%, 1.51% and 1.30% of the 2022-2024 cells, "
+        + FR_INSURERS
+        + " The civil servants' additional scheme (RAFP, line E11-21.1.31), which DREES "
+        "classes with the pension funds (Annexe 2, p. 165), is 0.13%, 0.13% and 0.12%, with "
+        "the same amount, 428.70 million euro, in 2023 and 2024. DREES's dataset 4161 "
+        f"({FR_INSURER_DATA}) names ACPR returns, its supplementary-pension survey (enquête "
+        "Retraite supplémentaire), France Assureurs data and its own calculations as sources, "
+        "and lists the Comptes de la protection sociale 2025 among its publications. For "
+        "insurance companies, provident institutions and supplementary occupational pension "
+        "bodies in turn, its collective retirement amounts equal, to the 10 million euro it "
+        "publishes, DREES's lines for pensions (E11-21.1.32), departure indemnities (E11-21.3) "
+        "and early retirement (E11-42.2.99) together; the last two are outside the cells. It "
+        "does not say which source fills which risk, and the review found no document that "
+        "ties the survey to the ESSPROS item. The annex names the insurers' accounts and "
+        "dataset 4161 is a related dataset, so the annex decides and keeps the series; a "
+        "strict reading takes the dataset's label and leaves it out. "
+        + FR_TABLE_1_2
+        + "10.3%, 10.3% and 10.4%."
+    ),
+    ("fsu", ("CASH", "CASH_P_SRV_PEN"), "FR"): (
+        "schemes SCH058 and SCH059 have no survivors item in the ESSPROS qualitative benefit "
+        f"file for France, 2024 ({FR_QUALBEN}). In {FR_BY_REGIME}, the private employer "
+        "sector's survivors' amounts (reversion pensions and small lump sums, lines "
+        "E11-22.1.11 and E11-22.9) are 0.58%, 0.55% and 0.54% of CASH and 0.59%, 0.55% and "
+        "0.55% of CASH_P_SRV_PEN in 2022-2024. "
         + FR_SCH016
-        + ". No public table splits the sector by scheme; its amounts bound any SCH058 or "
-        "SCH059 amount at 0.58%, 0.55% and 0.54% of CASH and 0.59%, 0.55% and 0.55% of "
-        "CASH_P_SRV_PEN in 2022-2024."
+        + " The public employers' schemes SCH053-SCH057 and SCH066 have no survivors item "
+        "either. Insurers (line E11-22.1.16) are 1.67%, 1.61% and 1.44% of CASH and 1.68%, "
+        "1.62% and 1.45% of CASH_P_SRV_PEN, "
+        + FR_INSURERS
+        + " "
+        + FR_TABLE_1_2
+        + "9.6%, 9.5% and 9.5% of CASH and 9.6%, 9.4% and 9.4% of CASH_P_SRV_PEN. Another "
+        "0.1% of CASH_P_SRV_PEN is a part of line E11-22.9 that no document identifies; the "
+        "bound counts it."
     ),
-    ("fol", "IE"): (
-        "CASH and CASH_P_OLD_PEN are kept with an open point: scheme 27 is 22-24% of each "
-        "in 2022-2024. " + IE_GOVERNMENT_EMPLOYMENT
+    ("fdi", ("CASH_P_DIS_PEN",), "FR"): (
+        "insurers (line E11-12.1.22) are 7.85%, 8.12% and 7.37% of the 2022-2024 cells in "
+        f"{FR_BY_REGIME}, "
+        + FR_INSURERS
+        + " DREES's page on these insurers' data, which include a return by guarantee "
+        "(FR.14.02), says the data also feed the health accounts and the social protection "
+        f"accounts ({FR_INSURER_RETURNS}); the method is unpublished. "
+        + FR_TABLE_1_2
+        + "4.5%, 4.3% and 4.2%. DREES's pension, allowance and annuity lines (E11-12.1, "
+        "E11-12.2.11, E11-12.2.13, E11-13.2.11, E11-13.2.12 and E11-13.2.19) exceed the cells "
+        "by 0.33%, 0.28% and 0.36%; the review found no document that says which lines ESSPROS "
+        "books elsewhere."
     ),
-    ("fsu", "IE"): (
-        "CASH and CASH_P_SRV_PEN are kept with an open point: scheme 27 is 31-51% of CASH "
-        "and about 60% of CASH_P_SRV_PEN in 2022-2024. " + IE_GOVERNMENT_EMPLOYMENT
+    ("fun", ("CASH_P_UNE_FULL",), "FR"): (
+        "insurers' unemployment benefits (line E11-42.1.08 in "
+        f"{FR_BY_REGIME}) are 0.16%, 0.16% and 0.14% of the 2022-2024 cells, " + FR_INSURERS
     ),
-    ("ffa", "IE"): (
-        "CASH and CASH_P_FAM_ALL are kept with an open point: scheme 27 is 2.7-4.7% of "
-        "CASH in 2022-2024, and its maternity, paternity and adoptive leave top-up for "
-        "public servants is 3.4-5.9% of CASH_P_FAM_ALL. " + IE_GOVERNMENT_EMPLOYMENT
+    ("fex", ("CASH_P_INC",), "FR"): (
+        f"local government's RSA (line E11-60.1.02 in {FR_BY_REGIME}) is 40.9%, 40.4% and "
+        "40.6% of the 2022-2024 cells (the departments' scheme 40.0%, 39.5% and 39.7%, the "
+        "regions' 1.0%, 0.9% and 0.9%). The ESSPROS quality report for France, reference year "
+        f"2024 (table 1.1, p. 2, {FR_QUALREP}), types DREES's annual survey on the "
+        'departments\' social spending "Survey of administrative jurisdictions", for "Local '
+        'administration schemes (departments)", and lists DGFiP\'s accounts, administrative '
+        "data, for public administration schemes. DREES's methodology annex (2025 edition, "
+        f"Annexe 2, p. 165, {FR_ANNEXE_2}) names the RSA among the benefits of the "
+        "intervention schemes and says the DGFiP supplies those schemes' accounts from "
+        "accounting data, which INSEE reworks; Annexe 1 (Comptes de la protection sociale "
+        f"2025, p. 152, note 5, {FR_CPS}) lists as DREES's own data those on child welfare and "
+        "two disability benefits (ASE, ACTP and PCH), not RSA. We read the two annexes as the "
+        "document that names the benefit, which decides and keeps the series; a strict reading "
+        "takes the quality report's label on the scheme and leaves it out. The provisional "
+        "2024 account still holds estimates for local authorities (Annexe 3, p. 168, same "
+        "book)."
     ),
-    ("fol", "NL"): (
-        "CASH and CASH_P_OLD_PEN, which are equal, are kept with an open point: pension "
-        "funds and life insurers (schemes 1-7) pay 44.9%, 46.0% and 45.4% of them in "
-        "2022-2024 (Eurostat data by scheme for the Netherlands, "
-        f"{NL_SCHEMES}). "
-        + NL_PENSION_FUNDS
-        + ", at most 30.9%, 31.3% and 30.7%."
+    ("ffa", ("CASH", "CASH_P_FAM_ALL"), "IE"): (
+        "scheme 27's maternity, paternity and adoptive leave pay for public servants is "
+        "3.77%, 4.67% and 2.66% of CASH and 4.85%, 5.92% and 3.37% of CASH_P_FAM_ALL in "
+        f"2022-2024 in Eurostat's data by scheme ({IE_SCHEMES}). The ESSPROS quality report "
+        f"for Ireland, reference year 2024 ({IE_QUALREP}), names its source, \"GFS data, "
+        'Revenue administrative data on employment" (table 1.2, p. 4; table 1.1, pp. 2-3), '
+        f"and no method; the CSO background notes ({IE_BACKGROUND_NOTES}) call it "
+        '"estimates" from national accounts and government finance statistics; its ratio to '
+        "the scheme's sick pay moves every year. The CSO's EDP inventory (October 2018, section "
+        f"3.2.2.2, p. 34, {IE_EDP_INVENTORY}) uses Department of Finance surveys of some public "
+        "bodies for first estimates, compensation of employees among them, until annual "
+        "accounts are available; no document ties them to scheme 27. A strict reading counts "
+        "them and leaves both series out. In CASH, fuel allowances (1152114) divided between "
+        "functions by each recipient's primary payment, from a payments file (section 3, pp. "
+        "8-10), are at most 1.79%, 1.45% and 1.45%. Table 1.2 (p. 4) also lists scheme 28's "
+        "item 1151123, 0.55%, 0.57% and 0.59%, among the free schemes divided that way; the "
+        f"ESSPROS qualitative benefit file for Ireland, 2024 ({IE_QUALBEN}), names it the "
+        "guardian's payment and the widowed parent grant, and the document that names the "
+        "benefit decides. Scheme 29's foster care allowances, 2.75%, 2.49% and 2.68%, come "
+        "from the annual financial statements of the Child and Family Agency and the "
+        "Department of Public Expenditure and Reform's reported expenditure (CSO background "
+        "notes; the quality report's table 1.1 lists no source for scheme 29), and scheme 26's "
+        "maternity cash grant, the same amount in every year 2015-2024, is 0.002%."
     ),
-    ("fsu", "NL"): (
-        "CASH and CASH_P_SRV_PEN are kept with an open point: pension funds and life "
-        "insurers (schemes 1-7) pay 93.5%, 93.6% and 93.5% of CASH and 94.3%, 94.4% and "
-        "94.3% of CASH_P_SRV_PEN in 2022-2024 (Eurostat data by scheme for the "
-        f"Netherlands, {NL_SCHEMES}). "
-        + NL_PENSION_FUNDS
-        + ", at most 66.9%, 65.8% and 65.1% of CASH."
+    ("fdi", ("CASH",), "IE"): (
+        "gas and electricity and fuel allowances are 1.23%, 1.21% and 1.15% of the 2022-2024 "
+        "cells "
+        + IE_PAYMENTS_FILE
+        + " Scheme 26, from System of Health Accounts data typed administrative and national "
+        "accounts (table 1.1, p. 2; section 3, p. 9), is 0.56%, 0.49% and 0.46%; its Mobility "
+        "Allowance, 0.22%, 0.19% and 0.16%, falls by 10% each year, and the report describes "
+        "no method for it."
     ),
-    ("fdi", "NL"): (
-        "CASH and CASH_P_DIS_PEN are kept with an open point: pension funds and life "
-        "insurers (schemes 1-7) pay 3.5%, 3.6% and 3.2% of each in 2022-2024 (Eurostat "
-        f"data by scheme for the Netherlands, {NL_SCHEMES}). "
-        + NL_PENSION_FUNDS
-        + ", at most 2.0%, 2.1% and 1.6%."
+    ("fun", ("CASH",), "IE"): (
+        "fuel allowances are 1.65%, 1.57% and 1.79% of the 2022-2024 cells " + IE_PAYMENTS_FILE
     ),
-    ("fun", "NL"): (
-        "CASH and CASH_P_UNE_FULL, which are equal, are kept with an open point: "
-        + NL_WWB
-        + ", and 19.5%, 19.6% and 14.2% of these cells in 2022-2024. The WWB total is "
-        "administrative; only its split between the two functions is keyed."
+    ("fex", ("CASH",), "IE"): (
+        "gas and electricity and fuel allowances are 0.57%, 0.57% and 3.12% of the 2022-2024 "
+        "cells " + IE_PAYMENTS_FILE
     ),
-    ("fex", "NL"): (
-        "CASH and CASH_P_INC are kept with an open point: "
-        + NL_WWB
-        + ". The social exclusion part is 40.2%, 34.9% and 40.2% of CASH and 42.1%, 36.7% "
-        "and 42.9% of CASH_P_INC in 2022-2024. The WWB total is administrative; only its "
-        "split between the two functions is keyed."
+    ("fex", ("CASH_P_INC",), "IE"): (
+        f"the ESSPROS qualitative benefit file for Ireland, 2024 ({IE_QUALBEN}), lists scheme "
+        "28's gas and electricity allowance for recipients of a social exclusion payment under "
+        "item 1181111, inside CASH_P_INC. The ESSPROS quality report for Ireland, reference "
+        f"year 2024 (section 3, pp. 10-11, {IE_QUALREP}), and Eurostat's data by scheme "
+        f"({IE_SCHEMES}) put it in 1181112, outside: 0.61, 0.60 and 0.58 million euro in "
+        "2022-2024, the size of 0.23%, 0.22% and 0.19% of the cells."
+    ),
+    ("fol", ("CASH", "CASH_P_OLD_PEN"), "LT"): (
+        "scheme 10's old-age pensions are 89.9%, 90.6% and 90.2% of CASH and 97.7%, 97.8% and "
+        "97.7% of CASH_P_OLD_PEN in 2022-2024 "
+        + LT_SCHEME_10
+        + " Scheme 11's care compensation, 3.27%, 3.39% and 3.45% of CASH, was not available "
+        'for 2023: the report says the change was "assessed" from 2020-2022 data and gives no '
+        f"method (2023 report, section 2, p. 10, {LT_QUALREP_2023}). Scheme 11's old-age "
+        "pensions are 0.74%, 0.59% and 0.58% of CASH_P_OLD_PEN; " + LT_SCHEME_11
+    ),
+    ("fdi", ("CASH_P_DIS_PEN",), "LT"): (
+        "scheme 10's disability pensions are 84.3%, 83.1% and 75.4% of the 2022-2024 cells "
+        + LT_SCHEME_10
+        + " Scheme 11's disability pensions are 15.6%, 16.9% and 24.6% of the cells; "
+        + LT_SCHEME_11
+    ),
+    ("fsu", ("CASH_P_SRV_PEN",), "LT"): (
+        "in Eurostat's data by scheme "
+        f"({LT_SCHEMES}), scheme 12's survivors' pensions, 2.62%, 1.32% and 2.36% of the "
+        "2022-2024 cells, have the same amount in 2022 and 2024, and scheme 13's, 0.50%, 0.45% "
+        "and 0.43%, the same amount in 2023 and 2024. The ESSPROS quality report for Lithuania, reference year 2024 "
+        f"({LT_QUALREP}), gives no reason."
+    ),
+    ("fex", ("CASH", "CASH_P_INC"), "LT"): (
+        "scheme 2's social assistance benefit is 84.1%, 89.2% and 82.1% of CASH and 100% of "
+        "CASH_P_INC in 2022-2024. "
+        + LT_SCHEME_2
+        + " Scheme 7, 14.6%, 9.4% and 15.7% of CASH, has the same amount, 11.65 million euro, "
+        "in 2023 and 2024."
+    ),
+    ("ffa", ("CASH",), "NL"): (
+        "scheme 29 (parental leave, which employers pay directly) is 3.24%, 2.73% and 2.28% of "
+        "the 2022-2024 cells (219, 220 and 222 million euro in Eurostat's data by scheme, "
+        f"{NL_SCHEMES}). The ESSPROS quality report for the Netherlands, reference year 2024 "
+        f"(table 1.1, p. 2, {NL_QUALREP}), names the national accounts for all schemes. CBS's "
+        f"ASA inventory 2021 ({NL_ASA}) names the employee insurance agency's labour accounts "
+        'data (DS.30, "full coverage, not a sample", p. 45) for the imputed contributions '
+        "behind payments during sick leave, pregnancy and birth (p. 75; section 42, p. 120) "
+        "and does not name parental leave. The same inventory (p. 46) lists the Labour Force "
+        "Survey (DS.32), a sample survey, as an additional source of the labour accounts, for "
+        "the self-employed and hours worked; no document ties it to these payments. The method "
+        "is unpublished; a strict reading that does not count a general reference to the "
+        "national accounts as a named source leaves the series out."
     ),
 }
 
@@ -503,15 +1178,21 @@ OPEN_POINTS: dict[tuple[str, str], str] = {
 def esspros(code: str, title: str, periodic: str) -> Dataset:
     return Dataset(
         left_out=tuple(
-            (item, geo, reason)
-            for (function, item, geo), reason in sorted(LEFT_OUT.items())
-            if function == code
+            sorted(
+                (geo, items, reason)
+                for (function, items, geo), reason in LEFT_OUT.items()
+                if function == code
+            )
         ),
         kept_evidence=tuple(
             (geo, text) for (function, geo), text in sorted(KEPT_EVIDENCE.items()) if function == code
         ),
         open_points=tuple(
-            (geo, text) for (function, geo), text in sorted(OPEN_POINTS.items()) if function == code
+            sorted(
+                (geo, items, text)
+                for (function, items, geo), text in OPEN_POINTS.items()
+                if function == code
+            )
         ),
         dataset_id=f"spr_exp_{code}",
         package_id=f"eurostat-spr-exp-{code}",
@@ -702,12 +1383,15 @@ def parsed_rows(dataset: Dataset, content: bytes, filename: str | None = None):
 
 
 def selected(dataset: Dataset, rows) -> list:
-    left_out = {(item, geo) for item, geo, _ in dataset.left_out}
     chosen = []
     for row in rows:
         values = row.values
         key = (values[dataset.item_dimension], values["geo"], values["time"])
-        if key in dataset.excluded or key[:2] in left_out or values.get("value") in (None, ""):
+        if (
+            key in dataset.excluded
+            or key[:2] in dataset.left_out_series
+            or values.get("value") in (None, "")
+        ):
             continue
         chosen.append(row)
     return chosen
@@ -1003,9 +1687,10 @@ def provisional_note(dataset: Dataset, chosen) -> str:
         f"{geo} {time} {item}"
         for item, geo, time in sorted(observation_key(dataset, row) for row in flagged)
     )
+    count = "1 selected cell" if len(flagged) == 1 else f"{len(flagged)} selected cells"
     return (
-        f"Eurostat flags {len(flagged)} selected cells provisional (status p): {cells}. "
-        "Each fact's source row keeps the flag."
+        f"Eurostat flags {count} provisional (status p): {cells}. Each fact's source row "
+        "keeps the flag."
     )
 
 
@@ -1056,21 +1741,46 @@ def exclusion_note(dataset: Dataset, rows) -> str:
     return note
 
 
+def named(geo: str, items: tuple[str, ...]) -> str:
+    return f"{geo} {' and '.join(items)}"
+
+
 def left_out_note(dataset: Dataset) -> str:
-    by_geo = sorted(dataset.left_out, key=lambda series: (series[1], series[0]))
-    cells = " ".join(f"{geo} {item}: {reason}" for item, geo, reason in by_geo)
-    kept = " ".join(f"{geo} {text}" for geo, text in dataset.kept_evidence)
-    return (
-        "Chronicle holds administrative and national-accounts totals only, so it leaves "
-        "out every year of these series: no source row, source cell, fact or consumer fact "
-        "carries them. The pinned cube still holds every cell; a build parses the whole "
-        "cube, then keeps source rows only for the selected cells (source_rows: selected). "
-        f"{cells}" + (f" {kept}" if kept else "")
+    rule = (
+        f"{KEEP_RULE} A series that does not meet this rule leaves for every year, however "
+        "small the amount: no source row, source cell, fact or consumer fact carries it. The "
+        f"docstring of {SCRIPT} numbers the three grounds. The pinned cube still holds every "
+        "cell; a build parses the whole cube, then keeps source rows only for the selected "
+        'cells (source_rows: selected). "No document" and "unpublished" mean that the review '
+        "found none in the public documents it could open. Percentages are rounded, bounds "
+        "included. The series left out, with the ground and the share:"
+    )
+    reasons = [f"{named(geo, items)}: {reason}" for geo, items, reason in dataset.left_out]
+    return "\n\n".join([rule, *reasons])
+
+
+def kept_evidence_note(dataset: Dataset) -> str:
+    return "\n\n".join(
+        f"{geo} {dataset.items[1]} is kept although CASH leaves: {text}"
+        for geo, text in dataset.kept_evidence
     )
 
 
 def open_points_note(dataset: Dataset) -> str:
-    return " ".join(f"{geo} {text}" for geo, text in dataset.open_points)
+    return "\n\n".join(
+        f"{named(geo, items)} {'is' if len(items) == 1 else 'are'} kept with an open point: "
+        f"{text}"
+        for geo, items, text in dataset.open_points
+    )
+
+
+def countries(chosen) -> str:
+    """Name the countries a package selects; the rule leaves some out of an ESSPROS package."""
+
+    geos = {row.values["geo"] for row in chosen}
+    if geos == set(GEOS):
+        return "six EU countries"
+    return ", ".join(name for geo, name in GEOS.items() if geo in geos)
 
 
 def package_text(dataset: Dataset, content: bytes, rows) -> str:
@@ -1087,7 +1797,7 @@ def package_text(dataset: Dataset, content: bytes, rows) -> str:
         "package_id": dataset.package_id,
         "label": (
             f"Eurostat {dataset.dataset_id} {dataset.title}, "
-            f"{dataset.years[0]}-{dataset.years[-1]}, six EU countries"
+            f"{dataset.years[0]}-{dataset.years[-1]}, {countries(chosen)}"
         ),
         "dimension_labels": {
             name: cube["dimension"][name]["label"] for name in sorted(dimensions)
@@ -1131,6 +1841,8 @@ def package_text(dataset: Dataset, content: bytes, rows) -> str:
         notes.append(exclusion_note(dataset, rows))
     if dataset.left_out:
         notes.append(left_out_note(dataset))
+    if dataset.kept_evidence:
+        notes.append(kept_evidence_note(dataset))
     if dataset.open_points:
         notes.append(open_points_note(dataset))
     if provisional := provisional_note(dataset, chosen):

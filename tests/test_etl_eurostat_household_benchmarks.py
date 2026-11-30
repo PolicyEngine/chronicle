@@ -13,6 +13,7 @@ import dataclasses
 import hashlib
 import importlib.util
 import json
+import re
 import sqlite3
 import sys
 from decimal import Decimal
@@ -62,20 +63,30 @@ PACKAGES = {
             facts,
             36,
         )
-        # 36 cells, less three years of each series left out: the CASH totals of ES
-        # in ffa, fol, fsu, fdi and fun, FR in ffa, fol, fun, fdi and fex, and LT in
-        # fsu, fdi and fun, and FR CASH_P_FAM_ALL.
+        # 3 facts (2022-2024) for each series in KEPT.
         for code, periodic, facts in (
-            ("ffa", "CASH_P_FAM_ALL", 27),
-            ("fol", "CASH_P_OLD_PEN", 30),
-            ("fsu", "CASH_P_SRV_PEN", 30),
-            ("fdi", "CASH_P_DIS_PEN", 27),
-            ("fun", "CASH_P_UNE_FULL", 27),
-            ("fex", "CASH_P_INC", 33),
+            ("ffa", "CASH_P_FAM_ALL", 21),
+            ("fol", "CASH_P_OLD_PEN", 15),
+            ("fsu", "CASH_P_SRV_PEN", 15),
+            ("fdi", "CASH_P_DIS_PEN", 18),
+            ("fun", "CASH_P_UNE_FULL", 21),
+            ("fex", "CASH_P_INC", 18),
         )
     },
 }
-LEFT_OUT_SERIES = 14
+# The 36 ESSPROS series the builder's rule keeps, of 72 (6 functions x 6 countries x
+# CASH and the periodic code). "C" is CASH, "P" the function's periodic code.
+KEPT = {
+    ("ffa", "BE"): "P", ("ffa", "IE"): "CP", ("ffa", "LT"): "CP", ("ffa", "NL"): "CP",
+    ("fol", "BE"): "CP", ("fol", "FR"): "P", ("fol", "LT"): "CP",
+    ("fsu", "BE"): "CP", ("fsu", "FR"): "CP", ("fsu", "LT"): "P",
+    ("fdi", "BE"): "CP", ("fdi", "FR"): "P", ("fdi", "IE"): "CP", ("fdi", "LT"): "P",
+    ("fun", "BE"): "CP", ("fun", "ES"): "P", ("fun", "FR"): "P", ("fun", "IE"): "CP",
+    ("fun", "LT"): "P",
+    ("fex", "BE"): "P", ("fex", "FR"): "P", ("fex", "IE"): "CP", ("fex", "LT"): "CP",
+}
+KEPT_SERIES = 36
+LEFT_OUT_SERIES = 36
 ESSPROS = sorted(alias for alias in PACKAGES if alias.startswith("eurostat-spr-exp-"))
 
 
@@ -148,7 +159,7 @@ def test_every_fact_is_one_published_cell_of_the_pinned_cube(alias):
         assert row[item_dimension] in items
         assert row["geo"] in GEOS
         assert str(row["time"]) in years
-        # Administrative totals only: no survey or model figures.
+        # Administrative and national-accounts totals: no fact carries a survey instrument.
         assert fact.provenance_class == "administrative"
         assert fact.survey_instrument is None
         assert fact.geography.id == row["geo"]
@@ -315,34 +326,36 @@ def test_package_notes_list_every_provisional_cell():
     for alias, (dataset_id, _year, item_dimension, *_rest) in PACKAGES.items():
         dataset = datasets[alias]
         cube, cells = _decoded_cube(dataset.path)
-        left_out = {(item, geo) for item, geo, _reason in dataset.left_out}
         flagged = sorted(
             coordinate
             for cell, (_value, status) in cells.items()
             if status == "p"
             and (coordinate := _coordinate(cube, cell, item_dimension)) not in dataset.excluded
-            and coordinate[:2] not in left_out
+            and coordinate[:2] not in dataset.left_out_series
         )
         note = _package_note(dataset)
         flagged_total += len(flagged)
-        assert f"flags {len(flagged)} selected cells provisional" in note, alias
+        # spr_exp_ffa selects no flagged cell, so its note lists none.
+        cells_word = "selected cell" if len(flagged) == 1 else "selected cells"
+        assert ("provisional (status p)" in note) == bool(flagged), alias
+        assert not flagged or f"flags {len(flagged)} {cells_word} provisional" in note, alias
         for item, geo, time in flagged:
             assert f"{geo} {time} {item}" in note, (alias, item, geo, time)
-    # 4 Belgian 2025 contributions, and ES and FR 2024 in each ESSPROS cube, less
-    # the 2024 cells of the five Spanish and six French series left out.
-    assert flagged_total == 17
+    # 4 Belgian 2025 contributions, and the 2024 cells of the one Spanish and six
+    # French series kept (Eurostat flags ES and FR 2024 in each ESSPROS cube).
+    assert flagged_total == 11
 
 
-def test_mixed_source_series_are_left_out_and_explained():
-    # Chronicle holds administrative and national-accounts totals only. Where a
-    # national ESSPROS methodology estimates part of a series from a survey, or no
-    # document names the input of an allocation inside it, the package selects no
-    # year of it and its note says why.
+def test_left_out_series_reach_nothing_and_are_explained():
+    # These packages hold administrative and national-accounts totals only. The package
+    # selects no year of a series that does not meet the rule in the builder's
+    # docstring, and its note gives the rule and the reason.
+    builder = _builder()
     datasets = _datasets()
     left_out_total = 0
     for alias, (_dataset_id, _year, item_dimension, *_rest) in PACKAGES.items():
         dataset = datasets[alias]
-        left_out = {(item, geo) for item, geo, _reason in dataset.left_out}
+        left_out = dataset.left_out_series
         left_out_total += len(left_out)
         package, rows, facts = _outputs(alias)
         rows_by_key = {build_source_row_key(row): row for row in rows}
@@ -372,8 +385,10 @@ def test_mixed_source_series_are_left_out_and_explained():
         assert not in_cells & left_out, alias
         assert len(consumer_fact_rows(facts)) == len(facts), alias
         note = _package_note(dataset)
-        for item, geo, reason in dataset.left_out:
-            assert f"{geo} {item}: {' '.join(reason.split())}" in note, (alias, item, geo)
+        assert (builder.KEEP_RULE in note) == bool(left_out), alias
+        for geo, items, reason in dataset.left_out:
+            reason = " ".join(reason.split())
+            assert f"{geo} {' and '.join(items)}: {reason}" in note, (alias, geo, items)
     assert left_out_total == LEFT_OUT_SERIES
 
 
@@ -387,11 +402,10 @@ def _full_parse(alias: str):
 def _left_out_row_keys(alias: str) -> set[str]:
     dataset = _datasets()[alias]
     item_dimension = PACKAGES[alias][2]
-    left_out = {(item, geo) for item, geo, _reason in dataset.left_out}
     return {
         build_source_row_key(row)
         for row in _full_parse(alias)
-        if (row.values[item_dimension], row.values["geo"]) in left_out
+        if (row.values[item_dimension], row.values["geo"]) in dataset.left_out_series
     }
 
 
@@ -478,49 +492,176 @@ def test_no_left_out_series_reaches_rows_cells_facts_or_the_ledger(tmp_path):
             )}
         assert ledger_rows == value_rows == {build_source_row_key(row) for row in rows}
         assert not ledger_rows & left_out_keys, alias
-    # 14 series x 3 years: 42 left-out cells, none of them exported.
+    # 36 series x 3 years: 108 left-out cells, none of them exported.
     assert total == LEFT_OUT_SERIES * 3
+
+
+def _esspros_datasets():
+    return {
+        dataset.dataset_id.removeprefix("spr_exp_"): dataset
+        for dataset in _datasets().values()
+        if dataset.package_id in ESSPROS
+    }
+
+
+def test_the_rule_sorts_all_72_series():
+    # Every series is kept or left out, never both, and the facts are the kept ones.
+    datasets = _esspros_datasets()
+    every = {
+        (code, item, geo) for code, dataset in datasets.items() for item in dataset.items
+        for geo in GEOS
+    }
+    left_out = [
+        (code, item, geo)
+        for code, dataset in datasets.items()
+        for geo, items, _reason in dataset.left_out
+        for item in items
+    ]
+    kept = {
+        (code, datasets[code].items["CP".index(letter)], geo)
+        for (code, geo), letters in KEPT.items()
+        for letter in letters
+    }
+    assert len(every) == 72
+    assert len(left_out) == len(set(left_out)) == LEFT_OUT_SERIES
+    assert len(kept) == KEPT_SERIES
+    assert kept == every - set(left_out)
+    assert set(left_out) <= every
+    facts = [
+        (code, fact.filters["spdep"], fact.geography.id)
+        for code, dataset in datasets.items()
+        for fact in _outputs(dataset.package_id)[2]
+    ]
+    assert set(facts) == kept
+    assert len(facts) == KEPT_SERIES * 3
+
+
+def test_every_reason_and_open_point_cites_a_document_and_a_share():
+    builder = _builder()
+    for texts in (builder.LEFT_OUT, builder.OPEN_POINTS):
+        for key, text in texts.items():
+            assert "https://" in text, key
+            assert re.search(r"\d%", text), key
+    # Each reason gives the ground of the rule; each text uses one name per item.
+    for (code, items, geo), reason in builder.LEFT_OUT.items():
+        assert re.search(r"\bground [123]\b", reason), (code, items, geo)
+    for key in (*builder.LEFT_OUT, *builder.OPEN_POINTS):
+        code, items, geo = key
+        assert items and set(items) <= set(_esspros_datasets()[code].items), key
+        assert geo in GEOS, key
+
+
+def test_the_notes_repeat_the_rule_in_the_builder_docstring():
+    builder = _builder()
+    doc = " ".join(builder.__doc__.split())
+    assert builder.KEEP_RULE in doc
+    for line in (
+        "A series leaves, for every year and however small the amount, when",
+        "1. a document calls the amount's source a survey",
+        "2. a document or the published figures show that a key divides the amount",
+        "3. no document names a source for the amount.",
+        "A series stays, with an open point that gives the share affected,",
+    ):
+        assert line in doc, line
+    evidence_scope = next(
+        " ".join(paragraph.split())
+        for paragraph in builder.__doc__.split("\n\n")
+        if paragraph.startswith('"No document"')
+    )
+    leave_scope = (
+        "A series that does not meet this rule leaves for every year, "
+        "however small the amount:"
+    )
+    for dataset in _esspros_datasets().values():
+        note = _package_note(dataset)
+        for text in (builder.KEEP_RULE, evidence_scope, leave_scope):
+            assert note.count(text) == 1, (dataset.package_id, text[:40])
 
 
 def test_notes_give_the_evidence_for_kept_series():
     # Where a CASH total is left out, the note says, per benefit code, why the
-    # function's periodic code stays; kept series with a documentation gap say so.
+    # function's periodic code stays; kept series with an open point say so.
     builder = _builder()
-    datasets = _datasets()
-    # A periodic code stays where only the CASH total goes; where both go (FR
+    datasets = _esspros_datasets()
+    # A periodic code stays where only the CASH total leaves; where both leave (FR
     # CASH_P_FAM_ALL), nothing is kept to explain.
-    left_out = {
-        (dataset.dataset_id.removeprefix("spr_exp_"), geo)
-        for dataset in datasets.values()
-        for item, geo, _reason in dataset.left_out
-        if item == "CASH"
-        and not any(
-            other != "CASH" and other_geo == geo
-            for other, other_geo, _ in dataset.left_out
-        )
+    cash_only = {
+        (code, geo)
+        for code, dataset in datasets.items()
+        for geo in GEOS
+        if ("CASH", geo) in dataset.left_out_series
+        and (dataset.items[1], geo) not in dataset.left_out_series
     }
-    assert set(builder.KEPT_EVIDENCE) == left_out
+    assert set(builder.KEPT_EVIDENCE) == cash_only
     assert ("ffa", "FR") not in builder.KEPT_EVIDENCE
-    for dataset in datasets.values():
+    for code, dataset in datasets.items():
         note = _package_note(dataset)
-        periodic = [item for item in dataset.items if item != "CASH"]
-        for geo, text in dataset.kept_evidence + dataset.open_points:
-            assert f"{geo} {' '.join(text.split())}" in note, (dataset.package_id, geo)
         for geo, text in dataset.kept_evidence:
-            assert text.startswith(f"{periodic[0]} is kept: "), (dataset.package_id, geo)
-    assert {key for key in builder.OPEN_POINTS} == {
-        ("fol", "BE"), ("fsu", "BE"),
-        ("fsu", "FR"),
-        ("fol", "IE"), ("fsu", "IE"), ("ffa", "IE"),
-        ("fol", "NL"), ("fsu", "NL"), ("fdi", "NL"), ("fun", "NL"), ("fex", "NL"),
+            text = " ".join(text.split())
+            assert (
+                f"{geo} {dataset.items[1]} is kept although CASH leaves: {text}" in note
+            ), (code, geo)
+        for geo, items, text in dataset.open_points:
+            verb = "is" if len(items) == 1 else "are"
+            text = " ".join(text.split())
+            assert (
+                f"{geo} {' and '.join(items)} {verb} kept with an open point: {text}" in note
+            ), (code, geo, items)
+
+
+def test_open_points_sit_on_kept_series():
+    builder = _builder()
+    assert set(builder.OPEN_POINTS) == {
+        ("ffa", ("CASH_P_FAM_ALL",), "BE"),
+        ("fol", ("CASH", "CASH_P_OLD_PEN"), "BE"),
+        ("fsu", ("CASH", "CASH_P_SRV_PEN"), "BE"),
+        ("fdi", ("CASH", "CASH_P_DIS_PEN"), "BE"),
+        ("fun", ("CASH", "CASH_P_UNE_FULL"), "BE"),
+        ("fex", ("CASH_P_INC",), "BE"),
+        ("fol", ("CASH_P_OLD_PEN",), "FR"),
+        ("fsu", ("CASH", "CASH_P_SRV_PEN"), "FR"),
+        ("fdi", ("CASH_P_DIS_PEN",), "FR"),
+        ("fun", ("CASH_P_UNE_FULL",), "FR"),
+        ("fex", ("CASH_P_INC",), "FR"),
+        ("ffa", ("CASH", "CASH_P_FAM_ALL"), "IE"),
+        ("fdi", ("CASH",), "IE"),
+        ("fun", ("CASH",), "IE"),
+        ("fex", ("CASH",), "IE"),
+        ("fex", ("CASH_P_INC",), "IE"),
+        ("fol", ("CASH", "CASH_P_OLD_PEN"), "LT"),
+        ("fsu", ("CASH_P_SRV_PEN",), "LT"),
+        ("fdi", ("CASH_P_DIS_PEN",), "LT"),
+        ("fex", ("CASH", "CASH_P_INC"), "LT"),
+        ("ffa", ("CASH",), "NL"),
     }
-    # Open points sit on series the package keeps.
-    for dataset in datasets.values():
-        for geo, _text in dataset.open_points:
-            assert geo not in {other for _, other, _ in dataset.left_out}, (
-                dataset.package_id,
+    for code, dataset in _esspros_datasets().items():
+        for geo, items, _text in dataset.open_points:
+            assert not {(item, geo) for item in items} & dataset.left_out_series, (
+                code,
                 geo,
+                items,
             )
+        # Every kept series with an open point is a selected one.
+        assert {
+            (item, geo) for geo, items, _text in dataset.open_points for item in items
+        } <= {
+            (dataset.items["CP".index(letter)], geo)
+            for (kept_code, geo), letters in KEPT.items()
+            if kept_code == code
+            for letter in letters
+        }
+
+
+def test_package_labels_name_the_countries_they_select():
+    names = {
+        "BE": "Belgium", "ES": "Spain", "FR": "France",
+        "IE": "Ireland", "LT": "Lithuania", "NL": "Netherlands",
+    }
+    for code, dataset in _esspros_datasets().items():
+        label = load_source_package(dataset.package_id).label
+        for geo, name in names.items():
+            assert (name in label) == ((code, geo) in KEPT), (code, geo)
+        assert "six EU countries" not in label
 
 
 def test_dimension_and_row_labels_are_the_cube_labels():

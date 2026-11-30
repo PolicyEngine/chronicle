@@ -91,8 +91,9 @@ BE_PUBLISHER_DIRECTORIES = (
 )
 # Every package now under packages/eurostat/ covers Belgium: fourteen report
 # for the country BE (four of them for Germany and France too, and seven, from
-# chronicle's household benchmark packages, for Spain, France, Ireland, Lithuania
-# and the Netherlands too) and one reads the euro's US dollar rate.
+# chronicle's household benchmark packages, for some or all of Spain, France,
+# Ireland, Lithuania and the Netherlands too) and one reads the euro's US dollar
+# rate.
 BE_EUROSTAT_MEMBERS = (
     "eurostat-ert-bil-eur-a-usd",
     "eurostat-gov-10a-taxag",

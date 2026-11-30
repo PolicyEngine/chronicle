@@ -4,49 +4,206 @@
 #
 # Eurostat last updated this cube on 2026-10-26.
 #
-# Chronicle holds administrative and national-accounts totals only, so it leaves out every
-# year of these series: no source row, source cell, fact or consumer fact carries them.
-# The pinned cube still holds every cell; a build parses the whole cube, then keeps source
-# rows only for the selected cells (source_rows: selected). FR CASH: The series includes
-# public employers' extra-legal benefits (ESSPROS schemes SCH053-SCH057). In DREES's open
-# data by regime (Comptes de la protection sociale, dataset 305,
+# The ESSPROS cash-benefit packages keep a country's series only if three things hold for
+# every amount in it in 2022-2024: a published document names an administrative,
+# accounting or national-accounts source for the amount; where the amount is divided
+# between benefits or functions, a document states the division or names the data it was
+# computed from; and no document ties a survey, a sample-based model or a collection that
+# covers only some units by design to the amount, by saying that it supplies, estimates or
+# divides the amount, or that it may do so without saying which amounts. A series that
+# does not meet this rule leaves for every year, however small the amount: no source row,
+# source cell, fact or consumer fact carries it. The docstring of
+# scripts/build_eurostat_household_benchmark_packages.py numbers the three grounds. The
+# pinned cube still holds every cell; a build parses the whole cube, then keeps source
+# rows only for the selected cells (source_rows: selected). "No document" and
+# "unpublished" mean that the review found none in the public documents it could open.
+# Percentages are rounded, bounds included. The series left out, with the ground and the
+# share:
+#
+# BE CASH: The low-income and work-bonus tax credits (scheme 81) are 18.6%, 23.3% and
+# 21.6% of the 2022-2024 cells in Eurostat's data by scheme
+# (https://ec.europa.eu/eurostat/documents/728032/8982469/expend_BE.csv). The ESSPROS
+# quality report for Belgium, reference year 2024 (table 1.1, p. 6,
+# https://circabc.europa.eu/rest/download/9b997432-8eea-420d-b394-f71ec1f3d79f), names the
+# Chamber's inventory of tax expenditures as the scheme's source and types it "Budget
+# data"; the amounts equal, to rounding, the inventory's lines for income years 2021-2023
+# (DOC 56 1279/002, pp. 30 and 41). The inventory takes its personal income tax figures,
+# "selon le cas", from a micro-simulation on a representative sample or from assessment
+# statistics (DOC 56 1279/002, p. 9, section 15,
+# https://www.lachambre.be/flwb/pdf/56/1279/56K1279002.pdf; DOC 55 3646/002, p. 7, section
+# 15, https://www.lachambre.be/flwb/pdf/55/3646/55K3646002.pdf). Its notes (DOC 56
+# 1279/002, p. 26) do not say which lines use which, so a sample-based model may estimate
+# the amount (ground 1).
+#
+# ES CASH and CASH_P_INC: Schemes 30 and 31 are 44.9%, 38.3% and 37.2% of CASH, and scheme
+# 31 42.6%, 36.6% and 35.7% of CASH_P_INC, for 2022-2024 in Eurostat's data by scheme
+# (https://ec.europa.eu/eurostat/documents/728032/8982469/expend_ES.csv). National
+# accounts and COFOG data give the schemes' totals, and the division between items and
+# functions is estimated from "variations by item/function of previous exercises" (ESSPROS
+# quality reports for Spain, section 2, p. 8: 2022,
+# https://circabc.europa.eu/rest/download/1928fe73-b721-4969-9d5f-a6409fdb5655; 2023,
+# https://circabc.europa.eu/rest/download/5cce9991-aba4-466b-b1d9-ccb0fee33e6b; 2024,
+# https://circabc.europa.eu/rest/download/76e0af10-e913-4451-8a90-996ccc7f548d). The 2022
+# report (section 3bis, pp. 14-15) says scheme 31's items other than dependency care keep
+# the "weights of the previous year". The reports (table 1.1, part 2, p. 5) list the
+# Ministry of Health's annual reports "Families and Infancy" and "Social Inclusion". The
+# Seepros methodology note for 2020-2024 (section 3, p. 4,
+# https://www.mites.gob.es/estadisticas/seepros/notas_metodologicas.pdf) says that
+# general-government benefits come from IGAE, COFOG and INE data and, after that
+# paragraph, that divisions by type of benefit use the Ministry of Health's information
+# under the same two headings; neither names these items or the source of the shares
+# carried forward. In the published figures one factor a year moves all of scheme 30's
+# cash items, and all of scheme 31's except care, in 2022, 2023 and 2024. No document
+# names what the division that is carried forward was computed from (ground 2). Scheme
+# 31's income support equals the regional minimum-income spending that the Ministry of
+# Social Rights publishes in 2011, 2012, 2013 and 2015 (2024 report, table 9, p. 44,
+# https://www.dsca.gob.es/sites/default/files/derechos-sociales/INFORME_RRMM2024.pdf); in
+# 2014 and from 2016 the two differ, and in 2022-2024 they are 1,740.4, 1,743.8 and
+# 1,945.0 million euro in ESSPROS and 1,729.0, 1,649.5 and 1,572.4 in the report.
+#
+# FR CASH: The series includes public employers' extra-legal benefits (schemes
+# SCH053-SCH057). In DREES's open data by regime (Comptes de la protection sociale,
+# dataset 305,
 # https://data.drees.solidarites-sante.gouv.fr/api/explore/v2.1/catalog/datasets/305_les-comptes-de-la-protection-sociale/exports/csv?delimiter=%3B),
-# each public sub-sector's extra-legal benefits follow one benefit structure, re-estimated
-# each year, and no DREES or INSEE document names the input of that allocation (DREES
+# each public sub-sector's extra-legal benefits follow one benefit structure, family
+# supplement and increases taken together, which changes each year, and the review found
+# no DREES or INSEE document that names what it was computed from (ground 2; DREES
 # methodology annex, 2025 edition, Annexe 2, p. 165,
-# https://www.drees.solidarites-sante.gouv.fr/sites/default/files/2025-12/CPS2025%20-%20Annexe%202%20-%20Les%20r%C3%A9gimes%20dans%20les%20comptes%20de%20la%20protection%20sociale.pdf).
-# Their miscellaneous allowances are about 0.2% of the 2022 cell. Non-profit institutions'
-# social-exclusion cash (SCH066) comes from INSEE's national-accounts balances (Annexe 2,
-# p. 167), and no document names the input for the item; it is at most 4.8%, 5.3% and 5.4%
-# of the 2022-2024 cells if all of DREES's line E11-60.9 for these institutions is cash.
-# FR CASH_P_INC is kept: the social exclusion function equals DREES's poverty and
-# exclusion risk (line E11-6, dataset 305,
-# https://data.drees.solidarites-sante.gouv.fr/api/explore/v2.1/catalog/datasets/305_les-comptes-de-la-protection-sociale/exports/csv?delimiter=%3B)
-# to the cent in 2022-2024, and the private employer sector (SCH058, SCH059) has no amount
-# in it. The public employers' (SCH053-SCH057) and non-profit institutions' (SCH066) cash
-# items in this function are miscellaneous social-assistance allowances, coded CASH_LUMP
-# _O in the ESSPROS qualitative benefit file for France, 2024
+# https://www.drees.solidarites-sante.gouv.fr/sites/default/files/2025-12/CPS2025%20-%20Annexe%202%20-%20Les%20r%C3%A9gimes%20dans%20les%20comptes%20de%20la%20protection%20sociale.pdf,
+# names no source for them). The ESSPROS quality report for France, reference year 2024
+# (table 1.1, p. 2,
+# https://circabc.europa.eu/sd/a/635a5270-8b76-4b51-9c01-13c5b431764d/ESSPROS_QUALREP_A_FR_2024.pdf),
+# lists INSEE's national accounts for "All schemes; at detailed level or on aggregation of
+# schemes" and DGFiP's accounts, administrative data, for public administration schemes;
+# we read these as the sources of the schemes as a whole. Their miscellaneous allowances
+# are 0.23%, 0.26% and 0.41% of the 2022-2024 cells. Non-profit institutions' cash
+# (SCH066) comes from INSEE's national-accounts balances (Annexe 2, p. 167), and no
+# document names what its item was computed from. The two together have upper bounds of
+# 2.7%, 1.4% and 3.0%: the cash lump sums Eurostat publishes for the function, less the
+# end-of-year and exceptional aid (lines E11-60.1.03 and E11-60.3), which the ESSPROS
+# qualitative benefit file for France, 2024
 # (https://circabc.europa.eu/sd/a/f54fcc50-ba5b-4f47-945c-029b50ba1e1f/ESSPROS_QUALBEN_A_FR_2024.xlsx),
-# so they are outside CASH_P_INC. DREES books them on line E11-60.9 with State and
-# municipal aid, so its open data cannot confirm that coding; together they equal 5.5%,
-# 5.9% and 6.1% of the 2022-2024 cells.
+# codes to that type.
 #
-# NL CASH and CASH_P_INC are kept with an open point: social assistance under the
-# Participation Act (WWB, scheme 44), whose total the national accounts take from
-# municipal accounts (CBS, ASA inventory 2021, section 43, printed p. 121,
-# https://www.cbs.nl/-/media/_pdf/2021/39/asa-inventory-nl-2021.pdf), is split between
-# unemployment and social exclusion by a CBS key that is not published; the unemployment
-# part is about 15.9% of WWB cash in each year (Eurostat data by scheme for the
-# Netherlands, https://ec.europa.eu/eurostat/documents/728032/8982469/expend_NL.csv). The
-# social exclusion part is 40.2%, 34.9% and 40.2% of CASH and 42.1%, 36.7% and 42.9% of
-# CASH_P_INC in 2022-2024. The WWB total is administrative; only its split between the two
-# functions is keyed.
+# NL CASH and CASH_P_INC: Social assistance under the Participation Act (WWB, scheme 44)
+# is 40.2%, 34.9% and 40.2% of CASH and 42.1%, 36.7% and 42.9% of CASH_P_INC for 2022-2024
+# in Eurostat's data by scheme
+# (https://ec.europa.eu/eurostat/documents/728032/8982469/expend_NL.csv). CBS says the
+# benefit of a scheme with several functions is divided over them (StatLine 85141NED,
+# https://opendata.cbs.nl/ODataApi/odata/85141NED/DataProperties), and no document names
+# what the division was computed from (ground 2); the unemployment part is 15.9% of the
+# scheme's cash in each of 2022, 2023 and 2024. The scheme's total has a named source,
+# local government data (DS.12 and DS.14; CBS, ASA inventory 2021, section 43, p. 121,
+# https://www.cbs.nl/-/media/_pdf/2021/39/asa-inventory-nl-2021.pdf). The inventory types
+# DS.12 "Administrative/Survey based on administration" (p. 41); CBS's description of its
+# municipal finances statistics says they are compiled from administrative data of all
+# municipalities
+# (https://www.cbs.nl/nl-nl/onze-diensten/methoden/onderzoeksomschrijvingen/korte-onderzoeksomschrijvingen/financien-gemeenten).
 #
-# Eurostat flags 3 selected cells provisional (status p): ES 2024 CASH; ES 2024
-# CASH_P_INC; FR 2024 CASH_P_INC. Each fact's source row keeps the flag.
+# BE CASH_P_INC is kept although CASH leaves: in Eurostat's data by scheme
+# (https://ec.europa.eu/eurostat/documents/728032/8982469/expend_BE.csv), scheme 81's item
+# in this function (1182121, CASH_LUMP _O) is outside CASH_P_INC, which comes from scheme
+# 55 only.
+#
+# FR CASH_P_INC is kept although CASH leaves: the 2022-2024 cells equal, to rounding,
+# lines E11-60.1.01, E11-60.1.02, E11-60.2.01 and E11-60.6.01 in DREES's open data by
+# regime (Comptes de la protection sociale, dataset 305,
+# https://data.drees.solidarites-sante.gouv.fr/api/explore/v2.1/catalog/datasets/305_les-comptes-de-la-protection-sociale/exports/csv?delimiter=%3B)
+# plus the asylum seekers' allowance (489, 428 and 367 million euro; DREES, Comptes de la
+# protection sociale 2025, table 4, p. 203,
+# https://drees.solidarites-sante.gouv.fr/sites/default/files/2026-03/La%20protection%20sociale%20en%20France%20et%20en%20Europe%20en%202024.pdf).
+# The public employers' (SCH053-SCH057) and non-profit institutions' (SCH066) items are
+# coded CASH_LUMP _O in the ESSPROS qualitative benefit file for France, 2024
+# (https://circabc.europa.eu/sd/a/f54fcc50-ba5b-4f47-945c-029b50ba1e1f/ESSPROS_QUALBEN_A_FR_2024.xlsx),
+# and sit on line E11-60.9; the only part of that line inside the cells is the asylum
+# seekers' allowance. The private employer sector (SCH058, SCH059) has no amount in the
+# function.
+#
+# BE CASH_P_INC is kept with an open point: all of the 2022-2024 cells (100%) are scheme
+# 55. The ESSPROS quality report for Belgium, reference year 2024 (table 1.1, p. 4, and
+# table 1.2, p. 13,
+# https://circabc.europa.eu/rest/download/9b997432-8eea-420d-b394-f71ec1f3d79f), names
+# three sources for it: the National Bank of Belgium's Belgostat, "Statistical data"; the
+# social security budget exposé, "Budget data"; and CAAMI-MediPrima, "Administrative
+# data". It does not say which gives this item. By our comparison, the cells match, to
+# 0.01 million euro, the federal budget's reimbursement lines, integration income plus the
+# subsidies under the law of 2 April 1965: 2022 as provisional realisations (DOC 55
+# 3271/001, p. 190, table VI.1, https://www.dekamer.be/FLWB/PDF/55/3271/55K3271001.pdf),
+# 2023 as the adjusted 2023 estimate of the exposé for the 2024 budget, November 2023
+# version (p. 67, table VI.1, column "Adaptation / Aanpassing", 1,701.1 million euro; its
+# "Contrôle budgétaire" column is 1,695.2;
+# https://socialsecurity.belgium.be/sites/default/files/content/docs/nl/sz-in-kaart-brengen/budget/at_begroting_2024_-_versie_2023.11.09.pdf),
+# and 2024 as provisional realisations (DOC 56 0852/001, p. 240, table VI.1,
+# https://www.dekamer.be/FLWB/PDF/56/0852/56K0852001.pdf). The last document's table of
+# federal transfers to local authorities (p. 169, table 5) gives 1,543.5 and 489.8 for
+# 2023, 2,033.3 together. The lines are the federal subsidy that reimburses part of the
+# municipal centres' spending (p. 237), not that spending, and the integration-income line
+# excludes aid to Ukrainians (table VI.1, note 1). The federal ministry's brochure on the
+# 2023 data (p. 8,
+# https://socialsecurity.belgium.be/sites/default/files/content/docs/en/publications/esspros/2026-01-16_essobs_data_2023_-_eng_update_03-02.pdf)
+# says data for a number of schemes "were not provided to us" for 2023, that no estimates
+# were made for them, and that they are a very small part of the total; it names no
+# scheme.
+#
+# FR CASH_P_INC is kept with an open point: local government's RSA (line E11-60.1.02 in
+# DREES's open data by regime (Comptes de la protection sociale, dataset 305,
+# https://data.drees.solidarites-sante.gouv.fr/api/explore/v2.1/catalog/datasets/305_les-comptes-de-la-protection-sociale/exports/csv?delimiter=%3B))
+# is 40.9%, 40.4% and 40.6% of the 2022-2024 cells (the departments' scheme 40.0%, 39.5%
+# and 39.7%, the regions' 1.0%, 0.9% and 0.9%). The ESSPROS quality report for France,
+# reference year 2024 (table 1.1, p. 2,
+# https://circabc.europa.eu/sd/a/635a5270-8b76-4b51-9c01-13c5b431764d/ESSPROS_QUALREP_A_FR_2024.pdf),
+# types DREES's annual survey on the departments' social spending "Survey of
+# administrative jurisdictions", for "Local administration schemes (departments)", and
+# lists DGFiP's accounts, administrative data, for public administration schemes. DREES's
+# methodology annex (2025 edition, Annexe 2, p. 165,
+# https://www.drees.solidarites-sante.gouv.fr/sites/default/files/2025-12/CPS2025%20-%20Annexe%202%20-%20Les%20r%C3%A9gimes%20dans%20les%20comptes%20de%20la%20protection%20sociale.pdf)
+# names the RSA among the benefits of the intervention schemes and says the DGFiP supplies
+# those schemes' accounts from accounting data, which INSEE reworks; Annexe 1 (Comptes de
+# la protection sociale 2025, p. 152, note 5,
+# https://drees.solidarites-sante.gouv.fr/sites/default/files/2026-03/La%20protection%20sociale%20en%20France%20et%20en%20Europe%20en%202024.pdf)
+# lists as DREES's own data those on child welfare and two disability benefits (ASE, ACTP
+# and PCH), not RSA. We read the two annexes as the document that names the benefit, which
+# decides and keeps the series; a strict reading takes the quality report's label on the
+# scheme and leaves it out. The provisional 2024 account still holds estimates for local
+# authorities (Annexe 3, p. 168, same book).
+#
+# IE CASH is kept with an open point: gas and electricity and fuel allowances are 0.57%,
+# 0.57% and 3.12% of the 2022-2024 cells in Eurostat's data by scheme
+# (https://ec.europa.eu/eurostat/documents/728032/8982469/expend_IE.csv). The CSO divides
+# them between functions by each recipient's primary payment, from a payments file
+# (ESSPROS quality report for Ireland, reference year 2024,
+# https://circabc.europa.eu/rest/download/3765c7bd-8457-4b3d-95c0-f35daca4997c, section 3,
+# pp. 8-10, which moves them from benefits in kind to cash and revises 2019 to 2024; table
+# 1.2, p. 4, describes the division of the items in kind); the method is not published in
+# more detail.
+#
+# IE CASH_P_INC is kept with an open point: the ESSPROS qualitative benefit file for
+# Ireland, 2024
+# (https://circabc.europa.eu/rest/download/aa51a227-3b3d-4e31-9572-3398574e3de4), lists
+# scheme 28's gas and electricity allowance for recipients of a social exclusion payment
+# under item 1181111, inside CASH_P_INC. The ESSPROS quality report for Ireland, reference
+# year 2024 (section 3, pp. 10-11,
+# https://circabc.europa.eu/rest/download/3765c7bd-8457-4b3d-95c0-f35daca4997c), and
+# Eurostat's data by scheme
+# (https://ec.europa.eu/eurostat/documents/728032/8982469/expend_IE.csv) put it in
+# 1181112, outside: 0.61, 0.60 and 0.58 million euro in 2022-2024, the size of 0.23%,
+# 0.22% and 0.19% of the cells.
+#
+# LT CASH and CASH_P_INC are kept with an open point: scheme 2's social assistance benefit
+# is 84.1%, 89.2% and 82.1% of CASH and 100% of CASH_P_INC in 2022-2024. Scheme 2 falls
+# from 111.06 million euro in 2023 to 60.97 in 2024 in Eurostat's data by scheme
+# (https://ec.europa.eu/eurostat/documents/728032/8982469/expend_LT.csv). The ESSPROS
+# quality report for Lithuania, reference year 2024
+# (https://circabc.europa.eu/rest/download/7f91cbe5-b143-4bde-89cf-ff045b622467),
+# describes no method change (section 3bis) and no revision (section 3). Table 1.1 (part
+# 2, p. 4) marks the sources of schemes 2 and 7 "No estimation of data". Scheme 7, 14.6%,
+# 9.4% and 15.7% of CASH, has the same amount, 11.65 million euro, in 2023 and 2024.
+#
+# Eurostat flags 1 selected cell provisional (status p): FR 2024 CASH_P_INC. Each fact's
+# source row keeps the flag.
 schema_version: ledger.source_package.v1
 package_id: eurostat-spr-exp-fex
-label: Eurostat spr_exp_fex Social exclusion n.e.c. function, 2022-2024, six EU countries
+label: Eurostat spr_exp_fex Social exclusion n.e.c. function, 2022-2024, Belgium, France, Ireland, Lithuania
 dimension_labels:
   freq: Time frequency
   geo: Geopolitical entity (reporting)
@@ -76,27 +233,6 @@ artifact:
     spdep: CASH
     spdepm: TOTAL
     unit: MIO_EUR
-    geo: BE
-    time: '2022'
-  - freq: A
-    spscheme: TOTAL
-    spdep: CASH
-    spdepm: TOTAL
-    unit: MIO_EUR
-    geo: BE
-    time: '2023'
-  - freq: A
-    spscheme: TOTAL
-    spdep: CASH
-    spdepm: TOTAL
-    unit: MIO_EUR
-    geo: BE
-    time: '2024'
-  - freq: A
-    spscheme: TOTAL
-    spdep: CASH
-    spdepm: TOTAL
-    unit: MIO_EUR
     geo: IE
     time: '2022'
   - freq: A
@@ -112,27 +248,6 @@ artifact:
     spdepm: TOTAL
     unit: MIO_EUR
     geo: IE
-    time: '2024'
-  - freq: A
-    spscheme: TOTAL
-    spdep: CASH
-    spdepm: TOTAL
-    unit: MIO_EUR
-    geo: ES
-    time: '2022'
-  - freq: A
-    spscheme: TOTAL
-    spdep: CASH
-    spdepm: TOTAL
-    unit: MIO_EUR
-    geo: ES
-    time: '2023'
-  - freq: A
-    spscheme: TOTAL
-    spdep: CASH
-    spdepm: TOTAL
-    unit: MIO_EUR
-    geo: ES
     time: '2024'
   - freq: A
     spscheme: TOTAL
@@ -157,27 +272,6 @@ artifact:
     time: '2024'
   - freq: A
     spscheme: TOTAL
-    spdep: CASH
-    spdepm: TOTAL
-    unit: MIO_EUR
-    geo: NL
-    time: '2022'
-  - freq: A
-    spscheme: TOTAL
-    spdep: CASH
-    spdepm: TOTAL
-    unit: MIO_EUR
-    geo: NL
-    time: '2023'
-  - freq: A
-    spscheme: TOTAL
-    spdep: CASH
-    spdepm: TOTAL
-    unit: MIO_EUR
-    geo: NL
-    time: '2024'
-  - freq: A
-    spscheme: TOTAL
     spdep: CASH_P_INC
     spdepm: TOTAL
     unit: MIO_EUR
@@ -217,27 +311,6 @@ artifact:
     spdepm: TOTAL
     unit: MIO_EUR
     geo: IE
-    time: '2024'
-  - freq: A
-    spscheme: TOTAL
-    spdep: CASH_P_INC
-    spdepm: TOTAL
-    unit: MIO_EUR
-    geo: ES
-    time: '2022'
-  - freq: A
-    spscheme: TOTAL
-    spdep: CASH_P_INC
-    spdepm: TOTAL
-    unit: MIO_EUR
-    geo: ES
-    time: '2023'
-  - freq: A
-    spscheme: TOTAL
-    spdep: CASH_P_INC
-    spdepm: TOTAL
-    unit: MIO_EUR
-    geo: ES
     time: '2024'
   - freq: A
     spscheme: TOTAL
@@ -280,27 +353,6 @@ artifact:
     spdepm: TOTAL
     unit: MIO_EUR
     geo: LT
-    time: '2024'
-  - freq: A
-    spscheme: TOTAL
-    spdep: CASH_P_INC
-    spdepm: TOTAL
-    unit: MIO_EUR
-    geo: NL
-    time: '2022'
-  - freq: A
-    spscheme: TOTAL
-    spdep: CASH_P_INC
-    spdepm: TOTAL
-    unit: MIO_EUR
-    geo: NL
-    time: '2023'
-  - freq: A
-    spscheme: TOTAL
-    spdep: CASH_P_INC
-    spdepm: TOTAL
-    unit: MIO_EUR
-    geo: NL
     time: '2024'
 record_sets:
 - record_set_id: eurostat.spr_exp_fex.cy2022.cash_benefit_expenditure.be
@@ -351,175 +403,11 @@ record_sets:
     value: '2022'
     label: Eurostat time
   rows:
-  - value_id: cash_be
-    label: Belgium cash benefits
-    ordinal: 0
-    row_number: 2
-    expected_row_header_column: C
-    expected_row_header: CASH
-    guard_cells:
-    - column: A
-      expected_value: A
-      label: Eurostat freq dimension
-    - column: B
-      expected_value: TOTAL
-      label: Eurostat spscheme dimension
-    - column: D
-      expected_value: TOTAL
-      label: Eurostat spdepm dimension
-    - column: E
-      expected_value: MIO_EUR
-      label: Eurostat unit dimension
-    - column: F
-      expected_value: BE
-      label: Eurostat geo dimension
-    - column: G
-      expected_value: '2022'
-      label: Eurostat time dimension
-    filters:
-      spdep: CASH
-    constraints:
-    - variable: spdep
-      operator: ==
-      value: CASH
-      label: ESSPROS expenditure type
   - value_id: cash_p_inc_be
     label: Belgium periodic cash benefits - income support
-    ordinal: 1
-    row_number: 17
-    expected_row_header_column: C
-    expected_row_header: CASH_P_INC
-    guard_cells:
-    - column: A
-      expected_value: A
-      label: Eurostat freq dimension
-    - column: B
-      expected_value: TOTAL
-      label: Eurostat spscheme dimension
-    - column: D
-      expected_value: TOTAL
-      label: Eurostat spdepm dimension
-    - column: E
-      expected_value: MIO_EUR
-      label: Eurostat unit dimension
-    - column: F
-      expected_value: BE
-      label: Eurostat geo dimension
-    - column: G
-      expected_value: '2022'
-      label: Eurostat time dimension
-    filters:
-      spdep: CASH_P_INC
-    constraints:
-    - variable: spdep
-      operator: ==
-      value: CASH_P_INC
-      label: ESSPROS expenditure type
-  measures:
-  - measure_id: expenditure
-    label: Social protection cash benefit expenditure
-    ordinal: 0
-    column: H
-    source_column_id: value
-    expected_column_header_row: 1
-    expected_column_header: value
-    concept: eurostat.spr_exp_fex.benefit_expenditure
-    source_concept: eurostat.spr_exp_fex.value
-    concept_relation: source_label
-    concept_authority: eurostat
-    concept_evidence_url: https://ec.europa.eu/eurostat/databrowser/view/spr_exp_fex/default/table?lang=en
-    concept_evidence_notes: spr_exp_fex publishes ESSPROS benefits of one social protection function by
-      type (spdep), for all schemes (spscheme TOTAL) and both means-tested and non-means-tested benefits
-      (spdepm TOTAL). ESSPROS counts benefits paid by public and private social protection schemes.
-    unit: eur
-    aggregation: sum
-    value_scale: 1000000
-    expected_cell_type: number
-- record_set_id: eurostat.spr_exp_fex.cy2022.cash_benefit_expenditure.es
-  provenance_class: administrative
-  record_set_spec_id: eurostat.spr_exp_fex.cash_benefit_expenditure.country.v1
-  source_record_id_prefix: eurostat.spr_exp_fex.cy2022.cash_benefit_expenditure.es
-  sheet_name: spr_exp_fex
-  period_type: calendar_year
-  period: 2022
-  geography_id: ES
-  geography_level: country
-  geography_name: Spain
-  geography_vintage: current
-  entity: social_protection_scheme
-  entity_role: social_protection_provider
-  domain: social_protection_expenditure
-  groupby_dimension: spdep
-  shared_filters:
-    freq: A
-    spscheme: TOTAL
-    spdepm: TOTAL
-    unit: MIO_EUR
-    geo: ES
-    time: '2022'
-  shared_constraints:
-  - variable: freq
-    operator: ==
-    value: A
-    label: Eurostat frequency
-  - variable: spscheme
-    operator: ==
-    value: TOTAL
-    label: ESSPROS scheme
-  - variable: spdepm
-    operator: ==
-    value: TOTAL
-    label: ESSPROS means-testing
-  - variable: unit
-    operator: ==
-    value: MIO_EUR
-    label: Eurostat source unit
-  - variable: geo
-    operator: ==
-    value: ES
-    label: Eurostat geography
-  - variable: time
-    operator: ==
-    value: '2022'
-    label: Eurostat time
-  rows:
-  - value_id: cash_es
-    label: Spain cash benefits
     ordinal: 0
     row_number: 8
     expected_row_header_column: C
-    expected_row_header: CASH
-    guard_cells:
-    - column: A
-      expected_value: A
-      label: Eurostat freq dimension
-    - column: B
-      expected_value: TOTAL
-      label: Eurostat spscheme dimension
-    - column: D
-      expected_value: TOTAL
-      label: Eurostat spdepm dimension
-    - column: E
-      expected_value: MIO_EUR
-      label: Eurostat unit dimension
-    - column: F
-      expected_value: ES
-      label: Eurostat geo dimension
-    - column: G
-      expected_value: '2022'
-      label: Eurostat time dimension
-    filters:
-      spdep: CASH
-    constraints:
-    - variable: spdep
-      operator: ==
-      value: CASH
-      label: ESSPROS expenditure type
-  - value_id: cash_p_inc_es
-    label: Spain periodic cash benefits - income support
-    ordinal: 1
-    row_number: 23
-    expected_row_header_column: C
     expected_row_header: CASH_P_INC
     guard_cells:
     - column: A
@@ -535,7 +423,7 @@ record_sets:
       expected_value: MIO_EUR
       label: Eurostat unit dimension
     - column: F
-      expected_value: ES
+      expected_value: BE
       label: Eurostat geo dimension
     - column: G
       expected_value: '2022'
@@ -618,7 +506,7 @@ record_sets:
   - value_id: cash_p_inc_fr
     label: France periodic cash benefits - income support
     ordinal: 0
-    row_number: 26
+    row_number: 14
     expected_row_header_column: C
     expected_row_header: CASH_P_INC
     guard_cells:
@@ -718,7 +606,7 @@ record_sets:
   - value_id: cash_ie
     label: Ireland cash benefits
     ordinal: 0
-    row_number: 5
+    row_number: 2
     expected_row_header_column: C
     expected_row_header: CASH
     guard_cells:
@@ -750,7 +638,7 @@ record_sets:
   - value_id: cash_p_inc_ie
     label: Ireland periodic cash benefits - income support
     ordinal: 1
-    row_number: 20
+    row_number: 11
     expected_row_header_column: C
     expected_row_header: CASH_P_INC
     guard_cells:
@@ -850,7 +738,7 @@ record_sets:
   - value_id: cash_lt
     label: Lithuania cash benefits
     ordinal: 0
-    row_number: 11
+    row_number: 5
     expected_row_header_column: C
     expected_row_header: CASH
     guard_cells:
@@ -882,7 +770,7 @@ record_sets:
   - value_id: cash_p_inc_lt
     label: Lithuania periodic cash benefits - income support
     ordinal: 1
-    row_number: 29
+    row_number: 17
     expected_row_header_column: C
     expected_row_header: CASH_P_INC
     guard_cells:
@@ -900,138 +788,6 @@ record_sets:
       label: Eurostat unit dimension
     - column: F
       expected_value: LT
-      label: Eurostat geo dimension
-    - column: G
-      expected_value: '2022'
-      label: Eurostat time dimension
-    filters:
-      spdep: CASH_P_INC
-    constraints:
-    - variable: spdep
-      operator: ==
-      value: CASH_P_INC
-      label: ESSPROS expenditure type
-  measures:
-  - measure_id: expenditure
-    label: Social protection cash benefit expenditure
-    ordinal: 0
-    column: H
-    source_column_id: value
-    expected_column_header_row: 1
-    expected_column_header: value
-    concept: eurostat.spr_exp_fex.benefit_expenditure
-    source_concept: eurostat.spr_exp_fex.value
-    concept_relation: source_label
-    concept_authority: eurostat
-    concept_evidence_url: https://ec.europa.eu/eurostat/databrowser/view/spr_exp_fex/default/table?lang=en
-    concept_evidence_notes: spr_exp_fex publishes ESSPROS benefits of one social protection function by
-      type (spdep), for all schemes (spscheme TOTAL) and both means-tested and non-means-tested benefits
-      (spdepm TOTAL). ESSPROS counts benefits paid by public and private social protection schemes.
-    unit: eur
-    aggregation: sum
-    value_scale: 1000000
-    expected_cell_type: number
-- record_set_id: eurostat.spr_exp_fex.cy2022.cash_benefit_expenditure.nl
-  provenance_class: administrative
-  record_set_spec_id: eurostat.spr_exp_fex.cash_benefit_expenditure.country.v1
-  source_record_id_prefix: eurostat.spr_exp_fex.cy2022.cash_benefit_expenditure.nl
-  sheet_name: spr_exp_fex
-  period_type: calendar_year
-  period: 2022
-  geography_id: NL
-  geography_level: country
-  geography_name: Netherlands
-  geography_vintage: current
-  entity: social_protection_scheme
-  entity_role: social_protection_provider
-  domain: social_protection_expenditure
-  groupby_dimension: spdep
-  shared_filters:
-    freq: A
-    spscheme: TOTAL
-    spdepm: TOTAL
-    unit: MIO_EUR
-    geo: NL
-    time: '2022'
-  shared_constraints:
-  - variable: freq
-    operator: ==
-    value: A
-    label: Eurostat frequency
-  - variable: spscheme
-    operator: ==
-    value: TOTAL
-    label: ESSPROS scheme
-  - variable: spdepm
-    operator: ==
-    value: TOTAL
-    label: ESSPROS means-testing
-  - variable: unit
-    operator: ==
-    value: MIO_EUR
-    label: Eurostat source unit
-  - variable: geo
-    operator: ==
-    value: NL
-    label: Eurostat geography
-  - variable: time
-    operator: ==
-    value: '2022'
-    label: Eurostat time
-  rows:
-  - value_id: cash_nl
-    label: Netherlands cash benefits
-    ordinal: 0
-    row_number: 14
-    expected_row_header_column: C
-    expected_row_header: CASH
-    guard_cells:
-    - column: A
-      expected_value: A
-      label: Eurostat freq dimension
-    - column: B
-      expected_value: TOTAL
-      label: Eurostat spscheme dimension
-    - column: D
-      expected_value: TOTAL
-      label: Eurostat spdepm dimension
-    - column: E
-      expected_value: MIO_EUR
-      label: Eurostat unit dimension
-    - column: F
-      expected_value: NL
-      label: Eurostat geo dimension
-    - column: G
-      expected_value: '2022'
-      label: Eurostat time dimension
-    filters:
-      spdep: CASH
-    constraints:
-    - variable: spdep
-      operator: ==
-      value: CASH
-      label: ESSPROS expenditure type
-  - value_id: cash_p_inc_nl
-    label: Netherlands periodic cash benefits - income support
-    ordinal: 1
-    row_number: 32
-    expected_row_header_column: C
-    expected_row_header: CASH_P_INC
-    guard_cells:
-    - column: A
-      expected_value: A
-      label: Eurostat freq dimension
-    - column: B
-      expected_value: TOTAL
-      label: Eurostat spscheme dimension
-    - column: D
-      expected_value: TOTAL
-      label: Eurostat spdepm dimension
-    - column: E
-      expected_value: MIO_EUR
-      label: Eurostat unit dimension
-    - column: F
-      expected_value: NL
       label: Eurostat geo dimension
     - column: G
       expected_value: '2022'
@@ -1111,175 +867,11 @@ record_sets:
     value: '2023'
     label: Eurostat time
   rows:
-  - value_id: cash_be
-    label: Belgium cash benefits
-    ordinal: 0
-    row_number: 3
-    expected_row_header_column: C
-    expected_row_header: CASH
-    guard_cells:
-    - column: A
-      expected_value: A
-      label: Eurostat freq dimension
-    - column: B
-      expected_value: TOTAL
-      label: Eurostat spscheme dimension
-    - column: D
-      expected_value: TOTAL
-      label: Eurostat spdepm dimension
-    - column: E
-      expected_value: MIO_EUR
-      label: Eurostat unit dimension
-    - column: F
-      expected_value: BE
-      label: Eurostat geo dimension
-    - column: G
-      expected_value: '2023'
-      label: Eurostat time dimension
-    filters:
-      spdep: CASH
-    constraints:
-    - variable: spdep
-      operator: ==
-      value: CASH
-      label: ESSPROS expenditure type
   - value_id: cash_p_inc_be
     label: Belgium periodic cash benefits - income support
-    ordinal: 1
-    row_number: 18
-    expected_row_header_column: C
-    expected_row_header: CASH_P_INC
-    guard_cells:
-    - column: A
-      expected_value: A
-      label: Eurostat freq dimension
-    - column: B
-      expected_value: TOTAL
-      label: Eurostat spscheme dimension
-    - column: D
-      expected_value: TOTAL
-      label: Eurostat spdepm dimension
-    - column: E
-      expected_value: MIO_EUR
-      label: Eurostat unit dimension
-    - column: F
-      expected_value: BE
-      label: Eurostat geo dimension
-    - column: G
-      expected_value: '2023'
-      label: Eurostat time dimension
-    filters:
-      spdep: CASH_P_INC
-    constraints:
-    - variable: spdep
-      operator: ==
-      value: CASH_P_INC
-      label: ESSPROS expenditure type
-  measures:
-  - measure_id: expenditure
-    label: Social protection cash benefit expenditure
-    ordinal: 0
-    column: H
-    source_column_id: value
-    expected_column_header_row: 1
-    expected_column_header: value
-    concept: eurostat.spr_exp_fex.benefit_expenditure
-    source_concept: eurostat.spr_exp_fex.value
-    concept_relation: source_label
-    concept_authority: eurostat
-    concept_evidence_url: https://ec.europa.eu/eurostat/databrowser/view/spr_exp_fex/default/table?lang=en
-    concept_evidence_notes: spr_exp_fex publishes ESSPROS benefits of one social protection function by
-      type (spdep), for all schemes (spscheme TOTAL) and both means-tested and non-means-tested benefits
-      (spdepm TOTAL). ESSPROS counts benefits paid by public and private social protection schemes.
-    unit: eur
-    aggregation: sum
-    value_scale: 1000000
-    expected_cell_type: number
-- record_set_id: eurostat.spr_exp_fex.cy2023.cash_benefit_expenditure.es
-  provenance_class: administrative
-  record_set_spec_id: eurostat.spr_exp_fex.cash_benefit_expenditure.country.v1
-  source_record_id_prefix: eurostat.spr_exp_fex.cy2023.cash_benefit_expenditure.es
-  sheet_name: spr_exp_fex
-  period_type: calendar_year
-  period: 2023
-  geography_id: ES
-  geography_level: country
-  geography_name: Spain
-  geography_vintage: current
-  entity: social_protection_scheme
-  entity_role: social_protection_provider
-  domain: social_protection_expenditure
-  groupby_dimension: spdep
-  shared_filters:
-    freq: A
-    spscheme: TOTAL
-    spdepm: TOTAL
-    unit: MIO_EUR
-    geo: ES
-    time: '2023'
-  shared_constraints:
-  - variable: freq
-    operator: ==
-    value: A
-    label: Eurostat frequency
-  - variable: spscheme
-    operator: ==
-    value: TOTAL
-    label: ESSPROS scheme
-  - variable: spdepm
-    operator: ==
-    value: TOTAL
-    label: ESSPROS means-testing
-  - variable: unit
-    operator: ==
-    value: MIO_EUR
-    label: Eurostat source unit
-  - variable: geo
-    operator: ==
-    value: ES
-    label: Eurostat geography
-  - variable: time
-    operator: ==
-    value: '2023'
-    label: Eurostat time
-  rows:
-  - value_id: cash_es
-    label: Spain cash benefits
     ordinal: 0
     row_number: 9
     expected_row_header_column: C
-    expected_row_header: CASH
-    guard_cells:
-    - column: A
-      expected_value: A
-      label: Eurostat freq dimension
-    - column: B
-      expected_value: TOTAL
-      label: Eurostat spscheme dimension
-    - column: D
-      expected_value: TOTAL
-      label: Eurostat spdepm dimension
-    - column: E
-      expected_value: MIO_EUR
-      label: Eurostat unit dimension
-    - column: F
-      expected_value: ES
-      label: Eurostat geo dimension
-    - column: G
-      expected_value: '2023'
-      label: Eurostat time dimension
-    filters:
-      spdep: CASH
-    constraints:
-    - variable: spdep
-      operator: ==
-      value: CASH
-      label: ESSPROS expenditure type
-  - value_id: cash_p_inc_es
-    label: Spain periodic cash benefits - income support
-    ordinal: 1
-    row_number: 24
-    expected_row_header_column: C
     expected_row_header: CASH_P_INC
     guard_cells:
     - column: A
@@ -1295,7 +887,7 @@ record_sets:
       expected_value: MIO_EUR
       label: Eurostat unit dimension
     - column: F
-      expected_value: ES
+      expected_value: BE
       label: Eurostat geo dimension
     - column: G
       expected_value: '2023'
@@ -1378,7 +970,7 @@ record_sets:
   - value_id: cash_p_inc_fr
     label: France periodic cash benefits - income support
     ordinal: 0
-    row_number: 27
+    row_number: 15
     expected_row_header_column: C
     expected_row_header: CASH_P_INC
     guard_cells:
@@ -1478,7 +1070,7 @@ record_sets:
   - value_id: cash_ie
     label: Ireland cash benefits
     ordinal: 0
-    row_number: 6
+    row_number: 3
     expected_row_header_column: C
     expected_row_header: CASH
     guard_cells:
@@ -1510,7 +1102,7 @@ record_sets:
   - value_id: cash_p_inc_ie
     label: Ireland periodic cash benefits - income support
     ordinal: 1
-    row_number: 21
+    row_number: 12
     expected_row_header_column: C
     expected_row_header: CASH_P_INC
     guard_cells:
@@ -1610,7 +1202,7 @@ record_sets:
   - value_id: cash_lt
     label: Lithuania cash benefits
     ordinal: 0
-    row_number: 12
+    row_number: 6
     expected_row_header_column: C
     expected_row_header: CASH
     guard_cells:
@@ -1642,7 +1234,7 @@ record_sets:
   - value_id: cash_p_inc_lt
     label: Lithuania periodic cash benefits - income support
     ordinal: 1
-    row_number: 30
+    row_number: 18
     expected_row_header_column: C
     expected_row_header: CASH_P_INC
     guard_cells:
@@ -1660,138 +1252,6 @@ record_sets:
       label: Eurostat unit dimension
     - column: F
       expected_value: LT
-      label: Eurostat geo dimension
-    - column: G
-      expected_value: '2023'
-      label: Eurostat time dimension
-    filters:
-      spdep: CASH_P_INC
-    constraints:
-    - variable: spdep
-      operator: ==
-      value: CASH_P_INC
-      label: ESSPROS expenditure type
-  measures:
-  - measure_id: expenditure
-    label: Social protection cash benefit expenditure
-    ordinal: 0
-    column: H
-    source_column_id: value
-    expected_column_header_row: 1
-    expected_column_header: value
-    concept: eurostat.spr_exp_fex.benefit_expenditure
-    source_concept: eurostat.spr_exp_fex.value
-    concept_relation: source_label
-    concept_authority: eurostat
-    concept_evidence_url: https://ec.europa.eu/eurostat/databrowser/view/spr_exp_fex/default/table?lang=en
-    concept_evidence_notes: spr_exp_fex publishes ESSPROS benefits of one social protection function by
-      type (spdep), for all schemes (spscheme TOTAL) and both means-tested and non-means-tested benefits
-      (spdepm TOTAL). ESSPROS counts benefits paid by public and private social protection schemes.
-    unit: eur
-    aggregation: sum
-    value_scale: 1000000
-    expected_cell_type: number
-- record_set_id: eurostat.spr_exp_fex.cy2023.cash_benefit_expenditure.nl
-  provenance_class: administrative
-  record_set_spec_id: eurostat.spr_exp_fex.cash_benefit_expenditure.country.v1
-  source_record_id_prefix: eurostat.spr_exp_fex.cy2023.cash_benefit_expenditure.nl
-  sheet_name: spr_exp_fex
-  period_type: calendar_year
-  period: 2023
-  geography_id: NL
-  geography_level: country
-  geography_name: Netherlands
-  geography_vintage: current
-  entity: social_protection_scheme
-  entity_role: social_protection_provider
-  domain: social_protection_expenditure
-  groupby_dimension: spdep
-  shared_filters:
-    freq: A
-    spscheme: TOTAL
-    spdepm: TOTAL
-    unit: MIO_EUR
-    geo: NL
-    time: '2023'
-  shared_constraints:
-  - variable: freq
-    operator: ==
-    value: A
-    label: Eurostat frequency
-  - variable: spscheme
-    operator: ==
-    value: TOTAL
-    label: ESSPROS scheme
-  - variable: spdepm
-    operator: ==
-    value: TOTAL
-    label: ESSPROS means-testing
-  - variable: unit
-    operator: ==
-    value: MIO_EUR
-    label: Eurostat source unit
-  - variable: geo
-    operator: ==
-    value: NL
-    label: Eurostat geography
-  - variable: time
-    operator: ==
-    value: '2023'
-    label: Eurostat time
-  rows:
-  - value_id: cash_nl
-    label: Netherlands cash benefits
-    ordinal: 0
-    row_number: 15
-    expected_row_header_column: C
-    expected_row_header: CASH
-    guard_cells:
-    - column: A
-      expected_value: A
-      label: Eurostat freq dimension
-    - column: B
-      expected_value: TOTAL
-      label: Eurostat spscheme dimension
-    - column: D
-      expected_value: TOTAL
-      label: Eurostat spdepm dimension
-    - column: E
-      expected_value: MIO_EUR
-      label: Eurostat unit dimension
-    - column: F
-      expected_value: NL
-      label: Eurostat geo dimension
-    - column: G
-      expected_value: '2023'
-      label: Eurostat time dimension
-    filters:
-      spdep: CASH
-    constraints:
-    - variable: spdep
-      operator: ==
-      value: CASH
-      label: ESSPROS expenditure type
-  - value_id: cash_p_inc_nl
-    label: Netherlands periodic cash benefits - income support
-    ordinal: 1
-    row_number: 33
-    expected_row_header_column: C
-    expected_row_header: CASH_P_INC
-    guard_cells:
-    - column: A
-      expected_value: A
-      label: Eurostat freq dimension
-    - column: B
-      expected_value: TOTAL
-      label: Eurostat spscheme dimension
-    - column: D
-      expected_value: TOTAL
-      label: Eurostat spdepm dimension
-    - column: E
-      expected_value: MIO_EUR
-      label: Eurostat unit dimension
-    - column: F
-      expected_value: NL
       label: Eurostat geo dimension
     - column: G
       expected_value: '2023'
@@ -1871,175 +1331,11 @@ record_sets:
     value: '2024'
     label: Eurostat time
   rows:
-  - value_id: cash_be
-    label: Belgium cash benefits
-    ordinal: 0
-    row_number: 4
-    expected_row_header_column: C
-    expected_row_header: CASH
-    guard_cells:
-    - column: A
-      expected_value: A
-      label: Eurostat freq dimension
-    - column: B
-      expected_value: TOTAL
-      label: Eurostat spscheme dimension
-    - column: D
-      expected_value: TOTAL
-      label: Eurostat spdepm dimension
-    - column: E
-      expected_value: MIO_EUR
-      label: Eurostat unit dimension
-    - column: F
-      expected_value: BE
-      label: Eurostat geo dimension
-    - column: G
-      expected_value: '2024'
-      label: Eurostat time dimension
-    filters:
-      spdep: CASH
-    constraints:
-    - variable: spdep
-      operator: ==
-      value: CASH
-      label: ESSPROS expenditure type
   - value_id: cash_p_inc_be
     label: Belgium periodic cash benefits - income support
-    ordinal: 1
-    row_number: 19
-    expected_row_header_column: C
-    expected_row_header: CASH_P_INC
-    guard_cells:
-    - column: A
-      expected_value: A
-      label: Eurostat freq dimension
-    - column: B
-      expected_value: TOTAL
-      label: Eurostat spscheme dimension
-    - column: D
-      expected_value: TOTAL
-      label: Eurostat spdepm dimension
-    - column: E
-      expected_value: MIO_EUR
-      label: Eurostat unit dimension
-    - column: F
-      expected_value: BE
-      label: Eurostat geo dimension
-    - column: G
-      expected_value: '2024'
-      label: Eurostat time dimension
-    filters:
-      spdep: CASH_P_INC
-    constraints:
-    - variable: spdep
-      operator: ==
-      value: CASH_P_INC
-      label: ESSPROS expenditure type
-  measures:
-  - measure_id: expenditure
-    label: Social protection cash benefit expenditure
-    ordinal: 0
-    column: H
-    source_column_id: value
-    expected_column_header_row: 1
-    expected_column_header: value
-    concept: eurostat.spr_exp_fex.benefit_expenditure
-    source_concept: eurostat.spr_exp_fex.value
-    concept_relation: source_label
-    concept_authority: eurostat
-    concept_evidence_url: https://ec.europa.eu/eurostat/databrowser/view/spr_exp_fex/default/table?lang=en
-    concept_evidence_notes: spr_exp_fex publishes ESSPROS benefits of one social protection function by
-      type (spdep), for all schemes (spscheme TOTAL) and both means-tested and non-means-tested benefits
-      (spdepm TOTAL). ESSPROS counts benefits paid by public and private social protection schemes.
-    unit: eur
-    aggregation: sum
-    value_scale: 1000000
-    expected_cell_type: number
-- record_set_id: eurostat.spr_exp_fex.cy2024.cash_benefit_expenditure.es
-  provenance_class: administrative
-  record_set_spec_id: eurostat.spr_exp_fex.cash_benefit_expenditure.country.v1
-  source_record_id_prefix: eurostat.spr_exp_fex.cy2024.cash_benefit_expenditure.es
-  sheet_name: spr_exp_fex
-  period_type: calendar_year
-  period: 2024
-  geography_id: ES
-  geography_level: country
-  geography_name: Spain
-  geography_vintage: current
-  entity: social_protection_scheme
-  entity_role: social_protection_provider
-  domain: social_protection_expenditure
-  groupby_dimension: spdep
-  shared_filters:
-    freq: A
-    spscheme: TOTAL
-    spdepm: TOTAL
-    unit: MIO_EUR
-    geo: ES
-    time: '2024'
-  shared_constraints:
-  - variable: freq
-    operator: ==
-    value: A
-    label: Eurostat frequency
-  - variable: spscheme
-    operator: ==
-    value: TOTAL
-    label: ESSPROS scheme
-  - variable: spdepm
-    operator: ==
-    value: TOTAL
-    label: ESSPROS means-testing
-  - variable: unit
-    operator: ==
-    value: MIO_EUR
-    label: Eurostat source unit
-  - variable: geo
-    operator: ==
-    value: ES
-    label: Eurostat geography
-  - variable: time
-    operator: ==
-    value: '2024'
-    label: Eurostat time
-  rows:
-  - value_id: cash_es
-    label: Spain cash benefits
     ordinal: 0
     row_number: 10
     expected_row_header_column: C
-    expected_row_header: CASH
-    guard_cells:
-    - column: A
-      expected_value: A
-      label: Eurostat freq dimension
-    - column: B
-      expected_value: TOTAL
-      label: Eurostat spscheme dimension
-    - column: D
-      expected_value: TOTAL
-      label: Eurostat spdepm dimension
-    - column: E
-      expected_value: MIO_EUR
-      label: Eurostat unit dimension
-    - column: F
-      expected_value: ES
-      label: Eurostat geo dimension
-    - column: G
-      expected_value: '2024'
-      label: Eurostat time dimension
-    filters:
-      spdep: CASH
-    constraints:
-    - variable: spdep
-      operator: ==
-      value: CASH
-      label: ESSPROS expenditure type
-  - value_id: cash_p_inc_es
-    label: Spain periodic cash benefits - income support
-    ordinal: 1
-    row_number: 25
-    expected_row_header_column: C
     expected_row_header: CASH_P_INC
     guard_cells:
     - column: A
@@ -2055,7 +1351,7 @@ record_sets:
       expected_value: MIO_EUR
       label: Eurostat unit dimension
     - column: F
-      expected_value: ES
+      expected_value: BE
       label: Eurostat geo dimension
     - column: G
       expected_value: '2024'
@@ -2138,7 +1434,7 @@ record_sets:
   - value_id: cash_p_inc_fr
     label: France periodic cash benefits - income support
     ordinal: 0
-    row_number: 28
+    row_number: 16
     expected_row_header_column: C
     expected_row_header: CASH_P_INC
     guard_cells:
@@ -2238,7 +1534,7 @@ record_sets:
   - value_id: cash_ie
     label: Ireland cash benefits
     ordinal: 0
-    row_number: 7
+    row_number: 4
     expected_row_header_column: C
     expected_row_header: CASH
     guard_cells:
@@ -2270,7 +1566,7 @@ record_sets:
   - value_id: cash_p_inc_ie
     label: Ireland periodic cash benefits - income support
     ordinal: 1
-    row_number: 22
+    row_number: 13
     expected_row_header_column: C
     expected_row_header: CASH_P_INC
     guard_cells:
@@ -2370,7 +1666,7 @@ record_sets:
   - value_id: cash_lt
     label: Lithuania cash benefits
     ordinal: 0
-    row_number: 13
+    row_number: 7
     expected_row_header_column: C
     expected_row_header: CASH
     guard_cells:
@@ -2402,7 +1698,7 @@ record_sets:
   - value_id: cash_p_inc_lt
     label: Lithuania periodic cash benefits - income support
     ordinal: 1
-    row_number: 31
+    row_number: 19
     expected_row_header_column: C
     expected_row_header: CASH_P_INC
     guard_cells:
@@ -2420,138 +1716,6 @@ record_sets:
       label: Eurostat unit dimension
     - column: F
       expected_value: LT
-      label: Eurostat geo dimension
-    - column: G
-      expected_value: '2024'
-      label: Eurostat time dimension
-    filters:
-      spdep: CASH_P_INC
-    constraints:
-    - variable: spdep
-      operator: ==
-      value: CASH_P_INC
-      label: ESSPROS expenditure type
-  measures:
-  - measure_id: expenditure
-    label: Social protection cash benefit expenditure
-    ordinal: 0
-    column: H
-    source_column_id: value
-    expected_column_header_row: 1
-    expected_column_header: value
-    concept: eurostat.spr_exp_fex.benefit_expenditure
-    source_concept: eurostat.spr_exp_fex.value
-    concept_relation: source_label
-    concept_authority: eurostat
-    concept_evidence_url: https://ec.europa.eu/eurostat/databrowser/view/spr_exp_fex/default/table?lang=en
-    concept_evidence_notes: spr_exp_fex publishes ESSPROS benefits of one social protection function by
-      type (spdep), for all schemes (spscheme TOTAL) and both means-tested and non-means-tested benefits
-      (spdepm TOTAL). ESSPROS counts benefits paid by public and private social protection schemes.
-    unit: eur
-    aggregation: sum
-    value_scale: 1000000
-    expected_cell_type: number
-- record_set_id: eurostat.spr_exp_fex.cy2024.cash_benefit_expenditure.nl
-  provenance_class: administrative
-  record_set_spec_id: eurostat.spr_exp_fex.cash_benefit_expenditure.country.v1
-  source_record_id_prefix: eurostat.spr_exp_fex.cy2024.cash_benefit_expenditure.nl
-  sheet_name: spr_exp_fex
-  period_type: calendar_year
-  period: 2024
-  geography_id: NL
-  geography_level: country
-  geography_name: Netherlands
-  geography_vintage: current
-  entity: social_protection_scheme
-  entity_role: social_protection_provider
-  domain: social_protection_expenditure
-  groupby_dimension: spdep
-  shared_filters:
-    freq: A
-    spscheme: TOTAL
-    spdepm: TOTAL
-    unit: MIO_EUR
-    geo: NL
-    time: '2024'
-  shared_constraints:
-  - variable: freq
-    operator: ==
-    value: A
-    label: Eurostat frequency
-  - variable: spscheme
-    operator: ==
-    value: TOTAL
-    label: ESSPROS scheme
-  - variable: spdepm
-    operator: ==
-    value: TOTAL
-    label: ESSPROS means-testing
-  - variable: unit
-    operator: ==
-    value: MIO_EUR
-    label: Eurostat source unit
-  - variable: geo
-    operator: ==
-    value: NL
-    label: Eurostat geography
-  - variable: time
-    operator: ==
-    value: '2024'
-    label: Eurostat time
-  rows:
-  - value_id: cash_nl
-    label: Netherlands cash benefits
-    ordinal: 0
-    row_number: 16
-    expected_row_header_column: C
-    expected_row_header: CASH
-    guard_cells:
-    - column: A
-      expected_value: A
-      label: Eurostat freq dimension
-    - column: B
-      expected_value: TOTAL
-      label: Eurostat spscheme dimension
-    - column: D
-      expected_value: TOTAL
-      label: Eurostat spdepm dimension
-    - column: E
-      expected_value: MIO_EUR
-      label: Eurostat unit dimension
-    - column: F
-      expected_value: NL
-      label: Eurostat geo dimension
-    - column: G
-      expected_value: '2024'
-      label: Eurostat time dimension
-    filters:
-      spdep: CASH
-    constraints:
-    - variable: spdep
-      operator: ==
-      value: CASH
-      label: ESSPROS expenditure type
-  - value_id: cash_p_inc_nl
-    label: Netherlands periodic cash benefits - income support
-    ordinal: 1
-    row_number: 34
-    expected_row_header_column: C
-    expected_row_header: CASH_P_INC
-    guard_cells:
-    - column: A
-      expected_value: A
-      label: Eurostat freq dimension
-    - column: B
-      expected_value: TOTAL
-      label: Eurostat spscheme dimension
-    - column: D
-      expected_value: TOTAL
-      label: Eurostat spdepm dimension
-    - column: E
-      expected_value: MIO_EUR
-      label: Eurostat unit dimension
-    - column: F
-      expected_value: NL
       label: Eurostat geo dimension
     - column: G
       expected_value: '2024'
