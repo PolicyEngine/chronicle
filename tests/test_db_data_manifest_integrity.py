@@ -7,9 +7,14 @@ import os
 import re
 import subprocess
 from collections import defaultdict
+from collections.abc import Hashable
 from pathlib import Path
 
-from chronicle.yaml_io import safe_load
+import pytest
+import yaml
+from yaml.constructor import ConstructorError
+
+from chronicle.yaml_io import SafeLoader
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
 EUROSTAT = "db/data/eurostat"
@@ -86,6 +91,67 @@ NON_DATA_SIBLINGS = {
 }
 
 
+_MERGE_KEY = object()
+
+
+class _ManifestLoader(SafeLoader):
+    """Reject duplicate keys before PyYAML flattens YAML merges."""
+
+    def __init__(self, stream):
+        super().__init__(stream)
+        self._checked_mappings = set()
+
+    def flatten_mapping(self, node):
+        # A mapping reused through an alias may have already been flattened.
+        if node not in self._checked_mappings:
+            self._checked_mappings.add(node)
+            keys = set()
+            for key_node, _ in node.value:
+                if key_node.tag == "tag:yaml.org,2002:merge":
+                    key = _MERGE_KEY
+                elif key_node.tag == "tag:yaml.org,2002:value":
+                    key = key_node.value
+                else:
+                    key = self.construct_object(key_node)
+                if not isinstance(key, Hashable) or key in keys:
+                    problem = (
+                        f"found duplicate key {key_node.value!r}"
+                        if isinstance(key, Hashable)
+                        else "found unhashable key"
+                    )
+                    raise ConstructorError(
+                        "while constructing a mapping",
+                        node.start_mark,
+                        problem,
+                        key_node.start_mark,
+                    )
+                keys.add(key)
+        super().flatten_mapping(node)
+
+
+@pytest.mark.parametrize(
+    "document",
+    [
+        "files:\n  2025: invalid\n  2025: {filename: good.csv}\n",
+        "files: {<<: &entries {2025: invalid, 2025: {filename: good.csv}}}",
+    ],
+)
+def test_manifest_loader_rejects_duplicate_keys(document):
+    with pytest.raises(ConstructorError, match="duplicate key '2025'"):
+        yaml.load(document, Loader=_ManifestLoader)
+
+
+def test_manifest_loader_allows_merge_overrides():
+    document = """
+defaults: &defaults {filename: default.csv}
+entry: &entry {<<: *defaults, filename: actual.csv}
+files: {2025: {<<: *entry}}
+"""
+    assert yaml.load(document, Loader=_ManifestLoader)["files"] == {
+        2025: {"filename": "actual.csv"}
+    }
+
+
 def _regular_file(path: Path, mode: bytes) -> Path:
     local_path = REPOSITORY_ROOT / path
     assert (
@@ -109,7 +175,8 @@ def test_db_data_manifest_integrity():
     manifests = {}
     for path, mode in sorted(tracked_modes.items()):
         if path.suffix.lower() in {".yaml", ".yml"}:
-            document = safe_load(_regular_file(path, mode).read_bytes())
+            with _regular_file(path, mode).open("rb") as stream:
+                document = yaml.load(stream, Loader=_ManifestLoader)
             named_manifest = path.stem == "manifest" or path.stem.startswith(
                 ("manifest-", "manifest_")
             )
@@ -149,10 +216,13 @@ def test_db_data_manifest_integrity():
             )
             storage = entry.get("storage", {})
             assert isinstance(storage, dict), f"{label}: storage must be a mapping"
+            local = storage.get("local", True)
+            assert isinstance(local, bool), (
+                f"{label}: (b) storage.local must be Boolean"
+            )
             in_git = artifact in tracked_modes
-            expected_in_git = storage.get("local") is not False
-            assert in_git == expected_in_git, (
-                f"{label}: (b) {artifact} tracked={in_git}, expected {expected_in_git}"
+            assert in_git == local, (
+                f"{label}: (b) {artifact} tracked={in_git}, expected {local}"
             )
             if in_git:
                 if artifact not in measurements:
