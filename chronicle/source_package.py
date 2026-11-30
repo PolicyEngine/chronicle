@@ -1409,6 +1409,9 @@ SOURCE_PACKAGE_ALIASES = {
     "usda-snap-fy2025-monthly-state-caseloads": Path(
         "usda_snap/fy2025_monthly_state_caseloads"
     ),
+    "usda-snap-fy2026-monthly-state-caseloads": Path(
+        "usda_snap/fy2026_monthly_state_caseloads"
+    ),
 }
 SOURCE_ARTIFACT_CACHE_ENV = "LEDGER_SOURCE_ARTIFACT_CACHE_DIR"
 SOURCE_ARTIFACT_FETCH_ENV = "LEDGER_SOURCE_ARTIFACT_FETCH"

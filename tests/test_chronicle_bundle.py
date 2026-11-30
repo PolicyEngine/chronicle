@@ -658,7 +658,12 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         # 4,462 TY2023 totals go), and the one row of each single-district
         # jurisdiction becomes a district fact (1,000 and 868 new). TY2022
         # goes from 59,982 facts to 56,366 and TY2023 from 59,626 to 56,032.
-        "fact_count": 2416365,
+        # The monthly SNAP packages add 3,090: the FY2025 package reads all
+        # twelve months of the -11 zip's FY25.xlsx and adds the benefit cost
+        # and the US Summary row (636 -> 1,944), and the FY2026 package adds
+        # 1,782 (October 2025 to August 2026, 162 a month). No new geography
+        # or period key.
+        "fact_count": 2419455,
         # The same change adds 82,064 geography keys: 46,363 Scottish 2022
         # output areas (UV404), 35,673 LSOA-level keys from the DESNZ LSOA
         # workbooks (Scotland's data zones already exist), the 26 Northern
@@ -806,7 +811,9 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         # TANF caseload FY2025 and SSI Monthly Statistics December 2025.
         # chronicle#444 adds seven: the TY2023 district and county files, four
         # filing-season snapshots and W-2 TY2021 to TY2023.
-        "source_package_count": 538,
+        # usda-snap-fy2026-monthly-state-caseloads adds one; it builds at 2023
+        # because its manifest's artifact_year names the fiscal year.
+        "source_package_count": 539,
         # 1 semantic-duplicate warning, plus the publisher wording Chronicle
         # keeps as published: values two packages word differently, groupby
         # rows that drift inside one package (chronicle#265, #266), and the
@@ -858,14 +865,14 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         if row_count == 1:
             assert row["aggregate_fact_key"].startswith("ledger.aggregate_fact.v2:")
             assert row["semantic_fact_key"].startswith("ledger.semantic_fact.v2:")
-    assert row_count == 2416365
+    assert row_count == 2419455
     assert provenance_classes <= {
         "administrative",
         "census",
         "model_output",
         "survey_aggregate",
     }
-    assert source_packages["source_package_count"] == 538
+    assert source_packages["source_package_count"] == 539
     # chronicle#449 adds jct-tax-expenditures-2025 (JCX-45-25, fiscal year
     # 2025), which has no artifact for 2023, like its predecessor.
     assert source_packages["skipped_source_count"] == 41
@@ -912,7 +919,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         "jct-tax-expenditures-2024",
         "jct-tax-expenditures-2025",
     ]
-    assert coverage["fact_count"] == 2416365
+    assert coverage["fact_count"] == 2419455
     assert coverage["counts"]["by_source"] == {
         "bea": 446,
         "bfp_economic_outlook": 5,
@@ -974,7 +981,8 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         "statbel_population_structure": 3991,
         "treasury": 146,
         "stats_nz": 2060,
-        "usda_snap": 1068,
+        # The monthly SNAP packages: 1,068 - 636 + 1,944 + 1,782.
+        "usda_snap": 4158,
         "voa": 225589,
         "welshgov": 9878,
     }
@@ -1003,7 +1011,9 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     # chronicle#444 adds three: the TY2023 district and county files and W-2
     # TY2023. Its filing-season snapshots use the existing Filing Season
     # Statistics Table 1.
-    assert len(table_counts) == 467
+    # chronicle#449's monthly SNAP FY2026 package adds one, SNAP FY2026 Monthly
+    # State Participation; the FY2025 package keeps its table name.
+    assert len(table_counts) == 468
     assert (
         table_counts[
             "hmrc:Benefits in kind statistics: July 2026, Tables 1 to 4: company car "
@@ -1398,7 +1408,8 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         ]
         == 288
     )
-    assert table_counts["usda_snap:SNAP FY2025 Monthly State Participation"] == 636
+    assert table_counts["usda_snap:SNAP FY2025 Monthly State Participation"] == 1944
+    assert table_counts["usda_snap:SNAP FY2026 Monthly State Participation"] == 1782
     assert (
         table_counts[
             "welshgov:Council Tax Reduction Scheme: annual report 2024 to 2025, "
@@ -3081,6 +3092,22 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     for year in range(2026, 2037):
         expected_period_counts[f"fiscal_year:{year}"] += 2
     expected_period_counts["fiscal_year:2036"] += 7
+    # The monthly SNAP packages: 162 facts a month (53 geographies and the US
+    # Summary row, times households, persons and benefit cost). The FY2025
+    # package gave 106 a month for October 2024 to March 2025 before and now
+    # gives 162 for all twelve months; the FY2026 package adds October 2025 to
+    # August 2026.
+    for month in ("2024-10", "2024-11", "2024-12", "2025-01", "2025-02", "2025-03"):
+        expected_period_counts[f"month:{month}"] += 162 - 106
+    for month in ("2025-04", "2025-05", "2025-06", "2025-07", "2025-08", "2025-09"):
+        expected_period_counts[f"month:{month}"] += 162
+    for month in (
+        "2025-10",
+        "2025-11",
+        "2025-12",
+        *(f"2026-{month:02d}" for month in range(1, 9)),
+    ):
+        expected_period_counts[f"month:{month}"] += 162
     assert coverage["counts"]["by_period"] == expected_period_counts
     # country:NZ: 330 WFF (#209) + 5 national population (#211) + 27 Treasury
     # (#321) + 3,522 IRD I1 (#318) + 510 IRD I2 (#210) + 103 MSD (#319)
@@ -3145,7 +3172,9 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     # chronicle#449 takes 153 off: the district file's United States totals
     # that another package gives (77 of TY2022 and 76 of TY2023). 30 stay for
     # each year.
-    assert coverage["counts"]["by_geography"]["country:0100000US"] == 10840
+    # The monthly SNAP packages add 69 US Summary facts: 12 months x 3 for
+    # FY2025 and 11 x 3 for FY2026.
+    assert coverage["counts"]["by_geography"]["country:0100000US"] == 10909
     # 255, less Vintage 2024's state total (chronicle#397), + 16 Census Vintage
     # 2025 age groups (15 groups and the total), + 6 from SSA's Supplement
     # Tables 7.B3 (four California cells) and 7.B7 (two), + 8 Historic Table 2
@@ -3161,7 +3190,9 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     # chronicle#449 takes 175 off: the district file's state totals that
     # another package gives (89 of TY2022 and 86 of TY2023). 36 stay for
     # TY2022 and 38 for TY2023.
-    assert coverage["counts"]["by_geography"]["state:0400000US06"] == 410
+    # The monthly SNAP packages: California's 12 facts become 36 (FY2025) and
+    # FY2026 adds 33.
+    assert coverage["counts"]["by_geography"]["state:0400000US06"] == 467
     assert (
         coverage["counts"]["by_geography"]["congressional_district:5001700US0601"]
         == 125
@@ -3311,11 +3342,14 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         "dwelling": 709104,
         "family": 1755,
         "firm": 1927,
-        "government": 14181,
-        "household": 745946,
+        # The monthly SNAP packages add government 1,242 (the benefit cost:
+        # FY2025 648, FY2026 594), household 924 and person 924 (each FY2025
+        # 318 -> 648, FY2026 594).
+        "government": 15423,
+        "household": 746870,
         "institutional_sector": 10118,
         "pension_plan": 2,
-        "person": 735637,
+        "person": 736561,
         "return": 16087,
         "social_protection_scheme": 36,
         # chronicle#447 adds 30,222 district-file tax units: 7,200 (item 2.2),
@@ -3513,6 +3547,12 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         output_dir
         / "sources"
         / "usda-snap-fy2025-monthly-state-caseloads"
+        / "consumer_facts.jsonl"
+    ).exists()
+    assert (
+        output_dir
+        / "sources"
+        / "usda-snap-fy2026-monthly-state-caseloads"
         / "consumer_facts.jsonl"
     ).exists()
     assert (

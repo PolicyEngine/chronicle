@@ -76,6 +76,10 @@ def test_existing_v1_fetch_manifest_remains_valid():
     assert manifest.artifacts[0].replaces_synthetic_fixture is True
     assert manifest.artifacts[2].already_archived is True
     assert manifest.artifacts[2].archive_member == "FY25.xlsx"
+    assert manifest.artifacts[2].expected_sha256 == (
+        "3feaab40ff04c232351fb5cd4f74378cd071c061f87c5e71e4c2e0b1f601a611"
+    )
+    assert manifest.artifacts[2].expected_filename == "snap-zip-fy69tocurrent-11.zip"
     assert manifest.artifacts[2].manifest_path.endswith(
         "manifest_fy2025_monthly_source_package.yaml"
     )
