@@ -70,25 +70,25 @@ PACKAGES = {
             ("ffa", "CASH_P_FAM_ALL", 21),
             ("fol", "CASH_P_OLD_PEN", 15),
             ("fsu", "CASH_P_SRV_PEN", 15),
-            ("fdi", "CASH_P_DIS_PEN", 18),
+            ("fdi", "CASH_P_DIS_PEN", 15),
             ("fun", "CASH_P_UNE_FULL", 21),
             ("fex", "CASH_P_INC", 18),
         )
     },
 }
-# The 36 ESSPROS series the builder's rule keeps, of 72 (6 functions x 6 countries x
+# The 35 ESSPROS series the builder's rule keeps, of 72 (6 functions x 6 countries x
 # CASH and the periodic code). "C" is CASH, "P" the function's periodic code.
 KEPT = {
     ("ffa", "BE"): "P", ("ffa", "IE"): "CP", ("ffa", "LT"): "CP", ("ffa", "NL"): "CP",
     ("fol", "BE"): "CP", ("fol", "FR"): "P", ("fol", "LT"): "CP",
     ("fsu", "BE"): "CP", ("fsu", "FR"): "CP", ("fsu", "LT"): "P",
-    ("fdi", "BE"): "CP", ("fdi", "FR"): "P", ("fdi", "IE"): "CP", ("fdi", "LT"): "P",
+    ("fdi", "BE"): "P", ("fdi", "FR"): "P", ("fdi", "IE"): "CP", ("fdi", "LT"): "P",
     ("fun", "BE"): "CP", ("fun", "ES"): "P", ("fun", "FR"): "P", ("fun", "IE"): "CP",
     ("fun", "LT"): "P",
     ("fex", "BE"): "P", ("fex", "FR"): "P", ("fex", "IE"): "CP", ("fex", "LT"): "CP",
 }
-KEPT_SERIES = 36
-LEFT_OUT_SERIES = 36
+KEPT_SERIES = 35
+LEFT_OUT_SERIES = 37
 ESSPROS = sorted(alias for alias in PACKAGES if alias.startswith("eurostat-spr-exp-"))
 
 
@@ -495,7 +495,7 @@ def test_no_left_out_series_reaches_rows_cells_facts_or_the_ledger(tmp_path):
             )}
         assert ledger_rows == value_rows == {build_source_row_key(row) for row in rows}
         assert not ledger_rows & left_out_keys, alias
-    # 36 series x 3 years: 108 left-out cells, none of them exported.
+    # 37 series x 3 years: 111 left-out cells, none of them exported.
     assert total == LEFT_OUT_SERIES * 3
 
 
@@ -588,6 +588,8 @@ def test_the_rule_sorts_all_72_series():
 # reason that names another ground, document or amount fails here even after a rebuild.
 _BE_81 = {"expend_BE.csv", "9b997432-8eea-420d-b394-f71ec1f3d79f", "56K1279002.pdf",
           "55K3646002.pdf"}
+_BE_87 = {"expend_BE.csv", "9b997432-8eea-420d-b394-f71ec1f3d79f",
+          "3fdd32ed-9413-4408-8dc6-73e9fa9e22bc", "463b6290-0fc4-4c71-add9-d2d336bcddd0"}
 _ES_REPORTS = {"1928fe73-b721-4969-9d5f-a6409fdb5655", "5cce9991-aba4-466b-b1d9-ccb0fee33e6b",
                "76e0af10-e913-4451-8a90-996ccc7f548d"}
 _ES = {"expend_ES.csv", "notas_metodologicas.pdf", *_ES_REPORTS}
@@ -605,6 +607,7 @@ _NL_WWB = {"expend_NL.csv", "85141NED", "asa-inventory-nl-2021.pdf", "financien-
 REASONS = {
     ("ffa", "C", "BE"): ("1", _BE_81, "(scheme 81) is 2.92%, 2.60% and 2.90%"),
     ("fex", "C", "BE"): ("1", _BE_81, "(scheme 81) are 18.6%, 23.3% and 21.6%"),
+    ("fdi", "C", "BE"): ("2", _BE_87, "are 0.0017%, 0.0014% and 0.0011% of the 2022-2024"),
     ("ffa", "C", "ES"): ("12", _ES, "scheme 18 is 2.1%, 1.5% and 1.5%"),
     ("fol", "C", "ES"): ("12", _ES, "scheme 18 is 0.38%, 0.22% and 0.22%"),
     ("fsu", "C", "ES"): ("12", _ES, "scheme 18 is 0.093%, 0.055% and 0.055%"),
@@ -771,7 +774,7 @@ def test_open_points_sit_on_kept_series():
         ("ffa", ("CASH_P_FAM_ALL",), "BE"),
         ("fol", ("CASH", "CASH_P_OLD_PEN"), "BE"),
         ("fsu", ("CASH", "CASH_P_SRV_PEN"), "BE"),
-        ("fdi", ("CASH", "CASH_P_DIS_PEN"), "BE"),
+        ("fdi", ("CASH_P_DIS_PEN",), "BE"),
         ("fun", ("CASH", "CASH_P_UNE_FULL"), "BE"),
         ("fex", ("CASH_P_INC",), "BE"),
         ("fol", ("CASH_P_OLD_PEN",), "FR"),

@@ -223,10 +223,11 @@
 # scheme's pensions (items 1141111 and 1121111) changes by 0.2 to 1.6 percentage points a
 # year in 2010-2018, up in 2016 and down in the other years, and falls by 1.4 to 2.2
 # points in every year from 2019, from 38.4% in 2018 to 28.3% in 2024. We read the entry
-# as dated and find no fixed key in the 2022-2024 figures, so these series stay. A reading
-# that takes the unchanged entry and the steadier fall from 2019 as a trend still in use
-# leaves them out (ground 2), because no document names what it was computed from. The
-# federal ministry's brochure on the 2023 data (p. 8,
+# as dated and find no fixed key in the 2022-2024 figures, so the scheme takes no series
+# out. A reading that takes the unchanged entry and the steadier fall from 2019 as a trend
+# still in use leaves out each series that holds its pensions (ground 2), because no
+# document names what it was computed from. The federal ministry's brochure on the 2023
+# data (p. 8,
 # https://socialsecurity.belgium.be/sites/default/files/content/docs/en/publications/esspros/2026-01-16_essobs_data_2023_-_eng_update_03-02.pdf)
 # says data for a number of schemes "were not provided to us" for 2023, that no estimates
 # were made for them, and that they are a very small part of the total; it names no

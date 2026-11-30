@@ -563,6 +563,21 @@ LEFT_OUT: dict[tuple[str, tuple[str, ...], str], str] = {
         + ES_CASH_CARRIED
         + " Scheme 25 is 0.003%, 0.003% and 0.002%, divided as in CASH_P_SRV_PEN (ground 2)."
     ),
+    ("fdi", ("CASH",), "BE"): (
+        "Scheme 87's other periodic benefits for victims of war and terrorism (item 1121115) "
+        "are 0.0017%, 0.0014% and 0.0011% of the 2022-2024 cells (0.196, 0.177 and 0.151 "
+        f"million euro) in Eurostat's data by scheme ({BE_SCHEMES}). The ESSPROS quality "
+        f"report for Belgium, reference year 2024 (section 2, p. 19, {BE_QUALREP}; the 2022 "
+        f"and 2023 reports carry the same entry, {BE_QUALREP_2022} and {BE_QUALREP_2023}), "
+        "says that the total of \"the help to the beneficiaries\" is distributed over this "
+        "item and two benefits in kind (1111212 and 1121204) by \"a percentage calculated on "
+        "basis of the distribution of the type of help\". Table 1.1 (p. 6) names the scheme's "
+        "source, the sickness fund CAAMI (\"Budget data\"); no document says which figures "
+        "give the distribution, which the wording describes only by its resulting categories "
+        "(ground 2). Where a division stays (schemes 6 and 84 of the pension functions), the "
+        "basis is an amount, the retirement and survivors' pensions the Federal Pension "
+        "Service pays, and table 1.1 names that service's accounts as the source."
+    ),
     ("fdi", ("CASH",), "ES"): (
         ES_EMPLOYER_SURVEY
         + "scheme 18 is 0.13%, 0.08% and 0.08% of the 2022-2024 cells. Schemes 30 and 31, "
@@ -759,6 +774,12 @@ KEPT_EVIDENCE: dict[tuple[str, str], str] = {
         "(1151123, CASH_LUMP _O) is a tax credit outside CASH_P_FAM_ALL, which comes from "
         "schemes 20, 88, 89, 90 and 92."
     ),
+    ("fdi", "BE"): (
+        f"in Eurostat's data by scheme ({BE_SCHEMES}), scheme 87's cash items in this function "
+        "(1121115, CASH_PER _O, and the lump sums 1121123, CASH_LUMP _O) are outside "
+        "CASH_P_DIS_PEN, which comes from schemes 1, 3, 8, 9, 34, 36, 37, 39, 44, 49, 53, 82 "
+        "and 84."
+    ),
     ("fex", "BE"): (
         f"in Eurostat's data by scheme ({BE_SCHEMES}), scheme 81's item in this function "
         "(1182121, CASH_LUMP _O) is outside CASH_P_INC, which comes from scheme 55 only."
@@ -871,10 +892,10 @@ BE_SCHEME_39 = (
     "2018 to 28.3% in 2024. "
 )
 BE_SCHEME_39_READINGS = (
-    "We read the entry as dated and find no fixed key in the 2022-2024 figures, so these series "
-    "stay. A reading that takes the unchanged entry and the steadier fall from 2019 as a trend "
-    "still in use leaves them out (ground 2), because no document names what it was computed "
-    "from."
+    "We read the entry as dated and find no fixed key in the 2022-2024 figures, so the scheme "
+    "takes no series out. A reading that takes the unchanged entry and the steadier fall from "
+    "2019 as a trend still in use leaves out each series that holds its pensions (ground 2), "
+    "because no document names what it was computed from."
 )
 BE_SCHEME_85 = (
     " Table 1.1 (p. 6) names two sources for scheme 85 (Flemish social protection): the "
@@ -969,10 +990,10 @@ OPEN_POINTS: dict[tuple[str, tuple[str, ...], str], str] = {
         + BE_SCHEME_39_READINGS
         + BE_MISSING_2023
     ),
-    ("fdi", ("CASH", "CASH_P_DIS_PEN"), "BE"): (
-        f"in Eurostat's data by scheme ({BE_SCHEMES}), schemes 1 and 3 are 67.1% and 4.1%, "
-        "67.3% and 4.2%, and 67.7% and 4.2% of CASH in 2022-2024 (69.3% and 4.2%, 69.2% and "
-        "4.3%, and 69.5% and 4.3% of CASH_P_DIS_PEN). The ESSPROS quality report for Belgium, "
+    ("fdi", ("CASH_P_DIS_PEN",), "BE"): (
+        f"in Eurostat's data by scheme ({BE_SCHEMES}), schemes 1 and 3 are 69.3% and 4.2%, "
+        "69.2% and 4.3%, and 69.5% and 4.3% of CASH_P_DIS_PEN in 2022-2024. The ESSPROS "
+        "quality report for Belgium, "
         f"reference year 2024 (table 1.1, part 2, p. 7, {BE_QUALREP}), marks their economic "
         'accounts "Temporary estimation"; the federal note on those accounts (December 2024, '
         f"pp. 1-3, {BE_ECONOMIC_ACCOUNTS}) says they start from budget figures the social "
@@ -980,21 +1001,16 @@ OPEN_POINTS: dict[tuple[str, tuple[str, ...], str], str] = {
         "that edition stops at 2023. Table 1.1 (p. 2) also names the federal Vade Mecum, "
         '"Statistics data", for schemes 1, 3 and 53, and table 1.2 (p. 11) lists it beside the '
         "economic accounts for disability. Scheme 53 (allowances for disabled people) is "
-        "20.7%, 21.1% and 21.0% of CASH and 21.3%, 21.7% and 21.6% of CASH_P_DIS_PEN; for 2022 "
+        "21.3%, 21.7% and 21.6% of CASH_P_DIS_PEN; for 2022 "
         "and 2023 its cells match, to 0.01 million euro, table 3.2 of the Vade Mecum 2025 (p. "
         f"156, {BE_VADE_MECUM}) less the allowance for older people, and that table's source is "
-        "the federal social security ministry. Scheme 39 is 0.49%, 0.45% and 0.41% of CASH and "
-        "0.48%, 0.44% and 0.41% of CASH_P_DIS_PEN. "
+        "the federal social security ministry. Scheme 39 is 0.48%, 0.44% and 0.41% of "
+        "CASH_P_DIS_PEN. "
         + BE_SCHEME_39
         + BE_SCHEME_39_READINGS
-        + " Scheme 82's 2023 estimate from the five preceding years (p. 18) is about 0.01% of "
-        "each series. Scheme 83's unallocated spending, spread in proportion to its benefits "
-        "(pp. 18-19), is inside its 1.52%, 1.50% and 1.42% of CASH, and scheme 87's item keyed "
-        "by type of help (p. 19) is 0.002% or less of CASH. Table 1.1 (pp. 3-4) names the "
-        "paying bodies of schemes 29, 34 and 44 and leaves their type blank; they are 0.10%, "
-        "0.13% and 0.11% of CASH and of CASH_P_DIS_PEN."
-        + BE_SCHEME_85
-        + "1.16%, 0.86% and 0.78% of CASH."
+        + " Scheme 82's 2023 estimate from the five preceding years (p. 18) is 0.009% of "
+        "CASH_P_DIS_PEN. Table 1.1 (pp. 3-4) names the paying bodies of schemes 34 and 44 and "
+        "leaves their type blank; they are 0.10%, 0.13% and 0.11% of CASH_P_DIS_PEN."
         + BE_MISSING_2023
     ),
     ("fun", ("CASH", "CASH_P_UNE_FULL"), "BE"): (
