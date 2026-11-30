@@ -54,17 +54,24 @@ A series leaves, for every year and however small the amount, when
 1. a document calls the amount's source a survey, or a collection that covers only some
    units by design, and ties that source to the amount; or the document that describes how
    the amount is compiled says that a survey or a sample-based model estimates or divides
-   it, or may do so without saying which amounts. A survey that is one input of the
-   national accounts as a whole, or that gives first estimates until accounts arrive,
-   counts only when a document ties it to the amount;
+   it, or may do so without saying which amounts. That document is the ESSPROS quality
+   report or methodology, the methodology of the accounts ESSPROS is compiled from, or a
+   document that one of these names as the amount's source; a page on another dataset is
+   none of them. A survey that is one input of the national accounts as a whole, or that
+   gives first estimates until accounts arrive, counts only when a document ties it to the
+   amount;
+
 2. a document or the published figures show that a key divides the amount, and no document
    names what the key was computed from. A source named for a scheme's total does not name
    the key's input. Shares carried forward from earlier years count as named only if a
    document names the source of the earlier shares;
+
 3. no document names a source for the amount. A source counts as administrative or
    accounting when it is a public body's, a regulator's or a scheme manager's own
    accounts, records, returns or budget, also where the quality report types it "Budget
-   data", "Statistical data" or "Statistics data" or gives no type.
+   data", "Statistical data" or "Statistics data" or gives no type. A document that names
+   the national accounts for all of a country's schemes names a source for each of those
+   schemes' amounts; it does not name a key's input.
 
 A series stays, with an open point that gives the share affected, when the source and the
 key's input are named and only the method or the size is unpublished. That covers a
@@ -113,16 +120,25 @@ SCRIPT = "scripts/build_eurostat_household_benchmark_packages.py"
 API = "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data"
 EXTRACTED_AT = "2026-11-29"
 
-# The docstring states the leave-out rule; each ESSPROS package note repeats this paragraph.
-KEEP_RULE = " ".join(
-    next(
-        paragraph
-        for paragraph in __doc__.split("\n\n")
-        if paragraph.startswith(
-            "The ESSPROS cash-benefit packages keep a country's series only if"
+
+
+def _rule() -> tuple[str, ...]:
+    """The docstring's leave-out rule, one string per paragraph."""
+
+    paragraphs = [" ".join(paragraph.split()) for paragraph in __doc__.split("\n\n")]
+    first, last = (
+        next(n for n, paragraph in enumerate(paragraphs) if paragraph.startswith(opening))
+        for opening in (
+            "The ESSPROS cash-benefit packages keep a country's series only if",
+            '"No document" and "unpublished" mean',
         )
-    ).split()
-)
+    )
+    return tuple(paragraphs[first : last + 1])
+
+
+# The docstring states the leave-out rule; each ESSPROS package note repeats all of it.
+RULE = _rule()
+KEEP_RULE = RULE[0]
 
 GEOS = {
     "BE": "Belgium",
@@ -701,9 +717,28 @@ FR_SCH016 = (
     "We read them as the direct schemes of large public firms (SCH016): the ESSPROS "
     f"qualitative scheme file for France, 2024 ({FR_QUALSCH}), says SCH016 mainly provides "
     "old-age and survivors' pensions, and DREES's methodology annex describes those firms' "
-    f"direct schemes (2025 edition, Annexe 2, p. 166, {FR_ANNEXE_2}). The two documents "
-    "differ on which firms' pensions the direct schemes hold, and DREES does not state the "
-    "attribution."
+    "direct schemes, whose benefits it takes from the Social Security Directorate's data "
+    f"(2025 edition, Annexe 2, p. 166, {FR_ANNEXE_2}). The two documents differ on which "
+    "firms' pensions the direct schemes hold, and DREES does not state the attribution."
+)
+FR_PRIVATE_TOTALS = (
+    " DREES's published totals agree with the ESSPROS qualitative benefit file for France, "
+    f"2024 ({FR_QUALBEN}), which lists SCH058 and SCH059 items in health, old age, family and "
+    "unemployment only. The private employer sector's lines for other benefits in those four "
+    "(E11-11.9, E11-21.9, E11-30.9 and E11-42.9) sum to 15,757.29 and 16,949.30 million euro "
+    "in 2021 and 2022, and DREES publishes 15,730 and 16,920 for the two schemes (Comptes de "
+    f"la protection sociale 2025, detailed table 5, p. 206, {FR_CPS}; its sector totals equal "
+    "the open data's to rounding in those years, and the open data are 81 and 223 above them "
+    "in 2023 and 2024). SCH016's total in that table less the sector's remaining lines is "
+    "26.7, 28.8, 30.2 and 29.5 in 2021-2024. That is SCH016's part of the four lines less any "
+    "SCH058 or SCH059 amount in the remaining lines, two amounts no table gives apart. Line "
+    "E11-30.9 is 24.552% of line E11-42.9 in each year 2020-2024, which we read as one total "
+    "divided with fixed shares; the sector's pension lines change at other rates. The benefit "
+    "file asks for new or updated benefits only, but lists 759 benefits of 67 schemes, 730 "
+    "without a year and 21 that ended in 2006-2021, so we read it as cumulative. It is not a "
+    "full register: 35 schemes have no benefit in it, 23 of which the scheme file marks not "
+    "active. The review found no document or figure that places an SCH058 or SCH059 amount in "
+    "the cells."
 )
 
 
@@ -746,7 +781,7 @@ KEPT_EVIDENCE: dict[tuple[str, str], str] = {
         "survivor's pension: 164.16, 159.93 and 162.03) and another 1.29, 9.35 and 11.69; the "
         "remaining 1.40, 1.53 and 1.55 we read as care. No DREES line isolates the last two. "
         "The private employer sector's only amount inside the cells is its normal pensions "
-        "(line E11-21.1.11), 0.56%, 0.52% and 0.51%. " + FR_SCH016
+        "(line E11-21.1.11), 0.56%, 0.52% and 0.51%. " + FR_SCH016 + FR_PRIVATE_TOTALS
     ),
     ("fdi", "FR"): (
         "the ESSPROS qualitative benefit file for France, 2024 "
@@ -756,7 +791,7 @@ KEPT_EVIDENCE: dict[tuple[str, str], str] = {
         "amounts in the function are disability pensions, work-injury annuities and small "
         "lump sums (lines E11-12.1.21, E11-13.2.11, E11-12.9 and E11-13.9), 0.46%, 0.45% and "
         "0.46% of the 2022-2024 cells; the same file lists no disability item for SCH058 or "
-        "SCH059. " + FR_SCH016
+        "SCH059. " + FR_SCH016 + FR_PRIVATE_TOTALS
     ),
     ("fun", "FR"): (
         "the 2022-2024 cells equal the sum of DREES's ARE, ASR, ASS and ASP lines and "
@@ -1026,9 +1061,14 @@ OPEN_POINTS: dict[tuple[str, tuple[str, ...], str], str] = {
         "publishes, DREES's lines for pensions (E11-21.1.32), departure indemnities (E11-21.3) "
         "and early retirement (E11-42.2.99) together; the last two are outside the cells. It "
         "does not say which source fills which risk, and the review found no document that "
-        "ties the survey to the ESSPROS item. The annex names the insurers' accounts and "
-        "dataset 4161 is a related dataset, so the annex decides and keeps the series; a "
-        "strict reading takes the dataset's label and leaves it out. "
+        "ties the survey to the ESSPROS item. The annex, the accounts' methodology, says "
+        "these bodies' accounts are built from their returns to ACPR, which DREES reprocesses. "
+        "The ESSPROS quality report for France, 2024, lists the ACPR data and no "
+        'supplementary-pension survey (table 1.1, pp. 2-3, whose form says "Please be '
+        'exhaustive by mentioning all schemes"), and the estimates it describes for schemes '
+        "99 to 102 are of administration costs, other expenditure and receipts (section 2, "
+        "pp. 5-6). Neither names dataset 4161 as a source, so the annex decides and keeps the "
+        "series; a strict reading takes the dataset's label and leaves it out. "
         + FR_TABLE_1_2
         + "10.3%, 10.3% and 10.4%."
     ),
@@ -1039,6 +1079,7 @@ OPEN_POINTS: dict[tuple[str, tuple[str, ...], str], str] = {
         "E11-22.1.11 and E11-22.9) are 0.58%, 0.55% and 0.54% of CASH and 0.59%, 0.55% and "
         "0.55% of CASH_P_SRV_PEN in 2022-2024. "
         + FR_SCH016
+        + FR_PRIVATE_TOTALS
         + " The public employers' schemes SCH053-SCH057 and SCH066 have no survivors item "
         "either. Insurers (line E11-22.1.16) are 1.67%, 1.61% and 1.44% of CASH and 1.68%, "
         "1.62% and 1.45% of CASH_P_SRV_PEN, "
@@ -1165,7 +1206,9 @@ OPEN_POINTS: dict[tuple[str, tuple[str, ...], str], str] = {
         "scheme 29 (parental leave, which employers pay directly) is 3.24%, 2.73% and 2.28% of "
         "the 2022-2024 cells (219, 220 and 222 million euro in Eurostat's data by scheme, "
         f"{NL_SCHEMES}). The ESSPROS quality report for the Netherlands, reference year 2024 "
-        f"(table 1.1, p. 2, {NL_QUALREP}), names the national accounts for all schemes. CBS's "
+        f"(table 1.1, p. 2, {NL_QUALREP}), names the national accounts for all schemes, which "
+        "the rule counts as a source for each scheme's amount; the item (1151112) is scheme "
+        "29's only benefit, so nothing divides it. CBS's "
         f"ASA inventory 2021 ({NL_ASA}) names the employee insurance agency's labour accounts "
         'data (DS.30, "full coverage, not a sample", p. 45) for the imputed contributions '
         "behind payments during sick leave, pregnancy and birth (p. 75; section 42, p. 120) "
@@ -1749,17 +1792,15 @@ def named(geo: str, items: tuple[str, ...]) -> str:
 
 
 def left_out_note(dataset: Dataset) -> str:
-    rule = (
-        f"{KEEP_RULE} A series that does not meet this rule leaves for every year, however "
-        "small the amount: no source row, source cell, fact or consumer fact carries it. The "
-        f"docstring of {SCRIPT} numbers the three grounds. The pinned cube still holds every "
-        "cell; a build parses the whole cube, then keeps source rows only for the selected "
-        'cells (source_rows: selected). "No document" and "unpublished" mean that the review '
-        "found none in the public documents it could open. Percentages are rounded, bounds "
+    scope = (
+        "A series that does not meet this rule leaves for every year, however small the "
+        "amount: no source row, source cell, fact or consumer fact carries it. The pinned "
+        "cube still holds every cell; a build parses the whole cube, then keeps source rows "
+        "only for the selected cells (source_rows: selected). Percentages are rounded, bounds "
         "included. The series left out, with the ground and the share:"
     )
     reasons = [f"{named(geo, items)}: {reason}" for geo, items, reason in dataset.left_out]
-    return "\n\n".join([rule, *reasons])
+    return "\n\n".join([*RULE, scope, *reasons])
 
 
 def kept_evidence_note(dataset: Dataset) -> str:

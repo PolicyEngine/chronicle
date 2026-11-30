@@ -10,15 +10,50 @@
 # between benefits or functions, a document states the division or names the data it was
 # computed from; and no document ties a survey, a sample-based model or a collection that
 # covers only some units by design to the amount, by saying that it supplies, estimates or
-# divides the amount, or that it may do so without saying which amounts. A series that
-# does not meet this rule leaves for every year, however small the amount: no source row,
-# source cell, fact or consumer fact carries it. The docstring of
-# scripts/build_eurostat_household_benchmark_packages.py numbers the three grounds. The
-# pinned cube still holds every cell; a build parses the whole cube, then keeps source
-# rows only for the selected cells (source_rows: selected). "No document" and
-# "unpublished" mean that the review found none in the public documents it could open.
-# Percentages are rounded, bounds included. The series left out, with the ground and the
-# share:
+# divides the amount, or that it may do so without saying which amounts.
+#
+# A series leaves, for every year and however small the amount, when
+#
+# 1. a document calls the amount's source a survey, or a collection that covers only some
+# units by design, and ties that source to the amount; or the document that describes how
+# the amount is compiled says that a survey or a sample-based model estimates or divides
+# it, or may do so without saying which amounts. That document is the ESSPROS quality
+# report or methodology, the methodology of the accounts ESSPROS is compiled from, or a
+# document that one of these names as the amount's source; a page on another dataset is
+# none of them. A survey that is one input of the national accounts as a whole, or that
+# gives first estimates until accounts arrive, counts only when a document ties it to the
+# amount;
+#
+# 2. a document or the published figures show that a key divides the amount, and no
+# document names what the key was computed from. A source named for a scheme's total does
+# not name the key's input. Shares carried forward from earlier years count as named only
+# if a document names the source of the earlier shares;
+#
+# 3. no document names a source for the amount. A source counts as administrative or
+# accounting when it is a public body's, a regulator's or a scheme manager's own accounts,
+# records, returns or budget, also where the quality report types it "Budget data",
+# "Statistical data" or "Statistics data" or gives no type. A document that names the
+# national accounts for all of a country's schemes names a source for each of those
+# schemes' amounts; it does not name a key's input.
+#
+# A series stays, with an open point that gives the share affected, when the source and
+# the key's input are named and only the method or the size is unpublished. That covers a
+# missing or late administrative reporter, a provisional or budget figure from a named
+# administrative source (Eurostat's provisional flags are listed in each package note),
+# and an amount repeated or projected from earlier years whose source a document names.
+# Where documents differ, the one closest to the amount decides: first a document that
+# names the benefit or the transaction, then one that names its scheme in the accounts
+# ESSPROS is compiled from, then one on a related dataset or module; the note reports
+# each. Whether a published comparison uses a series plays no part.
+#
+# "No document" and "unpublished" mean that the review found none in the public documents
+# it could open.
+#
+# A series that does not meet this rule leaves for every year, however small the amount:
+# no source row, source cell, fact or consumer fact carries it. The pinned cube still
+# holds every cell; a build parses the whole cube, then keeps source rows only for the
+# selected cells (source_rows: selected). Percentages are rounded, bounds included. The
+# series left out, with the ground and the share:
 #
 # ES CASH: The total includes employers' direct benefits (schemes 17 and 18, one entry in
 # the reports). The ESSPROS quality reports for Spain type their sources "Survey and

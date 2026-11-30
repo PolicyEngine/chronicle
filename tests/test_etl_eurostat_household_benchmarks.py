@@ -32,12 +32,14 @@ from chronicle.source_package import (
     load_source_package,
     validate_source_package,
 )
-from chronicle.store import save_facts_jsonl
+from chronicle.store import load_facts_jsonl, save_facts_jsonl
+from chronicle.sources.cells import load_source_cells_jsonl
 from chronicle.sources.rows import (
     build_source_row_key,
     load_source_rows_jsonl,
     save_source_rows_jsonl,
 )
+from chronicle.suite import build_source_suite
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 BUILDER_PATH = REPO_ROOT / "scripts" / "build_eurostat_household_benchmark_packages.py"
@@ -496,6 +498,50 @@ def test_no_left_out_series_reaches_rows_cells_facts_or_the_ledger(tmp_path):
     assert total == LEFT_OUT_SERIES * 3
 
 
+def test_the_suite_entry_point_writes_no_left_out_series(tmp_path):
+    # build_source_suite, the path that writes the published artifacts, hands its writers
+    # the package's kept rows: its five outputs hold the same row keys, none left out.
+    alias = "eurostat-spr-exp-fex"
+    package, rows, facts = _outputs(alias)
+    kept = {build_source_row_key(row) for row in rows}
+    left_out = _left_out_row_keys(alias)
+    assert len(kept) == len(facts) == 18
+    assert len(left_out) == 18
+    assert not kept & left_out
+
+    report = build_source_suite(alias, tmp_path / alias, year=PACKAGES[alias][1])
+
+    assert report.valid, report.to_dict()
+    outputs = report.outputs
+    written = {
+        "source_rows": {
+            build_source_row_key(row) for row in load_source_rows_jsonl(outputs["source_rows"])
+        },
+        "source_cells": {
+            cell.source_row_key
+            for cell in load_source_cells_jsonl(outputs["source_cells"])
+            if cell.source_row_key is not None  # the header row
+        },
+        "facts": {
+            key for fact in load_facts_jsonl(outputs["facts"]) for key in fact.source_row_keys
+        },
+        "consumer_facts": {
+            key
+            for line in Path(outputs["consumer_facts"]).read_text().splitlines()
+            for key in json.loads(line)["lineage"]["source_row_keys"]
+        },
+    }
+    with sqlite3.connect(outputs["database"]) as connection:
+        for table in ("source_rows", "source_row_values"):
+            written[f"ledger {table}"] = {
+                key
+                for (key,) in connection.execute(f"SELECT DISTINCT source_row_key FROM {table}")
+            }
+    for name, keys in written.items():
+        assert keys == kept, name
+        assert not keys & left_out, name
+
+
 def _esspros_datasets():
     return {
         dataset.dataset_id.removeprefix("spr_exp_"): dataset
@@ -536,15 +582,102 @@ def test_the_rule_sorts_all_72_series():
     assert len(facts) == KEPT_SERIES * 3
 
 
+# Why each left-out series leaves: its grounds, the documents it cites and the shares of
+# the cells it rests on. Written by hand and compared with the builder's reasons, so a
+# reason that names another ground, document or amount fails here even after a rebuild.
+_BE_81 = {"expend_BE.csv", "9b997432-8eea-420d-b394-f71ec1f3d79f", "56K1279002.pdf",
+          "55K3646002.pdf"}
+_ES_REPORTS = {"1928fe73-b721-4969-9d5f-a6409fdb5655", "5cce9991-aba4-466b-b1d9-ccb0fee33e6b",
+               "76e0af10-e913-4451-8a90-996ccc7f548d"}
+_ES = {"expend_ES.csv", "notas_metodologicas.pdf", *_ES_REPORTS}
+_FR = {"dataset 305", "Annexe 2"}
+_FR_PUBLIC = {*_FR, "ESSPROS_QUALREP_A_FR_2024.pdf"}
+_IE = {"expend_IE.csv", "3765c7bd-8457-4b3d-95c0-f35daca4997c"}
+_LT = {"expend_LT.csv", "301cb87a-0924-4441-bb89-a3fa1b17157e", "ESSPROS_QUALREP_A_LT_2023.pdf",
+       "7f91cbe5-b143-4bde-89cf-ff045b622467"}
+_NL_PENSIONS = {"expend_NL.csv", "asa-inventory-nl-2021.pdf",
+                "9fdb4ae9-a7c9-483f-a959-d0dba922b841", "0386c7e7-559c-4973-967c-d4d4af95ee4f",
+                "baa91027-f837-4e10-acaf-2512a3a56739", "e52520ef-204e-44b5-97c1-a6294a797e43",
+                "01e0a0e4-6a8b-43f4-8f55-cd9edc8ffc80", "0fd95e4a-0baa-4798-ae4f-973fabd21f83",
+                "08c4f6a9-e6ca-4119-b0cb-1095c36a791f"}
+_NL_WWB = {"expend_NL.csv", "85141NED", "asa-inventory-nl-2021.pdf", "financien-gemeenten"}
+REASONS = {
+    ("ffa", "C", "BE"): ("1", _BE_81, "(scheme 81) is 2.92%, 2.60% and 2.90%"),
+    ("fex", "C", "BE"): ("1", _BE_81, "(scheme 81) are 18.6%, 23.3% and 21.6%"),
+    ("ffa", "C", "ES"): ("12", _ES, "scheme 18 is 2.1%, 1.5% and 1.5%"),
+    ("fol", "C", "ES"): ("12", _ES, "scheme 18 is 0.38%, 0.22% and 0.22%"),
+    ("fsu", "C", "ES"): ("12", _ES, "scheme 18 is 0.093%, 0.055% and 0.055%"),
+    ("fdi", "C", "ES"): ("12", _ES, "scheme 18 is 0.13%, 0.08% and 0.08%"),
+    ("fun", "C", "ES"): ("12", _ES, "redundancy compensation is 21.7%, 21.7% and 23.4%"),
+    ("ffa", "P", "ES"): ("2", _ES, "Scheme 30 is 58.2%, 59.3% and 60.5%"),
+    ("fol", "P", "ES"): ("2", _ES, "Schemes 30 and 31 are 0.13%, 0.12% and 0.12%"),
+    ("fsu", "P", "ES"): ("2", {"expend_ES.csv", "76e0af10-e913-4451-8a90-996ccc7f548d"},
+                         "Scheme 25 is 0.003%, 0.003% and 0.002%"),
+    ("fdi", "P", "ES"): ("2", _ES, "Schemes 30 and 31 are 0.43%, 0.40% and 0.45%"),
+    ("fex", "CP", "ES"): ("2", {*_ES, "INFORME_RRMM2024.pdf"},
+                          "Schemes 30 and 31 are 44.9%, 38.3% and 37.2%"),
+    ("ffa", "C", "FR"): ("12", _FR, "is 4.8%, 4.9% and 4.9%"),
+    ("fol", "C", "FR"): ("1", _FR, "line E11-21.9, which also covers SCH016 and so bounds the "
+                                   "share, is 0.79%, 0.80% and 0.77%"),
+    ("fun", "C", "FR"): ("1", _FR, "line E11-42.9, which also covers SCH016 and so bounds the "
+                                   "share, is 15.3%, 15.7% and 15.4%"),
+    ("ffa", "P", "FR"): ("2", {*_FR_PUBLIC, "ESSPROS_QUALBEN_A_FR_2024.xlsx"},
+                         "E11-30.5.12) are 13.2%, 12.9% and 12.8%"),
+    ("fdi", "C", "FR"): ("2", _FR_PUBLIC, "about 1.08%, 1.06% and 1.07%"),
+    ("fex", "C", "FR"): ("2", {*_FR_PUBLIC, "ESSPROS_QUALBEN_A_FR_2024.xlsx"},
+                         "upper bounds of 2.7%, 1.4% and 3.0%"),
+    ("fol", "CP", "IE"): ("2", _IE, "Scheme 27 (government employment) is 22.8%, 22.3% and 23.4%"),
+    ("fsu", "CP", "IE"): ("2", {*_IE, "53904462-c8ae-4b26-bb2d-915748421d37"},
+                          "Scheme 27 (government employment) is 50.6%, 31.3% and 32.5%"),
+    ("fsu", "C", "LT"): ("1", _LT, "(scheme 28) are 10.7%, 11.6% and 12.7%"),
+    ("fdi", "C", "LT"): ("1", _LT, "(scheme 28) are 0.85%, 1.00% and 0.93%"),
+    ("fun", "C", "LT"): ("1", {*_LT, "24051841-994b-4dab-b57f-2348b512985d",
+                               "ea7d3b3e-9465-4351-82fc-d45734c8a208"},
+                         "(scheme 28) are 31.1%, 30.2% and 28.8%"),
+    ("fol", "CP", "NL"): ("12", _NL_PENSIONS, "(schemes 1-5) are 44.5%, 45.4% and 44.8%"),
+    ("fsu", "CP", "NL"): ("12", _NL_PENSIONS, "(schemes 1-5) are 93.5%, 93.6% and 93.5%"),
+    ("fdi", "CP", "NL"): ("12", _NL_PENSIONS, "(schemes 1-5) are 3.5%, 3.6% and 3.2%"),
+    ("fun", "CP", "NL"): ("2", _NL_WWB, "(WWB, scheme 44) is 19.5%, 19.6% and 14.2%"),
+    ("fex", "CP", "NL"): ("2", _NL_WWB, "(WWB, scheme 44) is 40.2%, 34.9% and 40.2%"),
+}
+
+
+def _document(url: str) -> str:
+    """The part of a cited URL that identifies the document."""
+    for name, part in (
+        ("dataset 305", "/datasets/305_"),
+        ("Annexe 2", "Annexe%202"),
+        ("85141NED", "/85141NED/"),
+    ):
+        if part in url:
+            return name
+    return url.rsplit("/", 1)[-1]
+
+
+def test_each_left_out_series_gives_its_expected_ground_documents_and_share():
+    reasons = {
+        (code, "".join("CP"[datasets.items.index(item)] for item in items), geo): reason
+        for (code, items, geo), reason in _builder().LEFT_OUT.items()
+        for datasets in [_esspros_datasets()[code]]
+    }
+    assert set(reasons) == set(REASONS)
+    assert sum(len(letters) for _code, letters, _geo in REASONS) == LEFT_OUT_SERIES
+    for key, (grounds, documents, share) in REASONS.items():
+        reason = reasons[key]
+        found = re.findall(r"\bground ([123])\b", reason, flags=re.IGNORECASE)
+        assert "".join(sorted(set(found))) == grounds, key
+        cited = {_document(url) for url in re.findall(r"https://[^\s,;()]+", reason)}
+        assert cited == documents, key
+        assert share in reason, key
+
+
 def test_every_reason_and_open_point_cites_a_document_and_a_share():
     builder = _builder()
     for texts in (builder.LEFT_OUT, builder.OPEN_POINTS):
         for key, text in texts.items():
             assert "https://" in text, key
             assert re.search(r"\d%", text), key
-    # Each reason gives the ground of the rule; each text uses one name per item.
-    for (code, items, geo), reason in builder.LEFT_OUT.items():
-        assert re.search(r"\bground [123]\b", reason), (code, items, geo)
+    # Each text uses one name per item.
     for key in (*builder.LEFT_OUT, *builder.OPEN_POINTS):
         code, items, geo = key
         assert items and set(items) <= set(_esspros_datasets()[code].items), key
@@ -553,28 +686,50 @@ def test_every_reason_and_open_point_cites_a_document_and_a_share():
 
 def test_the_notes_repeat_the_rule_in_the_builder_docstring():
     builder = _builder()
-    doc = " ".join(builder.__doc__.split())
-    assert builder.KEEP_RULE in doc
-    for line in (
+    assert " ".join(builder.RULE) in " ".join(builder.__doc__.split())
+    assert builder.KEEP_RULE == builder.RULE[0]
+    # The clauses the sorting turns on, pinned here so that a reworded rule fails.
+    openings = (
+        "The ESSPROS cash-benefit packages keep a country's series only if three things hold",
         "A series leaves, for every year and however small the amount, when",
         "1. a document calls the amount's source a survey",
         "2. a document or the published figures show that a key divides the amount",
         "3. no document names a source for the amount.",
         "A series stays, with an open point that gives the share affected,",
-    ):
-        assert line in doc, line
-    evidence_scope = next(
-        " ".join(paragraph.split())
-        for paragraph in builder.__doc__.split("\n\n")
-        if paragraph.startswith('"No document"')
+        '"No document" and "unpublished" mean that the review found none',
     )
+    assert len(builder.RULE) == len(openings)
+    for paragraph, opening in zip(builder.RULE, openings):
+        assert paragraph.startswith(opening), opening
+    for number, clause in (
+        (0, "where the amount is divided between benefits or functions, a document states "
+            "the division or names the data it was computed from"),
+        (2, "estimates or divides it, or may do so without saying which amounts."),
+        (2, "That document is the ESSPROS quality report or methodology, the methodology of "
+            "the accounts ESSPROS is compiled from, or a document that one of these names as "
+            "the amount's source; a page on another dataset is none of them."),
+        (3, "A source named for a scheme's total does not name the key's input."),
+        (3, "Shares carried forward from earlier years count as named only if a document "
+            "names the source of the earlier shares;"),
+        (4, "A document that names the national accounts for all of a country's schemes "
+            "names a source for each of those schemes' amounts; it does not name a key's "
+            "input."),
+        (5, "when the source and the key's input are named and only the method or the size "
+            "is unpublished."),
+        (5, "Where documents differ, the one closest to the amount decides: first a document "
+            "that names the benefit or the transaction, then one that names its scheme in "
+            "the accounts ESSPROS is compiled from, then one on a related dataset or module; "
+            "the note reports each."),
+        (5, "Whether a published comparison uses a series plays no part."),
+    ):
+        assert clause in builder.RULE[number], clause
     leave_scope = (
         "A series that does not meet this rule leaves for every year, "
         "however small the amount:"
     )
     for dataset in _esspros_datasets().values():
         note = _package_note(dataset)
-        for text in (builder.KEEP_RULE, evidence_scope, leave_scope):
+        for text in (*builder.RULE, leave_scope):
             assert note.count(text) == 1, (dataset.package_id, text[:40])
 
 
