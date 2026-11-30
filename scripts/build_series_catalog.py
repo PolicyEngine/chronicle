@@ -1449,9 +1449,9 @@ class UuidRegistry:
     * retire — ``retired: true`` with the unchanged UUID; ``note`` required.
       The identity left the catalog; its binding stays reserved but dormant.
     * revive — ``revived: true`` with the unchanged UUID; written
-      automatically when a retired identity is observed again. Never for
-      a key whose lineage was handed over (consumed by a succeeds event):
-      that key is terminal.
+      automatically when an ordinary retired identity is observed again.
+      A consumed key cannot revive its retired binding. It may receive
+      another eligible placeholder's lineage through a succeeds event.
     * reclaim — ``reclaimed: true`` on a retired, handed-over key, with a
       UUID new to the registry; ``note`` required. The key starts a NEW
       lineage and is ordinary again (later drops retire, returns revive).
@@ -2316,11 +2316,9 @@ def build_catalog(
         """Plan a reclaim of ``canon_key`` on ``row_uuid``, which must be
         new to the registry; return ``row_uuid``.
 
-        The key handed its lineage over through a succeeds event and is
-        retired, so it is terminal: the grammar refuses to revive it (and
-        so to supersede it, which needs a live binding). Anything that
-        reappears under it is a NEW series, and a reclaim is the one event
-        that starts one there. The old UUID stays with its lineage.
+        Reclaim starts a new lineage at a retired, consumed key. Its old
+        UUID stays with the lineage that was handed over. A valid
+        enrichment into the key takes precedence over starting a new series.
         """
         plan["mints"].append(
             dict(
@@ -2342,9 +2340,8 @@ def build_catalog(
     ) -> str:
         binding = registry.binding(canon_key)
         prior_uuid = prior["uuid"] if prior else None
-        # Retired after handing its lineage over through a succeeds event.
-        # A key that returned as a later hop's successor is live, so it is
-        # not handed over here (the grammar still bars it as a predecessor).
+        # A retired, consumed binding cannot be revived. A key can also
+        # be consumed and live if it later received another lineage.
         handed_over = (
             not registry.is_live(canon_key) and canon_key in registry.consumed
         )
@@ -2369,13 +2366,13 @@ def build_catalog(
             )
             if replacement_owner is not None and handed_over:
                 raise SystemExit(
-                    f"identity {canon_key} handed its lineage over, so only "
-                    "a reclaim can re-establish it, and the catalog row's "
+                    f"identity {canon_key} handed its lineage over and "
+                    "this row cannot hand over a lineage to it. The catalog row's "
                     f"uuid {prior_uuid} is already known to the registry "
                     f"(first bound to {replacement_owner}) — a reclaimed "
                     "identity is a NEW series and mints fresh: give the "
-                    "row an unregistered uuid, or delete it so the builder "
-                    "reclaims with a fresh one"
+                    "row an unregistered uuid, or preserve any curated aliases "
+                    "before deleting the row to reclaim with a fresh uuid"
                 )
             if replacement_owner is not None:
                 raise SystemExit(
@@ -2384,8 +2381,8 @@ def build_catalog(
                     f"(first bound to {replacement_owner}) — superseding "
                     "UUIDs must be new"
                 )
-            # A handed-over key is terminal: the grammar refuses the revive
-            # a supersede would need. The row's uuid starts the key's new
+            # The grammar refuses the revive a supersede would need on a
+            # retired, consumed binding. The row's uuid starts the key's new
             # lineage through a reclaim instead, as the handed-over branch
             # below does with a fresh uuid. No live binding changes, so no
             # remint ceremony applies.
@@ -2592,7 +2589,7 @@ def build_catalog(
                 "geography": geography,
                 "entity": None,
                 "sources": [],
-                "aliases": sorted(curated_aliases),
+                "aliases": sorted(curated_aliases - {concept}),
                 "source_concepts": [],
                 "rid_patterns": [],
                 "first_observed_period": None,

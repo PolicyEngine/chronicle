@@ -198,15 +198,19 @@ were closed on 2026-08-09 by chronicle#153:
   the registry grammar admits the retire + succeeds pair.
 - 2026-10-18: when a catalog row's UUID differed from its key's binding,
   `resolve_uuid` planned the curator remint (revive the key if retired,
-  then supersede it to the row's UUID) even when the key had retired after
-  handing its lineage over. The grammar refuses to revive a handed-over
+  then supersede it to the row's UUID) even when the key was retired and
+  had handed its lineage over. The grammar refuses to revive a handed-over
   key, so staging rejected the plan before any write. A docket entry that
   gains a country reaches this: it re-keys a geography-free placeholder
   row onto the country key (finding L2 of #360's second review). The
-  builder now reclaims the key on the row's UUID. That needs no ceremony,
-  because no live binding changes. A row whose UUID the registry already
-  knows is refused at plan time, and the message names the cause. The
-  enrichment differential now has a docket call-site arm as well.
+  builder tries eligible enrichment first, then reclaims the key on the
+  row's UUID if it is new to the registry. The reclaim itself needs no
+  ceremony. A different, registered UUID that cannot be handed over is
+  refused at plan time. A row carrying the key's former UUID still takes
+  the existing fresh-UUID path. An alias promoted to the docket row's
+  canonical concept is removed from its alias list so the row can still
+  be found and enriched on the first observation. The enrichment
+  differential now has a docket call-site arm as well.
 
 ## Country geography on Colorado-scoped concepts, and one raw series id (2026-09-04)
 

@@ -6234,12 +6234,11 @@ def test_enrichment_is_planned_exactly_when_the_grammar_admits_it(
 # Finding L2 of the chronicle#360 round-2 review (pre-existing). When a
 # catalog row carried a UUID other than its key's binding, resolve_uuid
 # planned the gated remint (revive the key if retired, then supersede it to
-# the row's UUID) even when the key had retired after handing its lineage
+# the row's UUID) even when the key was retired and had handed its lineage
 # over through a succeeds event. The grammar refuses to revive such a key,
 # so staging rejected the plan before any write. A docket entry that gains
 # a country reaches this: it re-keys a geography-free placeholder row onto
-# the country key. The builder now reclaims the key on the row's UUID, the
-# move the grammar provides for a handed-over key.
+# the country key. An unused row UUID can start a new lineage there.
 
 LINEAGE = "agency.lineage"
 RECLAIM_NOTE = "identity re-established after its lineage was handed over"
@@ -6264,8 +6263,8 @@ def test_a_curated_row_uuid_reclaims_a_handed_over_key(
     # The catalog holds a geography-free docket row carrying a hand-edited,
     # unregistered U2, and the docket entry gains country US, so the row
     # re-keys onto B. Base planned revive B + supersede B -> U2, and staging
-    # refused both ("revives a consumed lineage", then "share uuid"). B is
-    # terminal: U2 starts its new lineage through a reclaim, which needs no
+    # refused both ("revives a consumed lineage", then "share uuid").
+    # U2 starts B's new lineage through a reclaim, which needs no
     # ceremony because no live binding changes.
     events = _b_handed_to_e()
     registry = _registry(tmp_path, events)
@@ -6301,6 +6300,7 @@ def test_a_curated_row_uuid_reclaims_a_handed_over_key(
 
 def test_a_handed_over_key_reclaims_the_row_uuid_through_main(
     tmp_path: pathlib.Path,
+    capsys: pytest.CaptureFixture[str],
 ) -> None:
     # The same move end to end, with E's observation withdrawn (E retired)
     # so nothing else changes: main writes exactly the reclaim without
@@ -6315,6 +6315,7 @@ def test_a_handed_over_key_reclaims_the_row_uuid_through_main(
         encoding="utf-8",
     )
     assert bsc.main(argv + ["--check"]) == 1  # the reclaim is unrecorded
+    assert "identities missing from the registry" in capsys.readouterr().err
     assert bsc.main(argv) == 0
     assert bsc.main(argv + ["--check"]) == 0
     assert [
@@ -6334,6 +6335,61 @@ def test_a_handed_over_key_reclaims_the_row_uuid_through_main(
         (tmp_path / "catalog.json").read_bytes(),
         (tmp_path / "registry.jsonl").read_bytes(),
     ) == snapshot
+
+
+def test_a_curated_alias_reclaim_can_enrich_on_first_print(
+    tmp_path: pathlib.Path,
+) -> None:
+    events = _b_handed_to_e() + [
+        dict(_E, uuid=U1, retired=True, note="observation withdrawn upstream"),
+    ]
+    argv = _repo(tmp_path, [], seed={"series": [_US_ENTRY]})
+    _registry(tmp_path, events)
+    catalog_path = tmp_path / "catalog.json"
+    prior = dict(_docket_row("agency.elsewhere", U2, None),
+                 aliases=[LINEAGE, "agency.other_spelling"])
+    catalog_path.write_text(json.dumps({"series": [prior]}) + "\n")
+
+    assert bsc.main(argv) == 0
+    catalog = json.loads(catalog_path.read_text())
+    (row,) = catalog["series"]
+    assert (_key(row), row["uuid"]) == (_key(_B), U2)
+    assert row["aliases"] == ["agency.other_spelling"]
+    assert catalog["ambiguous_aliases"] == []
+
+    # Match the reclaimed placeholder by its canonical concept at a finer
+    # identity, as the first observation does.
+    (tmp_path / "obs.jsonl").write_text(json.dumps(_row(LINEAGE)) + "\n")
+    assert bsc.main(argv) == 0
+    assert bsc.main(argv + ["--check"]) == 0
+    (row,) = json.loads(catalog_path.read_text())["series"]
+    assert (row["status"], row["uuid"]) == ("observed", U2)
+    assert [(_event_kind(e), e["uuid"])
+            for e in _registry_lines(tmp_path)[len(events):]] == [
+        ("reclaimed", U2), ("retired", U2), ("succeeds", U2),
+    ]
+
+
+def test_a_handed_over_key_can_succeed_an_eligible_placeholder(
+    tmp_path: pathlib.Path,
+) -> None:
+    predecessor = _mint(LINEAGE, U2)
+    events = _b_handed_to_e() + [
+        dict(_E, uuid=U1, retired=True, note="observation withdrawn upstream"),
+        predecessor,
+    ]
+    catalog, plan = _build(
+        tmp_path, [], existing={"series": [_docket_row(LINEAGE, U2, None)]},
+        registry_entries=events, docket={"series": [_US_ENTRY]},
+    )
+    planned = _plan_events(plan)
+    assert [(_key(e), _event_kind(e), e["uuid"]) for e in planned] == [
+        (_key(predecessor), "retired", U2), (_key(_B), "succeeds", U2),
+    ]
+    staged = _registry(tmp_path, events).stage(planned)
+    assert _key(_B) in staged.consumed
+    assert staged.binding(_key(_E)) == U1
+    assert bsc.registry_agreement_problems(catalog, staged) == []
 
 
 def test_a_registered_row_uuid_never_reclaims_a_handed_over_key(
@@ -6412,15 +6468,11 @@ def test_docket_enrichment_is_planned_exactly_when_the_grammar_admits_it(
 ) -> None:
     """The differential above, at the docket call site.
 
-    A docket entry keys its row by its own name and country, not by the
-    row it matches. So unlike an observed bucket it can re-key a
-    placeholder onto a key that handed its lineage over and retired (the
-    class of finding L2), and it can reach a placeholder of another
-    concept through a curated alias. For any history the grammar admits,
-    any existing docket-only row (as above, or carrying a UUID the
-    registry never met; of the entry's concept, or of another concept
-    that lists the entry's name as an alias) and a docket entry declaring
-    no country, US or GB, the same four properties hold: a hop is planned
+    A docket entry keys its row by its own name and country. This arm
+    covers a placeholder re-keyed onto a retired, consumed key (finding
+    L2) and a placeholder matched through a curated alias. Sample admitted
+    histories, single existing rows carrying registered or unregistered
+    UUIDs, and entries declaring no country, US or GB. A hop is planned
     exactly when the grammar admits it, every plan stages and agrees with
     the catalog, a refusal is a plan-time diagnostic, and without a hop the
     row takes its key's binding or a UUID new to the registry.
