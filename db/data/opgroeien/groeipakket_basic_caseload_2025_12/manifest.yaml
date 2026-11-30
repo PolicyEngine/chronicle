@@ -1,4 +1,4 @@
-source_id: opgroeien
+source_id: belgium
 package_id: opgroeien-groeipakket-basic-caseload-2025-12
 dataset: opgroeien_groeipakket_basic_caseload_2025_12
 publisher: Opgroeien (Agentschap Opgroeien regie), Flemish Community
@@ -25,8 +25,8 @@ files:
       r2:
         provider: r2
         bucket: ledger-raw
-        key: raw/belgium/opgroeien/opgroeien-groeipakket-basic-caseload-2025-12/2025/508c49236221b0bd246f46cab25f36cdc6f61222dbbe9a64a88c67fe37f3de20/opgroeien_groeipakket_basic_caseload_2025_12.csv
-        uri: r2://ledger-raw/raw/belgium/opgroeien/opgroeien-groeipakket-basic-caseload-2025-12/2025/508c49236221b0bd246f46cab25f36cdc6f61222dbbe9a64a88c67fe37f3de20/opgroeien_groeipakket_basic_caseload_2025_12.csv
+        key: raw/belgium/opgroeien-groeipakket-basic-caseload-2025-12/2025/508c49236221b0bd246f46cab25f36cdc6f61222dbbe9a64a88c67fe37f3de20/opgroeien_groeipakket_basic_caseload_2025_12.csv
+        uri: r2://ledger-raw/raw/belgium/opgroeien-groeipakket-basic-caseload-2025-12/2025/508c49236221b0bd246f46cab25f36cdc6f61222dbbe9a64a88c67fe37f3de20/opgroeien_groeipakket_basic_caseload_2025_12.csv
   source_capture:
     filename: opgroeien-groeipakket-2025-12-dashboard-capture.zip
     source_url: https://www.opgroeien.be/kennis/cijfers-en-onderzoek/groeipakket/cijfers-op-maat
@@ -44,5 +44,5 @@ files:
       r2:
         provider: r2
         bucket: ledger-raw
-        key: raw/belgium/opgroeien/opgroeien-groeipakket-basic-caseload-2025-12/source_capture/aa3a6158006e05db0d326ed1e00836d623607a4d5108a9aa96a5323c1c124bd0/opgroeien-groeipakket-2025-12-dashboard-capture.zip
-        uri: r2://ledger-raw/raw/belgium/opgroeien/opgroeien-groeipakket-basic-caseload-2025-12/source_capture/aa3a6158006e05db0d326ed1e00836d623607a4d5108a9aa96a5323c1c124bd0/opgroeien-groeipakket-2025-12-dashboard-capture.zip
+        key: raw/belgium/opgroeien-groeipakket-basic-caseload-2025-12/source_capture/aa3a6158006e05db0d326ed1e00836d623607a4d5108a9aa96a5323c1c124bd0/opgroeien-groeipakket-2025-12-dashboard-capture.zip
+        uri: r2://ledger-raw/raw/belgium/opgroeien-groeipakket-basic-caseload-2025-12/source_capture/aa3a6158006e05db0d326ed1e00836d623607a4d5108a9aa96a5323c1c124bd0/opgroeien-groeipakket-2025-12-dashboard-capture.zip

@@ -1,4 +1,4 @@
-source_id: iriscare
+source_id: belgium
 package_id: iriscare-child-benefit-caseload-2025-12
 dataset: iriscare_child_benefit_caseload_2025_12
 publisher: Iriscare, Common Community Commission of Brussels-Capital
@@ -26,8 +26,8 @@ files:
       r2:
         provider: r2
         bucket: ledger-raw
-        key: raw/belgium/iriscare/iriscare-child-benefit-caseload-2025-12/2025/7666027bdc5d793a05184bf766148966b717049d8e07044ef645ed049fe11e20/iriscare_child_benefit_caseload_2025_12.csv
-        uri: r2://ledger-raw/raw/belgium/iriscare/iriscare-child-benefit-caseload-2025-12/2025/7666027bdc5d793a05184bf766148966b717049d8e07044ef645ed049fe11e20/iriscare_child_benefit_caseload_2025_12.csv
+        key: raw/belgium/iriscare-child-benefit-caseload-2025-12/2025/7666027bdc5d793a05184bf766148966b717049d8e07044ef645ed049fe11e20/iriscare_child_benefit_caseload_2025_12.csv
+        uri: r2://ledger-raw/raw/belgium/iriscare-child-benefit-caseload-2025-12/2025/7666027bdc5d793a05184bf766148966b717049d8e07044ef645ed049fe11e20/iriscare_child_benefit_caseload_2025_12.csv
   source_capture:
     filename: iriscare-child-benefit-2025-12-dashboard-capture.zip
     source_url: https://stat.iriscare.brussels/home/enfants-et-familles/allocations-familiales/statistiques-generales-allocations-familiales/
@@ -46,5 +46,5 @@ files:
       r2:
         provider: r2
         bucket: ledger-raw
-        key: raw/belgium/iriscare/iriscare-child-benefit-caseload-2025-12/source_capture/a254455cd9bc0e872a5f47a5c3f0fa07dff2fbfe7c1b5a1e0c22b4c65036a934/iriscare-child-benefit-2025-12-dashboard-capture.zip
-        uri: r2://ledger-raw/raw/belgium/iriscare/iriscare-child-benefit-caseload-2025-12/source_capture/a254455cd9bc0e872a5f47a5c3f0fa07dff2fbfe7c1b5a1e0c22b4c65036a934/iriscare-child-benefit-2025-12-dashboard-capture.zip
+        key: raw/belgium/iriscare-child-benefit-caseload-2025-12/source_capture/a254455cd9bc0e872a5f47a5c3f0fa07dff2fbfe7c1b5a1e0c22b4c65036a934/iriscare-child-benefit-2025-12-dashboard-capture.zip
+        uri: r2://ledger-raw/raw/belgium/iriscare-child-benefit-caseload-2025-12/source_capture/a254455cd9bc0e872a5f47a5c3f0fa07dff2fbfe7c1b5a1e0c22b4c65036a934/iriscare-child-benefit-2025-12-dashboard-capture.zip

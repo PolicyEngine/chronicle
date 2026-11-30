@@ -1,4 +1,4 @@
-source_id: sfpd
+source_id: belgium
 package_id: sfpd-grapa-monthly-statistics-2025-02
 dataset: sfpd_grapa_monthly_statistics_2025_02
 source_page: https://www.sfpd.fgov.be/fr/centre-de-connaissances/statistiques
@@ -20,8 +20,8 @@ files:
       r2:
         provider: r2
         bucket: ledger-raw
-        key: raw/belgium/sfpd/sfpd-grapa-monthly-statistics-2025-02/2025/6ff9d5d99881b48be68343cb259fb86d29761e020b39afed5df217bb6fc5ce01/sfpd_grapa_monthly_2025_01.csv
-        uri: r2://ledger-raw/raw/belgium/sfpd/sfpd-grapa-monthly-statistics-2025-02/2025/6ff9d5d99881b48be68343cb259fb86d29761e020b39afed5df217bb6fc5ce01/sfpd_grapa_monthly_2025_01.csv
+        key: raw/belgium/sfpd-grapa-monthly-statistics-2025-02/2025/6ff9d5d99881b48be68343cb259fb86d29761e020b39afed5df217bb6fc5ce01/sfpd_grapa_monthly_2025_01.csv
+        uri: r2://ledger-raw/raw/belgium/sfpd-grapa-monthly-statistics-2025-02/2025/6ff9d5d99881b48be68343cb259fb86d29761e020b39afed5df217bb6fc5ce01/sfpd_grapa_monthly_2025_01.csv
   source_capture:
     filename: fr_stat_2502.pdf
     source_url: https://www.sfpd.fgov.be/files/3432/fr_stat_2502.pdf
@@ -35,5 +35,5 @@ files:
       r2:
         provider: r2
         bucket: ledger-raw
-        key: raw/belgium/sfpd/sfpd-grapa-monthly-statistics-2025-02/source_capture/0d6173e71a0e9c2cd220cd024a5b5fecbb6ca79f8b791cbd2b3368e7f8412106/fr_stat_2502.pdf
-        uri: r2://ledger-raw/raw/belgium/sfpd/sfpd-grapa-monthly-statistics-2025-02/source_capture/0d6173e71a0e9c2cd220cd024a5b5fecbb6ca79f8b791cbd2b3368e7f8412106/fr_stat_2502.pdf
+        key: raw/belgium/sfpd-grapa-monthly-statistics-2025-02/source_capture/0d6173e71a0e9c2cd220cd024a5b5fecbb6ca79f8b791cbd2b3368e7f8412106/fr_stat_2502.pdf
+        uri: r2://ledger-raw/raw/belgium/sfpd-grapa-monthly-statistics-2025-02/source_capture/0d6173e71a0e9c2cd220cd024a5b5fecbb6ca79f8b791cbd2b3368e7f8412106/fr_stat_2502.pdf

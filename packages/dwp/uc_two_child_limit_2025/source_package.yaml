@@ -1,7 +1,7 @@
 # Tables 01, 03A/03B and 04A/04B: all four status rows ported (in receipt /
 # affected / not receiving a child element / exception granted). month period
 # 2025-04 (publisher reference point); policyengine-uk-data models these at
-# 2026, a populace-side timing declaration. Entity split per review: household
+# 2026, a Microcosm-side timing declaration. Entity split per review: household
 # counts carry entity household; children counts (table 01 cols C-D, tables
 # 03B/04B) carry entity person (role child_in_uc_household) - DWP's captions
 # count children, and 03B values are exact child-multiples of 03A households.
@@ -13,6 +13,9 @@ schema_version: ledger.source_package.v1
 package_id: dwp-uc-two-child-limit-2025
 label: 'DWP Universal Credit two-child limit statistics, April 2025: households and children
   by status, family size and disability'
+dimension_labels:
+  'dwp.two_child_limit_status': 'Two-child limit status'
+  'two_child_limit_status': 'Two-child limit status'
 artifact:
   source_name: dwp
   source_table: 'Universal Credit claimants: statistics on the two-child limit policy, April

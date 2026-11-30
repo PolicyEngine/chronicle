@@ -43,7 +43,7 @@ record_sets:
   - variable: publication_status
     operator: ==
     value: provisional
-    label: Opgroeien publication status
+    label: Publication status
   rows:
   - value_id: basic_amount_children
     label: Children receiving a Groeipakket basic amount

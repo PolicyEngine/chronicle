@@ -1,9 +1,14 @@
 """Source-faithful Belgian child-benefit participation facts."""
 
 from dataclasses import replace
+from hashlib import sha256
+from pathlib import Path
 
 import pytest
+import yaml
 
+from chronicle.artifacts import build_r2_key
+from chronicle.bundle import build_bundle
 from chronicle.core import validate_facts
 from chronicle.source_package import SOURCE_PACKAGE_ALIASES, load_source_package
 
@@ -11,8 +16,9 @@ from chronicle.source_package import SOURCE_PACKAGE_ALIASES, load_source_package
 OPGROEIEN_ALIAS = "opgroeien-groeipakket-basic-caseload-2025-12"
 OPGROEIEN_COMPONENT_ALIAS = "opgroeien-groeipakket-caseload-2025"
 IRISCARE_ALIAS = "iriscare-child-benefit-caseload-2025-12"
-OSTBELGIEN_ALIAS = "ostbelgien-child-benefit-caseload-2025-12"
+OSTBELGIEN_ALIAS = "ostbelgien-kindergeld-2025"
 PARLEMENT_WALLONIE_ALIAS = "parlement-wallonie-child-benefit-partitions-2023-12"
+SFPD_GRAPA_ALIAS = "sfpd-grapa-monthly-statistics-2025-02"
 
 
 def _facts(alias: str, year: int):
@@ -26,6 +32,34 @@ def test_belgium_child_benefit_participation_aliases_are_registered():
         OSTBELGIEN_ALIAS,
         PARLEMENT_WALLONIE_ALIAS,
     } <= set(SOURCE_PACKAGE_ALIASES)
+
+
+@pytest.mark.parametrize(
+    "alias",
+    [OPGROEIEN_ALIAS, IRISCARE_ALIAS, PARLEMENT_WALLONIE_ALIAS, SFPD_GRAPA_ALIAS],
+)
+def test_benefit_artifacts_and_publisher_evidence_have_valid_pins(alias):
+    artifact = load_source_package(alias).artifact
+    root = Path(__file__).resolve().parents[1]
+    directory = root / artifact.resource_package / artifact.resource_directory
+    path = directory / artifact.manifest
+    manifest = yaml.safe_load(path.read_text(encoding="utf-8"))
+
+    assert set(manifest["files"]) == {artifact.artifact_year, "source_capture"}
+    for key, entry in manifest["files"].items():
+        content = (directory / entry["filename"]).read_bytes()
+        assert sha256(content).hexdigest() == entry["sha256"]
+        assert len(content) == entry["size_bytes"]
+        storage = entry["storage"]["r2"]
+        assert storage["key"] == build_r2_key(
+            source_id=manifest["source_id"],
+            package_id=alias,
+            year=key,
+            sha256=entry["sha256"],
+            filename=entry["filename"],
+            package_path=path,
+        )
+        assert storage["uri"] == f"r2://{storage['bucket']}/{storage['key']}"
 
 
 def test_all_opgroeien_packages_use_administrative_scheme_scope():
@@ -97,23 +131,47 @@ def test_iriscare_keeps_children_and_payment_recipients_distinct():
     assert validate_facts(facts).valid
 
 
-def test_ostbelgien_keeps_children_and_payment_recipients_distinct():
-    facts = _facts(OSTBELGIEN_ALIAS, 2025)
-    by_concept = {fact.measure.concept: fact for fact in facts}
+def test_opgroeien_and_iriscare_share_publication_status_in_a_bundle(tmp_path):
+    report = build_bundle(
+        tmp_path / "bundle",
+        year=2023,
+        sources=[
+            OPGROEIEN_ALIAS,
+            IRISCARE_ALIAS,
+        ],
+    )
 
-    assert {concept: fact.value for concept, fact in by_concept.items()} == {
-        "ostbelgien.child_benefit_paid_children": 15_533,
-        "ostbelgien.child_benefit_payment_recipients": 8_302,
+    assert report.valid, report.errors
+    assert report.coverage["counts"]["by_source"] == {
+        "iriscare_child_benefit_dashboard": 2,
+        "opgroeien_groeipakket_dashboard": 1,
+    }
+
+
+def test_ostbelgien_keeps_children_and_payment_recipients_distinct():
+    facts = [
+        fact
+        for fact in _facts(OSTBELGIEN_ALIAS, 2025)
+        if fact.layout.groupby_value_id in {"children_total", "recipients_total"}
+    ]
+
+    assert len(facts) == 2
+    assert {fact.measure.concept: fact.value for fact in facts} == {
+        "ostbelgien.kindergeld.children.count": 15_533,
+        "ostbelgien.kindergeld.recipients.count": 8_302,
     }
     assert {(fact.entity.name, fact.entity.role) for fact in facts} == {
-        ("person", "child_benefit_paid_child"),
-        ("person", "child_benefit_payment_recipient"),
+        ("person", "benefit_recipient"),
     }
     assert {(fact.period.type, fact.period.value) for fact in facts} == {
-        ("month", "2025-12")
+        ("calendar_year", 2025)
     }
+    assert {
+        (fact.period_coverage.start_date, fact.period_coverage.end_date)
+        for fact in facts
+    } == {("2025-12-01", "2025-12-31")}
     assert {(fact.geography.level, fact.geography.id) for fact in facts} == {
-        ("statistical_scope", "BE-DG")
+        ("statistical_scope", "ostbelgien:deutschsprachige_gemeinschaft")
     }
     assert validate_facts(facts).valid
 
@@ -206,9 +264,8 @@ def test_walloon_response_preserves_published_partitions_without_total_fact():
         (
             OSTBELGIEN_ALIAS,
             2025,
-            "ostbelgien.child_benefit.month2025_12.payment_recipients."
-            "payment_recipients.payment_recipients",
-            {"C3", "D3", "E3", "F3", "H3"},
+            "ostbelgien.kindergeld.cy2025.caseload.recipients_total.count",
+            {"B3", "C3", "E3", "K3", "L3", "M3", "O3", "P3"},
         ),
         (
             PARLEMENT_WALLONIE_ALIAS,
@@ -234,6 +291,10 @@ def test_participation_source_evidence_is_in_record_lineage(
 @pytest.mark.parametrize(
     ("alias", "year", "address", "replacement", "guard_label"),
     [
+        *[
+            (SFPD_GRAPA_ALIAS, 2025, address, "annual", "Statistical population")
+            for address in ("C2", "C3", "C4")
+        ],
         (
             OPGROEIEN_ALIAS,
             2025,
@@ -251,9 +312,9 @@ def test_participation_source_evidence_is_in_record_lineage(
         (
             OSTBELGIEN_ALIAS,
             2025,
-            "E3",
-            "changed source description",
-            "Source description",
+            "P3",
+            "changed source evidence",
+            "source_evidence",
         ),
         (
             PARLEMENT_WALLONIE_ALIAS,
