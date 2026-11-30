@@ -5,39 +5,67 @@
 # Eurostat last updated this cube on 2026-10-26.
 #
 # Chronicle holds administrative and national-accounts totals only, so it leaves out every
-# year of these series: no source cell, fact or consumer fact carries them. The pinned
-# cube, and the source rows parsed from it, still hold every cell. ES CASH: The total
-# includes employers' direct benefits (ESSPROS scheme SCH018), which the Spanish Ministry
-# of Labour estimates from INE's Annual Labour Cost Survey (Seepros methodology note,
-# section 3, https://www.mites.gob.es/estadisticas/seepros/notas_metodologicas.pdf;
-# Eurostat data by scheme,
-# https://ec.europa.eu/eurostat/web/social-protection/database/data-scheme). LT CASH: The
-# total includes lump sums of employers' social benefits (scheme 28), whose
-# national-accounts total Statistics Lithuania splits by benefit type with Labour Cost
-# Survey shares (ESSPROS quality report for Lithuania, reference year 2023, section 2,
+# year of these series: no source row, source cell, fact or consumer fact carries them.
+# The pinned cube still holds every cell; a build parses the whole cube, then keeps source
+# rows only for the selected cells (source_rows: selected). ES CASH: The total includes
+# employers' direct benefits (ESSPROS scheme SCH018), which the Spanish Ministry of Labour
+# estimates from INE's Annual Labour Cost Survey (Seepros methodology note, section 3,
+# https://www.mites.gob.es/estadisticas/seepros/notas_metodologicas.pdf; Eurostat data by
+# scheme, https://ec.europa.eu/eurostat/web/social-protection/database/data-scheme). FR
+# CASH: The series includes public employers' extra-legal benefits (ESSPROS schemes
+# SCH053-SCH057). In DREES's open data by regime (Comptes de la protection sociale,
+# dataset 305,
+# https://data.drees.solidarites-sante.gouv.fr/api/explore/v2.1/catalog/datasets/305_les-comptes-de-la-protection-sociale/exports/csv?delimiter=%3B),
+# each public sub-sector's extra-legal benefits follow one benefit structure, re-estimated
+# each year, and no DREES or INSEE document names the input of that allocation (DREES
+# methodology annex, 2025 edition, Annexe 2, p. 165,
+# https://www.drees.solidarites-sante.gouv.fr/sites/default/files/2025-12/CPS2025%20-%20Annexe%202%20-%20Les%20r%C3%A9gimes%20dans%20les%20comptes%20de%20la%20protection%20sociale.pdf).
+# Their items in this function (asbestos early retirement, care allowance and lump sums)
+# are about 1.1% of the 2022 cell. LT CASH: The total includes lump sums of employers'
+# social benefits (scheme 28), whose national-accounts total Statistics Lithuania splits
+# by benefit type with Labour Cost Survey shares (ESSPROS quality report for Lithuania,
+# reference year 2023, section 2,
 # https://circabc.europa.eu/sd/a/09345275-f896-47d2-b50f-532b3fa0abd3/ESSPROS_QUALREP_A_LT_2023.pdf).
 # ES CASH_P_DIS_PEN is kept: in Eurostat's data by scheme for Spain
 # (https://ec.europa.eu/eurostat/documents/728032/8982469/expend_ES.csv), whose scheme
 # rows sum to these cube cells, the employer schemes SCH017 and SCH018 record no
 # CASH_P_DIS_PEN expenditure in 2022-2024. Their items in this function are SCH018's other
-# disability and accident allowances (1121123, CASH_LUMP _O). LT CASH_P_DIS_PEN is kept:
-# in Eurostat's data by scheme for Lithuania
+# disability and accident allowances (1121123, CASH_LUMP _O). FR CASH_P_DIS_PEN is kept:
+# the public employers' items in this function (SCH053-SCH057: asbestos early retirement,
+# care allowance and lump sums) are coded CASH_PER ERRC, CASH_PER CARE and CASH_LUMP _O,
+# not DIS_PEN, in the ESSPROS qualitative benefit file for France, 2024
+# (https://circabc.europa.eu/sd/a/f54fcc50-ba5b-4f47-945c-029b50ba1e1f/ESSPROS_QUALBEN_A_FR_2024.xlsx);
+# together they equal about 1.2% of the 2022 cell. In DREES's open data (dataset 305,
+# https://data.drees.solidarites-sante.gouv.fr/api/explore/v2.1/catalog/datasets/305_les-comptes-de-la-protection-sociale/exports/csv?delimiter=%3B),
+# the private employer sector's amounts in the function are disability pensions,
+# work-injury annuities and small lump sums (lines E11-12.1.21, E11-13.2.11, E11-12.9 and
+# E11-13.9), 0.46%, 0.45% and 0.46% of the 2022-2024 cells, and they bound any SCH058 or
+# SCH059 amount; DREES assigns the pensions and annuities to the large public firms'
+# direct schemes (SCH016; Annexe 2, p. 166,
+# https://www.drees.solidarites-sante.gouv.fr/sites/default/files/2025-12/CPS2025%20-%20Annexe%202%20-%20Les%20r%C3%A9gimes%20dans%20les%20comptes%20de%20la%20protection%20sociale.pdf).
+# LT CASH_P_DIS_PEN is kept: in Eurostat's data by scheme for Lithuania
 # (https://ec.europa.eu/eurostat/documents/728032/8982469/expend_LT.csv), whose scheme
 # rows sum to these cube cells, scheme 28's only item in this function is work-disablement
 # damage compensation (1121123, CASH_LUMP _O), and CASH_P_DIS_PEN comes from schemes 10,
 # 11 and 13, plus scheme 26 from 2023 in 2022-2024. The 2024 verdict assumes the 2023
 # method; Statistics Lithuania's 2025 early-estimates note lists the same sources.
 #
-# FR CASH is kept with an open point: about 1% of it in 2022 is SCH053-SCH057 items
-# (asbestos early retirement, care allowance and lump sums). In DREES's open data, each
-# public sub-sector's extra-legal benefits follow one benefit structure, re-estimated each
-# year, whose source the DREES methodology annexes do not name. The quality report names
-# INSEE's national accounts for all schemes. INSEE's Ecmoss survey asks territorial and
-# hospital employers for the family supplement they pay, and the SIASP payroll files
-# record it; no document says DREES uses either.
+# NL CASH and CASH_P_DIS_PEN are kept with an open point: pension funds and life insurers
+# (schemes 1-7) pay 3.5%, 3.6% and 3.2% of each in 2022-2024 (Eurostat data by scheme for
+# the Netherlands, https://ec.europa.eu/eurostat/documents/728032/8982469/expend_NL.csv).
+# The quality reports for the Netherlands, reference years 2022-2024 (table 1.1; 2024:
+# https://circabc.europa.eu/rest/download/0386c7e7-559c-4973-967c-d4d4af95ee4f), name the
+# national accounts and De Nederlandsche Bank's statistics as the source for these
+# schemes, with ABP's annual report for ABP, and type none of them a survey. In the
+# national accounts the paying funds and insurers report their own gross benefits to DNB
+# (CBS, ASA inventory 2021, section 41, printed p. 118,
+# https://www.cbs.nl/-/media/_pdf/2021/39/asa-inventory-nl-2021.pdf). DNB grosses up the
+# institutions outside its statistical return, and CBS splits the pension total across old
+# age, survivors and disability; neither method nor its size is published. Any grossed-up
+# amount sits in the funds and insurers other than ABP, at most 2.0%, 2.1% and 1.6%.
 #
-# Eurostat flags 3 selected cells provisional (status p): FR 2024 CASH; ES 2024
-# CASH_P_DIS_PEN; FR 2024 CASH_P_DIS_PEN. Each fact's source row keeps the flag.
+# Eurostat flags 2 selected cells provisional (status p): ES 2024 CASH_P_DIS_PEN; FR 2024
+# CASH_P_DIS_PEN. Each fact's source row keeps the flag.
 schema_version: ledger.source_package.v1
 package_id: eurostat-spr-exp-fdi
 label: Eurostat spr_exp_fdi Disability function, 2022-2024, six EU countries
@@ -61,6 +89,7 @@ artifact:
   extraction_method: Eurostat dissemination API v1.0 JSON-stat 2.0 full-cube row parse of the filtered
     request recorded in the manifest source_url
   parser: json_stat_2_full_rows
+  source_rows: selected
   artifact_year: 2024
   sheet_name: spr_exp_fdi
   selected_rows:
@@ -105,27 +134,6 @@ artifact:
     spdepm: TOTAL
     unit: MIO_EUR
     geo: IE
-    time: '2024'
-  - freq: A
-    spscheme: TOTAL
-    spdep: CASH
-    spdepm: TOTAL
-    unit: MIO_EUR
-    geo: FR
-    time: '2022'
-  - freq: A
-    spscheme: TOTAL
-    spdep: CASH
-    spdepm: TOTAL
-    unit: MIO_EUR
-    geo: FR
-    time: '2023'
-  - freq: A
-    spscheme: TOTAL
-    spdep: CASH
-    spdepm: TOTAL
-    unit: MIO_EUR
-    geo: FR
     time: '2024'
   - freq: A
     spscheme: TOTAL
@@ -358,7 +366,7 @@ record_sets:
   - value_id: cash_p_dis_pen_be
     label: Belgium periodic cash benefits - disability pension
     ordinal: 1
-    row_number: 14
+    row_number: 11
     expected_row_header_column: C
     expected_row_header: CASH_P_DIS_PEN
     guard_cells:
@@ -458,7 +466,7 @@ record_sets:
   - value_id: cash_p_dis_pen_es
     label: Spain periodic cash benefits - disability pension
     ordinal: 0
-    row_number: 20
+    row_number: 17
     expected_row_header_column: C
     expected_row_header: CASH_P_DIS_PEN
     guard_cells:
@@ -555,42 +563,10 @@ record_sets:
     value: '2022'
     label: Eurostat time
   rows:
-  - value_id: cash_fr
-    label: France cash benefits
-    ordinal: 0
-    row_number: 8
-    expected_row_header_column: C
-    expected_row_header: CASH
-    guard_cells:
-    - column: A
-      expected_value: A
-      label: Eurostat freq dimension
-    - column: B
-      expected_value: TOTAL
-      label: Eurostat spscheme dimension
-    - column: D
-      expected_value: TOTAL
-      label: Eurostat spdepm dimension
-    - column: E
-      expected_value: MIO_EUR
-      label: Eurostat unit dimension
-    - column: F
-      expected_value: FR
-      label: Eurostat geo dimension
-    - column: G
-      expected_value: '2022'
-      label: Eurostat time dimension
-    filters:
-      spdep: CASH
-    constraints:
-    - variable: spdep
-      operator: ==
-      value: CASH
-      label: ESSPROS expenditure type
   - value_id: cash_p_dis_pen_fr
     label: France periodic cash benefits - disability pension
-    ordinal: 1
-    row_number: 23
+    ordinal: 0
+    row_number: 20
     expected_row_header_column: C
     expected_row_header: CASH_P_DIS_PEN
     guard_cells:
@@ -722,7 +698,7 @@ record_sets:
   - value_id: cash_p_dis_pen_ie
     label: Ireland periodic cash benefits - disability pension
     ordinal: 1
-    row_number: 17
+    row_number: 14
     expected_row_header_column: C
     expected_row_header: CASH_P_DIS_PEN
     guard_cells:
@@ -822,7 +798,7 @@ record_sets:
   - value_id: cash_p_dis_pen_lt
     label: Lithuania periodic cash benefits - disability pension
     ordinal: 0
-    row_number: 26
+    row_number: 23
     expected_row_header_column: C
     expected_row_header: CASH_P_DIS_PEN
     guard_cells:
@@ -922,7 +898,7 @@ record_sets:
   - value_id: cash_nl
     label: Netherlands cash benefits
     ordinal: 0
-    row_number: 11
+    row_number: 8
     expected_row_header_column: C
     expected_row_header: CASH
     guard_cells:
@@ -954,7 +930,7 @@ record_sets:
   - value_id: cash_p_dis_pen_nl
     label: Netherlands periodic cash benefits - disability pension
     ordinal: 1
-    row_number: 29
+    row_number: 26
     expected_row_header_column: C
     expected_row_header: CASH_P_DIS_PEN
     guard_cells:
@@ -1086,7 +1062,7 @@ record_sets:
   - value_id: cash_p_dis_pen_be
     label: Belgium periodic cash benefits - disability pension
     ordinal: 1
-    row_number: 15
+    row_number: 12
     expected_row_header_column: C
     expected_row_header: CASH_P_DIS_PEN
     guard_cells:
@@ -1186,7 +1162,7 @@ record_sets:
   - value_id: cash_p_dis_pen_es
     label: Spain periodic cash benefits - disability pension
     ordinal: 0
-    row_number: 21
+    row_number: 18
     expected_row_header_column: C
     expected_row_header: CASH_P_DIS_PEN
     guard_cells:
@@ -1283,42 +1259,10 @@ record_sets:
     value: '2023'
     label: Eurostat time
   rows:
-  - value_id: cash_fr
-    label: France cash benefits
-    ordinal: 0
-    row_number: 9
-    expected_row_header_column: C
-    expected_row_header: CASH
-    guard_cells:
-    - column: A
-      expected_value: A
-      label: Eurostat freq dimension
-    - column: B
-      expected_value: TOTAL
-      label: Eurostat spscheme dimension
-    - column: D
-      expected_value: TOTAL
-      label: Eurostat spdepm dimension
-    - column: E
-      expected_value: MIO_EUR
-      label: Eurostat unit dimension
-    - column: F
-      expected_value: FR
-      label: Eurostat geo dimension
-    - column: G
-      expected_value: '2023'
-      label: Eurostat time dimension
-    filters:
-      spdep: CASH
-    constraints:
-    - variable: spdep
-      operator: ==
-      value: CASH
-      label: ESSPROS expenditure type
   - value_id: cash_p_dis_pen_fr
     label: France periodic cash benefits - disability pension
-    ordinal: 1
-    row_number: 24
+    ordinal: 0
+    row_number: 21
     expected_row_header_column: C
     expected_row_header: CASH_P_DIS_PEN
     guard_cells:
@@ -1450,7 +1394,7 @@ record_sets:
   - value_id: cash_p_dis_pen_ie
     label: Ireland periodic cash benefits - disability pension
     ordinal: 1
-    row_number: 18
+    row_number: 15
     expected_row_header_column: C
     expected_row_header: CASH_P_DIS_PEN
     guard_cells:
@@ -1550,7 +1494,7 @@ record_sets:
   - value_id: cash_p_dis_pen_lt
     label: Lithuania periodic cash benefits - disability pension
     ordinal: 0
-    row_number: 27
+    row_number: 24
     expected_row_header_column: C
     expected_row_header: CASH_P_DIS_PEN
     guard_cells:
@@ -1650,7 +1594,7 @@ record_sets:
   - value_id: cash_nl
     label: Netherlands cash benefits
     ordinal: 0
-    row_number: 12
+    row_number: 9
     expected_row_header_column: C
     expected_row_header: CASH
     guard_cells:
@@ -1682,7 +1626,7 @@ record_sets:
   - value_id: cash_p_dis_pen_nl
     label: Netherlands periodic cash benefits - disability pension
     ordinal: 1
-    row_number: 30
+    row_number: 27
     expected_row_header_column: C
     expected_row_header: CASH_P_DIS_PEN
     guard_cells:
@@ -1814,7 +1758,7 @@ record_sets:
   - value_id: cash_p_dis_pen_be
     label: Belgium periodic cash benefits - disability pension
     ordinal: 1
-    row_number: 16
+    row_number: 13
     expected_row_header_column: C
     expected_row_header: CASH_P_DIS_PEN
     guard_cells:
@@ -1914,7 +1858,7 @@ record_sets:
   - value_id: cash_p_dis_pen_es
     label: Spain periodic cash benefits - disability pension
     ordinal: 0
-    row_number: 22
+    row_number: 19
     expected_row_header_column: C
     expected_row_header: CASH_P_DIS_PEN
     guard_cells:
@@ -2011,42 +1955,10 @@ record_sets:
     value: '2024'
     label: Eurostat time
   rows:
-  - value_id: cash_fr
-    label: France cash benefits
-    ordinal: 0
-    row_number: 10
-    expected_row_header_column: C
-    expected_row_header: CASH
-    guard_cells:
-    - column: A
-      expected_value: A
-      label: Eurostat freq dimension
-    - column: B
-      expected_value: TOTAL
-      label: Eurostat spscheme dimension
-    - column: D
-      expected_value: TOTAL
-      label: Eurostat spdepm dimension
-    - column: E
-      expected_value: MIO_EUR
-      label: Eurostat unit dimension
-    - column: F
-      expected_value: FR
-      label: Eurostat geo dimension
-    - column: G
-      expected_value: '2024'
-      label: Eurostat time dimension
-    filters:
-      spdep: CASH
-    constraints:
-    - variable: spdep
-      operator: ==
-      value: CASH
-      label: ESSPROS expenditure type
   - value_id: cash_p_dis_pen_fr
     label: France periodic cash benefits - disability pension
-    ordinal: 1
-    row_number: 25
+    ordinal: 0
+    row_number: 22
     expected_row_header_column: C
     expected_row_header: CASH_P_DIS_PEN
     guard_cells:
@@ -2178,7 +2090,7 @@ record_sets:
   - value_id: cash_p_dis_pen_ie
     label: Ireland periodic cash benefits - disability pension
     ordinal: 1
-    row_number: 19
+    row_number: 16
     expected_row_header_column: C
     expected_row_header: CASH_P_DIS_PEN
     guard_cells:
@@ -2278,7 +2190,7 @@ record_sets:
   - value_id: cash_p_dis_pen_lt
     label: Lithuania periodic cash benefits - disability pension
     ordinal: 0
-    row_number: 28
+    row_number: 25
     expected_row_header_column: C
     expected_row_header: CASH_P_DIS_PEN
     guard_cells:
@@ -2378,7 +2290,7 @@ record_sets:
   - value_id: cash_nl
     label: Netherlands cash benefits
     ordinal: 0
-    row_number: 13
+    row_number: 10
     expected_row_header_column: C
     expected_row_header: CASH
     guard_cells:
@@ -2410,7 +2322,7 @@ record_sets:
   - value_id: cash_p_dis_pen_nl
     label: Netherlands periodic cash benefits - disability pension
     ordinal: 1
-    row_number: 31
+    row_number: 28
     expected_row_header_column: C
     expected_row_header: CASH_P_DIS_PEN
     guard_cells:

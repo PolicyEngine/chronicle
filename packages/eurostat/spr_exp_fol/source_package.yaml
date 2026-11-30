@@ -5,36 +5,64 @@
 # Eurostat last updated this cube on 2026-10-26.
 #
 # Chronicle holds administrative and national-accounts totals only, so it leaves out every
-# year of these series: no source cell, fact or consumer fact carries them. The pinned
-# cube, and the source rows parsed from it, still hold every cell. ES CASH: The total
-# includes employers' direct benefits (ESSPROS scheme SCH018), which the Spanish Ministry
-# of Labour estimates from INE's Annual Labour Cost Survey (Seepros methodology note,
-# section 3, https://www.mites.gob.es/estadisticas/seepros/notas_metodologicas.pdf;
-# Eurostat data by scheme,
-# https://ec.europa.eu/eurostat/web/social-protection/database/data-scheme). FR CASH: The
-# total includes private employers' extra-legal benefits (ESSPROS schemes SCH058 and
-# SCH059), whose INSEE national-accounts total DREES splits by benefit with INSEE's Ecmoss
-# labour cost and earnings structure surveys (DREES, Comptes de la protection sociale,
-# 2025 edition, Annexe 2, p. 167,
+# year of these series: no source row, source cell, fact or consumer fact carries them.
+# The pinned cube still holds every cell; a build parses the whole cube, then keeps source
+# rows only for the selected cells (source_rows: selected). ES CASH: The total includes
+# employers' direct benefits (ESSPROS scheme SCH018), which the Spanish Ministry of Labour
+# estimates from INE's Annual Labour Cost Survey (Seepros methodology note, section 3,
+# https://www.mites.gob.es/estadisticas/seepros/notas_metodologicas.pdf; Eurostat data by
+# scheme, https://ec.europa.eu/eurostat/web/social-protection/database/data-scheme). FR
+# CASH: The total includes private employers' extra-legal benefits (ESSPROS schemes SCH058
+# and SCH059), whose INSEE national-accounts total DREES splits by benefit with INSEE's
+# Ecmoss labour cost and earnings structure surveys (DREES, Comptes de la protection
+# sociale, 2025 edition, Annexe 2, p. 167,
 # https://www.drees.solidarites-sante.gouv.fr/sites/default/files/2025-12/CPS2025%20-%20Annexe%202%20-%20Les%20r%C3%A9gimes%20dans%20les%20comptes%20de%20la%20protection%20sociale.pdf).
 # ES CASH_P_OLD_PEN is kept: in Eurostat's data by scheme for Spain
 # (https://ec.europa.eu/eurostat/documents/728032/8982469/expend_ES.csv), whose scheme
 # rows sum to these cube cells, the employer schemes SCH017 and SCH018 record no
 # CASH_P_OLD_PEN expenditure in 2022-2024. Their items in this function are SCH018's other
-# old-age allowances (1131121, CASH_LUMP _O). FR CASH_P_OLD_PEN is kept: in the ESSPROS
-# qualitative benefit file for France, 2024 (sheet BENEFIT_desc,
+# old-age allowances (1131121, CASH_LUMP _O). FR CASH_P_OLD_PEN is kept: DREES's open data
+# by regime (Comptes de la protection sociale, dataset 305,
+# https://data.drees.solidarites-sante.gouv.fr/api/explore/v2.1/catalog/datasets/305_les-comptes-de-la-protection-sociale/exports/csv?delimiter=%3B)
+# rebuild the 2022-2024 cells exactly from direct-right pensions and the old-age minimum
+# (lines E11-21.1 and E11-21.2), less the small amounts ESSPROS books under survivors and
+# care. The private employer sector's other old-age benefits (line E11-21.9), which hold
+# the SCH058 and SCH059 lump sums, fall outside the cells. The sector's only amount inside
+# them is its normal pensions (line E11-21.1.11), 0.56%, 0.52% and 0.51% of the cells,
+# which DREES assigns to the large public firms' direct schemes (SCH016; Annexe 2, p. 166,
+# https://www.drees.solidarites-sante.gouv.fr/sites/default/files/2025-12/CPS2025%20-%20Annexe%202%20-%20Les%20r%C3%A9gimes%20dans%20les%20comptes%20de%20la%20protection%20sociale.pdf)
+# and the ESSPROS qualitative benefit file for France, 2024 (sheet BENEFIT_desc,
 # https://circabc.europa.eu/sd/a/f54fcc50-ba5b-4f47-945c-029b50ba1e1f/ESSPROS_QUALBEN_A_FR_2024.xlsx),
-# the SCH058 and SCH059 items in this function are lump sums paid to retirees (1131121,
-# CASH_LUMP _O), and none is coded CASH_P_OLD_PEN. Eurostat publishes no French
-# scheme-level data, and the file lists new or updated benefits, so it may not list every
-# benefit.
+# codes to SCH016.
 #
-# IE CASH and CASH_P_OLD_PEN are kept with an open point: scheme 27 is 22-24% of each in
-# 2022-2024. The CSO derives scheme 27 (government employment) from GFS estimates of
-# general government compensation of employees, with Revenue PMOD payroll data (ESSPROS
-# quality report for Ireland, reference year 2024, table 1.1 and section 3,
+# BE CASH and CASH_P_OLD_PEN are kept with an open point: second-pillar annuities (scheme
+# 49, from FSMA and National Bank of Belgium returns) are split between old age and
+# survivors in proportion to life and death benefits (ESSPROS quality report for Belgium,
+# reference year 2024, section 2,
+# https://circabc.europa.eu/rest/download/9b997432-8eea-420d-b394-f71ec1f3d79f); in
+# Eurostat's data by scheme for Belgium
+# (https://ec.europa.eu/eurostat/documents/728032/8982469/expend_BE.csv), scheme 49's
+# old-age annuities are 3.23%, 3.44% and 3.11% of CASH_P_OLD_PEN and 2.84%, 3.03% and
+# 2.71% of CASH in 2022-2024. IE CASH and CASH_P_OLD_PEN are kept with an open point:
+# scheme 27 is 22-24% of each in 2022-2024. The CSO derives scheme 27 (government
+# employment) from GFS estimates of general government compensation of employees, with
+# Revenue PMOD payroll data (ESSPROS quality report for Ireland, reference year 2024,
+# table 1.1 and section 3,
 # https://circabc.europa.eu/rest/download/3765c7bd-8457-4b3d-95c0-f35daca4997c), and does
-# not publish the method.
+# not publish the method. NL CASH and CASH_P_OLD_PEN, which are equal, are kept with an
+# open point: pension funds and life insurers (schemes 1-7) pay 44.9%, 46.0% and 45.4% of
+# them in 2022-2024 (Eurostat data by scheme for the Netherlands,
+# https://ec.europa.eu/eurostat/documents/728032/8982469/expend_NL.csv). The quality
+# reports for the Netherlands, reference years 2022-2024 (table 1.1; 2024:
+# https://circabc.europa.eu/rest/download/0386c7e7-559c-4973-967c-d4d4af95ee4f), name the
+# national accounts and De Nederlandsche Bank's statistics as the source for these
+# schemes, with ABP's annual report for ABP, and type none of them a survey. In the
+# national accounts the paying funds and insurers report their own gross benefits to DNB
+# (CBS, ASA inventory 2021, section 41, printed p. 118,
+# https://www.cbs.nl/-/media/_pdf/2021/39/asa-inventory-nl-2021.pdf). DNB grosses up the
+# institutions outside its statistical return, and CBS splits the pension total across old
+# age, survivors and disability; neither method nor its size is published. Any grossed-up
+# amount sits in the funds and insurers other than ABP, at most 30.9%, 31.3% and 30.7%.
 #
 # Eurostat flags 2 selected cells provisional (status p): ES 2024 CASH_P_OLD_PEN; FR 2024
 # CASH_P_OLD_PEN. Each fact's source row keeps the flag.
@@ -61,6 +89,7 @@ artifact:
   extraction_method: Eurostat dissemination API v1.0 JSON-stat 2.0 full-cube row parse of the filtered
     request recorded in the manifest source_url
   parser: json_stat_2_full_rows
+  source_rows: selected
   artifact_year: 2024
   sheet_name: spr_exp_fol
   selected_rows:

@@ -70,6 +70,7 @@ from chronicle.sources.rows import (
     source_rows_from_ons_timeseries_json,
     source_rows_from_delimited_text,
     source_rows_from_xlsx_table,
+    source_rows_for_selected_cells,
     statxplore_field_labels,
     ons_census_observation_labels,
 )
@@ -1429,6 +1430,8 @@ SOURCE_PACKAGE_ROOT = (
     Path(__file__).resolve().parents[1] / SOURCE_PACKAGE_RESOURCE_PACKAGE
 )
 EXCEL_COLUMN_RE = re.compile(r"^[A-Z]+$")
+# Which parsed rows an artifact exports: see SourceArtifactSpec.source_rows.
+SOURCE_ROW_EXPORTS = frozenset({"full", "selected"})
 
 
 @dataclass(frozen=True)
@@ -1451,9 +1454,35 @@ class SourceArtifactSpec:
     header_row: int = 1
     selected_rows: tuple[dict[str, Any], ...] = ()
     sheets: tuple[str, ...] = ()
+    # "full" exports every parsed row. "selected" (json_stat_2_full_rows only)
+    # still parses the whole artifact, so every parser guard runs on it, then
+    # exports only the rows behind selected source cells: a package that leaves
+    # series out keeps their values out of source rows and the ledger too.
+    source_rows: str = "full"
+
+    def __post_init__(self) -> None:
+        if self.source_rows not in SOURCE_ROW_EXPORTS:
+            raise ValueError(
+                f"Artifact source_rows must be one of {sorted(SOURCE_ROW_EXPORTS)}; "
+                f"got {self.source_rows!r}."
+            )
+        if self.source_rows == "selected":
+            if self.parser != "json_stat_2_full_rows":
+                raise ValueError(
+                    "Artifact source_rows 'selected' needs parser "
+                    f"json_stat_2_full_rows; got {self.parser!r}."
+                )
+            if not self.selected_rows:
+                raise ValueError(
+                    "Artifact source_rows 'selected' needs selected_rows."
+                )
 
     def build_source_rows(self, year: int) -> list[SourceRow]:
-        """Parse a delimited artifact for a year into full source-row records."""
+        """Parse an artifact for a year into source-row records.
+
+        Every parser reads the whole artifact. With ``source_rows: selected``
+        the JSON-stat rows are then narrowed to those behind selected cells.
+        """
         content, filename, source_url, raw_r2 = self._artifact_content(year)
         artifact = self._source_artifact_metadata(
             content,
@@ -1497,11 +1526,23 @@ class SourceArtifactSpec:
                 sheet_name=self._sheet_name(filename, year=year),
             )
         if self.parser == "json_stat_2_full_rows":
-            return source_rows_from_json_stat_2(
+            rows = source_rows_from_json_stat_2(
                 content,
                 artifact,
                 sheet_name=self._sheet_name(filename, year=year),
             )
+            if self.source_rows == "selected":
+                return source_rows_for_selected_cells(
+                    rows,
+                    selected_rows=tuple(
+                        {
+                            key: str(_render_value(value, year=year))
+                            for key, value in row.items()
+                        }
+                        for row in self.selected_rows
+                    ),
+                )
+            return rows
         if self.parser == "census_acs_s0101_age_json_rows":
             return source_rows_from_census_acs_s0101_age_json(
                 content,
@@ -3425,6 +3466,7 @@ def _artifact_from_mapping(payload: dict[str, Any]) -> SourceArtifactSpec:
         header_row=int(payload.get("header_row", 1)),
         selected_rows=tuple(payload.get("selected_rows", ())),
         sheets=tuple(payload.get("sheets", ())),
+        source_rows=payload.get("source_rows", "full"),
     )
 
 

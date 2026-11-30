@@ -1247,6 +1247,45 @@ def source_cells_from_source_rows(
     return cells
 
 
+def source_rows_for_selected_cells(
+    rows: list[SourceRow],
+    *,
+    selected_rows: tuple[dict[str, str], ...],
+) -> list[SourceRow]:
+    """Keep only the full-parse rows that back a selected source cell.
+
+    *rows* must come from a full parse of the artifact, so every structural
+    guard of the parser has already run on the whole source. Each criterion must
+    match exactly one row, as in :func:`source_cells_from_source_rows`. The
+    matched rows come back unchanged and in source order, keeping their row
+    number, source index and artifact hash, so the result is a line-for-line
+    subset of the full export and builds the same source cells.
+    """
+    if not selected_rows:
+        raise ValueError(
+            "Keeping source rows for selected cells needs at least one selected row."
+        )
+    kept: set[int] = set()
+    indices_by_key_tuple: dict[
+        tuple[str, ...],
+        dict[tuple[str, ...], list[SourceRow]],
+    ] = {}
+    for criteria in selected_rows:
+        key_tuple = tuple(criteria)
+        row_index = indices_by_key_tuple.get(key_tuple)
+        if row_index is None:
+            row_index = _source_row_index(rows, key_tuple)
+            indices_by_key_tuple[key_tuple] = row_index
+        matches = row_index.get(tuple(criteria.values()), [])
+        if len(matches) != 1:
+            raise ValueError(
+                "Selected row criteria must match exactly one source row; "
+                f"criteria {criteria!r} matched {len(matches)} rows."
+            )
+        kept.add(id(matches[0]))
+    return [row for row in rows if id(row) in kept]
+
+
 def validate_source_rows(rows: list[SourceRow]) -> SourceRowReport:
     """Validate source rows and return QA counts plus issues."""
     errors: list[SourceRowIssue] = []

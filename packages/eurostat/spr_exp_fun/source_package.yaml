@@ -5,17 +5,17 @@
 # Eurostat last updated this cube on 2026-10-26.
 #
 # Chronicle holds administrative and national-accounts totals only, so it leaves out every
-# year of these series: no source cell, fact or consumer fact carries them. The pinned
-# cube, and the source rows parsed from it, still hold every cell. ES CASH: The total
-# includes employers' direct benefits (ESSPROS scheme SCH018), which the Spanish Ministry
-# of Labour estimates from INE's Annual Labour Cost Survey (Seepros methodology note,
-# section 3, https://www.mites.gob.es/estadisticas/seepros/notas_metodologicas.pdf;
-# Eurostat data by scheme,
-# https://ec.europa.eu/eurostat/web/social-protection/database/data-scheme). FR CASH: The
-# total includes private employers' extra-legal benefits (ESSPROS schemes SCH058 and
-# SCH059), whose INSEE national-accounts total DREES splits by benefit with INSEE's Ecmoss
-# labour cost and earnings structure surveys (DREES, Comptes de la protection sociale,
-# 2025 edition, Annexe 2, p. 167,
+# year of these series: no source row, source cell, fact or consumer fact carries them.
+# The pinned cube still holds every cell; a build parses the whole cube, then keeps source
+# rows only for the selected cells (source_rows: selected). ES CASH: The total includes
+# employers' direct benefits (ESSPROS scheme SCH018), which the Spanish Ministry of Labour
+# estimates from INE's Annual Labour Cost Survey (Seepros methodology note, section 3,
+# https://www.mites.gob.es/estadisticas/seepros/notas_metodologicas.pdf; Eurostat data by
+# scheme, https://ec.europa.eu/eurostat/web/social-protection/database/data-scheme). FR
+# CASH: The total includes private employers' extra-legal benefits (ESSPROS schemes SCH058
+# and SCH059), whose INSEE national-accounts total DREES splits by benefit with INSEE's
+# Ecmoss labour cost and earnings structure surveys (DREES, Comptes de la protection
+# sociale, 2025 edition, Annexe 2, p. 167,
 # https://www.drees.solidarites-sante.gouv.fr/sites/default/files/2025-12/CPS2025%20-%20Annexe%202%20-%20Les%20r%C3%A9gimes%20dans%20les%20comptes%20de%20la%20protection%20sociale.pdf).
 # LT CASH: The total includes lump sums of employers' social benefits (scheme 28), whose
 # national-accounts total Statistics Lithuania splits by benefit type with Labour Cost
@@ -27,20 +27,28 @@
 # CASH_P_UNE_FULL expenditure in 2022-2024. Their items in this function are SCH018's
 # partial unemployment top-ups (1161112, CASH_PER PRTUNE) and SCH017's redundancy
 # compensation (1161122, CASH_LUMP RED). CASH_P_UNE_FULL comes from SCH012 and SCH034
-# only. FR CASH_P_UNE_FULL is kept: in the ESSPROS qualitative benefit file for France,
-# 2024 (sheet BENEFIT_desc,
-# https://circabc.europa.eu/sd/a/f54fcc50-ba5b-4f47-945c-029b50ba1e1f/ESSPROS_QUALBEN_A_FR_2024.xlsx),
-# the SCH058 and SCH059 items in this function are partial unemployment and early
-# retirement benefits (1161112 and 1161113, CASH_PER PRTUNE and ERLM), redundancy
-# compensation and other lump sums (1161122 and 1161123, CASH_LUMP RED and _O), and none
-# is coded CASH_P_UNE_FULL. Eurostat publishes no French scheme-level data, and the file
-# lists new or updated benefits, so it may not list every benefit. LT CASH_P_UNE_FULL is
-# kept: in Eurostat's data by scheme for Lithuania
+# only. FR CASH_P_UNE_FULL is kept: the 2022-2024 cells equal the sum of DREES's ARE, ASR,
+# ASS and ASP lines and insurers' unemployment benefits (lines E11-42.1.01, .02, .05, .09
+# and .08, dataset 305,
+# https://data.drees.solidarites-sante.gouv.fr/api/explore/v2.1/catalog/datasets/305_les-comptes-de-la-protection-sociale/exports/csv?delimiter=%3B)
+# within 0.22 million euro. The private employer sector's only unemployment line
+# (E11-42.9), which holds the SCH058 and SCH059 benefits, falls outside the cells. LT
+# CASH_P_UNE_FULL is kept: in Eurostat's data by scheme for Lithuania
 # (https://ec.europa.eu/eurostat/documents/728032/8982469/expend_LT.csv), whose scheme
 # rows sum to these cube cells, scheme 28's only item in this function is severance pay
 # (1161122, CASH_LUMP RED), and CASH_P_UNE_FULL comes from scheme 5 only in 2022-2024. The
 # 2024 verdict assumes the 2023 method; Statistics Lithuania's 2025 early-estimates note
 # lists the same sources.
+#
+# NL CASH and CASH_P_UNE_FULL, which are equal, are kept with an open point: social
+# assistance under the Participation Act (WWB, scheme 44), whose total the national
+# accounts take from municipal accounts (CBS, ASA inventory 2021, section 43, printed p.
+# 121, https://www.cbs.nl/-/media/_pdf/2021/39/asa-inventory-nl-2021.pdf), is split
+# between unemployment and social exclusion by a CBS key that is not published; the
+# unemployment part is about 15.9% of WWB cash in each year (Eurostat data by scheme for
+# the Netherlands, https://ec.europa.eu/eurostat/documents/728032/8982469/expend_NL.csv),
+# and 19.5%, 19.6% and 14.2% of these cells in 2022-2024. The WWB total is administrative;
+# only its split between the two functions is keyed.
 #
 # Eurostat flags 2 selected cells provisional (status p): ES 2024 CASH_P_UNE_FULL; FR 2024
 # CASH_P_UNE_FULL. Each fact's source row keeps the flag.
@@ -67,6 +75,7 @@ artifact:
   extraction_method: Eurostat dissemination API v1.0 JSON-stat 2.0 full-cube row parse of the filtered
     request recorded in the manifest source_url
   parser: json_stat_2_full_rows
+  source_rows: selected
   artifact_year: 2024
   sheet_name: spr_exp_fun
   selected_rows:

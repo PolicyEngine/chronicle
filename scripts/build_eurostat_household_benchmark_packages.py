@@ -9,7 +9,8 @@ Run from the repository root:
 ``--fetch`` downloads each filtered Eurostat dissemination API cube to its manifest path
 (new bytes at the mutable endpoint are a new vintage, so only run it for a new vintage);
 the default rebuilds the manifests and source packages from the committed cubes, and
-``--check`` fails if a committed file differs from the rebuild.
+``--check`` fails if a committed file differs from the rebuild. A rebuild reads each
+cube once, checks those bytes against the manifest pin and renders from the same bytes.
 
 These packages hold administrative and national-accounts totals of household income
 tax, social contributions and social protection cash benefits for Belgium, France,
@@ -32,6 +33,15 @@ declared ``value_scale``; nothing is summed. Blank cells (Eurostat publishes non
 Netherlands' self-employed and non-employed contributions) are not selected. Dimension and
 row labels are the cube's own labels, and each package note lists the selected cells that
 Eurostat flags provisional.
+
+Chronicle holds administrative and national-accounts totals only. ``LEFT_OUT`` lists the
+ESSPROS series a package selects no year of, because a national methodology estimates or
+splits part of the series with a survey, or because no document names the input of an
+allocation inside it. ``KEPT_EVIDENCE`` says why a function's periodic code stays when its
+CASH total goes, and ``OPEN_POINTS`` gives each kept series whose documentation leaves a
+gap, with the gap's share. The ESSPROS packages declare ``source_rows: selected``: a build
+parses the whole pinned cube, then keeps source rows only for the selected cells, so no
+source row, ledger row, source cell, fact or consumer fact carries a left-out series.
 """
 
 from __future__ import annotations
@@ -111,7 +121,8 @@ class Dataset:
     excluded_owner: tuple[str, str] = ("", "")
     vintage_note: str = ""
     # (item, geo, reason): every year of the series is left out, because its national
-    # methodology estimates or splits part of it with a survey.
+    # methodology estimates or splits part of it with a survey, or because no document
+    # names the input of an allocation inside it. The item is CASH or a periodic code.
     left_out: tuple[tuple[str, str, str], ...] = ()
     # (geo, text): why the function's periodic code stays although its CASH total is out.
     kept_evidence: tuple[tuple[str, str], ...] = ()
@@ -208,21 +219,65 @@ FR_EMPLOYER_SURVEY = (
     "CPS2025%20-%20Annexe%202%20-%20Les%20r%C3%A9gimes%20dans%20les%20comptes%20de%20"
     "la%20protection%20sociale.pdf)."
 )
+FR_ANNEXE_2 = (
+    "https://www.drees.solidarites-sante.gouv.fr/sites/default/files/2025-12/"
+    "CPS2025%20-%20Annexe%202%20-%20Les%20r%C3%A9gimes%20dans%20les%20comptes%20de%20"
+    "la%20protection%20sociale.pdf"
+)
+FR_OPEN_DATA = (
+    "https://data.drees.solidarites-sante.gouv.fr/api/explore/v2.1/catalog/datasets/"
+    "305_les-comptes-de-la-protection-sociale/exports/csv?delimiter=%3B"
+)
+FR_PUBLIC_ALLOCATION = (
+    "The series includes public employers' extra-legal benefits (ESSPROS schemes "
+    "SCH053-SCH057). In DREES's open data by regime (Comptes de la protection sociale, "
+    f"dataset 305, {FR_OPEN_DATA}), each public sub-sector's extra-legal benefits follow "
+    "one benefit structure, re-estimated each year, and no DREES or INSEE document names "
+    "the input of that allocation (DREES methodology annex, 2025 edition, Annexe 2, "
+    f"p. 165, {FR_ANNEXE_2})."
+)
 # (function, item, geo) -> the documented reason Chronicle leaves the series out.
 # The verdicts for all 72 series, with sources, are in the chronicle#453 thread.
 LEFT_OUT: dict[tuple[str, str, str], str] = {
     **{(code, "CASH", "FR"): FR_EMPLOYER_SURVEY for code in ("ffa", "fol", "fun")},
     **{(code, "CASH", "ES"): ES_EMPLOYER_SURVEY for code in ("ffa", "fol", "fsu", "fdi", "fun")},
     **{(code, "CASH", "LT"): LT_EMPLOYER_SURVEY for code in ("fsu", "fdi", "fun")},
+    ("ffa", "CASH_P_FAM_ALL", "FR"): (
+        FR_PUBLIC_ALLOCATION
+        + " Their family supplement (supplement familial de traitement, item 1151113, "
+        "DREES line E11-30.5.11) is 9.2%, 8.9% and 8.8% of the 2022-2024 cells; a "
+        "reconciliation of the cells against DREES's lines suggests they also hold the "
+        "public employers' family increases (majorations familiales, E11-30.5.12), which "
+        "would take the share to 13.2%, 12.9% and 12.8%."
+    ),
+    ("fdi", "CASH", "FR"): (
+        FR_PUBLIC_ALLOCATION
+        + " Their items in this function (asbestos early retirement, care allowance and "
+        "lump sums) are about 1.1% of the 2022 cell."
+    ),
+    ("fex", "CASH", "FR"): (
+        FR_PUBLIC_ALLOCATION
+        + " Their miscellaneous allowances are about 0.2% of the 2022 cell. Non-profit "
+        "institutions' social-exclusion cash (SCH066) comes from INSEE's national-accounts "
+        "balances (Annexe 2, p. 167), and no document names the input for the item; it is "
+        "at most "
+        "4.8%, 5.3% and 5.4% of the 2022-2024 cells if all of DREES's line E11-60.9 for "
+        "these institutions is cash."
+    ),
 }
 
 ES_SCHEMES = "https://ec.europa.eu/eurostat/documents/728032/8982469/expend_ES.csv"
 LT_SCHEMES = "https://ec.europa.eu/eurostat/documents/728032/8982469/expend_LT.csv"
+NL_SCHEMES = "https://ec.europa.eu/eurostat/documents/728032/8982469/expend_NL.csv"
+BE_SCHEMES = "https://ec.europa.eu/eurostat/documents/728032/8982469/expend_BE.csv"
 FR_QUALBEN = (
     "https://circabc.europa.eu/sd/a/f54fcc50-ba5b-4f47-945c-029b50ba1e1f/"
     "ESSPROS_QUALBEN_A_FR_2024.xlsx"
 )
 IE_QUALREP = "https://circabc.europa.eu/rest/download/3765c7bd-8457-4b3d-95c0-f35daca4997c"
+NL_QUALREP = "https://circabc.europa.eu/rest/download/0386c7e7-559c-4973-967c-d4d4af95ee4f"
+NL_ASA = "https://www.cbs.nl/-/media/_pdf/2021/39/asa-inventory-nl-2021.pdf"
+BE_QUALREP = "https://circabc.europa.eu/rest/download/9b997432-8eea-420d-b394-f71ec1f3d79f"
 
 
 def es_kept(periodic: str, items: str, feeders: str = "") -> str:
@@ -244,14 +299,16 @@ def lt_kept(periodic: str, item: str, feeders: str) -> str:
     )
 
 
-def fr_kept(periodic: str, items: str) -> str:
-    return (
-        f"{periodic} is kept: in the ESSPROS qualitative benefit file for France, 2024 "
-        f"(sheet BENEFIT_desc, {FR_QUALBEN}), the SCH058 and SCH059 items in this function "
-        f"are {items}, and none is coded {periodic}. Eurostat publishes no French "
-        "scheme-level data, and the file lists new or updated benefits, so it may not list "
-        "every benefit."
-    )
+# Eurostat publishes no French data by scheme. The French verdicts reconcile the cube
+# cells with DREES's open data by regime, whose function totals equal the cube's to the
+# cent for 2022-2024. DREES books the private employer sector (SCH016, SCH058 and SCH059
+# together) as one regime, so where a sector line falls inside a cell the note gives the
+# line's share as the bound on any SCH058 or SCH059 amount.
+FR_SCH016 = (
+    "which DREES assigns to the large public firms' direct schemes (SCH016; Annexe 2, "
+    f"p. 166, {FR_ANNEXE_2}) and the ESSPROS qualitative benefit file for France, 2024 "
+    f"(sheet BENEFIT_desc, {FR_QUALBEN}), codes to SCH016"
+)
 
 
 # (function, geo) -> why the periodic code stays although the CASH total is left out.
@@ -279,15 +336,47 @@ KEPT_EVIDENCE: dict[tuple[str, str], str] = {
         "redundancy compensation (1161122, CASH_LUMP RED)",
         "SCH012 and SCH034",
     ),
-    ("ffa", "FR"): fr_kept("CASH_P_FAM_ALL", "nursery allowances (1151123, CASH_LUMP _O)"),
-    ("fol", "FR"): fr_kept(
-        "CASH_P_OLD_PEN", "lump sums paid to retirees (1131121, CASH_LUMP _O)"
+    ("fol", "FR"): (
+        "CASH_P_OLD_PEN is kept: DREES's open data by regime (Comptes de la protection "
+        f"sociale, dataset 305, {FR_OPEN_DATA}) rebuild the 2022-2024 cells exactly from "
+        "direct-right pensions and the old-age minimum (lines E11-21.1 and E11-21.2), less "
+        "the small amounts ESSPROS books under survivors and care. The private employer "
+        "sector's other old-age benefits (line E11-21.9), which hold the SCH058 and SCH059 "
+        "lump sums, fall outside the cells. The sector's only amount inside them is its "
+        "normal pensions (line E11-21.1.11), 0.56%, 0.52% and 0.51% of the cells, "
+        + FR_SCH016
+        + "."
     ),
-    ("fun", "FR"): fr_kept(
-        "CASH_P_UNE_FULL",
-        "partial unemployment and early retirement benefits (1161112 and 1161113, "
-        "CASH_PER PRTUNE and ERLM), redundancy compensation and other lump sums (1161122 "
-        "and 1161123, CASH_LUMP RED and _O)",
+    ("fdi", "FR"): (
+        "CASH_P_DIS_PEN is kept: the public employers' items in this function (SCH053-SCH057: "
+        "asbestos early retirement, care allowance and lump sums) are coded CASH_PER ERRC, "
+        "CASH_PER CARE and CASH_LUMP _O, not DIS_PEN, in the ESSPROS qualitative benefit "
+        f"file for France, 2024 ({FR_QUALBEN}); together they equal about 1.2% of the 2022 "
+        "cell. In "
+        f"DREES's open data (dataset 305, {FR_OPEN_DATA}), the private employer sector's "
+        "amounts in the function are disability pensions, work-injury annuities and small "
+        "lump sums (lines E11-12.1.21, E11-13.2.11, E11-12.9 and E11-13.9), 0.46%, 0.45% "
+        "and 0.46% of the 2022-2024 cells, and they bound any SCH058 or SCH059 amount; DREES "
+        "assigns the pensions and annuities to the large public firms' direct schemes "
+        f"(SCH016; Annexe 2, p. 166, {FR_ANNEXE_2})."
+    ),
+    ("fex", "FR"): (
+        "CASH_P_INC is kept: the social exclusion function equals DREES's poverty and "
+        f"exclusion risk (line E11-6, dataset 305, {FR_OPEN_DATA}) to the cent in "
+        "2022-2024, and the private employer sector (SCH058, SCH059) has no amount in it. "
+        "The public employers' (SCH053-SCH057) and non-profit institutions' (SCH066) cash "
+        "items in this function are miscellaneous social-assistance allowances, coded "
+        "CASH_LUMP _O in the ESSPROS qualitative benefit file for France, 2024 "
+        f"({FR_QUALBEN}), so they are outside CASH_P_INC. DREES books them on line "
+        "E11-60.9 with State and municipal aid, so its open data cannot confirm that "
+        "coding; together they equal 5.5%, 5.9% and 6.1% of the 2022-2024 cells."
+    ),
+    ("fun", "FR"): (
+        "CASH_P_UNE_FULL is kept: the 2022-2024 cells equal the sum of DREES's ARE, ASR, "
+        "ASS and ASP lines and insurers' unemployment benefits (lines E11-42.1.01, .02, "
+        f".05, .09 and .08, dataset 305, {FR_OPEN_DATA}) within 0.22 million euro. The "
+        "private employer sector's only unemployment line (E11-42.9), which holds the "
+        "SCH058 and SCH059 benefits, falls outside the cells."
     ),
     ("fsu", "LT"): lt_kept(
         "CASH_P_SRV_PEN",
@@ -304,41 +393,60 @@ KEPT_EVIDENCE: dict[tuple[str, str], str] = {
     ),
 }
 
-FR_PUBLIC_STRUCTURE = (
-    "In DREES's open data, each public sub-sector's extra-legal benefits follow one "
-    "benefit structure, re-estimated each year, whose source the DREES methodology "
-    "annexes do not name. "
-    "The quality report names INSEE's national accounts for all schemes. INSEE's Ecmoss "
-    "survey asks territorial and hospital employers for the family supplement they pay, "
-    "and the SIASP payroll files record it; no document says DREES uses either."
-)
 IE_GOVERNMENT_EMPLOYMENT = (
     "The CSO derives scheme 27 (government employment) from GFS estimates of general "
     "government compensation of employees, with Revenue PMOD payroll data (ESSPROS "
     f"quality report for Ireland, reference year 2024, table 1.1 and section 3, {IE_QUALREP}), "
     "and does not publish the method."
 )
+NL_PENSION_FUNDS = (
+    "The quality reports for the Netherlands, reference years 2022-2024 (table 1.1; 2024: "
+    f"{NL_QUALREP}), name the national accounts and De Nederlandsche Bank's statistics as "
+    "the source for these schemes, with ABP's annual report for ABP, and type none of them "
+    "a survey. In the national accounts the paying funds and insurers report their own "
+    "gross benefits to DNB (CBS, ASA inventory 2021, section 41, printed p. 118, "
+    f"{NL_ASA}). DNB grosses up the institutions outside its statistical return, and CBS "
+    "splits the pension total across old age, survivors and disability; neither method "
+    "nor its size is published. Any grossed-up amount sits in the funds and insurers "
+    "other than ABP"
+)
+NL_WWB = (
+    "social assistance under the Participation Act (WWB, scheme 44), whose total the "
+    "national accounts take from municipal accounts (CBS, ASA inventory 2021, section 43, "
+    f"printed p. 121, {NL_ASA}), is split between unemployment and social exclusion by a "
+    "CBS key that is not published; the unemployment part is about 15.9% of WWB cash in "
+    f"each year (Eurostat data by scheme for the Netherlands, {NL_SCHEMES})"
+)
+BE_SCH049 = (
+    "second-pillar annuities (scheme 49, from FSMA and National Bank of Belgium returns) "
+    "are split between old age and survivors in proportion to life and death benefits "
+    f"(ESSPROS quality report for Belgium, reference year 2024, section 2, {BE_QUALREP}); "
+    f"in Eurostat's data by scheme for Belgium ({BE_SCHEMES})"
+)
 # (function, geo) -> a kept series whose documentation leaves a gap, with its share.
 OPEN_POINTS: dict[tuple[str, str], str] = {
-    ("ffa", "FR"): (
-        "CASH_P_FAM_ALL is kept with an open point: about 9% of it in 2022 is the public "
-        "employers' family supplement (supplement familial de traitement, schemes "
-        "SCH053-SCH057, item 1151113). "
-        + FR_PUBLIC_STRUCTURE
-        + " The share is approximate: DREES's lines leave about 0.7 billion euro of the "
-        "2022 cell unexplained."
+    ("fol", "BE"): (
+        "CASH and CASH_P_OLD_PEN are kept with an open point: "
+        + BE_SCH049
+        + ", scheme 49's old-age annuities are 3.23%, 3.44% and 3.11% of CASH_P_OLD_PEN and "
+        "2.84%, 3.03% and 2.71% of CASH in 2022-2024."
     ),
-    ("fdi", "FR"): (
-        "CASH is kept with an open point: about 1% of it in 2022 is SCH053-SCH057 items "
-        "(asbestos early retirement, care allowance and lump sums). " + FR_PUBLIC_STRUCTURE
+    ("fsu", "BE"): (
+        "CASH and CASH_P_SRV_PEN are kept with an open point: "
+        + BE_SCH049
+        + ", scheme 49's survivors' annuities are 0.91%, 1.32% and 0.92% of CASH_P_SRV_PEN "
+        "and 0.86%, 1.23% and 0.87% of CASH in 2022-2024."
     ),
-    ("fex", "FR"): (
-        "CASH is kept with an open point: about 0.2% of it in 2022 is SCH053-SCH057 "
-        "miscellaneous allowances. " + FR_PUBLIC_STRUCTURE + " Non-profit institutions' "
-        "social-exclusion benefits (SCH066), at most 4.8% of the 2022 cell if all of them "
-        "are cash, come "
-        "from INSEE's national-accounts balances (DREES, Comptes de la protection sociale, "
-        "2025 edition, Annexe 2, p. 167)."
+    ("fsu", "FR"): (
+        "CASH and CASH_P_SRV_PEN are kept with an open point: the private extra-legal "
+        "schemes SCH058 and SCH059 have no survivors item, and in DREES's open data by "
+        f"regime (dataset 305, {FR_OPEN_DATA}) the private employer sector's survivors "
+        "amounts are reversion pensions and small lump sums (lines E11-22.1.11 and "
+        "E11-22.9), "
+        + FR_SCH016
+        + ". No public table splits the sector by scheme; its amounts bound any SCH058 or "
+        "SCH059 amount at 0.58%, 0.55% and 0.54% of CASH and 0.59%, 0.55% and 0.55% of "
+        "CASH_P_SRV_PEN in 2022-2024."
     ),
     ("fol", "IE"): (
         "CASH and CASH_P_OLD_PEN are kept with an open point: scheme 27 is 22-24% of each "
@@ -352,6 +460,42 @@ OPEN_POINTS: dict[tuple[str, str], str] = {
         "CASH and CASH_P_FAM_ALL are kept with an open point: scheme 27 is 2.7-4.7% of "
         "CASH in 2022-2024, and its maternity, paternity and adoptive leave top-up for "
         "public servants is 3.4-5.9% of CASH_P_FAM_ALL. " + IE_GOVERNMENT_EMPLOYMENT
+    ),
+    ("fol", "NL"): (
+        "CASH and CASH_P_OLD_PEN, which are equal, are kept with an open point: pension "
+        "funds and life insurers (schemes 1-7) pay 44.9%, 46.0% and 45.4% of them in "
+        "2022-2024 (Eurostat data by scheme for the Netherlands, "
+        f"{NL_SCHEMES}). "
+        + NL_PENSION_FUNDS
+        + ", at most 30.9%, 31.3% and 30.7%."
+    ),
+    ("fsu", "NL"): (
+        "CASH and CASH_P_SRV_PEN are kept with an open point: pension funds and life "
+        "insurers (schemes 1-7) pay 93.5%, 93.6% and 93.5% of CASH and 94.3%, 94.4% and "
+        "94.3% of CASH_P_SRV_PEN in 2022-2024 (Eurostat data by scheme for the "
+        f"Netherlands, {NL_SCHEMES}). "
+        + NL_PENSION_FUNDS
+        + ", at most 66.9%, 65.8% and 65.1% of CASH."
+    ),
+    ("fdi", "NL"): (
+        "CASH and CASH_P_DIS_PEN are kept with an open point: pension funds and life "
+        "insurers (schemes 1-7) pay 3.5%, 3.6% and 3.2% of each in 2022-2024 (Eurostat "
+        f"data by scheme for the Netherlands, {NL_SCHEMES}). "
+        + NL_PENSION_FUNDS
+        + ", at most 2.0%, 2.1% and 1.6%."
+    ),
+    ("fun", "NL"): (
+        "CASH and CASH_P_UNE_FULL, which are equal, are kept with an open point: "
+        + NL_WWB
+        + ", and 19.5%, 19.6% and 14.2% of these cells in 2022-2024. The WWB total is "
+        "administrative; only its split between the two functions is keyed."
+    ),
+    ("fex", "NL"): (
+        "CASH and CASH_P_INC are kept with an open point: "
+        + NL_WWB
+        + ". The social exclusion part is 40.2%, 34.9% and 40.2% of CASH and 42.1%, 36.7% "
+        "and 42.9% of CASH_P_INC in 2022-2024. The WWB total is administrative; only its "
+        "split between the two functions is keyed."
     ),
 }
 
@@ -482,11 +626,19 @@ def pin_conflicts(dataset: Dataset, content: bytes) -> list[str]:
     return conflicts
 
 
-def pin_mismatches(datasets) -> list[str]:
+def read_cube(dataset: Dataset) -> bytes | None:
+    """Read the committed cube once; a rebuild checks and renders these same bytes."""
+
+    return dataset.path.read_bytes() if dataset.path.exists() else None
+
+
+def pin_mismatches(datasets, cubes: dict | None = None) -> list[str]:
     """Explain each committed cube whose bytes differ from its manifest pin.
 
     A rebuild derives each manifest entry from the committed cube, so a changed cube
-    under an existing pin would otherwise re-pin the vintage silently.
+    under an existing pin would otherwise re-pin the vintage silently. *cubes* maps each
+    package id to the bytes the rebuild read (``read_cube``); the check judges those bytes,
+    never a second read of the file.
     """
 
     mismatches = []
@@ -494,14 +646,15 @@ def pin_mismatches(datasets) -> list[str]:
         pinned = pinned_sha256(dataset)
         if pinned is None:
             continue
-        if not dataset.path.exists():
+        content = cubes[dataset.package_id] if cubes is not None else read_cube(dataset)
+        if content is None:
             mismatches.append(
                 f"{dataset.dataset_id}: {manifest_path(dataset).relative_to(ROOT)} pins "
                 f"{pinned} for {dataset.artifact_year}, but "
                 f"{dataset.path.relative_to(ROOT)} is missing"
             )
             continue
-        digest = hashlib.sha256(dataset.path.read_bytes()).hexdigest()
+        digest = hashlib.sha256(content).hexdigest()
         if digest != pinned:
             mismatches.append(
                 f"{dataset.dataset_id}: {dataset.path.relative_to(ROOT)} has sha256 "
@@ -531,12 +684,13 @@ def fetch(datasets) -> None:
             dataset.path.write_bytes(content)
 
 
-def parsed_rows(dataset: Dataset, path: Path | None = None):
-    content = (path or dataset.path).read_bytes()
+def parsed_rows(dataset: Dataset, content: bytes, filename: str | None = None):
+    """Parse cube bytes the caller has already read (and checked) into source rows."""
+
     artifact = SourceArtifactMetadata(
         source_name="eurostat",
         source_table=dataset.title,
-        source_file=(path or dataset.path).name,
+        source_file=filename or dataset.filename,
         url=dataset.source_url,
         vintage="",
         sha256=hashlib.sha256(content).hexdigest(),
@@ -544,9 +698,7 @@ def parsed_rows(dataset: Dataset, path: Path | None = None):
         extracted_at=EXTRACTED_AT,
         extraction_method="",
     )
-    return content, source_rows_from_json_stat_2(
-        content, artifact, sheet_name=dataset.dataset_id
-    )
+    return source_rows_from_json_stat_2(content, artifact, sheet_name=dataset.dataset_id)
 
 
 def selected(dataset: Dataset, rows) -> list:
@@ -614,8 +766,21 @@ def replace_file_entry(text: str, year: int, entry: str) -> str:
 
     The shared gov_10a_taxag manifest is hand-written for its earlier vintages, so the
     builder replaces only its own year's entry, or inserts it in year order, and
-    refuses a ``files:`` block it cannot read line by line.
+    refuses a ``files:`` block it cannot read line by line. *text* is the manifest's
+    original text with its line endings (read the bytes, not ``read_text()``, which
+    turns CRLF into LF). A CRLF manifest is spliced in LF form and turned back, and the
+    new entry takes CRLF too, so every byte outside the entry is kept; a manifest that
+    mixes line endings, or holds a bare CR, is refused.
     """
+
+    if "\r" in text:
+        rest = text.replace("\r\n", "")
+        if "\r" in rest or "\n" in rest:
+            raise SystemExit(
+                "The gov_10a_taxag manifest mixes line endings; use LF or CRLF throughout"
+            )
+        lf_text = text.replace("\r\n", "\n")
+        return replace_file_entry(lf_text, year, entry).replace("\n", "\r\n")
 
     lines = text.splitlines(keepends=True)
     starts = [index for index, line in enumerate(lines) if FILES_KEY.fullmatch(line)]
@@ -685,8 +850,11 @@ def manifest_text(dataset: Dataset, content: bytes) -> str:
     entry = manifest_entry(dataset, content)
     if dataset is TAXAG:
         block = dump({"files": {dataset.artifact_year: entry}})
+        # The original bytes, so CRLF line endings reach the splice unchanged.
         return replace_file_entry(
-            manifest_path(dataset).read_text(), dataset.artifact_year, block.split("\n", 1)[1]
+            manifest_path(dataset).read_bytes().decode("utf-8"),
+            dataset.artifact_year,
+            block.split("\n", 1)[1],
         )
     # Each ESSPROS manifest is generated whole, so --check covers its header too.
     return f"# Generated by {SCRIPT}.\n" + dump(
@@ -841,9 +1009,26 @@ def provisional_note(dataset: Dataset, chosen) -> str:
     )
 
 
+def owner_cube(dataset: Dataset) -> bytes:
+    """Read the excluded coordinates' owner cube once and check it against its pin."""
+
+    _owner, filename = dataset.excluded_owner
+    path = dataset.path.parent / filename
+    content = path.read_bytes()
+    files = (yaml.safe_load(manifest_path(dataset).read_text()) or {}).get("files") or {}
+    pins = [entry.get("sha256") for entry in files.values() if entry.get("filename") == filename]
+    digest = hashlib.sha256(content).hexdigest()
+    if pins != [digest]:
+        raise SystemExit(
+            f"{path.relative_to(ROOT)} has sha256 {digest}, but "
+            f"{manifest_path(dataset).relative_to(ROOT)} pins {pins or 'nothing'} for it"
+        )
+    return content
+
+
 def exclusion_note(dataset: Dataset, rows) -> str:
     owner, filename = dataset.excluded_owner
-    _, owner_rows = parsed_rows(dataset, dataset.path.parent / filename)
+    owner_rows = parsed_rows(dataset, owner_cube(dataset), filename)
     owner_values = {
         observation_key(dataset, row): row.values.get("value") for row in owner_rows
     }
@@ -877,9 +1062,10 @@ def left_out_note(dataset: Dataset) -> str:
     kept = " ".join(f"{geo} {text}" for geo, text in dataset.kept_evidence)
     return (
         "Chronicle holds administrative and national-accounts totals only, so it leaves "
-        "out every year of these series: no source cell, fact or consumer fact carries "
-        "them. The pinned cube, and the source rows parsed from it, still hold every "
-        f"cell. {cells}" + (f" {kept}" if kept else "")
+        "out every year of these series: no source row, source cell, fact or consumer fact "
+        "carries them. The pinned cube still holds every cell; a build parses the whole "
+        "cube, then keeps source rows only for the selected cells (source_rows: selected). "
+        f"{cells}" + (f" {kept}" if kept else "")
     )
 
 
@@ -922,6 +1108,9 @@ def package_text(dataset: Dataset, content: bytes, rows) -> str:
                 "filtered request recorded in the manifest source_url"
             ),
             "parser": "json_stat_2_full_rows",
+            # The ESSPROS packages keep source rows for their selected cells only, so
+            # a left-out series reaches no source row or ledger row.
+            **({} if dataset is TAXAG else {"source_rows": "selected"}),
             "artifact_year": dataset.artifact_year,
             "sheet_name": dataset.dataset_id,
             "selected_rows": [
@@ -949,8 +1138,10 @@ def package_text(dataset: Dataset, content: bytes, rows) -> str:
     return comment("\n\n".join(notes)) + dump(payload)
 
 
-def outputs(dataset: Dataset) -> dict[Path, bytes]:
-    content, rows = parsed_rows(dataset)
+def outputs(dataset: Dataset, content: bytes) -> dict[Path, bytes]:
+    """Render a dataset's manifest and package from the cube bytes the rebuild checked."""
+
+    rows = parsed_rows(dataset, content)
     return {
         manifest_path(dataset): manifest_text(
             dataset, content
@@ -973,12 +1164,20 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     if args.fetch:
         fetch(DATASETS)
-    if mismatches := pin_mismatches(DATASETS):
+    # Read each cube once: the pin check and the rendering use the same bytes.
+    cubes = {dataset.package_id: read_cube(dataset) for dataset in DATASETS}
+    if mismatches := pin_mismatches(DATASETS, cubes):
         raise SystemExit(
             "Refusing to rebuild over a changed pinned vintage; give changed bytes a new "
             "artifact year and filename:\n  " + "\n  ".join(mismatches)
         )
-    built = {path: data for dataset in DATASETS for path, data in outputs(dataset).items()}
+    if missing := [d.dataset_id for d in DATASETS if cubes[d.package_id] is None]:
+        raise SystemExit("Missing committed cubes; run --fetch: " + ", ".join(missing))
+    built = {
+        path: data
+        for dataset in DATASETS
+        for path, data in outputs(dataset, cubes[dataset.package_id]).items()
+    }
     stale = []
     for path, data in built.items():
         if args.check:

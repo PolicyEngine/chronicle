@@ -2,14 +2,18 @@
 
 scripts/build_eurostat_household_benchmark_packages.py writes these packages from
 pinned Eurostat dissemination API cubes. They hold administrative and national
-accounts totals only: every fact is one published Eurostat cell.
+accounts totals only: every fact is one published Eurostat cell, and the ESSPROS
+packages keep source rows only for their selected cells, so a left-out series
+reaches no source row, ledger row, source cell, fact or consumer fact.
 """
 
 from __future__ import annotations
 
+import dataclasses
 import hashlib
 import importlib.util
 import json
+import sqlite3
 import sys
 from decimal import Decimal
 from functools import lru_cache
@@ -20,12 +24,19 @@ import yaml
 
 from chronicle.bundle import BE_BUNDLE_SOURCES
 from chronicle.consumer_contract import consumer_fact_rows
+from chronicle.database import build_chronicle_db
+from chronicle.harness import build_fixture_source_row_file
 from chronicle.source_package import (
     SOURCE_PACKAGE_ALIASES,
     load_source_package,
     validate_source_package,
 )
-from chronicle.sources.rows import build_source_row_key
+from chronicle.store import save_facts_jsonl
+from chronicle.sources.rows import (
+    build_source_row_key,
+    load_source_rows_jsonl,
+    save_source_rows_jsonl,
+)
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 BUILDER_PATH = REPO_ROOT / "scripts" / "build_eurostat_household_benchmark_packages.py"
@@ -51,20 +62,21 @@ PACKAGES = {
             facts,
             36,
         )
-        # 36 cells, less three years of each CASH total left out as mixed-source:
-        # ES in ffa, fol, fsu, fdi and fun; FR in ffa, fol and fun; LT in fsu, fdi
-        # and fun.
+        # 36 cells, less three years of each series left out: the CASH totals of ES
+        # in ffa, fol, fsu, fdi and fun, FR in ffa, fol, fun, fdi and fex, and LT in
+        # fsu, fdi and fun, and FR CASH_P_FAM_ALL.
         for code, periodic, facts in (
-            ("ffa", "CASH_P_FAM_ALL", 30),
+            ("ffa", "CASH_P_FAM_ALL", 27),
             ("fol", "CASH_P_OLD_PEN", 30),
             ("fsu", "CASH_P_SRV_PEN", 30),
-            ("fdi", "CASH_P_DIS_PEN", 30),
+            ("fdi", "CASH_P_DIS_PEN", 27),
             ("fun", "CASH_P_UNE_FULL", 27),
-            ("fex", "CASH_P_INC", 36),
+            ("fex", "CASH_P_INC", 33),
         )
     },
 }
-LEFT_OUT_SERIES = 11
+LEFT_OUT_SERIES = 14
+ESSPROS = sorted(alias for alias in PACKAGES if alias.startswith("eurostat-spr-exp-"))
 
 
 @lru_cache
@@ -119,7 +131,12 @@ def test_every_fact_is_one_published_cell_of_the_pinned_cube(alias):
     assert len(content) == entry["size_bytes"]
     assert entry["storage"]["r2"]["key"].endswith(f"/{entry['sha256']}/{entry['filename']}")
     assert cube["id"][-2:] == ["geo", "time"]
-    assert len(rows) == cube_rows
+    assert _product(cube["size"]) == cube_rows
+    # TaxAg exports every cube row; the ESSPROS packages only the rows behind their
+    # selected cells, one per fact, with the full parse's row numbers.
+    assert len(rows) == (cube_rows if alias == "eurostat-gov-10a-taxag-2026" else fact_count)
+    assert all(row.row_number == row.values["source_index"] + 1 for row in rows)
+    assert {row.artifact.sha256 for row in rows} == {entry["sha256"]}
     assert len(facts) == fact_count
     seen = set()
     for fact in facts:
@@ -312,14 +329,15 @@ def test_package_notes_list_every_provisional_cell():
         for item, geo, time in flagged:
             assert f"{geo} {time} {item}" in note, (alias, item, geo, time)
     # 4 Belgian 2025 contributions, and ES and FR 2024 in each ESSPROS cube, less
-    # the 2024 CASH cells of the five Spanish and three French series left out.
-    assert flagged_total == 20
+    # the 2024 cells of the five Spanish and six French series left out.
+    assert flagged_total == 17
 
 
 def test_mixed_source_series_are_left_out_and_explained():
     # Chronicle holds administrative and national-accounts totals only. Where a
-    # national ESSPROS methodology estimates part of a series from a survey, the
-    # package selects no year of it and its note says why.
+    # national ESSPROS methodology estimates part of a series from a survey, or no
+    # document names the input of an allocation inside it, the package selects no
+    # year of it and its note says why.
     datasets = _datasets()
     left_out_total = 0
     for alias, (_dataset_id, _year, item_dimension, *_rest) in PACKAGES.items():
@@ -333,11 +351,16 @@ def test_mixed_source_series_are_left_out_and_explained():
             for fact in facts
             for key in fact.source_row_keys
         }
-        in_cube = {(row.values[item_dimension], row.values["geo"]) for row in rows}
+        cube, cube_cells = _decoded_cube(dataset.path)
+        in_cube = {
+            _coordinate(cube, cell, item_dimension)[:2] for cell in cube_cells
+        }
         assert left_out <= in_cube, alias
         assert not selected & left_out, alias
-        # The parsed source rows keep the whole pinned cube; no source cell or
+        # The pinned cube holds every cell, but no source row, source cell or
         # consumer fact (one per fact) carries a left-out series.
+        in_rows = {(row.values[item_dimension], row.values["geo"]) for row in rows}
+        assert not in_rows & left_out, alias
         cells = package.build_source_cells(PACKAGES[alias][1], source_rows=rows)
         in_cells = {
             (rows_by_key[cell.source_row_key].values[item_dimension],
@@ -354,17 +377,130 @@ def test_mixed_source_series_are_left_out_and_explained():
     assert left_out_total == LEFT_OUT_SERIES
 
 
+def _full_parse(alias: str):
+    """The package's rows as a full parse of the pinned cube exports them."""
+    package = load_source_package(alias)
+    year = PACKAGES[alias][1]
+    return dataclasses.replace(package.artifact, source_rows="full").build_source_rows(year)
+
+
+def _left_out_row_keys(alias: str) -> set[str]:
+    dataset = _datasets()[alias]
+    item_dimension = PACKAGES[alias][2]
+    left_out = {(item, geo) for item, geo, _reason in dataset.left_out}
+    return {
+        build_source_row_key(row)
+        for row in _full_parse(alias)
+        if (row.values[item_dimension], row.values["geo"]) in left_out
+    }
+
+
+def test_esspros_packages_keep_source_rows_for_selected_cells_only():
+    for alias in PACKAGES:
+        package, rows, facts = _outputs(alias)
+        full = _full_parse(alias)
+        if alias not in ESSPROS:
+            # TaxAg keeps its full parse: its unselected cells are Belgium's income
+            # tax, which the 2025 vintage holds, and blank Dutch cells.
+            assert package.artifact.source_rows == "full", alias
+            assert rows == full, alias
+            continue
+        year = PACKAGES[alias][1]
+        assert package.artifact.source_rows == "selected", alias
+        assert package.artifact.parser == "json_stat_2_full_rows", alias
+        # The kept rows are the full parse's rows behind the facts, unchanged.
+        kept_keys = {build_source_row_key(row) for row in rows}
+        assert rows == [row for row in full if build_source_row_key(row) in kept_keys]
+        assert kept_keys == {key for fact in facts for key in fact.source_row_keys}
+        # Source cells, facts and consumer facts are byte-identical to a build from
+        # the full parse.
+        cells = package.build_source_cells(year, source_rows=rows)
+        full_cells = package.build_source_cells(year, source_rows=full)
+        assert cells == full_cells, alias
+        full_facts = package.build_facts(year, cells=full_cells, source_rows=full)
+        assert consumer_fact_rows(facts) == consumer_fact_rows(full_facts), alias
+
+
+def test_esspros_facts_serialize_identically_from_kept_and_full_rows(tmp_path):
+    for alias in ESSPROS:
+        package, rows, facts = _outputs(alias)
+        year = PACKAGES[alias][1]
+        full = _full_parse(alias)
+        full_facts = package.build_facts(
+            year, cells=package.build_source_cells(year, source_rows=full), source_rows=full
+        )
+        save_facts_jsonl(facts, tmp_path / "kept.jsonl")
+        save_facts_jsonl(full_facts, tmp_path / "full.jsonl")
+        assert (tmp_path / "kept.jsonl").read_bytes() == (
+            tmp_path / "full.jsonl"
+        ).read_bytes(), alias
+
+
+def test_no_left_out_series_reaches_rows_cells_facts_or_the_ledger(tmp_path):
+    total = 0
+    for alias in ESSPROS:
+        package, rows, facts = _outputs(alias)
+        year = PACKAGES[alias][1]
+        left_out_keys = _left_out_row_keys(alias)
+        total += len(left_out_keys)
+        cells = package.build_source_cells(year, source_rows=rows)
+        # Exported source rows, through the suite's writer and the standalone export.
+        rows_path = tmp_path / f"{alias}.source_rows.jsonl"
+        save_source_rows_jsonl(rows, rows_path)
+        standalone = tmp_path / f"{alias}.standalone.jsonl"
+        assert build_fixture_source_row_file(alias, standalone, year=year).valid
+        for exported in (rows_path, standalone):
+            exported_keys = {build_source_row_key(row) for row in load_source_rows_jsonl(exported)}
+            assert exported_keys == {build_source_row_key(row) for row in rows}, alias
+            assert not exported_keys & left_out_keys, alias
+        assert standalone.read_bytes() == rows_path.read_bytes(), alias
+        assert not {cell.source_row_key for cell in cells} & left_out_keys, alias
+        assert not {key for fact in facts for key in fact.source_row_keys} & left_out_keys
+        lineage = {
+            key
+            for row in consumer_fact_rows(facts)
+            for key in row["lineage"]["source_row_keys"]
+        }
+        assert not lineage & left_out_keys, alias
+        # The ledger database the suite writes from the same rows, cells and facts.
+        db_path = tmp_path / f"{alias}.ledger.db"
+        build_chronicle_db(facts, db_path, source_cells=cells, source_rows=rows)
+        with sqlite3.connect(db_path) as connection:
+            tables = {name for (name,) in connection.execute(
+                "SELECT name FROM sqlite_master WHERE type = 'table'"
+            )}
+            assert {"source_rows", "source_row_values"} <= tables
+            ledger_rows = {key for (key,) in connection.execute(
+                "SELECT source_row_key FROM source_rows"
+            )}
+            value_rows = {key for (key,) in connection.execute(
+                "SELECT DISTINCT source_row_key FROM source_row_values"
+            )}
+        assert ledger_rows == value_rows == {build_source_row_key(row) for row in rows}
+        assert not ledger_rows & left_out_keys, alias
+    # 14 series x 3 years: 42 left-out cells, none of them exported.
+    assert total == LEFT_OUT_SERIES * 3
+
+
 def test_notes_give_the_evidence_for_kept_series():
     # Where a CASH total is left out, the note says, per benefit code, why the
     # function's periodic code stays; kept series with a documentation gap say so.
     builder = _builder()
     datasets = _datasets()
+    # A periodic code stays where only the CASH total goes; where both go (FR
+    # CASH_P_FAM_ALL), nothing is kept to explain.
     left_out = {
         (dataset.dataset_id.removeprefix("spr_exp_"), geo)
         for dataset in datasets.values()
-        for _item, geo, _reason in dataset.left_out
+        for item, geo, _reason in dataset.left_out
+        if item == "CASH"
+        and not any(
+            other != "CASH" and other_geo == geo
+            for other, other_geo, _ in dataset.left_out
+        )
     }
     assert set(builder.KEPT_EVIDENCE) == left_out
+    assert ("ffa", "FR") not in builder.KEPT_EVIDENCE
     for dataset in datasets.values():
         note = _package_note(dataset)
         periodic = [item for item in dataset.items if item != "CASH"]
@@ -373,9 +509,18 @@ def test_notes_give_the_evidence_for_kept_series():
         for geo, text in dataset.kept_evidence:
             assert text.startswith(f"{periodic[0]} is kept: "), (dataset.package_id, geo)
     assert {key for key in builder.OPEN_POINTS} == {
-        ("ffa", "FR"), ("fdi", "FR"), ("fex", "FR"),
+        ("fol", "BE"), ("fsu", "BE"),
+        ("fsu", "FR"),
         ("fol", "IE"), ("fsu", "IE"), ("ffa", "IE"),
+        ("fol", "NL"), ("fsu", "NL"), ("fdi", "NL"), ("fun", "NL"), ("fex", "NL"),
     }
+    # Open points sit on series the package keeps.
+    for dataset in datasets.values():
+        for geo, _text in dataset.open_points:
+            assert geo not in {other for _, other, _ in dataset.left_out}, (
+                dataset.package_id,
+                geo,
+            )
 
 
 def test_dimension_and_row_labels_are_the_cube_labels():
@@ -514,6 +659,98 @@ def test_taxag_rebuild_keeps_every_byte_outside_its_entry(later):
     assert rebuilt == head + entry + later
 
 
+@pytest.mark.parametrize(
+    "later",
+    [
+        "  '2027':\n    filename: later.json\n    sha256: later\n",
+        "  2027:\n    filename: later.json\n    sha256: later",  # no final newline
+        "  2027:\n    filename: later.json\n    sha256: later\nnotes: kept\n",
+    ],
+)
+def test_taxag_rebuild_keeps_crlf_line_endings_outside_its_entry(later):
+    # read_text() would turn CRLF into LF; the splice works on the original text and
+    # gives the new entry the manifest's own line endings.
+    builder = _builder()
+    text = builder.manifest_path(builder.TAXAG).read_text()
+    entry = "  2026:\n    filename: rebuilt.json\n"
+    head = text[: text.index("\n  2026:\n") + 1]
+    crlf = (text + later).replace("\n", "\r\n")
+
+    rebuilt = builder.replace_file_entry(crlf, 2026, entry)
+
+    assert rebuilt == (head + entry + later).replace("\n", "\r\n")
+    assert rebuilt.startswith(head.replace("\n", "\r\n"))
+    assert rebuilt.endswith(later.replace("\n", "\r\n"))
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "files:\r\n  2026:\n    filename: a\r\n",  # CRLF and LF mixed
+        "files:\r\n  2026:\r    filename: a\r\n",  # a bare CR
+    ],
+)
+def test_taxag_rebuild_refuses_mixed_line_endings(text):
+    builder = _builder()
+
+    with pytest.raises(SystemExit, match="mixes line endings"):
+        builder.replace_file_entry(text, 2026, "  2026:\n    filename: c\n")
+
+
+def test_taxag_manifest_renders_from_its_crlf_bytes(tmp_path, monkeypatch):
+    builder = _builder()
+    committed = builder.manifest_path(builder.TAXAG).read_bytes()
+    content = builder.TAXAG.path.read_bytes()
+    builder = _isolated_builder(tmp_path, monkeypatch)
+    manifest = builder.manifest_path(builder.TAXAG)
+    manifest.parent.mkdir(parents=True)
+    manifest.write_bytes(committed.replace(b"\n", b"\r\n"))
+
+    # The rebuild of an unchanged vintage writes the CRLF manifest back byte for byte.
+    assert builder.manifest_text(builder.TAXAG, content).encode() == manifest.read_bytes()
+
+
+def test_rebuild_reads_each_cube_once_and_renders_the_checked_bytes(monkeypatch):
+    # The reviewer's reproduction: the pinned bytes on the first read and a changed,
+    # well-formed cube on any later read. The rebuild must check and render the same
+    # bytes, so --check still matches every committed file.
+    builder = _builder()
+    cubes = {dataset.path: dataset.path.read_bytes() for dataset in builder.DATASETS}
+    changed = {}
+    for path, content in cubes.items():
+        cube = json.loads(content)
+        first = next(iter(cube["value"]))
+        cube["value"][first] = cube["value"][first] + 1
+        changed[path] = json.dumps(cube).encode()
+    reads: dict[Path, int] = {}
+    real_read_bytes = Path.read_bytes
+
+    def read_bytes(self):
+        if self in cubes:
+            reads[self] = reads.get(self, 0) + 1
+            return cubes[self] if reads[self] == 1 else changed[self]
+        return real_read_bytes(self)
+
+    monkeypatch.setattr(Path, "read_bytes", read_bytes)
+
+    assert builder.main(["--check"]) == 0
+    assert reads == {path: 1 for path in cubes}
+
+
+def test_rebuild_refuses_a_changed_owner_cube(tmp_path, monkeypatch):
+    builder = _isolated_builder(tmp_path, monkeypatch)
+    owner, filename = builder.TAXAG.excluded_owner
+    path = builder.TAXAG.path.parent / filename
+    path.parent.mkdir(parents=True)
+    path.write_bytes(b"changed")
+    builder.manifest_path(builder.TAXAG).write_text(
+        yaml.safe_dump({"files": {2025: {"filename": filename, "sha256": "pinned"}}})
+    )
+
+    with pytest.raises(SystemExit, match="pins"):
+        builder.owner_cube(builder.TAXAG)
+
+
 def test_taxag_rebuild_inserts_a_missing_year_in_order():
     builder = _builder()
     text = "files:\n  2024:\n    filename: a\n  2027:\n    filename: d\nnotes: kept\n"
@@ -555,7 +792,9 @@ def test_rebuild_refuses_a_changed_cube_under_an_existing_pin(tmp_path, monkeypa
         path: path.read_bytes() for path in map(builder.manifest_path, (same, changed))
     }
     monkeypatch.setattr(builder, "DATASETS", (same, changed))
-    monkeypatch.setattr(builder, "outputs", lambda dataset: pytest.fail("built outputs"))
+    monkeypatch.setattr(
+        builder, "outputs", lambda dataset, content: pytest.fail("built outputs")
+    )
 
     for argv in ([], ["--check"]):
         with pytest.raises(SystemExit, match="changed pinned vintage"):

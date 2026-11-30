@@ -5,6 +5,7 @@ from __future__ import annotations
 from copy import deepcopy
 import csv
 import hashlib
+import json
 from io import BytesIO
 from pathlib import Path
 import re
@@ -1300,6 +1301,135 @@ def test_guard_cell_expected_value_changes_record_set_spec_hash(tmp_path):
         changed_specs[0].layout.record_set_spec_hash
         != original_specs[0].layout.record_set_spec_hash
     )
+
+
+_JSON_STAT_CUBE = {
+    "version": "2.0",
+    "class": "dataset",
+    "id": ["geo", "time"],
+    "size": [2, 2],
+    "dimension": {
+        "geo": {"category": {"index": ["BE", "FR"]}},
+        "time": {"category": {"index": ["2023", "2024"]}},
+    },
+    "value": [1.5, 2.5, 3.5, 4.5],
+}
+
+
+class _InlineJsonStatArtifactSpec(SourceArtifactSpec):
+    def __init__(self, *, content: bytes, **fields) -> None:
+        super().__init__(
+            source_name="test",
+            source_table="Test JSON-stat cube",
+            resource_package="db",
+            resource_directory="data/test",
+            manifest="manifest.yaml",
+            vintage="test",
+            extracted_at="2026-11-30",
+            extraction_method="test JSON-stat full-cube row parse",
+            parser="json_stat_2_full_rows",
+            sheet_name="cube",
+            **fields,
+        )
+        object.__setattr__(self, "_content", content)
+
+    def _artifact_content(self, year: int) -> tuple[bytes, str, str, dict[str, str]]:
+        return (
+            self._content,
+            "cube.json",
+            f"https://example.test/{year}/cube.json",
+            {
+                "bucket": "ledger-raw-test",
+                "key": "raw/cube.json",
+                "uri": "r2://ledger-raw-test/raw/cube.json",
+            },
+        )
+
+
+def test_selected_source_rows_export_only_rows_behind_selected_cells():
+    selected = ({"geo": "FR", "time": "2024"}, {"geo": "BE", "time": "2023"})
+    content = json.dumps(_JSON_STAT_CUBE).encode()
+    narrow = _InlineJsonStatArtifactSpec(
+        content=content, selected_rows=selected, source_rows="selected"
+    )
+    full = _InlineJsonStatArtifactSpec(content=content, selected_rows=selected)
+
+    kept = narrow.build_source_rows(2024)
+    every = full.build_source_rows(2024)
+
+    # The whole cube is parsed; only the selected rows leave, unchanged and in
+    # source order.
+    assert len(every) == 4
+    assert kept == [every[0], every[3]]
+    assert [row.row_number for row in kept] == [1, 4]
+    assert {row.artifact.sha256 for row in kept} == {
+        hashlib.sha256(content).hexdigest()
+    }
+    # Source cells match whether built from the kept rows, the full rows or a fresh parse.
+    assert narrow.build_source_cells(2024, source_rows=kept) == full.build_source_cells(
+        2024, source_rows=every
+    )
+    assert narrow.build_source_cells(2024) == full.build_source_cells(2024)
+
+
+def test_selected_source_rows_still_run_the_parser_guards_on_the_whole_cube():
+    malformed = dict(_JSON_STAT_CUBE, value=[1.5, 2.5, 3.5])
+    spec = _InlineJsonStatArtifactSpec(
+        content=json.dumps(malformed).encode(),
+        selected_rows=({"geo": "BE", "time": "2023"},),
+        source_rows="selected",
+    )
+
+    with pytest.raises(ValueError, match="value array must contain 4 entries"):
+        spec.build_source_rows(2024)
+
+
+@pytest.mark.parametrize(
+    ("fields", "message"),
+    [
+        ({"source_rows": "some", "selected_rows": ({"geo": "BE"},)}, "must be one of"),
+        ({"source_rows": "selected", "selected_rows": ()}, "needs selected_rows"),
+        (
+            {
+                "source_rows": "selected",
+                "selected_rows": ({"geo": "BE"},),
+                "parser": "json_table_full_rows",
+            },
+            "needs parser json_stat_2_full_rows",
+        ),
+    ],
+)
+def test_source_rows_option_is_checked_at_construction(fields, message):
+    base = {
+        "source_name": "test",
+        "source_table": "t",
+        "resource_package": "db",
+        "resource_directory": "data/test",
+        "manifest": "manifest.yaml",
+        "vintage": "test",
+        "extracted_at": "2026-11-30",
+        "extraction_method": "test",
+        "parser": "json_stat_2_full_rows",
+    }
+
+    with pytest.raises(ValueError, match=message):
+        SourceArtifactSpec(**(base | fields))
+
+
+def test_an_unknown_source_rows_value_fails_package_validation(tmp_path):
+    source_path = REPO_ROOT / "packages" / "eurostat" / "spr_exp_fol"
+    payload = yaml.safe_load((source_path / "source_package.yaml").read_text())
+    assert payload["artifact"]["source_rows"] == "selected"
+    payload["artifact"]["source_rows"] = "everything"
+    package_dir = tmp_path / "bad-source-rows"
+    package_dir.mkdir()
+    (package_dir / "source_package.yaml").write_text(yaml.safe_dump(payload))
+
+    report = validate_source_package(package_dir, year=2024)
+
+    assert not report.valid
+    assert [error.code for error in report.errors] == ["source_package_load_failed"]
+    assert "source_rows must be one of" in report.errors[0].message
 
 
 def test_zip_xlsx_cell_identity_uses_inner_workbook_hash():

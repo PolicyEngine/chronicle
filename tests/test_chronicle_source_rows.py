@@ -13,6 +13,8 @@ from chronicle.sources.rows import (
     source_rows_from_census_b01001_female_age_json,
     source_rows_from_cdc_vsrr_live_births_json,
     source_rows_from_ees_permalink_table_html,
+    source_cells_from_source_rows,
+    source_rows_for_selected_cells,
     source_rows_from_json_stat_2,
     source_rows_from_json_table,
 )
@@ -282,6 +284,70 @@ def test_json_stat_2_parser_rejects_misaligned_dense_values():
             _artifact(),
             sheet_name="api",
         )
+
+
+def _two_by_two_json_stat_rows():
+    payload = {
+        "version": "2.0",
+        "class": "dataset",
+        "id": ["geo", "time"],
+        "size": [2, 2],
+        "dimension": {
+            "geo": {"category": {"index": ["BE", "DE"]}},
+            "time": {"category": {"index": ["2023", "2024"]}},
+        },
+        "value": {"0": 11.5, "1": 12.0, "3": 15.0},
+        "status": {"1": "p"},
+    }
+    return source_rows_from_json_stat_2(
+        json.dumps(payload).encode(),
+        _artifact(),
+        sheet_name="api",
+    )
+
+
+def test_selected_cell_rows_keep_the_full_parse_rows_in_source_order():
+    rows = _two_by_two_json_stat_rows()
+    # Given out of order, and one of them a null observation.
+    selected = (
+        {"geo": "DE", "time": "2023"},
+        {"geo": "BE", "time": "2024"},
+    )
+
+    kept = source_rows_for_selected_cells(rows, selected_rows=selected)
+
+    # The same objects, unchanged: row number, source index, status, null value and
+    # artifact hash are the full parse's.
+    assert kept == [rows[1], rows[2]]
+    assert [row.row_number for row in kept] == [2, 3]
+    assert [row.values["source_index"] for row in kept] == [1, 2]
+    assert kept[0].values["status"] == "p"
+    assert kept[1].values["value"] is None
+    assert {row.artifact.sha256 for row in kept} == {"abc123"}
+    # Cells built from the kept rows equal cells built from the full parse.
+    assert source_cells_from_source_rows(
+        kept, selected_rows=selected
+    ) == source_cells_from_source_rows(rows, selected_rows=selected)
+
+
+@pytest.mark.parametrize(
+    "selected",
+    [
+        ({"geo": "FR", "time": "2023"},),  # matches no row
+        ({"geo": "BE"},),  # matches two rows
+    ],
+)
+def test_selected_cell_rows_need_exactly_one_match_per_criterion(selected):
+    with pytest.raises(ValueError, match="must match exactly one source row"):
+        source_rows_for_selected_cells(
+            _two_by_two_json_stat_rows(), selected_rows=selected
+        )
+
+
+def test_selected_cell_rows_refuse_an_empty_selection():
+    # An empty selection never means "keep every row".
+    with pytest.raises(ValueError, match="at least one selected row"):
+        source_rows_for_selected_cells(_two_by_two_json_stat_rows(), selected_rows=())
 
 
 def test_census_acs_s0101_age_parser_unpivots_age_columns():
