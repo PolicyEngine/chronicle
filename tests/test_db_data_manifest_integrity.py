@@ -152,6 +152,21 @@ files: {2025: {<<: *entry}}
     }
 
 
+def _require_distinct_file_keys(path: Path, files: dict) -> None:
+    # The R2 file-key segment uses text even when YAML stores a key as a number.
+    segments = set()
+    for file_key in files:
+        segment = str(file_key)
+        assert segment not in segments, f"{path}: duplicate R2 file key {segment!r}"
+        segments.add(segment)
+
+
+def test_manifest_rejects_ambiguous_file_keys():
+    document = yaml.load('files: {2026: {}, "2026": {}}', Loader=_ManifestLoader)
+    with pytest.raises(AssertionError, match="duplicate R2 file key '2026'"):
+        _require_distinct_file_keys(Path("manifest.yaml"), document["files"])
+
+
 def _regular_file(path: Path, mode: bytes) -> Path:
     local_path = REPOSITORY_ROOT / path
     assert (
@@ -185,6 +200,7 @@ def test_db_data_manifest_integrity():
                 assert isinstance(files, dict) and files, (
                     f"{path}: files must be a nonempty mapping"
                 )
+                _require_distinct_file_keys(path, files)
                 manifests[path] = document
     assert manifests, "No raw-artifact manifests found under db/data"
 
