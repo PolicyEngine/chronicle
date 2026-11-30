@@ -12,13 +12,18 @@ notes: >-
   Islands and in the US Summary sheet. The US Summary row covers the 50
   states, DC, Guam and the Virgin Islands. Puerto Rico, American Samoa and the
   Northern Mariana Islands print '--' in every month, and their blocks emit no
-  facts. The generator raises if a row on a regional sheet has a number in the
-  households, persons or cost column outside the month rows and "Total" row of
-  a mapped geography or of the regional-office block. It reads every row a
-  sheet stores, whatever range the sheet declares, and it raises unless the
-  regional-office block, headed by the sheet's name, sits right after the
-  sheet's last geography block (the territories' blocks included), with the
-  US Summary's twelve month labels below its heading and "Total" after them.
+  facts. On the seven regional sheets it names, the generator raises if a row
+  has a number (an int or float) in the households, persons or cost column
+  outside the month rows and "Total" row of a mapped geography or of the
+  regional-office block. It reads every row a sheet stores in ascending order,
+  whatever range the sheet declares. It raises unless exactly one row of the
+  sheet reads the sheet's name in column A and that row is the one computed
+  from the FY2024 package: the first geography's heading, plus 15 rows for
+  each of the sheet's mapped blocks and for each unpublished territory the
+  generator lists for it, with the US Summary's twelve month labels below it
+  and "Total" after them. It checks the office's row and labels, not its
+  numbers, so a territory's block that replaced the office's in that slot,
+  relabelled as the office, could raise nothing.
   Until this edition the package read FY25.xlsx of
   snap-zip-fy69tocurrent-6.zip (sha256
   3eee091653335a00a80c6fe76b84904b309dddba0c8b63a256b7e079e4101abe), which

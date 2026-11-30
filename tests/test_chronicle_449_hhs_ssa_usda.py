@@ -67,8 +67,10 @@ SNAP_ZIP = (
     DATA / "usda_snap" / "fy69_to_current_fy2025" / "snap-zip-fy69tocurrent-11.zip"
 )
 # The FY2024 package reads the same -11 zip from its own directory, where the
-# -6 zip it read before stays for the comparison of the two editions below
-# (no package reads it since the FY2025 monthly package moved to the -11 zip).
+# -6 zip it read before stays for the comparison of the two editions below and
+# for the FY25.xlsx revision test in
+# test_chronicle_snap_monthly_fy2025_fy2026.py (no package reads it since the
+# FY2025 monthly package moved to the -11 zip).
 SNAP_FY2024 = "usda-snap-fy69-to-current"
 SNAP_FY2024_ZIP = (
     DATA / "usda_snap" / "fy69_to_current" / "snap-zip-fy69tocurrent-11.zip"

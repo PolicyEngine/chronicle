@@ -447,12 +447,13 @@ _SNAP_NATIONAL_HEADING_ROW = 8
 # A block on a regional sheet fills 15 rows: its heading, twelve month rows,
 # "Total" and one blank row.
 _SNAP_BLOCK_ROWS = 15
-# The blocks on a regional sheet that the FY2024 annual package gives no row:
-# the territories that print '--' in every month (MARO!A83, WRO!A23 and
+# The geography blocks on a regional sheet that the FY2024 annual package gives
+# no row: the territories that print '--' in every month (MARO!A83, WRO!A23 and
 # WRO!A143 in FY25.xlsx and FY26.xlsx). The regional-office block comes after
 # every geography block, these included, one block further down for each. The
 # annual package's rows alone cannot place it: on WRO the Northern Mariana
-# Islands' block follows Washington, the last mapped block.
+# Islands' block follows Washington, the last mapped block. The generator
+# counts these names; it does not compare them with the sheet.
 _SNAP_UNMAPPED_BLOCKS = {
     "maro": ("Puerto Rico",),
     "wro": ("American Samoa", "Commonwealth of Northern Mariana Islands"),
@@ -468,7 +469,7 @@ def build_usda_snap_monthly_package(
     cost, one record set per regional sheet (its state and territory rows)
     and one record set for the US Summary sheet's national row. Months whose
     cells are not numbers (the publisher's '--') are skipped, and the blocks'
-    "Total" rows are never read.
+    "Total" rows emit no facts.
     """
     data_dir = root / "db/data/usda_snap/fy69_to_current"
     manifest_name = f"manifest_fy{fiscal_year}_monthly_source_package.yaml"
@@ -596,14 +597,20 @@ def _snap_require_mapped_blocks(
     a block, that is the twelve month rows and the row after them if column A
     there reads "Total". Any other number raises: a territory that starts to
     publish, a block that moved or a changed layout would otherwise be skipped
-    silently.
+    silently. A number is a value openpyxl reads as an int or float; text,
+    dates and formulas saved without a cached value are not. Only the seven
+    sheets in _SNAP_REGION_SHEETS are scanned.
 
     The office block is checked before its rows are covered. The sheet has one
     block headed by its name, and that heading sits in the slot after the last
     geography block: the mapped blocks and _SNAP_UNMAPPED_BLOCKS, 15 rows each
     from the first mapped heading. The twelve rows below it read the US Summary
     sheet's month labels, in order, and the row after them reads "Total". Every
-    row the sheet stores is read, whatever range its <dimension> declares.
+    row the sheet stores in ascending order is read, whatever range its
+    <dimension> declares. Labels, row and heading identify the office; its
+    numbers are not checked. A territory's block that replaced the office's in
+    that slot, relabelled as the office, could be read as the office and raise
+    nothing.
     """
     national = workbook[_SNAP_NATIONAL_SHEET]
     months = [
@@ -767,8 +774,8 @@ def _snap_monthly_regional_record_set(
 
     Each geography block's heading row sits 13 rows above its "Total" row,
     whose position the FY2024 annual package records; the block's months
-    follow the heading. Every block's heading and month label is checked,
-    including a month that prints '--' and gives no row.
+    follow the heading. Every mapped block's heading and month label is
+    checked, including a month that prints '--' and gives no row.
     """
     rows = []
     period: str | None = None

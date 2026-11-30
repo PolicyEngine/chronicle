@@ -11,12 +11,15 @@
 Each package emits, for every published month, the households (column B),
 persons (column C) and benefit cost (column D) of the 50 states, DC, Guam and
 the Virgin Islands, and the same three cells of the US Summary sheet's row.
-The geography blocks' "Total" rows are not read: for fiscal year 2026 they
+The geography blocks' "Total" rows emit no facts: for fiscal year 2026 they
 cover the published months only.
 
-The expected values are read from the publisher workbooks directly with
-zipfile and openpyxl, and the geography blocks are found by their names, not
-through Chronicle's parsers or the packages' row numbers.
+The cell, completeness and guard tests read the publisher workbooks directly
+with zipfile and openpyxl and find the geography blocks by their names, not
+through Chronicle's parsers or the packages' row numbers. The revision test
+finds the -6 cells by the packages' own addresses, after checking that the
+layout is the same, and the differential test compares the two package YAMLs.
+The guard tests edit copies of FY25.xlsx; none edits FY26.xlsx.
 """
 
 from __future__ import annotations
@@ -319,8 +322,10 @@ def test_every_fact_is_its_cell(built, books, package_id):
 
 @pytest.mark.parametrize("package_id", sorted(PACKAGES))
 def test_every_published_cell_is_a_fact(built, books, package_id):
-    """Completeness: every numeric household, person or cost cell of a month
-    row is exactly one fact, and no '--' cell is one."""
+    """Completeness: every numeric household, person or cost cell in a month
+    row of a geography block or the US Summary block is exactly one fact, and
+    no '--' cell is one. The seven regional-office blocks are left out here and
+    emit no facts."""
     _, _, facts = built[package_id]
     book = books[package_id]
     blocks = _blocks(book)
@@ -394,7 +399,7 @@ def test_each_month_of_2025_is_published_once(built):
 
 def test_fy2026_total_row_and_september_are_not_facts(built, books):
     """FY26.xlsx's "Total" rows average or add the eleven published months;
-    the package reads neither them nor September 2026's '--'."""
+    the package emits no fact from them or from September 2026's '--'."""
     _, _, facts = built[FY2026]
     sheet = books[FY2026][US_SUMMARY]
 
@@ -727,7 +732,7 @@ def test_generator_reads_rows_past_the_declared_dimension(tmp_path):
     MARO sheet declares (A1:F146), and the copy's <dimension> element keeps
     declaring that range. A read-only sheet stops at its declared last row
     unless its dimensions are reset, so a check that trusted the declaration
-    never read the row. The generator reads every stored row and raises."""
+    never read the row. The generator reads the row and raises."""
     book = _book("FY25.xlsx")
     sheet = book["MARO"]
     sheet["B151"] = 1
@@ -770,7 +775,10 @@ def test_fy2026_record_sets_mirror_fy2025():
     """Differential: each FY2026 record set equals the FY2025 record set of
     the same calendar month a year earlier, apart from its ids, period, month
     labels and title guard. Every row number, geography, column and header
-    row is the same, so no cell moved between FY25.xlsx and FY26.xlsx."""
+    row is the same. Both packages take their regional rows from the FY2024
+    package, so this comparison alone cannot show that no cell moved between
+    FY25.xlsx and FY26.xlsx; the cell test and the generator's heading and
+    month-label checks do."""
 
     def _record_sets(package_id):
         path = REPO_ROOT / PACKAGE_BUILDERS[package_id][0]
