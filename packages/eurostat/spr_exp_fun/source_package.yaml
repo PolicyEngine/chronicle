@@ -40,14 +40,13 @@
 # (https://ec.europa.eu/eurostat/documents/728032/8982469/expend_ES.csv), scheme 18's
 # partial unemployment top-ups are 0.22%, 0.18% and 0.15% of the 2022-2024 cells. Scheme
 # 17's redundancy compensation is 21.7%, 21.7% and 23.4%. The 2022 report (p. 18,
-# https://circabc.europa.eu/rest/download/1928fe73-b721-4969-9d5f-a6409fdb5655) cites the
-# ministry's Statistics of dismissals and their cost for that item (1161122); the review
-# found no such statement for 2023 or 2024, where the documents name the survey and the
-# redundancy data side by side and none says which gives the amount, so for those years
-# the survey may estimate it (ground 1). Scheme 30 is 0.003%, divided between items and
-# functions by "the distribution by item/function of previous exercises" (2024 report,
-# section 4.2, p. 24; section 2, p. 8); no document names the source of that distribution
-# (ground 2).
+# https://circabc.europa.eu/rest/download/1928fe73-b721-4969-9d5f-a6409fdb5655) explains
+# that item's fall with average compensation in the ministry's Statistics of dismissals
+# and their cost. The documents name the survey and the redundancy data side by side and
+# none says which gives the amount, so the survey may estimate it (ground 1). Scheme 30 is
+# 0.003%, divided between items and functions by "the distribution by item/function of
+# previous exercises" (2024 report, section 4.2, p. 24; section 2, p. 8); no document
+# names the source of that distribution (ground 2).
 #
 # FR CASH: The total includes private employers' extra-legal benefits (schemes SCH058 and
 # SCH059), whose total, INSEE's estimate of the imputed contributions that match them, is

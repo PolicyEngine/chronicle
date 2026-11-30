@@ -559,11 +559,10 @@ LEFT_OUT: dict[tuple[str, tuple[str, ...], str], str] = {
         ES_EMPLOYER_SURVEY
         + "scheme 18's partial unemployment top-ups are 0.22%, 0.18% and 0.15% of the "
         "2022-2024 cells. Scheme 17's redundancy compensation is 21.7%, 21.7% and 23.4%. The "
-        f"2022 report (p. 18, {ES_QUALREP_2022}) cites the ministry's Statistics of dismissals "
-        "and their cost for that item (1161122); the review found no such statement for 2023 or "
-        "2024, where the documents name the survey and the redundancy data side by side and "
-        "none says which gives the amount, so for those years the survey may estimate it "
-        "(ground 1). Scheme 30 is 0.003%"
+        f"2022 report (p. 18, {ES_QUALREP_2022}) explains that item's fall with average "
+        "compensation in the ministry's Statistics of dismissals and their cost. The documents "
+        "name the survey and the redundancy data side by side and none says which gives the "
+        "amount, so the survey may estimate it (ground 1). Scheme 30 is 0.003%"
         + ES_CASH_CARRIED
     ),
     ("ffa", ("CASH_P_FAM_ALL",), "ES"): (
@@ -825,18 +824,22 @@ BE_SCHEME_39 = (
     "The half is a stated division. The scheme's sources are named (Federal Pension Service, "
     "administrative data, and the war-pensions budget, budget data; 2024 report, table 1.1, "
     "p. 3); table 1.2 (p. 12) lists three Federal Pension Service accounts and that budget for "
-    "the disability and survivors functions, without naming items. The report dates the gap: "
-    "table 1.1 (part 2, pp. 7 and 9), under problems that \"lead to estimation of data\", "
-    "records \"Partial information received for 2017 and 2018\" for the war pensions and "
-    "nothing for later years. The inputs to the 2018 trend are unpublished, and the reports do "
-    "not say whether it still divides the 2022-2024 amounts. In Eurostat's data the survivors' "
-    "share of the scheme's pensions falls every year, from 38.4% in 2018 to 28.3% in 2024, "
-    "which fits reported amounts and a continued trend alike. "
+    "the disability and survivors functions, without naming items. Under problems that \"lead "
+    "to estimation of data\" (table 1.1, part 2, pp. 7 and 9), all three reports record "
+    "\"Partial information received for 2017 and 2018\" for the war pensions; for a regional "
+    "office (p. 8) the 2023 and 2024 reports write \"No information received since 2014\". We "
+    "read the war-pension gap as limited to 2017 and 2018. The inputs to the trend are "
+    "unpublished, and the reports do not say whether it still divides the 2022-2024 amounts. "
+    "In Eurostat's data the survivors' share of the scheme's pensions (items 1141111 and "
+    "1121111) changes by 0.2 to 1.6 percentage points a year in 2010-2018, up in 2016 and down "
+    "in the other years, and falls by 1.4 to 2.2 points in every year from 2019, from 38.4% in "
+    "2018 to 28.3% in 2024. "
 )
 BE_SCHEME_39_READINGS = (
-    "The named accounts, the gap dated to 2017 and 2018 and the stated half keep these series: "
-    "neither a document nor the figures show that the trend divides the 2022-2024 amounts. If "
-    "it does, ground 2 leaves them out, because no document names what it was computed from."
+    "We read the entry as dated and find no fixed key in the 2022-2024 figures, so these series "
+    "stay. A reading that takes the unchanged entry and the steadier fall from 2019 as a trend "
+    "still in use leaves them out (ground 2), because no document names what it was computed "
+    "from."
 )
 BE_SCHEME_85 = (
     " Table 1.1 (p. 6) names two sources for scheme 85 (Flemish social protection): the "

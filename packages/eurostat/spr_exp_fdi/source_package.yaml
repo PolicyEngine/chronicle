@@ -195,27 +195,30 @@
 # sources are named (Federal Pension Service, administrative data, and the war-pensions
 # budget, budget data; 2024 report, table 1.1, p. 3); table 1.2 (p. 12) lists three
 # Federal Pension Service accounts and that budget for the disability and survivors
-# functions, without naming items. The report dates the gap: table 1.1 (part 2, pp. 7 and
-# 9), under problems that "lead to estimation of data", records "Partial information
-# received for 2017 and 2018" for the war pensions and nothing for later years. The inputs
-# to the 2018 trend are unpublished, and the reports do not say whether it still divides
-# the 2022-2024 amounts. In Eurostat's data the survivors' share of the scheme's pensions
-# falls every year, from 38.4% in 2018 to 28.3% in 2024, which fits reported amounts and a
-# continued trend alike. The named accounts, the gap dated to 2017 and 2018 and the stated
-# half keep these series: neither a document nor the figures show that the trend divides
-# the 2022-2024 amounts. If it does, ground 2 leaves them out, because no document names
-# what it was computed from. Scheme 82's 2023 estimate from the five preceding years (p.
-# 18) is about 0.01% of each series. Scheme 83's unallocated spending, spread in
-# proportion to its benefits (pp. 18-19), is inside its 1.52%, 1.50% and 1.42% of CASH,
-# and scheme 87's item keyed by type of help (p. 19) is 0.002% or less of CASH. Table 1.1
-# (pp. 3-4) names the paying bodies of schemes 29, 34 and 44 and leaves their type blank;
-# they are 0.10%, 0.13% and 0.11% of CASH and of CASH_P_DIS_PEN. Table 1.1 (p. 6) names
-# two sources for scheme 85 (Flemish social protection): the agency's annual report,
-# "Administrative data", and Statbel's population figures and labour force survey,
-# "Statistics data". Table 1.2 (p. 14) and section 2 (p. 19) tie the second to receipts
-# only (2121005, 2122005 and 2123005). The documents that name the items keep the series;
-# a strict reading takes the scheme's label and leaves CASH out. Scheme 85 is 1.16%, 0.86%
-# and 0.78% of CASH. The federal ministry's brochure on the 2023 data (p. 8,
+# functions, without naming items. Under problems that "lead to estimation of data" (table
+# 1.1, part 2, pp. 7 and 9), all three reports record "Partial information received for
+# 2017 and 2018" for the war pensions; for a regional office (p. 8) the 2023 and 2024
+# reports write "No information received since 2014". We read the war-pension gap as
+# limited to 2017 and 2018. The inputs to the trend are unpublished, and the reports do
+# not say whether it still divides the 2022-2024 amounts. In Eurostat's data the
+# survivors' share of the scheme's pensions (items 1141111 and 1121111) changes by 0.2 to
+# 1.6 percentage points a year in 2010-2018, up in 2016 and down in the other years, and
+# falls by 1.4 to 2.2 points in every year from 2019, from 38.4% in 2018 to 28.3% in 2024.
+# We read the entry as dated and find no fixed key in the 2022-2024 figures, so these
+# series stay. A reading that takes the unchanged entry and the steadier fall from 2019 as
+# a trend still in use leaves them out (ground 2), because no document names what it was
+# computed from. Scheme 82's 2023 estimate from the five preceding years (p. 18) is about
+# 0.01% of each series. Scheme 83's unallocated spending, spread in proportion to its
+# benefits (pp. 18-19), is inside its 1.52%, 1.50% and 1.42% of CASH, and scheme 87's item
+# keyed by type of help (p. 19) is 0.002% or less of CASH. Table 1.1 (pp. 3-4) names the
+# paying bodies of schemes 29, 34 and 44 and leaves their type blank; they are 0.10%,
+# 0.13% and 0.11% of CASH and of CASH_P_DIS_PEN. Table 1.1 (p. 6) names two sources for
+# scheme 85 (Flemish social protection): the agency's annual report, "Administrative
+# data", and Statbel's population figures and labour force survey, "Statistics data".
+# Table 1.2 (p. 14) and section 2 (p. 19) tie the second to receipts only (2121005,
+# 2122005 and 2123005). The documents that name the items keep the series; a strict
+# reading takes the scheme's label and leaves CASH out. Scheme 85 is 1.16%, 0.86% and
+# 0.78% of CASH. The federal ministry's brochure on the 2023 data (p. 8,
 # https://socialsecurity.belgium.be/sites/default/files/content/docs/en/publications/esspros/2026-01-16_essobs_data_2023_-_eng_update_03-02.pdf)
 # says data for a number of schemes "were not provided to us" for 2023, that no estimates
 # were made for them, and that they are a very small part of the total; it names no
