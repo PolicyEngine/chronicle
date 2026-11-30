@@ -488,9 +488,11 @@ def test_fy2025_revision_from_the_6_zip(built):
     }
 
 
-def _root_with_fy2025(tmp_path, book) -> Path:
+def _root_with_fy2025(tmp_path, book, edit=None) -> Path:
     """A root that holds the committed FY2025 manifest and FY2024 annual
-    package, and a zip whose FY25.xlsx is the given workbook."""
+    package, and a zip whose FY25.xlsx is the given workbook. ``edit``, if
+    given, takes each part of the saved workbook, by name and bytes, and
+    returns the bytes to store."""
     data_dir = tmp_path / "db" / "data" / "usda_snap" / "fy69_to_current"
     template_dir = tmp_path / "packages" / "usda_snap" / "fy69_to_current"
     data_dir.mkdir(parents=True)
@@ -502,8 +504,17 @@ def _root_with_fy2025(tmp_path, book) -> Path:
     )
     content = io.BytesIO()
     book.save(content)
+    workbook = content.getvalue()
+    if edit is not None:
+        with zipfile.ZipFile(io.BytesIO(workbook)) as source:
+            parts = [(item, source.read(item)) for item in source.infolist()]
+        edited = io.BytesIO()
+        with zipfile.ZipFile(edited, "w") as target:
+            for item, data in parts:
+                target.writestr(item, edit(item.filename, data))
+        workbook = edited.getvalue()
     with zipfile.ZipFile(data_dir / ZIP.name, "w") as archive:
-        archive.writestr("FY25.xlsx", content.getvalue())
+        archive.writestr("FY25.xlsx", workbook)
     return tmp_path
 
 
@@ -511,6 +522,19 @@ def _maro_heading(book, name: str) -> int:
     sheet_name, heading_row = _blocks(book)[name]
     assert sheet_name == "MARO"
     return heading_row
+
+
+def _office_heading(sheet) -> int:
+    """The heading row of the sheet's regional-office block: the sheet's name
+    in column A, with "Total" 13 rows below."""
+    rows = [
+        row
+        for row in range(1, sheet.max_row + 1)
+        if sheet.cell(row, 1).value == sheet.title
+    ]
+    assert len(rows) == 1, rows
+    assert sheet.cell(rows[0] + 13, 1).value == "Total"
+    return rows[0]
 
 
 def _move_block(sheet, source: int, target: int, *, swap: bool) -> None:
@@ -645,6 +669,90 @@ def test_generator_checks_every_block_heading(tmp_path):
         ),
     ):
         build_usda_snap_monthly_package(_root_with_fy2025(tmp_path, book))
+
+
+def test_generator_refuses_a_shortened_office_block(tmp_path):
+    """MARO's regional-office block ends three rows early, with "Total" ten
+    rows below its heading, and Puerto Rico's block moves from its own slot to
+    the rows after it, with a number in its first month. That number sits in
+    the twelve rows below the office's heading, which a check that found the
+    office by its heading alone covered, so the number was dropped. Those rows
+    no longer read the twelve months and "Total", and the generator raises."""
+    book = _book("FY25.xlsx")
+    sheet = book["MARO"]
+    office = _office_heading(sheet)
+    puerto_rico = _maro_heading(book, "Puerto Rico")
+    # The footnote below the office block is a merged range; Puerto Rico's
+    # block is copied over it.
+    for merged in list(sheet.merged_cells.ranges):
+        if merged.max_row >= office:
+            sheet.unmerge_cells(merged.coord)
+    _move_block(sheet, puerto_rico, office + 11, swap=False)
+    for row in range(puerto_rico, puerto_rico + 14):
+        for column in range(1, sheet.max_column + 1):
+            sheet.cell(row, column).value = None
+    sheet[f"A{office + 10}"] = "Total"
+    assert sheet[f"A{office + 12}"].value == "Oct 2024"
+    assert sheet[f"B{office + 12}"].value == "--"
+    sheet[f"B{office + 12}"] = 1
+    message = f"SNAP sheet MARO has no regional-office block at row {office}"
+
+    with pytest.raises(ValueError, match=re.escape(message)):
+        build_usda_snap_monthly_package(_root_with_fy2025(tmp_path, book))
+
+
+def test_generator_refuses_a_renamed_block_in_place_of_the_office(tmp_path):
+    """MARO's regional-office block is cleared and Puerto Rico's heading reads
+    "MARO", with a number in Puerto Rico's first month. The sheet still has one
+    block headed "MARO", which a check that found the office by its heading
+    alone covered, so the number was dropped. That block is not in the
+    office's slot, after every geography block, and the generator raises."""
+    book = _book("FY25.xlsx")
+    sheet = book["MARO"]
+    office = _office_heading(sheet)
+    puerto_rico = _maro_heading(book, "Puerto Rico")
+    for row in range(office, office + 14):
+        for column in range(1, sheet.max_column + 1):
+            sheet.cell(row, column).value = None
+    sheet[f"A{puerto_rico}"] = "MARO"
+    sheet[f"B{puerto_rico + 1}"] = 1
+    message = f"SNAP sheet MARO has no regional-office block at row {office}"
+
+    with pytest.raises(ValueError, match=re.escape(message)):
+        build_usda_snap_monthly_package(_root_with_fy2025(tmp_path, book))
+
+
+def test_generator_reads_rows_past_the_declared_dimension(tmp_path):
+    """MARO gets a number in B151, five rows below the range that FY25.xlsx's
+    MARO sheet declares (A1:F146), and the copy's <dimension> element keeps
+    declaring that range. A read-only sheet stops at its declared last row
+    unless its dimensions are reset, so a check that trusted the declaration
+    never read the row. The generator reads every stored row and raises."""
+    book = _book("FY25.xlsx")
+    sheet = book["MARO"]
+    sheet["B151"] = 1
+    declared = sheet.calculate_dimension()
+    planted = f'<dimension ref="{declared}"'.encode()
+    restated = []
+
+    def restate(name: str, data: bytes) -> bytes:
+        if not name.startswith("xl/worksheets/") or planted not in data:
+            return data
+        restated.append(name)
+        return data.replace(planted, b'<dimension ref="A1:F146"')
+
+    root = _root_with_fy2025(tmp_path, book, edit=restate)
+    with zipfile.ZipFile(root / ZIP.relative_to(REPO_ROOT)) as archive:
+        content = archive.read("FY25.xlsx")
+    streamed = openpyxl.load_workbook(io.BytesIO(content), read_only=True)["MARO"]
+    loaded = openpyxl.load_workbook(io.BytesIO(content))["MARO"]
+
+    assert len(restated) == 1
+    assert streamed.max_row == 146
+    assert len(list(streamed.iter_rows(min_row=1, max_col=4, values_only=True))) == 146
+    assert loaded["B151"].value == 1
+    with pytest.raises(ValueError, match=re.escape("SNAP sheet MARO row 151 ")):
+        build_usda_snap_monthly_package(root)
 
 
 def _leaves(node, path=()):

@@ -1011,7 +1011,9 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     # chronicle#444 adds three: the TY2023 district and county files and W-2
     # TY2023. Its filing-season snapshots use the existing Filing Season
     # Statistics Table 1.
-    assert len(table_counts) == 467
+    # chronicle#449's monthly SNAP FY2026 package adds one, SNAP FY2026 Monthly
+    # State Participation; the FY2025 package keeps its table name.
+    assert len(table_counts) == 468
     assert (
         table_counts[
             "hmrc:Benefits in kind statistics: July 2026, Tables 1 to 4: company car "

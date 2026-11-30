@@ -15,11 +15,15 @@ notes: >-
   and their blocks emit no facts. The generator raises if a row on a regional
   sheet has a number in the households, persons or cost column outside the
   month rows and "Total" row of a mapped geography or of the regional-office
-  block. The blocks' "Total" rows, which for this partial year cover the
-  published months only, are not read. The zip bytes are the bytes that
-  manifest.yaml registers; they were fetched with chronicle fetch-artifact on
-  2026-11-26 from www.fna.usda.gov, to which www.fns.usda.gov answers with a
-  301 redirect. storage.r2 names the object that manifest.yaml registers for
+  block. It reads every row a sheet stores, whatever range the sheet declares,
+  and it raises unless the regional-office block, headed by the sheet's name,
+  sits right after the sheet's last geography block (the territories' blocks
+  included), with the US Summary's twelve month labels below its heading and
+  "Total" after them. The blocks' "Total" rows, which for this partial year
+  cover the published months only, are not read. The zip bytes are the bytes
+  that manifest.yaml registers; they were fetched with chronicle fetch-artifact
+  on 2026-11-26 from www.fna.usda.gov, to which www.fns.usda.gov answers with
+  a 301 redirect. storage.r2 names the object that manifest.yaml registers for
   the same bytes (see chronicle#243).
 files:
   2026:

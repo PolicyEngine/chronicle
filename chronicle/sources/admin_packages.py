@@ -444,6 +444,19 @@ _SNAP_MONTHLY_MEASURES = (
 _SNAP_REGION_SHEETS = ("nero", "maro", "sero", "mwro", "swro", "mpro", "wro")
 _SNAP_NATIONAL_SHEET = "US Summary"
 _SNAP_NATIONAL_HEADING_ROW = 8
+# A block on a regional sheet fills 15 rows: its heading, twelve month rows,
+# "Total" and one blank row.
+_SNAP_BLOCK_ROWS = 15
+# The blocks on a regional sheet that the FY2024 annual package gives no row:
+# the territories that print '--' in every month (MARO!A83, WRO!A23 and
+# WRO!A143 in FY25.xlsx and FY26.xlsx). The regional-office block comes after
+# every geography block, these included, one block further down for each. The
+# annual package's rows alone cannot place it: on WRO the Northern Mariana
+# Islands' block follows Washington, the last mapped block.
+_SNAP_UNMAPPED_BLOCKS = {
+    "maro": ("Puerto Rico",),
+    "wro": ("American Samoa", "Commonwealth of Northern Mariana Islands"),
+}
 
 
 def build_usda_snap_monthly_package(
@@ -579,18 +592,34 @@ def _snap_require_mapped_blocks(
 
     On each regional sheet, a number in columns B to D (households, persons,
     cost) may sit only in a mapped block: a geography block at the FY2024
-    annual package's row numbers, or the sheet's one regional-office block, the
-    block headed by the sheet's name. Within a block, that is the twelve month
-    rows and the row after them if column A there reads "Total". Any other
-    number raises: a territory that starts to publish, a block that moved or a
-    changed layout would otherwise be skipped silently.
+    annual package's row numbers, or the sheet's regional-office block. Within
+    a block, that is the twelve month rows and the row after them if column A
+    there reads "Total". Any other number raises: a territory that starts to
+    publish, a block that moved or a changed layout would otherwise be skipped
+    silently.
+
+    The office block is checked before its rows are covered. The sheet has one
+    block headed by its name, and that heading sits in the slot after the last
+    geography block: the mapped blocks and _SNAP_UNMAPPED_BLOCKS, 15 rows each
+    from the first mapped heading. The twelve rows below it read the US Summary
+    sheet's month labels, in order, and the row after them reads "Total". Every
+    row the sheet stores is read, whatever range its <dimension> declares.
     """
+    national = workbook[_SNAP_NATIONAL_SHEET]
+    months = [
+        national.cell(row=_SNAP_NATIONAL_HEADING_ROW + offset, column=1).value
+        for offset in range(1, 13)
+    ]
     for region in _SNAP_REGION_SHEETS:
         template = regional_sets[region]
         sheet_name = template["sheet_name"]
+        worksheet = workbook[sheet_name]
+        # A read-only sheet otherwise stops at the last row its <dimension>
+        # element declares, which a writer can understate.
+        worksheet.reset_dimensions()
         rows = [
             (tuple(row) + (None,) * 4)[:4]
-            for row in workbook[sheet_name].iter_rows(
+            for row in worksheet.iter_rows(
                 min_row=1, min_col=1, max_col=4, values_only=True
             )
         ]
@@ -600,7 +629,17 @@ def _snap_require_mapped_blocks(
                 f"SNAP sheet {sheet_name} has {len(offices)} regional-office "
                 f"blocks headed {sheet_name!r}; expected one"
             )
-        total_rows = [offices[0] + 13]
+        headings = sorted(int(row["row_number"]) - 13 for row in template["rows"])
+        blocks = len(headings) + len(_SNAP_UNMAPPED_BLOCKS.get(region, ()))
+        office = headings[0] + _SNAP_BLOCK_ROWS * blocks
+        labels = [row[0] for row in rows[office - 1 : office + 13]]
+        if labels != [sheet_name, *months, "Total"]:
+            raise ValueError(
+                f"SNAP sheet {sheet_name} has no regional-office block at row "
+                f"{office}: expected {sheet_name!r} there, the US Summary month "
+                "labels in the twelve rows below and 'Total' after them"
+            )
+        total_rows = [office + 13]
         total_rows += [int(row["row_number"]) for row in template["rows"]]
         covered: set[int] = set()
         for total in total_rows:
