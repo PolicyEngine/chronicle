@@ -574,9 +574,12 @@ LEFT_OUT: dict[tuple[str, tuple[str, ...], str], str] = {
         "basis of the distribution of the type of help\". Table 1.1 (p. 6) names the scheme's "
         "source, the sickness fund CAAMI (\"Budget data\"); no document says which figures "
         "give the distribution, which the wording describes only by its resulting categories "
-        "(ground 2). Where a division stays (schemes 6 and 84 of the pension functions), the "
-        "basis is an amount, the retirement and survivors' pensions the Federal Pension "
-        "Service pays, and table 1.1 names that service's accounts as the source."
+        "(ground 2). Where a division stays, the basis is amounts whose source is named: in "
+        "schemes 6 and 84 the retirement and survivors' pensions the Federal Pension Service "
+        "pays (its accounts, table 1.1), in scheme 49 the life and death benefits (the "
+        "supervisor FSMA's data or the National Bank's, table 1.1, p. 4) and in scheme 83 each "
+        "benefit of the branch (AViQ's annual accounts, table 1.1, p. 6). A percentage of "
+        "types of help, with no amount or count named behind it, gives no such basis."
     ),
     ("fdi", ("CASH",), "ES"): (
         ES_EMPLOYER_SURVEY
