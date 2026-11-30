@@ -59,6 +59,8 @@ GUIDE_BY_DATA_FILE = {
     "22incyallnoagi.csv": "22incydocguide",
     "22in55cmcsv.csv": "22incmdocguide",
     "23in55cmcsv.csv": "23incmdocguide",
+    "23incd.csv": "23incddocguide",
+    "23incyallnoagi.csv": "23incydocguide",
 }
 
 # IRS-variable columns a data file carries that its guide does not define.
@@ -66,10 +68,12 @@ GUIDE_BY_DATA_FILE = {
 UNDOCUMENTED_COLUMNS = {
     "22incd.csv": frozenset({"A00101"}),
     "22incyallnoagi.csv": frozenset({"A00101"}),
+    "23incd.csv": frozenset({"A00101"}),
+    "23incyallnoagi.csv": frozenset({"A00101"}),
 }
 
-# The TY2022 guides print form "8926" for these variables; the TY2023 Historic
-# Table 2 guide prints "8962" for the same variables and descriptions.
+# The TY2022 guides and the TY2023 district and county guides print "8926".
+# The TY2023 Historic Table 2 guide identifies the same lines as Form 8962.
 LINE_ERRATA = {"8926:24": "8962:24", "8926:25": "8962:25"}
 
 # measure_id -> (form line, guide description, later guide wordings ...).
@@ -158,10 +162,12 @@ GUIDE_DEFINITIONS: dict[str, tuple[str, ...]] = {
     "partnership_scorp_income_returns": (
         "Schedule E:32",
         "Number of returns with partnership/S-corp net income (less loss)",
+        "Number of returns with partnership/S-corporation net income (less loss)",
     ),
     "partnership_scorp_income_amount": (
         "Schedule E:32",
         "Partnership/S-corp net income (less loss) amount",
+        "Partnership/S-corporation net income (less loss) amount",
     ),
     "rental_royalty_income_returns": (
         "Schedule E:26",
@@ -319,6 +325,110 @@ GUIDE_DEFINITIONS: dict[str, tuple[str, ...]] = {
         "Number of returns with income tax after credits",
     ),
     "income_tax_liability_amount": ("1040:22", "Income tax after credits amount"),
+    # The first district-file columns without a state twin (chronicle#447
+    # item 2.3). Lines 12 and 17 keep Table 1.2's and Table 1.4's ids.
+    "standard_deduction_returns": (
+        "1040:12",
+        "Number of returns with total standard deduction",
+    ),
+    "standard_deduction_amount": ("1040:12", "Total standard deduction amount"),
+    "self_employment_tax_returns": (
+        "Schedule 2:4",
+        "Number of returns with self-employment tax",
+    ),
+    "self_employment_tax_amount": ("Schedule 2:4", "Self-employment tax amount"),
+    "net_investment_income_tax_returns": (
+        "8960:17",
+        "Number of returns with net investment income tax",
+    ),
+    "net_investment_income_tax_amount": ("8960:17", "Net investment income tax"),
+    "alternative_minimum_tax_returns": (
+        "Schedule 2:1",
+        "Number of returns with alternative minimum tax",
+    ),
+    "alternative_minimum_tax_amount": (
+        "Schedule 2:1",
+        "Alternative minimum tax amount",
+    ),
+    "advance_premium_tax_credit_returns": (
+        "8962:25",
+        "Number of returns with advance premium tax credit",
+    ),
+    "advance_premium_tax_credit_amount": (
+        "8962:25",
+        "Advance premium tax credit amount",
+    ),
+    "net_premium_tax_credit_returns": (
+        "Schedule 3:9",
+        "Number of returns with net premium tax credit",
+    ),
+    "net_premium_tax_credit_amount": ("Schedule 3:9", "Net premium tax credit amount"),
+    "child_dependent_care_credit_returns": (
+        "Schedule 3:2",
+        "Number of returns with child and dependent care credit",
+    ),
+    "child_dependent_care_credit_amount": (
+        "Schedule 3:2",
+        "Child and dependent care credit amount",
+    ),
+    "nonrefundable_education_credit_returns": (
+        "Schedule 3:3",
+        "Number of returns with nonrefundable education credit",
+    ),
+    "nonrefundable_education_credit_amount": (
+        "Schedule 3:3",
+        "Nonrefundable education credit amount",
+    ),
+    "refundable_education_credit_returns": (
+        "1040:29",
+        "Number of returns with refundable education credit",
+    ),
+    "refundable_education_credit_amount": (
+        "1040:29",
+        "Refundable education credit amount",
+    ),
+    "retirement_savings_contribution_credit_returns": (
+        "Schedule 3:4",
+        "Number of returns with retirement savings contribution credit",
+    ),
+    "retirement_savings_contribution_credit_amount": (
+        "Schedule 3:4",
+        "Retirement savings contribution credit amount",
+    ),
+    "self_employed_health_insurance_ald_returns": (
+        "Schedule 1:17",
+        "Number of returns with self-employment health insurance deduction",
+    ),
+    "self_employed_health_insurance_ald": (
+        "Schedule 1:17",
+        "Self-employment health insurance deduction amount",
+    ),
+    "self_employed_retirement_plans_returns": (
+        "Schedule 1:16",
+        "Number of returns with self-employment retirement plans",
+    ),
+    "self_employed_retirement_plans_amount": (
+        "Schedule 1:16",
+        "Self-employment retirement plans amount",
+    ),
+    # The TY2023 district guide spells the acronym out for N03150, on the same
+    # line and with the same A03150 description.
+    "ira_deduction_returns": (
+        "Schedule 1:20",
+        "Number of returns with IRA payments",
+        "Number of returns with Individual Retirement Account (IRA) payments",
+    ),
+    "ira_deduction_amount": ("Schedule 1:20", "IRA payments amount"),
+    "student_loan_interest_deduction_returns": (
+        "Schedule 1:21",
+        "Number of returns with student loan interest deduction",
+    ),
+    "student_loan_interest_deduction_amount": (
+        "Schedule 1:21",
+        "Student loan interest deduction amount",
+    ),
+    "total_tax_liability_returns": ("1040:24", "Number of returns with tax liability"),
+    "total_tax_liability_amount": ("1040:24", "Total tax liability amount"),
 }
 
 # Measure ids that mean a line no geographic file publishes. No package that
@@ -861,16 +971,57 @@ def test_line_7_and_refund_columns_keep_one_identity():
         assert "historic_table_2_state_broad_2022" in seen[header], header
 
 
+# Congressional-district columns whose state twin Historic Table 2's state
+# package already reads (chronicle#447 item 2.2). The district file publishes
+# state rows too, but a district row also nests under the Historic Table 2
+# state row only if both carry one measure id, concept and label.
+DISTRICT_STATE_TWIN_COLUMNS = (
+    "N00200",
+    "A00200",
+    "N02650",
+    "A02650",
+    "N04800",
+    "A04800",
+    "N07225",
+    "A07225",
+    "N18500",
+    "A18500",
+    "N18300",
+    "A18300",
+    "N00700",
+    "A00700",
+    "N04470",
+)
+
+
+@pytest.mark.parametrize("year", [2022, 2023])
+def test_district_state_twin_columns_share_the_state_identity(year):
+    district_dir = f"congressional_district_{year}"
+    state_dir = f"historic_table_2_state_broad_{year}"
+    identities: dict[tuple[str, str], set[tuple[str, str, str]]] = defaultdict(set)
+    for read in _column_reads():
+        if read.package_dir in {district_dir, state_dir}:
+            identities[(read.package_dir, read.header)].add(
+                (read.measure_id, read.concept, read.label)
+            )
+
+    for column in DISTRICT_STATE_TWIN_COLUMNS:
+        district = identities[(district_dir, column)]
+        state = identities[(state_dir, column)]
+        assert len(district) == 1, (column, district)
+        assert district == state, (column, district, state)
+
+
 @cache
 def _facts(package_id: str, year: int) -> dict[str, Any]:
     package = load_source_package(package_id)
     return {fact.source_record_id: fact for fact in package.build_facts(year)}
 
 
-def _us_values(package_id: str, prefix: str) -> dict[str, float]:
+def _us_values(package_id: str, prefix: str, year: int = 2022) -> dict[str, float]:
     return {
         record_id.removeprefix(prefix): fact.value
-        for record_id, fact in _facts(package_id, 2022).items()
+        for record_id, fact in _facts(package_id, year).items()
         if record_id.startswith(prefix)
     }
 
@@ -883,21 +1034,75 @@ HT2_TO_DISTRICT_IDS = {
 }
 
 
-def test_congressional_district_us_row_is_a_subset_of_historic_table_2():
-    """Differential check of the two TY2022 IRS tabulations of one population.
+# Historic Table 2 measures the district package does not read in a year.
+# soi-congressional-district-2023 leaves out 23incd.csv's EITC total, A59660,
+# which adds A59664 in dollars to three columns in thousands, so it reads as
+# about 236 times Historic Table 2's (chronicle#449; the geography test pins
+# the IRS file's sum).
+NOT_READ_BY_DISTRICT = {2022: frozenset(), 2023: frozenset({"eitc_amount"})}
+
+
+def _district_file_us_row(year: int) -> dict[str, float]:
+    """The district file's United States row, by the package's measure ids.
+
+    Each cell is read from the CSV by the column header its measure declares
+    and scaled as the measure declares. The package gives a fact for a US cell
+    only where no other package gives the quantity (chronicle#449), so a check
+    against another publication reads the file.
+    """
+    package_dir = IRS_SOI_PACKAGES / f"congressional_district_{year}"
+    payload = yaml.safe_load((package_dir / "source_package.yaml").read_text())
+    _data_file, data_path = _artifact_file(payload["artifact"])
+    with data_path.open(newline="", encoding="utf-8-sig") as file:
+        (us_row,) = [row for row in csv.DictReader(file) if row["STATE"] == "US"]
+    all_returns = payload["record_sets"][0]
+    assert all_returns["record_set_id"].endswith(f"_{year}.all_returns")
+    return {
+        measure["measure_id"]: measure.get("value_scale", 1)
+        * float(us_row[measure["source_column_id"]])
+        for measure in all_returns["measures"]
+    }
+
+
+@pytest.mark.parametrize(
+    ("year", "ht2_package"),
+    [(2022, "soi-historic-table-2"), (2023, "soi-historic-table-2-2023")],
+)
+def test_congressional_district_us_row_is_a_subset_of_historic_table_2(
+    year, ht2_package
+):
+    """Differential check of the two IRS tabulations of one population.
 
     The district file drops returns without a ZIP code that matches the state,
     and it suppresses small cells, so its US row should not exceed Historic
-    Table 2's. Every TY2022 ratio lies in [0.92, 0.99]. The columns the
-    district package used to read gave 2.04 (SALT amount), 0.72 (SALT returns),
-    0.87 and 0.26 (PTC returns and amount), and the district QBI deduction was
-    6.65 times what Historic Table 2's ``qbi_amount`` read.
+    Table 2's. Every TY2022 ratio lies in [0.92, 0.99] and every TY2023 ratio
+    in [0.94, 1.00]; the TY2023 package reads no EITC total
+    (``NOT_READ_BY_DISTRICT``). The columns
+    the TY2022 district package used to read gave 2.04 (SALT amount), 0.72
+    (SALT returns), 0.87 and 0.26 (PTC returns and amount), and the district
+    QBI deduction was 6.65 times what Historic Table 2's ``qbi_amount`` read.
+
+    The district package gives no fact for these US cells, because Historic
+    Table 2 gives each quantity (chronicle#449). So the US row is read from the
+    CSV, through the column and scale each measure declares, and the 436
+    district facts of each measure add up to it: the check still covers the
+    columns the district facts read.
     """
-    district = _us_values(
-        "soi-congressional-district-2022",
-        "irs_soi.ty2022.congressional_district_2022.all_returns.us.",
+    district = _district_file_us_row(year)
+    district_prefix = f"irs_soi.ty{year}.congressional_district_{year}.all_returns."
+    in_districts: dict[str, int] = defaultdict(int)
+    for record_id, fact in _facts(f"soi-congressional-district-{year}", year).items():
+        if (
+            record_id.startswith(district_prefix)
+            and fact.geography.level == "congressional_district"
+        ):
+            in_districts[record_id.rsplit(".", 1)[1]] += fact.value
+    assert in_districts == district
+    us_facts = _us_values(
+        f"soi-congressional-district-{year}", f"{district_prefix}us.", year
     )
-    ht2 = _us_values("soi-historic-table-2", "irs_soi.ty2022.historic_table_2.us.all.")
+    assert us_facts.items() <= district.items()
+    ht2 = _us_values(ht2_package, f"irs_soi.ty{year}.historic_table_2.us.all.", year)
     pairs = {
         measure_id: (district[HT2_TO_DISTRICT_IDS.get(measure_id, measure_id)], value)
         for measure_id, value in ht2.items()
@@ -911,8 +1116,32 @@ def test_congressional_district_us_row_is_a_subset_of_historic_table_2():
         "premium_tax_credit_amount",
         "qbi_claims",
         "qbi_amount",
+        # State-twin columns (chronicle#447 item 2.2) that Historic Table 2's
+        # US row also publishes.
+        "wages_salaries_returns",
+        "wages_salaries_amount",
+        "total_income_returns",
+        "total_income_amount",
+        "taxable_income_returns",
+        "taxable_income_amount",
+        "ctc_claims",
+        "ctc_amount",
+        "real_estate_taxes_claims",
+        "real_estate_taxes_amount",
+        "itemized_deductions_returns",
     } <= set(pairs)
-    assert len(pairs) == 44
+    missing = {
+        measure_id
+        for measure_id in ht2
+        if HT2_TO_DISTRICT_IDS.get(measure_id, measure_id) not in district
+    }
+    assert missing == NOT_READ_BY_DISTRICT[year]
+    assert len(pairs) == 55 - len(missing)
+    # None of the compared US cells is a fact of the district package.
+    assert not {
+        HT2_TO_DISTRICT_IDS.get(measure_id, measure_id) for measure_id in pairs
+    } & set(us_facts)
+    assert len(us_facts) == 30
     assert {
         measure_id: round(cd / ht2_value, 4)
         for measure_id, (cd, ht2_value) in pairs.items()
@@ -927,11 +1156,21 @@ def test_district_interest_parts_match_table_2_1_lines_8a_and_10():
     through 8c (8d is reserved). The district's line 8a column is close to
     Table 2.1's line 8a, well short of its line 10 total, and the four parts
     together come close to line 10.
+
+    The district file's US cells are read from the CSV. They give no fact,
+    because Table 2.1 gives the same Schedule A lines for the nation
+    (chronicle#449; the pairs are ``PUBLICATION_1304_LINES`` in
+    ``tests/test_chronicle_soi_district_agi_classes.py``). This comparison is
+    the evidence for the line 8a pair, and for the three other parts together.
     """
-    district = _us_values(
+    district = _district_file_us_row(2022)
+    us_facts = _us_values(
         "soi-congressional-district-2022",
         "irs_soi.ty2022.congressional_district_2022.all_returns.us.",
     )
+    for part in SCHEDULE_A_INTEREST_PARTS:
+        for suffix in ("returns", "amount"):
+            assert f"{part}_{suffix}" not in us_facts
     table_2_1 = _us_values(
         "soi-table-2-1", "irs_soi.ty2022.table_2_1.itemized_all_returns.all."
     )
