@@ -208,16 +208,16 @@
 # quality report for the Netherlands, reference year 2024 (table 1.1, p. 2,
 # https://circabc.europa.eu/rest/download/0386c7e7-559c-4973-967c-d4d4af95ee4f), names the
 # national accounts for all schemes, which the rule counts as a source for each scheme's
-# amount; the item (1151112) is scheme 29's only benefit, so nothing divides it. CBS's ASA
-# inventory 2021 (https://www.cbs.nl/-/media/_pdf/2021/39/asa-inventory-nl-2021.pdf) names
-# the employee insurance agency's labour accounts data (DS.30, "full coverage, not a
-# sample", p. 45) for the imputed contributions behind payments during sick leave,
-# pregnancy and birth (p. 75; section 42, p. 120) and does not name parental leave. The
-# same inventory (p. 46) lists the Labour Force Survey (DS.32), a sample survey, as an
-# additional source of the labour accounts, for the self-employed and hours worked; no
-# document ties it to these payments. The method is unpublished; a strict reading that
-# does not count a general reference to the national accounts as a named source leaves the
-# series out.
+# amount; the item (1151112) is scheme 29's only benefit, and the review found no evidence
+# of a current allocation. CBS's ASA inventory 2021
+# (https://www.cbs.nl/-/media/_pdf/2021/39/asa-inventory-nl-2021.pdf) names the employee
+# insurance agency's labour accounts data (DS.30, "full coverage, not a sample", p. 45)
+# for the imputed contributions behind payments during sick leave, pregnancy and birth (p.
+# 75; section 42, p. 120) and does not name parental leave. The same inventory (p. 46)
+# lists the Labour Force Survey (DS.32), a sample survey, as an additional source of the
+# labour accounts, for the self-employed and hours worked; no document ties it to these
+# payments. The method is unpublished; a strict reading that does not count a general
+# reference to the national accounts as a named source leaves the series out.
 schema_version: ledger.source_package.v1
 package_id: eurostat-spr-exp-ffa
 label: Eurostat spr_exp_ffa Family/children function, 2022-2024, Belgium, Ireland, Lithuania, Netherlands

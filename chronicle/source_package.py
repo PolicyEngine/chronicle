@@ -2246,7 +2246,11 @@ class SourcePackage:
     )
 
     def build_source_rows(self, year: int) -> list[SourceRow]:
-        """Build full source rows for row-oriented artifacts."""
+        """Build the package's source rows for row-oriented artifacts.
+
+        A package whose parser is ``json_stat_2_selected_rows`` gets only the rows behind
+        its selected cells; any other parser gets the artifact's full rows.
+        """
         self._require_year_reads_its_own_data(year)
         return self.artifact.build_source_rows(year)
 

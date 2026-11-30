@@ -223,18 +223,19 @@
 # ("Domaine de contrôle"), "Statistical data"; the report does not say which gives the
 # life and death benefits. The amounts divided are unpublished, so the shares are upper
 # bounds. With only partial data for 2023, scheme 82's amount is estimated from the five
-# preceding years without 2020 (p. 18). That scheme is 0.003-0.004% of CASH and
-# 0.004-0.005% of CASH_P_OLD_PEN. Scheme 49, lump sums included, is 10.9%, 11.0% and 11.3%
-# of CASH. Scheme 83, whose unallocated spending is spread in proportion to its benefits
-# (pp. 18-19), is 0.2% of CASH. Table 1.1 (pp. 3-4) names the paying bodies of schemes 29,
-# 30, 45 and 51 and leaves their type blank; they are 0.49%, 0.47% and 0.43% of CASH and
-# 0.56%, 0.53% and 0.49% of CASH_P_OLD_PEN. Table 1.1 (p. 6) names two sources for scheme
-# 85 (Flemish social protection): the agency's annual report, "Administrative data", and
-# Statbel's population figures and labour force survey, "Statistics data". Table 1.2 (p.
-# 14) and section 2 (p. 19) tie the second to receipts only (2121005, 2122005 and
-# 2123005). The documents that name the items keep the series; a strict reading takes the
-# scheme's label and leaves CASH out. Scheme 85 is 1.10%, 1.15% and 1.11% of CASH. The
-# federal ministry's brochure on the 2023 data (p. 8,
+# preceding years without 2020 (p. 18); the scheme's source is VIVAQUA, "Administrative
+# data" (table 1.1, p. 6). That scheme is 0.003-0.004% of CASH and 0.004-0.005% of
+# CASH_P_OLD_PEN. Scheme 49, lump sums included, is 10.9%, 11.0% and 11.3% of CASH. Scheme
+# 83, whose unallocated spending is spread in proportion to its benefits (pp. 18-19), is
+# 0.2% of CASH. Table 1.1 (pp. 3-4) names the paying bodies of schemes 29, 30, 45 and 51
+# and leaves their type blank; they are 0.49%, 0.47% and 0.43% of CASH and 0.56%, 0.53%
+# and 0.49% of CASH_P_OLD_PEN. Table 1.1 (p. 6) names two sources for scheme 85 (Flemish
+# social protection): the agency's annual report, "Administrative data", and Statbel's
+# population figures and labour force survey, "Statistics data". Table 1.2 (p. 14) and
+# section 2 (p. 19) tie the second to receipts only (2121005, 2122005 and 2123005). The
+# documents that name the items keep the series; a strict reading takes the scheme's label
+# and leaves CASH out. Scheme 85 is 1.10%, 1.15% and 1.11% of CASH. The federal ministry's
+# brochure on the 2023 data (p. 8,
 # https://socialsecurity.belgium.be/sites/default/files/content/docs/en/publications/esspros/2026-01-16_essobs_data_2023_-_eng_update_03-02.pdf)
 # says data for a number of schemes "were not provided to us" for 2023, that no estimates
 # were made for them, and that they are a very small part of the total; it names no

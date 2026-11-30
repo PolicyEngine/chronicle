@@ -176,7 +176,9 @@
 # old-age pensions only. The pension-beneficiaries quality report for 2024 (p. 8,
 # https://circabc.europa.eu/rest/download/1bb65c42-9cc9-410f-9e3f-ae4c67251590) records
 # all of scheme 10's survivors' pension beneficiaries in the survivors function, so we
-# read the survivors' pensions as undivided between functions.
+# read the survivors' pensions as undivided between functions. If they are divided, the
+# section names the key's input for the scheme, "the data on pensions' beneficiaries of
+# under retirement age and of retirement age", so the series stays under either reading.
 #
 # BE CASH and CASH_P_SRV_PEN are kept with an open point: in Eurostat's data by scheme
 # (https://ec.europa.eu/eurostat/documents/728032/8982469/expend_BE.csv), scheme 6 is
@@ -198,13 +200,13 @@
 # ("Domaine de contrôle"), "Statistical data"; the report does not say which gives the
 # life and death benefits. The amounts divided are unpublished, so the shares are upper
 # bounds. With only partial data for 2023, scheme 82's amount is estimated from the five
-# preceding years without 2020 (p. 18). That scheme is 0.008-0.009% of CASH and of
-# CASH_P_SRV_PEN. Scheme 49, lump sums included, is 3.1%, 3.9% and 3.1% of CASH. Table 1.1
-# (pp. 3-4) names the paying bodies of schemes 29, 30, 33, 34, 44, 45, 46 and 51 and
-# leaves their type blank; they are 1.00%, 0.98% and 0.94% of CASH and 1.03%, 1.00% and
-# 0.96% of CASH_P_SRV_PEN. Scheme 39 is 0.31%, 0.27% and 0.25% of CASH and 0.32%, 0.28%
-# and 0.26% of CASH_P_SRV_PEN. Section 2 of the reports for 2022, 2023 and 2024 (pp.
-# 15-16; 2022,
+# preceding years without 2020 (p. 18); the scheme's source is VIVAQUA, "Administrative
+# data" (table 1.1, p. 6). That scheme is 0.008-0.009% of CASH and of CASH_P_SRV_PEN.
+# Scheme 49, lump sums included, is 3.1%, 3.9% and 3.1% of CASH. Table 1.1 (pp. 3-4) names
+# the paying bodies of schemes 29, 30, 33, 34, 44, 45, 46 and 51 and leaves their type
+# blank; they are 1.00%, 0.98% and 0.94% of CASH and 1.03%, 1.00% and 0.96% of
+# CASH_P_SRV_PEN. Scheme 39 is 0.31%, 0.27% and 0.25% of CASH and 0.32%, 0.28% and 0.26%
+# of CASH_P_SRV_PEN. Section 2 of the reports for 2022, 2023 and 2024 (pp. 15-16; 2022,
 # https://circabc.europa.eu/rest/download/3fdd32ed-9413-4408-8dc6-73e9fa9e22bc; 2023,
 # https://circabc.europa.eu/rest/download/463b6290-0fc4-4c71-add9-d2d336bcddd0) carries
 # one entry for scheme 39: as "some data is no longer available for 2018", an estimate on
@@ -291,8 +293,12 @@
 # the method and the amounts are unpublished. We read the schemes as part of DREES's two
 # groups "Autres régimes spéciaux" and "Autres régimes non salariés" in dataset 305, which
 # are at most 9.6%, 9.5% and 9.5% of CASH and 9.6%, 9.4% and 9.4% of CASH_P_SRV_PEN.
-# Another 0.1% of CASH_P_SRV_PEN is a part of line E11-22.9 that no document identifies;
-# the bound counts it.
+# Another 0.1% of CASH_P_SRV_PEN (49.40, 51.63 and 48.96 million euro) is a part of line
+# E11-22.9 outside insurers' (376.44, 405.10 and 410.27; insurers' amounts on that line
+# are outside the cell) that no document identifies; the bound counts it. DREES's annex
+# names the funds' accounting data as the main source of the social security funds'
+# accounts (2025 edition, Annexe 2, p. 163,
+# https://www.drees.solidarites-sante.gouv.fr/sites/default/files/2025-12/CPS2025%20-%20Annexe%202%20-%20Les%20r%C3%A9gimes%20dans%20les%20comptes%20de%20la%20protection%20sociale.pdf).
 #
 # LT CASH_P_SRV_PEN is kept with an open point: in Eurostat's data by scheme
 # (https://ec.europa.eu/eurostat/documents/728032/8982469/expend_LT.csv), scheme 12's

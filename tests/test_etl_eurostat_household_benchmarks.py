@@ -583,6 +583,209 @@ def test_the_rule_sorts_all_72_series():
     assert len(facts) == KEPT_SERIES * 3
 
 
+# Every document a note cites, in full: a changed host, path or identifier fails here.
+CITED_URLS = {
+    "https://circabc.europa.eu/rest/download/01e0a0e4-6a8b-43f4-8f55-cd9edc8ffc80",
+    "https://circabc.europa.eu/rest/download/0386c7e7-559c-4973-967c-d4d4af95ee4f",
+    "https://circabc.europa.eu/rest/download/08c4f6a9-e6ca-4119-b0cb-1095c36a791f",
+    "https://circabc.europa.eu/rest/download/0fd95e4a-0baa-4798-ae4f-973fabd21f83",
+    "https://circabc.europa.eu/rest/download/1928fe73-b721-4969-9d5f-a6409fdb5655",
+    "https://circabc.europa.eu/rest/download/1bb65c42-9cc9-410f-9e3f-ae4c67251590",
+    "https://circabc.europa.eu/rest/download/24051841-994b-4dab-b57f-2348b512985d",
+    "https://circabc.europa.eu/rest/download/301cb87a-0924-4441-bb89-a3fa1b17157e",
+    "https://circabc.europa.eu/rest/download/3765c7bd-8457-4b3d-95c0-f35daca4997c",
+    "https://circabc.europa.eu/rest/download/3fdd32ed-9413-4408-8dc6-73e9fa9e22bc",
+    "https://circabc.europa.eu/rest/download/463b6290-0fc4-4c71-add9-d2d336bcddd0",
+    "https://circabc.europa.eu/rest/download/53904462-c8ae-4b26-bb2d-915748421d37",
+    "https://circabc.europa.eu/rest/download/5cce9991-aba4-466b-b1d9-ccb0fee33e6b",
+    "https://circabc.europa.eu/rest/download/76e0af10-e913-4451-8a90-996ccc7f548d",
+    "https://circabc.europa.eu/rest/download/7f91cbe5-b143-4bde-89cf-ff045b622467",
+    "https://circabc.europa.eu/rest/download/9b997432-8eea-420d-b394-f71ec1f3d79f",
+    "https://circabc.europa.eu/rest/download/9fdb4ae9-a7c9-483f-a959-d0dba922b841",
+    "https://circabc.europa.eu/rest/download/aa51a227-3b3d-4e31-9572-3398574e3de4",
+    "https://circabc.europa.eu/rest/download/baa91027-f837-4e10-acaf-2512a3a56739",
+    "https://circabc.europa.eu/rest/download/e52520ef-204e-44b5-97c1-a6294a797e43",
+    "https://circabc.europa.eu/rest/download/ea7d3b3e-9465-4351-82fc-d45734c8a208",
+    "https://circabc.europa.eu/sd/a/0145f851-88f3-42ad-9fab-8425e5a365d7/ESSPROS_QUALSCH_A_FR_2024.xlsx",
+    "https://circabc.europa.eu/sd/a/09345275-f896-47d2-b50f-532b3fa0abd3/ESSPROS_QUALREP_A_LT_2023.pdf",
+    "https://circabc.europa.eu/sd/a/635a5270-8b76-4b51-9c01-13c5b431764d/ESSPROS_QUALREP_A_FR_2024.pdf",
+    "https://circabc.europa.eu/sd/a/f54fcc50-ba5b-4f47-945c-029b50ba1e1f/ESSPROS_QUALBEN_A_FR_2024.xlsx",
+    "https://data.drees.solidarites-sante.gouv.fr/api/explore/v2.1/catalog/datasets/305_les-comptes-de-la-protection-sociale/exports/csv?delimiter=%3B",
+    "https://data.drees.solidarites-sante.gouv.fr/explore/dataset/4161_couverture-des-risques-sociaux-a-partir-des-donnees-acpr/",
+    "https://drees.solidarites-sante.gouv.fr/sites/default/files/2026-03/La%20protection%20sociale%20en%20France%20et%20en%20Europe%20en%202024.pdf",
+    "https://drees.solidarites-sante.gouv.fr/sources-outils-et-enquetes/donnees-sur-la-situation-financiere-des-organismes-complementaires",
+    "https://ec.europa.eu/eurostat/documents/728032/8982469/expend_BE.csv",
+    "https://ec.europa.eu/eurostat/documents/728032/8982469/expend_ES.csv",
+    "https://ec.europa.eu/eurostat/documents/728032/8982469/expend_IE.csv",
+    "https://ec.europa.eu/eurostat/documents/728032/8982469/expend_LT.csv",
+    "https://ec.europa.eu/eurostat/documents/728032/8982469/expend_NL.csv",
+    "https://opendata.cbs.nl/ODataApi/odata/85141NED/DataProperties",
+    "https://socialsecurity.belgium.be/sites/default/files/content/docs/en/publications/esspros/2026-01-16_essobs_data_2023_-_eng_update_03-02.pdf",
+    "https://socialsecurity.belgium.be/sites/default/files/content/docs/fr/publications/vademecum/vademecum2025_fr.pdf",
+    "https://socialsecurity.belgium.be/sites/default/files/content/docs/nl/sz-in-kaart-brengen/budget/at_begroting_2024_-_versie_2023.11.09.pdf",
+    "https://socialsecurity.belgium.be/sites/default/files/content/docs/nl/sz-in-kaart-brengen/ecorek/verklarende-nota-economische-rekeningen-nl.pdf",
+    "https://www.cbs.nl/-/media/_pdf/2021/39/asa-inventory-nl-2021.pdf",
+    "https://www.cbs.nl/nl-nl/onze-diensten/methoden/onderzoeksomschrijvingen/korte-onderzoeksomschrijvingen/financien-gemeenten",
+    "https://www.cso.ie/en/media/csoie/methods/governmentfinancestatisticsannual/EDP_Inventory_October_2018.pdf",
+    "https://www.cso.ie/en/releasesandpublications/ep/p-spei/socialprotectionexpenditureinireland2024/backgroundnotes/",
+    "https://www.dekamer.be/FLWB/PDF/55/3271/55K3271001.pdf",
+    "https://www.dekamer.be/FLWB/PDF/56/0852/56K0852001.pdf",
+    "https://www.drees.solidarites-sante.gouv.fr/sites/default/files/2025-12/CPS2025%20-%20Annexe%202%20-%20Les%20r%C3%A9gimes%20dans%20les%20comptes%20de%20la%20protection%20sociale.pdf",
+    "https://www.dsca.gob.es/sites/default/files/derechos-sociales/INFORME_RRMM2024.pdf",
+    "https://www.lachambre.be/flwb/pdf/55/3646/55K3646002.pdf",
+    "https://www.lachambre.be/flwb/pdf/56/1279/56K1279002.pdf",
+    "https://www.mites.gob.es/estadisticas/seepros/notas_metodologicas.pdf",
+}
+
+# Every share in each text of the notes, in order and as printed there. They are copied
+# from the builder, not derived from the sources: a share that changes, moves or drops out
+# fails here even after a rebuild, and whoever edits a text re-enters its shares.
+SHARES = {
+    ("LEFT_OUT", "ffa", ("CASH",), "BE"): "2.92 2.60 2.90",
+    ("LEFT_OUT", "fex", ("CASH",), "BE"): "18.6 23.3 21.6",
+    ("LEFT_OUT", "ffa", ("CASH",), "ES"): "2.1 1.5 1.5 0.9 32.2 32.8 33.5",
+    ("LEFT_OUT", "fol", ("CASH",), "ES"): (
+        "0.38 0.22 0.22 0.47 0.45 0.45 0.86 0.98 0.98 0.005 0.004 0.004"
+    ),
+    ("LEFT_OUT", "fsu", ("CASH",), "ES"): (
+        "0.093 0.055 0.055 0.34 0.34 0.35 0.003 0.003 0.002"
+    ),
+    ("LEFT_OUT", "fdi", ("CASH",), "BE"): "0.0017 0.0014 0.0011",
+    ("LEFT_OUT", "fdi", ("CASH",), "ES"): "0.13 0.08 0.08 1.34 1.33 1.44 2.40 2.77 2.91",
+    ("LEFT_OUT", "fun", ("CASH",), "ES"): "0.22 0.18 0.15 21.7 21.7 23.4 0.003",
+    ("LEFT_OUT", "ffa", ("CASH_P_FAM_ALL",), "ES"): "58.2 59.3 60.5",
+    ("LEFT_OUT", "fol", ("CASH_P_OLD_PEN",), "ES"): "0.13 0.12 0.12 0.005 0.005 0.004",
+    ("LEFT_OUT", "fdi", ("CASH_P_DIS_PEN",), "ES"): "0.43 0.40 0.45",
+    ("LEFT_OUT", "fex", ("CASH", "CASH_P_INC"), "ES"): "44.9 38.3 37.2 42.6 36.6 35.7",
+    ("LEFT_OUT", "fsu", ("CASH_P_SRV_PEN",), "ES"): "0.003 0.003 0.002",
+    ("LEFT_OUT", "ffa", ("CASH",), "FR"): "4.8 4.9 4.9 9.1 9.1 9.0",
+    ("LEFT_OUT", "fol", ("CASH",), "FR"): "0.79 0.80 0.77",
+    ("LEFT_OUT", "fun", ("CASH",), "FR"): "15.3 15.7 15.4",
+    ("LEFT_OUT", "ffa", ("CASH_P_FAM_ALL",), "FR"): "13.2 12.9 12.8 9.2 8.9 8.8",
+    ("LEFT_OUT", "fdi", ("CASH",), "FR"): "1.08 1.06 1.07",
+    ("LEFT_OUT", "fex", ("CASH",), "FR"): "0.23 0.26 0.41 2.7 1.4 3.0",
+    ("LEFT_OUT", "fol", ("CASH", "CASH_P_OLD_PEN"), "IE"): (
+        "22.8 22.3 23.4 23.3 22.7 23.9 16.7031"
+    ),
+    ("LEFT_OUT", "fsu", ("CASH", "CASH_P_SRV_PEN"), "IE"): (
+        "50.6 31.3 32.5 59.4 60.0 59.6 16.7031 8.1 44.4 42.2"
+    ),
+    ("LEFT_OUT", "fsu", ("CASH",), "LT"): "10.7 11.6 12.7",
+    ("LEFT_OUT", "fdi", ("CASH",), "LT"): "0.85 1.00 0.93 0.19 0.88 0.69",
+    ("LEFT_OUT", "fun", ("CASH",), "LT"): "31.1 30.2 28.8 3.1 0.1 2.3",
+    ("LEFT_OUT", "fol", ("CASH", "CASH_P_OLD_PEN"), "NL"): (
+        "44.5 45.4 44.8 6.9 6.9 6.4 0.4 0.6 0.6"
+    ),
+    ("LEFT_OUT", "fsu", ("CASH", "CASH_P_SRV_PEN"), "NL"): (
+        "93.5 93.6 93.5 94.3 94.4 94.3 16.5 16.3 15.4 16.6 16.4 15.5 1.2 1.1 0.9 1.2 1.1 "
+        "1.0"
+    ),
+    ("LEFT_OUT", "fdi", ("CASH", "CASH_P_DIS_PEN"), "NL"): (
+        "3.5 3.6 3.2 0.43 0.39 0.35 0.4 0.3 0.3"
+    ),
+    ("LEFT_OUT", "fun", ("CASH", "CASH_P_UNE_FULL"), "NL"): "19.5 19.6 14.2 15.9",
+    ("LEFT_OUT", "fex", ("CASH", "CASH_P_INC"), "NL"): "40.2 34.9 40.2 42.1 36.7 42.9 15.9",
+    ("KEPT_EVIDENCE", "fun", "ES"): "99.5 99.6 99.85",
+    ("KEPT_EVIDENCE", "fol", "FR"): "0.56 0.52 0.51 24.552",
+    ("KEPT_EVIDENCE", "fdi", "FR"): "0.46 0.45 0.46 24.552",
+    ("KEPT_EVIDENCE", "fsu", "LT"): "94.4 96.0 95.5",
+    ("OPEN_POINTS", "fol", ("CASH", "CASH_P_OLD_PEN"), "BE"): (
+        "49.8 50.4 49.5 53.7 54.3 53.7 29.6 28.7 29.4 33.5 32.6 33.6 2.84 3.03 2.71 3.23 "
+        "3.44 3.11 0.004 0.005 10.9 11.0 11.3 0.2 0.49 0.47 0.43 0.56 0.53 0.49 1.10 1.15 "
+        "1.11"
+    ),
+    ("OPEN_POINTS", "fsu", ("CASH", "CASH_P_SRV_PEN"), "BE"): (
+        "62.7 62.6 62.4 62.9 63.1 62.6 20.6 19.8 20.9 21.9 21.2 22.2 0.86 1.23 0.87 0.91 "
+        "1.32 0.92 0.009 3.1 3.9 3.1 1.00 0.98 0.94 1.03 1.00 0.96 0.31 0.27 0.25 0.32 "
+        "0.28 0.26 38.4 28.3"
+    ),
+    ("OPEN_POINTS", "fdi", ("CASH_P_DIS_PEN",), "BE"): (
+        "69.3 4.2 69.2 4.3 69.5 4.3 21.3 21.7 21.6 0.48 0.44 0.41 38.4 28.3 0.009 0.10 "
+        "0.13 0.11"
+    ),
+    ("OPEN_POINTS", "fun", ("CASH", "CASH_P_UNE_FULL"), "BE"): (
+        "86.4 86.6 84.7 0.007 1.6 2.9 2.1"
+    ),
+    ("OPEN_POINTS", "ffa", ("CASH_P_FAM_ALL",), "BE"): "0.15 12.2 12.3 12.0",
+    ("OPEN_POINTS", "fex", ("CASH_P_INC",), "BE"): "100",
+    ("OPEN_POINTS", "fol", ("CASH_P_OLD_PEN",), "FR"): (
+        "1.56 1.51 1.30 0.13 0.13 0.12 10.3 10.3 10.4"
+    ),
+    ("OPEN_POINTS", "fsu", ("CASH", "CASH_P_SRV_PEN"), "FR"): (
+        "0.58 0.55 0.54 0.59 0.55 0.55 24.552 1.67 1.61 1.44 1.68 1.62 1.45 9.6 9.5 9.5 "
+        "9.6 9.4 9.4 0.1"
+    ),
+    ("OPEN_POINTS", "fdi", ("CASH_P_DIS_PEN",), "FR"): (
+        "7.85 8.12 7.37 4.5 4.3 4.2 0.33 0.28 0.36"
+    ),
+    ("OPEN_POINTS", "fun", ("CASH_P_UNE_FULL",), "FR"): "0.16 0.16 0.14",
+    ("OPEN_POINTS", "fex", ("CASH_P_INC",), "FR"): (
+        "40.9 40.4 40.6 40.0 39.5 39.7 1.0 0.9 0.9"
+    ),
+    ("OPEN_POINTS", "ffa", ("CASH", "CASH_P_FAM_ALL"), "IE"): (
+        "3.77 4.67 2.66 4.85 5.92 3.37 1.79 1.45 1.45 0.55 0.57 0.59 2.75 2.49 2.68 0.002"
+    ),
+    ("OPEN_POINTS", "fdi", ("CASH",), "IE"): (
+        "1.23 1.21 1.15 0.56 0.49 0.46 0.22 0.19 0.16 10"
+    ),
+    ("OPEN_POINTS", "fun", ("CASH",), "IE"): "1.65 1.57 1.79",
+    ("OPEN_POINTS", "fex", ("CASH",), "IE"): "0.57 0.57 3.12",
+    ("OPEN_POINTS", "fex", ("CASH_P_INC",), "IE"): "0.23 0.22 0.19",
+    ("OPEN_POINTS", "fol", ("CASH", "CASH_P_OLD_PEN"), "LT"): (
+        "89.9 90.6 90.2 97.7 97.8 97.7 3.27 3.39 3.45 0.74 0.59 0.58"
+    ),
+    ("OPEN_POINTS", "fdi", ("CASH_P_DIS_PEN",), "LT"): "84.3 83.1 75.4 15.6 16.9 24.6",
+    ("OPEN_POINTS", "fsu", ("CASH_P_SRV_PEN",), "LT"): "2.62 1.32 2.36 0.50 0.45 0.43",
+    ("OPEN_POINTS", "fex", ("CASH", "CASH_P_INC"), "LT"): (
+        "84.1 89.2 82.1 100 14.6 9.4 15.7"
+    ),
+    ("OPEN_POINTS", "ffa", ("CASH",), "NL"): "3.24 2.73 2.28",
+}
+
+# The rule as the builder states it, complete: the keep, leave and stay paragraphs.
+RULE_TEXT = (
+    "The ESSPROS cash-benefit packages keep a country's series only if three things hold "
+    "for every amount in it in 2022-2024: a published document names an administrative, "
+    "accounting or national-accounts source for the amount; where the amount is divided "
+    "between benefits or functions, a document states the division or names the data it "
+    "was computed from; and no document ties a survey, a sample-based model or a "
+    "collection that covers only some units by design to the amount, by saying that it "
+    "supplies, estimates or divides the amount, or that it may do so without saying which "
+    "amounts.",
+    "A series leaves, for every year and however small the amount, when",
+    "1. a document calls the amount's source a survey, or a collection that covers only "
+    "some units by design, and ties that source to the amount; or the document that "
+    "describes how the amount is compiled says that a survey or a sample-based model "
+    "estimates or divides it, or may do so without saying which amounts. That document is "
+    "the ESSPROS quality report or methodology, the methodology of the accounts ESSPROS is "
+    "compiled from, or a document that one of these names as the amount's source; a page "
+    "on another dataset is none of them. A survey that is one input of the national "
+    "accounts as a whole, or that gives first estimates until accounts arrive, counts only "
+    "when a document ties it to the amount;",
+    "2. a document or the published figures show that a key divides the amount, and no "
+    "document names what the key was computed from. A source named for a scheme's total "
+    "does not name the key's input. Shares carried forward from earlier years count as "
+    "named only if a document names the source of the earlier shares;",
+    "3. no document names a source for the amount. A source counts as administrative or "
+    "accounting when it is a public body's, a regulator's or a scheme manager's own "
+    "accounts, records, returns or budget, also where the quality report types it \"Budget "
+    "data\", \"Statistical data\" or \"Statistics data\" or gives no type. A document that "
+    "names the national accounts for all of a country's schemes names a source for each of "
+    "those schemes' amounts; it does not name a key's input.",
+    "A series stays, with an open point that gives the share affected, when the source and "
+    "the key's input are named and only the method or the size is unpublished. That covers "
+    "a missing or late administrative reporter, a provisional or budget figure from a "
+    "named administrative source (Eurostat's provisional flags are listed in each package "
+    "note), and an amount repeated or projected from earlier years whose source a document "
+    "names. Where documents differ, the one closest to the amount decides: first a "
+    "document that names the benefit or the transaction, then one that names its scheme in "
+    "the accounts ESSPROS is compiled from, then one on a related dataset or module; the "
+    "note reports each. Whether a published comparison uses a series plays no part.",
+    "\"No document\" and \"unpublished\" mean that the review found none in the public "
+    "documents it could open.",
+)
+
+
 # Why each left-out series leaves: its grounds, the documents it cites and the shares of
 # the cells it rests on. Written by hand and compared with the builder's reasons, so a
 # reason that names another ground, document or amount fails here even after a rebuild.
@@ -670,9 +873,33 @@ def test_each_left_out_series_gives_its_expected_ground_documents_and_share():
         reason = reasons[key]
         found = re.findall(r"\bground ([123])\b", reason, flags=re.IGNORECASE)
         assert "".join(sorted(set(found))) == grounds, key
-        cited = {_document(url) for url in re.findall(r"https://[^\s,;()]+", reason)}
+        cited = {_document(url) for url in re.findall(URL, reason)}
         assert cited == documents, key
         assert share in reason, key
+
+
+URL = r"https://[^\s,;()]+"
+
+
+def _texts():
+    """(dict name, key, text) for every reason, kept-evidence and open-point text."""
+    builder = _builder()
+    for name in ("LEFT_OUT", "KEPT_EVIDENCE", "OPEN_POINTS"):
+        for key, text in getattr(builder, name).items():
+            yield name, key, " ".join(text.split())
+
+
+def test_every_text_cites_only_the_pinned_documents():
+    cited = {url for *_name, text in _texts() for url in re.findall(URL, text)}
+    assert cited == CITED_URLS
+
+
+def test_every_text_prints_the_pinned_shares():
+    printed = {
+        (name, *key): " ".join(re.findall(r"\d[\d.,]*(?=%)", re.sub(URL, "", text)))
+        for name, key, text in _texts()
+    }
+    assert {key: shares for key, shares in printed.items() if shares} == SHARES
 
 
 def test_every_reason_and_open_point_cites_a_document_and_a_share():
@@ -690,6 +917,7 @@ def test_every_reason_and_open_point_cites_a_document_and_a_share():
 
 def test_the_notes_repeat_the_rule_in_the_builder_docstring():
     builder = _builder()
+    assert tuple(builder.RULE) == RULE_TEXT
     assert " ".join(builder.RULE) in " ".join(builder.__doc__.split())
     assert builder.KEEP_RULE == builder.RULE[0]
     # The clauses the sorting turns on, pinned here so that a reworded rule fails.

@@ -288,9 +288,10 @@
 # out. A reading that takes the unchanged entry and the steadier fall from 2019 as a trend
 # still in use leaves out each series that holds its pensions (ground 2), because no
 # document names what it was computed from. Scheme 82's 2023 estimate from the five
-# preceding years (p. 18) is 0.009% of CASH_P_DIS_PEN. Table 1.1 (pp. 3-4) names the
-# paying bodies of schemes 34 and 44 and leaves their type blank; they are 0.10%, 0.13%
-# and 0.11% of CASH_P_DIS_PEN. The federal ministry's brochure on the 2023 data (p. 8,
+# preceding years (p. 18) is 0.009% of CASH_P_DIS_PEN; the scheme's source is VIVAQUA,
+# "Administrative data" (table 1.1, p. 6). Table 1.1 (pp. 3-4) names the paying bodies of
+# schemes 34 and 44 and leaves their type blank; they are 0.10%, 0.13% and 0.11% of
+# CASH_P_DIS_PEN. The federal ministry's brochure on the 2023 data (p. 8,
 # https://socialsecurity.belgium.be/sites/default/files/content/docs/en/publications/esspros/2026-01-16_essobs_data_2023_-_eng_update_03-02.pdf)
 # says data for a number of schemes "were not provided to us" for 2023, that no estimates
 # were made for them, and that they are a very small part of the total; it names no

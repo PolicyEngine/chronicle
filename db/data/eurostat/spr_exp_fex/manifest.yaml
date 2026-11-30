@@ -24,3 +24,5 @@ files:
     - https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/spr_exp_fex?format=JSON&lang=en&freq=A&spscheme=TOTAL&spdep=CASH&spdep=CASH_P_INC&spdepm=TOTAL&unit=MIO_EUR&geo=BE&geo=ES&geo=FR&geo=IE&geo=LT&geo=NL&time=2022&time=2023&time=2024
     notes: Real Eurostat dissemination API bytes for the filtered request in source_url; hash-pinned and
       content-addressed. Different bytes at the mutable API endpoint are a new vintage, never a pin update.
+      The cube holds CASH and CASH_P_INC for all six countries. The package parses it with json_stat_2_selected_rows,
+      so a build keeps source rows only for the series its note does not leave out.

@@ -844,7 +844,9 @@ KEPT_EVIDENCE: dict[tuple[str, str], str] = {
         "old-age pensions only. The pension-beneficiaries quality report for 2024 (p. 8, "
         f"{LT_PENSION_BENEFICIARIES}) records all of scheme 10's survivors' pension "
         "beneficiaries in the survivors function, so we read the survivors' pensions as "
-        "undivided between functions.",
+        "undivided between functions. If they are divided, the section names the key's input "
+        "for the scheme, \"the data on pensions' beneficiaries of under retirement age and of "
+        "retirement age\", so the series stays under either reading.",
     ),
     ("fdi", "LT"): lt_kept(
         "CASH_P_DIS_PEN",
@@ -872,7 +874,7 @@ BE_PENSION_KEYS = (
     '"Statistical data"; the report does not say which gives the life and death benefits. The '
     "amounts divided are unpublished, so the shares are upper bounds. With only partial data "
     "for 2023, scheme 82's amount is estimated from the five preceding years without 2020 (p. "
-    "18). "
+    "18); the scheme's source is VIVAQUA, \"Administrative data\" (table 1.1, p. 6). "
 )
 BE_SCHEME_39 = (
     "Section 2 of the reports for 2022, 2023 and 2024 (pp. 15-16; 2022, "
@@ -1012,7 +1014,8 @@ OPEN_POINTS: dict[tuple[str, tuple[str, ...], str], str] = {
         + BE_SCHEME_39
         + BE_SCHEME_39_READINGS
         + " Scheme 82's 2023 estimate from the five preceding years (p. 18) is 0.009% of "
-        "CASH_P_DIS_PEN. Table 1.1 (pp. 3-4) names the paying bodies of schemes 34 and 44 and "
+        "CASH_P_DIS_PEN; the scheme's source is VIVAQUA, \"Administrative data\" (table 1.1, "
+        "p. 6). Table 1.1 (pp. 3-4) names the paying bodies of schemes 34 and 44 and "
         "leaves their type blank; they are 0.10%, 0.13% and 0.11% of CASH_P_DIS_PEN."
         + BE_MISSING_2023
     ),
@@ -1106,8 +1109,11 @@ OPEN_POINTS: dict[tuple[str, tuple[str, ...], str], str] = {
         + " "
         + FR_TABLE_1_2
         + "9.6%, 9.5% and 9.5% of CASH and 9.6%, 9.4% and 9.4% of CASH_P_SRV_PEN. Another "
-        "0.1% of CASH_P_SRV_PEN is a part of line E11-22.9 that no document identifies; the "
-        "bound counts it."
+        "0.1% of CASH_P_SRV_PEN (49.40, 51.63 and 48.96 million euro) is a part of line "
+        "E11-22.9 outside insurers' (376.44, 405.10 and 410.27; insurers' amounts on that "
+        "line are outside the cell) that no document identifies; the bound counts it. "
+        "DREES's annex names the funds' accounting data as the main source of the social "
+        f"security funds' accounts (2025 edition, Annexe 2, p. 163, {FR_ANNEXE_2})."
     ),
     ("fdi", ("CASH_P_DIS_PEN",), "FR"): (
         "insurers (line E11-12.1.22) are 7.85%, 8.12% and 7.37% of the 2022-2024 cells in "
@@ -1227,7 +1233,7 @@ OPEN_POINTS: dict[tuple[str, tuple[str, ...], str], str] = {
         f"{NL_SCHEMES}). The ESSPROS quality report for the Netherlands, reference year 2024 "
         f"(table 1.1, p. 2, {NL_QUALREP}), names the national accounts for all schemes, which "
         "the rule counts as a source for each scheme's amount; the item (1151112) is scheme "
-        "29's only benefit, so nothing divides it. CBS's "
+        "29's only benefit, and the review found no evidence of a current allocation. CBS's "
         f"ASA inventory 2021 ({NL_ASA}) names the employee insurance agency's labour accounts "
         'data (DS.30, "full coverage, not a sample", p. 45) for the imputed contributions '
         "behind payments during sick leave, pregnancy and birth (p. 75; section 42, p. 120) "
@@ -1498,6 +1504,13 @@ def manifest_entry(dataset: Dataset, content: bytes) -> dict:
             "Real Eurostat dissemination API bytes for the filtered request in source_url; "
             "hash-pinned and content-addressed. Different bytes at the mutable API endpoint "
             "are a new vintage, never a pin update."
+            + (
+                f" The cube holds {' and '.join(dataset.items)} for all six countries. The "
+                "package parses it with json_stat_2_selected_rows, so a build keeps source "
+                "rows only for the series its note does not leave out."
+                if dataset.left_out
+                else ""
+            )
         ),
     }
 
