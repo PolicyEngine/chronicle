@@ -213,26 +213,28 @@
 # Security Directorate's data (2025 edition, Annexe 2, p. 166,
 # https://www.drees.solidarites-sante.gouv.fr/sites/default/files/2025-12/CPS2025%20-%20Annexe%202%20-%20Les%20r%C3%A9gimes%20dans%20les%20comptes%20de%20la%20protection%20sociale.pdf).
 # The two documents differ on which firms' pensions the direct schemes hold, and DREES
-# does not state the attribution. DREES's published totals agree with the ESSPROS
-# qualitative benefit file for France, 2024
+# does not state the attribution. DREES's published totals are consistent with the
+# functions in which the ESSPROS qualitative benefit file for France, 2024
 # (https://circabc.europa.eu/sd/a/f54fcc50-ba5b-4f47-945c-029b50ba1e1f/ESSPROS_QUALBEN_A_FR_2024.xlsx),
-# which lists SCH058 and SCH059 items in health, old age, family and unemployment only.
-# The private employer sector's lines for other benefits in those four (E11-11.9,
-# E11-21.9, E11-30.9 and E11-42.9) sum to 15,757.29 and 16,949.30 million euro in 2021 and
-# 2022, and DREES publishes 15,730 and 16,920 for the two schemes (Comptes de la
-# protection sociale 2025, detailed table 5, p. 206,
-# https://drees.solidarites-sante.gouv.fr/sites/default/files/2026-03/La%20protection%20sociale%20en%20France%20et%20en%20Europe%20en%202024.pdf;
-# its sector totals equal the open data's to rounding in those years, and the open data
-# are 81 and 223 above them in 2023 and 2024). SCH016's total in that table less the
-# sector's remaining lines is 26.7, 28.8, 30.2 and 29.5 in 2021-2024. That is SCH016's
-# part of the four lines less any SCH058 or SCH059 amount in the remaining lines, two
-# amounts no table gives apart. Line E11-30.9 is 24.552% of line E11-42.9 in each year
-# 2020-2024, which we read as one total divided with fixed shares; the sector's pension
-# lines change at other rates. The benefit file asks for new or updated benefits only, but
-# lists 759 benefits of 67 schemes, 730 without a year and 21 that ended in 2006-2021, so
-# we read it as cumulative. It is not a full register: 35 schemes have no benefit in it,
-# 23 of which the scheme file marks not active. The review found no document or figure
-# that places an SCH058 or SCH059 amount in the cells.
+# lists SCH058 and SCH059 items (health, old age, family and unemployment only); the file
+# gives no amounts. The private employer sector's lines for other benefits in those four
+# (E11-11.9, E11-21.9, E11-30.9 and E11-42.9) sum to 15,757.29 and 16,949.30 million euro
+# in 2021 and 2022, and DREES publishes 15,730 and 16,920 for the two schemes (Comptes de
+# la protection sociale 2025, detailed table 5, p. 206,
+# https://drees.solidarites-sante.gouv.fr/sites/default/files/2026-03/La%20protection%20sociale%20en%20France%20et%20en%20Europe%20en%202024.pdf,
+# in whole million euro). In those two years the table's sector totals equal the open
+# data's to rounding, so SCH016's total in the table less the sector's remaining lines, 27
+# and 29, is SCH016's part of the four lines less any SCH058 or SCH059 amount in the
+# remaining lines. No table gives the two amounts apart. In 2023 and 2024 the open data
+# are 81 and 223 above the table's sector totals, so the same subtraction (30 and 29) and
+# the four lines (17,970.59 and 18,487.52, against 17,859 and 18,235) are cross-vintage
+# comparisons and give neither amount. Line E11-30.9 is 24.552% of line E11-42.9 in each
+# year 2020-2024, which we read as one total divided with fixed shares; the sector's
+# pension lines change at other rates. The benefit file asks for new or updated benefits
+# only, but lists 759 benefits of 67 schemes, 730 without a year and 21 that ended in
+# 2006-2021, so we read it as cumulative. It is not a full register: 35 schemes have no
+# benefit in it, 23 of which the scheme file marks not active. The review found no
+# document or figure that places an SCH058 or SCH059 amount in the cells.
 #
 # LT CASH_P_DIS_PEN is kept although CASH leaves: in Eurostat's data by scheme
 # (https://ec.europa.eu/eurostat/documents/728032/8982469/expend_LT.csv), scheme 28's only
