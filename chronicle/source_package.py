@@ -1430,8 +1430,12 @@ SOURCE_PACKAGE_ROOT = (
     Path(__file__).resolve().parents[1] / SOURCE_PACKAGE_RESOURCE_PACKAGE
 )
 EXCEL_COLUMN_RE = re.compile(r"^[A-Z]+$")
-# Which parsed rows an artifact exports: see SourceArtifactSpec.source_rows.
-SOURCE_ROW_EXPORTS = frozenset({"full", "selected"})
+# Both parse the whole JSON-stat cube. "json_stat_2_selected_rows" then exports only
+# the rows behind selected source cells, so a package that leaves series out keeps
+# their values out of source rows and the ledger too. It is a parser name of its own
+# so that a loader without the filter refuses the package instead of exporting
+# every row.
+JSON_STAT_2_PARSERS = frozenset({"json_stat_2_full_rows", "json_stat_2_selected_rows"})
 
 
 @dataclass(frozen=True)
@@ -1454,34 +1458,16 @@ class SourceArtifactSpec:
     header_row: int = 1
     selected_rows: tuple[dict[str, Any], ...] = ()
     sheets: tuple[str, ...] = ()
-    # "full" exports every parsed row. "selected" (json_stat_2_full_rows only)
-    # still parses the whole artifact, so every parser guard runs on it, then
-    # exports only the rows behind selected source cells: a package that leaves
-    # series out keeps their values out of source rows and the ledger too.
-    source_rows: str = "full"
 
     def __post_init__(self) -> None:
-        if self.source_rows not in SOURCE_ROW_EXPORTS:
-            raise ValueError(
-                f"Artifact source_rows must be one of {sorted(SOURCE_ROW_EXPORTS)}; "
-                f"got {self.source_rows!r}."
-            )
-        if self.source_rows == "selected":
-            if self.parser != "json_stat_2_full_rows":
-                raise ValueError(
-                    "Artifact source_rows 'selected' needs parser "
-                    f"json_stat_2_full_rows; got {self.parser!r}."
-                )
-            if not self.selected_rows:
-                raise ValueError(
-                    "Artifact source_rows 'selected' needs selected_rows."
-                )
+        if self.parser == "json_stat_2_selected_rows" and not self.selected_rows:
+            raise ValueError("Parser json_stat_2_selected_rows needs selected_rows.")
 
     def build_source_rows(self, year: int) -> list[SourceRow]:
         """Parse an artifact for a year into source-row records.
 
-        Every parser reads the whole artifact. With ``source_rows: selected``
-        the JSON-stat rows are then narrowed to those behind selected cells.
+        Every parser reads the whole artifact. ``json_stat_2_selected_rows``
+        then narrows the JSON-stat rows to those behind selected cells.
         """
         content, filename, source_url, raw_r2 = self._artifact_content(year)
         artifact = self._source_artifact_metadata(
@@ -1525,13 +1511,13 @@ class SourceArtifactSpec:
                 artifact,
                 sheet_name=self._sheet_name(filename, year=year),
             )
-        if self.parser == "json_stat_2_full_rows":
+        if self.parser in JSON_STAT_2_PARSERS:
             rows = source_rows_from_json_stat_2(
                 content,
                 artifact,
                 sheet_name=self._sheet_name(filename, year=year),
             )
-            if self.source_rows == "selected":
+            if self.parser == "json_stat_2_selected_rows":
                 return source_rows_for_selected_cells(
                     rows,
                     selected_rows=tuple(
@@ -1781,7 +1767,7 @@ class SourceArtifactSpec:
                     for row in self.selected_rows
                 ),
             )
-        if self.parser == "json_stat_2_full_rows":
+        if self.parser in JSON_STAT_2_PARSERS:
             rows = (
                 source_rows
                 if source_rows is not None
@@ -3466,7 +3452,6 @@ def _artifact_from_mapping(payload: dict[str, Any]) -> SourceArtifactSpec:
         header_row=int(payload.get("header_row", 1)),
         selected_rows=tuple(payload.get("selected_rows", ())),
         sheets=tuple(payload.get("sheets", ())),
-        source_rows=payload.get("source_rows", "full"),
     )
 
 

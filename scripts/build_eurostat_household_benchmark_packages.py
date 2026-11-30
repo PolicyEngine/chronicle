@@ -89,7 +89,7 @@ could open.
 ``LEFT_OUT`` gives each series that leaves, with its ground (1, 2 or 3 above), its source
 and its share. ``KEPT_EVIDENCE`` says why a function's periodic code stays when its CASH
 total leaves, and ``OPEN_POINTS`` gives the open points of the series that stay. The ESSPROS
-packages declare ``source_rows: selected``: a build parses the whole pinned cube, then
+packages use the parser ``json_stat_2_selected_rows``: it parses the whole pinned cube, then
 keeps source rows only for the selected cells, so no source row, ledger row, source cell,
 fact or consumer fact carries a left-out series.
 """
@@ -1796,8 +1796,8 @@ def left_out_note(dataset: Dataset) -> str:
         "A series that does not meet this rule leaves for every year, however small the "
         "amount: no source row, source cell, fact or consumer fact carries it. The pinned "
         "cube still holds every cell; a build parses the whole cube, then keeps source rows "
-        "only for the selected cells (source_rows: selected). Percentages are rounded, bounds "
-        "included. The series left out, with the ground and the share:"
+        "only for the selected cells (parser json_stat_2_selected_rows). Percentages are "
+        "rounded, bounds included. The series left out, with the ground and the share:"
     )
     reasons = [f"{named(geo, items)}: {reason}" for geo, items, reason in dataset.left_out]
     return "\n\n".join([*RULE, scope, *reasons])
@@ -1861,10 +1861,12 @@ def package_text(dataset: Dataset, content: bytes, rows) -> str:
                 "Eurostat dissemination API v1.0 JSON-stat 2.0 full-cube row parse of the "
                 "filtered request recorded in the manifest source_url"
             ),
-            "parser": "json_stat_2_full_rows",
             # The ESSPROS packages keep source rows for their selected cells only, so
-            # a left-out series reaches no source row or ledger row.
-            **({} if dataset is TAXAG else {"source_rows": "selected"}),
+            # a left-out series reaches no source row or ledger row. The selecting parser
+            # has a name of its own, so a loader without the filter refuses the package.
+            "parser": (
+                "json_stat_2_full_rows" if dataset is TAXAG else "json_stat_2_selected_rows"
+            ),
             "artifact_year": dataset.artifact_year,
             "sheet_name": dataset.dataset_id,
             "selected_rows": [

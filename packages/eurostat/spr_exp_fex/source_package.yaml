@@ -52,8 +52,8 @@
 # A series that does not meet this rule leaves for every year, however small the amount:
 # no source row, source cell, fact or consumer fact carries it. The pinned cube still
 # holds every cell; a build parses the whole cube, then keeps source rows only for the
-# selected cells (source_rows: selected). Percentages are rounded, bounds included. The
-# series left out, with the ground and the share:
+# selected cells (parser json_stat_2_selected_rows). Percentages are rounded, bounds
+# included. The series left out, with the ground and the share:
 #
 # BE CASH: The low-income and work-bonus tax credits (scheme 81) are 18.6%, 23.3% and
 # 21.6% of the 2022-2024 cells in Eurostat's data by scheme
@@ -258,8 +258,7 @@ artifact:
   extracted_at: '2026-11-29'
   extraction_method: Eurostat dissemination API v1.0 JSON-stat 2.0 full-cube row parse of the filtered
     request recorded in the manifest source_url
-  parser: json_stat_2_full_rows
-  source_rows: selected
+  parser: json_stat_2_selected_rows
   artifact_year: 2024
   sheet_name: spr_exp_fex
   selected_rows:

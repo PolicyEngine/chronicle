@@ -398,7 +398,9 @@ def _full_parse(alias: str):
     """The package's rows as a full parse of the pinned cube exports them."""
     package = load_source_package(alias)
     year = PACKAGES[alias][1]
-    return dataclasses.replace(package.artifact, source_rows="full").build_source_rows(year)
+    return dataclasses.replace(
+        package.artifact, parser="json_stat_2_full_rows"
+    ).build_source_rows(year)
 
 
 def _left_out_row_keys(alias: str) -> set[str]:
@@ -418,12 +420,11 @@ def test_esspros_packages_keep_source_rows_for_selected_cells_only():
         if alias not in ESSPROS:
             # TaxAg keeps its full parse: its unselected cells are Belgium's income
             # tax, which the 2025 vintage holds, and blank Dutch cells.
-            assert package.artifact.source_rows == "full", alias
+            assert package.artifact.parser == "json_stat_2_full_rows", alias
             assert rows == full, alias
             continue
         year = PACKAGES[alias][1]
-        assert package.artifact.source_rows == "selected", alias
-        assert package.artifact.parser == "json_stat_2_full_rows", alias
+        assert package.artifact.parser == "json_stat_2_selected_rows", alias
         # The kept rows are the full parse's rows behind the facts, unchanged.
         kept_keys = {build_source_row_key(row) for row in rows}
         assert rows == [row for row in full if build_source_row_key(row) in kept_keys]

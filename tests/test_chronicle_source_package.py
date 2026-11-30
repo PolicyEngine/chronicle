@@ -1317,7 +1317,9 @@ _JSON_STAT_CUBE = {
 
 
 class _InlineJsonStatArtifactSpec(SourceArtifactSpec):
-    def __init__(self, *, content: bytes, **fields) -> None:
+    def __init__(
+        self, *, content: bytes, parser: str = "json_stat_2_selected_rows", **fields
+    ) -> None:
         super().__init__(
             source_name="test",
             source_table="Test JSON-stat cube",
@@ -1327,7 +1329,7 @@ class _InlineJsonStatArtifactSpec(SourceArtifactSpec):
             vintage="test",
             extracted_at="2026-11-30",
             extraction_method="test JSON-stat full-cube row parse",
-            parser="json_stat_2_full_rows",
+            parser=parser,
             sheet_name="cube",
             **fields,
         )
@@ -1349,10 +1351,10 @@ class _InlineJsonStatArtifactSpec(SourceArtifactSpec):
 def test_selected_source_rows_export_only_rows_behind_selected_cells():
     selected = ({"geo": "FR", "time": "2024"}, {"geo": "BE", "time": "2023"})
     content = json.dumps(_JSON_STAT_CUBE).encode()
-    narrow = _InlineJsonStatArtifactSpec(
-        content=content, selected_rows=selected, source_rows="selected"
+    narrow = _InlineJsonStatArtifactSpec(content=content, selected_rows=selected)
+    full = _InlineJsonStatArtifactSpec(
+        content=content, selected_rows=selected, parser="json_stat_2_full_rows"
     )
-    full = _InlineJsonStatArtifactSpec(content=content, selected_rows=selected)
 
     kept = narrow.build_source_rows(2024)
     every = full.build_source_rows(2024)
@@ -1377,59 +1379,43 @@ def test_selected_source_rows_still_run_the_parser_guards_on_the_whole_cube():
     spec = _InlineJsonStatArtifactSpec(
         content=json.dumps(malformed).encode(),
         selected_rows=({"geo": "BE", "time": "2023"},),
-        source_rows="selected",
     )
 
     with pytest.raises(ValueError, match="value array must contain 4 entries"):
         spec.build_source_rows(2024)
 
 
-@pytest.mark.parametrize(
-    ("fields", "message"),
-    [
-        ({"source_rows": "some", "selected_rows": ({"geo": "BE"},)}, "must be one of"),
-        ({"source_rows": "selected", "selected_rows": ()}, "needs selected_rows"),
-        (
-            {
-                "source_rows": "selected",
-                "selected_rows": ({"geo": "BE"},),
-                "parser": "json_table_full_rows",
-            },
-            "needs parser json_stat_2_full_rows",
-        ),
-    ],
-)
-def test_source_rows_option_is_checked_at_construction(fields, message):
-    base = {
-        "source_name": "test",
-        "source_table": "t",
-        "resource_package": "db",
-        "resource_directory": "data/test",
-        "manifest": "manifest.yaml",
-        "vintage": "test",
-        "extracted_at": "2026-11-30",
-        "extraction_method": "test",
-        "parser": "json_stat_2_full_rows",
-    }
-
-    with pytest.raises(ValueError, match=message):
-        SourceArtifactSpec(**(base | fields))
+def test_the_selecting_parser_needs_selected_rows():
+    with pytest.raises(ValueError, match="needs selected_rows"):
+        SourceArtifactSpec(
+            source_name="test",
+            source_table="t",
+            resource_package="db",
+            resource_directory="data/test",
+            manifest="manifest.yaml",
+            vintage="test",
+            extracted_at="2026-11-30",
+            extraction_method="test",
+            parser="json_stat_2_selected_rows",
+        )
 
 
-def test_an_unknown_source_rows_value_fails_package_validation(tmp_path):
+def test_a_parser_this_loader_does_not_know_fails_the_package(tmp_path):
+    # What a loader released before the selecting parser does with an ESSPROS
+    # package: it fails on the parser name. It must never export the full cube.
     source_path = REPO_ROOT / "packages" / "eurostat" / "spr_exp_fol"
     payload = yaml.safe_load((source_path / "source_package.yaml").read_text())
-    assert payload["artifact"]["source_rows"] == "selected"
-    payload["artifact"]["source_rows"] = "everything"
-    package_dir = tmp_path / "bad-source-rows"
+    assert payload["artifact"]["parser"] == "json_stat_2_selected_rows"
+    payload["artifact"]["parser"] = "json_stat_2_later_rows"
+    package_dir = tmp_path / "unknown-parser"
     package_dir.mkdir()
     (package_dir / "source_package.yaml").write_text(yaml.safe_dump(payload))
 
-    report = validate_source_package(package_dir, year=2024)
+    package = load_source_package(package_dir)
 
-    assert not report.valid
-    assert [error.code for error in report.errors] == ["source_package_load_failed"]
-    assert "source_rows must be one of" in report.errors[0].message
+    assert package.artifact.build_source_rows(2024) == []
+    with pytest.raises(ValueError, match="Unsupported source artifact parser"):
+        package.artifact.build_source_cells(2024)
 
 
 def test_zip_xlsx_cell_identity_uses_inner_workbook_hash():
