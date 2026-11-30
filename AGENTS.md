@@ -5,10 +5,25 @@ representation, and preserve provenance. Selection and measurement contracts liv
 in consumers such as Microcosm.
 
 Every fact value must trace to a publisher. The boundary is who asserted the
-value, not level versus projection: a publisher's own projection (CBO baseline,
-BFP outlook, SSA trustees, TPC/JCT score) is a fact typed
+value, not level versus projection: a government's own projection (CBO
+baseline, BFP outlook, SSA trustees) is a fact typed
 `assertion: source_projection`. PolicyEngine-computed values — aged, uprated,
 forecast, or reconciled levels — are never Chronicle facts.
+
+Chronicle admits only government-produced records. Before adding a source
+folder or package, confirm the publisher is part of a government and add or
+update its entry in `docs/source-publishers.yaml`. `tests/test_source_publishers.py`
+fails on an unclassified folder and on a new non-government or edge-case
+folder, but it reads folder entries only, so check each package's publisher
+yourself. Do not add records from trade associations, charities, think
+tanks, universities, firms, or aggregators that republish government data:
+take the series from the government publisher instead. Comparisons against
+outside scores belong in PolicyEngine/policyengine-scorecard, not here. Six
+existing non-government folders (`centax`, `ici`, `isc`, `kff`, `tpa`, `ucl`)
+stay pending a ruling. New folders for central banks, regulators, public
+bodies, and supranational bodies also wait for a ruling. Attribute records
+served by third-party hosts to the government body that produced them. See
+the 2026-10-21 amendment to `docs/adr-chronicle-facts-only.md`.
 
 Do not put Microcosm work in Chronicle:
 
