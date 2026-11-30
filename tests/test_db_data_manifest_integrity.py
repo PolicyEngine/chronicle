@@ -86,18 +86,37 @@ NON_DATA_SIBLINGS = {
 }
 
 
+def _regular_file(path: Path, mode: bytes) -> Path:
+    local_path = REPOSITORY_ROOT / path
+    assert (
+        mode in {b"100644", b"100755"}
+        and local_path.resolve() == local_path
+        and local_path.is_file()
+    ), f"{path}: expected a regular Git-tracked file"
+    return local_path
+
+
 def test_db_data_manifest_integrity():
     tracked = subprocess.check_output(
-        ["git", "ls-files", "-z", "--", "db/data"], cwd=REPOSITORY_ROOT
+        ["git", "ls-files", "--stage", "-z", "--", "db/data"], cwd=REPOSITORY_ROOT
     )
-    tracked_paths = {Path(os.fsdecode(path)) for path in tracked.split(b"\0") if path}
+    tracked_modes = {}
+    for record in tracked.split(b"\0"):
+        if record:
+            fields, path = record.split(b"\t", 1)
+            tracked_modes[Path(os.fsdecode(path))] = fields.split(b" ", 1)[0]
+
     manifests = {}
-    for path in sorted(tracked_paths):
+    for path, mode in sorted(tracked_modes.items()):
         if path.suffix.lower() in {".yaml", ".yml"}:
-            document = safe_load((REPOSITORY_ROOT / path).read_bytes())
-            if isinstance(document, dict) and "files" in document:
-                assert isinstance(document["files"], dict), (
-                    f"{path}: files must map keys"
+            document = safe_load(_regular_file(path, mode).read_bytes())
+            named_manifest = path.stem == "manifest" or path.stem.startswith(
+                ("manifest-", "manifest_")
+            )
+            if named_manifest or (isinstance(document, dict) and "files" in document):
+                files = document.get("files") if isinstance(document, dict) else None
+                assert isinstance(files, dict) and files, (
+                    f"{path}: files must be a nonempty mapping"
                 )
                 manifests[path] = document
     assert manifests, "No raw-artifact manifests found under db/data"
@@ -130,14 +149,14 @@ def test_db_data_manifest_integrity():
             )
             storage = entry.get("storage", {})
             assert isinstance(storage, dict), f"{label}: storage must be a mapping"
-            in_git = artifact in tracked_paths
+            in_git = artifact in tracked_modes
             expected_in_git = storage.get("local") is not False
             assert in_git == expected_in_git, (
                 f"{label}: (b) {artifact} tracked={in_git}, expected {expected_in_git}"
             )
             if in_git:
                 if artifact not in measurements:
-                    local_path = REPOSITORY_ROOT / artifact
+                    local_path = _regular_file(artifact, tracked_modes[artifact])
                     with local_path.open("rb") as stream:
                         digest = hashlib.file_digest(stream, "sha256").hexdigest()
                     measurements[artifact] = (digest, local_path.stat().st_size)
@@ -178,7 +197,7 @@ def test_db_data_manifest_integrity():
     )
     unreferenced = sorted(
         path
-        for path in tracked_paths - manifests.keys() - NON_DATA_SIBLINGS
+        for path in tracked_modes.keys() - manifests.keys() - NON_DATA_SIBLINGS
         if path.parent in references and path not in references[path.parent]
     )
     assert not unreferenced, "(f) Unreferenced data files:\n" + "\n".join(
