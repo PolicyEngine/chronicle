@@ -575,41 +575,46 @@ def build_usda_snap_monthly_package(
 def _snap_require_mapped_blocks(
     workbook: Any, regional_sets: dict[str, dict[str, Any]]
 ) -> None:
-    """Fail closed on a published block that has no geography row.
+    """Fail closed on a number that no mapped block covers.
 
-    The geography rows come from the FY2024 annual package, which has none for
-    Puerto Rico, American Samoa or the Northern Mariana Islands: their blocks
-    print '--' in every month. A block on a regional sheet (a name in column A
-    with "Total" 13 rows below) that is neither a mapped geography nor the
-    sheet's own regional-office total, and that has a number in a month row of
-    columns B to D, would otherwise be skipped silently.
+    On each regional sheet, a number in columns B to D (households, persons,
+    cost) may sit only in a mapped block: a geography block at the FY2024
+    annual package's row numbers, or the sheet's one regional-office block, the
+    block headed by the sheet's name. Within a block, that is the twelve month
+    rows and the row after them if column A there reads "Total". Any other
+    number raises: a territory that starts to publish, a block that moved or a
+    changed layout would otherwise be skipped silently.
     """
     for region in _SNAP_REGION_SHEETS:
         template = regional_sets[region]
         sheet_name = template["sheet_name"]
-        known = {row["geography_name"] for row in template["rows"]} | {sheet_name}
         rows = [
             (tuple(row) + (None,) * 4)[:4]
             for row in workbook[sheet_name].iter_rows(
-                min_col=1, max_col=4, values_only=True
+                min_row=1, min_col=1, max_col=4, values_only=True
             )
         ]
-        for index, row in enumerate(rows):
-            name = row[0]
-            if (
-                not isinstance(name, str)
-                or name in known
-                or index + 13 >= len(rows)
-                or rows[index + 13][0] != "Total"
-            ):
+        offices = [number for number, row in enumerate(rows, 1) if row[0] == sheet_name]
+        if len(offices) != 1:
+            raise ValueError(
+                f"SNAP sheet {sheet_name} has {len(offices)} regional-office "
+                f"blocks headed {sheet_name!r}; expected one"
+            )
+        total_rows = [offices[0] + 13]
+        total_rows += [int(row["row_number"]) for row in template["rows"]]
+        covered: set[int] = set()
+        for total in total_rows:
+            covered.update(range(total - 12, total))
+            if total <= len(rows) and rows[total - 1][0] == "Total":
+                covered.add(total)
+        for number, (label, *values) in enumerate(rows, 1):
+            if number in covered or not any(_snap_numeric(v) for v in values):
                 continue
-            for month_row in rows[index + 1 : index + 13]:
-                if any(_snap_numeric(value) for value in month_row[1:4]):
-                    raise ValueError(
-                        f"SNAP sheet {sheet_name} block {name!r} has numeric "
-                        "month cells but no geography row in the FY2024 "
-                        "template; map the block before generating"
-                    )
+            raise ValueError(
+                f"SNAP sheet {sheet_name} row {number} ({label!r}) has a number "
+                "in columns B to D outside every mapped geography block and the "
+                "regional-office block; map the block before generating"
+            )
 
 
 def _snap_monthly_measure(measure: tuple[Any, ...]) -> dict[str, Any]:
@@ -723,24 +728,28 @@ def _snap_monthly_regional_record_set(
 
     Each geography block's heading row sits 13 rows above its "Total" row,
     whose position the FY2024 annual package records; the block's months
-    follow the heading.
+    follow the heading. Every block's heading and month label is checked,
+    including a month that prints '--' and gives no row.
     """
     rows = []
     period: str | None = None
     value_column = _column_number(measure[3])
     for template_row in template["rows"]:
         heading_row = int(template_row["row_number"]) - 13
+        geography_name = template_row["geography_name"]
+        if worksheet.cell(row=heading_row, column=1).value != geography_name:
+            raise ValueError(
+                f"Unexpected geography heading for {geography_name} "
+                f"on {worksheet.title} row {heading_row}"
+            )
         month_row = heading_row + month_offset
         month_label = worksheet.cell(row=month_row, column=1).value
         row_period = _snap_month_period(month_label)
-        if not _snap_numeric(worksheet.cell(row=month_row, column=value_column).value):
-            continue
         if period is not None and period != row_period:
             raise ValueError(f"Inconsistent SNAP month labels on {worksheet.title}")
         period = row_period
-        geography_name = template_row["geography_name"]
-        if worksheet.cell(row=heading_row, column=1).value != geography_name:
-            raise ValueError(f"Unexpected geography heading for {geography_name}")
+        if not _snap_numeric(worksheet.cell(row=month_row, column=value_column).value):
+            continue
         rows.append(
             {
                 "value_id": template_row["value_id"],

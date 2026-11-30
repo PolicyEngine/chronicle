@@ -10,7 +10,7 @@ dimension `usda_snap.summary_scope`). It goes from 636 facts to 1,944. The
 layout is the same, but USDA revised every month from October 2024 to March
 2025: 55 of the 636 earlier facts change value, in 9 geographies. All 636
 earlier facts keep their source record ids and semantic fact keys. All 636 get
-new source release and aggregate fact keys, which change with the file,
-including the 581 whose values did not change.
+new source release, aggregate and legacy fact keys, which change with the
+file, including the 581 whose values did not change.
 The 53 geographies of each month add up exactly to the US Summary row in each
 of the three columns.

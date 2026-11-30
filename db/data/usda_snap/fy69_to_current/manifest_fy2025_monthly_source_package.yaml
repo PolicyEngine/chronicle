@@ -12,7 +12,9 @@ notes: >-
   Islands and in the US Summary sheet. The US Summary row covers the 50
   states, DC, Guam and the Virgin Islands. Puerto Rico, American Samoa and the
   Northern Mariana Islands print '--' in every month, and their blocks emit no
-  facts; the generator raises if any of those blocks ever carries a number.
+  facts. The generator raises if a row on a regional sheet has a number in the
+  households, persons or cost column outside the month rows and "Total" row of
+  a mapped geography or of the regional-office block.
   Until this edition the package read FY25.xlsx of
   snap-zip-fy69tocurrent-6.zip (sha256
   3eee091653335a00a80c6fe76b84904b309dddba0c8b63a256b7e079e4101abe), which

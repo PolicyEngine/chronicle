@@ -12,8 +12,10 @@ notes: >-
   The US Summary row covers the 50 states, DC, Guam and the Virgin Islands.
   September 2026 prints '--' in every block and emits no facts. Puerto Rico,
   American Samoa and the Northern Mariana Islands print '--' in every month,
-  and their blocks emit no facts; the generator raises if any of those blocks
-  ever carries a number. The blocks' "Total" rows, which for this partial year cover the
+  and their blocks emit no facts. The generator raises if a row on a regional
+  sheet has a number in the households, persons or cost column outside the
+  month rows and "Total" row of a mapped geography or of the regional-office
+  block. The blocks' "Total" rows, which for this partial year cover the
   published months only, are not read. The zip bytes are the bytes that
   manifest.yaml registers; they were fetched with chronicle fetch-artifact on
   2026-11-26 from www.fna.usda.gov, to which www.fns.usda.gov answers with a

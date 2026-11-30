@@ -488,6 +488,43 @@ def test_fy2025_revision_from_the_6_zip(built):
     }
 
 
+def _root_with_fy2025(tmp_path, book) -> Path:
+    """A root that holds the committed FY2025 manifest and FY2024 annual
+    package, and a zip whose FY25.xlsx is the given workbook."""
+    data_dir = tmp_path / "db" / "data" / "usda_snap" / "fy69_to_current"
+    template_dir = tmp_path / "packages" / "usda_snap" / "fy69_to_current"
+    data_dir.mkdir(parents=True)
+    template_dir.mkdir(parents=True)
+    shutil.copy(DATA_DIR / "manifest_fy2025_monthly_source_package.yaml", data_dir)
+    shutil.copy(
+        PACKAGES_ROOT / "usda_snap" / "fy69_to_current" / "source_package.yaml",
+        template_dir,
+    )
+    content = io.BytesIO()
+    book.save(content)
+    with zipfile.ZipFile(data_dir / ZIP.name, "w") as archive:
+        archive.writestr("FY25.xlsx", content.getvalue())
+    return tmp_path
+
+
+def _maro_heading(book, name: str) -> int:
+    sheet_name, heading_row = _blocks(book)[name]
+    assert sheet_name == "MARO"
+    return heading_row
+
+
+def _move_block(sheet, source: int, target: int, *, swap: bool) -> None:
+    """Copy or swap a block's 14 rows, from its heading to its "Total" row."""
+    for offset in range(14):
+        for column in range(1, sheet.max_column + 1):
+            here = sheet.cell(source + offset, column)
+            there = sheet.cell(target + offset, column)
+            if swap:
+                here.value, there.value = there.value, here.value
+            else:
+                there.value = here.value
+
+
 @pytest.mark.parametrize(
     ("block", "column"),
     (
@@ -503,30 +540,111 @@ def test_generator_refuses_a_published_block_without_a_geography_row(
     for the three territories that print '--'. If a later workbook prints a
     number in one of their blocks, the generator raises rather than skip it.
     The copy here differs from FY25.xlsx in one month cell of that block."""
-    data_dir = tmp_path / "db" / "data" / "usda_snap" / "fy69_to_current"
-    template_dir = tmp_path / "packages" / "usda_snap" / "fy69_to_current"
-    data_dir.mkdir(parents=True)
-    template_dir.mkdir(parents=True)
-    shutil.copy(DATA_DIR / "manifest_fy2025_monthly_source_package.yaml", data_dir)
-    shutil.copy(
-        PACKAGES_ROOT / "usda_snap" / "fy69_to_current" / "source_package.yaml",
-        template_dir,
-    )
     book = _book("FY25.xlsx")
     sheet_name, heading_row = _blocks(book)[block]
     address = f"{column}{heading_row + 1}"
     assert book[sheet_name][address].value == "--"
     book[sheet_name][address] = 1
-    content = io.BytesIO()
-    book.save(content)
-    with zipfile.ZipFile(data_dir / ZIP.name, "w") as archive:
-        archive.writestr("FY25.xlsx", content.getvalue())
 
     with pytest.raises(
         ValueError,
-        match=re.escape(f"SNAP sheet {sheet_name} block {block!r} has numeric"),
+        match=re.escape(f"SNAP sheet {sheet_name} row {heading_row + 1} "),
     ):
-        build_usda_snap_monthly_package(tmp_path)
+        build_usda_snap_monthly_package(_root_with_fy2025(tmp_path, book))
+
+
+@pytest.mark.parametrize(
+    ("edits", "message"),
+    (
+        ({("A", 13): "Totals"}, "SNAP sheet MARO row {month_row} "),
+        ({("A", 0): "MARO"}, "SNAP sheet MARO has 2 regional-office blocks"),
+        ({("A", 0): "Delaware"}, "SNAP sheet MARO row {month_row} "),
+        (
+            {("A", 0): None, ("B", 0): "Puerto Rico"},
+            "SNAP sheet MARO row {month_row} ",
+        ),
+    ),
+    ids=(
+        "total-renamed",
+        "heading-is-the-sheet-name",
+        "heading-is-a-mapped-state",
+        "heading-out-of-column-a",
+    ),
+)
+def test_generator_refuses_a_number_in_a_changed_block(tmp_path, edits, message):
+    """Puerto Rico's block on MARO gets a number in its first month, as above,
+    and one layout change, keyed by column and by offset from the heading row.
+    A check that looked for an unmapped heading with "Total" 13 rows below let
+    each of these through and dropped the number. The number is still outside
+    every mapped block, or the sheet now has two regional-office headings, and
+    the generator raises."""
+    book = _book("FY25.xlsx")
+    heading_row = _maro_heading(book, "Puerto Rico")
+    sheet = book["MARO"]
+    assert sheet[f"A{heading_row + 13}"].value == "Total"
+    sheet[f"B{heading_row + 1}"] = 1
+    for (column, offset), value in edits.items():
+        sheet[f"{column}{heading_row + offset}"] = value
+
+    with pytest.raises(
+        ValueError, match=re.escape(message.format(month_row=heading_row + 1))
+    ):
+        build_usda_snap_monthly_package(_root_with_fy2025(tmp_path, book))
+
+
+@pytest.mark.parametrize("label", ("Totals", "Oct 2025"))
+def test_generator_refuses_a_total_row_without_its_label(tmp_path, label):
+    """Virginia's "Total" row on MARO, which has numbers, gets another label.
+    A block's last row is covered only while column A reads "Total", so the
+    generator raises."""
+    book = _book("FY25.xlsx")
+    total_row = _maro_heading(book, "Virginia") + 13
+    sheet = book["MARO"]
+    assert sheet[f"A{total_row}"].value == "Total"
+    assert _is_number(sheet[f"B{total_row}"].value)
+    sheet[f"A{total_row}"] = label
+
+    with pytest.raises(
+        ValueError, match=re.escape(f"SNAP sheet MARO row {total_row} ({label!r})")
+    ):
+        build_usda_snap_monthly_package(_root_with_fy2025(tmp_path, book))
+
+
+def test_generator_refuses_swapped_blocks(tmp_path):
+    """Puerto Rico's and Virginia's blocks on MARO swap places. Virginia's
+    numbers then sit in Puerto Rico's rows, which no mapped block covers, and
+    the generator raises."""
+    book = _book("FY25.xlsx")
+    puerto_rico = _maro_heading(book, "Puerto Rico")
+    virginia = _maro_heading(book, "Virginia")
+    _move_block(book["MARO"], puerto_rico, virginia, swap=True)
+
+    with pytest.raises(
+        ValueError,
+        match=re.escape(
+            f"SNAP sheet MARO row {puerto_rico + 1} ('Oct 2024') has a number"
+        ),
+    ):
+        build_usda_snap_monthly_package(_root_with_fy2025(tmp_path, book))
+
+
+def test_generator_checks_every_block_heading(tmp_path):
+    """Puerto Rico's block, '--' in every month, is copied over Virginia's. No
+    number is left outside a mapped block, and Virginia's slot gives no row in
+    any month, but its heading no longer reads "Virginia" and the generator
+    raises."""
+    book = _book("FY25.xlsx")
+    puerto_rico = _maro_heading(book, "Puerto Rico")
+    virginia = _maro_heading(book, "Virginia")
+    _move_block(book["MARO"], puerto_rico, virginia, swap=False)
+
+    with pytest.raises(
+        ValueError,
+        match=re.escape(
+            f"Unexpected geography heading for Virginia on MARO row {virginia}"
+        ),
+    ):
+        build_usda_snap_monthly_package(_root_with_fy2025(tmp_path, book))
 
 
 def _leaves(node, path=()):
