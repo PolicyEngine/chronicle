@@ -10,13 +10,19 @@ from __future__ import annotations
 import hashlib
 import json
 import sqlite3
+from contextlib import closing
 from dataclasses import asdict, dataclass
 from datetime import datetime, timezone
 from decimal import Decimal
 from pathlib import Path
 from typing import Any
 
-from arch.core import AggregateFact, build_aggregate_constraints, build_fact_key
+from arch.core import (
+    AggregateFact,
+    build_aggregate_constraints,
+    build_fact_key,
+    drop_absent_recorded_pair,
+)
 from arch.sources.cells import (
     SourceCell,
     build_source_cell_key,
@@ -88,7 +94,9 @@ def build_arch_db(
         *(row.artifact.sha256 for row in rows),
     }
 
-    with sqlite3.connect(path) as connection:
+    # sqlite3's context manager only commits or rolls back; closing() also
+    # releases the file, so a caller can delete it as soon as this returns.
+    with closing(sqlite3.connect(path)) as connection, connection:
         connection.execute("PRAGMA foreign_keys = ON")
         _create_schema(connection)
         _insert_build(
@@ -907,6 +915,13 @@ def _insert_aggregate_fact(
     )
 
 
+def _hashed_fact(fact: AggregateFact) -> dict[str, Any]:
+    """The fact's mapping for the build hash, which stays ``asdict`` otherwise."""
+    payload = asdict(fact)
+    drop_absent_recorded_pair(payload["source"])
+    return payload
+
+
 def _build_id(
     facts: list[AggregateFact],
     cells: list[SourceCell],
@@ -920,7 +935,7 @@ def _build_id(
             "fact",
             {
                 "fact_key": build_fact_key(fact),
-                "fact": asdict(fact),
+                "fact": _hashed_fact(fact),
                 "constraints": [
                     asdict(constraint)
                     for constraint in build_aggregate_constraints(fact)
