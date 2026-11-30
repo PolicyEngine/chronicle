@@ -4,8 +4,9 @@
 # Chronicle admits only government-produced records: see the 2026-10-21
 # amendment to docs/adr-chronicle-facts-only.md. tests/test_source_publishers.py
 # fails when a folder is missing here, when an entry names no folder, or when a
-# non-government or edge-case folder appears beyond those added before the rule
-# took effect. It reads these entries only; it does not check each package.
+# new folder is marked non-government or edge case, or when an existing
+# exception's status changes. It checks folder entries. Package provenance is
+# checked in review.
 #
 # status:
 #   government      part of a national, subnational, or supranational government
@@ -33,6 +34,10 @@ folders:
   census:
     publisher: U.S. Census Bureau
     status: government
+  centax:
+    publisher: Centre for the Analysis of Taxation (CenTax)
+    status: non_government
+    notes: Raw-only childcare cliff-edge analysis registered before adoption.
   cms_aca:
     publisher: Centers for Medicare & Medicaid Services
     status: government
@@ -100,6 +105,9 @@ folders:
   hmlr:
     publisher: HM Land Registry
     status: government
+    notes: >-
+      The UK House Price Index also names ONS, Registers of Scotland, and
+      Land & Property Services Northern Ireland as publishers.
   hmrc:
     publisher: HM Revenue & Customs
     status: government
@@ -127,7 +135,7 @@ folders:
   kff:
     publisher: KFF
     status: non_government
-    notes: Nonprofit; the packaged table republishes CMS effectuated enrollment.
+    notes: Nonprofit. Its full-year average enrollment table cites CMS releases.
   lps:
     publisher: Land & Property Services (Department of Finance, Northern Ireland)
     status: government
@@ -203,6 +211,9 @@ folders:
   sfpd:
     publisher: Federal Pensions Service (SFP/SFPD, Belgium)
     status: government
+    notes: >-
+      legal_pension_caseload_2025 is published jointly with Sigedis through
+      PensionStat.be.
   slc:
     publisher: Student Loans Company
     status: edge_case
@@ -250,8 +261,9 @@ folders:
     publisher: USDA Food and Nutrition Service
     status: government
   voa:
-    publisher: Valuation Office Agency (now part of HMRC)
+    publisher: Valuation Office Agency / HMRC Valuation Office
     status: government
+    notes: The agency's functions transferred to HMRC on 1 April 2026.
   welshgov:
     publisher: Welsh Government
     status: government

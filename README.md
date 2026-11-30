@@ -67,11 +67,10 @@ Chronicle takes it from the government publisher. Comparisons of PolicyEngine
 estimates against outside scores live in the separate
 [scorecard](https://github.com/PolicyEngine/policyengine-scorecard).
 [`docs/source-publishers.yaml`](docs/source-publishers.yaml) names the
-publisher of every source folder, and the ADR's 2026-10-21 amendment lists
-the proposed treatment of edge cases (central banks, regulators, public
-bodies, supranational bodies, third-party hosts) and the five folders added
-before the rule took effect (`isc`, `ici`, `kff`, `tpa`, `ucl`), which stay
-until their migration is ruled on.
+publisher of every source folder. The ADR's 2026-10-21 amendment describes
+publisher categories awaiting a ruling and how to attribute government
+records on third-party hosts. Six existing non-government folders (`centax`,
+`ici`, `isc`, `kff`, `tpa`, `ucl`) stay pending a ruling.
 
 | Layer | Owns | Examples |
 |-------|------|----------|

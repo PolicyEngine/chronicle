@@ -18,13 +18,12 @@ folder, but it reads folder entries only, so check each package's publisher
 yourself. Do not add records from trade associations, charities, think
 tanks, universities, firms, or aggregators that republish government data:
 take the series from the government publisher instead. Comparisons against
-outside scores belong in PolicyEngine/policyengine-scorecard, not here. Five
-folders added before the rule took effect fail it (`isc`, `ici`, `kff`,
-`tpa`, `ucl`); they stay until their migration is ruled on. Edge cases
-(central banks, regulators, public bodies, supranational bodies, government
-records on a third-party host) are listed, with proposed treatment, in the
-2026-10-21 amendment to `docs/adr-chronicle-facts-only.md`; a new folder in
-one of those categories waits for the ruling.
+outside scores belong in PolicyEngine/policyengine-scorecard, not here. Six
+existing non-government folders (`centax`, `ici`, `isc`, `kff`, `tpa`, `ucl`)
+stay pending a ruling. New folders for central banks, regulators, public
+bodies, and supranational bodies also wait for a ruling. Attribute records
+served by third-party hosts to the government body that produced them. See
+the 2026-10-21 amendment to `docs/adr-chronicle-facts-only.md`.
 
 Do not put Microcosm work in Chronicle:
 

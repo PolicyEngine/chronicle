@@ -34,10 +34,10 @@ Chronicle must not:
 - add records that a non-government publisher produced (a trade
   association, charity, think tank, university, firm, or an aggregator that
   republishes government data). Every source folder's publisher is named and
-  classified in `docs/source-publishers.yaml`; the five folders added before
-  this rule took effect (`isc`, `ici`, `kff`, `tpa`, `ucl`) stay until their
-  migration is ruled on, and edge cases are listed, with proposed treatment,
-  in the 2026-10-21 amendment to `docs/adr-chronicle-facts-only.md`
+  classified in `docs/source-publishers.yaml`. Six existing non-government
+  folders (`centax`, `ici`, `isc`, `kff`, `tpa`, `ucl`) stay pending a ruling.
+  See the 2026-10-21 amendment to `docs/adr-chronicle-facts-only.md` for the
+  publisher categories awaiting a ruling.
 - reconcile across sources
 - age facts to a build year
 - store PolicyEngine-computed values (aged, uprated, forecast, or reconciled

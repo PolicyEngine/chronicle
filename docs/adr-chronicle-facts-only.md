@@ -91,21 +91,21 @@ records like any other.
   firms, and secondary aggregators are not Chronicle facts, however reliable.
   When an aggregator republishes a government series, Chronicle takes the
   series from the government publisher.
+- For government-funded work, identify the body that produced and published
+  the figures. Apply the same publisher rule.
 - Comparisons of PolicyEngine estimates against outside scores and analyses
   live in the separate scorecard (PolicyEngine/policyengine-scorecard), which
   keeps its own provenance. This amendment removed TPC from the source
   projection examples in this ADR, the README, AGENTS.md, the governance doc,
   and the `AggregateFact` docstring: TPC is not a government publisher, and
   Chronicle never held a TPC package.
-- The rule turns on who produced a record, not where it was fetched. A
-  government record that reached Chronicle through a third-party host keeps
-  the government as its publisher.
+- A government record served by a third-party host keeps the government body
+  as its publisher. Prefer the government-hosted copy when one exists.
 - `docs/source-publishers.yaml` names the publisher of every source folder and
   classifies it. `tests/test_source_publishers.py` fails when a folder is
-  unclassified, or when a non-government or edge-case folder appears beyond
-  those added before the rule took effect. It reads folder entries, not each
-  package, and trusts the status written there, so review still checks the
-  publisher of each new package.
+  unclassified, when a new folder is marked non-government or edge case, or
+  when an existing exception's status changes. It reads folder entries, so
+  review still verifies the registry and the publisher of each new package.
 
 ### Edge cases (proposed treatment, awaiting a ruling)
 
@@ -119,20 +119,27 @@ value is given in parentheses.
 | Regulators (`regulator`) | `ofgem`, `orr`, `gambling_commission` | In | GOV.UK lists Ofgem and ORR as non-ministerial departments, which the rule already admits, and the Gambling Commission as an executive non-departmental public body. They are listed because part of a regulator's statistics restates what the firms it regulates report to it, such as the Gambling Commission's industry statistics, which come from operators' regulatory returns |
 | Public corporations and other public bodies (`public_body`) | `nithc`, `slc` | In, for records of their own statutory functions | NITHC (Translink) is a public corporation set up under the Transport Act (Northern Ireland) 1967 and wholly owned by government; GOV.UK lists SLC as an executive non-departmental public body, parent DfE. One package in `slc` (`student_loan_borrower_forecasts_england_2025`) is DfE's own *Student loan forecasts for England*, a plain government record |
 | Supranational bodies (`supranational`) | `eurostat`, `jrc` | In, as government | Both are directorates-general of the European Commission, the EU's executive, so the rule's "supranational government" already covers them; they are listed because the question was raised. An intergovernmental organisation such as the OECD or IMF is a separate question, and Chronicle holds none |
-| Government records on a third-party host | For example: `dwp/pip_daily_living_foi_2025` (a DWP FOI reply on WhatDoTheyKnow); NRS census tables mirrored by the UK Data Service; `welshgov/brma_boundaries_2012` (University of Edinburgh DataShare); `treasury/an24_01_fiscal_totals` (the NZ Treasury Analytics & Insights GitHub organisation); ONS census tables fetched from Nomis, which Durham University runs for ONS; journal rows fetched through ALFRED (run by the Federal Reserve Bank of St. Louis, itself part of a central bank) or the Internet Archive | In, with the government named as publisher; prefer the government-hosted copy when one exists | The producer decides, not the host |
-| Government-funded work published by others | None today | Out, unless a government body publishes it under its own name | A university or contractor is then the publisher |
+
+Examples of third-party hosting include DWP's `pip_daily_living_foi_2025` on
+WhatDoTheyKnow, NRS census tables mirrored by the UK Data Service, Welsh
+Government `brma_boundaries_2012` on University of Edinburgh DataShare, NZ
+Treasury `an24_01_fiscal_totals` on GitHub, ONS census tables on Nomis (run by
+Durham University for ONS), and journal sources served by ALFRED (run by the
+Federal Reserve Bank of St. Louis) or the Internet Archive. The publisher's
+classification still applies to each of these records.
 
 ### Packages that do not meet the rule
 
-These were added before the amendment took effect (`tpa` and `ucl` while it
-was in review). Each stays until its migration is ruled on, so no consumer
-loses a fact before a replacement exists.
+These folders were registered before adoption of the amendment, including
+`centax`, `tpa`, and `ucl` while it was in review. The existing registrations
+stay pending a ruling. The exception covers those registrations only.
 
-| Folder | Publisher | Government replacement |
+| Folder | Publisher | Related government sources |
 |---|---|---|
+| `centax` (`centax-childcare-cliff-edge-2026`, raw only) | Centre for the Analysis of Taxation, for its own childcare cliff-edge analysis | No equivalent government publication identified |
 | `isc` (`isc-annual-census-2023` to `isc-annual-census-2026`) | Independent Schools Council, the umbrella body for UK independent-school associations | DfE *Schools, pupils and their characteristics*, which counts independent-school pupils in England (all independent schools, not ISC members only) |
 | `ici` (`ici-fact-book-table-30`) | Investment Company Institute, the trade association of US regulated funds | IRS SOI Table 1.4 capital gain distributions, already in Chronicle (a narrower concept: distributions reported on Form 1040) |
-| `kff` (`kff-marketplace-effectuated-enrollment`) | KFF, a nonprofit; this table republishes CMS data | CMS effectuated enrollment reports; Chronicle already holds the 2022 edition (`cms_aca/effectuated_enrollment_2022`) |
+| `kff` (`kff-marketplace-effectuated-enrollment`) | KFF, a nonprofit; its full-year average table cites CMS releases | CMS effectuated enrollment reports, including `cms_aca/effectuated_enrollment_2022` and `cms_aca/annual_effectuated_enrollment_2025` |
 | `tpa` (`tpa-lvt-model-2026`, raw only) | Tax Policy Associates, a UK tax think tank; the configuration and output cells of its land value tax model | The government series the model reads: HM Land Registry Price Paid Data and the UK HPI (both in `hmlr`), the VOA council tax stock of properties, and Band D council tax by billing authority. Comparisons against the model's results belong in the scorecard |
 | `ucl` (`ucl-house-price-per-square-metre-856542`, raw only) | University College London, deposited in UK Data Service ReShare; it joins HM Land Registry Price Paid Data to EPC floor areas | HM Land Registry Price Paid Data (in `hmlr`) and the EPC register's floor areas |
 
