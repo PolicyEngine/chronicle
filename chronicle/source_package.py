@@ -1433,8 +1433,8 @@ EXCEL_COLUMN_RE = re.compile(r"^[A-Z]+$")
 # Both parse the whole JSON-stat cube. "json_stat_2_selected_rows" then exports only
 # the rows behind selected source cells, so a package that leaves series out keeps
 # their values out of source rows and the ledger too. It is a parser name of its own
-# so that a loader without the filter refuses the package instead of exporting
-# every row.
+# so that a loader without the filter exports no source row and fails at the first
+# source cell or fact, instead of exporting every row.
 JSON_STAT_2_PARSERS = frozenset({"json_stat_2_full_rows", "json_stat_2_selected_rows"})
 
 

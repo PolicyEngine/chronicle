@@ -68,27 +68,27 @@ PACKAGES = {
         # 3 facts (2022-2024) for each series in KEPT.
         for code, periodic, facts in (
             ("ffa", "CASH_P_FAM_ALL", 21),
-            ("fol", "CASH_P_OLD_PEN", 15),
-            ("fsu", "CASH_P_SRV_PEN", 15),
+            ("fol", "CASH_P_OLD_PEN", 9),
+            ("fsu", "CASH_P_SRV_PEN", 9),
             ("fdi", "CASH_P_DIS_PEN", 15),
             ("fun", "CASH_P_UNE_FULL", 21),
             ("fex", "CASH_P_INC", 18),
         )
     },
 }
-# The 35 ESSPROS series the builder's rule keeps, of 72 (6 functions x 6 countries x
+# The 31 ESSPROS series the builder's rule keeps, of 72 (6 functions x 6 countries x
 # CASH and the periodic code). "C" is CASH, "P" the function's periodic code.
 KEPT = {
     ("ffa", "BE"): "P", ("ffa", "IE"): "CP", ("ffa", "LT"): "CP", ("ffa", "NL"): "CP",
-    ("fol", "BE"): "CP", ("fol", "FR"): "P", ("fol", "LT"): "CP",
-    ("fsu", "BE"): "CP", ("fsu", "FR"): "CP", ("fsu", "LT"): "P",
+    ("fol", "FR"): "P", ("fol", "LT"): "CP",
+    ("fsu", "FR"): "CP", ("fsu", "LT"): "P",
     ("fdi", "BE"): "P", ("fdi", "FR"): "P", ("fdi", "IE"): "CP", ("fdi", "LT"): "P",
     ("fun", "BE"): "CP", ("fun", "ES"): "P", ("fun", "FR"): "P", ("fun", "IE"): "CP",
     ("fun", "LT"): "P",
     ("fex", "BE"): "P", ("fex", "FR"): "P", ("fex", "IE"): "CP", ("fex", "LT"): "CP",
 }
-KEPT_SERIES = 35
-LEFT_OUT_SERIES = 37
+KEPT_SERIES = 31
+LEFT_OUT_SERIES = 41
 ESSPROS = sorted(alias for alias in PACKAGES if alias.startswith("eurostat-spr-exp-"))
 
 
@@ -122,8 +122,13 @@ def test_package_validates_and_joins_the_be_suite(alias):
     assert alias in SOURCE_PACKAGE_ALIASES
     assert report.valid, report.to_dict()
     assert report.counts["row_count"] == fact_count
-    # Every package reports for Belgium, so it is a member of the BE suite.
-    assert alias in BE_BUNDLE_SOURCES
+    # A package that reports for Belgium is a member of the BE suite. The old-age and
+    # survivors' packages keep no Belgian series, so they are not.
+    reports_for_belgium = any(fact.geography.id == "BE" for fact in _outputs(alias)[2])
+    assert reports_for_belgium is (
+        alias not in {"eurostat-spr-exp-fol", "eurostat-spr-exp-fsu"}
+    )
+    assert (alias in BE_BUNDLE_SOURCES) is reports_for_belgium
 
 
 @pytest.mark.parametrize("alias", sorted(PACKAGES))
@@ -495,7 +500,7 @@ def test_no_left_out_series_reaches_rows_cells_facts_or_the_ledger(tmp_path):
             )}
         assert ledger_rows == value_rows == {build_source_row_key(row) for row in rows}
         assert not ledger_rows & left_out_keys, alias
-    # 37 series x 3 years: 111 left-out cells, none of them exported.
+    # 41 series x 3 years: 123 left-out cells, none of them exported.
     assert total == LEFT_OUT_SERIES * 3
 
 
@@ -650,6 +655,8 @@ SHARES = {
     ("LEFT_OUT", "fsu", ("CASH",), "ES"): (
         "0.093 0.055 0.055 0.34 0.34 0.35 0.003 0.003 0.002"
     ),
+    ("LEFT_OUT", "fol", ("CASH", "CASH_P_OLD_PEN"), "BE"): "2.84 3.03 2.71 3.23 3.44 3.11",
+    ("LEFT_OUT", "fsu", ("CASH", "CASH_P_SRV_PEN"), "BE"): "0.86 1.23 0.87 0.91 1.32 0.92",
     ("LEFT_OUT", "fdi", ("CASH",), "BE"): "0.0017 0.0014 0.0011",
     ("LEFT_OUT", "fdi", ("CASH",), "ES"): "0.13 0.08 0.08 1.34 1.33 1.44 2.40 2.77 2.91",
     ("LEFT_OUT", "fun", ("CASH",), "ES"): "0.22 0.18 0.15 21.7 21.7 23.4 0.003",
@@ -689,16 +696,6 @@ SHARES = {
     ("KEPT_EVIDENCE", "fol", "FR"): "0.56 0.52 0.51 24.552",
     ("KEPT_EVIDENCE", "fdi", "FR"): "0.46 0.45 0.46 24.552",
     ("KEPT_EVIDENCE", "fsu", "LT"): "94.4 96.0 95.5",
-    ("OPEN_POINTS", "fol", ("CASH", "CASH_P_OLD_PEN"), "BE"): (
-        "49.8 50.4 49.5 53.7 54.3 53.7 29.6 28.7 29.4 33.5 32.6 33.6 2.84 3.03 2.71 3.23 "
-        "3.44 3.11 0.004 0.005 10.9 11.0 11.3 0.2 0.49 0.47 0.43 0.56 0.53 0.49 1.10 1.15 "
-        "1.11"
-    ),
-    ("OPEN_POINTS", "fsu", ("CASH", "CASH_P_SRV_PEN"), "BE"): (
-        "62.7 62.6 62.4 62.9 63.1 62.6 20.6 19.8 20.9 21.9 21.2 22.2 0.86 1.23 0.87 0.91 "
-        "1.32 0.92 0.009 3.1 3.9 3.1 1.00 0.98 0.94 1.03 1.00 0.96 0.31 0.27 0.25 0.32 "
-        "0.28 0.26 38.4 28.3"
-    ),
     ("OPEN_POINTS", "fdi", ("CASH_P_DIS_PEN",), "BE"): (
         "69.3 4.2 69.2 4.3 69.5 4.3 21.3 21.7 21.6 0.48 0.44 0.41 38.4 28.3 0.009 0.10 "
         "0.13 0.11"
@@ -791,7 +788,7 @@ RULE_TEXT = (
 # reason that names another ground, document or amount fails here even after a rebuild.
 _BE_81 = {"expend_BE.csv", "9b997432-8eea-420d-b394-f71ec1f3d79f", "56K1279002.pdf",
           "55K3646002.pdf"}
-_BE_87 = {"expend_BE.csv", "9b997432-8eea-420d-b394-f71ec1f3d79f",
+_BE_REPORTS = {"expend_BE.csv", "9b997432-8eea-420d-b394-f71ec1f3d79f",
           "3fdd32ed-9413-4408-8dc6-73e9fa9e22bc", "463b6290-0fc4-4c71-add9-d2d336bcddd0"}
 _ES_REPORTS = {"1928fe73-b721-4969-9d5f-a6409fdb5655", "5cce9991-aba4-466b-b1d9-ccb0fee33e6b",
                "76e0af10-e913-4451-8a90-996ccc7f548d"}
@@ -810,7 +807,9 @@ _NL_WWB = {"expend_NL.csv", "85141NED", "asa-inventory-nl-2021.pdf", "financien-
 REASONS = {
     ("ffa", "C", "BE"): ("1", _BE_81, "(scheme 81) is 2.92%, 2.60% and 2.90%"),
     ("fex", "C", "BE"): ("1", _BE_81, "(scheme 81) are 18.6%, 23.3% and 21.6%"),
-    ("fdi", "C", "BE"): ("2", _BE_87, "are 0.0017%, 0.0014% and 0.0011% of the 2022-2024"),
+    ("fol", "CP", "BE"): ("2", _BE_REPORTS, "are 2.84%, 3.03% and 2.71% of CASH"),
+    ("fsu", "CP", "BE"): ("2", _BE_REPORTS, "are 0.86%, 1.23% and 0.87% of CASH"),
+    ("fdi", "C", "BE"): ("2", _BE_REPORTS, "are 0.0017%, 0.0014% and 0.0011% of the 2022-2024"),
     ("ffa", "C", "ES"): ("12", _ES, "scheme 18 is 2.1%, 1.5% and 1.5%"),
     ("fol", "C", "ES"): ("12", _ES, "scheme 18 is 0.38%, 0.22% and 0.22%"),
     ("fsu", "C", "ES"): ("12", _ES, "scheme 18 is 0.093%, 0.055% and 0.055%"),
@@ -1000,8 +999,6 @@ def test_open_points_sit_on_kept_series():
     builder = _builder()
     assert set(builder.OPEN_POINTS) == {
         ("ffa", ("CASH_P_FAM_ALL",), "BE"),
-        ("fol", ("CASH", "CASH_P_OLD_PEN"), "BE"),
-        ("fsu", ("CASH", "CASH_P_SRV_PEN"), "BE"),
         ("fdi", ("CASH_P_DIS_PEN",), "BE"),
         ("fun", ("CASH", "CASH_P_UNE_FULL"), "BE"),
         ("fex", ("CASH_P_INC",), "BE"),

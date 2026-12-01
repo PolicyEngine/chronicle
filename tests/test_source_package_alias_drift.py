@@ -89,11 +89,12 @@ BE_PUBLISHER_DIRECTORIES = (
     "spf_finances",
     "statbel",
 )
-# Every package now under packages/eurostat/ covers Belgium: fourteen report
-# for the country BE (four of them for Germany and France too, and seven, from
-# chronicle's household benchmark packages, for some or all of Spain, France,
-# Ireland, Lithuania and the Netherlands too) and one reads the euro's US dollar
-# rate.
+# All but two packages under packages/eurostat/ cover Belgium: twelve report for
+# the country BE (four of them for Germany and France too, and five of chronicle's
+# household benchmark packages for some or all of Spain, France, Ireland,
+# Lithuania and the Netherlands too) and one reads the euro's US dollar rate. The
+# household benchmark packages for old age and survivors (spr_exp_fol and
+# spr_exp_fsu) keep no Belgian series.
 BE_EUROSTAT_MEMBERS = (
     "eurostat-ert-bil-eur-a-usd",
     "eurostat-gov-10a-taxag",
@@ -105,8 +106,6 @@ BE_EUROSTAT_MEMBERS = (
     "eurostat-spr-exp-fdi",
     "eurostat-spr-exp-fex",
     "eurostat-spr-exp-ffa",
-    "eurostat-spr-exp-fol",
-    "eurostat-spr-exp-fsu",
     "eurostat-spr-exp-fun",
     "eurostat-spr-exp-func",
     "eurostat-spr-exp-func-2024",
@@ -431,7 +430,7 @@ def test_be_bundle_sources_match_belgian_aliases():
     )
 
     assert BE_BUNDLE_SOURCE_PREFIXES == BE_PUBLISHER_DIRECTORIES
-    assert len(BE_BUNDLE_SOURCES) == 33
+    assert len(BE_BUNDLE_SOURCES) == 31
     assert BE_BUNDLE_SOURCES == expected == be_bundle_sources_from_aliases()
     assert be_eurostat_bundle_sources_from_packages() == BE_EUROSTAT_MEMBERS
     assert_be_bundle_sources_match_aliases()

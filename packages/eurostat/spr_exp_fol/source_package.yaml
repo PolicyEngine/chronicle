@@ -55,6 +55,22 @@
 # selected cells (parser json_stat_2_selected_rows). Percentages are rounded, bounds
 # included. The series left out, with the ground and the share:
 #
+# BE CASH and CASH_P_OLD_PEN: Scheme 49's annuities (item 1131111, supplementary pensions
+# of insurers and institutions for occupational retirement provision) are 2.84%, 3.03% and
+# 2.71% of CASH and 3.23%, 3.44% and 3.11% of CASH_P_OLD_PEN in 2022-2024 in Eurostat's
+# data by scheme (https://ec.europa.eu/eurostat/documents/728032/8982469/expend_BE.csv).
+# The ESSPROS quality report for Belgium, reference year 2024 (section 2, p. 16,
+# https://circabc.europa.eu/rest/download/9b997432-8eea-420d-b394-f71ec1f3d79f; the 2022
+# and 2023 reports carry the same entry,
+# https://circabc.europa.eu/rest/download/3fdd32ed-9413-4408-8dc6-73e9fa9e22bc and
+# https://circabc.europa.eu/rest/download/463b6290-0fc4-4c71-add9-d2d336bcddd0), says for
+# items 1131111 and 1141111 that "The payments of incomes are distributed in proportion to
+# the benefits life and deaths", which divides the scheme's annuities between old age and
+# survivors. Table 1.1 (p. 4) names two sources for scheme 49, FSMA, "Administrative
+# data", and the National Bank of Belgium's supervision of insurers ("Domaine de
+# contrôle"), "Statistical data". No document says which of them gives the life and death
+# benefits or what the proportions are (ground 2).
+#
 # ES CASH: The total includes employers' direct benefits (schemes 17 and 18, one entry in
 # the reports). The ESSPROS quality reports for Spain type their sources "Survey and
 # administrative data": INE's Annual Labour Cost Survey, ministry statistics and the Tax
@@ -203,44 +219,6 @@
 # benefit in it, 23 of which the scheme file marks not active. The review found no
 # document or figure that places an SCH058 or SCH059 amount in the cells.
 #
-# BE CASH and CASH_P_OLD_PEN are kept with an open point: in Eurostat's data by scheme
-# (https://ec.europa.eu/eurostat/documents/728032/8982469/expend_BE.csv), scheme 6 is
-# 49.8%, 50.4% and 49.5% of CASH and 53.7%, 54.3% and 53.7% of CASH_P_OLD_PEN in
-# 2022-2024, scheme 84 29.6%, 28.7% and 29.4% of CASH and 33.5%, 32.6% and 33.6% of
-# CASH_P_OLD_PEN, and scheme 49's annuities 2.84%, 3.03% and 2.71% of CASH and 3.23%,
-# 3.44% and 3.11% of CASH_P_OLD_PEN. The ESSPROS quality report for Belgium, reference
-# year 2024 (section 2, pp. 15-19,
-# https://circabc.europa.eu/rest/download/9b997432-8eea-420d-b394-f71ec1f3d79f; the 2022
-# and 2023 reports carry the same entries for schemes 6, 49 and 84,
-# https://circabc.europa.eu/rest/download/3fdd32ed-9413-4408-8dc6-73e9fa9e22bc and
-# https://circabc.europa.eu/rest/download/463b6290-0fc4-4c71-add9-d2d336bcddd0), states
-# how payments that arrive undivided are divided between old age and survivors: in scheme
-# 6 by the "distribution of the retirement pensions and the survivor pensions", in scheme
-# 84 in the same way as the pensions the Federal Pension Service pays, and for scheme 49's
-# "payments of incomes" (items 1131111 and 1141111), which we read as annuities, in
-# proportion to life and death benefits. Table 1.1 (p. 4) names two sources for scheme 49,
-# FSMA, "Administrative data", and the National Bank of Belgium's supervision of insurers
-# ("Domaine de contrôle"), "Statistical data"; the report does not say which gives the
-# life and death benefits. The amounts divided are unpublished, so the shares are upper
-# bounds. With only partial data for 2023, scheme 82's amount is estimated from the five
-# preceding years without 2020 (p. 18); the scheme's source is VIVAQUA, "Administrative
-# data" (table 1.1, p. 6). That scheme is 0.003-0.004% of CASH and 0.004-0.005% of
-# CASH_P_OLD_PEN. Scheme 49, lump sums included, is 10.9%, 11.0% and 11.3% of CASH. Scheme
-# 83, whose unallocated spending is spread in proportion to its benefits (pp. 18-19), is
-# 0.2% of CASH. Table 1.1 (pp. 3-4) names the paying bodies of schemes 29, 30, 45 and 51
-# and leaves their type blank; they are 0.49%, 0.47% and 0.43% of CASH and 0.56%, 0.53%
-# and 0.49% of CASH_P_OLD_PEN. Table 1.1 (p. 6) names two sources for scheme 85 (Flemish
-# social protection): the agency's annual report, "Administrative data", and Statbel's
-# population figures and labour force survey, "Statistics data". Table 1.2 (p. 14) and
-# section 2 (p. 19) tie the second to receipts only (2121005, 2122005 and 2123005). The
-# documents that name the items keep the series; a strict reading takes the scheme's label
-# and leaves CASH out. Scheme 85 is 1.10%, 1.15% and 1.11% of CASH. The federal ministry's
-# brochure on the 2023 data (p. 8,
-# https://socialsecurity.belgium.be/sites/default/files/content/docs/en/publications/esspros/2026-01-16_essobs_data_2023_-_eng_update_03-02.pdf)
-# says data for a number of schemes "were not provided to us" for 2023, that no estimates
-# were made for them, and that they are a very small part of the total; it names no
-# scheme.
-#
 # FR CASH_P_OLD_PEN is kept with an open point: the pensions that insurers and
 # supplementary-pension bodies pay (line E11-21.1.32 in DREES's open data by regime
 # (Comptes de la protection sociale, dataset 305,
@@ -312,7 +290,7 @@
 # fact's source row keeps the flag.
 schema_version: ledger.source_package.v1
 package_id: eurostat-spr-exp-fol
-label: Eurostat spr_exp_fol Old age function, 2022-2024, Belgium, France, Lithuania
+label: Eurostat spr_exp_fol Old age function, 2022-2024, France, Lithuania
 dimension_labels:
   freq: Time frequency
   geo: Geopolitical entity (reporting)
@@ -341,27 +319,6 @@ artifact:
     spdep: CASH
     spdepm: TOTAL
     unit: MIO_EUR
-    geo: BE
-    time: '2022'
-  - freq: A
-    spscheme: TOTAL
-    spdep: CASH
-    spdepm: TOTAL
-    unit: MIO_EUR
-    geo: BE
-    time: '2023'
-  - freq: A
-    spscheme: TOTAL
-    spdep: CASH
-    spdepm: TOTAL
-    unit: MIO_EUR
-    geo: BE
-    time: '2024'
-  - freq: A
-    spscheme: TOTAL
-    spdep: CASH
-    spdepm: TOTAL
-    unit: MIO_EUR
     geo: LT
     time: '2022'
   - freq: A
@@ -377,27 +334,6 @@ artifact:
     spdepm: TOTAL
     unit: MIO_EUR
     geo: LT
-    time: '2024'
-  - freq: A
-    spscheme: TOTAL
-    spdep: CASH_P_OLD_PEN
-    spdepm: TOTAL
-    unit: MIO_EUR
-    geo: BE
-    time: '2022'
-  - freq: A
-    spscheme: TOTAL
-    spdep: CASH_P_OLD_PEN
-    spdepm: TOTAL
-    unit: MIO_EUR
-    geo: BE
-    time: '2023'
-  - freq: A
-    spscheme: TOTAL
-    spdep: CASH_P_OLD_PEN
-    spdepm: TOTAL
-    unit: MIO_EUR
-    geo: BE
     time: '2024'
   - freq: A
     spscheme: TOTAL
@@ -442,138 +378,6 @@ artifact:
     geo: LT
     time: '2024'
 record_sets:
-- record_set_id: eurostat.spr_exp_fol.cy2022.cash_benefit_expenditure.be
-  provenance_class: administrative
-  record_set_spec_id: eurostat.spr_exp_fol.cash_benefit_expenditure.country.v1
-  source_record_id_prefix: eurostat.spr_exp_fol.cy2022.cash_benefit_expenditure.be
-  sheet_name: spr_exp_fol
-  period_type: calendar_year
-  period: 2022
-  geography_id: BE
-  geography_level: country
-  geography_name: Belgium
-  geography_vintage: current
-  entity: social_protection_scheme
-  entity_role: social_protection_provider
-  domain: social_protection_expenditure
-  groupby_dimension: spdep
-  shared_filters:
-    freq: A
-    spscheme: TOTAL
-    spdepm: TOTAL
-    unit: MIO_EUR
-    geo: BE
-    time: '2022'
-  shared_constraints:
-  - variable: freq
-    operator: ==
-    value: A
-    label: Eurostat frequency
-  - variable: spscheme
-    operator: ==
-    value: TOTAL
-    label: ESSPROS scheme
-  - variable: spdepm
-    operator: ==
-    value: TOTAL
-    label: ESSPROS means-testing
-  - variable: unit
-    operator: ==
-    value: MIO_EUR
-    label: Eurostat source unit
-  - variable: geo
-    operator: ==
-    value: BE
-    label: Eurostat geography
-  - variable: time
-    operator: ==
-    value: '2022'
-    label: Eurostat time
-  rows:
-  - value_id: cash_be
-    label: Belgium cash benefits
-    ordinal: 0
-    row_number: 2
-    expected_row_header_column: C
-    expected_row_header: CASH
-    guard_cells:
-    - column: A
-      expected_value: A
-      label: Eurostat freq dimension
-    - column: B
-      expected_value: TOTAL
-      label: Eurostat spscheme dimension
-    - column: D
-      expected_value: TOTAL
-      label: Eurostat spdepm dimension
-    - column: E
-      expected_value: MIO_EUR
-      label: Eurostat unit dimension
-    - column: F
-      expected_value: BE
-      label: Eurostat geo dimension
-    - column: G
-      expected_value: '2022'
-      label: Eurostat time dimension
-    filters:
-      spdep: CASH
-    constraints:
-    - variable: spdep
-      operator: ==
-      value: CASH
-      label: ESSPROS expenditure type
-  - value_id: cash_p_old_pen_be
-    label: Belgium periodic cash benefits - old age pension
-    ordinal: 1
-    row_number: 8
-    expected_row_header_column: C
-    expected_row_header: CASH_P_OLD_PEN
-    guard_cells:
-    - column: A
-      expected_value: A
-      label: Eurostat freq dimension
-    - column: B
-      expected_value: TOTAL
-      label: Eurostat spscheme dimension
-    - column: D
-      expected_value: TOTAL
-      label: Eurostat spdepm dimension
-    - column: E
-      expected_value: MIO_EUR
-      label: Eurostat unit dimension
-    - column: F
-      expected_value: BE
-      label: Eurostat geo dimension
-    - column: G
-      expected_value: '2022'
-      label: Eurostat time dimension
-    filters:
-      spdep: CASH_P_OLD_PEN
-    constraints:
-    - variable: spdep
-      operator: ==
-      value: CASH_P_OLD_PEN
-      label: ESSPROS expenditure type
-  measures:
-  - measure_id: expenditure
-    label: Social protection cash benefit expenditure
-    ordinal: 0
-    column: H
-    source_column_id: value
-    expected_column_header_row: 1
-    expected_column_header: value
-    concept: eurostat.spr_exp_fol.benefit_expenditure
-    source_concept: eurostat.spr_exp_fol.value
-    concept_relation: source_label
-    concept_authority: eurostat
-    concept_evidence_url: https://ec.europa.eu/eurostat/databrowser/view/spr_exp_fol/default/table?lang=en
-    concept_evidence_notes: spr_exp_fol publishes ESSPROS benefits of one social protection function by
-      type (spdep), for all schemes (spscheme TOTAL) and both means-tested and non-means-tested benefits
-      (spdepm TOTAL). ESSPROS counts benefits paid by public and private social protection schemes.
-    unit: eur
-    aggregation: sum
-    value_scale: 1000000
-    expected_cell_type: number
 - record_set_id: eurostat.spr_exp_fol.cy2022.cash_benefit_expenditure.fr
   provenance_class: administrative
   record_set_spec_id: eurostat.spr_exp_fol.cash_benefit_expenditure.country.v1
@@ -625,7 +429,7 @@ record_sets:
   - value_id: cash_p_old_pen_fr
     label: France periodic cash benefits - old age pension
     ordinal: 0
-    row_number: 11
+    row_number: 5
     expected_row_header_column: C
     expected_row_header: CASH_P_OLD_PEN
     guard_cells:
@@ -725,7 +529,7 @@ record_sets:
   - value_id: cash_lt
     label: Lithuania cash benefits
     ordinal: 0
-    row_number: 5
+    row_number: 2
     expected_row_header_column: C
     expected_row_header: CASH
     guard_cells:
@@ -757,7 +561,7 @@ record_sets:
   - value_id: cash_p_old_pen_lt
     label: Lithuania periodic cash benefits - old age pension
     ordinal: 1
-    row_number: 14
+    row_number: 8
     expected_row_header_column: C
     expected_row_header: CASH_P_OLD_PEN
     guard_cells:
@@ -778,138 +582,6 @@ record_sets:
       label: Eurostat geo dimension
     - column: G
       expected_value: '2022'
-      label: Eurostat time dimension
-    filters:
-      spdep: CASH_P_OLD_PEN
-    constraints:
-    - variable: spdep
-      operator: ==
-      value: CASH_P_OLD_PEN
-      label: ESSPROS expenditure type
-  measures:
-  - measure_id: expenditure
-    label: Social protection cash benefit expenditure
-    ordinal: 0
-    column: H
-    source_column_id: value
-    expected_column_header_row: 1
-    expected_column_header: value
-    concept: eurostat.spr_exp_fol.benefit_expenditure
-    source_concept: eurostat.spr_exp_fol.value
-    concept_relation: source_label
-    concept_authority: eurostat
-    concept_evidence_url: https://ec.europa.eu/eurostat/databrowser/view/spr_exp_fol/default/table?lang=en
-    concept_evidence_notes: spr_exp_fol publishes ESSPROS benefits of one social protection function by
-      type (spdep), for all schemes (spscheme TOTAL) and both means-tested and non-means-tested benefits
-      (spdepm TOTAL). ESSPROS counts benefits paid by public and private social protection schemes.
-    unit: eur
-    aggregation: sum
-    value_scale: 1000000
-    expected_cell_type: number
-- record_set_id: eurostat.spr_exp_fol.cy2023.cash_benefit_expenditure.be
-  provenance_class: administrative
-  record_set_spec_id: eurostat.spr_exp_fol.cash_benefit_expenditure.country.v1
-  source_record_id_prefix: eurostat.spr_exp_fol.cy2023.cash_benefit_expenditure.be
-  sheet_name: spr_exp_fol
-  period_type: calendar_year
-  period: 2023
-  geography_id: BE
-  geography_level: country
-  geography_name: Belgium
-  geography_vintage: current
-  entity: social_protection_scheme
-  entity_role: social_protection_provider
-  domain: social_protection_expenditure
-  groupby_dimension: spdep
-  shared_filters:
-    freq: A
-    spscheme: TOTAL
-    spdepm: TOTAL
-    unit: MIO_EUR
-    geo: BE
-    time: '2023'
-  shared_constraints:
-  - variable: freq
-    operator: ==
-    value: A
-    label: Eurostat frequency
-  - variable: spscheme
-    operator: ==
-    value: TOTAL
-    label: ESSPROS scheme
-  - variable: spdepm
-    operator: ==
-    value: TOTAL
-    label: ESSPROS means-testing
-  - variable: unit
-    operator: ==
-    value: MIO_EUR
-    label: Eurostat source unit
-  - variable: geo
-    operator: ==
-    value: BE
-    label: Eurostat geography
-  - variable: time
-    operator: ==
-    value: '2023'
-    label: Eurostat time
-  rows:
-  - value_id: cash_be
-    label: Belgium cash benefits
-    ordinal: 0
-    row_number: 3
-    expected_row_header_column: C
-    expected_row_header: CASH
-    guard_cells:
-    - column: A
-      expected_value: A
-      label: Eurostat freq dimension
-    - column: B
-      expected_value: TOTAL
-      label: Eurostat spscheme dimension
-    - column: D
-      expected_value: TOTAL
-      label: Eurostat spdepm dimension
-    - column: E
-      expected_value: MIO_EUR
-      label: Eurostat unit dimension
-    - column: F
-      expected_value: BE
-      label: Eurostat geo dimension
-    - column: G
-      expected_value: '2023'
-      label: Eurostat time dimension
-    filters:
-      spdep: CASH
-    constraints:
-    - variable: spdep
-      operator: ==
-      value: CASH
-      label: ESSPROS expenditure type
-  - value_id: cash_p_old_pen_be
-    label: Belgium periodic cash benefits - old age pension
-    ordinal: 1
-    row_number: 9
-    expected_row_header_column: C
-    expected_row_header: CASH_P_OLD_PEN
-    guard_cells:
-    - column: A
-      expected_value: A
-      label: Eurostat freq dimension
-    - column: B
-      expected_value: TOTAL
-      label: Eurostat spscheme dimension
-    - column: D
-      expected_value: TOTAL
-      label: Eurostat spdepm dimension
-    - column: E
-      expected_value: MIO_EUR
-      label: Eurostat unit dimension
-    - column: F
-      expected_value: BE
-      label: Eurostat geo dimension
-    - column: G
-      expected_value: '2023'
       label: Eurostat time dimension
     filters:
       spdep: CASH_P_OLD_PEN
@@ -989,7 +661,7 @@ record_sets:
   - value_id: cash_p_old_pen_fr
     label: France periodic cash benefits - old age pension
     ordinal: 0
-    row_number: 12
+    row_number: 6
     expected_row_header_column: C
     expected_row_header: CASH_P_OLD_PEN
     guard_cells:
@@ -1089,7 +761,7 @@ record_sets:
   - value_id: cash_lt
     label: Lithuania cash benefits
     ordinal: 0
-    row_number: 6
+    row_number: 3
     expected_row_header_column: C
     expected_row_header: CASH
     guard_cells:
@@ -1121,7 +793,7 @@ record_sets:
   - value_id: cash_p_old_pen_lt
     label: Lithuania periodic cash benefits - old age pension
     ordinal: 1
-    row_number: 15
+    row_number: 9
     expected_row_header_column: C
     expected_row_header: CASH_P_OLD_PEN
     guard_cells:
@@ -1142,138 +814,6 @@ record_sets:
       label: Eurostat geo dimension
     - column: G
       expected_value: '2023'
-      label: Eurostat time dimension
-    filters:
-      spdep: CASH_P_OLD_PEN
-    constraints:
-    - variable: spdep
-      operator: ==
-      value: CASH_P_OLD_PEN
-      label: ESSPROS expenditure type
-  measures:
-  - measure_id: expenditure
-    label: Social protection cash benefit expenditure
-    ordinal: 0
-    column: H
-    source_column_id: value
-    expected_column_header_row: 1
-    expected_column_header: value
-    concept: eurostat.spr_exp_fol.benefit_expenditure
-    source_concept: eurostat.spr_exp_fol.value
-    concept_relation: source_label
-    concept_authority: eurostat
-    concept_evidence_url: https://ec.europa.eu/eurostat/databrowser/view/spr_exp_fol/default/table?lang=en
-    concept_evidence_notes: spr_exp_fol publishes ESSPROS benefits of one social protection function by
-      type (spdep), for all schemes (spscheme TOTAL) and both means-tested and non-means-tested benefits
-      (spdepm TOTAL). ESSPROS counts benefits paid by public and private social protection schemes.
-    unit: eur
-    aggregation: sum
-    value_scale: 1000000
-    expected_cell_type: number
-- record_set_id: eurostat.spr_exp_fol.cy2024.cash_benefit_expenditure.be
-  provenance_class: administrative
-  record_set_spec_id: eurostat.spr_exp_fol.cash_benefit_expenditure.country.v1
-  source_record_id_prefix: eurostat.spr_exp_fol.cy2024.cash_benefit_expenditure.be
-  sheet_name: spr_exp_fol
-  period_type: calendar_year
-  period: 2024
-  geography_id: BE
-  geography_level: country
-  geography_name: Belgium
-  geography_vintage: current
-  entity: social_protection_scheme
-  entity_role: social_protection_provider
-  domain: social_protection_expenditure
-  groupby_dimension: spdep
-  shared_filters:
-    freq: A
-    spscheme: TOTAL
-    spdepm: TOTAL
-    unit: MIO_EUR
-    geo: BE
-    time: '2024'
-  shared_constraints:
-  - variable: freq
-    operator: ==
-    value: A
-    label: Eurostat frequency
-  - variable: spscheme
-    operator: ==
-    value: TOTAL
-    label: ESSPROS scheme
-  - variable: spdepm
-    operator: ==
-    value: TOTAL
-    label: ESSPROS means-testing
-  - variable: unit
-    operator: ==
-    value: MIO_EUR
-    label: Eurostat source unit
-  - variable: geo
-    operator: ==
-    value: BE
-    label: Eurostat geography
-  - variable: time
-    operator: ==
-    value: '2024'
-    label: Eurostat time
-  rows:
-  - value_id: cash_be
-    label: Belgium cash benefits
-    ordinal: 0
-    row_number: 4
-    expected_row_header_column: C
-    expected_row_header: CASH
-    guard_cells:
-    - column: A
-      expected_value: A
-      label: Eurostat freq dimension
-    - column: B
-      expected_value: TOTAL
-      label: Eurostat spscheme dimension
-    - column: D
-      expected_value: TOTAL
-      label: Eurostat spdepm dimension
-    - column: E
-      expected_value: MIO_EUR
-      label: Eurostat unit dimension
-    - column: F
-      expected_value: BE
-      label: Eurostat geo dimension
-    - column: G
-      expected_value: '2024'
-      label: Eurostat time dimension
-    filters:
-      spdep: CASH
-    constraints:
-    - variable: spdep
-      operator: ==
-      value: CASH
-      label: ESSPROS expenditure type
-  - value_id: cash_p_old_pen_be
-    label: Belgium periodic cash benefits - old age pension
-    ordinal: 1
-    row_number: 10
-    expected_row_header_column: C
-    expected_row_header: CASH_P_OLD_PEN
-    guard_cells:
-    - column: A
-      expected_value: A
-      label: Eurostat freq dimension
-    - column: B
-      expected_value: TOTAL
-      label: Eurostat spscheme dimension
-    - column: D
-      expected_value: TOTAL
-      label: Eurostat spdepm dimension
-    - column: E
-      expected_value: MIO_EUR
-      label: Eurostat unit dimension
-    - column: F
-      expected_value: BE
-      label: Eurostat geo dimension
-    - column: G
-      expected_value: '2024'
       label: Eurostat time dimension
     filters:
       spdep: CASH_P_OLD_PEN
@@ -1353,7 +893,7 @@ record_sets:
   - value_id: cash_p_old_pen_fr
     label: France periodic cash benefits - old age pension
     ordinal: 0
-    row_number: 13
+    row_number: 7
     expected_row_header_column: C
     expected_row_header: CASH_P_OLD_PEN
     guard_cells:
@@ -1453,7 +993,7 @@ record_sets:
   - value_id: cash_lt
     label: Lithuania cash benefits
     ordinal: 0
-    row_number: 7
+    row_number: 4
     expected_row_header_column: C
     expected_row_header: CASH
     guard_cells:
@@ -1485,7 +1025,7 @@ record_sets:
   - value_id: cash_p_old_pen_lt
     label: Lithuania periodic cash benefits - old age pension
     ordinal: 1
-    row_number: 16
+    row_number: 10
     expected_row_header_column: C
     expected_row_header: CASH_P_OLD_PEN
     guard_cells:

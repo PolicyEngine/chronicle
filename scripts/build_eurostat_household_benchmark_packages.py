@@ -405,6 +405,16 @@ BE_TAX_CREDITS = (
     "do not say which lines use which, so a sample-based model may estimate the amount "
     "(ground 1)."
 )
+BE_SCHEME_49 = (
+    "The ESSPROS quality report for Belgium, reference year 2024 (section 2, p. 16, "
+    f"{BE_QUALREP}; the 2022 and 2023 reports carry the same entry, {BE_QUALREP_2022} and "
+    f"{BE_QUALREP_2023}), says for items 1131111 and 1141111 that \"The payments of incomes "
+    "are distributed in proportion to the benefits life and deaths\", which divides the "
+    "scheme's annuities between old age and survivors. Table 1.1 (p. 4) names two sources "
+    'for scheme 49, FSMA, "Administrative data", and the National Bank of Belgium\'s '
+    'supervision of insurers ("Domaine de contrôle"), "Statistical data". No document says '
+    "which of them gives the life and death benefits or what the proportions are (ground 2)."
+)
 ES_EMPLOYER_SURVEY = (
     "The total includes employers' direct benefits (schemes 17 and 18, one entry in the "
     "reports). The ESSPROS quality reports for Spain type their sources \"Survey and "
@@ -574,12 +584,19 @@ LEFT_OUT: dict[tuple[str, tuple[str, ...], str], str] = {
         "basis of the distribution of the type of help\". Table 1.1 (p. 6) names the scheme's "
         "source, the sickness fund CAAMI (\"Budget data\"); no document says which figures "
         "give the distribution, which the wording describes only by its resulting categories "
-        "(ground 2). Where a division stays, the basis is amounts whose source is named: in "
-        "schemes 6 and 84 the retirement and survivors' pensions the Federal Pension Service "
-        "pays (its accounts, table 1.1), in scheme 49 the life and death benefits (the "
-        "supervisor FSMA's data or the National Bank's, table 1.1, p. 4) and in scheme 83 each "
-        "benefit of the branch (AViQ's annual accounts, table 1.1, p. 6). A percentage of "
-        "types of help, with no amount or count named behind it, gives no such basis."
+        "(ground 2)."
+    ),
+    ("fol", ("CASH", "CASH_P_OLD_PEN"), "BE"): (
+        "Scheme 49's annuities (item 1131111, supplementary pensions of insurers and "
+        "institutions for occupational retirement provision) are 2.84%, 3.03% and 2.71% of "
+        "CASH and 3.23%, 3.44% and 3.11% of CASH_P_OLD_PEN in 2022-2024 in Eurostat's data "
+        f"by scheme ({BE_SCHEMES}). " + BE_SCHEME_49
+    ),
+    ("fsu", ("CASH", "CASH_P_SRV_PEN"), "BE"): (
+        "Scheme 49's annuities (item 1141111, survivors' pensions of insurers and institutions "
+        "for occupational retirement provision) are 0.86%, 1.23% and 0.87% of CASH and 0.91%, "
+        "1.32% and 0.92% of CASH_P_SRV_PEN in 2022-2024 in Eurostat's data by scheme "
+        f"({BE_SCHEMES}). " + BE_SCHEME_49
     ),
     ("fdi", ("CASH",), "ES"): (
         ES_EMPLOYER_SURVEY
@@ -864,21 +881,6 @@ KEPT_EVIDENCE: dict[tuple[str, str], str] = {
     ),
 }
 
-BE_PENSION_KEYS = (
-    "The ESSPROS quality report for Belgium, reference year 2024 (section 2, pp. 15-19, "
-    f"{BE_QUALREP}; the 2022 and 2023 reports carry the same entries for schemes 6, 49 and "
-    f"84, {BE_QUALREP_2022} and {BE_QUALREP_2023}), states how payments that arrive undivided "
-    "are divided between old age and survivors: in scheme 6 by the \"distribution of the "
-    "retirement pensions and the survivor pensions\", in scheme 84 in the same way as the "
-    "pensions the Federal Pension Service pays, and for scheme 49's \"payments of incomes\" "
-    "(items 1131111 and 1141111), which we read as annuities, in proportion to life and death "
-    'benefits. Table 1.1 (p. 4) names two sources for scheme 49, FSMA, "Administrative data", '
-    "and the National Bank of Belgium's supervision of insurers (\"Domaine de contrôle\"), "
-    '"Statistical data"; the report does not say which gives the life and death benefits. The '
-    "amounts divided are unpublished, so the shares are upper bounds. With only partial data "
-    "for 2023, scheme 82's amount is estimated from the five preceding years without 2020 (p. "
-    "18); the scheme's source is VIVAQUA, \"Administrative data\" (table 1.1, p. 6). "
-)
 BE_SCHEME_39 = (
     "Section 2 of the reports for 2022, 2023 and 2024 (pp. 15-16; 2022, "
     f"{BE_QUALREP_2022}; 2023, {BE_QUALREP_2023}) carries one entry for scheme 39: as \"some "
@@ -904,14 +906,6 @@ BE_SCHEME_39_READINGS = (
     "takes no series out. A reading that takes the unchanged entry and the steadier fall from "
     "2019 as a trend still in use leaves out each series that holds its pensions (ground 2), "
     "because no document names what it was computed from."
-)
-BE_SCHEME_85 = (
-    " Table 1.1 (p. 6) names two sources for scheme 85 (Flemish social protection): the "
-    "agency's annual report, \"Administrative data\", and Statbel's population figures and "
-    'labour force survey, "Statistics data". Table 1.2 (p. 14) and section 2 (p. 19) tie the '
-    "second to receipts only (2121005, 2122005 and 2123005). The documents that name the items "
-    "keep the series; a strict reading takes the scheme's label and leaves CASH out. Scheme 85 "
-    "is "
 )
 BE_MISSING_2023 = (
     " The federal ministry's brochure on the 2023 data (p. 8, "
@@ -965,39 +959,6 @@ LT_SCHEME_2 = (
 
 # (function, items, geo) -> a gap in the documents on kept series, with its share.
 OPEN_POINTS: dict[tuple[str, tuple[str, ...], str], str] = {
-    ("fol", ("CASH", "CASH_P_OLD_PEN"), "BE"): (
-        f"in Eurostat's data by scheme ({BE_SCHEMES}), scheme 6 is 49.8%, 50.4% and 49.5% of "
-        "CASH and 53.7%, 54.3% and 53.7% of CASH_P_OLD_PEN in 2022-2024, scheme 84 29.6%, "
-        "28.7% and 29.4% of CASH and 33.5%, 32.6% and 33.6% of CASH_P_OLD_PEN, and scheme 49's "
-        "annuities 2.84%, 3.03% and 2.71% of CASH and 3.23%, 3.44% and 3.11% of "
-        "CASH_P_OLD_PEN. "
-        + BE_PENSION_KEYS
-        + "That scheme is 0.003-0.004% of CASH and 0.004-0.005% of CASH_P_OLD_PEN. Scheme 49, "
-        "lump sums included, is 10.9%, 11.0% and 11.3% of CASH. Scheme 83, whose unallocated "
-        "spending is spread in proportion to its benefits (pp. 18-19), is 0.2% of CASH. Table "
-        "1.1 (pp. 3-4) names the paying bodies of schemes 29, 30, 45 and 51 and leaves their "
-        "type blank; they are 0.49%, 0.47% and 0.43% of CASH and 0.56%, 0.53% and 0.49% of "
-        "CASH_P_OLD_PEN."
-        + BE_SCHEME_85
-        + "1.10%, 1.15% and 1.11% of CASH."
-        + BE_MISSING_2023
-    ),
-    ("fsu", ("CASH", "CASH_P_SRV_PEN"), "BE"): (
-        f"in Eurostat's data by scheme ({BE_SCHEMES}), scheme 6 is 62.7%, 62.6% and 62.4% of "
-        "CASH and 62.9%, 63.1% and 62.6% of CASH_P_SRV_PEN in 2022-2024, scheme 84 20.6%, "
-        "19.8% and 20.9% of CASH and 21.9%, 21.2% and 22.2% of CASH_P_SRV_PEN, and scheme 49's "
-        "annuities 0.86%, 1.23% and 0.87% of CASH and 0.91%, 1.32% and 0.92% of "
-        "CASH_P_SRV_PEN. "
-        + BE_PENSION_KEYS
-        + "That scheme is 0.008-0.009% of CASH and of CASH_P_SRV_PEN. Scheme 49, lump sums "
-        "included, is 3.1%, 3.9% and 3.1% of CASH. Table 1.1 (pp. 3-4) names the paying bodies "
-        "of schemes 29, 30, 33, 34, 44, 45, 46 and 51 and leaves their type blank; they are "
-        "1.00%, 0.98% and 0.94% of CASH and 1.03%, 1.00% and 0.96% of CASH_P_SRV_PEN. Scheme "
-        "39 is 0.31%, 0.27% and 0.25% of CASH and 0.32%, 0.28% and 0.26% of CASH_P_SRV_PEN. "
-        + BE_SCHEME_39
-        + BE_SCHEME_39_READINGS
-        + BE_MISSING_2023
-    ),
     ("fdi", ("CASH_P_DIS_PEN",), "BE"): (
         f"in Eurostat's data by scheme ({BE_SCHEMES}), schemes 1 and 3 are 69.3% and 4.2%, "
         "69.2% and 4.3%, and 69.5% and 4.3% of CASH_P_DIS_PEN in 2022-2024. The ESSPROS "
@@ -1898,7 +1859,8 @@ def package_text(dataset: Dataset, content: bytes, rows) -> str:
             ),
             # The ESSPROS packages keep source rows for their selected cells only, so
             # a left-out series reaches no source row or ledger row. The selecting parser
-            # has a name of its own, so a loader without the filter refuses the package.
+            # has a name of its own: a loader without the filter exports no row and fails
+            # at the first source cell, instead of exporting every row.
             "parser": (
                 "json_stat_2_full_rows" if dataset is TAXAG else "json_stat_2_selected_rows"
             ),
