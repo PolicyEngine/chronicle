@@ -1466,8 +1466,8 @@ class SourceArtifactSpec:
     def build_source_rows(self, year: int) -> list[SourceRow]:
         """Parse an artifact for a year into source-row records.
 
-        Every parser reads the whole artifact. ``json_stat_2_selected_rows``
-        then narrows the JSON-stat rows to those behind selected cells.
+        Both JSON-stat parsers read the whole cube. ``json_stat_2_selected_rows``
+        then narrows the rows to those behind selected cells.
         """
         content, filename, source_url, raw_r2 = self._artifact_content(year)
         artifact = self._source_artifact_metadata(
@@ -2249,7 +2249,8 @@ class SourcePackage:
         """Build the package's source rows for row-oriented artifacts.
 
         A package whose parser is ``json_stat_2_selected_rows`` gets only the rows behind
-        its selected cells; any other parser gets the artifact's full rows.
+        its selected cells, and one whose parser is ``json_stat_2_full_rows`` gets every row
+        of the cube. Other parsers keep their own scope.
         """
         self._require_year_reads_its_own_data(year)
         return self.artifact.build_source_rows(year)
