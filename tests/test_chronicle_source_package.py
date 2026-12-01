@@ -5,6 +5,7 @@ from __future__ import annotations
 from copy import deepcopy
 import csv
 import hashlib
+import json
 from io import BytesIO
 from pathlib import Path
 import re
@@ -1300,6 +1301,121 @@ def test_guard_cell_expected_value_changes_record_set_spec_hash(tmp_path):
         changed_specs[0].layout.record_set_spec_hash
         != original_specs[0].layout.record_set_spec_hash
     )
+
+
+_JSON_STAT_CUBE = {
+    "version": "2.0",
+    "class": "dataset",
+    "id": ["geo", "time"],
+    "size": [2, 2],
+    "dimension": {
+        "geo": {"category": {"index": ["BE", "FR"]}},
+        "time": {"category": {"index": ["2023", "2024"]}},
+    },
+    "value": [1.5, 2.5, 3.5, 4.5],
+}
+
+
+class _InlineJsonStatArtifactSpec(SourceArtifactSpec):
+    def __init__(
+        self, *, content: bytes, parser: str = "json_stat_2_selected_rows", **fields
+    ) -> None:
+        super().__init__(
+            source_name="test",
+            source_table="Test JSON-stat cube",
+            resource_package="db",
+            resource_directory="data/test",
+            manifest="manifest.yaml",
+            vintage="test",
+            extracted_at="2026-11-30",
+            extraction_method="test JSON-stat full-cube row parse",
+            parser=parser,
+            sheet_name="cube",
+            **fields,
+        )
+        object.__setattr__(self, "_content", content)
+
+    def _artifact_content(self, year: int) -> tuple[bytes, str, str, dict[str, str]]:
+        return (
+            self._content,
+            "cube.json",
+            f"https://example.test/{year}/cube.json",
+            {
+                "bucket": "ledger-raw-test",
+                "key": "raw/cube.json",
+                "uri": "r2://ledger-raw-test/raw/cube.json",
+            },
+        )
+
+
+def test_selected_source_rows_export_only_rows_behind_selected_cells():
+    selected = ({"geo": "FR", "time": "2024"}, {"geo": "BE", "time": "2023"})
+    content = json.dumps(_JSON_STAT_CUBE).encode()
+    narrow = _InlineJsonStatArtifactSpec(content=content, selected_rows=selected)
+    full = _InlineJsonStatArtifactSpec(
+        content=content, selected_rows=selected, parser="json_stat_2_full_rows"
+    )
+
+    kept = narrow.build_source_rows(2024)
+    every = full.build_source_rows(2024)
+
+    # The whole cube is parsed; only the selected rows leave, unchanged and in
+    # source order.
+    assert len(every) == 4
+    assert kept == [every[0], every[3]]
+    assert [row.row_number for row in kept] == [1, 4]
+    assert {row.artifact.sha256 for row in kept} == {
+        hashlib.sha256(content).hexdigest()
+    }
+    # Source cells match whether built from the kept rows, the full rows or a fresh parse.
+    assert narrow.build_source_cells(2024, source_rows=kept) == full.build_source_cells(
+        2024, source_rows=every
+    )
+    assert narrow.build_source_cells(2024) == full.build_source_cells(2024)
+
+
+def test_selected_source_rows_still_run_the_parser_guards_on_the_whole_cube():
+    malformed = dict(_JSON_STAT_CUBE, value=[1.5, 2.5, 3.5])
+    spec = _InlineJsonStatArtifactSpec(
+        content=json.dumps(malformed).encode(),
+        selected_rows=({"geo": "BE", "time": "2023"},),
+    )
+
+    with pytest.raises(ValueError, match="value array must contain 4 entries"):
+        spec.build_source_rows(2024)
+
+
+def test_the_selecting_parser_needs_selected_rows():
+    with pytest.raises(ValueError, match="needs selected_rows"):
+        SourceArtifactSpec(
+            source_name="test",
+            source_table="t",
+            resource_package="db",
+            resource_directory="data/test",
+            manifest="manifest.yaml",
+            vintage="test",
+            extracted_at="2026-11-30",
+            extraction_method="test",
+            parser="json_stat_2_selected_rows",
+        )
+
+
+def test_a_parser_this_loader_does_not_know_fails_the_package(tmp_path):
+    # What a loader released before the selecting parser does with an ESSPROS
+    # package: it fails on the parser name. It must never export the full cube.
+    source_path = REPO_ROOT / "packages" / "eurostat" / "spr_exp_fol"
+    payload = yaml.safe_load((source_path / "source_package.yaml").read_text())
+    assert payload["artifact"]["parser"] == "json_stat_2_selected_rows"
+    payload["artifact"]["parser"] = "json_stat_2_later_rows"
+    package_dir = tmp_path / "unknown-parser"
+    package_dir.mkdir()
+    (package_dir / "source_package.yaml").write_text(yaml.safe_dump(payload))
+
+    package = load_source_package(package_dir)
+
+    assert package.artifact.build_source_rows(2024) == []
+    with pytest.raises(ValueError, match="Unsupported source artifact parser"):
+        package.artifact.build_source_cells(2024)
 
 
 def test_zip_xlsx_cell_identity_uses_inner_workbook_hash():

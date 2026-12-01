@@ -557,7 +557,11 @@ BE_EUROSTAT_EURO_RATE_SCOPE_PREFIX = "eurostat:ert_bil_eur_"
 #
 # Chronicle builds whole packages. Four multi-country Eurostat members
 # (gov_10a_taxag, ilc_di01, ilc_li02 and spr_exp_func) also carry German and
-# French rows, which consumers leave out by geography.
+# French rows, gov_10a_taxag_2026 carries Spanish, French, Irish, Lithuanian and
+# Dutch rows, and each of the four ESSPROS cash-benefit members (spr_exp_fdi, fex,
+# ffa, fun) carries rows of the other countries whose series it keeps. Consumers
+# leave the rows of other countries out by geography. spr_exp_fol and spr_exp_fsu
+# keep no Belgian series, so they are not members.
 #
 # jrc-euromod-be-baseline-statistics-2025 is not a member. JRC's EUROMOD-BE
 # baseline statistics are a comparison statistic, and decision d1822, on moving
@@ -568,9 +572,14 @@ BE_BUNDLE_SOURCES = (
     "eurostat-ert-bil-eur-a-usd",
     "eurostat-gov-10a-taxag",
     "eurostat-gov-10a-taxag-2025",
+    "eurostat-gov-10a-taxag-2026",
     "eurostat-ilc-di01",
     "eurostat-ilc-li02",
     "eurostat-nasa-10-nf-tr",
+    "eurostat-spr-exp-fdi",
+    "eurostat-spr-exp-fex",
+    "eurostat-spr-exp-ffa",
+    "eurostat-spr-exp-fun",
     "eurostat-spr-exp-func",
     "eurostat-spr-exp-func-2024",
     "fpb-economic-outlook-2026-2031-june-2026",

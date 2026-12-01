@@ -658,7 +658,8 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         # 4,462 TY2023 totals go), and the one row of each single-district
         # jurisdiction becomes a district fact (1,000 and 868 new). TY2022
         # goes from 59,982 facts to 56,366 and TY2023 from 59,626 to 56,032.
-        "fact_count": 2416365,
+        # The Eurostat household benchmark packages add 201 (see coverage below).
+        "fact_count": 2416566,
         # The same change adds 82,064 geography keys: 46,363 Scottish 2022
         # output areas (UV404), 35,673 LSOA-level keys from the DESNZ LSOA
         # workbooks (Scotland's data zones already exist), the 26 Northern
@@ -678,7 +679,8 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         # districts.
         # chronicle#449 adds 15: the at-large districts of the single-district
         # jurisdictions, eight of the 117th Congress and seven of the 118th.
-        "geography_count": 103337,
+        # The Eurostat household benchmark packages add country:ES, IE, LT and NL.
+        "geography_count": 103341,
         # And 12 period keys: HBAI's FYE 1995 and FYE 1996 (fiscal_year 1994,
         # 1995) and gas_year 2015 to 2024, the period type chronicle#356 adds.
         # chronicle#381 adds 12 more: HMRC's betting and gaming receipts from
@@ -806,7 +808,8 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         # TANF caseload FY2025 and SSI Monthly Statistics December 2025.
         # chronicle#444 adds seven: the TY2023 district and county files, four
         # filing-season snapshots and W-2 TY2021 to TY2023.
-        "source_package_count": 538,
+        # The seven Eurostat household benchmark packages take it to 545.
+        "source_package_count": 545,
         # 1 semantic-duplicate warning, plus the publisher wording Chronicle
         # keeps as published: values two packages word differently, groupby
         # rows that drift inside one package (chronicle#265, #266), and the
@@ -858,14 +861,14 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         if row_count == 1:
             assert row["aggregate_fact_key"].startswith("ledger.aggregate_fact.v2:")
             assert row["semantic_fact_key"].startswith("ledger.semantic_fact.v2:")
-    assert row_count == 2416365
+    assert row_count == 2416566
     assert provenance_classes <= {
         "administrative",
         "census",
         "model_output",
         "survey_aggregate",
     }
-    assert source_packages["source_package_count"] == 538
+    assert source_packages["source_package_count"] == 545
     # chronicle#449 adds jct-tax-expenditures-2025 (JCX-45-25, fiscal year
     # 2025), which has no artifact for 2023, like its predecessor.
     assert source_packages["skipped_source_count"] == 41
@@ -912,7 +915,13 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         "jct-tax-expenditures-2024",
         "jct-tax-expenditures-2025",
     ]
-    assert coverage["fact_count"] == 2416365
+    # The Eurostat household benchmark packages (gov_10a_taxag's 2026 vintage and six
+    # ESSPROS cash-benefit tables, for BE, ES, FR, IE, LT and NL) add 201 facts:
+    # 108 tax and contribution revenues and 93 cash benefits, 3 years of each of the
+    # 31 ESSPROS series that the builder's rule keeps of 72 (216 cells less 123 left
+    # out). This count and the splits below are arithmetic on the build without the
+    # packages plus the facts of the seven packages built in memory.
+    assert coverage["fact_count"] == 2416566
     assert coverage["counts"]["by_source"] == {
         "bea": 446,
         "bfp_economic_outlook": 5,
@@ -930,7 +939,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         "dfi_ni": 33,
         "dft": 2834,
         "dwp": 274652,
-        "eurostat": 262,
+        "eurostat": 463,
         "federal_reserve": 1,
         "fpb_economic_outlook": 1000,
         "gambling_commission": 2459,
@@ -1003,7 +1012,8 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     # chronicle#444 adds three: the TY2023 district and county files and W-2
     # TY2023. Its filing-season snapshots use the existing Filing Season
     # Statistics Table 1.
-    assert len(table_counts) == 467
+    # The seven Eurostat household benchmark packages add seven tables.
+    assert len(table_counts) == 474
     assert (
         table_counts[
             "hmrc:Benefits in kind statistics: July 2026, Tables 1 to 4: company car "
@@ -3081,6 +3091,10 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     for year in range(2026, 2037):
         expected_period_counts[f"fiscal_year:{year}"] += 2
     expected_period_counts["fiscal_year:2036"] += 7
+    # The Eurostat household benchmark packages: tax and contribution revenues
+    # for 2022 to 2025 and cash benefits for 2022 to 2024.
+    for year, count in {2022: 58, 2023: 58, 2024: 58, 2025: 27}.items():
+        expected_period_counts[f"calendar_year:{year}"] += count
     assert coverage["counts"]["by_period"] == expected_period_counts
     # country:NZ: 330 WFF (#209) + 5 national population (#211) + 27 Treasury
     # (#321) + 3,522 IRD I1 (#318) + 510 IRD I2 (#210) + 103 MSD (#319)
@@ -3102,9 +3116,16 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         coverage["counts"]["by_geography"]["statistical_scope:nz-mbie-location-na"]
         == 84
     )
-    assert coverage["counts"]["by_geography"]["country:BE"] == 50026
+    # The Eurostat household benchmark packages add BE 31, ES 23, FR 38, IE 44, LT 47
+    # and NL 18 (no Dutch self-employed or non-employed contributions split; the
+    # builder's rule keeps 5, 1, 6, 8, 9 and 2 ESSPROS series).
+    assert coverage["counts"]["by_geography"]["country:BE"] == 50057
     assert coverage["counts"]["by_geography"]["country:DE"] == 36
-    assert coverage["counts"]["by_geography"]["country:FR"] == 36
+    assert coverage["counts"]["by_geography"]["country:ES"] == 23
+    assert coverage["counts"]["by_geography"]["country:FR"] == 74
+    assert coverage["counts"]["by_geography"]["country:IE"] == 44
+    assert coverage["counts"]["by_geography"]["country:LT"] == 47
+    assert coverage["counts"]["by_geography"]["country:NL"] == 18
     assert coverage["counts"]["by_geography"]["nuts1:BE1"] == 8567
     assert coverage["counts"]["by_geography"]["nuts1:BE2"] == 9447
     assert coverage["counts"]["by_geography"]["nuts1:BE3"] == 9321
@@ -3238,7 +3259,8 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     # PolicyEngine/uk-autumn-budget-dashboard-2026#316 its unknown recipient region.
     # chronicle#408 adds 275 (see geography_count). chronicle#449 adds the 15
     # at-large congressional districts.
-    assert len(coverage["counts"]["by_geography"]) == 103337
+    # The Eurostat household benchmark packages add country:ES, IE, LT and NL.
+    assert len(coverage["counts"]["by_geography"]) == 103341
     for region in (
         "auckland",
         "bay-of-plenty",
@@ -3311,13 +3333,15 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         "dwelling": 709104,
         "family": 1755,
         "firm": 1927,
-        "government": 14181,
+        # The Eurostat household benchmark packages add government 108 and
+        # social_protection_scheme 93.
+        "government": 14289,
         "household": 745946,
         "institutional_sector": 10118,
         "pension_plan": 2,
         "person": 735637,
         "return": 16087,
-        "social_protection_scheme": 36,
+        "social_protection_scheme": 129,
         # chronicle#447 adds 30,222 district-file tax units: 7,200 (item 2.2),
         # 8,622 (item 2.1) and 14,400 (item 2.3).
         # chronicle#295 adds 5,246 Historic Table 2 TY2023 tax units.

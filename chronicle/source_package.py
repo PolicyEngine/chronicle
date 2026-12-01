@@ -70,6 +70,7 @@ from chronicle.sources.rows import (
     source_rows_from_ons_timeseries_json,
     source_rows_from_delimited_text,
     source_rows_from_xlsx_table,
+    source_rows_for_selected_cells,
     statxplore_field_labels,
     ons_census_observation_labels,
 )
@@ -1196,11 +1197,18 @@ SOURCE_PACKAGE_ALIASES = {
     "eurostat-ert-bil-eur-a-usd": Path("eurostat/ert_bil_eur_a_usd"),
     "eurostat-gov-10a-taxag": Path("eurostat/gov_10a_taxag"),
     "eurostat-gov-10a-taxag-2025": Path("eurostat/gov_10a_taxag_2025"),
+    "eurostat-gov-10a-taxag-2026": Path("eurostat/gov_10a_taxag_2026"),
     "eurostat-spr-exp-func": Path("eurostat/spr_exp_func"),
     "eurostat-spr-exp-func-2024": Path("eurostat/spr_exp_func_2024"),
     "eurostat-nasa-10-nf-tr": Path("eurostat/nasa_10_nf_tr"),
     "eurostat-ilc-li02": Path("eurostat/ilc_li02"),
     "eurostat-ilc-di01": Path("eurostat/ilc_di01"),
+    "eurostat-spr-exp-fdi": Path("eurostat/spr_exp_fdi"),
+    "eurostat-spr-exp-fex": Path("eurostat/spr_exp_fex"),
+    "eurostat-spr-exp-ffa": Path("eurostat/spr_exp_ffa"),
+    "eurostat-spr-exp-fol": Path("eurostat/spr_exp_fol"),
+    "eurostat-spr-exp-fsu": Path("eurostat/spr_exp_fsu"),
+    "eurostat-spr-exp-fun": Path("eurostat/spr_exp_fun"),
     "kff-marketplace-effectuated-enrollment": Path(
         "kff/marketplace_effectuated_enrollment"
     ),
@@ -1422,6 +1430,12 @@ SOURCE_PACKAGE_ROOT = (
     Path(__file__).resolve().parents[1] / SOURCE_PACKAGE_RESOURCE_PACKAGE
 )
 EXCEL_COLUMN_RE = re.compile(r"^[A-Z]+$")
+# Both parse the whole JSON-stat cube. "json_stat_2_selected_rows" then exports only
+# the rows behind selected source cells, so a package that leaves series out keeps
+# their values out of source rows and the ledger too. It is a parser name of its own
+# so that a loader without the filter exports no source row and fails at the first
+# source cell or fact, instead of exporting every row.
+JSON_STAT_2_PARSERS = frozenset({"json_stat_2_full_rows", "json_stat_2_selected_rows"})
 
 
 @dataclass(frozen=True)
@@ -1445,8 +1459,16 @@ class SourceArtifactSpec:
     selected_rows: tuple[dict[str, Any], ...] = ()
     sheets: tuple[str, ...] = ()
 
+    def __post_init__(self) -> None:
+        if self.parser == "json_stat_2_selected_rows" and not self.selected_rows:
+            raise ValueError("Parser json_stat_2_selected_rows needs selected_rows.")
+
     def build_source_rows(self, year: int) -> list[SourceRow]:
-        """Parse a delimited artifact for a year into full source-row records."""
+        """Parse an artifact for a year into source-row records.
+
+        Both JSON-stat parsers read the whole cube. ``json_stat_2_selected_rows``
+        then narrows the rows to those behind selected cells.
+        """
         content, filename, source_url, raw_r2 = self._artifact_content(year)
         artifact = self._source_artifact_metadata(
             content,
@@ -1489,12 +1511,24 @@ class SourceArtifactSpec:
                 artifact,
                 sheet_name=self._sheet_name(filename, year=year),
             )
-        if self.parser == "json_stat_2_full_rows":
-            return source_rows_from_json_stat_2(
+        if self.parser in JSON_STAT_2_PARSERS:
+            rows = source_rows_from_json_stat_2(
                 content,
                 artifact,
                 sheet_name=self._sheet_name(filename, year=year),
             )
+            if self.parser == "json_stat_2_selected_rows":
+                return source_rows_for_selected_cells(
+                    rows,
+                    selected_rows=tuple(
+                        {
+                            key: str(_render_value(value, year=year))
+                            for key, value in row.items()
+                        }
+                        for row in self.selected_rows
+                    ),
+                )
+            return rows
         if self.parser == "census_acs_s0101_age_json_rows":
             return source_rows_from_census_acs_s0101_age_json(
                 content,
@@ -1733,7 +1767,7 @@ class SourceArtifactSpec:
                     for row in self.selected_rows
                 ),
             )
-        if self.parser == "json_stat_2_full_rows":
+        if self.parser in JSON_STAT_2_PARSERS:
             rows = (
                 source_rows
                 if source_rows is not None
@@ -2212,7 +2246,12 @@ class SourcePackage:
     )
 
     def build_source_rows(self, year: int) -> list[SourceRow]:
-        """Build full source rows for row-oriented artifacts."""
+        """Build the package's source rows for row-oriented artifacts.
+
+        A package whose parser is ``json_stat_2_selected_rows`` gets only the rows behind
+        its selected cells, and one whose parser is ``json_stat_2_full_rows`` gets every row
+        of the cube. Other parsers keep their own scope.
+        """
         self._require_year_reads_its_own_data(year)
         return self.artifact.build_source_rows(year)
 

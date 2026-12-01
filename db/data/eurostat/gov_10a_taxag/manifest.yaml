@@ -42,3 +42,22 @@ files:
       the D51A_C1 and D51B_C2 taxpayer split and extends the cube through 2025.
       Different bytes at the mutable API endpoint are a new vintage, never a
       pin update.
+  2026:
+    filename: gov_10a_taxag_household_2022_2025.json
+    source_url: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10a_taxag?format=JSON&lang=en&freq=A&unit=MIO_EUR&sector=S13&na_item=D51A_C1&na_item=D611C&na_item=D613CE&na_item=D613CS&na_item=D613CN&geo=BE&geo=ES&geo=FR&geo=IE&geo=LT&geo=NL&time=2022&time=2023&time=2024&time=2025
+    source_table: Eurostat gov_10a_taxag Main national accounts tax aggregates for Belgium, Spain, France,
+      Ireland, Lithuania, Netherlands
+    sha256: 6314a3cacef6852aab798f715a26a7527f8cf6c7155fd545f56deb5e1a6b2c05
+    size_bytes: 4747
+    retrieved_at: '2026-11-29'
+    storage:
+      r2:
+        provider: r2
+        bucket: ledger-raw
+        key: raw/eurostat/eurostat-gov-10a-taxag/2026/6314a3cacef6852aab798f715a26a7527f8cf6c7155fd545f56deb5e1a6b2c05/gov_10a_taxag_household_2022_2025.json
+        uri: r2://ledger-raw/raw/eurostat/eurostat-gov-10a-taxag/2026/6314a3cacef6852aab798f715a26a7527f8cf6c7155fd545f56deb5e1a6b2c05/gov_10a_taxag_household_2022_2025.json
+    source_urls:
+    - https://ec.europa.eu/eurostat/databrowser/view/gov_10a_taxag/default/table?lang=en
+    - https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10a_taxag?format=JSON&lang=en&freq=A&unit=MIO_EUR&sector=S13&na_item=D51A_C1&na_item=D611C&na_item=D613CE&na_item=D613CS&na_item=D613CN&geo=BE&geo=ES&geo=FR&geo=IE&geo=LT&geo=NL&time=2022&time=2023&time=2024&time=2025
+    notes: Real Eurostat dissemination API bytes for the filtered request in source_url; hash-pinned and
+      content-addressed. Different bytes at the mutable API endpoint are a new vintage, never a pin update.

@@ -577,7 +577,10 @@ def main(argv: list[str] | None = None) -> int:
 
     source_row_build_parser = subparsers.add_parser(
         "build-source-rows",
-        help="Build full-document Chronicle source-row JSONL records",
+        help=(
+            "Build Chronicle source-row JSONL records; the package's parser sets which "
+            "rows (json_stat_2_selected_rows exports only the rows behind selected cells)"
+        ),
     )
     source_row_build_parser.add_argument(
         "source",
