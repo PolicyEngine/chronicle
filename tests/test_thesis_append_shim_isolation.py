@@ -946,7 +946,7 @@ def test_a_true_append_is_accepted_end_to_end(tmp_path):
 
 # Files that decide a verdict when they sit in the judging checkout, one per
 # way in: the pins the shim imports, the uv and hatchling inputs the workflow
-# provisions the judge from, the attributes git checks the judge out with,
+# provisions the judge from, the attributes git checks these files out with,
 # and files that are not there today but would be read if added.
 # Before PolicyEngine/chronicle#308 the first three were off the gate surface,
 # so a resolver-shaped append that also edited them was judged as plain data
@@ -1280,7 +1280,9 @@ def test_the_gate_surface_covers_the_judges_import_path_and_environment():
     comes from the base's own uv project, built with hatchling when a base
     gate still needs the project, so its inputs are on the surface too, and
     so is every .gitattributes git applies to a surface file when it checks
-    the judge out.
+    one out. Both base-gate jobs check the base out with an empty attribute
+    tree, so these reach the judge only when it is checked out with them, as
+    on the push path or in a local run.
     """
 
     from receipt.append_gate import _matches_surface
@@ -1302,6 +1304,27 @@ def test_the_gate_surface_covers_the_judges_import_path_and_environment():
         (PUSH_RUN, 1),
     ):
         assert workflow.count(line) == count, line
+    # Both base-gate jobs check the base out with an empty attribute tree; the
+    # trusted job's candidate keeps its attributes, which refuse it if they
+    # stop its checkout.
+    checkouts = [
+        line.strip()
+        for line in workflow.splitlines()
+        if ("checkout --detach" in line or "actions/checkout" in line)
+        and not line.lstrip().startswith("#")
+    ]
+    assert checkouts == [
+        'git -C "$candidate" checkout --detach refs/remotes/origin/pr-merge',
+        'checkout --detach "$BASE_SHA"',
+        "uses: actions/checkout@v4",
+        'checkout --detach "$base_sha"',
+    ]
+    assert workflow.count(EMPTY_ATTRIBUTE_TREE) == 2
+    # Nothing else sets an attribute source, which would reach the candidate.
+    assert workflow.count("--attr-source") == 2
+    assert "GIT_ATTR_SOURCE" not in workflow
+    assert "attr.tree" not in workflow
+    assert workflow.count(f'git -C "$base_gate"{ATTRIBUTE_SOURCE} \\\n') == 2
     starts = [
         line
         for line in workflow.splitlines()
@@ -1625,15 +1648,15 @@ def _fake_uv(tmp_path):
     return fake_bin, log
 
 
-def _run_workflow_step(tmp_path, clone, base, candidate, path):
+def _run_workflow_step(tmp_path, clone, base, candidate, path, edit=None):
     """Run the workflow's own step script for one path, as GitHub would.
 
     The repository is served from a local bare clone at the URL the step
     builds from GITHUB_SERVER_URL and GITHUB_REPOSITORY, with the pull request
     merge ref the trusted job fetches. PYTHONPATH is set to the scripts
-    directory the judge runs from, as a hostile runner might set it. Returns
-    the completed step, the logged uv calls, and the checkout the judge ran
-    from.
+    directory the judge runs from, as a hostile runner might set it. A control
+    passes ``edit`` to change the step script before it runs. Returns the
+    completed step, the logged uv calls, and the checkout the judge ran from.
     """
 
     merge = _git(
@@ -1674,6 +1697,8 @@ def _run_workflow_step(tmp_path, clone, base, candidate, path):
             "GITHUB_REPOSITORY": "PolicyEngine/chronicle",
             "RUNNER_TEMP": str(runner),
             "TMPDIR": str(tmp_path / "tmp"),
+            # Untranslated messages from git, which the controls match.
+            "LC_ALL": "C",
         }
     )
     base_gate = runner / "thesis-facts-base-gate"
@@ -1703,6 +1728,8 @@ def _run_workflow_step(tmp_path, clone, base, candidate, path):
         environment["GITHUB_SHA"] = candidate
         judge_root = base_gate if path == "pull_request" else clone
     environment["PYTHONPATH"] = str(judge_root / "scripts")
+    if edit is not None:
+        script = edit(script)
     step = tmp_path / "step.sh"
     step.write_text(script, encoding="utf-8")
 
@@ -1714,7 +1741,8 @@ def _run_workflow_step(tmp_path, clone, base, candidate, path):
         text=True,
         check=False,
     )
-    calls = [json.loads(line) for line in log.read_text(encoding="utf-8").splitlines()]
+    lines = log.read_text(encoding="utf-8").splitlines() if log.exists() else []
+    calls = [json.loads(line) for line in lines]
     return completed, calls, judge_root
 
 
@@ -2059,6 +2087,175 @@ def test_ci_verifies_the_release_chain_isolated_beside_shadowing_modules(tmp_pat
     assert not marker.exists()
     calls = [json.loads(line) for line in log.read_text(encoding="utf-8").splitlines()]
     _assert_every_start_is_isolated(calls, 1, clone, script="verify_release_chain.py")
+
+
+# A .gitattributes in a base, and what it does to a checkout of that base made
+# with its attributes:
+# - "stops": a boolean working-tree-encoding stops git's checkout partway,
+#   with exit 128. Two pull requests that each pass alone merge into this base:
+#   one adds the attribute, the other the file it names.
+# - "rewrites": an encoding on the gate's scripts rewrites the code the judge
+#   runs, so it cannot start. Receipt refuses a proposal that adds this, so it
+#   needs a direct push.
+# - "anchors": eol=crlf on the trust anchors rewrites the bytes the gate pins,
+#   so the gate refuses every append. Receipt does not refuse eol, so a
+#   gate-only proposal can add this.
+# For the first two the candidate is the pull request that removes the file
+# again: the base gate judges it on the data path, or names it as a gate-only
+# proposal. For "anchors" the candidate is the witnessed append, which keeps
+# the file.
+BASE_ATTRIBUTES = {
+    "stops": ("docs/.gitattributes", "notes.txt working-tree-encoding\n"),
+    "rewrites": ("scripts/.gitattributes", "*.py working-tree-encoding=UTF-16LE\n"),
+    "anchors": ("releases/.gitattributes", "anchors/* text eol=crlf\n"),
+}
+BASE_ATTRIBUTES_STOP = {
+    "stops": "true/false are no valid working-tree-encodings",
+    "rewrites": "source code cannot contain null bytes",
+    "anchors": "anchor bytes are not code-pinned",
+}
+ATTRIBUTE_SOURCE = ' --attr-source="$empty_tree"'
+EMPTY_ATTRIBUTE_TREE = (
+    'empty_tree="$(git -C "$base_gate" hash-object -t tree /dev/null)"'
+)
+
+
+def _commit_index_edit(root, tmp_path, parent, message, *, add=None, remove=()):
+    """Commit ``parent`` with index entries added or removed, by plumbing.
+
+    ``git add`` and ``git commit`` read the attributes they would commit, and
+    stop on the ones under test, so the tree is written from the index and the
+    working tree is left as it was.
+    """
+
+    _git(root, "read-tree", parent)
+    for relative, text in (add or {}).items():
+        source = tmp_path / "attribute-blob"
+        source.write_text(text, encoding="utf-8")
+        blob = _git(root, "hash-object", "-w", "--no-filters", str(source))
+        source.unlink()
+        _git(root, "update-index", "--add", "--cacheinfo", f"100644,{blob},{relative}")
+    for relative in remove:
+        _git(root, "update-index", "--force-remove", relative)
+    tree = _git(root, "write-tree")
+    commit = _git(root, "commit-tree", tree, "-p", parent, "-m", message)
+    _git(root, "update-ref", "HEAD", commit)
+    return commit
+
+
+def _base_with_attributes(tmp_path, hazard):
+    """A base holding the gate and one .gitattributes, and the candidate."""
+
+    relative, text = BASE_ATTRIBUTES[hazard]
+    if hazard == "anchors":
+
+        def prepare(root: pathlib.Path) -> None:
+            _install_base_gate((), tmp_path / "unused-marker")(root)
+            (root / relative).write_text(text, encoding="utf-8")
+
+        clone, base, candidate = _replay_latest_release(tmp_path, prepare=prepare)
+        return clone, base, candidate, relative
+    clone, _ = _replay_current_state(tmp_path)
+    _install_base_gate((), tmp_path / "unused-marker")(clone)
+    (clone / "docs").mkdir()
+    (clone / "docs" / "notes.txt").write_text("notes\n", encoding="utf-8")
+    gate = _commit(clone, "the gate and a note")
+    base = _commit_index_edit(
+        clone, tmp_path, gate, f"merge {relative}", add={relative: text}
+    )
+    candidate = _commit_index_edit(
+        clone, tmp_path, base, f"remove {relative}", remove=(relative,)
+    )
+    return clone, base, candidate, relative
+
+
+def _committed_bytes(root: pathlib.Path, relative: str) -> bytes:
+    """The bytes of ``relative`` in the commit checked out at ``root``."""
+
+    environment = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+    environment.update({"GIT_CONFIG_GLOBAL": "/dev/null", "GIT_CONFIG_NOSYSTEM": "1"})
+    return subprocess.run(
+        ["git", "cat-file", "blob", f"HEAD:{relative}"],
+        cwd=root,
+        env=environment,
+        capture_output=True,
+        check=True,
+    ).stdout
+
+
+@pytest.mark.parametrize("path", BASE_GATE_PATHS)
+@pytest.mark.parametrize("hazard", BASE_ATTRIBUTES)
+def test_a_gitattributes_in_the_base_cannot_stop_or_rewrite_the_base_gate(
+    tmp_path, hazard, path
+):
+    """The base gate is checked out as committed, whatever its attributes say.
+
+    Both base-gate jobs check the base out with an empty attribute tree, so a
+    .gitattributes in it, on the gate surface or off it, neither stops the
+    checkout nor rewrites a file the gate runs from or pins. The pull request
+    that removes the file, or an append beside it, is judged as any other
+    would be.
+    """
+
+    clone, base, candidate, relative = _base_with_attributes(tmp_path, hazard)
+
+    completed, calls, judge_root = _run_workflow_step(
+        tmp_path, clone, base, candidate, path
+    )
+
+    assert completed.returncode == 0, completed.stdout + completed.stderr
+    verdict = completed.stdout.splitlines()[0]
+    if hazard == "stops":
+        assert verdict.startswith("thesis-facts append check OK: "), verdict
+        assert ", +0 appended vs base, release " in verdict, verdict
+    elif hazard == "anchors":
+        assert APPEND_GATE_OK in completed.stdout
+    else:
+        assert verdict == (
+            "thesis-facts append check OK: gate-only proposal; DATA_SURFACE "
+            f"unchanged; GATE_SURFACE changes={[relative]!r}"
+        )
+    assert (judge_root / relative).read_bytes() == _committed_bytes(
+        judge_root, relative
+    )
+    anchors = [
+        f"releases/anchors/{anchor.name}"
+        for anchor in (judge_root / "releases" / "anchors").iterdir()
+    ]
+    assert anchors
+    for checked_out in (*BASE_GATE_FILES, *anchors):
+        assert (judge_root / checked_out).read_bytes() == _committed_bytes(
+            judge_root, checked_out
+        ), checked_out
+    _assert_every_start_is_isolated(calls, WORKFLOW_STEP_PATHS[path], judge_root)
+
+
+@pytest.mark.parametrize("hazard", BASE_ATTRIBUTES)
+def test_the_same_attributes_stop_a_base_gate_checked_out_with_them(tmp_path, hazard):
+    """The control: the trusted job, checking the base out with its attributes.
+
+    The same base and candidate, with the empty attribute tree taken out of
+    the step, stop the job: git refuses the checkout, Python the rewritten
+    gate, or the gate the rewritten anchors. For the first two, every later
+    pull request into this base stops the same way, the one that removes the
+    file included; for the anchors, every later append.
+    """
+
+    clone, base, candidate, _ = _base_with_attributes(tmp_path, hazard)
+
+    def with_attributes(script: str) -> str:
+        assert script.count(ATTRIBUTE_SOURCE) == 1
+        return script.replace(ATTRIBUTE_SOURCE, "")
+
+    completed, calls, _ = _run_workflow_step(
+        tmp_path, clone, base, candidate, "pull_request_target", with_attributes
+    )
+
+    assert completed.returncode != 0
+    assert "OK" not in completed.stdout
+    assert BASE_ATTRIBUTES_STOP[hazard] in completed.stderr, completed.stderr
+    if hazard == "stops":
+        assert calls == []
 
 
 def test_the_scratch_directory_is_private_to_the_run(tmp_path):

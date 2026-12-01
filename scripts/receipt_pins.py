@@ -158,7 +158,10 @@ APPEND_GATE_SPEC = AppendGateSpec(
             # ident and working-tree-encoding on every surface path, and
             # Python reads either line ending, so these three cannot change a
             # verdict today. They are listed so that this does not depend on
-            # the receipt version.
+            # the receipt version. The append workflow's pull request jobs
+            # check the base gate out with an empty attribute tree, so none of
+            # these reaches the judge there; they still reach a gate checked
+            # out with its attributes, as on the push path or in a local run.
             ".gitattributes",
             "releases/.gitattributes",
             "scripts/.gitattributes",

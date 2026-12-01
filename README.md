@@ -568,8 +568,8 @@ files in the base checkout that decide the gate's verdict:
   `uv.lock`, `uv.toml`, `.python-version`, `.python-versions`, `.venv`,
   `hatch.toml`, `hatch_build.py`, `sitecustomize.py` (in `scripts/` and at
   the root) and `scripts/__pycache__`;
-- every `.gitattributes` git applies to these files when it checks out the
-  judge: at the root and in `releases/`, which decide the anchor bytes, and
+- every `.gitattributes` git applies to these files when it checks them
+  out: at the root and in `releases/`, which decide the anchor bytes, and
   in `scripts/`, `.github/` and `.github/workflows/`. Receipt already refuses
   `filter`, `ident` and `working-tree-encoding` on the gate's scripts and the
   workflow, and line endings do not change how Python reads a script, so
@@ -588,3 +588,14 @@ default branch's copy of the workflow, which needs the same steps. A base
 whose gate still imports its pins by name gets the project installed, so a
 module that gate looks up at the root, such as a root `receipt_pins.py` or a
 `scripts/__init__.py`, can still reach it.
+
+Both pull request jobs also check the base gate out with an empty attribute
+tree, so it runs from its committed bytes on a runner whose git sets no
+`core.autocrlf` or `core.attributesFile`, as GitHub's ubuntu runners do. A
+`.gitattributes` anywhere in the base, on the surface or off it, cannot
+rewrite those bytes or stop the checkout. A stopped checkout would fail the
+job on every later pull request, including the one that removes the file, and
+two pull requests that each pass alone can merge into such a base. The
+attributes still apply where the gate is checked out with them: on the push
+path, in a local run, and in the trusted job until the default branch carries
+this workflow. That is why they stay on the surface.

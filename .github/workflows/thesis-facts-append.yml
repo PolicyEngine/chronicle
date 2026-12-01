@@ -92,7 +92,22 @@ jobs:
 
           git clone --no-checkout "$repository_url" "$base_gate"
           git -C "$base_gate" fetch --no-tags origin "$BASE_SHA"
-          git -C "$base_gate" checkout --detach "$BASE_SHA"
+          # Check the base gate out with an empty attribute tree, so the files
+          # it runs from, its trust anchors included, are the committed bytes.
+          # (The runner's own git config still applies; GitHub's ubuntu
+          # runners set no core.autocrlf or core.attributesFile.)
+          # A .gitattributes anywhere in the base, on the gate surface or off
+          # it, then can neither rewrite them (working-tree-encoding, ident, a
+          # filter, eol=crlf) nor stop the checkout (a boolean
+          # working-tree-encoding, a required filter whose smudge fails). A
+          # stopped checkout would fail this job on every later pull request,
+          # the one that removes the file included. Two pull requests that
+          # each pass alone can merge into such a base. The candidate above
+          # keeps its attributes: if they stop its checkout, that refuses the
+          # candidate.
+          empty_tree="$(git -C "$base_gate" hash-object -t tree /dev/null)"
+          git -C "$base_gate" --attr-source="$empty_tree" \
+            checkout --detach "$BASE_SHA"
           test "$(git -C "$base_gate" rev-parse HEAD)" = "$BASE_SHA"
 
           # Provision the BASE commit's own hash-locked environment and run
@@ -198,7 +213,12 @@ jobs:
               "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" \
               "$base_gate"
             git -C "$base_gate" fetch --no-tags --depth 1 origin "$base_sha"
-            git -C "$base_gate" checkout --detach "$base_sha"
+            # As in the trusted job: an empty attribute tree, so the base
+            # gate runs from the committed bytes and no .gitattributes can
+            # stop its checkout.
+            empty_tree="$(git -C "$base_gate" hash-object -t tree /dev/null)"
+            git -C "$base_gate" --attr-source="$empty_tree" \
+              checkout --detach "$base_sha"
             test "$(git -C "$base_gate" rev-parse HEAD)" = "$base_sha"
 
             # Base gate runs from the BASE commit's own hash-locked env so
