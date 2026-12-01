@@ -56,10 +56,8 @@ INCOME_RANGE_BY_STUB = {
     5: "50k_to_75k", 6: "75k_to_100k", 7: "100k_to_200k", 8: "200k_to_500k",
     9: "500k_to_1m", 10: "1m_plus",
 }  # fmt: skip
-# Historic Table 2 publishes these rows besides the 50 states and DC.
-NON_STATE_ROWS = frozenset({"US", "OA", "PR"})
-# The publisher rounds return counts to tens, so a sum of n count cells can
-# miss its published total by up to 5n.
+# The publisher rounds each return count to tens, the total too, so n cells
+# can miss their published total by up to 5(n + 1).
 ROUNDING_PER_COUNT_CELL = 5
 
 
@@ -77,7 +75,8 @@ def _cell(row: dict[str, str], variable: str) -> int:
 
 
 @cache
-def _facts(package_id: str, build_year: int = 2023) -> dict[str, Any]:
+def _facts(package_id: str, build_year: int) -> dict[str, Any]:
+    """The package's facts, built at the tax year they publish."""
     package = load_source_package(package_id)
     return {fact.source_record_id: fact for fact in package.build_facts(build_year)}
 
@@ -85,7 +84,7 @@ def _facts(package_id: str, build_year: int = 2023) -> dict[str, Any]:
 def _us_fact(year: int, income_range: str, measure_id: str) -> Any:
     national = EDITIONS[year][0]
     prefix = f"irs_soi.ty{year}.historic_table_2.us"
-    return _facts(national)[f"{prefix}.{income_range}.{measure_id}"]
+    return _facts(national, year)[f"{prefix}.{income_range}.{measure_id}"]
 
 
 @pytest.mark.parametrize("year", sorted(EDITIONS))
@@ -94,7 +93,9 @@ def test_every_new_fact_is_its_published_us_cell(year):
     rows = _csv_rows(EDITIONS[year][2])
     national = EDITIONS[year][0]
     line_14 = [
-        fact for fact in _facts(national).values() if fact.layout.measure_id in LINE_14
+        fact
+        for fact in _facts(national, year).values()
+        if fact.layout.measure_id in LINE_14
     ]
 
     assert len(line_14) == 22
@@ -116,7 +117,8 @@ def test_every_new_fact_is_its_published_us_cell(year):
 
 @pytest.mark.parametrize("year", sorted(EDITIONS))
 def test_agi_classes_add_up_to_the_all_returns_fact(year):
-    """Amounts add exactly; ten rounded counts miss by at most 5 x 10."""
+    """Amounts add exactly; ten rounded counts and their rounded total miss
+    by at most 5 x 11."""
     for measure_id, (variable, _, _) in LINE_14.items():
         total = _us_fact(year, "all", measure_id).value
         classes = sum(
@@ -127,7 +129,7 @@ def test_agi_classes_add_up_to_the_all_returns_fact(year):
         if variable.startswith("A"):
             assert classes == total, (year, measure_id)
         else:
-            assert abs(classes - total) <= ROUNDING_PER_COUNT_CELL * 10, (
+            assert abs(classes - total) <= ROUNDING_PER_COUNT_CELL * 11, (
                 year,
                 measure_id,
             )
@@ -138,7 +140,8 @@ def test_the_state_facts_add_up_to_the_new_us_fact(year):
     """Accounting identity of the published file, checked through the facts.
 
     The 51 state facts plus the file's other-areas (OA) and Puerto Rico (PR)
-    cells equal the new US fact: amounts exactly, rounded counts within 5 x 53.
+    cells equal the new US fact: amounts exactly, rounded counts within 5 x 54
+    (53 rounded cells and the rounded US cell).
     """
     _, state_package, filename = EDITIONS[year]
     rows = _csv_rows(filename)
@@ -146,7 +149,7 @@ def test_the_state_facts_add_up_to_the_new_us_fact(year):
     for measure_id, (variable, _, _) in LINE_14.items():
         states = [
             fact
-            for record_id, fact in _facts(state_package).items()
+            for record_id, fact in _facts(state_package, year).items()
             if record_id.startswith(state_prefix)
             and record_id.endswith(f".all.{measure_id}")
         ]
@@ -157,7 +160,7 @@ def test_the_state_facts_add_up_to_the_new_us_fact(year):
         if variable.startswith("A"):
             assert total == us, (year, measure_id)
         else:
-            assert abs(total - us) <= ROUNDING_PER_COUNT_CELL * 53, (year, measure_id)
+            assert abs(total - us) <= ROUNDING_PER_COUNT_CELL * 54, (year, measure_id)
 
 
 @pytest.mark.parametrize(
