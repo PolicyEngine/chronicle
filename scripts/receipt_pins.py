@@ -108,10 +108,13 @@ APPEND_GATE_SPEC = AppendGateSpec(
     # checkout's root is not on sys.path, and starts it with python -I and no
     # PYTHONPATH, so scripts/ is not either. The gate loads this file by path.
     #
-    # The one exception is a base whose gate still imports these pins as
-    # scripts.receipt_pins, through the root. The workflow installs the
-    # project for that base alone, so a root-level module can still reach a
-    # gate that old.
+    # The one exception is a base whose gate still imports these pins by
+    # name, which it can only do as scripts.receipt_pins, through the root.
+    # The workflow installs the project for that base alone, still with
+    # python -I, so scripts/ stays off sys.path but the root is on it, last:
+    # a module that old gate looks up there (a root receipt_pins.py, a
+    # scripts/__init__.py or a scripts/receipt_pins/ package) still reaches
+    # it.
     gate_surface=frozenset(
         {
             "scripts/check_thesis_facts_append.py",

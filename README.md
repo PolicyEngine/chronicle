@@ -580,8 +580,11 @@ The gate refuses a pull request that changes any of them together with the
 ledger, and names them when a pull request changes only them. The rest of
 `scripts/` is off the surface, and so is any new module that could shadow one
 of the gate's imports, there or at the root. None can reach the gate. The
-append workflow builds its environment without installing this project, so
-the root is not on its import path, starts it with `python -I` and no
-`PYTHONPATH`, so `scripts/` is not either, and the gate loads
-`receipt_pins.py` by path. Only a base whose gate still imports its pins by
-name gets the project installed, and that older gate keeps the earlier limit.
+append workflow builds the gate's environment without installing this
+project, so the root is not on its import path. It starts the gate with
+`python -I` and no `PYTHONPATH`, so `scripts/` is not on it either, and the
+gate loads `receipt_pins.py` by path. The trusted pull request job runs the
+default branch's copy of the workflow, which needs the same steps. A base
+whose gate still imports its pins by name gets the project installed, so a
+module that gate looks up at the root, such as a root `receipt_pins.py` or a
+`scripts/__init__.py`, can still reach it.
