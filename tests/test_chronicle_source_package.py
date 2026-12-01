@@ -1842,8 +1842,8 @@ def test_national_soi_source_package_aliases_validate_fixture_counts():
         "soi-historic-table-2-2023": {
             "record_set_count": 1,
             "row_count": 11,
-            "measure_count": 55,
-            "source_record_count": 605,
+            "measure_count": 57,
+            "source_record_count": 627,
             "source_region_count": 1,
         },
         "soi-historic-table-2-state-broad-2023": {
@@ -4392,8 +4392,8 @@ def test_soi_historic_table_2_source_package_alias_validates_fixture_counts():
     assert report.counts == {
         "record_set_count": 1,
         "row_count": 11,
-        "measure_count": 55,
-        "source_record_count": 605,
+        "measure_count": 57,
+        "source_record_count": 627,
         "source_region_count": 1,
     }
 
@@ -4684,7 +4684,7 @@ def test_soi_historic_table_2_package_builds_2022_national_facts():
     assert validate_source_cells(cells).valid
     assert validate_facts(facts).valid
     assert len(cells) == 1_956
-    assert len(facts) == 605
+    assert len(facts) == 627
     assert all(fact.source_row_keys for fact in facts)
 
     tax_filers = values_by_record[
@@ -4715,6 +4715,12 @@ def test_soi_historic_table_2_package_builds_2022_national_facts():
     ]
     ctc = values_by_record["irs_soi.ty2022.historic_table_2.us.all.ctc_amount"]
     actc = values_by_record["irs_soi.ty2022.historic_table_2.us.all.actc_amount"]
+    charitable_returns = values_by_record[
+        "irs_soi.ty2022.historic_table_2.us.all.charitable_returns"
+    ]
+    charitable = values_by_record[
+        "irs_soi.ty2022.historic_table_2.us.all.charitable_amount"
+    ]
     agi_bracket_eitc_claims = values_by_record[
         "irs_soi.ty2022.historic_table_2.us.1_to_10k.eitc_claims"
     ]
@@ -4734,6 +4740,12 @@ def test_soi_historic_table_2_package_builds_2022_national_facts():
     assert rental.value == 85_642_801_000
     assert ctc.value == 82_862_736_000
     assert actc.value == 33_857_987_000
+    # Schedule A line 14 (N19700/A19700), under the state package's ids.
+    assert charitable_returns.value == 12_095_980
+    assert charitable_returns.layout.source_column_id == "N19700"
+    assert charitable.value == 220_984_505_000
+    assert charitable.layout.source_column_id == "A19700"
+    assert charitable.measure.concept == "irs_soi.contributions_deduction"
     assert agi_bracket_eitc_claims.value == 5_013_220
     assert {
         constraint.operator for constraint in agi_bracket_eitc_claims.constraints

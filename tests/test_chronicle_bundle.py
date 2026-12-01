@@ -3736,9 +3736,9 @@ def test_build_bundle_cli_supports_historic_table_2_source(tmp_path, capsys):
     assert exit_code == 0
     assert payload["valid"]
     assert payload["counts"]["source_package_count"] == 1
-    assert payload["counts"]["fact_count"] == 605
+    assert payload["counts"]["fact_count"] == 627
     assert payload["coverage"]["counts"]["by_source_table"] == {
-        "irs_soi:Historic Table 2": 605
+        "irs_soi:Historic Table 2": 627
     }
     assert (
         output_dir / "sources" / "soi-historic-table-2" / "source_rows.jsonl"
