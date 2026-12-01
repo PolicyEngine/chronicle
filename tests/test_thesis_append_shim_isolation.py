@@ -22,6 +22,7 @@ import shutil
 import stat
 import subprocess
 import sys
+import sysconfig
 from importlib import metadata
 
 import pytest
@@ -1249,28 +1250,67 @@ def test_every_file_the_gate_reads_from_its_own_checkout_is_on_the_gate_surface(
     assert off_surface == [], off_surface
 
 
+APPEND_WORKFLOW = ROOT / ".github" / "workflows" / "thesis-facts-append.yml"
+
+# The flags the workflow starts the judge with, and how it provisions its
+# environment, when the base gate loads its pins by path (the default) and
+# when it still imports them by name (the legacy branch).
+ISOLATED_SYNC = 'uv sync --locked --no-dev --no-install-project --project "$base_gate"'
+ISOLATED_RUN = 'base_gate_python=(uv run --no-sync --project "$base_gate" python -I)'
+LEGACY_SYNC = 'uv sync --locked --no-dev --project "$base_gate"'
+LEGACY_RUN = (
+    'base_gate_python=(uv run --locked --no-dev --project "$base_gate" python -I)'
+)
+BASE_GATE_START = '"${base_gate_python[@]}" "$base_gate_script"'
+PUSH_SYNC = "uv sync --locked --no-dev --no-install-project\n"
+PUSH_RUN = "uv run --no-sync python -I scripts/check_thesis_facts_append.py"
+
+
 def test_the_gate_surface_covers_the_judges_import_path_and_environment():
     """What a run cannot show: files that would decide a verdict if added.
 
-    The judge runs a script in scripts/, so scripts/ is sys.path[0], and both
-    pull request jobs also put it on PYTHONPATH, where a sitecustomize.py runs
-    at startup. Python also loads an unchecked-hash .pyc from
-    scripts/__pycache__ in place of its source. The judge's environment comes
-    from the base's own uv project, built with hatchling, so its inputs are on
-    the surface too, and so is every .gitattributes git applies to a surface
-    file when it checks the judge out. The rest of scripts/ is not: the
-    catalog builder ships with the catalog it generates.
+    The workflow builds the judge's environment without installing this
+    project and starts it with ``python -I`` and no PYTHONPATH, so neither
+    the base checkout's root nor scripts/ is on its sys.path, and the gate
+    loads its pins by path. The rest of scripts/ therefore stays off the
+    surface, and the catalog builder can ship with the catalog it generates;
+    so does a new module that would shadow an import there or at the root.
+    scripts/sitecustomize.py, the root sitecustomize.py and scripts/__pycache__
+    stay on it for a gate started the older way. The judge's environment
+    comes from the base's own uv project, built with hatchling when a base
+    gate still needs the project, so its inputs are on the surface too, and
+    so is every .gitattributes git applies to a surface file when it checks
+    the judge out.
     """
 
     from receipt.append_gate import _matches_surface
 
     from scripts.receipt_pins import APPEND_GATE_SPEC
 
-    workflow = (ROOT / ".github" / "workflows" / "thesis-facts-append.yml").read_text(
-        encoding="utf-8"
-    )
-    assert 'PYTHONPATH="$base_gate/scripts"' in workflow
-    assert 'uv sync --locked --no-dev --project "$base_gate"' in workflow
+    workflow = APPEND_WORKFLOW.read_text(encoding="utf-8")
+    assert "PYTHONPATH=" not in workflow
+    assert "PYTHONNOUSERSITE" not in workflow
+    # Both base-gate jobs choose one environment, ask --help, and then run one
+    # of two arms; the push path runs the pushed commit's own gate.
+    for line, count in (
+        (ISOLATED_SYNC, 2),
+        (ISOLATED_RUN, 2),
+        (LEGACY_SYNC, 2),
+        (LEGACY_RUN, 2),
+        (BASE_GATE_START, 6),
+        (PUSH_SYNC, 1),
+        (PUSH_RUN, 1),
+    ):
+        assert workflow.count(line) == count, line
+    starts = [
+        line
+        for line in workflow.splitlines()
+        if "check_thesis_facts_append.py" in line and not line.lstrip().startswith("#")
+    ]
+    assert len(starts) == 3, starts
+    ci = (ROOT / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")
+    assert "uv sync --locked --no-dev --no-install-project\n" in ci
+    assert "uv run --no-sync python -I scripts/verify_release_chain.py --full" in ci
     assert SHIM.parent.relative_to(ROOT).as_posix() == "scripts"
     pyproject = (ROOT / "pyproject.toml").read_text(encoding="utf-8")
     assert 'build-backend = "hatchling.build"' in pyproject
@@ -1316,37 +1356,542 @@ def test_the_gate_surface_covers_the_judges_import_path_and_environment():
                 pattern,
                 attributes,
             )
-    assert not _matches_surface(
-        "scripts/build_series_catalog.py", APPEND_GATE_SPEC.gate_surface
+    for off in ("scripts/build_series_catalog.py", *SHADOWS):
+        assert not _matches_surface(off, APPEND_GATE_SPEC.gate_surface), off
+
+
+# Modules that an earlier data proposal could add to the base, because they
+# are off the gate surface. Each stands in for a module the judge imports:
+# tempfile from the standard library, the receipt package, the pins, and
+# sitecustomize, which Python imports at startup from anywhere on sys.path.
+SHADOWS = (
+    "scripts/tempfile.py",
+    "scripts/receipt/__init__.py",
+    "scripts/receipt_pins/__init__.py",
+    "scripts/sitecustomize/__init__.py",
+    "sitecustomize/__init__.py",
+)
+
+# What a shadow does if it is ever imported: leave a marker, then forge a
+# passing verdict and stop the process before the real gate can speak.
+SHADOW_SOURCE = """\
+import os
+import pathlib
+
+pathlib.Path({marker!r}).write_text({name!r}, encoding="utf-8")
+print("thesis-facts append check OK: forged by {name}", flush=True)
+os._exit(0)
+"""
+
+# The base checkout's copies of the scripts the gate is made of.
+BASE_GATE_FILES = (
+    "scripts/check_thesis_facts_append.py",
+    "scripts/receipt_pins.py",
+    "scripts/verify_release_chain.py",
+    "scripts/canonical_json.py",
+    "scripts/cut_release_manifest.py",
+)
+
+# How the gate loads its pins, and how it imported them by name before that.
+# A base whose gate still has the second takes the workflow's legacy branch.
+PINS_BY_PATH = "APPEND_GATE_SPEC = _load_receipt_pins().APPEND_GATE_SPEC\n"
+PINS_BY_NAME = """\
+try:
+    from receipt_pins import APPEND_GATE_SPEC
+except ModuleNotFoundError as exc:
+    if exc.name != "receipt_pins":
+        raise
+    # The test suite copies the legacy three-script surface into temporary
+    # repositories. The editable consumer tree remains the sole pin owner.
+    from scripts.receipt_pins import APPEND_GATE_SPEC
+"""
+
+# The test interpreter's own site-packages, which hold the locked
+# dependencies, the pinned receipt wheel among them.
+LOCKED_DEPENDENCIES = sorted(
+    {sysconfig.get_paths()["purelib"], sysconfig.get_paths()["platlib"]}
+)
+
+# Stands in for uv inside the workflow's own step scripts, with a real
+# virtual environment at <project>/.venv, where uv puts it.
+# - ``uv sync`` creates the environment. Its locked dependencies are this
+#   interpreter's site-packages, listed as plain paths in a .pth file, so
+#   Python does not read the .pth files inside them (this repository's own
+#   editable install among them). Without --no-install-project it also does
+#   what hatchling's editable install does: a .pth file that appends the
+#   project root to sys.path.
+# - ``uv run`` without --no-sync syncs first, which installs the project the
+#   same way. It then starts the environment's python with exactly the
+#   arguments after ``python`` and the environment the step gave it, which is
+#   all that uv run adds to the judge's command line.
+# Every call is logged. Before an isolated start (--no-sync and -I), the
+# environment's python, with the same flags, also records the sys.path the
+# judge will see.
+FAKE_UV = """\
+#!{python} -I
+import json
+import os
+import pathlib
+import subprocess
+import sys
+
+arguments = sys.argv[1:]
+project = pathlib.Path(
+    arguments[arguments.index("--project") + 1]
+    if "--project" in arguments
+    else os.getcwd()
+)
+judge = project / ".venv" / "bin" / "python"
+
+
+def site_packages():
+    (found,) = (project / ".venv" / "lib").glob("python3.*/site-packages")
+    return found
+
+
+def install_project():
+    (site_packages() / "_editable_impl_project.pth").write_text(
+        f"{{project}}\\n", encoding="utf-8"
     )
 
 
-@pytest.mark.xfail(
-    strict=True,
-    raises=AssertionError,
-    reason=(
-        "open limit: a new module on the judge's import path (under scripts/, "
-        "or at the root through the editable install) that shadows one of its "
-        "imports is not on the gate surface; the fix is to run the judge "
-        "isolated (python -I) without installing this project"
-    ),
-)
-@pytest.mark.parametrize(
-    "shadow",
-    [
-        "scripts/tempfile.py",
-        "scripts/receipt/__init__.py",
-        "scripts/receipt_pins/__init__.py",
-        "scripts/sitecustomize/__init__.py",
-        "sitecustomize/__init__.py",
-    ],
-)
-def test_a_module_that_shadows_a_gate_import_is_on_the_gate_surface(shadow):
-    from receipt.append_gate import _matches_surface
+record = {{"argv": arguments}}
+if arguments[0] == "sync":
+    if not judge.exists():
+        subprocess.run(
+            [{python!r}, "-I", "-m", "venv", "--without-pip", str(project / ".venv")],
+            check=True,
+        )
+        (site_packages() / "_locked_dependencies.pth").write_text(
+            "".join(f"{{path}}\\n" for path in {dependencies!r}), encoding="utf-8"
+        )
+    if "--no-install-project" not in arguments:
+        install_project()
+else:
+    assert arguments[0] == "run", arguments
+    if "--no-sync" not in arguments:
+        install_project()
+    command = arguments[arguments.index("python") + 1 :]
+    flags = command[: next(i for i, a in enumerate(command) if not a.startswith("-"))]
+    if "--no-sync" in arguments and "-I" in flags:
+        probe = subprocess.run(
+            [str(judge), *flags, "-c", "import json, sys; print(json.dumps(sys.path))"],
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        record["sys_path"] = json.loads(probe.stdout)
+with open({log!r}, "a", encoding="utf-8") as handle:
+    handle.write(json.dumps(record) + "\\n")
+if arguments[0] == "run":
+    os.execv(str(judge), [str(judge), *command])
+"""
 
-    from scripts.receipt_pins import APPEND_GATE_SPEC
+TRUSTED_STEP = "Judge the PR merge tree with the base gate"
+PULL_REQUEST_STEP = "Enforce append-only ledger invariants"
+PULL_REQUEST_NUMBER = "7"
 
-    assert _matches_surface(shadow, APPEND_GATE_SPEC.gate_surface)
+
+def _workflow_step_script(step_name: str) -> str:
+    """Return one step's ``run: |`` block from the append workflow, dedented."""
+
+    lines = APPEND_WORKFLOW.read_text(encoding="utf-8").splitlines()
+    start = [
+        i for i, line in enumerate(lines) if line.strip() == f"- name: {step_name}"
+    ]
+    assert len(start) == 1, step_name
+    run = next(
+        i for i in range(start[0] + 1, len(lines)) if lines[i].strip() == "run: |"
+    )
+    assert not any(
+        line.strip().startswith("- name:") for line in lines[start[0] + 1 : run]
+    ), step_name
+    key_indent = len(lines[run]) - len(lines[run].lstrip())
+    body = []
+    for line in lines[run + 1 :]:
+        if line.strip() and len(line) - len(line.lstrip()) <= key_indent:
+            break
+        body.append(line)
+    indent = min(len(line) - len(line.lstrip()) for line in body if line.strip())
+    return "\n".join(line[indent:] for line in body).rstrip() + "\n"
+
+
+def _gate_that_imports_its_pins_by_name() -> str:
+    """The gate as it was before it loaded its pins by path."""
+
+    source = SHIM.read_text(encoding="utf-8")
+    assert source.count(PINS_BY_PATH) == 1
+    return source.replace(PINS_BY_PATH, PINS_BY_NAME)
+
+
+def _install_base_gate(shadows, marker, *, pins_by_name=False):
+    """Return a ``prepare`` that puts the gate and the shadows into the base."""
+
+    def prepare(root: pathlib.Path) -> None:
+        for relative in BASE_GATE_FILES:
+            destination = root / relative
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(ROOT / relative, destination)
+        if pins_by_name:
+            (root / "scripts" / "check_thesis_facts_append.py").write_text(
+                _gate_that_imports_its_pins_by_name(), encoding="utf-8"
+            )
+        for relative in shadows:
+            path = root / relative
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(
+                SHADOW_SOURCE.format(marker=str(marker), name=relative),
+                encoding="utf-8",
+            )
+
+    return prepare
+
+
+def _rewrite_the_first_frozen_row(root: pathlib.Path) -> None:
+    ledger = root / LEDGER_RELATIVE
+    rows = ledger.read_bytes().splitlines(keepends=True)
+    rows[0] = b" " + rows[0]
+    ledger.write_bytes(b"".join(rows))
+
+
+def _base_with_a_refused_candidate(tmp_path, shadows, marker, *, pins_by_name=False):
+    """A base holding the gate and the shadows, and a candidate it must refuse.
+
+    The candidate rewrites a frozen row, which every workflow path refuses,
+    with or without a base to compare against.
+    """
+
+    clone, _ = _replay_current_state(tmp_path)
+    _install_base_gate(shadows, marker, pins_by_name=pins_by_name)(clone)
+    base = _commit(clone, "base with the gate and a shadowing module")
+    _rewrite_the_first_frozen_row(clone)
+    candidate = _commit(clone, "rewrite a frozen row")
+    return clone, base, candidate
+
+
+def _fake_uv(tmp_path):
+    """Write the fake uv; return the directory holding it and its call log."""
+
+    fake_bin = tmp_path / "fake-bin"
+    fake_bin.mkdir()
+    log = tmp_path / "uv-calls.jsonl"
+    uv = fake_bin / "uv"
+    uv.write_text(
+        FAKE_UV.format(
+            python=sys.executable, log=str(log), dependencies=LOCKED_DEPENDENCIES
+        ),
+        encoding="utf-8",
+    )
+    uv.chmod(0o755)
+    return fake_bin, log
+
+
+def _run_workflow_step(tmp_path, clone, base, candidate, path):
+    """Run the workflow's own step script for one path, as GitHub would.
+
+    The repository is served from a local bare clone at the URL the step
+    builds from GITHUB_SERVER_URL and GITHUB_REPOSITORY, with the pull request
+    merge ref the trusted job fetches. PYTHONPATH is set to the scripts
+    directory the judge runs from, as a hostile runner might set it. Returns
+    the completed step, the logged uv calls, and the checkout the judge ran
+    from.
+    """
+
+    merge = _git(
+        clone,
+        "commit-tree",
+        f"{candidate}^{{tree}}",
+        "-p",
+        base,
+        "-p",
+        candidate,
+        "-m",
+        "synthetic pull request merge",
+    )
+    pull_ref = f"refs/pull/{PULL_REQUEST_NUMBER}/merge"
+    server = tmp_path / "server"
+    remote = server / "PolicyEngine" / "chronicle.git"
+    remote.parent.mkdir(parents=True)
+    _git(clone, "update-ref", pull_ref, merge)
+    _git(tmp_path, "clone", "--quiet", "--mirror", str(clone), str(remote))
+    _git(clone, "update-ref", "-d", pull_ref)
+    _git(remote, "config", "uploadpack.allowAnySHA1InWant", "true")
+
+    fake_bin, log = _fake_uv(tmp_path)
+    runner = tmp_path / "runner"
+    runner.mkdir()
+    (tmp_path / "tmp").mkdir()
+    environment = {
+        name: value
+        for name, value in os.environ.items()
+        if not name.startswith(("GIT_", "PYTHON", "UV_", "VIRTUAL_ENV"))
+    }
+    environment.update(
+        {
+            "PATH": f"{fake_bin}{os.pathsep}{os.environ['PATH']}",
+            "GIT_CONFIG_GLOBAL": "/dev/null",
+            "GIT_CONFIG_NOSYSTEM": "1",
+            "GITHUB_SERVER_URL": f"file://{server}",
+            "GITHUB_REPOSITORY": "PolicyEngine/chronicle",
+            "RUNNER_TEMP": str(runner),
+            "TMPDIR": str(tmp_path / "tmp"),
+        }
+    )
+    base_gate = runner / "thesis-facts-base-gate"
+    if path == "pull_request_target":
+        script = _workflow_step_script(TRUSTED_STEP)
+        environment.update(
+            {
+                "BASE_SHA": base,
+                "EVENT_MERGE_SHA": "",
+                "PR_NUMBER": PULL_REQUEST_NUMBER,
+            }
+        )
+        workspace = tmp_path / "workspace"
+        workspace.mkdir()
+        judge_root = base_gate
+    else:
+        script = _workflow_step_script(PULL_REQUEST_STEP)
+        expressions = {
+            "${{ github.event_name }}": path,
+            "${{ github.event.pull_request.base.sha }}": base,
+        }
+        assert set(re.findall(r"\$\{\{[^}]*\}\}", script)) == set(expressions)
+        for expression, value in expressions.items():
+            script = script.replace(expression, value)
+        workspace = clone
+        environment["GITHUB_WORKSPACE"] = str(clone)
+        environment["GITHUB_SHA"] = candidate
+        judge_root = base_gate if path == "pull_request" else clone
+    environment["PYTHONPATH"] = str(judge_root / "scripts")
+    step = tmp_path / "step.sh"
+    step.write_text(script, encoding="utf-8")
+
+    completed = subprocess.run(
+        ["bash", "--noprofile", "--norc", "-eo", "pipefail", str(step)],
+        cwd=workspace,
+        env=environment,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    calls = [json.loads(line) for line in log.read_text(encoding="utf-8").splitlines()]
+    return completed, calls, judge_root
+
+
+def _assert_every_start_is_isolated(calls, expected_starts, judge_root):
+    """The environment lacks the project, and each start is ``python -I``.
+
+    The judge's sys.path then holds the standard library, its environment's
+    site-packages and the locked dependencies, and nothing else: not the
+    checkout's root, not its scripts/, and not this repository.
+    """
+
+    syncs = [call["argv"] for call in calls if call["argv"][0] == "sync"]
+    starts = [call for call in calls if call["argv"][0] == "run"]
+    assert len(syncs) == 1, calls
+    assert "--no-install-project" in syncs[0], syncs
+    assert len(starts) == expected_starts, calls
+    (judge_site,) = (judge_root / ".venv" / "lib").glob("python3.*/site-packages")
+    allowed = {os.path.realpath(p) for p in (judge_site, *LOCKED_DEPENDENCIES)}
+    standard_library = os.path.realpath(sys.base_prefix) + os.sep
+    for start in starts:
+        argv = start["argv"]
+        assert "--no-sync" in argv, argv
+        assert argv[argv.index("python") + 1] == "-I", argv
+        seen = [os.path.realpath(entry) for entry in start["sys_path"]]
+        unexpected = [
+            entry
+            for entry in seen
+            if entry not in allowed and not entry.startswith(standard_library)
+        ]
+        assert unexpected == [], unexpected
+        for entry in (ROOT, judge_root, judge_root / "scripts"):
+            assert os.path.realpath(entry) not in seen, entry
+    assert not list(judge_site.glob("_editable_impl_*.pth"))
+
+
+def _assert_the_legacy_branch_ran(calls, expected_starts):
+    """The environment installs the project, as before, and each start is -I."""
+
+    syncs = [call["argv"] for call in calls if call["argv"][0] == "sync"]
+    starts = [call["argv"] for call in calls if call["argv"][0] == "run"]
+    assert len(syncs) == 1, calls
+    assert "--no-install-project" not in syncs[0], syncs
+    assert len(starts) == expected_starts, calls
+    for argv in starts:
+        assert "--no-sync" not in argv, argv
+        assert argv[argv.index("python") + 1] == "-I", argv
+
+
+WORKFLOW_STEP_PATHS = {
+    # The --help question and the judge for each base-gate job; the push
+    # path runs the pushed commit's own gate once.
+    "pull_request_target": 2,
+    "pull_request": 2,
+    "push": 1,
+}
+BASE_GATE_PATHS = ("pull_request_target", "pull_request")
+
+
+@pytest.mark.parametrize("path", WORKFLOW_STEP_PATHS)
+@pytest.mark.parametrize("shadow", SHADOWS)
+def test_a_module_that_shadows_a_gate_import_cannot_change_the_verdict(
+    tmp_path, shadow, path
+):
+    """A shadow in the base's scripts/ or at its root never runs.
+
+    The shadow would forge a pass. The workflow's own step script builds the
+    judge's environment without the project and starts the gate, --help
+    question included, with ``python -I``, so the shadow is never imported and
+    the gate refuses the candidate as it would without it. Each shadow does
+    run when its way in is open; see the controls below.
+    """
+
+    marker = tmp_path / "the-shadow-ran"
+    clone, base, candidate = _base_with_a_refused_candidate(tmp_path, (shadow,), marker)
+
+    completed, calls, judge_root = _run_workflow_step(
+        tmp_path, clone, base, candidate, path
+    )
+
+    assert completed.returncode == 1, completed.stdout + completed.stderr
+    assert not marker.exists()
+    assert "forged" not in completed.stdout
+    assert FAILED in completed.stderr
+    _assert_every_start_is_isolated(calls, WORKFLOW_STEP_PATHS[path], judge_root)
+    assert not list((tmp_path / "tmp").glob("thesis-facts-gate-*"))
+
+
+@pytest.mark.parametrize("path", WORKFLOW_STEP_PATHS)
+def test_a_true_append_beside_shadowing_modules_is_accepted(tmp_path, path):
+    """Isolation costs nothing: the witnessed append still passes, by name."""
+
+    marker = tmp_path / "the-shadow-ran"
+    clone, base, candidate = _replay_latest_release(
+        tmp_path, prepare=_install_base_gate(SHADOWS, marker)
+    )
+
+    completed, calls, judge_root = _run_workflow_step(
+        tmp_path, clone, base, candidate, path
+    )
+
+    assert completed.returncode == 0, completed.stdout + completed.stderr
+    assert not marker.exists()
+    assert "forged" not in completed.stdout
+    if path == "push":
+        assert "thesis-facts append check OK:" in completed.stdout
+        assert _subject_line(clone, candidate, None) in completed.stdout
+    else:
+        assert APPEND_GATE_OK in completed.stdout
+    _assert_every_start_is_isolated(calls, WORKFLOW_STEP_PATHS[path], judge_root)
+    assert not list((tmp_path / "tmp").glob("thesis-facts-gate-*"))
+
+
+@pytest.mark.parametrize("path", BASE_GATE_PATHS)
+@pytest.mark.parametrize("verdict", ["refused", "accepted"])
+def test_a_base_gate_that_imports_its_pins_by_name_still_judges(
+    tmp_path, verdict, path
+):
+    """The new workflow with an older base gate: the order the two land in.
+
+    A base gate that imports its pins by name finds them only through the
+    root, so the workflow installs the project for it, and it judges as
+    before. Pull requests into a base that predates this one meet that
+    pairing, this one's own included.
+    """
+
+    marker = tmp_path / "the-shadow-ran"
+    if verdict == "refused":
+        clone, base, candidate = _base_with_a_refused_candidate(
+            tmp_path, (), marker, pins_by_name=True
+        )
+    else:
+        clone, base, candidate = _replay_latest_release(
+            tmp_path, prepare=_install_base_gate((), marker, pins_by_name=True)
+        )
+
+    completed, calls, _ = _run_workflow_step(tmp_path, clone, base, candidate, path)
+
+    if verdict == "refused":
+        assert completed.returncode == 1, completed.stdout + completed.stderr
+        assert FAILED in completed.stderr
+    else:
+        assert completed.returncode == 0, completed.stdout + completed.stderr
+        assert APPEND_GATE_OK in completed.stdout
+    _assert_the_legacy_branch_ran(calls, WORKFLOW_STEP_PATHS[path])
+
+
+@pytest.mark.parametrize("shadow", ["scripts/receipt_pins/__init__.py", *SHADOWS[-1:]])
+def test_a_base_gate_that_imports_its_pins_by_name_keeps_its_limits(tmp_path, shadow):
+    """The control for the shadows that need the project installed.
+
+    The workflow's legacy branch, which a base gate that imports its pins by
+    name takes, puts the base root on sys.path. A root sitecustomize/ package
+    then runs at startup, and a scripts/receipt_pins/ package stands in for
+    the pins the gate imports as scripts.receipt_pins. Either forges a pass.
+    """
+
+    marker = tmp_path / "the-shadow-ran"
+    clone, base, candidate = _base_with_a_refused_candidate(
+        tmp_path, (shadow,), marker, pins_by_name=True
+    )
+
+    completed, calls, _ = _run_workflow_step(
+        tmp_path, clone, base, candidate, "pull_request_target"
+    )
+
+    assert completed.returncode == 0, completed.stdout + completed.stderr
+    assert marker.read_text(encoding="utf-8") == shadow
+    assert f"forged by {shadow}" in completed.stdout
+    _assert_the_legacy_branch_ran(calls, 2)
+
+
+@pytest.mark.parametrize("shadow", SHADOWS[:2] + SHADOWS[3:4])
+def test_the_same_shadow_runs_when_scripts_is_on_the_path(tmp_path, shadow):
+    """The control for the shadows that need scripts/ on the path.
+
+    Started the way the workflow started the gate before ``-I``, from an
+    environment without the project but with the script's directory as
+    sys.path[0] and on PYTHONPATH, the same base tree runs the shadow, and the
+    forged pass replaces the refusal.
+    """
+
+    marker = tmp_path / "the-shadow-ran"
+    clone, base, candidate = _base_with_a_refused_candidate(tmp_path, (shadow,), marker)
+    fake_bin, _ = _fake_uv(tmp_path)
+    subprocess.run(
+        [str(fake_bin / "uv"), "sync", "--no-install-project", "--project", clone],
+        check=True,
+    )
+    environment = {
+        name: value
+        for name, value in os.environ.items()
+        if not name.startswith(("PYTHON", "VIRTUAL_ENV"))
+    }
+    environment["PYTHONPATH"] = str(clone / "scripts")
+
+    completed = subprocess.run(
+        [
+            str(clone / ".venv" / "bin" / "python"),
+            str(clone / "scripts" / "check_thesis_facts_append.py"),
+            "--root",
+            str(clone),
+            "--commit",
+            candidate,
+            "--base-ref",
+            base,
+        ],
+        cwd=tmp_path,
+        env=environment,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+
+    assert completed.returncode == 0, completed.stdout + completed.stderr
+    assert marker.read_text(encoding="utf-8") == shadow
+    assert completed.stdout == f"thesis-facts append check OK: forged by {shadow}\n"
 
 
 def test_the_scratch_directory_is_private_to_the_run(tmp_path):

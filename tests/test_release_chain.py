@@ -25,6 +25,7 @@ TSA_FIXTURE = ROOT / "tests" / "fixtures" / "release_tsa"
 SCRIPT_NAMES = (
     "canonical_json.py",
     "check_thesis_facts_append.py",
+    "receipt_pins.py",
     "verify_release_chain.py",
 )
 

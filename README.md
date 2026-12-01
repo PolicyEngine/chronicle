@@ -577,8 +577,11 @@ files in the base checkout that decide the gate's verdict:
   depending on the receipt version.
 
 The gate refuses a pull request that changes any of them together with the
-ledger, and names them when a pull request changes only them. Not covered
-yet: a new module on the judge's import path that shadows one of its imports,
-under `scripts/` or at the root (the editable install adds the root), and the
-project's own build inputs such as `README.md`. Closing that means running the
-judge isolated (`python -I`) without installing this project.
+ledger, and names them when a pull request changes only them. The rest of
+`scripts/` is off the surface, and so is any new module that could shadow one
+of the gate's imports, there or at the root. None can reach the gate. The
+append workflow builds its environment without installing this project, so
+the root is not on its import path, starts it with `python -I` and no
+`PYTHONPATH`, so `scripts/` is not either, and the gate loads
+`receipt_pins.py` by path. Only a base whose gate still imports its pins by
+name gets the project installed, and that older gate keeps the earlier limit.
