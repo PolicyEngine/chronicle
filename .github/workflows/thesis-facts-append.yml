@@ -112,14 +112,18 @@ jobs:
           # sitecustomize/ package); started this way, the gate never imports
           # it. `uv run --no-sync` keeps uv from installing the project again.
           #
-          # A base gate that still imports its pins as scripts.receipt_pins
-          # finds them only through that root, so for such a base alone the
-          # project is installed as before, and the base keeps that older
-          # gate's limits. The check reads base-owned code, which the
-          # candidate cannot change. Delete the first branch below once no
-          # base reachable from this branch imports its pins by name. A gate
-          # older than the pins imports its sibling scripts by name, cannot
-          # start this way, and stops the step.
+          # A base gate that still imports its pins by name finds them only
+          # as scripts.receipt_pins, through that root, so for such a base
+          # alone the project is installed as before. -I still keeps scripts/
+          # off sys.path, but the root is on it, last, so a module there that
+          # the old gate looks up and finds nowhere earlier (a root
+          # receipt_pins.py, a scripts/__init__.py or a scripts/receipt_pins/
+          # package) still reaches it. The check reads the base checkout's
+          # copy of the gate, which the candidate cannot change. Delete the
+          # first branch below once no pull request into this branch can
+          # still have a base from before the gate loaded its pins by path. A
+          # gate older than the pins imports its sibling scripts by name,
+          # cannot start this way, and stops the step.
           base_gate_script="$base_gate/scripts/check_thesis_facts_append.py"
           if grep -qE '^[[:space:]]*from scripts\.receipt_pins import ' \
             "$base_gate_script"; then
@@ -202,9 +206,9 @@ jobs:
             # in the trusted job above, the env does not install this
             # project and every start uses `python -I` with no PYTHONPATH,
             # so no module in the base's scripts/ or at its root can stand in
-            # for one the gate imports, except for a base gate that still
-            # imports its pins by name. Delete the first branch below once
-            # no base reachable from this branch does.
+            # for one the gate imports, except in a base whose gate still
+            # imports its pins by name (see the trusted job above). Delete
+            # the first branch below when the trusted job's goes.
             base_gate_script="$base_gate/scripts/check_thesis_facts_append.py"
             if grep -qE '^[[:space:]]*from scripts\.receipt_pins import ' \
               "$base_gate_script"; then
