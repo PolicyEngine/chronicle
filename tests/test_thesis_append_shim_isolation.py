@@ -57,6 +57,7 @@ def _subject_line(clone: pathlib.Path, candidate: str, base: str | None) -> str:
         line += f" base commit {base} tree {_git(clone, 'rev-parse', base + '^{tree}')}"
     return line
 
+
 # A commit id of the right shape that no repository holds.
 ABSENT_OBJECT_ID = "0" * 40
 
@@ -940,6 +941,412 @@ def test_a_true_append_is_accepted_end_to_end(tmp_path):
     assert completed.returncode == 0, completed.stdout + completed.stderr
     assert f"+{APPENDED_ROW_COUNT} appended vs base" in completed.stdout
     _assert_nothing_left_behind(clone, tmp_path / "tmp")
+
+
+# Files that decide a verdict when they sit in the judging checkout, one per
+# way in: the pins the shim imports, the uv and hatchling inputs the workflow
+# provisions the judge from, the attributes git checks the judge out with,
+# and files that are not there today but would be read if added.
+# Before PolicyEngine/chronicle#308 the first three were off the gate surface,
+# so a resolver-shaped append that also edited them was judged as plain data
+# and never named them (PolicyEngine/chronicle#299 review).
+GATE_DECIDERS = (
+    "scripts/receipt_pins.py",
+    "pyproject.toml",
+    "uv.lock",
+    "uv.toml",
+    ".python-version",
+    ".python-versions",
+    "hatch.toml",
+    "hatch_build.py",
+    "scripts/sitecustomize.py",
+    "sitecustomize.py",
+    "scripts/__pycache__/receipt_pins.cpython-314.pyc",
+    ".venv/lib/python3.14/site-packages/zz_injected.pth",
+    ".gitattributes",
+    "releases/.gitattributes",
+    "scripts/.gitattributes",
+    ".github/.gitattributes",
+    ".github/workflows/.gitattributes",
+)
+
+# A "dir/**" entry matches only paths below dir, so these directories are also
+# on the surface bare: a symlink committed in their place is a decider too.
+# (releases/anchors is listed bare as well; the chain checks refuse a symlink
+# there on their own.)
+SURFACE_DIRECTORIES = (".venv", "scripts/__pycache__")
+
+
+def _change_gate_decider(relative: str):
+    """Return a mutation that changes one decider, or adds it if absent."""
+
+    def mutate(root: pathlib.Path) -> None:
+        path = root / relative
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with path.open("a", encoding="utf-8") as handle:
+            handle.write("# a change riding the proposal\n")
+
+    return mutate
+
+
+def _force_add(relative: str):
+    """Stage one path even where an ignore file lists it.
+
+    ``__pycache__`` and ``.venv`` are commonly ignored, and the default global
+    ignore file applies even with GIT_CONFIG_GLOBAL unset, so ``git add -A``
+    alone could leave the decider out of the candidate.
+    """
+
+    def stage(root: pathlib.Path) -> None:
+        _git(root, "add", "--force", "--", relative)
+
+    return stage
+
+
+def _copy_existing_gate_deciders(root: pathlib.Path) -> None:
+    """Put the repository's own copy of every decider it has into the base."""
+
+    for relative in GATE_DECIDERS:
+        source = ROOT / relative
+        if source.is_file():
+            destination = root / relative
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(source, destination)
+
+
+@pytest.mark.parametrize("relative", GATE_DECIDERS)
+def test_an_append_that_also_changes_a_gate_decider_is_refused_as_mixed(
+    tmp_path, relative
+):
+    """The witnessed append plus one decider change cannot pass as data.
+
+    The refusal comes before any ledger check and names the decider, so a trust
+    change can no longer ride an append that the resolver merges on its own.
+    """
+
+    clone, base, candidate = _replay_latest_release(
+        tmp_path,
+        prepare=_copy_existing_gate_deciders,
+        mutate=_change_gate_decider(relative),
+        mutate_index=_force_add(relative),
+    )
+
+    completed = _run_shim(
+        clone, commit=candidate, base_ref=base, temporary_root=tmp_path / "tmp"
+    )
+
+    assert completed.returncode == 1, completed.stdout + completed.stderr
+    assert completed.stdout == ""
+    assert f"{FAILED}mixed data/gate proposal is forbidden: " in completed.stderr
+    assert (
+        f"; GATE_SURFACE changes={[relative]!r}; split them into separate pull requests"
+    ) in completed.stderr
+    _assert_nothing_left_behind(clone, tmp_path / "tmp")
+
+
+@pytest.mark.parametrize("relative", GATE_DECIDERS)
+def test_a_gate_decider_change_alone_is_a_named_gate_only_proposal(tmp_path, relative):
+    clone, base = _replay_current_state(tmp_path)
+    _copy_existing_gate_deciders(clone)
+    base = _commit(clone, "deciders in the base")
+    _change_gate_decider(relative)(clone)
+    candidate = _commit(clone, f"change {relative}", _force_add(relative))
+
+    completed = _run_shim(
+        clone, commit=candidate, base_ref=base, temporary_root=tmp_path / "tmp"
+    )
+
+    assert completed.returncode == 0, completed.stdout + completed.stderr
+    assert completed.stdout.splitlines() == [
+        "thesis-facts append check OK: gate-only proposal; DATA_SURFACE "
+        f"unchanged; GATE_SURFACE changes={[relative]!r}",
+        _subject_line(clone, candidate, base),
+    ]
+    _assert_nothing_left_behind(clone, tmp_path / "tmp")
+
+
+def _link_surface_directory(relative: str):
+    """Return a mutation that commits a symlink where a surface directory goes."""
+
+    def mutate(root: pathlib.Path) -> None:
+        path = root / relative
+        if path.is_symlink() or path.is_file():
+            path.unlink()
+        elif path.exists():
+            shutil.rmtree(path)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.symlink_to("ledger" if "/" not in relative else "../ledger")
+
+    return mutate
+
+
+@pytest.mark.parametrize("relative", SURFACE_DIRECTORIES)
+def test_an_append_beside_a_symlinked_surface_directory_is_refused_as_mixed(
+    tmp_path, relative
+):
+    clone, base, candidate = _replay_latest_release(
+        tmp_path,
+        mutate=_link_surface_directory(relative),
+        mutate_index=_force_add(relative),
+    )
+    assert _git(clone, "ls-tree", candidate, "--", relative).startswith("120000 ")
+
+    completed = _run_shim(
+        clone, commit=candidate, base_ref=base, temporary_root=tmp_path / "tmp"
+    )
+
+    assert completed.returncode == 1, completed.stdout + completed.stderr
+    assert completed.stdout == ""
+    assert f"{FAILED}mixed data/gate proposal is forbidden: " in completed.stderr
+    assert f"GATE_SURFACE changes=[{relative!r}" in completed.stderr
+    _assert_nothing_left_behind(clone, tmp_path / "tmp")
+
+
+def test_an_append_beside_unchanged_gate_deciders_still_passes(tmp_path):
+    """The resolver's shape: ledger and release files only, deciders untouched."""
+
+    clone, base, candidate = _replay_latest_release(
+        tmp_path, prepare=_copy_existing_gate_deciders
+    )
+    changed = set(_git(clone, "diff", "--name-only", base, candidate).splitlines())
+    assert changed and all(
+        path.startswith(("ledger/", "releases/manifests/")) for path in changed
+    ), changed
+
+    completed = _run_shim(
+        clone, commit=candidate, base_ref=base, temporary_root=tmp_path / "tmp"
+    )
+
+    assert completed.returncode == 0, completed.stdout + completed.stderr
+    assert completed.stdout == (
+        f"{APPEND_GATE_OK}\n{_subject_line(clone, candidate, base)}\n"
+    )
+    _assert_nothing_left_behind(clone, tmp_path / "tmp")
+
+
+def test_an_append_beside_a_catalog_builder_change_is_still_data(tmp_path):
+    """A script the gate never reads stays off the surface.
+
+    PolicyEngine/chronicle#128 shipped scripts/build_series_catalog.py with the
+    ledger/series_catalog.json it generates, and the catalog tests require the
+    two to land together. With all of scripts/ on the surface, that shape would
+    be refused as mixed and could not be split.
+    """
+
+    builder = "scripts/build_series_catalog.py"
+
+    def prepare(root: pathlib.Path) -> None:
+        (root / "scripts").mkdir(exist_ok=True)
+        shutil.copyfile(ROOT / builder, root / builder)
+
+    clone, base, candidate = _replay_latest_release(
+        tmp_path, prepare=prepare, mutate=_change_gate_decider(builder)
+    )
+    changed = set(_git(clone, "diff", "--name-only", base, candidate).splitlines())
+    assert builder in changed, changed
+
+    completed = _run_shim(
+        clone, commit=candidate, base_ref=base, temporary_root=tmp_path / "tmp"
+    )
+
+    assert completed.returncode == 0, completed.stdout + completed.stderr
+    assert completed.stdout == (
+        f"{APPEND_GATE_OK}\n{_subject_line(clone, candidate, base)}\n"
+    )
+    _assert_nothing_left_behind(clone, tmp_path / "tmp")
+
+
+OPENED_FILES_DRIVER = """\
+import json
+import os
+import pathlib
+import sys
+
+opened = set()
+
+
+def _record(event, arguments):
+    if event == "open" and isinstance(arguments[0], (str, bytes, os.PathLike)):
+        opened.add(os.fsdecode(arguments[0]))
+
+
+sys.addaudithook(_record)
+sys.path.insert(0, {scripts!r})
+
+import check_thesis_facts_append as shim  # noqa: E402
+
+try:
+    code = shim.main()
+finally:
+    opened.update(
+        getattr(module, "__file__", None) or "" for module in list(sys.modules.values())
+    )
+    pathlib.Path({report!r}).write_text(json.dumps(sorted(opened)), encoding="utf-8")
+raise SystemExit(code)
+"""
+
+
+def test_every_file_the_gate_reads_from_its_own_checkout_is_on_the_gate_surface(
+    tmp_path,
+):
+    """The invariant behind GATE_SURFACE, measured on an accepting run.
+
+    Every file the gate process opens or imports from inside the judging
+    checkout is on the surface. That is the pins, the gate's scripts, the
+    trust anchors, and the installed receipt wheel, which lives in the
+    checkout's own .venv just as it does in the workflow's base-gate clone.
+    """
+
+    from receipt.append_gate import _matches_surface
+
+    from scripts.receipt_pins import APPEND_GATE_SPEC
+
+    clone, base, candidate = _replay_latest_release(tmp_path)
+    report = tmp_path / "opened.json"
+    driver = tmp_path / "driver" / "driver.py"
+    driver.parent.mkdir()
+    driver.write_text(
+        OPENED_FILES_DRIVER.format(scripts=str(SHIM_SCRIPTS), report=str(report)),
+        encoding="utf-8",
+    )
+
+    completed = subprocess.run(
+        [
+            sys.executable,
+            str(driver),
+            "--root",
+            str(clone),
+            "--commit",
+            candidate,
+            "--base-ref",
+            base,
+        ],
+        cwd=clone,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert completed.returncode == 0, completed.stdout + completed.stderr
+
+    root = ROOT.resolve()
+    inside = set()
+    for name in json.loads(report.read_text(encoding="utf-8")):
+        if not name:
+            continue
+        path = pathlib.Path(name)
+        if not path.is_absolute():
+            path = clone / path
+        resolved = path.resolve()
+        if resolved.is_relative_to(root):
+            inside.add(resolved.relative_to(root).as_posix())
+    assert "scripts/receipt_pins.py" in inside
+    assert any(path.startswith("releases/anchors/") for path in inside), inside
+    off_surface = sorted(
+        path
+        for path in inside
+        if not _matches_surface(path, APPEND_GATE_SPEC.gate_surface)
+    )
+    assert off_surface == [], off_surface
+
+
+def test_the_gate_surface_covers_the_judges_import_path_and_environment():
+    """What a run cannot show: files that would decide a verdict if added.
+
+    The judge runs a script in scripts/, so scripts/ is sys.path[0], and both
+    pull request jobs also put it on PYTHONPATH, where a sitecustomize.py runs
+    at startup. Python also loads an unchecked-hash .pyc from
+    scripts/__pycache__ in place of its source. The judge's environment comes
+    from the base's own uv project, built with hatchling, so its inputs are on
+    the surface too, and so is every .gitattributes git applies to a surface
+    file when it checks the judge out. The rest of scripts/ is not: the
+    catalog builder ships with the catalog it generates.
+    """
+
+    from receipt.append_gate import _matches_surface
+
+    from scripts.receipt_pins import APPEND_GATE_SPEC
+
+    workflow = (ROOT / ".github" / "workflows" / "thesis-facts-append.yml").read_text(
+        encoding="utf-8"
+    )
+    assert 'PYTHONPATH="$base_gate/scripts"' in workflow
+    assert 'uv sync --locked --no-dev --project "$base_gate"' in workflow
+    assert SHIM.parent.relative_to(ROOT).as_posix() == "scripts"
+    pyproject = (ROOT / "pyproject.toml").read_text(encoding="utf-8")
+    assert 'build-backend = "hatchling.build"' in pyproject
+    assert APPEND_GATE_SPEC.gate_surface == {
+        "scripts/check_thesis_facts_append.py",
+        "scripts/verify_release_chain.py",
+        "scripts/canonical_json.py",
+        "scripts/cut_release_manifest.py",
+        "scripts/receipt_pins.py",
+        "scripts/sitecustomize.py",
+        "sitecustomize.py",
+        "scripts/__pycache__",
+        "scripts/__pycache__/**",
+        ".github/workflows/thesis-facts-append.yml",
+        "pyproject.toml",
+        "uv.lock",
+        "uv.toml",
+        ".python-version",
+        ".python-versions",
+        ".venv",
+        ".venv/**",
+        "hatch.toml",
+        "hatch_build.py",
+        ".gitattributes",
+        "releases/.gitattributes",
+        "scripts/.gitattributes",
+        ".github/.gitattributes",
+        ".github/workflows/.gitattributes",
+        "releases/anchors",
+        "releases/anchors/**",
+    }
+    # Every "dir/**" entry is also listed bare, so dir itself is covered.
+    for pattern in APPEND_GATE_SPEC.gate_surface:
+        if pattern.endswith("/**"):
+            assert pattern[: -len("/**")] in APPEND_GATE_SPEC.gate_surface, pattern
+    # Every .gitattributes above a surface entry is on the surface; one inside
+    # a "dir/**" entry is covered by that entry.
+    for pattern in APPEND_GATE_SPEC.gate_surface:
+        parts = pattern.removesuffix("/**").split("/")
+        for depth in range(len(parts)):
+            attributes = "/".join((*parts[:depth], ".gitattributes"))
+            assert _matches_surface(attributes, APPEND_GATE_SPEC.gate_surface), (
+                pattern,
+                attributes,
+            )
+    assert not _matches_surface(
+        "scripts/build_series_catalog.py", APPEND_GATE_SPEC.gate_surface
+    )
+
+
+@pytest.mark.xfail(
+    strict=True,
+    raises=AssertionError,
+    reason=(
+        "open limit: a new module on the judge's import path (under scripts/, "
+        "or at the root through the editable install) that shadows one of its "
+        "imports is not on the gate surface; the fix is to run the judge "
+        "isolated (python -I) without installing this project"
+    ),
+)
+@pytest.mark.parametrize(
+    "shadow",
+    [
+        "scripts/tempfile.py",
+        "scripts/receipt/__init__.py",
+        "scripts/receipt_pins/__init__.py",
+        "scripts/sitecustomize/__init__.py",
+        "sitecustomize/__init__.py",
+    ],
+)
+def test_a_module_that_shadows_a_gate_import_is_on_the_gate_surface(shadow):
+    from receipt.append_gate import _matches_surface
+
+    from scripts.receipt_pins import APPEND_GATE_SPEC
+
+    assert _matches_surface(shadow, APPEND_GATE_SPEC.gate_surface)
 
 
 def test_the_scratch_directory_is_private_to_the_run(tmp_path):
