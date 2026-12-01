@@ -88,12 +88,13 @@ APPEND_GATE_SPEC = AppendGateSpec(
     ),
     # The files in the judging (base) checkout that decide the gate's verdict:
     # the gate's code and pins, the trust anchors, the files that build its
-    # interpreter and environment, and the append workflow. A proposal that
-    # changes one of them together with the ledger is refused as mixed, and a
-    # proposal that changes only these is reported by name. A "dir/**" entry
-    # matches only paths below dir, so each one is also listed bare: otherwise
-    # a symlink or file committed at dir itself would be unclassified, and
-    # dropped on the data path.
+    # interpreter and environment, the append workflow, and the .gitattributes
+    # files git applies to any of them. A proposal that changes one of them
+    # together with the ledger is refused as mixed, and a proposal that
+    # changes only these is reported by name. A "dir/**" entry matches only
+    # paths below dir, so each one is also listed bare: otherwise a symlink or
+    # file committed at dir itself would be unclassified, and dropped on the
+    # data path.
     #
     # Not covered: modules on the judge's import path that this list cannot
     # name in advance.
@@ -142,10 +143,21 @@ APPEND_GATE_SPEC = AppendGateSpec(
             ".venv/**",
             "hatch.toml",
             "hatch_build.py",
-            # Git applies these when it checks out the judge, so they decide
-            # the bytes of the anchors it pins.
+            # Git applies the .gitattributes in each directory above a file
+            # when it checks out the judge, so every one above an entry here
+            # is listed. The root and releases/ files decide the bytes of the
+            # anchors the judge pins. The scripts/ file reaches the gate's
+            # Python, and the .github/ files reach no entry here but the
+            # workflow, which the judge does not read. Receipt refuses filter,
+            # ident and working-tree-encoding on every surface path, and
+            # Python reads either line ending, so these three cannot change a
+            # verdict today. They are listed so that this does not depend on
+            # the receipt version.
             ".gitattributes",
             "releases/.gitattributes",
+            "scripts/.gitattributes",
+            ".github/.gitattributes",
+            ".github/workflows/.gitattributes",
             "releases/anchors",
             "releases/anchors/**",
         }

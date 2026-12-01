@@ -945,7 +945,7 @@ def test_a_true_append_is_accepted_end_to_end(tmp_path):
 
 # Files that decide a verdict when they sit in the judging checkout, one per
 # way in: the pins the shim imports, the uv and hatchling inputs the workflow
-# provisions the judge from, the attributes git checks the anchors out with,
+# provisions the judge from, the attributes git checks the judge out with,
 # and files that are not there today but would be read if added.
 # Before PolicyEngine/chronicle#308 the first three were off the gate surface,
 # so a resolver-shaped append that also edited them was judged as plain data
@@ -965,6 +965,9 @@ GATE_DECIDERS = (
     ".venv/lib/python3.14/site-packages/zz_injected.pth",
     ".gitattributes",
     "releases/.gitattributes",
+    "scripts/.gitattributes",
+    ".github/.gitattributes",
+    ".github/workflows/.gitattributes",
 )
 
 # A "dir/**" entry matches only paths below dir, so these directories are also
@@ -1254,9 +1257,9 @@ def test_the_gate_surface_covers_the_judges_import_path_and_environment():
     at startup. Python also loads an unchecked-hash .pyc from
     scripts/__pycache__ in place of its source. The judge's environment comes
     from the base's own uv project, built with hatchling, so its inputs are on
-    the surface too, and git's attributes decide the anchor bytes it checks
-    out. The rest of scripts/ is not: the catalog builder ships with the
-    catalog it generates.
+    the surface too, and so is every .gitattributes git applies to a surface
+    file when it checks the judge out. The rest of scripts/ is not: the
+    catalog builder ships with the catalog it generates.
     """
 
     from receipt.append_gate import _matches_surface
@@ -1293,6 +1296,9 @@ def test_the_gate_surface_covers_the_judges_import_path_and_environment():
         "hatch_build.py",
         ".gitattributes",
         "releases/.gitattributes",
+        "scripts/.gitattributes",
+        ".github/.gitattributes",
+        ".github/workflows/.gitattributes",
         "releases/anchors",
         "releases/anchors/**",
     }
@@ -1300,6 +1306,16 @@ def test_the_gate_surface_covers_the_judges_import_path_and_environment():
     for pattern in APPEND_GATE_SPEC.gate_surface:
         if pattern.endswith("/**"):
             assert pattern[: -len("/**")] in APPEND_GATE_SPEC.gate_surface, pattern
+    # Every .gitattributes above a surface entry is on the surface; one inside
+    # a "dir/**" entry is covered by that entry.
+    for pattern in APPEND_GATE_SPEC.gate_surface:
+        parts = pattern.removesuffix("/**").split("/")
+        for depth in range(len(parts)):
+            attributes = "/".join((*parts[:depth], ".gitattributes"))
+            assert _matches_surface(attributes, APPEND_GATE_SPEC.gate_surface), (
+                pattern,
+                attributes,
+            )
     assert not _matches_surface(
         "scripts/build_series_catalog.py", APPEND_GATE_SPEC.gate_surface
     )

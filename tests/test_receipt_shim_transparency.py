@@ -136,8 +136,8 @@ def test_the_shim_gate_surface_deliberately_widens_the_originals() -> None:
 
     The originals' GATE_SURFACE predates scripts/receipt_pins.py, where the
     shim's trust pins now live, and never listed the files that build the
-    judge's interpreter and environment or decide the anchor bytes it checks
-    out. The shim's surface covers every original entry and adds exactly
+    judge's interpreter and environment or the .gitattributes git checks it
+    out with. The shim's surface covers every original entry and adds exactly
     those, so a proposal that changes one of them is refused as mixed (with
     rows) or named as gate-only (alone), where the original judged it as plain
     data.
@@ -175,6 +175,9 @@ def test_the_shim_gate_surface_deliberately_widens_the_originals() -> None:
         "hatch_build.py",
         ".gitattributes",
         "releases/.gitattributes",
+        "scripts/.gitattributes",
+        ".github/.gitattributes",
+        ".github/workflows/.gitattributes",
         "releases/anchors",
     }
     assert shim_gate - original_gate == widened

@@ -568,8 +568,13 @@ files in the base checkout that decide the gate's verdict:
   `uv.lock`, `uv.toml`, `.python-version`, `.python-versions`, `.venv`,
   `hatch.toml`, `hatch_build.py`, `sitecustomize.py` (in `scripts/` and at
   the root) and `scripts/__pycache__`;
-- `.gitattributes` and `releases/.gitattributes`, which decide the anchor
-  bytes git checks out.
+- every `.gitattributes` git applies to these files when it checks out the
+  judge: at the root and in `releases/`, which decide the anchor bytes, and
+  in `scripts/`, `.github/` and `.github/workflows/`. Receipt already refuses
+  `filter`, `ident` and `working-tree-encoding` on the gate's scripts and the
+  workflow, and line endings do not change how Python reads a script, so
+  these three cannot change a verdict today; listing them keeps that from
+  depending on the receipt version.
 
 The gate refuses a pull request that changes any of them together with the
 ledger, and names them when a pull request changes only them. Not covered
