@@ -86,19 +86,31 @@ APPEND_GATE_SPEC = AppendGateSpec(
             (f"releases/anchors/{LEDGER_SPEC.producer_public_key_filename}"),
         }
     ),
-    # The files in the judging (base) checkout that the gate reads, and the
-    # files that set up its interpreter and environment. A proposal that
+    # The files in the judging (base) checkout that decide the gate's verdict:
+    # the gate's code and pins, the trust anchors, the files that build its
+    # interpreter and environment, and the append workflow. A proposal that
     # changes one of them together with the ledger is refused as mixed, and a
-    # proposal that changes only these is reported by name.
+    # proposal that changes only these is reported by name. A "dir/**" entry
+    # matches only paths below dir, so each one is also listed bare: otherwise
+    # a symlink or file committed at dir itself would be unclassified, and
+    # dropped on the data path.
     #
-    # Not covered: a new module under scripts/ that shadows an import (a
-    # scripts/tempfile.py, or a scripts/receipt/ package). The judge runs a
-    # script there, so scripts/ is sys.path[0], and both pull request jobs
-    # also put it on PYTHONPATH. Listing all of scripts/ would close that, but
-    # it would also refuse a catalog-builder change shipped with its
-    # regenerated ledger/series_catalog.json (as in #128), which the catalog
-    # tests require to land together. The fix is for the gate to stop
-    # importing from scripts/.
+    # Not covered: modules on the judge's import path that this list cannot
+    # name in advance.
+    # - The judge runs a script in scripts/, so scripts/ is sys.path[0], and
+    #   both pull request jobs also put it on PYTHONPATH. A new module there
+    #   shadows an import: a scripts/tempfile.py, a scripts/receipt/ package,
+    #   or another spelling of sitecustomize or receipt_pins (a package, a
+    #   sourceless .pyc, an extension module).
+    # - uv installs this project editable, and the .pth file that adds puts
+    #   the repository root on sys.path. So a new module at the root, such as
+    #   a sitecustomize/ package, can be imported at startup, and the editable
+    #   build also reads README.md.
+    # Listing all of scripts/ would close the first, but it would also refuse
+    # a catalog-builder change shipped with its regenerated
+    # ledger/series_catalog.json (as in #128), which the catalog tests require
+    # to land together. The fix for both is in how the workflow runs the
+    # judge: isolated (python -I), without installing this project.
     gate_surface=frozenset(
         {
             "scripts/check_thesis_facts_append.py",
@@ -106,21 +118,35 @@ APPEND_GATE_SPEC = AppendGateSpec(
             "scripts/canonical_json.py",
             "scripts/cut_release_manifest.py",
             "scripts/receipt_pins.py",
-            # Python runs a sitecustomize.py it finds on PYTHONPATH at
-            # startup, and loads an unchecked-hash .pyc from __pycache__ in
-            # place of its source.
+            # Python runs a sitecustomize.py it finds on PYTHONPATH, or on
+            # the path the editable install adds, at startup, and loads an
+            # unchecked-hash .pyc from __pycache__ in place of its source.
             "scripts/sitecustomize.py",
+            "sitecustomize.py",
+            "scripts/__pycache__",
             "scripts/__pycache__/**",
             ".github/workflows/thesis-facts-append.yml",
             # `uv sync --locked --no-dev --project <base>` builds the judge's
             # environment from these, including the receipt version that
             # implements the gate. uv also reads the project's uv.toml and
-            # .python-version, and reuses a .venv it finds there.
+            # .python-version (or .python-versions), and reuses a .venv it
+            # finds there. It installs this project with hatchling, which
+            # reads hatch.toml and runs a hatch_build.py hook when one is
+            # configured.
             "pyproject.toml",
             "uv.lock",
             "uv.toml",
             ".python-version",
+            ".python-versions",
+            ".venv",
             ".venv/**",
+            "hatch.toml",
+            "hatch_build.py",
+            # Git applies these when it checks out the judge, so they decide
+            # the bytes of the anchors it pins.
+            ".gitattributes",
+            "releases/.gitattributes",
+            "releases/anchors",
             "releases/anchors/**",
         }
     ),

@@ -944,8 +944,9 @@ def test_a_true_append_is_accepted_end_to_end(tmp_path):
 
 
 # Files that decide a verdict when they sit in the judging checkout, one per
-# way in: the pins the shim imports, the uv inputs the workflow provisions the
-# judge from, and files that are not there today but would be read if added.
+# way in: the pins the shim imports, the uv and hatchling inputs the workflow
+# provisions the judge from, the attributes git checks the anchors out with,
+# and files that are not there today but would be read if added.
 # Before PolicyEngine/chronicle#308 the first three were off the gate surface,
 # so a resolver-shaped append that also edited them was judged as plain data
 # and never named them (PolicyEngine/chronicle#299 review).
@@ -955,10 +956,22 @@ GATE_DECIDERS = (
     "uv.lock",
     "uv.toml",
     ".python-version",
+    ".python-versions",
+    "hatch.toml",
+    "hatch_build.py",
     "scripts/sitecustomize.py",
+    "sitecustomize.py",
     "scripts/__pycache__/receipt_pins.cpython-314.pyc",
     ".venv/lib/python3.14/site-packages/zz_injected.pth",
+    ".gitattributes",
+    "releases/.gitattributes",
 )
+
+# A "dir/**" entry matches only paths below dir, so these directories are also
+# on the surface bare: a symlink committed in their place is a decider too.
+# (releases/anchors is listed bare as well; the chain checks refuse a symlink
+# there on their own.)
+SURFACE_DIRECTORIES = (".venv", "scripts/__pycache__")
 
 
 def _change_gate_decider(relative: str):
@@ -1046,6 +1059,43 @@ def test_a_gate_decider_change_alone_is_a_named_gate_only_proposal(tmp_path, rel
         f"unchanged; GATE_SURFACE changes={[relative]!r}",
         _subject_line(clone, candidate, base),
     ]
+    _assert_nothing_left_behind(clone, tmp_path / "tmp")
+
+
+def _link_surface_directory(relative: str):
+    """Return a mutation that commits a symlink where a surface directory goes."""
+
+    def mutate(root: pathlib.Path) -> None:
+        path = root / relative
+        if path.is_symlink() or path.is_file():
+            path.unlink()
+        elif path.exists():
+            shutil.rmtree(path)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.symlink_to("ledger" if "/" not in relative else "../ledger")
+
+    return mutate
+
+
+@pytest.mark.parametrize("relative", SURFACE_DIRECTORIES)
+def test_an_append_beside_a_symlinked_surface_directory_is_refused_as_mixed(
+    tmp_path, relative
+):
+    clone, base, candidate = _replay_latest_release(
+        tmp_path,
+        mutate=_link_surface_directory(relative),
+        mutate_index=_force_add(relative),
+    )
+    assert _git(clone, "ls-tree", candidate, "--", relative).startswith("120000 ")
+
+    completed = _run_shim(
+        clone, commit=candidate, base_ref=base, temporary_root=tmp_path / "tmp"
+    )
+
+    assert completed.returncode == 1, completed.stdout + completed.stderr
+    assert completed.stdout == ""
+    assert f"{FAILED}mixed data/gate proposal is forbidden: " in completed.stderr
+    assert f"GATE_SURFACE changes=[{relative!r}" in completed.stderr
     _assert_nothing_left_behind(clone, tmp_path / "tmp")
 
 
@@ -1203,9 +1253,10 @@ def test_the_gate_surface_covers_the_judges_import_path_and_environment():
     pull request jobs also put it on PYTHONPATH, where a sitecustomize.py runs
     at startup. Python also loads an unchecked-hash .pyc from
     scripts/__pycache__ in place of its source. The judge's environment comes
-    from the base's own uv project, so its inputs are on the surface too. The
-    rest of scripts/ is not: the catalog builder ships with the catalog it
-    generates.
+    from the base's own uv project, built with hatchling, so its inputs are on
+    the surface too, and git's attributes decide the anchor bytes it checks
+    out. The rest of scripts/ is not: the catalog builder ships with the
+    catalog it generates.
     """
 
     from receipt.append_gate import _matches_surface
@@ -1218,23 +1269,37 @@ def test_the_gate_surface_covers_the_judges_import_path_and_environment():
     assert 'PYTHONPATH="$base_gate/scripts"' in workflow
     assert 'uv sync --locked --no-dev --project "$base_gate"' in workflow
     assert SHIM.parent.relative_to(ROOT).as_posix() == "scripts"
-    for required in (
+    pyproject = (ROOT / "pyproject.toml").read_text(encoding="utf-8")
+    assert 'build-backend = "hatchling.build"' in pyproject
+    assert APPEND_GATE_SPEC.gate_surface == {
         "scripts/check_thesis_facts_append.py",
         "scripts/verify_release_chain.py",
         "scripts/canonical_json.py",
         "scripts/cut_release_manifest.py",
         "scripts/receipt_pins.py",
         "scripts/sitecustomize.py",
+        "sitecustomize.py",
+        "scripts/__pycache__",
         "scripts/__pycache__/**",
         ".github/workflows/thesis-facts-append.yml",
         "pyproject.toml",
         "uv.lock",
         "uv.toml",
         ".python-version",
+        ".python-versions",
+        ".venv",
         ".venv/**",
+        "hatch.toml",
+        "hatch_build.py",
+        ".gitattributes",
+        "releases/.gitattributes",
+        "releases/anchors",
         "releases/anchors/**",
-    ):
-        assert required in APPEND_GATE_SPEC.gate_surface, required
+    }
+    # Every "dir/**" entry is also listed bare, so dir itself is covered.
+    for pattern in APPEND_GATE_SPEC.gate_surface:
+        if pattern.endswith("/**"):
+            assert pattern[: -len("/**")] in APPEND_GATE_SPEC.gate_surface, pattern
     assert not _matches_surface(
         "scripts/build_series_catalog.py", APPEND_GATE_SPEC.gate_surface
     )
@@ -1242,14 +1307,23 @@ def test_the_gate_surface_covers_the_judges_import_path_and_environment():
 
 @pytest.mark.xfail(
     strict=True,
+    raises=AssertionError,
     reason=(
-        "open limit: a new module under scripts/ that shadows one of the gate's "
-        "imports is not on the gate surface; the fix is for the gate to stop "
-        "importing from scripts/"
+        "open limit: a new module on the judge's import path (under scripts/, "
+        "or at the root through the editable install) that shadows one of its "
+        "imports is not on the gate surface; the fix is to run the judge "
+        "isolated (python -I) without installing this project"
     ),
 )
 @pytest.mark.parametrize(
-    "shadow", ["scripts/tempfile.py", "scripts/receipt/__init__.py"]
+    "shadow",
+    [
+        "scripts/tempfile.py",
+        "scripts/receipt/__init__.py",
+        "scripts/receipt_pins/__init__.py",
+        "scripts/sitecustomize/__init__.py",
+        "sitecustomize/__init__.py",
+    ],
 )
 def test_a_module_that_shadows_a_gate_import_is_on_the_gate_surface(shadow):
     from receipt.append_gate import _matches_surface

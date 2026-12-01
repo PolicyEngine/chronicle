@@ -559,12 +559,21 @@ environment. Verification machinery is consumed from the `receipt`
 package with this repository's trust pins committed in
 `scripts/receipt_pins.py`; see `releases/README.md` (immutable
 post-genesis, like everything under `releases/`) for the schema, offline
-verification procedure, and security limits. The gate surface in that file
-lists the base-checkout files the gate reads (its scripts, the trust pins, the
-anchors and the append workflow), plus the files that set up its interpreter
-and environment: `scripts/sitecustomize.py`, `scripts/__pycache__/`,
-`pyproject.toml`, `uv.lock`, `uv.toml`, `.python-version` and `.venv/`. The
-gate refuses a pull request that changes any of them together with the
-ledger, and names them when a pull request changes only them. A new module
-under `scripts/` that shadows one of the gate's imports is not on the surface
-yet.
+verification procedure, and security limits. The gate surface,
+`APPEND_GATE_SPEC.gate_surface` in `scripts/receipt_pins.py`, lists the
+files in the base checkout that decide the gate's verdict:
+
+- the gate's scripts, the trust pins, the anchors, and the append workflow;
+- the files that build its interpreter and environment: `pyproject.toml`,
+  `uv.lock`, `uv.toml`, `.python-version`, `.python-versions`, `.venv`,
+  `hatch.toml`, `hatch_build.py`, `sitecustomize.py` (in `scripts/` and at
+  the root) and `scripts/__pycache__`;
+- `.gitattributes` and `releases/.gitattributes`, which decide the anchor
+  bytes git checks out.
+
+The gate refuses a pull request that changes any of them together with the
+ledger, and names them when a pull request changes only them. Not covered
+yet: a new module on the judge's import path that shadows one of its imports,
+under `scripts/` or at the root (the editable install adds the root), and the
+project's own build inputs such as `README.md`. Closing that means running the
+judge isolated (`python -I`) without installing this project.

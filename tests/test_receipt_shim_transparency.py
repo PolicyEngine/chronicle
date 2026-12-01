@@ -135,10 +135,12 @@ def test_the_shim_gate_surface_deliberately_widens_the_originals() -> None:
     """The one place the pair is meant to disagree about classification.
 
     The originals' GATE_SURFACE predates scripts/receipt_pins.py, where the
-    shim's trust pins now live, and never listed the uv inputs that provision
-    the judge. The shim's surface covers every original entry and adds those,
-    so a proposal that changes one of them is refused as mixed (with rows) or
-    named as gate-only (alone), where the original judged it as plain data.
+    shim's trust pins now live, and never listed the files that build the
+    judge's interpreter and environment or decide the anchor bytes it checks
+    out. The shim's surface covers every original entry and adds exactly
+    those, so a proposal that changes one of them is refused as mixed (with
+    rows) or named as gate-only (alone), where the original judged it as plain
+    data.
     No case in this file changes such a file, so the byte-identity asserted
     here is unaffected; tests/test_thesis_append_shim_isolation.py holds the
     shim to the wider surface.
@@ -156,9 +158,30 @@ def test_the_shim_gate_surface_deliberately_widens_the_originals() -> None:
         else:
             assert _matches_surface(entry, shim_gate), entry
     assert _original_surface("DATA_SURFACE") == APPEND_GATE_SPEC.data_surface
-    for widened in ("scripts/receipt_pins.py", "pyproject.toml", "uv.lock"):
-        assert not _matches_surface(widened, original_gate), widened
-        assert _matches_surface(widened, shim_gate), widened
+    widened = {
+        "scripts/receipt_pins.py",
+        "scripts/sitecustomize.py",
+        "sitecustomize.py",
+        "scripts/__pycache__",
+        "scripts/__pycache__/**",
+        "pyproject.toml",
+        "uv.lock",
+        "uv.toml",
+        ".python-version",
+        ".python-versions",
+        ".venv",
+        ".venv/**",
+        "hatch.toml",
+        "hatch_build.py",
+        ".gitattributes",
+        "releases/.gitattributes",
+        "releases/anchors",
+    }
+    assert shim_gate - original_gate == widened
+    for entry in widened:
+        named = entry.removesuffix("/**")
+        assert not _matches_surface(named, original_gate), entry
+        assert _matches_surface(named, shim_gate), entry
 
 
 @pytest.fixture(scope="session")
