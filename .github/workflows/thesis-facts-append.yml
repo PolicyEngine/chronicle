@@ -118,18 +118,29 @@ jobs:
           # cannot run at all stops the step instead of being read as an old
           # one. Delete the second branch below once no base reachable from
           # this branch predates --commit.
+          #
+          # Every start of the base gate, the --help question included, uses
+          # `python -I` and sets no PYTHONPATH. -I keeps the script's own
+          # directory off sys.path and ignores PYTHON* variables. Most of
+          # scripts/ is off the gate surface, so an earlier data proposal can
+          # add a module there (a tempfile.py, or a receipt/ package); started
+          # this way, the gate never imports it. A gate that loads its pins by
+          # path needs nothing else. A gate that still imports them by name
+          # finds them as scripts.receipt_pins, through the base root that the
+          # project's editable install appends to sys.path. Keep the project
+          # installed until no base reachable from this branch imports its
+          # pins by name. A gate older than the pins imports its sibling
+          # scripts by name, cannot start this way, and stops the step.
           base_gate_help="$(
             uv run --locked --no-dev --project "$base_gate" \
-              python "$base_gate/scripts/check_thesis_facts_append.py" --help
+              python -I "$base_gate/scripts/check_thesis_facts_append.py" --help
           )"
 
           cd "$RUNNER_TEMP"
           case "$base_gate_help" in
             *--commit*)
-              PYTHONPATH="$base_gate/scripts" \
-                PYTHONNOUSERSITE=1 \
-                uv run --locked --no-dev --project "$base_gate" \
-                python "$base_gate/scripts/check_thesis_facts_append.py" \
+              uv run --locked --no-dev --project "$base_gate" \
+                python -I "$base_gate/scripts/check_thesis_facts_append.py" \
                   --root "$candidate" \
                   --commit "$MERGE_SHA" \
                   --base-ref "$BASE_SHA"
@@ -139,10 +150,8 @@ jobs:
                 "judges the working tree at $candidate, without binding its" \
                 "verdict to $MERGE_SHA. This is the base's own guarantee and" \
                 "the only one available against that base." >&2
-              PYTHONPATH="$base_gate/scripts" \
-                PYTHONNOUSERSITE=1 \
-                uv run --locked --no-dev --project "$base_gate" \
-                python "$base_gate/scripts/check_thesis_facts_append.py" \
+              uv run --locked --no-dev --project "$base_gate" \
+                python -I "$base_gate/scripts/check_thesis_facts_append.py" \
                   --root "$candidate" \
                   --base-ref "$BASE_SHA"
               ;;
@@ -185,19 +194,19 @@ jobs:
             [[ "$workspace_sha" =~ ^[0-9a-f]{40,64}$ ]]
 
             # As in the trusted job above: the commit is named, not inferred,
-            # and the base gate is asked what it accepts for the same reason.
+            # the base gate is asked what it accepts for the same reason, and
+            # every start of it uses `python -I` with no PYTHONPATH, so no
+            # module in the base's scripts/ can stand in for one it imports.
             base_gate_help="$(
               uv run --locked --no-dev --project "$base_gate" \
-                python "$base_gate/scripts/check_thesis_facts_append.py" --help
+                python -I "$base_gate/scripts/check_thesis_facts_append.py" --help
             )"
 
             cd "$RUNNER_TEMP"
             case "$base_gate_help" in
               *--commit*)
-                PYTHONPATH="$base_gate/scripts" \
-                  PYTHONNOUSERSITE=1 \
-                  uv run --locked --no-dev --project "$base_gate" \
-                  python "$base_gate/scripts/check_thesis_facts_append.py" \
+                uv run --locked --no-dev --project "$base_gate" \
+                  python -I "$base_gate/scripts/check_thesis_facts_append.py" \
                     --root "$GITHUB_WORKSPACE" \
                     --commit "$workspace_sha" \
                     --base-ref "$base_sha"
@@ -206,10 +215,8 @@ jobs:
                 echo "note: the base gate at $base_sha predates --commit, so" \
                   "it judges the workspace, without binding its verdict to" \
                   "$workspace_sha." >&2
-                PYTHONPATH="$base_gate/scripts" \
-                  PYTHONNOUSERSITE=1 \
-                  uv run --locked --no-dev --project "$base_gate" \
-                  python "$base_gate/scripts/check_thesis_facts_append.py" \
+                uv run --locked --no-dev --project "$base_gate" \
+                  python -I "$base_gate/scripts/check_thesis_facts_append.py" \
                     --root "$GITHUB_WORKSPACE" \
                     --base-ref "$base_sha"
                 ;;
@@ -217,10 +224,11 @@ jobs:
           else
             # The push path names the pushed commit explicitly too. The
             # argument is required, so there is no spelling of this run in
-            # which the commit is taken from the checkout instead.
+            # which the commit is taken from the checkout instead. It starts
+            # the gate with `python -I` for the same reason as the jobs above.
             uv sync --locked --no-dev
             uv run --locked --no-dev \
-              python scripts/check_thesis_facts_append.py \
+              python -I scripts/check_thesis_facts_append.py \
                 --commit "$GITHUB_SHA"
           fi
 
@@ -246,4 +254,5 @@ jobs:
             tests/test_thesis_append_adversarial.py \
             tests/test_thesis_append_shim_isolation.py \
             tests/test_receipt_shim_transparency.py \
+            tests/test_production_tsa_pins.py \
             -q
