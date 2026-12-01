@@ -222,22 +222,23 @@
 # https://drees.solidarites-sante.gouv.fr/sites/default/files/2026-03/La%20protection%20sociale%20en%20France%20et%20en%20Europe%20en%202024.pdf,
 # in whole million euro). In those two years the table's sector totals equal the open
 # data's to rounding. Equal totals do not show that the two publications split the sector
-# between schemes alike, and the open data give no split; if they do, SCH016's total in
-# the table less the sector's remaining lines, 27 and 29, is SCH016's part of the four
-# lines less any SCH058 or SCH059 amount in the remaining lines. No table gives the two
-# amounts apart. In 2023 and 2024 the open data are 81 and 223 above the table's sector
-# totals, so the same subtraction (30 and 29) and the four lines (17,970.59 and 18,487.52,
-# against 17,859 and 18,235) are cross-vintage comparisons and give neither amount. Line
-# E11-30.9 is 24.552% of line E11-42.9 in each year 2020-2024, which we read as one total
-# divided with fixed shares; the sector's pension lines change at other rates. The benefit
-# file asks for new or updated benefits only, but lists 759 benefits of 67 schemes, 730
-# without a year and 21 that ended in 2006-2021, so we read it as cumulative. It is not a
-# full register: 35 schemes have no benefit in it, 23 of which the scheme file marks not
-# active. The review found no document or figure that places an SCH058 or SCH059 amount in
-# the cells. The public employers' schemes SCH053-SCH057 and SCH066 have no survivors item
-# either. Insurers (line E11-22.1.16) are 1.67%, 1.61% and 1.44% of CASH and 1.68%, 1.62%
-# and 1.45% of CASH_P_SRV_PEN, compiled from returns to the regulator ACPR (DREES
-# methodology annex, 2025 edition, Annexe 2, pp. 165-166,
+# between schemes alike, and the open data give no split. If the two publications' scheme
+# totals agree, SCH016's total in the table less the sector's remaining lines, 27 and 29,
+# is SCH016's part of the four lines less any SCH058 or SCH059 amount in the remaining
+# lines. No table gives the two amounts apart. In 2023 and 2024 the open data are 81 and
+# 223 above the table's sector totals, so the same subtraction (30 and 29) and the four
+# lines (17,970.59 and 18,487.52, against 17,859 and 18,235) are cross-vintage comparisons
+# and give neither amount. Line E11-30.9 is 24.552% of line E11-42.9 in each year
+# 2020-2024, which we read as one total divided with fixed shares; the sector's pension
+# lines change at other rates. The benefit file asks for new or updated benefits only, but
+# lists 759 benefits of 67 schemes, 730 without a year and 21 that ended in 2006-2021, so
+# we read it as cumulative. It is not a full register: 35 schemes have no benefit in it,
+# 23 of which the scheme file marks not active. The review found no document or figure
+# that places an SCH058 or SCH059 amount in the cells. The public employers' schemes
+# SCH053-SCH057 and SCH066 have no survivors item either. Insurers (line E11-22.1.16) are
+# 1.67%, 1.61% and 1.44% of CASH and 1.68%, 1.62% and 1.45% of CASH_P_SRV_PEN, compiled
+# from returns to the regulator ACPR (DREES methodology annex, 2025 edition, Annexe 2, pp.
+# 165-166,
 # https://www.drees.solidarites-sante.gouv.fr/sites/default/files/2025-12/CPS2025%20-%20Annexe%202%20-%20Les%20r%C3%A9gimes%20dans%20les%20comptes%20de%20la%20protection%20sociale.pdf);
 # the ESSPROS quality report for France, 2024 (table 1.1, pp. 2-3,
 # https://circabc.europa.eu/sd/a/635a5270-8b76-4b51-9c01-13c5b431764d/ESSPROS_QUALREP_A_FR_2024.pdf),
