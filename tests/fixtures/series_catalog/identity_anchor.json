@@ -1,15 +1,15 @@
 {
   "comment": "The reviewed identity anchor of ledger/series_catalog.json: sha256 is build_series_catalog.identity_anchor_digest of the catalog rows' [uuid, concept, geography key, entity key] tuples, the digest the adversarial review of PR #128 started. Changing any live binding, or adding or retiring one, moves it, so the same diff must move this pin; test_identity_uuid_map_matches_reviewed_anchor checks it with identity_anchor_problems. A curator who moves the pin sets move to null and explains the move in that test's comment history. The Thesis resolver may move it in its own append proposal and records how in move: by, run_url, from_sha256 (the pin it moved from) and events, one per identity tuple the append changed. The test re-derives from_sha256 from the current catalog and those events, accepting only mints of full identities under fresh UUIDs and enrichments of entity-free docket placeholders under the same UUID and concept. CI's 'Identity anchor move continues the base pin' step then requires from_sha256 to be the comparison base's pin and every mint's UUID to be new to the base registry.",
-  "sha256": "c9248f3c131c78b18514ad2389e057df0989cb3086257997f444205b58edc428",
+  "sha256": "3663a3639ad3c08ec3eb5888f60ce8c46739ecd8b7f097204b2f479a39fc850d",
   "move": {
     "by": "thesis-resolver",
-    "from_sha256": "d5b88530f3f0c9e709dc0a0d379302db539d2600f76f60ed7fdd83f7474e5eef",
-    "run_url": "https://github.com/ThesisInstitute/thesis/actions/runs/42285225704",
+    "from_sha256": "c9248f3c131c78b18514ad2389e057df0989cb3086257997f444205b58edc428",
+    "run_url": "https://github.com/ThesisInstitute/thesis/actions/runs/46876474346",
     "events": [
       {
         "event": "enrich",
-        "uuid": "d8ab9f3a-aa0c-4b7f-89df-a0c9107cfdbb",
-        "concept": "bls.ces.nonfarm_payrolls.change",
+        "uuid": "e6aed5ae-2f23-413b-a600-4c5b80edeb18",
+        "concept": "bls.jolts.quits_rate",
         "geography": {
           "level": "country",
           "id": "0100000US",
