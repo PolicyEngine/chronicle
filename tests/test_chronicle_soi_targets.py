@@ -127,7 +127,9 @@ def test_build_soi_table_1_4_wage_facts_from_packaged_source():
     }
 
     assert validate_facts(facts).valid
-    assert len(facts) == 740
+    # 45 measures at 20 AGI rows (tests/test_chronicle_soi_table_1_4_ht2_lines.py
+    # checks the eight measures that Historic Table 2's US row also publishes).
+    assert len(facts) == 900
     assert (
         facts_by_concept_and_range[("irs_soi.returns_with_total_wages", "all")].value
         == 128_591_050
@@ -186,4 +188,5 @@ def test_soi_table_1_4_source_region_spec_covers_wage_record_set():
     assert regions[0].top_row == 9
     assert regions[0].bottom_row == 28
     assert regions[0].left_column == 1
-    assert regions[0].right_column == 123
+    # Column EM, TY2023's taxable income amount, the last column it reads.
+    assert regions[0].right_column == 143
