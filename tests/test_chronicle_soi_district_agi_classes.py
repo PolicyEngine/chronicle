@@ -27,7 +27,7 @@ one district has only a ``CONG_DISTRICT`` 0 row in the file, and that row is its
 district (value id ``<state>_00``). The file's United States row and its state
 total rows give a fact only where no other IRS package gives the same quantity:
 the same semantic key, the same IRS column in Historic Table 2, or one of the
-17 tax-form lines of ``PUBLICATION_1304_LINES`` below.
+15 tax-form lines of ``PUBLICATION_1304_LINES`` below.
 Those totals sit in the ``*_state_totals`` and ``*_us_total`` record sets, under
 the source record ids they had before. Checks about the file itself (its
 classes add up, its districts add up to its state rows) read the CSV, where
@@ -916,8 +916,10 @@ TABLE_2_1 = "table_2_1.itemized_all_returns.all"
 TABLE_2_5 = "table_2_5.eitc_by_agi_children"
 TABLE_2_5_PACKAGE = "soi-table-2-5-eitc-agi-children-{year}"
 PUBLICATION_1304_LINES = {
-    # Table 2.1, returns with itemized deductions: Schedule A lines 8a, 8b, 8c,
-    # 9 and 14, under the district file's measure ids.
+    # Table 2.1, returns with itemized deductions: Schedule A lines 8a, 8b, 8c
+    # and 9, under the district file's measure ids. Line 14 (``charitable_*``)
+    # is not here: Historic Table 2's US row reads its columns (N19700, A19700)
+    # under the same semantic key, so the first rule removes that total.
     "mortgage_interest_paid_returns": (
         "soi-table-2-1",
         f"{TABLE_2_1}.mortgage_interest_paid_returns",
@@ -950,8 +952,6 @@ PUBLICATION_1304_LINES = {
         "soi-table-2-1",
         f"{TABLE_2_1}.investment_interest_paid_amount",
     ),
-    "charitable_returns": ("soi-table-2-1", f"{TABLE_2_1}.charitable_returns"),
-    "charitable_amount": ("soi-table-2-1", f"{TABLE_2_1}.charitable_amount"),
     # Table 2.5: the EITC for no, one and two qualifying children.
     "eitc_no_children_claims": (
         TABLE_2_5_PACKAGE,
@@ -1106,7 +1106,7 @@ def test_publication_1304_gives_each_paired_us_line(district):
     domain or its concept id is another: that is why no semantic key pairs the
     two. Its value is close to the district file's US cell, read from the CSV,
     and above it: the district file protects small cells and leaves out returns
-    that match no district by ZIP code. Over the 17 pairs and both years the
+    that match no district by ZIP code. Over the 15 pairs and both years the
     cell is 0.8307 to 0.9895 of the Publication 1304 value, so the bound is
     0.80 to 1. A line of the wrong size fails it;
     ``tests/test_chronicle_soi_doc_guide_columns.py`` tells line 8a from the
@@ -1120,13 +1120,13 @@ def test_publication_1304_gives_each_paired_us_line(district):
     a_district = all_returns["rows"][0]["value_id"]
     pairs = _publication_1304_records(district)
 
-    assert len(pairs) == 17
+    assert len(pairs) == 15
     assert {package_id for package_id, _ in pairs.values()} == {
         "soi-table-1-4",
         "soi-table-2-1",
         f"soi-table-2-5-eitc-agi-children-{year}",
     }
-    assert len(set(pairs.values())) == 17
+    assert len(set(pairs.values())) == 15
     ratios = {}
     for measure_id, (package_id, record_id) in pairs.items():
         (paired,) = [
@@ -1174,7 +1174,7 @@ def test_publication_1304_gives_each_paired_us_line(district):
 def test_the_table_1_4_pair_is_schedule_1_line_16_on_both_sides(district):
     """The Table 1.4 pair is tied to each publication's own words.
 
-    The ten Table 2.1 pairs share a measure id and a concept id, and the six
+    The eight Table 2.1 pairs share a measure id and a concept id, and the six
     Table 2.5 pairs share a qualifying-children constraint. The Table 1.4 pair
     shares none of these, and the size bound alone does not tell its line from
     the next one of Table 1.4: the district file's cell is also 0.92 to 0.93
@@ -1378,7 +1378,7 @@ def test_no_fact_repeats_a_quantity_another_irs_package_gives(district):
     ids (A00900, A01700, A06500, A25870, A26270 and their N columns) and
     Historic Table 2's state EITC package has another domain, so the keys
     differ where the column and its guide text are the same. Third, none of
-    the 17 United States totals of ``PUBLICATION_1304_LINES`` is a fact. The
+    the 15 United States totals of ``PUBLICATION_1304_LINES`` is a fact. The
     first two are derived here, and only sets of keys and of columns are
     compared.
     """
@@ -1436,7 +1436,7 @@ def test_a_total_stays_only_where_no_other_package_gives_it(district):
     gives the total when (1) a ``soi-*`` package of the tax year has that key,
     (2) a Historic Table 2 package of the tax year reads the same IRS column
     at the same level for the same class of returns, or (3) it is one of the
-    17 United States totals of ``PUBLICATION_1304_LINES``. The total is a fact
+    15 United States totals of ``PUBLICATION_1304_LINES``. The total is a fact
     exactly when none of the three gives it, and a total that stays keeps the
     source record id it had before. Rules 1 and 2 are derived here, with no
     list of measures; rule 3's pairs are the declared list, and they are the
@@ -1495,9 +1495,9 @@ def test_a_total_stays_only_where_no_other_package_gives_it(district):
     assert len(kept) == district.state_total_facts + district.us_total_facts
     # 4,539 state and 77 US totals in TY2022, 4,386 and 76 in TY2023.
     assert len(dropped) == {2022: 4_616, 2023: 4_462}[district.year]
-    # Each of the 17 pairs is needed: neither a key nor a column removes it.
+    # Each of the 15 pairs is needed: neither a key nor a column removes it.
     assert by_line_only == publication_1304_lines
-    assert len(by_line_only) == 17
+    assert len(by_line_only) == 15
     # The totals sit in their own record sets, apart from the district rows.
     for record_id, fact in facts.items():
         record_set_id = fact.layout.record_set_id
@@ -1520,6 +1520,10 @@ def test_a_total_stays_only_where_no_other_package_gives_it(district):
         # retirement plans deduction in Table 1.4 under another concept id.
         "all_returns.us.mortgage_interest_paid_amount": False,
         "all_returns.us.self_employed_retirement_plans_amount": False,
+        # Historic Table 2's US row gives Schedule A line 14 under the same
+        # semantic key.
+        "all_returns.us.charitable_amount": False,
+        "all_returns.us.charitable_returns": False,
         # No package gives the returns with that deduction or the total tax
         # liability for the nation, or the standard deduction of a state.
         "all_returns.us.self_employed_retirement_plans_returns": True,

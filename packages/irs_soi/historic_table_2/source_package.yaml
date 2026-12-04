@@ -902,3 +902,26 @@ record_sets:
         expected_column_header_row: 1
         expected_column_header: A11070
         value_scale: 1000
+      - measure_id: charitable_returns
+        label: Returns with contributions deduction
+        ordinal: 55
+        column: CP
+        source_column_id: N19700
+        concept: irs_soi.returns_with_contributions_deduction
+        unit: count
+        aggregation: sum
+        expected_cell_type: number
+        expected_column_header_row: 1
+        expected_column_header: N19700
+      - measure_id: charitable_amount
+        label: Contributions deduction amount
+        ordinal: 56
+        column: CQ
+        source_column_id: A19700
+        concept: irs_soi.contributions_deduction
+        unit: usd
+        aggregation: sum
+        expected_cell_type: number
+        expected_column_header_row: 1
+        expected_column_header: A19700
+        value_scale: 1000

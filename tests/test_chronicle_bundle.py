@@ -658,7 +658,11 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         # 4,462 TY2023 totals go), and the one row of each single-district
         # jurisdiction becomes a district fact (1,000 and 868 new). TY2022
         # goes from 59,982 facts to 56,366 and TY2023 from 59,626 to 56,032.
-        "fact_count": 2416365,
+        # Historic Table 2's US rows add Schedule A line 14 (N19700/A19700) at
+        # the 11 AGI classes of TY2022 and TY2023: 44 tax-unit facts. Measured
+        # with the IRS SOI packages at bundle year 2023: no new geography,
+        # period or entity key, duplicate key or warning.
+        "fact_count": 2416409,
         # The same change adds 82,064 geography keys: 46,363 Scottish 2022
         # output areas (UV404), 35,673 LSOA-level keys from the DESNZ LSOA
         # workbooks (Scotland's data zones already exist), the 26 Northern
@@ -858,7 +862,8 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         if row_count == 1:
             assert row["aggregate_fact_key"].startswith("ledger.aggregate_fact.v2:")
             assert row["semantic_fact_key"].startswith("ledger.semantic_fact.v2:")
-    assert row_count == 2416365
+    # The same count as the summary's and the coverage's fact_count pins.
+    assert row_count == 2416409
     assert provenance_classes <= {
         "administrative",
         "census",
@@ -912,7 +917,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         "jct-tax-expenditures-2024",
         "jct-tax-expenditures-2025",
     ]
-    assert coverage["fact_count"] == 2416365
+    assert coverage["fact_count"] == 2416409
     assert coverage["counts"]["by_source"] == {
         "bea": 446,
         "bfp_economic_outlook": 5,
@@ -939,7 +944,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         "hmrc": 40025,
         "ici": 12,
         "ird": 4362,
-        "irs_soi": 146622,
+        "irs_soi": 146666,
         "isc": 4,
         "jrc_euromod_be": 90,
         "kff": 52,
@@ -2440,6 +2445,10 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     # go and 1,000 district facts are new. TY2023: 4,462 go and 868 are new.
     expected_period_counts["tax_year:2022"] += 1000 - 4616
     expected_period_counts["tax_year:2023"] += 868 - 4462
+    # Historic Table 2's US rows: Schedule A line 14, two measures at 11 AGI
+    # classes, for each of TY2022 and TY2023.
+    expected_period_counts["tax_year:2022"] += 22
+    expected_period_counts["tax_year:2023"] += 22
     # BEA NIPA Table 7.8 line 17 (B4923C): the bundle year's own column.
     expected_period_counts["calendar_year:2023"] += 1
     # chronicle#343: ONS constituency sales and medians for the years ending
@@ -3145,7 +3154,9 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     # chronicle#449 takes 153 off: the district file's United States totals
     # that another package gives (77 of TY2022 and 76 of TY2023). 30 stay for
     # each year.
-    assert coverage["counts"]["by_geography"]["country:0100000US"] == 10840
+    # Historic Table 2's US rows add 44: Schedule A line 14, two measures at
+    # 11 AGI classes, for TY2022 and TY2023.
+    assert coverage["counts"]["by_geography"]["country:0100000US"] == 10884
     # 255, less Vintage 2024's state total (chronicle#397), + 16 Census Vintage
     # 2025 age groups (15 groups and the total), + 6 from SSA's Supplement
     # Tables 7.B3 (four California cells) and 7.B7 (two), + 8 Historic Table 2
@@ -3327,7 +3338,8 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         # Trustees 1) and household 55 (SNAP 54, LIHEAP 1).
         # chronicle#444 adds 73,805 tax units.
         # chronicle#449's rule for the district file's totals takes 7,210 off.
-        "tax_unit": 147927,
+        # Historic Table 2's US rows add 44 (Schedule A line 14).
+        "tax_unit": 147971,
     }
     assert not coverage["duplicates"]["aggregate_fact_keys"]
     assert len(coverage["duplicates"]["semantic_fact_keys"]) == 2355
@@ -3736,9 +3748,9 @@ def test_build_bundle_cli_supports_historic_table_2_source(tmp_path, capsys):
     assert exit_code == 0
     assert payload["valid"]
     assert payload["counts"]["source_package_count"] == 1
-    assert payload["counts"]["fact_count"] == 605
+    assert payload["counts"]["fact_count"] == 627
     assert payload["coverage"]["counts"]["by_source_table"] == {
-        "irs_soi:Historic Table 2": 605
+        "irs_soi:Historic Table 2": 627
     }
     assert (
         output_dir / "sources" / "soi-historic-table-2" / "source_rows.jsonl"

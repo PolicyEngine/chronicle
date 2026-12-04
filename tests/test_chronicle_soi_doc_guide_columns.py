@@ -1129,6 +1129,10 @@ def test_congressional_district_us_row_is_a_subset_of_historic_table_2(
         "real_estate_taxes_claims",
         "real_estate_taxes_amount",
         "itemized_deductions_returns",
+        # Schedule A line 14, which Historic Table 2's US row reads like its
+        # state rows.
+        "charitable_returns",
+        "charitable_amount",
     } <= set(pairs)
     missing = {
         measure_id
@@ -1136,7 +1140,7 @@ def test_congressional_district_us_row_is_a_subset_of_historic_table_2(
         if HT2_TO_DISTRICT_IDS.get(measure_id, measure_id) not in district
     }
     assert missing == NOT_READ_BY_DISTRICT[year]
-    assert len(pairs) == 55 - len(missing)
+    assert len(pairs) == 57 - len(missing)
     # None of the compared US cells is a fact of the district package.
     assert not {
         HT2_TO_DISTRICT_IDS.get(measure_id, measure_id) for measure_id in pairs
