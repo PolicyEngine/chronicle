@@ -9,12 +9,13 @@ and the new measures carry the ids, concepts and labels that its packages
 declare for those columns.
 
 Table 1.1 gives no all-returns taxable income: its "Taxable income" columns
-(K and L) sit under its "Taxable returns" heading. Table 1.4's columns sit in
-its "All returns, total" block.
+(K and L) sit under its "Taxable returns" heading. Table 1.4's rows 9 to 28 are
+its all-returns block.
 
 These tests read the workbooks with xlrd and the Historic Table 2 files with
 the csv module, so the values they check do not depend on Chronicle's own cell
-or row parser.
+or row parser. For TY2022 and TY2023 they also check that Historic Table 2's
+national packages give the US totals its files print.
 """
 
 from __future__ import annotations
@@ -229,14 +230,19 @@ def _new_fact(year: int, value_id: str, measure_id: str) -> Any:
 
 
 def _ht2_us_total(year: int, measure_id: str) -> int:
-    """Historic Table 2's US total for the line, in the fact's unit."""
+    """Historic Table 2's US total for the line, in the fact's unit.
+
+    The total is read from the file. Where a national package builds the year,
+    its fact for the line must be that cell too.
+    """
+    variable = LINES[measure_id].variable
+    total = int(_ht2_us_row(year)[variable].replace(",", "")) * _scale(measure_id)
     if year in HT2_PACKAGES:
         record_id = f"irs_soi.ty{year}.historic_table_2.us.all.{measure_id}"
         fact = _facts(HT2_PACKAGES[year], year)[record_id]
-        assert fact.layout.source_column_id == LINES[measure_id].variable
-        return fact.value
-    cell = _ht2_us_row(year)[LINES[measure_id].variable]
-    return int(cell.replace(",", "")) * _scale(measure_id)
+        assert fact.layout.source_column_id == variable
+        assert fact.value == total, (year, measure_id)
+    return total
 
 
 @pytest.mark.parametrize("year", YEARS)
@@ -449,11 +455,12 @@ def test_a_column_one_place_over_fails_the_ratio_check(year):
 
 
 def test_the_new_measures_carry_historic_table_2s_identity():
-    """Every IRS SOI package declares each line with one id, label and unit.
+    """Every IRS SOI package declares each line with one id, unit and scale.
 
     Historic Table 2's national packages declare the line at its variable;
     Table 1.4 now declares it too. The state, district, Table 2.1 and Table
-    4.3 packages that read the same lines use the same identity. (The
+    4.3 packages that read the same lines use the same id, unit, scale and
+    label; Table 1.2 labels its taxable income amount otherwise. (The
     filing-season packages use some of these ids for their in-season counts,
     under concepts of their own.)
     """
