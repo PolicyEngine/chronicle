@@ -362,20 +362,24 @@ def test_build_source_suite_supports_soi_table_1_4(tmp_path):
     summary = json.loads((output_dir / "reports" / "build_summary.json").read_text())
 
     assert report.valid
+    # 45 measures at 20 AGI rows. The eight all-returns lines that Historic
+    # Table 2's US row also publishes (taxable interest, ordinary and
+    # qualified dividends, taxable income) add 160 facts and 288 constraints,
+    # and widen the read region from column DS (123) to EM (143).
     assert summary["counts"] == {
         "artifact_count": 1,
         "agent_acceptance_error_count": 0,
         "concept_alignment_count": 8,
-        "constraint_count": 1332,
-        "consumer_fact_count": 740,
-        "fact_count": 740,
+        "constraint_count": 1620,
+        "consumer_fact_count": 900,
+        "fact_count": 900,
         "lineage_coverage": 1.0,
         "source_cell_count": 8109,
-        "source_record_count": 740,
+        "source_record_count": 900,
         "source_region_count": 1,
         "source_row_count": 0,
     }
-    assert summary["reports"]["source_regions"]["covered_cell_count"] == 2460
+    assert summary["reports"]["source_regions"]["covered_cell_count"] == 2860
     assert summary["reports"]["agent_acceptance"]["valid"]
     assert summary["reports"]["agent_acceptance"]["warnings"][0]["code"] == (
         "concept_alignment_validation_skipped"
