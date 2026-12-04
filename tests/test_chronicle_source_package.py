@@ -3432,9 +3432,9 @@ def test_census_pep_source_package_alias_validates_fixture_counts():
     assert report.valid
     assert report.counts == {
         "record_set_count": 1,
-        "row_count": 19,
+        "row_count": 20,
         "measure_count": 1,
-        "source_record_count": 19,
+        "source_record_count": 20,
         "source_region_count": 1,
     }
 
@@ -3445,11 +3445,48 @@ def test_census_pep_2025_national_source_package_validates_counts():
     assert report.valid
     assert report.counts == {
         "record_set_count": 1,
-        "row_count": 19,
+        "row_count": 20,
         "measure_count": 1,
-        "source_record_count": 19,
+        "source_record_count": 20,
         "source_region_count": 1,
     }
+
+
+def test_census_pep_national_age_0_row_reads_the_publishers_age_0_row():
+    """The age_0 row is the CSV's own AGE=0 cell, not a share of the 0-4 band."""
+    package = load_source_package("census-pep-2024-national-age-sex")
+    rows = package.build_source_rows(2024)
+    cells = package.build_source_cells(2024, source_rows=rows)
+    records = package.build_source_records(2024, cells=cells, source_rows=rows)
+    facts = package.build_facts(2024, cells=cells, source_rows=rows)
+    records_by_id = {record.source_record_id: record for record in records}
+    facts_by_id = {fact.source_record_id: fact for fact in facts}
+    prefix = "census_pep.cy2024.national_resident_population_age"
+    age_0 = f"{prefix}.age_0.population"
+    band = f"{prefix}.0_to_4.population"
+
+    # Read the publisher's file without the package parser.
+    source = (
+        Path(__file__).resolve().parents[1]
+        / "db/data/census/pep_2024_age_sex/nc-est2024-agesex-res.csv"
+    )
+    with source.open(newline="") as handle:
+        published = {
+            (int(row["SEX"]), int(row["AGE"])): int(row["POPESTIMATE2024"])
+            for row in csv.DictReader(handle)
+        }
+
+    assert validate_facts(facts).valid
+    assert len(facts) == 20
+    assert facts_by_id[age_0].value == published[(0, 0)] == 3_615_598
+    assert records_by_id[age_0].source_cell_addresses == ("H3", "H1", "A3")
+    assert {
+        (constraint.variable, constraint.operator, constraint.value)
+        for constraint in facts_by_id[age_0].constraints
+    } == {("age", ">=", 0), ("age", "<", 1)}
+    # The 0-4 band it sits inside is unchanged.
+    assert facts_by_id[band].value == sum(published[(0, age)] for age in range(5))
+    assert facts_by_id[band].value == 18_599_314
 
 
 def test_census_pep_state_source_package_alias_validates_fixture_counts():
