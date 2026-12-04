@@ -1,9 +1,9 @@
 {
   "comment": "Canonical series catalog. One row per (concept, geography level/id/vintage, entity) identity. UUID authority is the append-only ledger/series_uuid_registry.jsonl (digest below): a uuid is minted once, inherited from the registry on every regeneration, and changes only through explicit, chained supersede/retire/revive/succeeds events recorded there (live bindings and rows stay in bijection). Consumers reference series by uuid or concept only. Regenerate with scripts/build_series_catalog.py; verify with --check. Aliases are curated identity statements (plus observed spellings of the same identity) and inherit only within one (geography, entity) slice; aliases listed in ambiguous_aliases match multiple rows and never drive inheritance. source_concepts are publisher labels — provenance, never identity. Cross-spelling and cross-vintage merges are manual curation: delete the absorbed row, alias its concept on the survivor, regenerate with --allow-remint.",
   "generator_version": 3,
-  "observations_sha256": "d644e28ad0577d25d919ae8d53d1d760c18193bba621b202ef805498446cc055",
-  "observation_rows": 353,
-  "current_assertion_rows": 264,
+  "observations_sha256": "c71f9be085bc071eee430e0c3638cc946e81041a0602d0cc7bb426bf702a762c",
+  "observation_rows": 361,
+  "current_assertion_rows": 272,
   "docket_seed_sha256": "5914192517350e0166045afd9064a515ea312acbea1844d9cb594cc9f525dbb9",
   "entity_folds_sha256": "f7496541139308e97c65c8681dd9f44829d46df25eede0d4e639203049667b58",
   "uuid_registry_sha256": "cd73b3829bcff3aad0e8d91ff8047821d222f9f0b1952af667910c146ba9f963",
@@ -105,6 +105,16 @@
       "bls.jolts.job_openings",
       "bls.jolts.quits_rate",
       "statcan.cpi.allitems.yoy"
+    ],
+    "2026_11": [
+      "bls.ces.nonfarm_payrolls.change",
+      "bls.cps.employed_people_by_occupation.business_financial_operations",
+      "bls.cps.employed_people_by_occupation.computer_mathematical",
+      "bls.cps.employed_people_by_occupation.healthcare_support",
+      "bls.cps.employed_people_by_occupation.office_administrative_support",
+      "bls.cps.employed_people_by_occupation.production",
+      "bls.cps.employed_people_by_occupation.transportation_material_moving",
+      "bls.cps.unemployment_rate"
     ],
     "2026_q2": [
       "bls.eci.private_wages_salaries_qoq",
@@ -1224,7 +1234,8 @@
         "bls_ces"
       ],
       "aliases": [
-        "bls.ces.nonfarm_payrolls.change.2026_10"
+        "bls.ces.nonfarm_payrolls.change.2026_10",
+        "bls.ces.nonfarm_payrolls.change.2026_11"
       ],
       "source_concepts": [
         "CES0000000001"
@@ -1233,8 +1244,8 @@
         "bls.ces.nonfarm_payrolls.change.{P}.first_print"
       ],
       "first_observed_period": "2026-10",
-      "last_observed_period": "2026-10",
-      "observation_count": 1
+      "last_observed_period": "2026-11",
+      "observation_count": 2
     },
     {
       "uuid": "13c723db-3ec7-4e28-b305-30050f832a71",
@@ -1650,19 +1661,21 @@
         "bls_cps"
       ],
       "aliases": [
+        "bls.cps.employed_people_by_occupation.business_financial_operations.2026_11",
         "bls.cps.employed_people_by_occupation.business_financial_operations.august_2026",
         "bls.cps.employed_people_by_occupation.business_financial_operations.june_2026",
         "bls.cps.employed_people_by_occupation.business_financial_operations.september_2026"
       ],
       "source_concepts": [
-        "Business and financial operations occupations"
+        "Business and financial operations occupations",
+        "LNU02032454"
       ],
       "rid_patterns": [
         "bls.cps.employed_people_by_occupation.business_financial_operations.{P}.first_print"
       ],
       "first_observed_period": "2026-06",
-      "last_observed_period": "2026-09",
-      "observation_count": 3
+      "last_observed_period": "2026-11",
+      "observation_count": 4
     },
     {
       "uuid": "54f19551-6288-48e2-9fa0-17933e55d390",
@@ -1687,19 +1700,21 @@
         "bls_cps"
       ],
       "aliases": [
+        "bls.cps.employed_people_by_occupation.computer_mathematical.2026_11",
         "bls.cps.employed_people_by_occupation.computer_mathematical.august_2026",
         "bls.cps.employed_people_by_occupation.computer_mathematical.june_2026",
         "bls.cps.employed_people_by_occupation.computer_mathematical.september_2026"
       ],
       "source_concepts": [
-        "Computer and mathematical occupations"
+        "Computer and mathematical occupations",
+        "LNU02032455"
       ],
       "rid_patterns": [
         "bls.cps.employed_people_by_occupation.computer_mathematical.{P}.first_print"
       ],
       "first_observed_period": "2026-06",
-      "last_observed_period": "2026-09",
-      "observation_count": 3
+      "last_observed_period": "2026-11",
+      "observation_count": 4
     },
     {
       "uuid": "25457957-df59-4e16-ae3f-431b4c63e7bf",
@@ -1724,19 +1739,21 @@
         "bls_cps"
       ],
       "aliases": [
+        "bls.cps.employed_people_by_occupation.healthcare_support.2026_11",
         "bls.cps.employed_people_by_occupation.healthcare_support.august_2026",
         "bls.cps.employed_people_by_occupation.healthcare_support.june_2026",
         "bls.cps.employed_people_by_occupation.healthcare_support.september_2026"
       ],
       "source_concepts": [
-        "Healthcare support occupations"
+        "Healthcare support occupations",
+        "LNU02032463"
       ],
       "rid_patterns": [
         "bls.cps.employed_people_by_occupation.healthcare_support.{P}.first_print"
       ],
       "first_observed_period": "2026-06",
-      "last_observed_period": "2026-09",
-      "observation_count": 3
+      "last_observed_period": "2026-11",
+      "observation_count": 4
     },
     {
       "uuid": "2316f164-f13f-4025-980c-b92cc46b4d1a",
@@ -1761,19 +1778,21 @@
         "bls_cps"
       ],
       "aliases": [
+        "bls.cps.employed_people_by_occupation.office_administrative_support.2026_11",
         "bls.cps.employed_people_by_occupation.office_administrative_support.august_2026",
         "bls.cps.employed_people_by_occupation.office_administrative_support.june_2026",
         "bls.cps.employed_people_by_occupation.office_administrative_support.september_2026"
       ],
       "source_concepts": [
+        "LNU02032207",
         "Office and administrative support occupations"
       ],
       "rid_patterns": [
         "bls.cps.employed_people_by_occupation.office_administrative_support.{P}.first_print"
       ],
       "first_observed_period": "2026-06",
-      "last_observed_period": "2026-09",
-      "observation_count": 3
+      "last_observed_period": "2026-11",
+      "observation_count": 4
     },
     {
       "uuid": "3240539a-c5b8-43de-a240-cc6754fb59aa",
@@ -1798,19 +1817,21 @@
         "bls_cps"
       ],
       "aliases": [
+        "bls.cps.employed_people_by_occupation.production.2026_11",
         "bls.cps.employed_people_by_occupation.production.august_2026",
         "bls.cps.employed_people_by_occupation.production.june_2026",
         "bls.cps.employed_people_by_occupation.production.september_2026"
       ],
       "source_concepts": [
+        "LNU02032213",
         "Production occupations"
       ],
       "rid_patterns": [
         "bls.cps.employed_people_by_occupation.production.{P}.first_print"
       ],
       "first_observed_period": "2026-06",
-      "last_observed_period": "2026-09",
-      "observation_count": 3
+      "last_observed_period": "2026-11",
+      "observation_count": 4
     },
     {
       "uuid": "e2502908-1e16-46e3-b330-4d6612e510c2",
@@ -1835,19 +1856,21 @@
         "bls_cps"
       ],
       "aliases": [
+        "bls.cps.employed_people_by_occupation.transportation_material_moving.2026_11",
         "bls.cps.employed_people_by_occupation.transportation_material_moving.august_2026",
         "bls.cps.employed_people_by_occupation.transportation_material_moving.june_2026",
         "bls.cps.employed_people_by_occupation.transportation_material_moving.september_2026"
       ],
       "source_concepts": [
+        "LNU02032214",
         "Transportation and material moving occupations"
       ],
       "rid_patterns": [
         "bls.cps.employed_people_by_occupation.transportation_material_moving.{P}.first_print"
       ],
       "first_observed_period": "2026-06",
-      "last_observed_period": "2026-09",
-      "observation_count": 3
+      "last_observed_period": "2026-11",
+      "observation_count": 4
     },
     {
       "uuid": "cfc40ec5-49cc-44d9-8c57-cda9f7748cc5",
@@ -1963,10 +1986,12 @@
         "bls_cps"
       ],
       "aliases": [
+        "bls.cps.unemployment_rate.2026_11",
         "bls.cps.unemployment_rate.july_2026",
         "bls.cps.unemployment_rate.june_2026"
       ],
       "source_concepts": [
+        "LNS14000000",
         "UNRATE",
         "bls.cps.unemployment_rate"
       ],
@@ -1974,8 +1999,8 @@
         "bls.cps.unemployment_rate.{P}.first_print"
       ],
       "first_observed_period": "2026-05",
-      "last_observed_period": "2026-07",
-      "observation_count": 3
+      "last_observed_period": "2026-11",
+      "observation_count": 4
     },
     {
       "uuid": "6d2e1191-9e14-4719-a2bb-c3561fca49e6",
