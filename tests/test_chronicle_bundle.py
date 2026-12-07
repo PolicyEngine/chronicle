@@ -662,7 +662,12 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         # the 11 AGI classes of TY2022 and TY2023: 44 tax-unit facts. Measured
         # with the IRS SOI packages at bundle year 2023: no new geography,
         # period or entity key, duplicate key or warning.
-        "fact_count": 2416409,
+        # IRS SOI Table 1.4 adds 160 TY2023 tax-unit facts: taxable interest,
+        # ordinary and qualified dividends and taxable income, returns and
+        # amount, at its 20 all-returns rows. Measured with the IRS SOI
+        # packages at bundle year 2023: no new geography, period or entity key
+        # and no new warning; 55 new duplicate keys (see below).
+        "fact_count": 2416569,
         # The same change adds 82,064 geography keys: 46,363 Scottish 2022
         # output areas (UV404), 35,673 LSOA-level keys from the DESNZ LSOA
         # workbooks (Scotland's data zones already exist), the 26 Northern
@@ -754,7 +759,12 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         # The bundle has 95 IRS duplicate keys: those 93, and the return count
         # and AGI that Historic Table 2's TY2022 US row shares with the state
         # data's US totals.
-        "semantic_duplicate_key_count": 2355,
+        # Table 1.4's taxable interest, ordinary and qualified dividends and
+        # taxable income add 55: at the seven AGI classes that both tables
+        # publish, 8 lines share a key with the TY2023 national package's US
+        # row (56), less the taxable income amount's total, whose key Table 1.2
+        # already shared. The IRS keys go from 95 to 150.
+        "semantic_duplicate_key_count": 2410,
         # chronicle#310's six FSA portfolio packages (FY2026 files) and the
         # ACS 2024 S1501 state package have no 2023 artifact, so the 2023
         # bundle skips them (10 -> 17); no fact or key count moves.
@@ -863,7 +873,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
             assert row["aggregate_fact_key"].startswith("ledger.aggregate_fact.v2:")
             assert row["semantic_fact_key"].startswith("ledger.semantic_fact.v2:")
     # The same count as the summary's and the coverage's fact_count pins.
-    assert row_count == 2416409
+    assert row_count == 2416569
     assert provenance_classes <= {
         "administrative",
         "census",
@@ -917,7 +927,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         "jct-tax-expenditures-2024",
         "jct-tax-expenditures-2025",
     ]
-    assert coverage["fact_count"] == 2416409
+    assert coverage["fact_count"] == 2416569
     assert coverage["counts"]["by_source"] == {
         "bea": 446,
         "bfp_economic_outlook": 5,
@@ -944,7 +954,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         "hmrc": 40025,
         "ici": 12,
         "ird": 4362,
-        "irs_soi": 146666,
+        "irs_soi": 146826,
         "isc": 4,
         "jrc_euromod_be": 90,
         "kff": 52,
@@ -2625,6 +2635,9 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     expected_period_counts["tax_year:2023"] += 159
     # IRS SOI Table 1.4's partnership and S corporation net income and loss legs, TY2023.
     expected_period_counts["tax_year:2023"] += 160
+    # IRS SOI Table 1.4's taxable interest, ordinary and qualified dividends and
+    # taxable income, returns and amount at 20 AGI rows, TY2023.
+    expected_period_counts["tax_year:2023"] += 160
     # chronicle#393: the OBR October 2026 EFO packages, by fiscal and calendar year.
     for key, count in {
         "calendar_year:2024": 1,
@@ -3156,7 +3169,8 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     # each year.
     # Historic Table 2's US rows add 44: Schedule A line 14, two measures at
     # 11 AGI classes, for TY2022 and TY2023.
-    assert coverage["counts"]["by_geography"]["country:0100000US"] == 10884
+    # IRS SOI Table 1.4 adds 160: eight all-returns measures at 20 AGI rows.
+    assert coverage["counts"]["by_geography"]["country:0100000US"] == 11044
     # 255, less Vintage 2024's state total (chronicle#397), + 16 Census Vintage
     # 2025 age groups (15 groups and the total), + 6 from SSA's Supplement
     # Tables 7.B3 (four California cells) and 7.B7 (two), + 8 Historic Table 2
@@ -3339,10 +3353,12 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         # chronicle#444 adds 73,805 tax units.
         # chronicle#449's rule for the district file's totals takes 7,210 off.
         # Historic Table 2's US rows add 44 (Schedule A line 14).
-        "tax_unit": 147971,
+        # IRS SOI Table 1.4 adds 160 (eight all-returns measures at 20 rows).
+        "tax_unit": 148131,
     }
     assert not coverage["duplicates"]["aggregate_fact_keys"]
-    assert len(coverage["duplicates"]["semantic_fact_keys"]) == 2355
+    # The same count as the summary's semantic_duplicate_key_count pin.
+    assert len(coverage["duplicates"]["semantic_fact_keys"]) == 2410
     assert Counter(warning["code"] for warning in summary["warnings"]) == {
         "conflicting_geography_name_across_packages": 91,
         "duplicate_semantic_fact_key": 1,
