@@ -667,7 +667,9 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         # amount, at its 20 all-returns rows. Measured with the IRS SOI
         # packages at bundle year 2023: no new geography, period or entity key
         # and no new warning; 55 new duplicate keys (see below).
-        "fact_count": 2416569,
+        # MSD June 2026 national UCB/OB caregivers (1) and Q2 2026 hardship
+        # assistance grants & dollars by type and reason (30): +31 facts.
+        "fact_count": 2416600,
         # The same change adds 82,064 geography keys: 46,363 Scottish 2022
         # output areas (UV404), 35,673 LSOA-level keys from the DESNZ LSOA
         # workbooks (Scotland's data zones already exist), the 26 Northern
@@ -961,7 +963,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         "lps": 996,
         "mbie": 5663,
         "mhclg": 220523,
-        "msd": 139,
+        "msd": 170,
         "nbb_national_accounts": 1,
         "nisra": 29227,
         "nithc": 8,
@@ -1167,7 +1169,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         table_counts[
             "msd:Quarterly Benefit Fact Sheets - National Benefit Tables, June 2026"
         ]
-        == 46
+        == 77
     )
     assert (
         table_counts[
@@ -3103,14 +3105,19 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     for year in range(2026, 2037):
         expected_period_counts[f"fiscal_year:{year}"] += 2
     expected_period_counts["fiscal_year:2036"] += 7
+    # MSD June 2026 national UCB/OB caregivers (month:2026-06, +1) and Q2 2026
+    # hardship assistance grants & dollars by type/reason (quarter:2026-Q2, +30).
+    expected_period_counts["month:2026-06"] += 1
+    expected_period_counts["quarter:2026-Q2"] += 30
     assert coverage["counts"]["by_period"] == expected_period_counts
     # country:NZ: 330 WFF (#209) + 5 national population (#211) + 27 Treasury
     # (#321) + 3,522 IRD I1 (#318) + 510 IRD I2 (#210) + 103 MSD (#319)
     # + 84 MBIE (#320) + 112 Treasury Budget 2026 expenses (B7 part 2)
     # + 1,413 Stats NZ household net worth + 16 B5 national census
     # + nine G8-d1 national weekly-rent facts + one G8-d4 ERP fact
-    # + 33 G8-d3 earnings facts + 2 G8-x QES facts (2026-Q3) = 6,167.
-    assert coverage["counts"]["by_geography"]["country:NZ"] == 6167
+    # + 33 G8-d3 earnings facts + 2 G8-x QES facts (2026-Q3)
+    # + 31 MSD June 2026 UCB/OB caregivers & Q2 2026 hardship assistance = 6,198.
+    assert coverage["counts"]["by_geography"]["country:NZ"] == 6198
     for regional_council in (*range(1, 10), *range(12, 19)):
         assert (
             coverage["counts"]["by_geography"][f"region:{regional_council:02d}"] == 31
@@ -3336,11 +3343,11 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         "dwelling": 709104,
         "family": 1755,
         "firm": 1927,
-        "government": 14181,
+        "government": 14211,
         "household": 745946,
         "institutional_sector": 10118,
         "pension_plan": 2,
-        "person": 735637,
+        "person": 735638,
         "return": 16087,
         "social_protection_scheme": 36,
         # chronicle#447 adds 30,222 district-file tax units: 7,200 (item 2.2),
