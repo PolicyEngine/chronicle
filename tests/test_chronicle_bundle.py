@@ -667,7 +667,10 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         # amount, at its 20 all-returns rows. Measured with the IRS SOI
         # packages at bundle year 2023: no new geography, period or entity key
         # and no new warning; 55 new duplicate keys (see below).
-        "fact_count": 2416569,
+        # The Census PEP national age packages add an age_0 row each
+        # (microcosm#1888): two person facts, Vintage 2024 and Vintage 2025.
+        # No new geography, period or entity key, duplicate key or warning.
+        "fact_count": 2416571,
         # The same change adds 82,064 geography keys: 46,363 Scottish 2022
         # output areas (UV404), 35,673 LSOA-level keys from the DESNZ LSOA
         # workbooks (Scotland's data zones already exist), the 26 Northern
@@ -873,7 +876,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
             assert row["aggregate_fact_key"].startswith("ledger.aggregate_fact.v2:")
             assert row["semantic_fact_key"].startswith("ledger.semantic_fact.v2:")
     # The same count as the summary's and the coverage's fact_count pins.
-    assert row_count == 2416569
+    assert row_count == 2416571
     assert provenance_classes <= {
         "administrative",
         "census",
@@ -927,13 +930,13 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         "jct-tax-expenditures-2024",
         "jct-tax-expenditures-2025",
     ]
-    assert coverage["fact_count"] == 2416569
+    assert coverage["fact_count"] == 2416571
     assert coverage["counts"]["by_source"] == {
         "bea": 446,
         "bfp_economic_outlook": 5,
         "cbo": 7,
         "census_acs": 468,
-        "census_pep": 5834,
+        "census_pep": 5836,
         "census_population_projections": 86,
         "census_stc": 46,
         "cms_medicaid": 515,
