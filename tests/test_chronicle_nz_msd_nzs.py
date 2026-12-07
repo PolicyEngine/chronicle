@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import hashlib
+import json
+import unicodedata
 from collections import Counter
 from copy import deepcopy
 from dataclasses import replace
@@ -10,6 +12,7 @@ from decimal import Decimal
 from functools import lru_cache
 from pathlib import Path
 
+import openpyxl
 import pytest
 import yaml
 
@@ -35,7 +38,12 @@ SOURCE_URL = (
     "publications-resources/statistics/benefit/2026/" + FILENAME
 )
 SHEET = "Summary - latest qtr"
+TA_SHEET = "TA Breakdown - over time"
 PREFIX = "msd_nzs_vp.june2026"
+CLASSIFICATION_PATH = (
+    REPO_ROOT
+    / "db/data/stats_nz/territorial_authority_2025_codes/territorial-authority-2025-codes.json"
+)
 SPEC = yaml.safe_load((PACKAGE_PATH / "source_package.yaml").read_text())
 
 
@@ -71,20 +79,27 @@ def _guard_addresses():
     """Exercise each authored guard/header cell, including every row label."""
     addresses = set()
     for record_set in SPEC["record_sets"]:
+        sheet = record_set["sheet_name"]
         for row in record_set["rows"]:
-            addresses.add(f"{row['expected_row_header_column']}{row['row_number']}")
+            addresses.add(
+                (sheet, f"{row['expected_row_header_column']}{row['row_number']}")
+            )
             addresses.update(
-                f"{guard['column']}{guard['row']}" for guard in row["guard_cells"]
+                (sheet, f"{guard['column']}{guard['row']}")
+                for guard in row["guard_cells"]
             )
         addresses.update(
-            f"{measure['column']}{measure['expected_column_header_row']}"
+            (sheet, f"{measure['column']}{measure['expected_column_header_row']}")
             for measure in record_set["measures"]
         )
     return sorted(addresses)
 
 
 TYPE_GUARD_ADDRESSES = [
-    f"{measure['column']}{record_set['rows'][0]['row_number']}"
+    (
+        record_set["sheet_name"],
+        f"{measure['column']}{record_set['rows'][0]['row_number']}",
+    )
     for record_set in SPEC["record_sets"]
     for measure in record_set["measures"]
 ]
@@ -95,11 +110,11 @@ def test_nzs_package_validation_and_immutable_artifact():
     assert report.valid
     assert not report.warnings
     assert report.counts == {
-        "record_set_count": 6,
-        "row_count": 23,
-        "measure_count": 12,
-        "source_record_count": 46,
-        "source_region_count": 6,
+        "record_set_count": 8,
+        "row_count": 157,
+        "measure_count": 14,
+        "source_record_count": 180,
+        "source_region_count": 8,
     }
     data_dir = REPO_ROOT / "db" / "data" / DIRECTORY
     manifest = yaml.safe_load((data_dir / "manifest.yaml").read_text())
@@ -140,7 +155,7 @@ def test_nzs_whole_workbook_source_cells_and_direct_cell_lineage():
     }
     assert len(_cells()) == 2975
     assert validate_source_cells(_cells()).valid
-    assert len(_facts()) == 46
+    assert len(_facts()) == 180
     assert validate_facts(_facts()).valid
     assert validate_consumer_fact_contract(_facts()).valid
     assert {fact.entity.name for fact in _facts()} == {"person"}
@@ -155,26 +170,40 @@ def test_nzs_whole_workbook_source_cells_and_direct_cell_lineage():
     for fact in _facts():
         record = records[fact.source_record_id]
         selector = record.spec.selector
-        assert selector.sheet_name == SHEET
-        assert selector.address[0] in {"D", "F"}
+        assert selector.sheet_name in {SHEET, TA_SHEET}
+        if selector.sheet_name == SHEET:
+            assert selector.address[0] in {"D", "F"}
+        else:
+            assert selector.address[0] == "G"
         assert selector.end_address is None
         assert record.spec.divisor_selector is None
         assert record.spec.value_scale == 1
-        assert cells[SHEET, selector.address].formula is None
+        assert cells[selector.sheet_name, selector.address].formula is None
         assert Decimal(str(fact.value)) == Decimal(
-            str(cells[SHEET, selector.address].raw_value)
+            str(cells[selector.sheet_name, selector.address].raw_value)
         )
         assert fact.source_cell_keys and set(fact.source_cell_keys) <= keys
 
 
 def test_nzs_quarter_end_month_and_publisher_period_are_pinned():
-    for fact in _facts():
-        assert (fact.period.type, fact.period.value) == ("month", "2026-06")
+    summary_facts = [
+        fact
+        for fact in _facts()
+        if "territorial_authority" not in fact.source_record_id
+    ]
+    ta_facts = [
+        fact for fact in _facts() if "territorial_authority" in fact.source_record_id
+    ]
+    assert len(summary_facts) == 46
+    assert len(ta_facts) == 134
+    for fact in summary_facts:
         assert (fact.geography.level, fact.geography.id, fact.geography.name) == (
             "country",
             "NZ",
             "New Zealand",
         )
+    for fact in _facts():
+        assert (fact.period.type, fact.period.value) == ("month", "2026-06")
         assert fact.period_coverage.source_period_label == "Jun-26"
         assert fact.period_coverage.basis == "calendar"
         assert (
@@ -284,11 +313,11 @@ def test_nzs_missing_dimension_or_value_labels_are_rejected_by_bundle_guard(fiel
     }
 
 
-@pytest.mark.parametrize("address", _guard_addresses())
-def test_nzs_every_guard_and_header_rejects_mutated_publisher_cell(address):
+@pytest.mark.parametrize(("sheet", "address"), _guard_addresses())
+def test_nzs_every_guard_and_header_rejects_mutated_publisher_cell(sheet, address):
     changed = [
         replace(cell, raw_value="unexpected publisher layout")
-        if (cell.sheet_name, cell.address) == (SHEET, address)
+        if (cell.sheet_name, cell.address) == (sheet, address)
         else cell
         for cell in _cells()
     ]
@@ -296,11 +325,11 @@ def test_nzs_every_guard_and_header_rejects_mutated_publisher_cell(address):
         _package().build_facts(2026, cells=changed)
 
 
-@pytest.mark.parametrize("address", TYPE_GUARD_ADDRESSES)
-def test_nzs_each_record_set_and_benefit_rejects_non_numeric_value(address):
+@pytest.mark.parametrize(("sheet", "address"), TYPE_GUARD_ADDRESSES)
+def test_nzs_each_record_set_and_benefit_rejects_non_numeric_value(sheet, address):
     changed = [
         replace(cell, raw_value="S", cell_type="text")
-        if (cell.sheet_name, cell.address) == (SHEET, address)
+        if (cell.sheet_name, cell.address) == (sheet, address)
         else cell
         for cell in _cells()
     ]
@@ -308,15 +337,100 @@ def test_nzs_each_record_set_and_benefit_rejects_non_numeric_value(address):
         _package().build_facts(2026, cells=changed)
 
 
+def test_nzs_ta_breakdown_matches_workbook_and_ta2025_codes():
+    classification = json.loads(CLASSIFICATION_PATH.read_bytes())
+    attrs = [feature["attributes"] for feature in classification["features"]]
+    by_code = {f"nz-ta-{item['TA2025_V1_00']}": item for item in attrs}
+
+    def ascii_norm(text: str) -> str:
+        return (
+            "".join(
+                ch
+                for ch in unicodedata.normalize("NFD", text)
+                if not unicodedata.combining(ch)
+            )
+            .casefold()
+            .strip()
+        )
+
+    by_name = {ascii_norm(item["TA2025_V1_00_NAME_ASCII"]): item for item in attrs}
+    wb = openpyxl.load_workbook(
+        REPO_ROOT / "db" / "data" / DIRECTORY / FILENAME, data_only=True
+    )
+    try:
+        ws = wb[TA_SHEET]
+        for (
+            category,
+            benefit,
+            start_row,
+            end_row,
+            other_row,
+            expected_ta_sum,
+            expected_other,
+        ) in (
+            ("nzs_territorial_authority", "nzs", 5, 70, 71, 901_923, 72_081),
+            ("vp_territorial_authority", "vp", 78, 143, 144, 4_593, 105),
+        ):
+            ta_facts = [
+                fact
+                for fact in _facts()
+                if fact.source_record_id.startswith(f"{PREFIX}.{category}.")
+            ]
+            assert len(ta_facts) == 67
+            by_geo = {fact.geography.id: fact for fact in ta_facts}
+            assert len(by_geo) == 67
+
+            ta_sum = 0
+            seen_codes = set()
+            for r in range(start_row, end_row + 1):
+                label = ws[f"B{r}"].value
+                key = ascii_norm(label)
+                if key == "auckland super city":
+                    key = "auckland"
+                item = by_name[key]
+                geo_id = f"nz-ta-{item['TA2025_V1_00']}"
+                seen_codes.add(geo_id)
+                fact = by_geo[geo_id]
+                assert fact.geography.level == "local_authority"
+                assert fact.geography.name == by_code[geo_id]["TA2025_V1_00_NAME"]
+                assert fact.geography.vintage == "ta_2025"
+                assert fact.filters == {"msd_nzs_vp.benefit_type": benefit}
+                assert fact.value == ws[f"G{r}"].value
+                ta_sum += fact.value
+
+            assert len(seen_codes) == 66
+            assert seen_codes == set(by_code) - {"nz-ta-067", "nz-ta-999"}
+            assert ta_sum == expected_ta_sum
+
+            other_fact = by_geo["nz-msd-ta-other-unknown"]
+            assert other_fact.geography.level == "statistical_scope"
+            assert other_fact.geography.name == "Other/Unknown"
+            assert other_fact.value == ws[f"G{other_row}"].value == expected_other
+    finally:
+        wb.close()
+
+
 def test_nzs_single_source_bundle_coverage_has_no_duplicate_keys():
     coverage = build_bundle_coverage(consumer_fact_rows(_facts()))
-    assert coverage["fact_count"] == 46
-    assert coverage["counts"]["by_source"] == {"msd": 46}
-    assert coverage["counts"]["by_period"] == {"month:2026-06": 46}
-    assert coverage["counts"]["by_geography"] == {"country:NZ": 46}
-    assert coverage["counts"]["by_entity"] == {"person": 46}
+    assert coverage["fact_count"] == 180
+    assert coverage["counts"]["by_source"] == {"msd": 180}
+    assert coverage["counts"]["by_period"] == {"month:2026-06": 180}
+    assert coverage["counts"]["by_geography"]["country:NZ"] == 46
+    assert (
+        coverage["counts"]["by_geography"]["statistical_scope:nz-msd-ta-other-unknown"]
+        == 2
+    )
+    assert (
+        sum(
+            count
+            for geo, count in coverage["counts"]["by_geography"].items()
+            if geo.startswith("local_authority:nz-ta-")
+        )
+        == 132
+    )
+    assert coverage["counts"]["by_entity"] == {"person": 180}
     assert coverage["counts"]["by_source_table"] == {
-        "msd:New Zealand Superannuation and Veteran's Pension - June 2026": 46
+        "msd:New Zealand Superannuation and Veteran's Pension - June 2026": 180
     }
     assert coverage["duplicates"] == {
         "aggregate_fact_keys": [],
@@ -330,8 +444,8 @@ def test_nzs_build_suite_passes_source_acceptance(tmp_path):
     assert report.agent_acceptance.valid
     assert all(report.agent_acceptance.checks.values())
     assert report.source_cells.cell_count == 2975
-    assert report.source_records.resolved_count == 46
+    assert report.source_records.resolved_count == 180
     assert report.source_records.lineage_coverage == 1
-    assert report.consumer_facts.fact_count == 46
+    assert report.consumer_facts.fact_count == 180
     assert report.agent_acceptance.counts["raw_artifact_count"] == 1
     assert report.agent_acceptance.counts["raw_r2_link_count"] == 1
