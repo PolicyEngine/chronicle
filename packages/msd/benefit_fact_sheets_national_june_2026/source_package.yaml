@@ -3,7 +3,7 @@
 # National supplementary totals come from publisher cells, never regional sums.
 schema_version: ledger.source_package.v1
 package_id: msd-benefit-fact-sheets-national-june-2026
-label: MSD national benefit recipients, June 2026 quarter end
+label: MSD national benefit recipients and hardship assistance, June 2026 quarter
 dimension_labels:
   msd_main_benefit_type: Main benefit type
   msd_main_benefit_age_status: Main benefit working-age status
@@ -1282,9 +1282,10 @@ record_sets:
     basis: calendar
     source_period_label: Jun-26
     notes: June 2026 quarter-end point-in-time caregiver count for Unsupported Child's Benefit (UCB) and Orphan's
-      Benefit (OB) (all ages). Per Contents and notes!B38, UCB and OB counts caregivers, not children. Source cells
-      are randomly rounded to base 3 independently of other MSD releases. The 30 June 2026 date is inferred from
-      the quarter label Jun-26 and the workbook's latest-quarter titles; no cell states the day.
+      Benefit (OB) (all ages) from Supplementary - last 5 years!W8. See measure evidence for verbatim Contents and
+      notes!B38 definition. Source cells are randomly rounded to base 3 independently of other MSD releases. The 30
+      June 2026 date is inferred from the quarter label Jun-26 and the workbook's latest-quarter titles; no cell
+      states the day.
   geography_id: NZ
   geography_level: country
   geography_name: New Zealand
