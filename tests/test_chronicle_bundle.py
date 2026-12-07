@@ -687,7 +687,8 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         # districts.
         # chronicle#449 adds 15: the at-large districts of the single-district
         # jurisdictions, eight of the 117th Congress and seven of the 118th.
-        "geography_count": 103337,
+        # chronicle#468 adds 1: statistical_scope:nz-msd-ta-other-unknown.
+        "geography_count": 103338,
         # And 12 period keys: HBAI's FYE 1995 and FYE 1996 (fiscal_year 1994,
         # 1995) and gas_year 2015 to 2024, the period type chronicle#356 adds.
         # chronicle#381 adds 12 more: HMRC's betting and gaming receipts from
@@ -3268,7 +3269,8 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     # PolicyEngine/uk-autumn-budget-dashboard-2026#316 its unknown recipient region.
     # chronicle#408 adds 275 (see geography_count). chronicle#449 adds the 15
     # at-large congressional districts.
-    assert len(coverage["counts"]["by_geography"]) == 103337
+    # chronicle#468 adds statistical_scope:nz-msd-ta-other-unknown.
+    assert len(coverage["counts"]["by_geography"]) == 103338
     for region in (
         "auckland",
         "bay-of-plenty",

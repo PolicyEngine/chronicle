@@ -1893,9 +1893,10 @@ record_sets:
       2026 recipient counts by Territorial Authority. All information in this data file has been randomly rounded
       to base 3, data found here is rounded independently from other products produced by MSD. Per workbook ''Contents
       and notes''!C24-C26, Chatham Islands are not reported separately due to low numbers and are included in ''Other/Unknown'',
-      along with Area Outside Territorial Authorities and Unknown Territorial Authority (including overseas-resident
-      portable pension recipients). The 66 mainland TA rows and ''Other/Unknown'' are emitted unchanged; the sheet''s
-      national Total row is omitted because Summary - latest qtr already emits the national recipient total.'
+      along with Area Outside Territorial Authorities and Unknown Territorial Authority (''Contents and notes''!C16
+      separately notes that people living overseas may also receive NZS or VP, without stating their TA assignment).
+      The 66 named TA rows and ''Other/Unknown'' are emitted unchanged; the sheet''s national Total row is omitted
+      because Summary - latest qtr already emits the national recipient total.'
     unit: count
     aggregation: sum
     value_scale: 1
@@ -2757,9 +2758,10 @@ record_sets:
       counts by Territorial Authority. All information in this data file has been randomly rounded to base 3, data
       found here is rounded independently from other products produced by MSD. Per workbook ''Contents and notes''!C24-C26,
       Chatham Islands are not reported separately due to low numbers and are included in ''Other/Unknown'', along
-      with Area Outside Territorial Authorities and Unknown Territorial Authority (including overseas-resident portable
-      pension recipients). The 66 mainland TA rows and ''Other/Unknown'' are emitted unchanged; the sheet''s national
-      Total row is omitted because Summary - latest qtr already emits the national recipient total.'
+      with Area Outside Territorial Authorities and Unknown Territorial Authority (''Contents and notes''!C16 separately
+      notes that people living overseas may also receive NZS or VP, without stating their TA assignment). The 66 named
+      TA rows and ''Other/Unknown'' are emitted unchanged; the sheet''s national Total row is omitted because Summary
+      - latest qtr already emits the national recipient total.'
     unit: count
     aggregation: sum
     value_scale: 1
