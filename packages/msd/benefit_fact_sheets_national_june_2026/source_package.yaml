@@ -1,4 +1,4 @@
-# Direct publisher counts only. The entire workbook is preserved as source cells.
+# Direct publisher cells only (counts and hardship NZD amounts). The entire workbook is preserved as source cells.
 # Older Youth Payment age cells labelled N/A are guarded and excluded.
 # National supplementary totals come from publisher cells, never regional sums.
 schema_version: ledger.source_package.v1
@@ -61,7 +61,8 @@ artifact:
   manifest: manifest.yaml
   vintage: june_2026_quarter
   extracted_at: '2026-10-07'
-  extraction_method: xlsx used-range cell parse of every publisher worksheet; direct June 2026 recipient cells
+  extraction_method: full workbook cell ingestion with direct-cell national recipient counts, UCB/OB caregiver count,
+    and Q2 2026 hardship assistance grant counts and NZD amounts
   parser: xlsx_used_range
   artifact_year: 2026
 record_sets:
@@ -1330,8 +1331,9 @@ record_sets:
     concept_authority: msd
     concept_evidence_url: https://www.msd.govt.nz/documents/about-msd-and-our-work/publications-resources/statistics/benefit/2026/quarterly-benefit-fact-sheets-national-benefit-tables-june-2026.xlsx
     concept_evidence_notes: 'Publisher June 2026 quarter-end caregiver count cell (Supplementary - last 5 years!W8,
-      all ages). Per Contents and notes!B38: ''Unsupported Child''s Benefit (UCB) and Orphan''s Benefit (OB) counts
-      caregivers, not children.'' Counts are randomly rounded to base 3 and independently rounded.'
+      all ages). Contents and notes!B38 verbatim: • Unsupported Child’s Benefit (UCB) and Orphan''s Benefit (OB)
+      counts caregivers, not children. Contents and notes!B39 verbatim: • Non-beneficiaries, supplementary and hardship
+      assistance data is all ages. Counts are randomly rounded to base 3 and independently rounded.'
     unit: count
     aggregation: sum
     value_scale: 1
@@ -1438,11 +1440,29 @@ record_sets:
     concept_relation: source_label
     concept_authority: msd
     concept_evidence_url: https://www.msd.govt.nz/documents/about-msd-and-our-work/publications-resources/statistics/benefit/2026/quarterly-benefit-fact-sheets-national-benefit-tables-june-2026.xlsx
-    concept_evidence_notes: Publisher June 2026 quarter hardship assistance grant counts (all ages, Supplementary
-      - last 5 years column W). Covers Special Needs Grants (SNG, including Emergency Housing SNG), Benefit Advances
-      (ADV), and Recoverable Assistance Payments (RAP) per Contents and notes!B39-B45; excludes Civil Defence payments
-      (reported separately per B44). Counts are randomly rounded to base 3 and independently rounded. From June
-      2023 some housing-related hardship previously under 'Other' is reported under 'Accommodation Related' (B45).
+    concept_evidence_notes: 'Publisher June 2026 quarter hardship assistance grant count cells (Supplementary -
+      last 5 years column W). Counts are randomly rounded to base 3 and independently rounded. Contents and notes!B39
+      verbatim: • Non-beneficiaries, supplementary and hardship assistance data is all ages. B41 verbatim: • Special
+      Needs Grants are one-off payments made to those who have immediate or emergency needs and who have no other
+      way of paying to meet those needs. Most Special Needs Grants are non-recoverable. Recoverable Special Needs
+      Grants need to be repaid to Work and Income. Residency, income and cash asset tests apply. In the September
+      2016 quarter, the Emergency Housing Special Needs Grant was implemented and is included in the Special Needs
+      Grant data. B42 verbatim: • Benefit advances of up to six weeks'' worth of the main benefit received are available
+      to all recipients of a main benefit. Advance payments of benefits enable benefit recipients to meet one-off
+      needs that are immediate and essential but cannot be met from their regular income. The advance is recovered
+      from subsequent payments of the benefit or (if the person ceases receiving a benefit) through ongoing repayments.
+      B43 verbatim: • Recoverable Assistance Payments provide non-taxable, interest free financial assistance to
+      non-beneficiaries. The aim is to enable them to meet essential immediate needs for specific goods and services.
+      Maximum amounts are set for specific cost categories; otherwise, maximum assistance is six weeks worth of
+      Supported Living Payment. Residential, income and cash asset tests apply. B44 verbatim: • Civil Defence payments
+      are a form of hardship payment. Since 2012, Civil Defence payments have been made through a system which is
+      different from Special Needs Grants, Benefit Advances or Recoverable Assistance Payments. For the September
+      2017 quarter release, these payments were included in the Hardship Assistance table. For the December 2017
+      quarter release and future releases, these are separated and included in their own table. B45 verbatim: •
+      From June 2023, we have improved the way we report hardship assistance in the Benefit Fact Sheets, to better
+      reflect housing or accommodation costs. As a result, some hardship assistance that was previously reported
+      under “Other” is now under “Accommodation Related”. This means that these two categories differ from previous
+      Benefit Fact Sheet publications.'
     unit: count
     aggregation: sum
     value_scale: 1
@@ -1542,11 +1562,28 @@ record_sets:
     concept_relation: source_label
     concept_authority: msd
     concept_evidence_url: https://www.msd.govt.nz/documents/about-msd-and-our-work/publications-resources/statistics/benefit/2026/quarterly-benefit-fact-sheets-national-benefit-tables-june-2026.xlsx
-    concept_evidence_notes: Publisher June 2026 quarter hardship assistance dollar amounts granted in NZD (all ages,
-      Supplementary - last 5 years column W). Covers Special Needs Grants (SNG, including Emergency Housing SNG),
-      Benefit Advances (ADV), and Recoverable Assistance Payments (RAP) per Contents and notes!B39-B45; excludes
-      Civil Defence payments (reported separately per B44). From June 2023 some housing-related hardship previously
-      under 'Other' is reported under 'Accommodation Related' (B45).
+    concept_evidence_notes: 'Publisher June 2026 quarter hardship assistance amount granted cells in NZD (Supplementary
+      - last 5 years column W). Contents and notes!B39 verbatim: • Non-beneficiaries, supplementary and hardship
+      assistance data is all ages. B41 verbatim: • Special Needs Grants are one-off payments made to those who have
+      immediate or emergency needs and who have no other way of paying to meet those needs. Most Special Needs Grants
+      are non-recoverable. Recoverable Special Needs Grants need to be repaid to Work and Income. Residency, income
+      and cash asset tests apply. In the September 2016 quarter, the Emergency Housing Special Needs Grant was implemented
+      and is included in the Special Needs Grant data. B42 verbatim: • Benefit advances of up to six weeks'' worth
+      of the main benefit received are available to all recipients of a main benefit. Advance payments of benefits
+      enable benefit recipients to meet one-off needs that are immediate and essential but cannot be met from their
+      regular income. The advance is recovered from subsequent payments of the benefit or (if the person ceases
+      receiving a benefit) through ongoing repayments. B43 verbatim: • Recoverable Assistance Payments provide non-taxable,
+      interest free financial assistance to non-beneficiaries. The aim is to enable them to meet essential immediate
+      needs for specific goods and services. Maximum amounts are set for specific cost categories; otherwise, maximum
+      assistance is six weeks worth of Supported Living Payment. Residential, income and cash asset tests apply.
+      B44 verbatim: • Civil Defence payments are a form of hardship payment. Since 2012, Civil Defence payments
+      have been made through a system which is different from Special Needs Grants, Benefit Advances or Recoverable
+      Assistance Payments. For the September 2017 quarter release, these payments were included in the Hardship
+      Assistance table. For the December 2017 quarter release and future releases, these are separated and included
+      in their own table. B45 verbatim: • From June 2023, we have improved the way we report hardship assistance
+      in the Benefit Fact Sheets, to better reflect housing or accommodation costs. As a result, some hardship assistance
+      that was previously reported under “Other” is now under “Accommodation Related”. This means that these two
+      categories differ from previous Benefit Fact Sheet publications.'
     unit: nzd
     aggregation: sum
     value_scale: 1
@@ -1756,11 +1793,29 @@ record_sets:
     concept_relation: source_label
     concept_authority: msd
     concept_evidence_url: https://www.msd.govt.nz/documents/about-msd-and-our-work/publications-resources/statistics/benefit/2026/quarterly-benefit-fact-sheets-national-benefit-tables-june-2026.xlsx
-    concept_evidence_notes: Publisher June 2026 quarter hardship assistance grant counts (all ages, Supplementary
-      - last 5 years column W). Covers Special Needs Grants (SNG, including Emergency Housing SNG), Benefit Advances
-      (ADV), and Recoverable Assistance Payments (RAP) per Contents and notes!B39-B45; excludes Civil Defence payments
-      (reported separately per B44). Counts are randomly rounded to base 3 and independently rounded. From June
-      2023 some housing-related hardship previously under 'Other' is reported under 'Accommodation Related' (B45).
+    concept_evidence_notes: 'Publisher June 2026 quarter hardship assistance grant count cells (Supplementary -
+      last 5 years column W). Counts are randomly rounded to base 3 and independently rounded. Contents and notes!B39
+      verbatim: • Non-beneficiaries, supplementary and hardship assistance data is all ages. B41 verbatim: • Special
+      Needs Grants are one-off payments made to those who have immediate or emergency needs and who have no other
+      way of paying to meet those needs. Most Special Needs Grants are non-recoverable. Recoverable Special Needs
+      Grants need to be repaid to Work and Income. Residency, income and cash asset tests apply. In the September
+      2016 quarter, the Emergency Housing Special Needs Grant was implemented and is included in the Special Needs
+      Grant data. B42 verbatim: • Benefit advances of up to six weeks'' worth of the main benefit received are available
+      to all recipients of a main benefit. Advance payments of benefits enable benefit recipients to meet one-off
+      needs that are immediate and essential but cannot be met from their regular income. The advance is recovered
+      from subsequent payments of the benefit or (if the person ceases receiving a benefit) through ongoing repayments.
+      B43 verbatim: • Recoverable Assistance Payments provide non-taxable, interest free financial assistance to
+      non-beneficiaries. The aim is to enable them to meet essential immediate needs for specific goods and services.
+      Maximum amounts are set for specific cost categories; otherwise, maximum assistance is six weeks worth of
+      Supported Living Payment. Residential, income and cash asset tests apply. B44 verbatim: • Civil Defence payments
+      are a form of hardship payment. Since 2012, Civil Defence payments have been made through a system which is
+      different from Special Needs Grants, Benefit Advances or Recoverable Assistance Payments. For the September
+      2017 quarter release, these payments were included in the Hardship Assistance table. For the December 2017
+      quarter release and future releases, these are separated and included in their own table. B45 verbatim: •
+      From June 2023, we have improved the way we report hardship assistance in the Benefit Fact Sheets, to better
+      reflect housing or accommodation costs. As a result, some hardship assistance that was previously reported
+      under “Other” is now under “Accommodation Related”. This means that these two categories differ from previous
+      Benefit Fact Sheet publications.'
     unit: count
     aggregation: sum
     value_scale: 1
@@ -1970,11 +2025,28 @@ record_sets:
     concept_relation: source_label
     concept_authority: msd
     concept_evidence_url: https://www.msd.govt.nz/documents/about-msd-and-our-work/publications-resources/statistics/benefit/2026/quarterly-benefit-fact-sheets-national-benefit-tables-june-2026.xlsx
-    concept_evidence_notes: Publisher June 2026 quarter hardship assistance dollar amounts granted in NZD (all ages,
-      Supplementary - last 5 years column W). Covers Special Needs Grants (SNG, including Emergency Housing SNG),
-      Benefit Advances (ADV), and Recoverable Assistance Payments (RAP) per Contents and notes!B39-B45; excludes
-      Civil Defence payments (reported separately per B44). From June 2023 some housing-related hardship previously
-      under 'Other' is reported under 'Accommodation Related' (B45).
+    concept_evidence_notes: 'Publisher June 2026 quarter hardship assistance amount granted cells in NZD (Supplementary
+      - last 5 years column W). Contents and notes!B39 verbatim: • Non-beneficiaries, supplementary and hardship
+      assistance data is all ages. B41 verbatim: • Special Needs Grants are one-off payments made to those who have
+      immediate or emergency needs and who have no other way of paying to meet those needs. Most Special Needs Grants
+      are non-recoverable. Recoverable Special Needs Grants need to be repaid to Work and Income. Residency, income
+      and cash asset tests apply. In the September 2016 quarter, the Emergency Housing Special Needs Grant was implemented
+      and is included in the Special Needs Grant data. B42 verbatim: • Benefit advances of up to six weeks'' worth
+      of the main benefit received are available to all recipients of a main benefit. Advance payments of benefits
+      enable benefit recipients to meet one-off needs that are immediate and essential but cannot be met from their
+      regular income. The advance is recovered from subsequent payments of the benefit or (if the person ceases
+      receiving a benefit) through ongoing repayments. B43 verbatim: • Recoverable Assistance Payments provide non-taxable,
+      interest free financial assistance to non-beneficiaries. The aim is to enable them to meet essential immediate
+      needs for specific goods and services. Maximum amounts are set for specific cost categories; otherwise, maximum
+      assistance is six weeks worth of Supported Living Payment. Residential, income and cash asset tests apply.
+      B44 verbatim: • Civil Defence payments are a form of hardship payment. Since 2012, Civil Defence payments
+      have been made through a system which is different from Special Needs Grants, Benefit Advances or Recoverable
+      Assistance Payments. For the September 2017 quarter release, these payments were included in the Hardship
+      Assistance table. For the December 2017 quarter release and future releases, these are separated and included
+      in their own table. B45 verbatim: • From June 2023, we have improved the way we report hardship assistance
+      in the Benefit Fact Sheets, to better reflect housing or accommodation costs. As a result, some hardship assistance
+      that was previously reported under “Other” is now under “Accommodation Related”. This means that these two
+      categories differ from previous Benefit Fact Sheet publications.'
     unit: nzd
     aggregation: sum
     value_scale: 1
