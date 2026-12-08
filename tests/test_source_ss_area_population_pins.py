@@ -117,8 +117,16 @@ def test_each_registration_adds_no_package_and_commits_its_bytes(directory):
     assert not (
         REPOSITORY_ROOT / "packages" / directory / "source_package.yaml"
     ).exists()
+    # --no-index: the file is tracked, and without it git reports a tracked file as
+    # not ignored even when a rule matches it, so a later rule would go unnoticed.
     ignored = subprocess.run(
-        ["git", "check-ignore", "--quiet", str(DATA / directory / filename)],
+        [
+            "git",
+            "check-ignore",
+            "--quiet",
+            "--no-index",
+            str(DATA / directory / filename),
+        ],
         cwd=REPOSITORY_ROOT,
         check=False,
     )
