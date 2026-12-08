@@ -9,7 +9,8 @@ table: SSPopJul_TR2024.csv, Social Security area population as of July 1 by age 
   0 to 100), sex and marital status, 1941 to 2100
 license: Public domain within the United States (17 U.S.C. 105)
 attribution: Social Security Administration, Office of the Chief Actuary, 2024 Trustees
-  Report intermediate assumptions, population as of July 1.
+  Report, population as of July 1. Which of the report's assumption sets the table
+  follows was not checked.
 license_evidence: >-
   The file is attributed to SSA's Office of the Chief Actuary through the
   copy it was taken from: PolicyEngine/policyengine-us-data's
@@ -34,9 +35,12 @@ provenance_notes: >-
   2026-12-08, so the bytes were not fetched from source_url here. They were
   copied on 2026-12-08, the date that fetched_at and retrieved_at record,
   from PolicyEngine/policyengine-us-data at commit 966923a6 (2025-11-11),
-  the only commit there that touches
+  the only commit there that touches the file's current path,
   policyengine_us_data/storage/SSPopJul_TR2024.csv; GitHub reports the same
-  git blob (d56ae6cf) and size at that commit. The maintainer's copies in
+  git blob (d56ae6cf) and size at that commit. That commit moved the file
+  there from policyengine_us_data/datasets/cps/long_term/SSPopJul_TR2024.csv,
+  where its parent (c0c00ff1) held the same blob; the history at the earlier
+  path was not traced. The maintainer's copies in
   two CRFB analysis checkouts (crfb-tob-impacts and crfb-cert) and the
   sha256 that PolicyEngine/microcosm's
   experiments/957-static-aging/README.md records for this file all agree

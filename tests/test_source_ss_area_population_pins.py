@@ -1,8 +1,9 @@
 """CBO's January 2026 and SSA's 2024 Trustees Report Social Security area populations,
 registered raw-only.
 
-PolicyEngine/microcosm's US static aging grows each age, sex and marital-status cell of
-its base frame by one of these two projections: SSA's Trustees Report table through
+PolicyEngine/microcosm's US static aging grows its base frame's age-by-sex cells by one
+of these two projections, and with ``--marital-margin`` also moves the marital-status
+split within each sex and age band of 15 and over: SSA's Trustees Report table through
 ``--ssa-csv``, or CBO's January 2026 file through ``--demographic-source cbo``. Microcosm
 checks the bytes it reads against a sha256 its caller passes (``--ssa-sha256``,
 ``--cbo-sha256``); taking that digest from these manifests is later work. No Chronicle
@@ -178,6 +179,16 @@ def test_the_ssa_manifest_says_the_bytes_were_not_fetched_from_ssa():
     # The file codes its top age as 100; reading it as 100 and over is Microcosm's.
     assert "Age, coded 0 to 100" in notes
     assert "that reading is Microcosm's and was not checked" in notes
+    # 966923a6 is the only commit at the file's current path; it moved the same blob
+    # there from an earlier path.
+    assert "the only commit there that touches the file's current path" in notes
+    assert "where its parent (c0c00ff1) held the same blob" in notes
+
+
+def test_the_ssa_attribution_names_no_unchecked_scenario():
+    attribution = " ".join(_manifest(SSA_DIR)["attribution"].split())
+    assert "intermediate" not in attribution
+    assert "assumption sets the table follows was not checked" in attribution
 
 
 def test_the_ssa_licence_rests_on_the_attributed_copy():
