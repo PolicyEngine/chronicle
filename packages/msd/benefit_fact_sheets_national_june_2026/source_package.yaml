@@ -1,15 +1,17 @@
-# Direct publisher counts only. The entire workbook is preserved as source cells.
+# Direct publisher cells only (counts and hardship NZD amounts). The entire workbook is preserved as source cells.
 # Older Youth Payment age cells labelled N/A are guarded and excluded.
 # National supplementary totals come from publisher cells, never regional sums.
 schema_version: ledger.source_package.v1
 package_id: msd-benefit-fact-sheets-national-june-2026
-label: MSD national benefit recipients, June 2026 quarter end
+label: MSD national benefit recipients and hardship assistance, June 2026 quarter
 dimension_labels:
   msd_main_benefit_type: Main benefit type
   msd_main_benefit_age_status: Main benefit working-age status
   msd_main_benefit_age_group_source_label: Published main-benefit recipient age group
   msd_main_benefit_subgroup: Published main-benefit subgroup
   msd_supplementary_assistance_type: Supplementary assistance type
+  msd_hardship_assistance_type: Hardship assistance type
+  msd_hardship_assistance_reason: Hardship assistance reason
 dimension_value_labels:
   msd_main_benefit_type:
     jobseeker_support: Jobseeker Support
@@ -27,16 +29,30 @@ dimension_value_labels:
     non_working_age: Non-working age
   msd_main_benefit_subgroup:
     jobseeker_support_work_ready: Jobseeker Support - Work Ready
-    jobseeker_support_health_condition_or_disability: Jobseeker Support - Health Condition
-      or Disability
+    jobseeker_support_health_condition_or_disability: Jobseeker Support - Health Condition or Disability
     supported_living_payment_caring: Supported Living Payment - Caring
-    supported_living_payment_health_condition_or_disability: Supported Living Payment
-      - Health Condition or Disability
+    supported_living_payment_health_condition_or_disability: Supported Living Payment - Health Condition or Disability
   msd_supplementary_assistance_type:
     accommodation_supplement: Accommodation Supplement (AS)
     disability_allowance: Disability Allowance (DA)
-    special_benefit_or_temporary_additional_support: Special Benefit (SPB) or Temporary
-      Additional Support (TAS)
+    special_benefit_or_temporary_additional_support: Special Benefit (SPB) or Temporary Additional Support (TAS)
+    unsupported_childs_benefit_and_orphans_benefit: Unsupported Child's Benefit (UCB) and Orphan's Benefit (OB)
+  msd_hardship_assistance_type:
+    special_needs_grant: Special Needs Grant (SNG)
+    advances: Advances (ADV)
+    recoverable_assistance_payment: Recoverable Assistance Payment (RAP)
+  msd_hardship_assistance_reason:
+    food: Food
+    accommodation_related: Accommodation Related
+    medical_and_associated_costs: Medical and Associated Costs
+    people_affected_by_benefit_stand_downs: People Affected by Benefit Stand Downs
+    electricity_and_gas: Electricity and Gas
+    school_education_costs: School Education Costs
+    re_establishment_grants: Re-establishment Grants
+    driver_licence: Driver Licence
+    health_related: Health Related
+    emergency_housing_grant: Emergency Housing Grant
+    other: Other
 artifact:
   source_name: msd
   source_table: Quarterly Benefit Fact Sheets - National Benefit Tables, June 2026
@@ -45,8 +61,8 @@ artifact:
   manifest: manifest.yaml
   vintage: june_2026_quarter
   extracted_at: '2026-10-07'
-  extraction_method: xlsx used-range cell parse of every publisher worksheet; direct
-    June 2026 recipient cells
+  extraction_method: full workbook cell ingestion with direct-cell national recipient counts, UCB/OB caregiver count,
+    and Q2 2026 hardship assistance grant counts and NZD amounts
   parser: xlsx_used_range
   artifact_year: 2026
 record_sets:
@@ -62,10 +78,10 @@ record_sets:
     source_period_label: Jun-26
     start_date: '2026-06-30'
     end_date: '2026-06-30'
-    notes: Publisher quarter-end recipient count for June 2026. Source cells are randomly
-      rounded to base 3 independently of other MSD releases; published cells are preserved,
-      without reconciling totals or deriving averages.
-      The 30 June 2026 date is inferred from the quarter label Jun-26 and the workbook's latest-quarter titles; no cell states the day.
+    notes: Publisher quarter-end recipient count for June 2026. Source cells are randomly rounded to base 3 independently
+      of other MSD releases; published cells are preserved, without reconciling totals or deriving averages. The
+      30 June 2026 date is inferred from the quarter label Jun-26 and the workbook's latest-quarter titles; no cell
+      states the day.
   geography_id: NZ
   geography_level: country
   geography_name: New Zealand
@@ -91,8 +107,7 @@ record_sets:
     guard_cells: &id001
     - column: B
       row: 2
-      expected_value: Characteristics of working-age recipients of main benefits -
-        latest quarter
+      expected_value: Characteristics of working-age recipients of main benefits - latest quarter
       label: table title
     - column: D
       row: 4
@@ -181,11 +196,10 @@ record_sets:
     concept_relation: source_label
     concept_authority: msd
     concept_evidence_url: https://www.msd.govt.nz/documents/about-msd-and-our-work/publications-resources/statistics/benefit/2026/quarterly-benefit-fact-sheets-national-benefit-tables-june-2026.xlsx
-    concept_evidence_notes: Publisher June 2026 quarter-end recipient cell. Working-age
-      means 18-64 years (Contents and notes C17). The workbook notes that counts are
-      randomly rounded to base 3 and independently rounded; recipients may receive
-      more than one supplementary assistance. SPB/TAS is published as a combined category
-      and is retained as such.
+    concept_evidence_notes: Publisher June 2026 quarter-end recipient cell. Working-age means 18-64 years (Contents
+      and notes C17). The workbook notes that counts are randomly rounded to base 3 and independently rounded; recipients
+      may receive more than one supplementary assistance. SPB/TAS is published as a combined category and is retained
+      as such.
     unit: count
     aggregation: sum
     value_scale: 1
@@ -209,11 +223,10 @@ record_sets:
     concept_relation: source_label
     concept_authority: msd
     concept_evidence_url: https://www.msd.govt.nz/documents/about-msd-and-our-work/publications-resources/statistics/benefit/2026/quarterly-benefit-fact-sheets-national-benefit-tables-june-2026.xlsx
-    concept_evidence_notes: Publisher June 2026 quarter-end recipient cell. Working-age
-      means 18-64 years (Contents and notes C17). The workbook notes that counts are
-      randomly rounded to base 3 and independently rounded; recipients may receive
-      more than one supplementary assistance. SPB/TAS is published as a combined category
-      and is retained as such.
+    concept_evidence_notes: Publisher June 2026 quarter-end recipient cell. Working-age means 18-64 years (Contents
+      and notes C17). The workbook notes that counts are randomly rounded to base 3 and independently rounded; recipients
+      may receive more than one supplementary assistance. SPB/TAS is published as a combined category and is retained
+      as such.
     unit: count
     aggregation: sum
     value_scale: 1
@@ -237,11 +250,10 @@ record_sets:
     concept_relation: source_label
     concept_authority: msd
     concept_evidence_url: https://www.msd.govt.nz/documents/about-msd-and-our-work/publications-resources/statistics/benefit/2026/quarterly-benefit-fact-sheets-national-benefit-tables-june-2026.xlsx
-    concept_evidence_notes: Publisher June 2026 quarter-end recipient cell. Working-age
-      means 18-64 years (Contents and notes C17). The workbook notes that counts are
-      randomly rounded to base 3 and independently rounded; recipients may receive
-      more than one supplementary assistance. SPB/TAS is published as a combined category
-      and is retained as such.
+    concept_evidence_notes: Publisher June 2026 quarter-end recipient cell. Working-age means 18-64 years (Contents
+      and notes C17). The workbook notes that counts are randomly rounded to base 3 and independently rounded; recipients
+      may receive more than one supplementary assistance. SPB/TAS is published as a combined category and is retained
+      as such.
     unit: count
     aggregation: sum
     value_scale: 1
@@ -265,11 +277,10 @@ record_sets:
     concept_relation: source_label
     concept_authority: msd
     concept_evidence_url: https://www.msd.govt.nz/documents/about-msd-and-our-work/publications-resources/statistics/benefit/2026/quarterly-benefit-fact-sheets-national-benefit-tables-june-2026.xlsx
-    concept_evidence_notes: Publisher June 2026 quarter-end recipient cell. Working-age
-      means 18-64 years (Contents and notes C17). The workbook notes that counts are
-      randomly rounded to base 3 and independently rounded; recipients may receive
-      more than one supplementary assistance. SPB/TAS is published as a combined category
-      and is retained as such.
+    concept_evidence_notes: Publisher June 2026 quarter-end recipient cell. Working-age means 18-64 years (Contents
+      and notes C17). The workbook notes that counts are randomly rounded to base 3 and independently rounded; recipients
+      may receive more than one supplementary assistance. SPB/TAS is published as a combined category and is retained
+      as such.
     unit: count
     aggregation: sum
     value_scale: 1
@@ -293,11 +304,10 @@ record_sets:
     concept_relation: source_label
     concept_authority: msd
     concept_evidence_url: https://www.msd.govt.nz/documents/about-msd-and-our-work/publications-resources/statistics/benefit/2026/quarterly-benefit-fact-sheets-national-benefit-tables-june-2026.xlsx
-    concept_evidence_notes: Publisher June 2026 quarter-end recipient cell. Working-age
-      means 18-64 years (Contents and notes C17). The workbook notes that counts are
-      randomly rounded to base 3 and independently rounded; recipients may receive
-      more than one supplementary assistance. SPB/TAS is published as a combined category
-      and is retained as such.
+    concept_evidence_notes: Publisher June 2026 quarter-end recipient cell. Working-age means 18-64 years (Contents
+      and notes C17). The workbook notes that counts are randomly rounded to base 3 and independently rounded; recipients
+      may receive more than one supplementary assistance. SPB/TAS is published as a combined category and is retained
+      as such.
     unit: count
     aggregation: sum
     value_scale: 1
@@ -328,10 +338,10 @@ record_sets:
     source_period_label: Jun-26
     start_date: '2026-06-30'
     end_date: '2026-06-30'
-    notes: Publisher quarter-end recipient count for June 2026. Source cells are randomly
-      rounded to base 3 independently of other MSD releases; published cells are preserved,
-      without reconciling totals or deriving averages.
-      The 30 June 2026 date is inferred from the quarter label Jun-26 and the workbook's latest-quarter titles; no cell states the day.
+    notes: Publisher quarter-end recipient count for June 2026. Source cells are randomly rounded to base 3 independently
+      of other MSD releases; published cells are preserved, without reconciling totals or deriving averages. The
+      30 June 2026 date is inferred from the quarter label Jun-26 and the workbook's latest-quarter titles; no cell
+      states the day.
   geography_id: NZ
   geography_level: country
   geography_name: New Zealand
@@ -357,8 +367,7 @@ record_sets:
     guard_cells:
     - column: B
       row: 2
-      expected_value: Characteristics of working-age recipients of main benefits -
-        latest quarter
+      expected_value: Characteristics of working-age recipients of main benefits - latest quarter
       label: table title
     - column: D
       row: 4
@@ -398,11 +407,10 @@ record_sets:
     concept_relation: source_label
     concept_authority: msd
     concept_evidence_url: https://www.msd.govt.nz/documents/about-msd-and-our-work/publications-resources/statistics/benefit/2026/quarterly-benefit-fact-sheets-national-benefit-tables-june-2026.xlsx
-    concept_evidence_notes: Publisher June 2026 quarter-end recipient cell. Working-age
-      means 18-64 years (Contents and notes C17). The workbook notes that counts are
-      randomly rounded to base 3 and independently rounded; recipients may receive
-      more than one supplementary assistance. SPB/TAS is published as a combined category
-      and is retained as such.
+    concept_evidence_notes: Publisher June 2026 quarter-end recipient cell. Working-age means 18-64 years (Contents
+      and notes C17). The workbook notes that counts are randomly rounded to base 3 and independently rounded; recipients
+      may receive more than one supplementary assistance. SPB/TAS is published as a combined category and is retained
+      as such.
     unit: count
     aggregation: sum
     value_scale: 1
@@ -433,10 +441,10 @@ record_sets:
     source_period_label: Jun-26
     start_date: '2026-06-30'
     end_date: '2026-06-30'
-    notes: Publisher quarter-end recipient count for June 2026. Source cells are randomly
-      rounded to base 3 independently of other MSD releases; published cells are preserved,
-      without reconciling totals or deriving averages.
-      The 30 June 2026 date is inferred from the quarter label Jun-26 and the workbook's latest-quarter titles; no cell states the day.
+    notes: Publisher quarter-end recipient count for June 2026. Source cells are randomly rounded to base 3 independently
+      of other MSD releases; published cells are preserved, without reconciling totals or deriving averages. The
+      30 June 2026 date is inferred from the quarter label Jun-26 and the workbook's latest-quarter titles; no cell
+      states the day.
   geography_id: NZ
   geography_level: country
   geography_name: New Zealand
@@ -457,8 +465,7 @@ record_sets:
     guard_cells:
     - column: B
       row: 2
-      expected_value: Characteristics of working-age recipients of main benefits -
-        latest quarter
+      expected_value: Characteristics of working-age recipients of main benefits - latest quarter
       label: table title
     - column: D
       row: 4
@@ -502,11 +509,10 @@ record_sets:
     concept_relation: source_label
     concept_authority: msd
     concept_evidence_url: https://www.msd.govt.nz/documents/about-msd-and-our-work/publications-resources/statistics/benefit/2026/quarterly-benefit-fact-sheets-national-benefit-tables-june-2026.xlsx
-    concept_evidence_notes: Publisher June 2026 quarter-end recipient cell. Working-age
-      means 18-64 years (Contents and notes C17). The workbook notes that counts are
-      randomly rounded to base 3 and independently rounded; recipients may receive
-      more than one supplementary assistance. SPB/TAS is published as a combined category
-      and is retained as such.
+    concept_evidence_notes: Publisher June 2026 quarter-end recipient cell. Working-age means 18-64 years (Contents
+      and notes C17). The workbook notes that counts are randomly rounded to base 3 and independently rounded; recipients
+      may receive more than one supplementary assistance. SPB/TAS is published as a combined category and is retained
+      as such.
     unit: count
     aggregation: sum
     value_scale: 1
@@ -530,11 +536,10 @@ record_sets:
     concept_relation: source_label
     concept_authority: msd
     concept_evidence_url: https://www.msd.govt.nz/documents/about-msd-and-our-work/publications-resources/statistics/benefit/2026/quarterly-benefit-fact-sheets-national-benefit-tables-june-2026.xlsx
-    concept_evidence_notes: Publisher June 2026 quarter-end recipient cell. Working-age
-      means 18-64 years (Contents and notes C17). The workbook notes that counts are
-      randomly rounded to base 3 and independently rounded; recipients may receive
-      more than one supplementary assistance. SPB/TAS is published as a combined category
-      and is retained as such.
+    concept_evidence_notes: Publisher June 2026 quarter-end recipient cell. Working-age means 18-64 years (Contents
+      and notes C17). The workbook notes that counts are randomly rounded to base 3 and independently rounded; recipients
+      may receive more than one supplementary assistance. SPB/TAS is published as a combined category and is retained
+      as such.
     unit: count
     aggregation: sum
     value_scale: 1
@@ -558,11 +563,10 @@ record_sets:
     concept_relation: source_label
     concept_authority: msd
     concept_evidence_url: https://www.msd.govt.nz/documents/about-msd-and-our-work/publications-resources/statistics/benefit/2026/quarterly-benefit-fact-sheets-national-benefit-tables-june-2026.xlsx
-    concept_evidence_notes: Publisher June 2026 quarter-end recipient cell. Working-age
-      means 18-64 years (Contents and notes C17). The workbook notes that counts are
-      randomly rounded to base 3 and independently rounded; recipients may receive
-      more than one supplementary assistance. SPB/TAS is published as a combined category
-      and is retained as such.
+    concept_evidence_notes: Publisher June 2026 quarter-end recipient cell. Working-age means 18-64 years (Contents
+      and notes C17). The workbook notes that counts are randomly rounded to base 3 and independently rounded; recipients
+      may receive more than one supplementary assistance. SPB/TAS is published as a combined category and is retained
+      as such.
     unit: count
     aggregation: sum
     value_scale: 1
@@ -586,11 +590,10 @@ record_sets:
     concept_relation: source_label
     concept_authority: msd
     concept_evidence_url: https://www.msd.govt.nz/documents/about-msd-and-our-work/publications-resources/statistics/benefit/2026/quarterly-benefit-fact-sheets-national-benefit-tables-june-2026.xlsx
-    concept_evidence_notes: Publisher June 2026 quarter-end recipient cell. Working-age
-      means 18-64 years (Contents and notes C17). The workbook notes that counts are
-      randomly rounded to base 3 and independently rounded; recipients may receive
-      more than one supplementary assistance. SPB/TAS is published as a combined category
-      and is retained as such.
+    concept_evidence_notes: Publisher June 2026 quarter-end recipient cell. Working-age means 18-64 years (Contents
+      and notes C17). The workbook notes that counts are randomly rounded to base 3 and independently rounded; recipients
+      may receive more than one supplementary assistance. SPB/TAS is published as a combined category and is retained
+      as such.
     unit: count
     aggregation: sum
     value_scale: 1
@@ -614,11 +617,10 @@ record_sets:
     concept_relation: source_label
     concept_authority: msd
     concept_evidence_url: https://www.msd.govt.nz/documents/about-msd-and-our-work/publications-resources/statistics/benefit/2026/quarterly-benefit-fact-sheets-national-benefit-tables-june-2026.xlsx
-    concept_evidence_notes: Publisher June 2026 quarter-end recipient cell. Working-age
-      means 18-64 years (Contents and notes C17). The workbook notes that counts are
-      randomly rounded to base 3 and independently rounded; recipients may receive
-      more than one supplementary assistance. SPB/TAS is published as a combined category
-      and is retained as such.
+    concept_evidence_notes: Publisher June 2026 quarter-end recipient cell. Working-age means 18-64 years (Contents
+      and notes C17). The workbook notes that counts are randomly rounded to base 3 and independently rounded; recipients
+      may receive more than one supplementary assistance. SPB/TAS is published as a combined category and is retained
+      as such.
     unit: count
     aggregation: sum
     value_scale: 1
@@ -642,11 +644,10 @@ record_sets:
     concept_relation: source_label
     concept_authority: msd
     concept_evidence_url: https://www.msd.govt.nz/documents/about-msd-and-our-work/publications-resources/statistics/benefit/2026/quarterly-benefit-fact-sheets-national-benefit-tables-june-2026.xlsx
-    concept_evidence_notes: Publisher June 2026 quarter-end recipient cell. Working-age
-      means 18-64 years (Contents and notes C17). The workbook notes that counts are
-      randomly rounded to base 3 and independently rounded; recipients may receive
-      more than one supplementary assistance. SPB/TAS is published as a combined category
-      and is retained as such.
+    concept_evidence_notes: Publisher June 2026 quarter-end recipient cell. Working-age means 18-64 years (Contents
+      and notes C17). The workbook notes that counts are randomly rounded to base 3 and independently rounded; recipients
+      may receive more than one supplementary assistance. SPB/TAS is published as a combined category and is retained
+      as such.
     unit: count
     aggregation: sum
     value_scale: 1
@@ -677,10 +678,10 @@ record_sets:
     source_period_label: Jun-26
     start_date: '2026-06-30'
     end_date: '2026-06-30'
-    notes: Publisher quarter-end recipient count for June 2026. Source cells are randomly
-      rounded to base 3 independently of other MSD releases; published cells are preserved,
-      without reconciling totals or deriving averages.
-      The 30 June 2026 date is inferred from the quarter label Jun-26 and the workbook's latest-quarter titles; no cell states the day.
+    notes: Publisher quarter-end recipient count for June 2026. Source cells are randomly rounded to base 3 independently
+      of other MSD releases; published cells are preserved, without reconciling totals or deriving averages. The
+      30 June 2026 date is inferred from the quarter label Jun-26 and the workbook's latest-quarter titles; no cell
+      states the day.
   geography_id: NZ
   geography_level: country
   geography_name: New Zealand
@@ -706,8 +707,7 @@ record_sets:
     guard_cells: &id002
     - column: B
       row: 2
-      expected_value: Characteristics of working-age recipients of Jobseeker Support
-        - last 5 years
+      expected_value: Characteristics of working-age recipients of Jobseeker Support - last 5 years
       label: table title
     - column: B
       row: 5
@@ -742,11 +742,10 @@ record_sets:
     concept_relation: source_label
     concept_authority: msd
     concept_evidence_url: https://www.msd.govt.nz/documents/about-msd-and-our-work/publications-resources/statistics/benefit/2026/quarterly-benefit-fact-sheets-national-benefit-tables-june-2026.xlsx
-    concept_evidence_notes: Publisher June 2026 quarter-end recipient cell. Working-age
-      means 18-64 years (Contents and notes C17). The workbook notes that counts are
-      randomly rounded to base 3 and independently rounded; recipients may receive
-      more than one supplementary assistance. SPB/TAS is published as a combined category
-      and is retained as such.
+    concept_evidence_notes: Publisher June 2026 quarter-end recipient cell. Working-age means 18-64 years (Contents
+      and notes C17). The workbook notes that counts are randomly rounded to base 3 and independently rounded; recipients
+      may receive more than one supplementary assistance. SPB/TAS is published as a combined category and is retained
+      as such.
     unit: count
     aggregation: sum
     value_scale: 1
@@ -777,10 +776,10 @@ record_sets:
     source_period_label: Jun-26
     start_date: '2026-06-30'
     end_date: '2026-06-30'
-    notes: Publisher quarter-end recipient count for June 2026. Source cells are randomly
-      rounded to base 3 independently of other MSD releases; published cells are preserved,
-      without reconciling totals or deriving averages.
-      The 30 June 2026 date is inferred from the quarter label Jun-26 and the workbook's latest-quarter titles; no cell states the day.
+    notes: Publisher quarter-end recipient count for June 2026. Source cells are randomly rounded to base 3 independently
+      of other MSD releases; published cells are preserved, without reconciling totals or deriving averages. The
+      30 June 2026 date is inferred from the quarter label Jun-26 and the workbook's latest-quarter titles; no cell
+      states the day.
   geography_id: NZ
   geography_level: country
   geography_name: New Zealand
@@ -806,8 +805,7 @@ record_sets:
     guard_cells: &id003
     - column: B
       row: 2
-      expected_value: Characteristics of working-age recipients of Supported Living
-        Payment - last 5 years
+      expected_value: Characteristics of working-age recipients of Supported Living Payment - last 5 years
       label: table title
     - column: B
       row: 5
@@ -842,11 +840,10 @@ record_sets:
     concept_relation: source_label
     concept_authority: msd
     concept_evidence_url: https://www.msd.govt.nz/documents/about-msd-and-our-work/publications-resources/statistics/benefit/2026/quarterly-benefit-fact-sheets-national-benefit-tables-june-2026.xlsx
-    concept_evidence_notes: Publisher June 2026 quarter-end recipient cell. Working-age
-      means 18-64 years (Contents and notes C17). The workbook notes that counts are
-      randomly rounded to base 3 and independently rounded; recipients may receive
-      more than one supplementary assistance. SPB/TAS is published as a combined category
-      and is retained as such.
+    concept_evidence_notes: Publisher June 2026 quarter-end recipient cell. Working-age means 18-64 years (Contents
+      and notes C17). The workbook notes that counts are randomly rounded to base 3 and independently rounded; recipients
+      may receive more than one supplementary assistance. SPB/TAS is published as a combined category and is retained
+      as such.
     unit: count
     aggregation: sum
     value_scale: 1
@@ -877,10 +874,10 @@ record_sets:
     source_period_label: Jun-26
     start_date: '2026-06-30'
     end_date: '2026-06-30'
-    notes: Publisher quarter-end recipient count for June 2026. Source cells are randomly
-      rounded to base 3 independently of other MSD releases; published cells are preserved,
-      without reconciling totals or deriving averages.
-      The 30 June 2026 date is inferred from the quarter label Jun-26 and the workbook's latest-quarter titles; no cell states the day.
+    notes: Publisher quarter-end recipient count for June 2026. Source cells are randomly rounded to base 3 independently
+      of other MSD releases; published cells are preserved, without reconciling totals or deriving averages. The
+      30 June 2026 date is inferred from the quarter label Jun-26 and the workbook's latest-quarter titles; no cell
+      states the day.
   geography_id: NZ
   geography_level: country
   geography_name: New Zealand
@@ -956,11 +953,10 @@ record_sets:
     concept_relation: source_label
     concept_authority: msd
     concept_evidence_url: https://www.msd.govt.nz/documents/about-msd-and-our-work/publications-resources/statistics/benefit/2026/quarterly-benefit-fact-sheets-national-benefit-tables-june-2026.xlsx
-    concept_evidence_notes: Publisher June 2026 quarter-end recipient cell. Working-age
-      means 18-64 years (Contents and notes C17). The workbook notes that counts are
-      randomly rounded to base 3 and independently rounded; recipients may receive
-      more than one supplementary assistance. SPB/TAS is published as a combined category
-      and is retained as such.
+    concept_evidence_notes: Publisher June 2026 quarter-end recipient cell. Working-age means 18-64 years (Contents
+      and notes C17). The workbook notes that counts are randomly rounded to base 3 and independently rounded; recipients
+      may receive more than one supplementary assistance. SPB/TAS is published as a combined category and is retained
+      as such.
     unit: count
     aggregation: sum
     value_scale: 1
@@ -986,10 +982,10 @@ record_sets:
     source_period_label: Jun-26
     start_date: '2026-06-30'
     end_date: '2026-06-30'
-    notes: Publisher quarter-end recipient count for June 2026. Source cells are randomly
-      rounded to base 3 independently of other MSD releases; published cells are preserved,
-      without reconciling totals or deriving averages.
-      The 30 June 2026 date is inferred from the quarter label Jun-26 and the workbook's latest-quarter titles; no cell states the day.
+    notes: Publisher quarter-end recipient count for June 2026. Source cells are randomly rounded to base 3 independently
+      of other MSD releases; published cells are preserved, without reconciling totals or deriving averages. The
+      30 June 2026 date is inferred from the quarter label Jun-26 and the workbook's latest-quarter titles; no cell
+      states the day.
   geography_id: NZ
   geography_level: country
   geography_name: New Zealand
@@ -1155,11 +1151,10 @@ record_sets:
     concept_relation: source_label
     concept_authority: msd
     concept_evidence_url: https://www.msd.govt.nz/documents/about-msd-and-our-work/publications-resources/statistics/benefit/2026/quarterly-benefit-fact-sheets-national-benefit-tables-june-2026.xlsx
-    concept_evidence_notes: Publisher June 2026 quarter-end recipient cell. Working-age
-      means 18-64 years (Contents and notes C17). The workbook notes that counts are
-      randomly rounded to base 3 and independently rounded; recipients may receive
-      more than one supplementary assistance. SPB/TAS is published as a combined category
-      and is retained as such.
+    concept_evidence_notes: Publisher June 2026 quarter-end recipient cell. Working-age means 18-64 years (Contents
+      and notes C17). The workbook notes that counts are randomly rounded to base 3 and independently rounded; recipients
+      may receive more than one supplementary assistance. SPB/TAS is published as a combined category and is retained
+      as such.
     unit: count
     aggregation: sum
     value_scale: 1
@@ -1185,10 +1180,10 @@ record_sets:
     source_period_label: Jun-26
     start_date: '2026-06-30'
     end_date: '2026-06-30'
-    notes: Publisher quarter-end recipient count for June 2026. Source cells are randomly
-      rounded to base 3 independently of other MSD releases; published cells are preserved,
-      without reconciling totals or deriving averages.
-      The 30 June 2026 date is inferred from the quarter label Jun-26 and the workbook's latest-quarter titles; no cell states the day.
+    notes: Publisher quarter-end recipient count for June 2026. Source cells are randomly rounded to base 3 independently
+      of other MSD releases; published cells are preserved, without reconciling totals or deriving averages. The
+      30 June 2026 date is inferred from the quarter label Jun-26 and the workbook's latest-quarter titles; no cell
+      states the day.
   geography_id: NZ
   geography_level: country
   geography_name: New Zealand
@@ -1264,14 +1259,798 @@ record_sets:
     concept_relation: source_label
     concept_authority: msd
     concept_evidence_url: https://www.msd.govt.nz/documents/about-msd-and-our-work/publications-resources/statistics/benefit/2026/quarterly-benefit-fact-sheets-national-benefit-tables-june-2026.xlsx
-    concept_evidence_notes: Publisher June 2026 quarter-end recipient cell. Working-age
-      means 18-64 years (Contents and notes C17). The workbook notes that counts are
-      randomly rounded to base 3 and independently rounded; recipients may receive
-      more than one supplementary assistance. SPB/TAS is published as a combined category
-      and is retained as such.
+    concept_evidence_notes: Publisher June 2026 quarter-end recipient cell. Working-age means 18-64 years (Contents
+      and notes C17). The workbook notes that counts are randomly rounded to base 3 and independently rounded; recipients
+      may receive more than one supplementary assistance. SPB/TAS is published as a combined category and is retained
+      as such.
     unit: count
     aggregation: sum
     value_scale: 1
     expected_cell_type: number
     filters: *id004
+    constraints: []
+- record_set_id: msd_benefit_statistics.month2026_06.national_ucb_ob_caregivers
+  provenance_class: administrative
+  record_set_spec_id: msd_benefit_statistics.national_ucb_ob_caregivers.v1
+  source_record_id_prefix: msd_benefit_statistics.month2026_06.national_ucb_ob_caregivers
+  sheet_name: Supplementary - last 5 years
+  period_type: month
+  period: 2026-06
+  period_coverage:
+    start_date: '2026-06-30'
+    end_date: '2026-06-30'
+    basis: calendar
+    source_period_label: Jun-26
+    notes: June 2026 quarter-end point-in-time caregiver count for Unsupported Child's Benefit (UCB) and Orphan's
+      Benefit (OB) (all ages) from Supplementary - last 5 years!W8. See measure evidence for verbatim Contents and
+      notes!B38 definition. Source cells are randomly rounded to base 3 independently of other MSD releases. The 30
+      June 2026 date is inferred from the quarter label Jun-26 and the workbook's latest-quarter titles; no cell
+      states the day.
+  geography_id: NZ
+  geography_level: country
+  geography_name: New Zealand
+  geography_vintage: current
+  entity: person
+  entity_role: caregiver
+  domain: supplementary_assistance
+  groupby_dimension: msd_supplementary_assistance_type
+  rows:
+  - value_id: unsupported_childs_benefit_and_orphans_benefit
+    label: Unsupported Child's Benefit (UCB) and Orphan's Benefit (OB)
+    ordinal: 0
+    row_number: 8
+    expected_row_header_column: B
+    expected_row_header: Unsupported Child's Benefit (UCB) and Orphan's Benefit (OB)
+    filters:
+      msd_supplementary_assistance_type: unsupported_childs_benefit_and_orphans_benefit
+    constraints:
+    - variable: msd_supplementary_assistance_type
+      operator: ==
+      value: unsupported_childs_benefit_and_orphans_benefit
+      label: Unsupported Child's Benefit (UCB) and Orphan's Benefit (OB)
+    guard_cells:
+    - column: B
+      row: 2
+      expected_value: Selected supplementary assistance - last five years (all ages)
+      label: table title
+    - column: B
+      row: 4
+      expected_value: Assistance
+      label: supplementary-assistance axis
+    table_record_kind: detail
+  measures:
+  - measure_id: caregivers
+    label: Caregivers
+    ordinal: 0
+    column: W
+    source_column_id: caregivers
+    expected_column_header_row: 4
+    expected_column_header: Jun-26
+    concept: msd.ucb_ob_caregivers
+    source_concept: msd.ucb_ob_caregivers
+    concept_relation: source_label
+    concept_authority: msd
+    concept_evidence_url: https://www.msd.govt.nz/documents/about-msd-and-our-work/publications-resources/statistics/benefit/2026/quarterly-benefit-fact-sheets-national-benefit-tables-june-2026.xlsx
+    concept_evidence_notes: 'Publisher June 2026 quarter-end caregiver count cell (Supplementary - last 5 years!W8,
+      all ages). Contents and notes!B38 verbatim: • Unsupported Child’s Benefit (UCB) and Orphan''s Benefit (OB)
+      counts caregivers, not children. Contents and notes!B39 verbatim: • Non-beneficiaries, supplementary and hardship
+      assistance data is all ages. Counts are randomly rounded to base 3 and independently rounded.'
+    unit: count
+    aggregation: sum
+    value_scale: 1
+    expected_cell_type: number
+    filters: {}
+    constraints: []
+- record_set_id: msd_benefit_statistics.quarter2026_q2.hardship_assistance_grants_by_type
+  provenance_class: administrative
+  record_set_spec_id: msd_benefit_statistics.hardship_assistance_grants_by_type.v1
+  source_record_id_prefix: msd_benefit_statistics.quarter2026_q2.hardship_assistance_grants_by_type
+  sheet_name: Supplementary - last 5 years
+  period_type: quarter
+  period: 2026-Q2
+  period_coverage: &id009
+    start_date: '2026-04-01'
+    end_date: '2026-06-30'
+    basis: calendar
+    source_period_label: Jun-26
+    notes: June 2026 quarter (1 April 2026 to 30 June 2026) hardship assistance granted in the quarter from the
+      Supplementary - last 5 years sheet, column W (Jun-26). Count cells are randomly rounded to base 3 independently
+      of other MSD releases; published values are preserved without reconciling totals or deriving averages.
+  geography_id: NZ
+  geography_level: country
+  geography_name: New Zealand
+  geography_vintage: current
+  entity: government
+  entity_role: paying_agency
+  domain: hardship_assistance
+  groupby_dimension: msd_hardship_assistance_type
+  rows:
+  - value_id: special_needs_grant
+    label: Special Needs Grant (SNG)
+    ordinal: 0
+    row_number: 14
+    expected_row_header_column: B
+    expected_row_header: Special Needs Grant (SNG)
+    filters:
+      msd_hardship_assistance_type: special_needs_grant
+    constraints:
+    - variable: msd_hardship_assistance_type
+      operator: ==
+      value: special_needs_grant
+      label: Special Needs Grant (SNG)
+    guard_cells: &id008
+    - column: B
+      row: 11
+      expected_value: Hardship assistance granted in the quarter - last five years (all ages)
+      label: table title
+    - column: B
+      row: 13
+      expected_value: Assistance
+      label: hardship-type axis
+    table_record_kind: detail
+  - value_id: advances
+    label: Advances (ADV)
+    ordinal: 1
+    row_number: 15
+    expected_row_header_column: B
+    expected_row_header: Advances (ADV)
+    filters:
+      msd_hardship_assistance_type: advances
+    constraints:
+    - variable: msd_hardship_assistance_type
+      operator: ==
+      value: advances
+      label: Advances (ADV)
+    guard_cells: *id008
+    table_record_kind: detail
+  - value_id: recoverable_assistance_payment
+    label: Recoverable Assistance Payment (RAP)
+    ordinal: 2
+    row_number: 16
+    expected_row_header_column: B
+    expected_row_header: Recoverable Assistance Payment (RAP)
+    filters:
+      msd_hardship_assistance_type: recoverable_assistance_payment
+    constraints:
+    - variable: msd_hardship_assistance_type
+      operator: ==
+      value: recoverable_assistance_payment
+      label: Recoverable Assistance Payment (RAP)
+    guard_cells: *id008
+    table_record_kind: detail
+  - value_id: total
+    label: Total
+    ordinal: 3
+    row_number: 17
+    expected_row_header_column: B
+    expected_row_header: Total
+    filters: {}
+    constraints: []
+    guard_cells: *id008
+    table_record_kind: total
+  measures:
+  - measure_id: grants_count
+    label: Grants
+    ordinal: 0
+    column: W
+    source_column_id: grants_count
+    expected_column_header_row: 13
+    expected_column_header: Jun-26
+    concept: msd.hardship_assistance_grants_count
+    source_concept: msd.hardship_assistance_grants_count
+    concept_relation: source_label
+    concept_authority: msd
+    concept_evidence_url: https://www.msd.govt.nz/documents/about-msd-and-our-work/publications-resources/statistics/benefit/2026/quarterly-benefit-fact-sheets-national-benefit-tables-june-2026.xlsx
+    concept_evidence_notes: 'Publisher June 2026 quarter hardship assistance grant count cells (Supplementary -
+      last 5 years column W). Counts are randomly rounded to base 3 and independently rounded. Contents and notes!B39
+      verbatim: • Non-beneficiaries, supplementary and hardship assistance data is all ages. B41 verbatim: • Special
+      Needs Grants are one-off payments made to those who have immediate or emergency needs and who have no other
+      way of paying to meet those needs. Most Special Needs Grants are non-recoverable. Recoverable Special Needs
+      Grants need to be repaid to Work and Income. Residency, income and cash asset tests apply. In the September
+      2016 quarter, the Emergency Housing Special Needs Grant was implemented and is included in the Special Needs
+      Grant data. B42 verbatim: • Benefit advances of up to six weeks'' worth of the main benefit received are available
+      to all recipients of a main benefit. Advance payments of benefits enable benefit recipients to meet one-off
+      needs that are immediate and essential but cannot be met from their regular income. The advance is recovered
+      from subsequent payments of the benefit or (if the person ceases receiving a benefit) through ongoing repayments.
+      B43 verbatim: • Recoverable Assistance Payments provide non-taxable, interest free financial assistance to
+      non-beneficiaries. The aim is to enable them to meet essential immediate needs for specific goods and services.
+      Maximum amounts are set for specific cost categories; otherwise, maximum assistance is six weeks worth of
+      Supported Living Payment. Residential, income and cash asset tests apply. B44 verbatim: • Civil Defence payments
+      are a form of hardship payment. Since 2012, Civil Defence payments have been made through a system which is
+      different from Special Needs Grants, Benefit Advances or Recoverable Assistance Payments. For the September
+      2017 quarter release, these payments were included in the Hardship Assistance table. For the December 2017
+      quarter release and future releases, these are separated and included in their own table. B45 verbatim: •
+      From June 2023, we have improved the way we report hardship assistance in the Benefit Fact Sheets, to better
+      reflect housing or accommodation costs. As a result, some hardship assistance that was previously reported
+      under “Other” is now under “Accommodation Related”. This means that these two categories differ from previous
+      Benefit Fact Sheet publications.'
+    unit: count
+    aggregation: sum
+    value_scale: 1
+    expected_cell_type: number
+    filters: {}
+    constraints: []
+- record_set_id: msd_benefit_statistics.quarter2026_q2.hardship_assistance_amount_by_type
+  provenance_class: administrative
+  record_set_spec_id: msd_benefit_statistics.hardship_assistance_amount_by_type.v1
+  source_record_id_prefix: msd_benefit_statistics.quarter2026_q2.hardship_assistance_amount_by_type
+  sheet_name: Supplementary - last 5 years
+  period_type: quarter
+  period: 2026-Q2
+  period_coverage: *id009
+  geography_id: NZ
+  geography_level: country
+  geography_name: New Zealand
+  geography_vintage: current
+  entity: government
+  entity_role: paying_agency
+  domain: hardship_assistance
+  groupby_dimension: msd_hardship_assistance_type
+  rows:
+  - value_id: special_needs_grant
+    label: Special Needs Grant (SNG)
+    ordinal: 0
+    row_number: 23
+    expected_row_header_column: B
+    expected_row_header: Special Needs Grant (SNG)
+    filters:
+      msd_hardship_assistance_type: special_needs_grant
+    constraints:
+    - variable: msd_hardship_assistance_type
+      operator: ==
+      value: special_needs_grant
+      label: Special Needs Grant (SNG)
+    guard_cells: &id010
+    - column: B
+      row: 20
+      expected_value: Hardship assistance amount granted in the quarter - last five years (all ages)
+      label: table title
+    - column: B
+      row: 22
+      expected_value: Assistance
+      label: hardship-type axis
+    table_record_kind: detail
+  - value_id: advances
+    label: Advances (ADV)
+    ordinal: 1
+    row_number: 24
+    expected_row_header_column: B
+    expected_row_header: Advances (ADV)
+    filters:
+      msd_hardship_assistance_type: advances
+    constraints:
+    - variable: msd_hardship_assistance_type
+      operator: ==
+      value: advances
+      label: Advances (ADV)
+    guard_cells: *id010
+    table_record_kind: detail
+  - value_id: recoverable_assistance_payment
+    label: Recoverable Assistance Payment (RAP)
+    ordinal: 2
+    row_number: 25
+    expected_row_header_column: B
+    expected_row_header: Recoverable Assistance Payment (RAP)
+    filters:
+      msd_hardship_assistance_type: recoverable_assistance_payment
+    constraints:
+    - variable: msd_hardship_assistance_type
+      operator: ==
+      value: recoverable_assistance_payment
+      label: Recoverable Assistance Payment (RAP)
+    guard_cells: *id010
+    table_record_kind: detail
+  - value_id: total
+    label: Total
+    ordinal: 3
+    row_number: 26
+    expected_row_header_column: B
+    expected_row_header: Total
+    filters: {}
+    constraints: []
+    guard_cells: *id010
+    table_record_kind: total
+  measures:
+  - measure_id: amount_granted_nzd
+    label: Amount granted (NZD)
+    ordinal: 0
+    column: W
+    source_column_id: amount_granted_nzd
+    expected_column_header_row: 22
+    expected_column_header: Jun-26
+    concept: msd.hardship_assistance_amount_granted
+    source_concept: msd.hardship_assistance_amount_granted
+    concept_relation: source_label
+    concept_authority: msd
+    concept_evidence_url: https://www.msd.govt.nz/documents/about-msd-and-our-work/publications-resources/statistics/benefit/2026/quarterly-benefit-fact-sheets-national-benefit-tables-june-2026.xlsx
+    concept_evidence_notes: 'Publisher June 2026 quarter hardship assistance amount granted cells in NZD (Supplementary
+      - last 5 years column W). Contents and notes!B39 verbatim: • Non-beneficiaries, supplementary and hardship
+      assistance data is all ages. B41 verbatim: • Special Needs Grants are one-off payments made to those who have
+      immediate or emergency needs and who have no other way of paying to meet those needs. Most Special Needs Grants
+      are non-recoverable. Recoverable Special Needs Grants need to be repaid to Work and Income. Residency, income
+      and cash asset tests apply. In the September 2016 quarter, the Emergency Housing Special Needs Grant was implemented
+      and is included in the Special Needs Grant data. B42 verbatim: • Benefit advances of up to six weeks'' worth
+      of the main benefit received are available to all recipients of a main benefit. Advance payments of benefits
+      enable benefit recipients to meet one-off needs that are immediate and essential but cannot be met from their
+      regular income. The advance is recovered from subsequent payments of the benefit or (if the person ceases
+      receiving a benefit) through ongoing repayments. B43 verbatim: • Recoverable Assistance Payments provide non-taxable,
+      interest free financial assistance to non-beneficiaries. The aim is to enable them to meet essential immediate
+      needs for specific goods and services. Maximum amounts are set for specific cost categories; otherwise, maximum
+      assistance is six weeks worth of Supported Living Payment. Residential, income and cash asset tests apply.
+      B44 verbatim: • Civil Defence payments are a form of hardship payment. Since 2012, Civil Defence payments
+      have been made through a system which is different from Special Needs Grants, Benefit Advances or Recoverable
+      Assistance Payments. For the September 2017 quarter release, these payments were included in the Hardship
+      Assistance table. For the December 2017 quarter release and future releases, these are separated and included
+      in their own table. B45 verbatim: • From June 2023, we have improved the way we report hardship assistance
+      in the Benefit Fact Sheets, to better reflect housing or accommodation costs. As a result, some hardship assistance
+      that was previously reported under “Other” is now under “Accommodation Related”. This means that these two
+      categories differ from previous Benefit Fact Sheet publications.'
+    unit: nzd
+    aggregation: sum
+    value_scale: 1
+    expected_cell_type: number
+    filters: {}
+    constraints: []
+- record_set_id: msd_benefit_statistics.quarter2026_q2.hardship_assistance_grants_by_reason
+  provenance_class: administrative
+  record_set_spec_id: msd_benefit_statistics.hardship_assistance_grants_by_reason.v1
+  source_record_id_prefix: msd_benefit_statistics.quarter2026_q2.hardship_assistance_grants_by_reason
+  sheet_name: Supplementary - last 5 years
+  period_type: quarter
+  period: 2026-Q2
+  period_coverage: *id009
+  geography_id: NZ
+  geography_level: country
+  geography_name: New Zealand
+  geography_vintage: current
+  entity: government
+  entity_role: paying_agency
+  domain: hardship_assistance
+  groupby_dimension: msd_hardship_assistance_reason
+  rows:
+  - value_id: food
+    label: Food
+    ordinal: 0
+    row_number: 32
+    expected_row_header_column: B
+    expected_row_header: Food
+    filters:
+      msd_hardship_assistance_reason: food
+    constraints:
+    - variable: msd_hardship_assistance_reason
+      operator: ==
+      value: food
+      label: Food
+    guard_cells: &id011
+    - column: B
+      row: 29
+      expected_value: Hardship assistance granted in the quarter - last five years (all ages)
+      label: table title
+    - column: B
+      row: 31
+      expected_value: Assistance reason
+      label: hardship-reason axis
+    table_record_kind: detail
+  - value_id: accommodation_related
+    label: Accommodation Related
+    ordinal: 1
+    row_number: 33
+    expected_row_header_column: B
+    expected_row_header: Accommodation Related
+    filters:
+      msd_hardship_assistance_reason: accommodation_related
+    constraints:
+    - variable: msd_hardship_assistance_reason
+      operator: ==
+      value: accommodation_related
+      label: Accommodation Related
+    guard_cells: *id011
+    table_record_kind: detail
+  - value_id: medical_and_associated_costs
+    label: Medical and Associated Costs
+    ordinal: 2
+    row_number: 34
+    expected_row_header_column: B
+    expected_row_header: Medical and Associated Costs
+    filters:
+      msd_hardship_assistance_reason: medical_and_associated_costs
+    constraints:
+    - variable: msd_hardship_assistance_reason
+      operator: ==
+      value: medical_and_associated_costs
+      label: Medical and Associated Costs
+    guard_cells: *id011
+    table_record_kind: detail
+  - value_id: people_affected_by_benefit_stand_downs
+    label: People Affected by Benefit Stand Downs
+    ordinal: 3
+    row_number: 35
+    expected_row_header_column: B
+    expected_row_header: People Affected by Benefit Stand Downs
+    filters:
+      msd_hardship_assistance_reason: people_affected_by_benefit_stand_downs
+    constraints:
+    - variable: msd_hardship_assistance_reason
+      operator: ==
+      value: people_affected_by_benefit_stand_downs
+      label: People Affected by Benefit Stand Downs
+    guard_cells: *id011
+    table_record_kind: detail
+  - value_id: electricity_and_gas
+    label: Electricity and Gas
+    ordinal: 4
+    row_number: 36
+    expected_row_header_column: B
+    expected_row_header: Electricity and Gas
+    filters:
+      msd_hardship_assistance_reason: electricity_and_gas
+    constraints:
+    - variable: msd_hardship_assistance_reason
+      operator: ==
+      value: electricity_and_gas
+      label: Electricity and Gas
+    guard_cells: *id011
+    table_record_kind: detail
+  - value_id: school_education_costs
+    label: School Education Costs
+    ordinal: 5
+    row_number: 37
+    expected_row_header_column: B
+    expected_row_header: School Education Costs
+    filters:
+      msd_hardship_assistance_reason: school_education_costs
+    constraints:
+    - variable: msd_hardship_assistance_reason
+      operator: ==
+      value: school_education_costs
+      label: School Education Costs
+    guard_cells: *id011
+    table_record_kind: detail
+  - value_id: re_establishment_grants
+    label: Re-establishment Grants
+    ordinal: 6
+    row_number: 38
+    expected_row_header_column: B
+    expected_row_header: Re-establishment Grants
+    filters:
+      msd_hardship_assistance_reason: re_establishment_grants
+    constraints:
+    - variable: msd_hardship_assistance_reason
+      operator: ==
+      value: re_establishment_grants
+      label: Re-establishment Grants
+    guard_cells: *id011
+    table_record_kind: detail
+  - value_id: driver_licence
+    label: Driver Licence
+    ordinal: 7
+    row_number: 39
+    expected_row_header_column: B
+    expected_row_header: Driver Licence
+    filters:
+      msd_hardship_assistance_reason: driver_licence
+    constraints:
+    - variable: msd_hardship_assistance_reason
+      operator: ==
+      value: driver_licence
+      label: Driver Licence
+    guard_cells: *id011
+    table_record_kind: detail
+  - value_id: health_related
+    label: Health Related
+    ordinal: 8
+    row_number: 40
+    expected_row_header_column: B
+    expected_row_header: Health Related
+    filters:
+      msd_hardship_assistance_reason: health_related
+    constraints:
+    - variable: msd_hardship_assistance_reason
+      operator: ==
+      value: health_related
+      label: Health Related
+    guard_cells: *id011
+    table_record_kind: detail
+  - value_id: emergency_housing_grant
+    label: Emergency Housing Grant
+    ordinal: 9
+    row_number: 41
+    expected_row_header_column: B
+    expected_row_header: Emergency Housing Grant
+    filters:
+      msd_hardship_assistance_reason: emergency_housing_grant
+    constraints:
+    - variable: msd_hardship_assistance_reason
+      operator: ==
+      value: emergency_housing_grant
+      label: Emergency Housing Grant
+    guard_cells: *id011
+    table_record_kind: detail
+  - value_id: other
+    label: Other
+    ordinal: 10
+    row_number: 42
+    expected_row_header_column: B
+    expected_row_header: Other
+    filters:
+      msd_hardship_assistance_reason: other
+    constraints:
+    - variable: msd_hardship_assistance_reason
+      operator: ==
+      value: other
+      label: Other
+    guard_cells: *id011
+    table_record_kind: detail
+  measures:
+  - measure_id: grants_count
+    label: Grants
+    ordinal: 0
+    column: W
+    source_column_id: grants_count
+    expected_column_header_row: 31
+    expected_column_header: Jun-26
+    concept: msd.hardship_assistance_grants_count
+    source_concept: msd.hardship_assistance_grants_count
+    concept_relation: source_label
+    concept_authority: msd
+    concept_evidence_url: https://www.msd.govt.nz/documents/about-msd-and-our-work/publications-resources/statistics/benefit/2026/quarterly-benefit-fact-sheets-national-benefit-tables-june-2026.xlsx
+    concept_evidence_notes: 'Publisher June 2026 quarter hardship assistance grant count cells (Supplementary -
+      last 5 years column W). Counts are randomly rounded to base 3 and independently rounded. Contents and notes!B39
+      verbatim: • Non-beneficiaries, supplementary and hardship assistance data is all ages. B41 verbatim: • Special
+      Needs Grants are one-off payments made to those who have immediate or emergency needs and who have no other
+      way of paying to meet those needs. Most Special Needs Grants are non-recoverable. Recoverable Special Needs
+      Grants need to be repaid to Work and Income. Residency, income and cash asset tests apply. In the September
+      2016 quarter, the Emergency Housing Special Needs Grant was implemented and is included in the Special Needs
+      Grant data. B42 verbatim: • Benefit advances of up to six weeks'' worth of the main benefit received are available
+      to all recipients of a main benefit. Advance payments of benefits enable benefit recipients to meet one-off
+      needs that are immediate and essential but cannot be met from their regular income. The advance is recovered
+      from subsequent payments of the benefit or (if the person ceases receiving a benefit) through ongoing repayments.
+      B43 verbatim: • Recoverable Assistance Payments provide non-taxable, interest free financial assistance to
+      non-beneficiaries. The aim is to enable them to meet essential immediate needs for specific goods and services.
+      Maximum amounts are set for specific cost categories; otherwise, maximum assistance is six weeks worth of
+      Supported Living Payment. Residential, income and cash asset tests apply. B44 verbatim: • Civil Defence payments
+      are a form of hardship payment. Since 2012, Civil Defence payments have been made through a system which is
+      different from Special Needs Grants, Benefit Advances or Recoverable Assistance Payments. For the September
+      2017 quarter release, these payments were included in the Hardship Assistance table. For the December 2017
+      quarter release and future releases, these are separated and included in their own table. B45 verbatim: •
+      From June 2023, we have improved the way we report hardship assistance in the Benefit Fact Sheets, to better
+      reflect housing or accommodation costs. As a result, some hardship assistance that was previously reported
+      under “Other” is now under “Accommodation Related”. This means that these two categories differ from previous
+      Benefit Fact Sheet publications.'
+    unit: count
+    aggregation: sum
+    value_scale: 1
+    expected_cell_type: number
+    filters: {}
+    constraints: []
+- record_set_id: msd_benefit_statistics.quarter2026_q2.hardship_assistance_amount_by_reason
+  provenance_class: administrative
+  record_set_spec_id: msd_benefit_statistics.hardship_assistance_amount_by_reason.v1
+  source_record_id_prefix: msd_benefit_statistics.quarter2026_q2.hardship_assistance_amount_by_reason
+  sheet_name: Supplementary - last 5 years
+  period_type: quarter
+  period: 2026-Q2
+  period_coverage: *id009
+  geography_id: NZ
+  geography_level: country
+  geography_name: New Zealand
+  geography_vintage: current
+  entity: government
+  entity_role: paying_agency
+  domain: hardship_assistance
+  groupby_dimension: msd_hardship_assistance_reason
+  rows:
+  - value_id: food
+    label: Food
+    ordinal: 0
+    row_number: 49
+    expected_row_header_column: B
+    expected_row_header: Food
+    filters:
+      msd_hardship_assistance_reason: food
+    constraints:
+    - variable: msd_hardship_assistance_reason
+      operator: ==
+      value: food
+      label: Food
+    guard_cells: &id012
+    - column: B
+      row: 46
+      expected_value: Hardship assistance amount granted in the quarter - last five years (all ages)
+      label: table title
+    - column: B
+      row: 48
+      expected_value: Assistance reason
+      label: hardship-reason axis
+    table_record_kind: detail
+  - value_id: accommodation_related
+    label: Accommodation Related
+    ordinal: 1
+    row_number: 50
+    expected_row_header_column: B
+    expected_row_header: Accommodation Related
+    filters:
+      msd_hardship_assistance_reason: accommodation_related
+    constraints:
+    - variable: msd_hardship_assistance_reason
+      operator: ==
+      value: accommodation_related
+      label: Accommodation Related
+    guard_cells: *id012
+    table_record_kind: detail
+  - value_id: medical_and_associated_costs
+    label: Medical and Associated Costs
+    ordinal: 2
+    row_number: 51
+    expected_row_header_column: B
+    expected_row_header: Medical and Associated Costs
+    filters:
+      msd_hardship_assistance_reason: medical_and_associated_costs
+    constraints:
+    - variable: msd_hardship_assistance_reason
+      operator: ==
+      value: medical_and_associated_costs
+      label: Medical and Associated Costs
+    guard_cells: *id012
+    table_record_kind: detail
+  - value_id: people_affected_by_benefit_stand_downs
+    label: People Affected by Benefit Stand Downs
+    ordinal: 3
+    row_number: 52
+    expected_row_header_column: B
+    expected_row_header: People Affected by Benefit Stand Downs
+    filters:
+      msd_hardship_assistance_reason: people_affected_by_benefit_stand_downs
+    constraints:
+    - variable: msd_hardship_assistance_reason
+      operator: ==
+      value: people_affected_by_benefit_stand_downs
+      label: People Affected by Benefit Stand Downs
+    guard_cells: *id012
+    table_record_kind: detail
+  - value_id: electricity_and_gas
+    label: Electricity and Gas
+    ordinal: 4
+    row_number: 53
+    expected_row_header_column: B
+    expected_row_header: Electricity and Gas
+    filters:
+      msd_hardship_assistance_reason: electricity_and_gas
+    constraints:
+    - variable: msd_hardship_assistance_reason
+      operator: ==
+      value: electricity_and_gas
+      label: Electricity and Gas
+    guard_cells: *id012
+    table_record_kind: detail
+  - value_id: school_education_costs
+    label: School Education Costs
+    ordinal: 5
+    row_number: 54
+    expected_row_header_column: B
+    expected_row_header: School Education Costs
+    filters:
+      msd_hardship_assistance_reason: school_education_costs
+    constraints:
+    - variable: msd_hardship_assistance_reason
+      operator: ==
+      value: school_education_costs
+      label: School Education Costs
+    guard_cells: *id012
+    table_record_kind: detail
+  - value_id: re_establishment_grants
+    label: Re-establishment Grants
+    ordinal: 6
+    row_number: 55
+    expected_row_header_column: B
+    expected_row_header: Re-establishment Grants
+    filters:
+      msd_hardship_assistance_reason: re_establishment_grants
+    constraints:
+    - variable: msd_hardship_assistance_reason
+      operator: ==
+      value: re_establishment_grants
+      label: Re-establishment Grants
+    guard_cells: *id012
+    table_record_kind: detail
+  - value_id: driver_licence
+    label: Driver Licence
+    ordinal: 7
+    row_number: 56
+    expected_row_header_column: B
+    expected_row_header: Driver Licence
+    filters:
+      msd_hardship_assistance_reason: driver_licence
+    constraints:
+    - variable: msd_hardship_assistance_reason
+      operator: ==
+      value: driver_licence
+      label: Driver Licence
+    guard_cells: *id012
+    table_record_kind: detail
+  - value_id: health_related
+    label: Health Related
+    ordinal: 8
+    row_number: 57
+    expected_row_header_column: B
+    expected_row_header: Health Related
+    filters:
+      msd_hardship_assistance_reason: health_related
+    constraints:
+    - variable: msd_hardship_assistance_reason
+      operator: ==
+      value: health_related
+      label: Health Related
+    guard_cells: *id012
+    table_record_kind: detail
+  - value_id: emergency_housing_grant
+    label: Emergency Housing Grant
+    ordinal: 9
+    row_number: 58
+    expected_row_header_column: B
+    expected_row_header: Emergency Housing Grant
+    filters:
+      msd_hardship_assistance_reason: emergency_housing_grant
+    constraints:
+    - variable: msd_hardship_assistance_reason
+      operator: ==
+      value: emergency_housing_grant
+      label: Emergency Housing Grant
+    guard_cells: *id012
+    table_record_kind: detail
+  - value_id: other
+    label: Other
+    ordinal: 10
+    row_number: 59
+    expected_row_header_column: B
+    expected_row_header: Other
+    filters:
+      msd_hardship_assistance_reason: other
+    constraints:
+    - variable: msd_hardship_assistance_reason
+      operator: ==
+      value: other
+      label: Other
+    guard_cells: *id012
+    table_record_kind: detail
+  measures:
+  - measure_id: amount_granted_nzd
+    label: Amount granted (NZD)
+    ordinal: 0
+    column: W
+    source_column_id: amount_granted_nzd
+    expected_column_header_row: 48
+    expected_column_header: Jun-26
+    concept: msd.hardship_assistance_amount_granted
+    source_concept: msd.hardship_assistance_amount_granted
+    concept_relation: source_label
+    concept_authority: msd
+    concept_evidence_url: https://www.msd.govt.nz/documents/about-msd-and-our-work/publications-resources/statistics/benefit/2026/quarterly-benefit-fact-sheets-national-benefit-tables-june-2026.xlsx
+    concept_evidence_notes: 'Publisher June 2026 quarter hardship assistance amount granted cells in NZD (Supplementary
+      - last 5 years column W). Contents and notes!B39 verbatim: • Non-beneficiaries, supplementary and hardship
+      assistance data is all ages. B41 verbatim: • Special Needs Grants are one-off payments made to those who have
+      immediate or emergency needs and who have no other way of paying to meet those needs. Most Special Needs Grants
+      are non-recoverable. Recoverable Special Needs Grants need to be repaid to Work and Income. Residency, income
+      and cash asset tests apply. In the September 2016 quarter, the Emergency Housing Special Needs Grant was implemented
+      and is included in the Special Needs Grant data. B42 verbatim: • Benefit advances of up to six weeks'' worth
+      of the main benefit received are available to all recipients of a main benefit. Advance payments of benefits
+      enable benefit recipients to meet one-off needs that are immediate and essential but cannot be met from their
+      regular income. The advance is recovered from subsequent payments of the benefit or (if the person ceases
+      receiving a benefit) through ongoing repayments. B43 verbatim: • Recoverable Assistance Payments provide non-taxable,
+      interest free financial assistance to non-beneficiaries. The aim is to enable them to meet essential immediate
+      needs for specific goods and services. Maximum amounts are set for specific cost categories; otherwise, maximum
+      assistance is six weeks worth of Supported Living Payment. Residential, income and cash asset tests apply.
+      B44 verbatim: • Civil Defence payments are a form of hardship payment. Since 2012, Civil Defence payments
+      have been made through a system which is different from Special Needs Grants, Benefit Advances or Recoverable
+      Assistance Payments. For the September 2017 quarter release, these payments were included in the Hardship
+      Assistance table. For the December 2017 quarter release and future releases, these are separated and included
+      in their own table. B45 verbatim: • From June 2023, we have improved the way we report hardship assistance
+      in the Benefit Fact Sheets, to better reflect housing or accommodation costs. As a result, some hardship assistance
+      that was previously reported under “Other” is now under “Accommodation Related”. This means that these two
+      categories differ from previous Benefit Fact Sheet publications.'
+    unit: nzd
+    aggregation: sum
+    value_scale: 1
+    expected_cell_type: number
+    filters: {}
     constraints: []

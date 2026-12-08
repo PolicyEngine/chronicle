@@ -63,11 +63,11 @@ def test_national_alias_and_package_validation():
     assert report.valid
     assert not report.warnings
     assert report.counts == {
-        "record_set_count": 8,
-        "row_count": 25,
-        "measure_count": 17,
-        "source_record_count": 46,
-        "source_region_count": 8,
+        "record_set_count": 13,
+        "row_count": 56,
+        "measure_count": 22,
+        "source_record_count": 77,
+        "source_region_count": 13,
     }
 
 
@@ -116,7 +116,7 @@ def test_national_entire_workbook_is_preserved_and_facts_are_direct_cells():
         "Supplementary - last 5 years",
     }
     assert validate_source_cells(cells).valid
-    assert len(_facts()) == 46
+    assert len(_facts()) == 77
     assert validate_facts(_facts()).valid
     assert validate_consumer_fact_contract(_facts()).valid
     by_address = {(c.sheet_name, c.address): c for c in cells}
@@ -135,8 +135,12 @@ def test_national_entire_workbook_is_preserved_and_facts_are_direct_cells():
         assert set(fact.source_cell_keys) <= cell_keys
         assert fact.provenance_class == "administrative"
         assert fact.assertion == "observation"
-        assert fact.entity.name == "person"
-        assert fact.measure.unit == "count"
+        if fact.period.type == "quarter":
+            assert fact.entity.name == "government"
+            assert fact.measure.unit in {"count", "nzd"}
+        else:
+            assert fact.entity.name == "person"
+            assert fact.measure.unit == "count"
         assert fact.measure.concept_authority == "msd"
         assert fact.measure.concept_relation == "source_label"
         assert fact.source.source_sha256 == SHA256
@@ -154,15 +158,20 @@ def test_national_every_dimension_and_value_is_labelled():
 
 def test_national_publisher_period_and_age_status_are_explicit():
     for fact in _facts():
-        assert (fact.period.type, fact.period.value) == ("month", "2026-06")
         assert (fact.geography.level, fact.geography.id) == ("country", "NZ")
         assert fact.period_coverage.source_period_label == "Jun-26"
         assert fact.period_coverage.basis == "calendar"
-        assert (
-            fact.period_coverage.start_date
-            == fact.period_coverage.end_date
-            == "2026-06-30"
-        )
+        if fact.period.type == "quarter":
+            assert fact.period.value == "2026-Q2"
+            assert fact.period_coverage.start_date == "2026-04-01"
+            assert fact.period_coverage.end_date == "2026-06-30"
+        else:
+            assert (fact.period.type, fact.period.value) == ("month", "2026-06")
+            assert (
+                fact.period_coverage.start_date
+                == fact.period_coverage.end_date
+                == "2026-06-30"
+            )
         assert "randomly rounded to base 3" in fact.period_coverage.notes
     notes = next(
         c
@@ -182,7 +191,7 @@ def test_national_publisher_period_and_age_status_are_explicit():
     assert {
         (f.period.type, f.period.value)
         for f in _package().build_facts(2025, cells=_cells())
-    } == {("month", "2026-06")}
+    } == {("month", "2026-06"), ("quarter", "2026-Q2")}
 
 
 def test_national_source_na_age_cells_remain_source_evidence():
@@ -239,16 +248,109 @@ def test_national_accommodation_supplement_exact_publisher_cell():
 
 def test_national_single_source_coverage():
     coverage = build_bundle_coverage(consumer_fact_rows(_facts()))
-    assert coverage["fact_count"] == 46
-    assert coverage["counts"]["by_source"] == {"msd": 46}
-    assert coverage["counts"]["by_source_table"] == {f"msd:{SOURCE_TABLE}": 46}
-    assert coverage["counts"]["by_period"] == {"month:2026-06": 46}
-    assert coverage["counts"]["by_entity"] == {"person": 46}
-    assert coverage["counts"]["by_geography"] == {"country:NZ": 46}
+    assert coverage["fact_count"] == 77
+    assert coverage["counts"]["by_source"] == {"msd": 77}
+    assert coverage["counts"]["by_source_table"] == {f"msd:{SOURCE_TABLE}": 77}
+    assert coverage["counts"]["by_period"] == {
+        "month:2026-06": 47,
+        "quarter:2026-Q2": 30,
+    }
+    assert coverage["counts"]["by_entity"] == {"government": 30, "person": 47}
+    assert coverage["counts"]["by_geography"] == {"country:NZ": 77}
     assert coverage["duplicates"] == {
         "aggregate_fact_keys": [],
         "semantic_fact_keys": [],
     }
+
+
+def test_national_ucb_ob_and_hardship_exact_publisher_cells():
+    by_id = {f.source_record_id: f for f in _facts()}
+    ucb_ob = by_id[
+        "msd_benefit_statistics.month2026_06.national_ucb_ob_caregivers."
+        "unsupported_childs_benefit_and_orphans_benefit.caregivers"
+    ]
+    assert ucb_ob.value == 14_433
+    assert ucb_ob.entity.name == "person"
+    assert ucb_ob.entity.role == "caregiver"
+    assert ucb_ob.measure.concept == "msd.ucb_ob_caregivers"
+
+    assert (
+        by_id[
+            "msd_benefit_statistics.quarter2026_q2.hardship_assistance_grants_by_type."
+            "special_needs_grant.grants_count"
+        ].value
+        == 398_676
+    )
+    assert (
+        by_id[
+            "msd_benefit_statistics.quarter2026_q2.hardship_assistance_grants_by_type."
+            "advances.grants_count"
+        ].value
+        == 135_180
+    )
+    assert (
+        by_id[
+            "msd_benefit_statistics.quarter2026_q2.hardship_assistance_grants_by_type."
+            "recoverable_assistance_payment.grants_count"
+        ].value
+        == 8_907
+    )
+    assert (
+        by_id[
+            "msd_benefit_statistics.quarter2026_q2.hardship_assistance_grants_by_type."
+            "total.grants_count"
+        ].value
+        == 542_766
+    )
+    assert (
+        by_id[
+            "msd_benefit_statistics.quarter2026_q2.hardship_assistance_amount_by_type."
+            "special_needs_grant.amount_granted_nzd"
+        ].value
+        == 104_102_646
+    )
+    assert (
+        by_id[
+            "msd_benefit_statistics.quarter2026_q2.hardship_assistance_amount_by_type."
+            "advances.amount_granted_nzd"
+        ].value
+        == 67_999_115
+    )
+    assert (
+        by_id[
+            "msd_benefit_statistics.quarter2026_q2.hardship_assistance_amount_by_type."
+            "recoverable_assistance_payment.amount_granted_nzd"
+        ].value
+        == 4_497_023
+    )
+    assert (
+        by_id[
+            "msd_benefit_statistics.quarter2026_q2.hardship_assistance_amount_by_type."
+            "total.amount_granted_nzd"
+        ].value
+        == 176_598_784
+    )
+    assert (
+        by_id[
+            "msd_benefit_statistics.quarter2026_q2.hardship_assistance_grants_by_reason."
+            "food.grants_count"
+        ].value
+        == 312_759
+    )
+    assert (
+        by_id[
+            "msd_benefit_statistics.quarter2026_q2.hardship_assistance_amount_by_reason."
+            "accommodation_related.amount_granted_nzd"
+        ].value
+        == 42_370_511
+    )
+    assert (
+        by_id[
+            "msd_benefit_statistics.quarter2026_q2.hardship_assistance_amount_by_reason."
+            "emergency_housing_grant.amount_granted_nzd"
+        ].value
+        == 10_492_539
+    )
 
 
 def test_national_build_suite_all_acceptance_checks(tmp_path):
@@ -259,10 +361,10 @@ def test_national_build_suite_all_acceptance_checks(tmp_path):
     assert report.agent_acceptance.valid
     assert all(report.agent_acceptance.checks.values())
     assert not report.agent_acceptance.errors
-    assert report.source_records.resolved_count == 46
+    assert report.source_records.resolved_count == 77
     assert report.source_records.lineage_coverage == 1
     assert report.source_cells.cell_count == 6_052
-    assert report.consumer_facts.fact_count == 46
+    assert report.consumer_facts.fact_count == 77
     assert report.agent_acceptance.counts["raw_artifact_count"] == 1
     assert report.agent_acceptance.counts["raw_r2_link_count"] == 1
 
@@ -621,7 +723,21 @@ def test_national_exact_publisher_cells(record_id, sheet, address, published_val
         ("Supplementary - last 5 years", "B5", "row header"),
         ("Supplementary - last 5 years", "B6", "row header"),
         ("Supplementary - last 5 years", "B7", "row header"),
+        ("Supplementary - last 5 years", "B8", "row header"),
+        ("Supplementary - last 5 years", "B11", "table title"),
+        ("Supplementary - last 5 years", "B13", "hardship-type axis"),
+        ("Supplementary - last 5 years", "B14", "row header"),
+        ("Supplementary - last 5 years", "B20", "table title"),
+        ("Supplementary - last 5 years", "B22", "hardship-type axis"),
+        ("Supplementary - last 5 years", "B29", "table title"),
+        ("Supplementary - last 5 years", "B31", "hardship-reason axis"),
+        ("Supplementary - last 5 years", "B46", "table title"),
+        ("Supplementary - last 5 years", "B48", "hardship-reason axis"),
         ("Supplementary - last 5 years", "W4", "column header"),
+        ("Supplementary - last 5 years", "W13", "column header"),
+        ("Supplementary - last 5 years", "W22", "column header"),
+        ("Supplementary - last 5 years", "W31", "column header"),
+        ("Supplementary - last 5 years", "W48", "column header"),
     ],
 )
 def test_national_each_source_guard_rejects_mutation(sheet, address, message):
