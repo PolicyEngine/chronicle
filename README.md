@@ -48,8 +48,9 @@ The load-bearing rule:
 > Chronicle may re-express a published value, but may not select it for a
 > consumer or transform it in ways that change its meaning.
 
-The store is facts-only, and the line is who asserted the value. Everything a
-publisher asserted — including the publisher's own projections — is a fact.
+The store is facts-only, and the line is who asserted the value. Everything an
+admitted publisher asserted — including its own projections — is a fact; the
+next paragraph says which publishers are admitted.
 Everything PolicyEngine computes (aged, uprated, forecast, or reconciled
 levels) is a downstream build artifact and never enters the store; Microcosm
 owns aging as a named, versioned model over Chronicle growth-factor facts. A

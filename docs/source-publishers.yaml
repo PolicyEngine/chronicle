@@ -10,7 +10,8 @@
 # folder; package provenance is checked in review.
 #
 # status:
-#   government      part of a national, subnational, or supranational government
+#   government      part of a national or subnational government (whether a
+#                   supranational government counts is an open question)
 #   edge_case       a category whose treatment awaits a ruling (edge_case names
 #                   it: central_bank, regulator, public_body, supranational);
 #                   existing folders stay, and new ones wait for the ruling

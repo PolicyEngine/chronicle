@@ -46,8 +46,10 @@ Instead of projection objects, Chronicle contributes two guarantees:
   projections would churn on every CBO update and every aging-model version
   bump, turning an auditable chronicle into a store of volatile derivations.
 - **The consumer set does not need it.** Thesis does not want
-  PolicyEngine-computed aging; a government's own estimates are
-  source-published and therefore facts; the only consumer of
+  PolicyEngine-computed aging; a government's own projections, such as CBO
+  baselines, are source-published and therefore facts (whether its
+  estimates of a policy change are admitted is an open question in the
+  2026-10-21 amendment); the only consumer of
   PolicyEngine-computed aged values is Microcosm calibration, so that is
   where the code belongs (PolicyEngine/microcosm#116).
 - **The microcosm#212 lesson is a contract lesson.** The failure was not
@@ -83,8 +85,9 @@ Drafted on 2026-10-21; it takes effect from the commit that merges it into
 `main`. "Registered before it took effect" below means before that commit.
 
 Chronicle admits a record only when a government produced it. The publisher
-that asserted the value must be part of a national, subnational, or
-supranational government: a legislature or one of its offices (CBO, JCT), a
+that asserted the value must be part of a national or subnational
+government (whether a supranational government counts is an open question
+below): a legislature or one of its offices (CBO, JCT), a
 ministry or department and its agencies (DWP, HMRC, the IRS), a statistics
 office (ONS, Statbel, Stats NZ), or a public body that a government set up to
 publish official figures (OBR, the Federal Planning Bureau).
@@ -121,9 +124,9 @@ Each row is a proposal, not a rule. Until a ruling, nothing listed here moves.
 | Question | Where | Proposed treatment | Basis |
 |---|---|---|---|
 | Central banks (`central_bank`) | `nbb`, `federal_reserve`; central-bank rows in the Thesis observation journal (`ledger/official_observations.jsonl` on this repository's `codex/thesis-ledger-facts` branch, as of `affbcb2b`: Bank of England, ECB, Bank of Japan, Reserve Bank of Australia, Bank of Canada, Federal Reserve) | In, for statistics and policy decisions they publish under a public mandate | The Belgian State holds half of the NBB's shares, and the NBB compiles Belgium's national accounts on behalf of the National Accounts Institute; the Federal Reserve Board is a federal agency |
-| Regulators (`regulator`) | `ofgem`, `orr`, `gambling_commission` | In | GOV.UK lists Ofgem and ORR as non-ministerial departments, which the rule already admits, and the Gambling Commission as an executive non-departmental public body. They are listed because part of a regulator's statistics restates what the firms it regulates report to it, such as the Gambling Commission's industry statistics, which come from operators' regulatory returns |
+| Regulators (`regulator`) | `ofgem`, `orr`, `gambling_commission` | In | GOV.UK lists Ofgem and ORR as non-ministerial departments and the Gambling Commission as an executive non-departmental public body. The open question is the part of a regulator's statistics that restates what the firms it regulates report to it, such as the Gambling Commission's industry statistics, which come from operators' regulatory returns |
 | Public corporations and other public bodies (`public_body`) | `nithc`, `slc`; also Sigedis, joint publisher of `sfpd/legal_pension_caseload_2025`, whose status has not been checked | In, for records of their own statutory functions | Translink's 2024/25 annual report describes NITHC as a public corporation constituted under the Transport Act (Northern Ireland) 1967 and sponsored by the Department for Infrastructure, its controlling party; GOV.UK lists SLC as an executive non-departmental public body, parent DfE. One package in `slc` (`student_loan_borrower_forecasts_england_2025`) is DfE's own *Student loan forecasts for England*, a plain government record. PensionStat.be, the source of the `sfpd` caseload, is an initiative of Sigedis, the Federal Pensions Service and RSVZ |
-| Supranational bodies (`supranational`) | `eurostat`, `jrc` | In, as government | Both are directorates-general of the European Commission, the EU's executive, so the rule's "supranational government" already covers them; they are listed because the question was raised. An intergovernmental organisation such as the OECD or IMF is a separate question, and Chronicle holds none. The `jrc` folder's one package is covered by the next two rows |
+| Supranational bodies (`supranational`) | `eurostat`, `jrc` | In, as government | Both are directorates-general of the European Commission, the EU's executive. The open question is whether the rule extends to a supranational government such as the EU; if it does, a further question is whether a Eurostat series that a member state's statistics office also publishes is taken from Eurostat or from the national office. An intergovernmental organisation such as the OECD or IMF is a separate question, and Chronicle holds none. The `jrc` folder's one package is also covered by the commissioned-work row below |
 | A government's estimates of a policy change | `jct` (`jct-tax-expenditures-2024`, `jct-tax-expenditures-2025` and its raw-only companion, `jct-obbba-revenue-estimates-2025`) | Keep, as records published by an office of Congress | Microcosm compiles the tax expenditures as a US calibration family and holds the OBBBA rows as deferred anchors. The scorecard keeps its own harvest of JCT estimates and does not read these packages |
 | Work a government body commissions and publishes under its own name | `gambling_commission/gsgb_annual_report_2025` (official statistics produced for the Commission by the National Centre for Social Research and the University of Glasgow); `jrc/euromod_be_baseline_statistics_2025` (an external study report prepared for the JRC by outside authors) | In, with the publishing body as publisher, when it publishes the work under its own name, for example as official statistics; out when a university or contractor publishes it | The publishing body answers for the figures. Separately, the EUROMOD-BE package is model output used only for comparison, and it is proposed to move to the scorecard, its only consumer |
 | Government records on a third-party host | For example: `dwp/pip_daily_living_foi_2025` (a DWP FOI reply on WhatDoTheyKnow); NRS census tables mirrored by the UK Data Service; `welshgov/brma_boundaries_2012` (University of Edinburgh DataShare); `treasury/an24_01_fiscal_totals` (the NZ Treasury Analytics & Insights GitHub organisation); ONS census tables fetched from Nomis, which Durham University runs for ONS; journal rows fetched through ALFRED (run by the Federal Reserve Bank of St. Louis, itself part of a central bank) or the Internet Archive | In, with the government named as publisher; prefer the government-hosted copy when one exists | The producer decides, not the host |
