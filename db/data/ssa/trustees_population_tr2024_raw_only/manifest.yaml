@@ -1,0 +1,54 @@
+source_id: ssa
+package_id: ssa-trustees-population-tr2024
+dataset: ssa_trustees_population_tr2024
+source_name: 2024 Trustees Report, Social Security area population as of July 1, by age,
+  sex and marital status
+publisher: Social Security Administration, Office of the Chief Actuary
+source_page: https://www.ssa.gov/oact/HistEst/Population/2024/Population2024.html
+table: SSPopJul_TR2024.csv, Social Security area population as of July 1 by single year
+  of age, sex and marital status, 1941 to 2100
+license: Public domain within the United States (17 U.S.C. 105)
+attribution: Social Security Administration, Office of the Chief Actuary, 2024 Trustees
+  Report intermediate assumptions, population as of July 1.
+license_evidence: >-
+  A work of the United States Government, prepared by SSA's Office of the Chief
+  Actuary, so not subject to copyright within the United States under 17
+  U.S.C. 105. The file states no licence of its own.
+license_verified_at: '2026-12-08'
+registration_kind: raw_only
+provenance_notes: >-
+  Raw-only record; no Chronicle build parses this file. It is the Office of
+  the Chief Actuary's population table for the 2024 Trustees Report: 16,160
+  rows of year (1941 to 2100) and single year of age (0 to 100), with columns
+  Total, then for each sex (M, F) Tot, Sin, Mar, Wid and Div. ssa.gov answered
+  automated requests from the maintainer's agent with HTTP 403 on 2026-12-08,
+  so the bytes were not fetched from source_url here. They were copied from
+  PolicyEngine/policyengine-us-data at commit 966923a6
+  (2025-11-11), the only commit there that touches
+  policyengine_us_data/storage/SSPopJul_TR2024.csv; GitHub reports the same
+  git blob (d56ae6cf) and size at that commit. The maintainer's copies in
+  two CRFB analysis checkouts (crfb-tob-impacts and crfb-cert) and the sha256 that
+  PolicyEngine/microcosm's experiments/957-static-aging/README.md records for
+  this file all agree with these bytes. Nothing here checks them against
+  ssa.gov directly; a build that fetches source_url with
+  LEDGER_SOURCE_ARTIFACT_FETCH=1 checks them against this sha256.
+  PolicyEngine/microcosm's US static aging reads the file through --ssa-csv,
+  checking the sha256 passed as --ssa-sha256. Committed here because the file
+  is public domain. The bytes were uploaded to storage.r2 on 2026-12-08 with
+  chronicle publish-raw and checked there with chronicle verify-raw.
+files:
+  population:
+    filename: SSPopJul_TR2024.csv
+    source_url: https://www.ssa.gov/oact/HistEst/Population/2024/SSPopJul_TR2024.csv
+    source_table: Social Security area population as of July 1, 2024 Trustees Report
+    sha256: cb6ab96eba35554e92e279e839662106602078ba7ff0dfaa306a8a0ca5a919e5
+    size_bytes: 1294096
+    fetched_at: '2026-12-08T12:27:56+00:00'
+    retrieved_at: '2026-12-08'
+    vintage: ssa_tr2024
+    storage:
+      r2:
+        provider: r2
+        bucket: ledger-raw
+        key: raw/ssa/ssa-trustees-population-tr2024/population/cb6ab96eba35554e92e279e839662106602078ba7ff0dfaa306a8a0ca5a919e5/SSPopJul_TR2024.csv
+        uri: r2://ledger-raw/raw/ssa/ssa-trustees-population-tr2024/population/cb6ab96eba35554e92e279e839662106602078ba7ff0dfaa306a8a0ca5a919e5/SSPopJul_TR2024.csv

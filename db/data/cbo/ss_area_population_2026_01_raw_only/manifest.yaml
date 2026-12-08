@@ -1,0 +1,55 @@
+source_id: cbo
+package_id: cbo-ss-area-population-2026-01
+dataset: cbo_ss_area_population_2026_01
+source_name: Demographic Projections, January 2026, Social Security area population
+publisher: Congressional Budget Office
+source_page: https://www.cbo.gov/publication/57059
+table: ss_area_population_2026-01.csv, Social Security area population by year, age, sex
+  and marital status (CBO's US-CBO/cbo-data repository, data/economic/demographic)
+license: Public domain within the United States (17 U.S.C. 105)
+license_url: https://github.com/US-CBO/cbo-data/blob/c22d416f24055a05cbdf0b49dde4b99f66be66e2/LICENSE.md
+attribution: Congressional Budget Office, Demographic Projections (publication 57059),
+  January 2026 vintage.
+license_evidence: >-
+  The repository's LICENSE.md says that, as a work of the United States
+  Government, the materials are in the public domain within the United States
+  under 17 U.S.C. 105 and that the Government waives any other intellectual
+  property rights worldwide. GitHub reports the licence as NOASSERTION because
+  the file is not a standard licence text.
+license_verified_at: '2026-12-08'
+registration_kind: raw_only
+provenance_notes: >-
+  Raw-only record for cbo-ss-area-population-2026-01; no Chronicle build
+  parses this file. CBO publishes the data behind its Demographic Projections (publication
+  57059) in its own GitHub repository, US-CBO/cbo-data. This file is the
+  January 2026 vintage of the Social Security area population: 63,024 rows of
+  year (2022 to 2099), single year of age (0 to 99, then 100+), sex (female,
+  male) and marital status (divorced, married, single, widowed), with
+  number_of_people in "Number of people" as the repository's
+  data/economic/demographic/schema.json states. The repository's initial commit
+  (4b38d1b6, 2026-05-27) added the file and commit 284a9566 ("demographic
+  data 2026-01 correction", 2026-06-12) replaced it; no later commit changes
+  it, and its git blob (065b262b) was the same at main on 2026-12-08.
+  source_url pins that correcting commit. The bytes were fetched on 2026-12-08
+  from raw.githubusercontent.com at commit c22d416f (2026-11-30),
+  which holds the same blob. PolicyEngine/microcosm's US static aging reads
+  the file through --demographic-source cbo and --cbo-csv, checking the
+  sha256 passed as --cbo-sha256. Committed here because the file is public
+  domain. The bytes were uploaded to storage.r2 on 2026-12-08 with chronicle
+  publish-raw and checked there with chronicle verify-raw.
+files:
+  population:
+    filename: ss_area_population_2026-01.csv
+    source_url: https://raw.githubusercontent.com/US-CBO/cbo-data/284a95665f9f2f74ed1f482feb629b43fce323da/data/economic/demographic/ss_area_population_2026-01.csv
+    source_table: Social Security area population by age, sex and marital status, January 2026
+    sha256: 9f0d8b9032e177f05d3b3dbf853e3fa34c3333098e31845276c45bc55b23dfe0
+    size_bytes: 1756575
+    fetched_at: '2026-12-08T12:25:27+00:00'
+    retrieved_at: '2026-12-08'
+    vintage: cbo_2026_01
+    storage:
+      r2:
+        provider: r2
+        bucket: ledger-raw
+        key: raw/cbo/cbo-ss-area-population-2026-01/population/9f0d8b9032e177f05d3b3dbf853e3fa34c3333098e31845276c45bc55b23dfe0/ss_area_population_2026-01.csv
+        uri: r2://ledger-raw/raw/cbo/cbo-ss-area-population-2026-01/population/9f0d8b9032e177f05d3b3dbf853e3fa34c3333098e31845276c45bc55b23dfe0/ss_area_population_2026-01.csv
