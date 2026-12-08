@@ -35,7 +35,7 @@ PACKAGES_ROOT = REPO_ROOT / "packages"
 
 # TY2023 package -> (TY2022 twin, fact count)
 PACKAGES = {
-    "soi-historic-table-2-2023": ("soi-historic-table-2", 605),
+    "soi-historic-table-2-2023": ("soi-historic-table-2", 627),
     "soi-historic-table-2-state-broad-2023": (
         "soi-historic-table-2-state-broad-2022",
         3111,
@@ -232,6 +232,10 @@ def test_packages_emit_their_fact_counts_and_published_totals(built):
     # self-employment health insurance deduction (N03270/A03270).
     assert by_id[f"{prefix}.qbi_claims"].value == 26_391_030
     assert by_id[f"{prefix}.qbi_amount"].value == 213_733_168_000
+    # Schedule A line 14 (N19700/A19700), the column pair the state package
+    # reads under the same ids.
+    assert by_id[f"{prefix}.charitable_returns"].value == 11_562_200
+    assert by_id[f"{prefix}.charitable_amount"].value == 210_916_402_000
 
 
 @pytest.mark.parametrize("package_id", sorted(PACKAGES))
@@ -361,7 +365,7 @@ def test_national_agi_bands_add_up_to_the_all_returns_row(built):
             entry["total"] = fact
         else:
             entry["bands"] += fact.value
-    assert len(by_measure) == 55
+    assert len(by_measure) == 57
     for measure_id, entry in by_measure.items():
         total = entry["total"]
         assert _gap_ok(entry["bands"], total.value, 11, total.measure.unit), measure_id

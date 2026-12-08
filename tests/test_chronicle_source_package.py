@@ -221,17 +221,39 @@ def test_source_package_rejects_unknown_schema_and_names_both_epochs(tmp_path):
     assert schema_pair.chronicle in message
 
 
-def test_record_set_measure_year_scope_preserves_legacy_layout():
+def _year_scoped_measure(record_set: dict) -> dict:
+    """Table 1.4's last measure that declares the years it applies to."""
+    return [measure for measure in record_set["measures"] if "years" in measure][-1]
+
+
+def test_record_set_measure_year_scope_preserves_legacy_layout(tmp_path):
     package_path = REPO_ROOT / "packages" / "irs_soi" / "table_1_4"
     package = load_source_package(package_path)
     legacy_set = package.build_source_record_set_specs(2020)[0]
     current_set = package.build_source_record_set_specs(2023)[0]
     legacy_record = package.build_source_record_specs(2020)[0]
 
-    assert len(legacy_set.measures) == 29
-    assert len(current_set.measures) == 37
+    # The eight all-returns interest, dividend and taxable income measures
+    # apply to every year (29 -> 37 and 37 -> 45), so the TY2020 hash moved
+    # from 22ed3e367531f2331f744623. The eight year-scoped legs still leave
+    # TY2020's layout as it would be without them.
+    assert len(legacy_set.measures) == 37
+    assert len(current_set.measures) == 45
     assert legacy_record.layout is not None
-    assert legacy_record.layout.record_set_spec_hash == "22ed3e367531f2331f744623"
+    assert legacy_record.layout.record_set_spec_hash == "2b1cfd3ae0882327e6c050ed"
+    payload = yaml.safe_load((package_path / "source_package.yaml").read_text())
+    (record_set,) = payload["record_sets"]
+    record_set["measures"] = [
+        measure for measure in record_set["measures"] if "years" not in measure
+    ]
+    (tmp_path / "source_package.yaml").write_text(
+        yaml.safe_dump(payload, sort_keys=False)
+    )
+    without_legs = load_source_package(tmp_path / "source_package.yaml")
+    assert (
+        without_legs.build_source_record_specs(2020)[0].layout.record_set_spec_hash
+        == legacy_record.layout.record_set_spec_hash
+    )
     assert "partnership_net_income_amount" not in {
         measure.measure_id for measure in legacy_set.measures
     }
@@ -254,7 +276,7 @@ def test_record_set_measure_year_scope_rejects_malformed_values(years, message):
     source_path = REPO_ROOT / "packages" / "irs_soi" / "table_1_4"
     payload = yaml.safe_load((source_path / "source_package.yaml").read_text())
     record_set = payload["record_sets"][0]
-    record_set["measures"][-1]["years"] = years
+    _year_scoped_measure(record_set)["years"] = years
 
     with pytest.raises(ValueError, match=message):
         DeclarativeRecordSet(record_set).to_record_set_spec(2020)
@@ -264,7 +286,7 @@ def test_record_set_measure_year_scope_requires_every_column_mapping():
     source_path = REPO_ROOT / "packages" / "irs_soi" / "table_1_4"
     payload = yaml.safe_load((source_path / "source_package.yaml").read_text())
     record_set = payload["record_sets"][0]
-    record_set["measures"][-1]["years"].append(2024)
+    _year_scoped_measure(record_set)["years"].append(2024)
 
     with pytest.raises(ValueError, match="no entry for declared year 2024"):
         DeclarativeRecordSet(record_set).to_record_set_spec(2020)
@@ -274,7 +296,7 @@ def test_record_set_measure_year_scope_refuses_a_by_year_map_beyond_its_years():
     source_path = REPO_ROOT / "packages" / "irs_soi" / "table_1_4"
     payload = yaml.safe_load((source_path / "source_package.yaml").read_text())
     record_set = payload["record_sets"][0]
-    record_set["measures"][-1]["years"].remove(2022)
+    _year_scoped_measure(record_set)["years"].remove(2022)
 
     with pytest.raises(ValueError, match=r"column_by_year maps year\(s\) 2022"):
         DeclarativeRecordSet(record_set).to_record_set_spec(2023)
@@ -284,7 +306,7 @@ def test_record_set_measure_year_scope_requires_every_header_year():
     source_path = REPO_ROOT / "packages" / "irs_soi" / "table_1_4"
     payload = yaml.safe_load((source_path / "source_package.yaml").read_text())
     record_set = payload["record_sets"][0]
-    del record_set["measures"][-1]["expected_column_header_by_year"][2022]
+    del _year_scoped_measure(record_set)["expected_column_header_by_year"][2022]
 
     with pytest.raises(
         ValueError,
@@ -1376,7 +1398,8 @@ def test_source_package_path_builds_valid_soi_table_1_4_facts():
 
     assert package.package_id == "soi-table-1-4"
     assert len(cells) == 8109
-    assert len(facts) == 740
+    # 45 measures at 20 AGI rows.
+    assert len(facts) == 900
     assert validate_facts(facts).valid
     assert facts[0].source.source_table == "Publication 1304 Table 1.4"
     assert facts[0].source.url == "https://www.irs.gov/pub/irs-soi/23in14ar.xls"
@@ -1842,8 +1865,8 @@ def test_national_soi_source_package_aliases_validate_fixture_counts():
         "soi-historic-table-2-2023": {
             "record_set_count": 1,
             "row_count": 11,
-            "measure_count": 55,
-            "source_record_count": 605,
+            "measure_count": 57,
+            "source_record_count": 627,
             "source_region_count": 1,
         },
         "soi-historic-table-2-state-broad-2023": {
@@ -4392,8 +4415,8 @@ def test_soi_historic_table_2_source_package_alias_validates_fixture_counts():
     assert report.counts == {
         "record_set_count": 1,
         "row_count": 11,
-        "measure_count": 55,
-        "source_record_count": 605,
+        "measure_count": 57,
+        "source_record_count": 627,
         "source_region_count": 1,
     }
 
@@ -4684,7 +4707,7 @@ def test_soi_historic_table_2_package_builds_2022_national_facts():
     assert validate_source_cells(cells).valid
     assert validate_facts(facts).valid
     assert len(cells) == 1_956
-    assert len(facts) == 605
+    assert len(facts) == 627
     assert all(fact.source_row_keys for fact in facts)
 
     tax_filers = values_by_record[
@@ -4715,6 +4738,12 @@ def test_soi_historic_table_2_package_builds_2022_national_facts():
     ]
     ctc = values_by_record["irs_soi.ty2022.historic_table_2.us.all.ctc_amount"]
     actc = values_by_record["irs_soi.ty2022.historic_table_2.us.all.actc_amount"]
+    charitable_returns = values_by_record[
+        "irs_soi.ty2022.historic_table_2.us.all.charitable_returns"
+    ]
+    charitable = values_by_record[
+        "irs_soi.ty2022.historic_table_2.us.all.charitable_amount"
+    ]
     agi_bracket_eitc_claims = values_by_record[
         "irs_soi.ty2022.historic_table_2.us.1_to_10k.eitc_claims"
     ]
@@ -4734,6 +4763,12 @@ def test_soi_historic_table_2_package_builds_2022_national_facts():
     assert rental.value == 85_642_801_000
     assert ctc.value == 82_862_736_000
     assert actc.value == 33_857_987_000
+    # Schedule A line 14 (N19700/A19700), under the state package's ids.
+    assert charitable_returns.value == 12_095_980
+    assert charitable_returns.layout.source_column_id == "N19700"
+    assert charitable.value == 220_984_505_000
+    assert charitable.layout.source_column_id == "A19700"
+    assert charitable.measure.concept == "irs_soi.contributions_deduction"
     assert agi_bracket_eitc_claims.value == 5_013_220
     assert {
         constraint.operator for constraint in agi_bracket_eitc_claims.constraints

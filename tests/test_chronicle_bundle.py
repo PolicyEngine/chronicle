@@ -658,7 +658,19 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         # 4,462 TY2023 totals go), and the one row of each single-district
         # jurisdiction becomes a district fact (1,000 and 868 new). TY2022
         # goes from 59,982 facts to 56,366 and TY2023 from 59,626 to 56,032.
-        "fact_count": 2416365,
+        # Historic Table 2's US rows add Schedule A line 14 (N19700/A19700) at
+        # the 11 AGI classes of TY2022 and TY2023: 44 tax-unit facts. Measured
+        # with the IRS SOI packages at bundle year 2023: no new geography,
+        # period or entity key, duplicate key or warning.
+        # IRS SOI Table 1.4 adds 160 TY2023 tax-unit facts: taxable interest,
+        # ordinary and qualified dividends and taxable income, returns and
+        # amount, at its 20 all-returns rows. Measured with the IRS SOI
+        # packages at bundle year 2023: no new geography, period or entity key
+        # and no new warning; 55 new duplicate keys (see below).
+        # chronicle#468 adds 134 June 2026 MSD NZS & VP Territorial Authority
+        # facts; chronicle#469 adds 1 national UCB/OB caregiver count and 30
+        # Q2 2026 hardship assistance grants & dollars facts (+165 total).
+        "fact_count": 2416734,
         # The same change adds 82,064 geography keys: 46,363 Scottish 2022
         # output areas (UV404), 35,673 LSOA-level keys from the DESNZ LSOA
         # workbooks (Scotland's data zones already exist), the 26 Northern
@@ -678,7 +690,8 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         # districts.
         # chronicle#449 adds 15: the at-large districts of the single-district
         # jurisdictions, eight of the 117th Congress and seven of the 118th.
-        "geography_count": 103337,
+        # chronicle#468 adds 1: statistical_scope:nz-msd-ta-other-unknown.
+        "geography_count": 103338,
         # And 12 period keys: HBAI's FYE 1995 and FYE 1996 (fiscal_year 1994,
         # 1995) and gas_year 2015 to 2024, the period type chronicle#356 adds.
         # chronicle#381 adds 12 more: HMRC's betting and gaming receipts from
@@ -750,7 +763,12 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         # The bundle has 95 IRS duplicate keys: those 93, and the return count
         # and AGI that Historic Table 2's TY2022 US row shares with the state
         # data's US totals.
-        "semantic_duplicate_key_count": 2355,
+        # Table 1.4's taxable interest, ordinary and qualified dividends and
+        # taxable income add 55: at the seven AGI classes that both tables
+        # publish, 8 lines share a key with the TY2023 national package's US
+        # row (56), less the taxable income amount's total, whose key Table 1.2
+        # already shared. The IRS keys go from 95 to 150.
+        "semantic_duplicate_key_count": 2410,
         # chronicle#310's six FSA portfolio packages (FY2026 files) and the
         # ACS 2024 S1501 state package have no 2023 artifact, so the 2023
         # bundle skips them (10 -> 17); no fact or key count moves.
@@ -858,7 +876,8 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         if row_count == 1:
             assert row["aggregate_fact_key"].startswith("ledger.aggregate_fact.v2:")
             assert row["semantic_fact_key"].startswith("ledger.semantic_fact.v2:")
-    assert row_count == 2416365
+    # The same count as the summary's and the coverage's fact_count pins.
+    assert row_count == 2416734
     assert provenance_classes <= {
         "administrative",
         "census",
@@ -912,7 +931,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         "jct-tax-expenditures-2024",
         "jct-tax-expenditures-2025",
     ]
-    assert coverage["fact_count"] == 2416365
+    assert coverage["fact_count"] == 2416734
     assert coverage["counts"]["by_source"] == {
         "bea": 446,
         "bfp_economic_outlook": 5,
@@ -939,14 +958,14 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         "hmrc": 40025,
         "ici": 12,
         "ird": 4362,
-        "irs_soi": 146622,
+        "irs_soi": 146826,
         "isc": 4,
         "jrc_euromod_be": 90,
         "kff": 52,
         "lps": 996,
         "mbie": 5663,
         "mhclg": 220523,
-        "msd": 139,
+        "msd": 304,
         "nbb_national_accounts": 1,
         "nisra": 29227,
         "nithc": 8,
@@ -1152,7 +1171,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         table_counts[
             "msd:Quarterly Benefit Fact Sheets - National Benefit Tables, June 2026"
         ]
-        == 46
+        == 77
     )
     assert (
         table_counts[
@@ -1162,7 +1181,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     )
     assert (
         table_counts["msd:New Zealand Superannuation and Veteran's Pension - June 2026"]
-        == 46
+        == 180
     )
     assert (
         table_counts[
@@ -2440,6 +2459,10 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     # go and 1,000 district facts are new. TY2023: 4,462 go and 868 are new.
     expected_period_counts["tax_year:2022"] += 1000 - 4616
     expected_period_counts["tax_year:2023"] += 868 - 4462
+    # Historic Table 2's US rows: Schedule A line 14, two measures at 11 AGI
+    # classes, for each of TY2022 and TY2023.
+    expected_period_counts["tax_year:2022"] += 22
+    expected_period_counts["tax_year:2023"] += 22
     # BEA NIPA Table 7.8 line 17 (B4923C): the bundle year's own column.
     expected_period_counts["calendar_year:2023"] += 1
     # chronicle#343: ONS constituency sales and medians for the years ending
@@ -2615,6 +2638,9 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     # PolicyEngine/microcosm#1418: SPI 2023-24 Table 3.10.
     expected_period_counts["tax_year:2023"] += 159
     # IRS SOI Table 1.4's partnership and S corporation net income and loss legs, TY2023.
+    expected_period_counts["tax_year:2023"] += 160
+    # IRS SOI Table 1.4's taxable interest, ordinary and qualified dividends and
+    # taxable income, returns and amount at 20 AGI rows, TY2023.
     expected_period_counts["tax_year:2023"] += 160
     # chronicle#393: the OBR October 2026 EFO packages, by fiscal and calendar year.
     for key, count in {
@@ -3081,23 +3107,33 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     for year in range(2026, 2037):
         expected_period_counts[f"fiscal_year:{year}"] += 2
     expected_period_counts["fiscal_year:2036"] += 7
+    # MSD June 2026 NZS/VP TA facts (month:2026-06, +134), national UCB/OB
+    # caregivers (month:2026-06, +1), and Q2 2026 hardship assistance grants &
+    # dollars by type/reason (quarter:2026-Q2, +30).
+    expected_period_counts["month:2026-06"] += 135
+    expected_period_counts["quarter:2026-Q2"] += 30
     assert coverage["counts"]["by_period"] == expected_period_counts
     # country:NZ: 330 WFF (#209) + 5 national population (#211) + 27 Treasury
     # (#321) + 3,522 IRD I1 (#318) + 510 IRD I2 (#210) + 103 MSD (#319)
     # + 84 MBIE (#320) + 112 Treasury Budget 2026 expenses (B7 part 2)
     # + 1,413 Stats NZ household net worth + 16 B5 national census
     # + nine G8-d1 national weekly-rent facts + one G8-d4 ERP fact
-    # + 33 G8-d3 earnings facts + 2 G8-x QES facts (2026-Q3) = 6,167.
-    assert coverage["counts"]["by_geography"]["country:NZ"] == 6167
+    # + 33 G8-d3 earnings facts + 2 G8-x QES facts (2026-Q3)
+    # + 31 MSD June 2026 UCB/OB caregivers & Q2 2026 hardship assistance = 6,198.
+    assert coverage["counts"]["by_geography"]["country:NZ"] == 6198
     for regional_council in (*range(1, 10), *range(12, 19)):
         assert (
             coverage["counts"]["by_geography"][f"region:{regional_council:02d}"] == 31
         )
     assert coverage["counts"]["by_geography"]["region:99"] == 25
-    assert coverage["counts"]["by_geography"]["local_authority:nz-ta-054"] == 57
-    assert coverage["counts"]["by_geography"]["local_authority:nz-ta-057"] == 78
-    assert coverage["counts"]["by_geography"]["local_authority:nz-ta-066"] == 71
+    assert coverage["counts"]["by_geography"]["local_authority:nz-ta-054"] == 59
+    assert coverage["counts"]["by_geography"]["local_authority:nz-ta-057"] == 80
+    assert coverage["counts"]["by_geography"]["local_authority:nz-ta-066"] == 73
     assert coverage["counts"]["by_geography"]["local_authority:nz-ta-067"] == 1
+    assert (
+        coverage["counts"]["by_geography"]["statistical_scope:nz-msd-ta-other-unknown"]
+        == 2
+    )
     assert (
         coverage["counts"]["by_geography"]["statistical_scope:nz-mbie-location-na"]
         == 84
@@ -3145,7 +3181,10 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     # chronicle#449 takes 153 off: the district file's United States totals
     # that another package gives (77 of TY2022 and 76 of TY2023). 30 stay for
     # each year.
-    assert coverage["counts"]["by_geography"]["country:0100000US"] == 10840
+    # Historic Table 2's US rows add 44: Schedule A line 14, two measures at
+    # 11 AGI classes, for TY2022 and TY2023.
+    # IRS SOI Table 1.4 adds 160: eight all-returns measures at 20 AGI rows.
+    assert coverage["counts"]["by_geography"]["country:0100000US"] == 11044
     # 255, less Vintage 2024's state total (chronicle#397), + 16 Census Vintage
     # 2025 age groups (15 groups and the total), + 6 from SSA's Supplement
     # Tables 7.B3 (four California cells) and 7.B7 (two), + 8 Historic Table 2
@@ -3238,7 +3277,8 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     # PolicyEngine/uk-autumn-budget-dashboard-2026#316 its unknown recipient region.
     # chronicle#408 adds 275 (see geography_count). chronicle#449 adds the 15
     # at-large congressional districts.
-    assert len(coverage["counts"]["by_geography"]) == 103337
+    # chronicle#468 adds statistical_scope:nz-msd-ta-other-unknown.
+    assert len(coverage["counts"]["by_geography"]) == 103338
     for region in (
         "auckland",
         "bay-of-plenty",
@@ -3311,11 +3351,11 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         "dwelling": 709104,
         "family": 1755,
         "firm": 1927,
-        "government": 14181,
+        "government": 14211,
         "household": 745946,
         "institutional_sector": 10118,
         "pension_plan": 2,
-        "person": 735637,
+        "person": 735772,
         "return": 16087,
         "social_protection_scheme": 36,
         # chronicle#447 adds 30,222 district-file tax units: 7,200 (item 2.2),
@@ -3327,10 +3367,13 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         # Trustees 1) and household 55 (SNAP 54, LIHEAP 1).
         # chronicle#444 adds 73,805 tax units.
         # chronicle#449's rule for the district file's totals takes 7,210 off.
-        "tax_unit": 147927,
+        # Historic Table 2's US rows add 44 (Schedule A line 14).
+        # IRS SOI Table 1.4 adds 160 (eight all-returns measures at 20 rows).
+        "tax_unit": 148131,
     }
     assert not coverage["duplicates"]["aggregate_fact_keys"]
-    assert len(coverage["duplicates"]["semantic_fact_keys"]) == 2355
+    # The same count as the summary's semantic_duplicate_key_count pin.
+    assert len(coverage["duplicates"]["semantic_fact_keys"]) == 2410
     assert Counter(warning["code"] for warning in summary["warnings"]) == {
         "conflicting_geography_name_across_packages": 91,
         "duplicate_semantic_fact_key": 1,
@@ -3736,9 +3779,9 @@ def test_build_bundle_cli_supports_historic_table_2_source(tmp_path, capsys):
     assert exit_code == 0
     assert payload["valid"]
     assert payload["counts"]["source_package_count"] == 1
-    assert payload["counts"]["fact_count"] == 605
+    assert payload["counts"]["fact_count"] == 627
     assert payload["coverage"]["counts"]["by_source_table"] == {
-        "irs_soi:Historic Table 2": 605
+        "irs_soi:Historic Table 2": 627
     }
     assert (
         output_dir / "sources" / "soi-historic-table-2" / "source_rows.jsonl"

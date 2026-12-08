@@ -14425,8 +14425,8 @@ artifact:
 #      state data);
 #   2. the same IRS column in a Historic Table 2 package at the same level, under
 #      another concept id or domain;
-#   3. for 17 United States totals, the same tax-form line in Publication 1304
-#      Table 2.1 (ten Schedule A items), Table 2.5 (the EITC for no, one and two
+#   3. for 15 United States totals, the same tax-form line in Publication 1304
+#      Table 2.1 (eight Schedule A items), Table 2.5 (the EITC for no, one and two
 #      qualifying children) or Table 1.4 (the self-employed retirement plans
 #      deduction), which use another domain or concept id. The pairs are listed
 #      in tests/test_chronicle_soi_district_agi_classes.py.
