@@ -66,8 +66,7 @@ tanks, universities, firms, and aggregators that republish government data
 are not admitted as Chronicle facts; when an aggregator republishes a
 government series, Chronicle takes it from the government publisher.
 Comparisons of PolicyEngine estimates against outside scores live in the
-separate
-[scorecard](https://github.com/PolicyEngine/policyengine-scorecard).
+separate [scorecard](https://github.com/PolicyEngine/policyengine-scorecard).
 [`docs/source-publishers.yaml`](docs/source-publishers.yaml) names the
 publisher of every source folder. The ADR's 2026-10-21 amendment lists the
 questions awaiting a ruling, with their proposed treatment: edge-case

@@ -4,7 +4,7 @@ Chronicle admits only government-produced records (the 2026-10-21 amendment to
 docs/adr-chronicle-facts-only.md). docs/source-publishers.yaml classifies the
 publisher of each folder under packages/ and db/data/.
 
-The guard checks folder entries and keeps the grandfathered exceptions as they
+The guard checks folder entries and keeps the grandfathered folders as they
 are. It has limits that review covers: it trusts the status written for a new
 folder, so a non-government folder labelled ``government`` passes; it does not
 check the publisher of each package inside a folder; and it lists folders from
@@ -25,7 +25,7 @@ REGISTRY_PATH = ROOT / "docs" / "source-publishers.yaml"
 
 STATUSES = {"government", "edge_case", "non_government"}
 EDGE_CASES = {"central_bank", "regulator", "public_body", "supranational"}
-# Folders added before the rule took effect. Neither set may grow: a new
+# Folders added before the amendment took effect. Neither set may grow: a new
 # non-government source is taken from the government publisher instead, and a
 # new folder in an edge-case category waits for a ruling on the open questions
 # in the 2026-10-21 amendment.

@@ -5,19 +5,22 @@
 # amendment to docs/adr-chronicle-facts-only.md. tests/test_source_publishers.py
 # fails when a folder is missing here, when an entry names no folder, when a key
 # repeats, when a new folder is marked non-government or edge case, or when a
-# grandfathered folder changes status or disappears without its name leaving
-# the guard. It checks folder entries and trusts the status written for a new
-# folder; package provenance is checked in review.
+# grandfathered folder changes status or disappears while its name is still in
+# the test's grandfathered sets. It checks folder entries and trusts the status
+# written for a new folder; package provenance is checked in review.
 #
 # status:
 #   government      part of a national or subnational government (whether a
 #                   supranational government counts is an open question)
-#   edge_case       a category whose treatment awaits a ruling (edge_case names
-#                   it: central_bank, regulator, public_body, supranational);
-#                   existing folders stay, new ones wait for the ruling, and
-#                   a new package in an existing folder follows the proposed
-#                   treatment
-#   non_government  added before the rule took effect; stays until its
+#   edge_case       a category whose treatment awaits a ruling (the edge_case
+#                   key names it: central_bank, regulator, public_body,
+#                   supranational), used even when the publisher is also a
+#                   department; public_body leaves out a public body set up
+#                   to publish official figures, which is government.
+#                   Existing folders stay and new ones wait for the ruling; a
+#                   new package in an existing folder follows the proposed
+#                   treatment, and its pull request says so
+#   non_government  added before the amendment took effect; stays until its
 #                   migration is ruled on
 #
 # notes give joint publishers, other publishers inside a folder, and some
@@ -41,7 +44,9 @@ folders:
   centax:
     publisher: Centre for the Analysis of Taxation (CenTax)
     status: non_government
-    notes: Raw-only childcare cliff-edge analysis registered before adoption.
+    notes: >-
+      Raw-only childcare cliff-edge analysis registered before the amendment
+      took effect.
   cms_aca:
     publisher: Centers for Medicare & Medicaid Services
     status: government
@@ -141,9 +146,10 @@ folders:
     notes: >-
       euromod_be_baseline_statistics_2025 comes from an external study
       report prepared for the JRC by outside authors. It combines EUROMOD
-      model output with Belgian administrative statistics and EU-SILC figures
-      that the report reproduces; its model output is proposed to move to the
-      scorecard, its only consumer.
+      model output with figures the report reproduces: administrative series
+      it attributes to RSZ/ONSS, RVA/ONEM, POD MI/SPP IS and, for most amount
+      rows, the NBB, and EU-SILC figures. Its model output is proposed to move
+      to the scorecard, its only consumer.
   kff:
     publisher: KFF
     status: non_government

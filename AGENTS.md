@@ -12,24 +12,32 @@ forecast, or reconciled levels — are never Chronicle facts.
 
 Chronicle admits only government-produced records. Before adding a source
 folder or package, confirm the publisher is part of a government and add or
-update its entry in `docs/source-publishers.yaml`. `tests/test_source_publishers.py`
-fails on an unclassified folder and on a new folder marked non-government or
-edge case. It trusts the status you write and reads folder entries only, so
-check the folder's publisher and each package's publisher yourself. Do not add records from trade associations, charities, think
-tanks, universities, firms, or aggregators that republish government data:
-take the series from the government publisher instead. Comparisons against
-outside scores belong in PolicyEngine/policyengine-scorecard, not here. Six
-existing non-government folders (`centax`, `ici`, `isc`, `kff`, `tpa`, `ucl`)
-stay until their migration is ruled on. A new folder for a central bank,
-regulator, public body, or supranational body is marked `edge_case`, even
-when the publisher is also a department, and waits for a ruling. Three more
-questions await a ruling: a government's estimates of a policy change, work a
-government body commissions and publishes, and government records on a
-third-party host. Until then, a new package in an existing edge-case folder,
-or of those three kinds, follows the proposed treatment (name the government
-body as publisher and prefer the government-hosted copy), and its pull
-request says so. All of these are
-listed in the 2026-10-21 amendment to `docs/adr-chronicle-facts-only.md`.
+update its entry in `docs/source-publishers.yaml`.
+`tests/test_source_publishers.py` fails on an unclassified folder and on a
+new folder marked non-government or edge case. It trusts the status you write
+and reads folder entries only, so check the folder's publisher and each
+package's publisher yourself. Do not add records from trade associations,
+charities, think tanks, universities, firms, or aggregators that republish
+government data: take the series from the government publisher instead.
+Comparisons against outside scores belong in
+PolicyEngine/policyengine-scorecard, not here. Six existing non-government
+folders (`centax`, `ici`, `isc`, `kff`, `tpa`, `ucl`) stay until their
+migration is ruled on.
+
+The 2026-10-21 amendment to `docs/adr-chronicle-facts-only.md` lists seven
+questions awaiting a ruling, each with a proposed treatment. Until a ruling:
+
+- Do not add a folder for a central bank, a regulator, a supranational body
+  such as Eurostat, or a public body other than one set up to publish
+  official figures (for example a public corporation, or a body like the
+  Student Loans Company). If one is added, its status is `edge_case`, even
+  when the publisher is also a department, and the guard then fails. A
+  folder for an intergovernmental organisation such as the OECD also waits.
+- A new package in an existing edge-case folder, or a new package that is a
+  government's estimate of a policy change, work a government body
+  commissions and publishes, or a government record on a third-party host,
+  follows the proposed treatment in its row of the amendment's table, and
+  its pull request says so.
 
 Do not put Microcosm work in Chronicle:
 

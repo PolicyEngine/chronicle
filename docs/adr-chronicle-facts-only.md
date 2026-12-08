@@ -82,7 +82,7 @@ Instead of projection objects, Chronicle contributes two guarantees:
 ## Amendment 2026-10-21: government-produced records only
 
 Drafted on 2026-10-21; it takes effect from the commit that merges it into
-`main`. "Registered before it took effect" below means before that commit.
+`main`. "Before the amendment took effect" below means before that commit.
 
 Chronicle admits a record only when a government produced it. The publisher
 that asserted the value must be part of a national or subnational
@@ -98,46 +98,47 @@ publish official figures (OBR, the Federal Planning Bureau).
   Chronicle takes the series from the government publisher.
 - Comparisons of PolicyEngine estimates against outside scores and analyses
   live in the separate scorecard (PolicyEngine/policyengine-scorecard), which
-  keeps its own provenance. This amendment removed "TPC/JCT scores" from the
-  source projection examples in this ADR, the README, AGENTS.md, the
-  governance doc, and the `AggregateFact` docstring: TPC is not a government
-  publisher and Chronicle never held a TPC package, and comparisons against
-  scores live in the scorecard. JCT's own packages are covered by an open
-  question below.
+  keeps its own provenance. This amendment removed TPC and JCT scores from
+  the source projection examples in the README, AGENTS.md, the governance
+  doc and the `AggregateFact` docstring, and from this ADR's consumer-set
+  bullet, which called them validation comparators. TPC is not a
+  government publisher and Chronicle never held a TPC package, and
+  comparisons against scores live in the scorecard. JCT's own packages are
+  covered by an open question below.
 - `docs/source-publishers.yaml` names the publisher of every source folder and
   classifies it. `tests/test_source_publishers.py` fails when a folder is
   unclassified, when a new folder is marked non-government or edge case, or
   when a grandfathered folder (one registered as non-government or edge case
   before the amendment took effect) changes status or disappears while its
   name is still in the test's grandfathered sets. It reads folder entries and
-  trusts the
-  status written for a new folder, so review still checks the registry entry
-  and the publisher of each new package.
+  trusts the status written for a new folder, so review still checks the
+  registry entry and the publisher of each new package.
 
 ### Open questions (proposed treatment, awaiting a ruling)
 
 Each row is a proposal, not a rule. Until a ruling, nothing listed here moves.
 
 - The first four rows are registry categories (the `edge_case` value is in
-  parentheses). A new folder whose publisher falls in one of them is marked
-  `edge_case`, even when the publisher is also a department, and waits for
-  the ruling. The guard fails on a new folder marked `edge_case`; review
-  checks that such a folder is marked so. Rows in the Thesis journal are
-  outside the registry and the guard.
+  parentheses). The public-body row leaves out a public body set up to
+  publish official figures, which the rule admits. A new folder whose
+  publisher falls in one of these rows waits for the ruling. If one is added,
+  its status is `edge_case`, even when the publisher is also a department,
+  and the guard then fails; review checks that it is marked so.
 - The registry's statuses cannot express the last three rows.
 - Until a ruling, a new package in an existing folder of the first four
-  categories, or a new package of one of the last three kinds, follows the
-  proposed treatment, and the pull request that adds it says so, so the
-  ruling can revisit it.
+  categories, or a new package of one of the last three kinds, follows its
+  row's proposed treatment, and the pull request that adds it says so, so
+  that the ruling can revisit it. New observations in the Thesis journal,
+  which is outside the registry and the guard, follow the same rule.
 
 | Question | Where | Proposed treatment | Basis |
 |---|---|---|---|
 | Central banks (`central_bank`) | `nbb`, `federal_reserve`; central-bank rows in the Thesis observation journal (`ledger/official_observations.jsonl` on this repository's `codex/thesis-ledger-facts` branch, as of `affbcb2b`: Bank of England, ECB, Bank of Japan, Reserve Bank of Australia, Bank of Canada, Federal Reserve) | In, for statistics and policy decisions they publish under a public mandate | The Belgian State holds half of the NBB's shares, and the NBB compiles Belgium's national accounts on behalf of the National Accounts Institute; the Federal Reserve Board is a federal agency |
 | Regulators (`regulator`) | `ofgem`, `orr`, `gambling_commission` | In | GOV.UK lists Ofgem and ORR as non-ministerial departments and the Gambling Commission as an executive non-departmental public body. The open question is the part of a regulator's statistics that restates what the firms it regulates report to it, such as the Gambling Commission's industry statistics, which come from operators' regulatory returns |
-| Public corporations and other public bodies (`public_body`) | `nithc`, `slc`; also Sigedis, joint publisher of `sfpd/legal_pension_caseload_2025`, whose status has not been checked | In, for records of their own statutory functions | Translink's 2024/25 annual report describes NITHC as a public corporation constituted under the Transport Act (Northern Ireland) 1967 and sponsored by the Department for Infrastructure, its controlling party; GOV.UK lists SLC as an executive non-departmental public body, parent DfE. One package in `slc` (`student_loan_borrower_forecasts_england_2025`) is DfE's own *Student loan forecasts for England*, a plain government record. PensionStat.be, the source of the `sfpd` caseload, is an initiative of Sigedis, the Federal Pensions Service and RSVZ |
-| Supranational bodies (`supranational`) | `eurostat`, `jrc` | In, as government | Both are directorates-general of the European Commission, the EU's executive. The open question is whether the rule extends to a supranational government such as the EU; if it does, a further question is whether a Eurostat series that a member state's statistics office also publishes is taken from Eurostat or from the national office. An intergovernmental organisation such as the OECD or IMF is a separate question, and Chronicle holds none. The `jrc` folder's one package is also covered by the commissioned-work row below |
-| A government's estimates of a policy change | `jct` (`jct-tax-expenditures-2024`, `jct-tax-expenditures-2025` and its raw-only companion, `jct-obbba-revenue-estimates-2025`) | Keep, as records published by an office of Congress | Microcosm compiles the tax expenditures as a US calibration family and holds the OBBBA rows as deferred anchors. The scorecard keeps its own harvest of JCT estimates and does not read these packages |
-| Work a government body commissions and publishes under its own name | `gambling_commission/gsgb_annual_report_2025` (official statistics produced for the Commission by the National Centre for Social Research and the University of Glasgow); `jrc/euromod_be_baseline_statistics_2025` (an external study report prepared for the JRC by outside authors) | In, with the publishing body as publisher, when it publishes the work under its own name, for example as official statistics (work a university or contractor publishes is already outside the rule) | The publishing body answers for the figures. Separately, the EUROMOD-BE package combines EUROMOD model output, used only for comparison, with Belgian administrative statistics and EU-SILC figures that the report reproduces. Its model output is proposed to move to the scorecard, its only consumer, and the reproduced government series to be taken from their own publishers |
+| Public corporations and other public bodies not set up to publish official figures (`public_body`) | `nithc`, `slc`; also Sigedis, joint publisher of `sfpd/legal_pension_caseload_2025`, whose status has not been checked | In, for records of their own statutory functions | Translink's 2024/25 annual report describes NITHC as a public corporation constituted under the Transport Act (Northern Ireland) 1967 and sponsored by the Department for Infrastructure, its controlling party; GOV.UK lists SLC as an executive non-departmental public body, parent DfE. One package in `slc` (`student_loan_borrower_forecasts_england_2025`) is DfE's own *Student loan forecasts for England*, a plain government record. PensionStat.be, the source of the `sfpd` caseload, is an initiative of Sigedis, the Federal Pensions Service and RSVZ |
+| Supranational bodies (`supranational`) | `eurostat`, `jrc`; seven Eurostat rows in the Thesis observation journal (as of `affbcb2b`) | In, as government | Both are directorates-general of the European Commission, the EU's executive. The open question is whether the rule extends to a supranational government such as the EU; if it does, a further question is whether a Eurostat series that a member state's statistics office also publishes is taken from Eurostat or from the national office. An intergovernmental organisation such as the OECD or IMF is a separate question that this row does not cover; Chronicle holds none, and a new folder for one waits for a ruling. The `jrc` folder's one package is also covered by the commissioned-work row below |
+| A government's estimates of a policy change | For example: `jct` (`jct-tax-expenditures-2024`, `jct-tax-expenditures-2025` and its raw-only companion, `jct-obbba-revenue-estimates-2025`); and, in folders marked `government`, OBR policy costings (`obr-efo-policy-october-2026`, `obr-hvcts-costing-april-2026`, `obr-salary-sacrifice-costing-february-2026`) and HMRC relief costs (`hmrc-employer-nics-age-reliefs-january-2026`, `hmrc-pension-contribution-relief-2023-24`, `hmrc-salary-sacrifice-relief-2024-25`, and the `hmrc-tax-relief-statistics-january-2026` registration) | Keep, with the government body that published the estimate as publisher (JCT is an office of Congress) | Microcosm compiles the tax expenditures as a US calibration family and holds the OBBBA rows as deferred anchors. The scorecard keeps its own harvest of JCT estimates and does not read these packages |
+| Work a government body commissions and publishes under its own name | `gambling_commission/gsgb_annual_report_2025` (official statistics produced for the Commission by the National Centre for Social Research and the University of Glasgow); `jrc/euromod_be_baseline_statistics_2025` (an external study report prepared for the JRC by outside authors) | In, with the publishing body as publisher, when it publishes the work under its own name, for example as official statistics (work a university or contractor publishes is already outside the rule) | The publishing body answers for the figures. Separately, the EUROMOD-BE package combines EUROMOD model output, used only for comparison, with figures the report reproduces: administrative series it attributes to RSZ/ONSS, RVA/ONEM, POD MI/SPP IS and, for most amount rows, the NBB (see the central-bank row), and EU-SILC figures; a few reproduced rows name no publisher. Its model output is proposed to move to the scorecard, its only consumer, and each reproduced series to be taken from its named publisher where the report names one |
 | Government records on a third-party host | For example: `dwp/pip_daily_living_foi_2025` (a DWP FOI reply on WhatDoTheyKnow); NRS census tables mirrored by the UK Data Service; `welshgov/brma_boundaries_2012` (University of Edinburgh DataShare); `treasury/an24_01_fiscal_totals` (the NZ Treasury Analytics & Insights GitHub organisation); ONS census tables fetched from Nomis, which Durham University runs for ONS; journal rows fetched through ALFRED (run by the Federal Reserve Bank of St. Louis, itself part of a central bank) or the Internet Archive | In, with the government named as publisher; prefer the government-hosted copy when one exists | The producer decides, not the host |
 
 ### Packages that do not meet the rule
@@ -145,7 +146,7 @@ Each row is a proposal, not a rule. Until a ruling, nothing listed here moves.
 These folders were registered before the amendment took effect (`centax`,
 `tpa` and `ucl` while it was in review). Each stays until its migration is
 ruled on, so no consumer loses a fact before a replacement exists. The
-exception covers these registrations only.
+grandfathering covers these registrations only.
 
 | Folder | Publisher | Related government sources |
 |---|---|---|
