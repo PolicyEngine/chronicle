@@ -4,9 +4,11 @@ registered raw-only.
 PolicyEngine/microcosm's US static aging grows each age, sex and marital-status cell of
 its base frame by one of these two projections: SSA's Trustees Report table through
 ``--ssa-csv``, or CBO's January 2026 file through ``--demographic-source cbo``. Microcosm
-checks the bytes it reads against these manifests. No Chronicle build parses either
-file, so they add no facts, package aliases or bundle entries. Both are works of the
-United States Government, so their bytes are committed beside the manifests.
+checks the bytes it reads against a sha256 its caller passes (``--ssa-sha256``,
+``--cbo-sha256``); taking that digest from these manifests is later work. No Chronicle
+build parses either file, so they add no facts, package aliases or bundle entries. Both
+are works of the United States Government, so their bytes are committed beside the
+manifests, marked binary so that line-ending conversion cannot change them on checkout.
 
 The expected layouts are read from the files with the standard library, not through
 Chronicle's parsers.
@@ -120,6 +122,14 @@ def test_each_registration_adds_no_package_and_commits_its_bytes(directory):
         check=False,
     )
     assert ignored.returncode == 1
+    attributes = subprocess.run(
+        ["git", "check-attr", "binary", "--", str(DATA / directory / filename)],
+        cwd=REPOSITORY_ROOT,
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    assert attributes.stdout.strip().endswith("binary: set")
 
     inventory = inventory_source_artifacts(DATA / directory)
     assert inventory.valid
@@ -153,14 +163,32 @@ def test_the_cbo_manifest_names_the_correcting_commit_it_pins():
         " ".join(notes.split())
     )
     assert "--demographic-source cbo" in notes
+    assert "NOASSERTION" not in manifest["license_evidence"]
 
 
 def test_the_ssa_manifest_says_the_bytes_were_not_fetched_from_ssa():
-    notes = " ".join(_manifest(SSA_DIR)["provenance_notes"].split())
+    manifest = _manifest(SSA_DIR)
+    notes = " ".join(manifest["provenance_notes"].split())
     assert "HTTP 403" in notes
     assert "PolicyEngine/policyengine-us-data at commit 966923a6" in notes
     assert "Nothing here checks them against ssa.gov directly" in notes
+    assert "no Chronicle path downloads source_url for a raw-only registration" in notes
+    assert "LEDGER_SOURCE_ARTIFACT_FETCH" not in notes
     assert "--ssa-csv" in notes
+    # The file codes its top age as 100; reading it as 100 and over is Microcosm's.
+    assert "Age, coded 0 to 100" in notes
+    assert "that reading is Microcosm's and was not checked" in notes
+
+
+def test_the_ssa_licence_rests_on_the_attributed_copy():
+    evidence = " ".join(_manifest(SSA_DIR)["license_evidence"].split())
+    assert (
+        "https://github.com/PolicyEngine/policyengine-us-data/blob/"
+        "966923a6a8a058cff688c534c3f124be1a07ac85/docs/long_term_projections.ipynb"
+    ) in evidence
+    assert "17 U.S.C. 105" in evidence
+    assert "HTTP 403" in evidence
+    assert "neither the publisher's page nor a download from it was checked" in evidence
 
 
 def test_the_cbo_file_has_one_row_per_year_age_sex_and_marital_status():

@@ -5,37 +5,48 @@ source_name: 2024 Trustees Report, Social Security area population as of July 1,
   sex and marital status
 publisher: Social Security Administration, Office of the Chief Actuary
 source_page: https://www.ssa.gov/oact/HistEst/Population/2024/Population2024.html
-table: SSPopJul_TR2024.csv, Social Security area population as of July 1 by single year
-  of age, sex and marital status, 1941 to 2100
+table: SSPopJul_TR2024.csv, Social Security area population as of July 1 by age (codes
+  0 to 100), sex and marital status, 1941 to 2100
 license: Public domain within the United States (17 U.S.C. 105)
 attribution: Social Security Administration, Office of the Chief Actuary, 2024 Trustees
   Report intermediate assumptions, population as of July 1.
 license_evidence: >-
-  A work of the United States Government, prepared by SSA's Office of the Chief
-  Actuary, so not subject to copyright within the United States under 17
-  U.S.C. 105. The file states no licence of its own.
+  The file is attributed to SSA's Office of the Chief Actuary through the
+  copy it was taken from: PolicyEngine/policyengine-us-data's
+  docs/long_term_projections.ipynb at commit 966923a6 names its source as
+  the 2024 Trustees Report page given in source_page
+  (https://github.com/PolicyEngine/policyengine-us-data/blob/966923a6a8a058cff688c534c3f124be1a07ac85/docs/long_term_projections.ipynb?plain=1#L145-L146).
+  On that attribution it is a work of the United States Government, not
+  subject to copyright within the United States under 17 U.S.C. 105. The
+  file states no licence of its own. This assessment rests on that copy and
+  its attribution: ssa.gov answered with HTTP 403 on 2026-12-08, so neither
+  the publisher's page nor a download from it was checked directly.
 license_verified_at: '2026-12-08'
 registration_kind: raw_only
 provenance_notes: >-
   Raw-only record; no Chronicle build parses this file. It is the Office of
   the Chief Actuary's population table for the 2024 Trustees Report: 16,160
-  rows of year (1941 to 2100) and single year of age (0 to 100), with columns
-  Total, then for each sex (M, F) Tot, Sin, Mar, Wid and Div. ssa.gov answered
-  automated requests from the maintainer's agent with HTTP 403 on 2026-12-08,
-  so the bytes were not fetched from source_url here. They were copied from
-  PolicyEngine/policyengine-us-data at commit 966923a6
-  (2025-11-11), the only commit there that touches
+  rows of Year (1941 to 2100) and Age, coded 0 to 100, with columns Total,
+  then for each sex (M, F) Tot, Sin, Mar, Wid and Div.
+  PolicyEngine/microcosm reads Age 100 as 100 and over; that reading is
+  Microcosm's and was not checked against SSA's documentation. ssa.gov
+  answered automated requests from the maintainer's agent with HTTP 403 on
+  2026-12-08, so the bytes were not fetched from source_url here. They were
+  copied on 2026-12-08, the date that fetched_at and retrieved_at record,
+  from PolicyEngine/policyengine-us-data at commit 966923a6 (2025-11-11),
+  the only commit there that touches
   policyengine_us_data/storage/SSPopJul_TR2024.csv; GitHub reports the same
   git blob (d56ae6cf) and size at that commit. The maintainer's copies in
-  two CRFB analysis checkouts (crfb-tob-impacts and crfb-cert) and the sha256 that
-  PolicyEngine/microcosm's experiments/957-static-aging/README.md records for
-  this file all agree with these bytes. Nothing here checks them against
-  ssa.gov directly; a build that fetches source_url with
-  LEDGER_SOURCE_ARTIFACT_FETCH=1 checks them against this sha256.
+  two CRFB analysis checkouts (crfb-tob-impacts and crfb-cert) and the
+  sha256 that PolicyEngine/microcosm's
+  experiments/957-static-aging/README.md records for this file all agree
+  with these bytes. Nothing here checks them against ssa.gov directly, and
+  no Chronicle path downloads source_url for a raw-only registration; a copy
+  obtained from ssa.gov separately can be compared with this sha256.
   PolicyEngine/microcosm's US static aging reads the file through --ssa-csv,
-  checking the sha256 passed as --ssa-sha256. Committed here because the file
-  is public domain. The bytes were uploaded to storage.r2 on 2026-12-08 with
-  chronicle publish-raw and checked there with chronicle verify-raw.
+  checking the sha256 passed as --ssa-sha256. Committed here because the
+  file is public domain. The bytes were uploaded to storage.r2 on 2026-12-08
+  with chronicle publish-raw and checked there with chronicle verify-raw.
 files:
   population:
     filename: SSPopJul_TR2024.csv
