@@ -19,7 +19,8 @@
 #                   to publish official figures, which is government.
 #                   Existing folders stay and new ones wait for the ruling; a
 #                   new package in an existing folder follows the proposed
-#                   treatment, and its pull request says so
+#                   treatment of every row that applies to it, and its pull
+#                   request names those rows
 #   non_government  added before the amendment took effect; stays until its
 #                   migration is ruled on
 #
@@ -248,8 +249,9 @@ folders:
     publisher: Federal Public Service Finance (Belgium)
     status: government
     notes: >-
-      pit_2023 is released through Statbel; municipal_tax_rate_ay2026 is FPS
-      Finance's own PDF.
+      pit_2023's manifest credits SPF Finances / Statbel, and its package
+      describes the series as Statbel fiscal statistics;
+      municipal_tax_rate_ay2026 is FPS Finance's own PDF.
   ssa:
     publisher: Social Security Administration
     status: government

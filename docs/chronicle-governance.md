@@ -10,20 +10,21 @@ The store is facts-only, and the line is who asserted the value, not level
 versus projection. A government's own projection — a CBO baseline, a BFP
 outlook, an SSA trustees table — is a source-backed claim like any other and
 enters Chronicle as a fact typed `assertion: source_projection` (whether its
-estimates of a policy change are admitted is an open question in the 2026-10-21
-amendment to `docs/adr-chronicle-facts-only.md`). A value PolicyEngine computed
-— an aged, uprated, forecast, or reconciled level — is never a fact, whatever
-object it hides in. This keeps three properties intact: every value in
-Chronicle traces to a publisher; facts never churn when models update, so
-append-only audit stays meaningful; and Thesis can resolve forecasts against
-Chronicle observations without scoring model output against model output.
+estimates of what a tax provision or a policy change costs or raises are
+admitted is an open question in the 2026-10-21 amendment to
+`docs/adr-chronicle-facts-only.md`). A value PolicyEngine computed — an aged,
+uprated, forecast, or reconciled level — is never a fact, whatever object it
+hides in. This keeps three properties intact: every value in Chronicle traces
+to a publisher; facts never churn when models update, so append-only audit
+stays meaningful; and Thesis can resolve forecasts against Chronicle
+observations without scoring model output against model output.
 
 Chronicle may:
 
 - register raw publisher artifacts and checksums
 - parse source rows and cells
-- emit source-backed aggregate facts, including an admitted publisher's
-  projections typed `assertion: source_projection`
+- emit source-backed aggregate facts, including projections in admitted
+  records, typed `assertion: source_projection`
 - record period-coverage provenance (reference period start/end, basis,
   source period label, accounting basis) for facts whose reference period
   needs disambiguation

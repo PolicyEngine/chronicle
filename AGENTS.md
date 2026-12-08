@@ -5,14 +5,16 @@ representation, and preserve provenance. Selection and measurement contracts liv
 in consumers such as Microcosm.
 
 Every fact value must trace to a publisher. The boundary is who asserted the
-value, not level versus projection: a government's own projection (CBO
-baseline, BFP outlook, SSA trustees) is a fact typed
-`assertion: source_projection`. PolicyEngine-computed values — aged, uprated,
+value, not level versus projection: a projection in a record Chronicle admits
+(CBO baseline, BFP outlook, SSA trustees) is a fact typed
+`assertion: source_projection`; whether a government's estimates of what a
+tax provision or a policy change costs or raises are admitted is an open
+question (see below). PolicyEngine-computed values — aged, uprated,
 forecast, or reconciled levels — are never Chronicle facts.
 
 Chronicle admits only government-produced records. Before adding a source
-folder or package, confirm the publisher is part of a government and add or
-update its entry in `docs/source-publishers.yaml`.
+folder or package, confirm the publisher is part of a national or subnational
+government and add or update its entry in `docs/source-publishers.yaml`.
 `tests/test_source_publishers.py` fails on an unclassified folder and on a
 new folder marked non-government or edge case. It trusts the status you write
 and reads folder entries only, so check the folder's publisher and each
@@ -34,10 +36,11 @@ questions awaiting a ruling, each with a proposed treatment. Until a ruling:
   when the publisher is also a department, and the guard then fails. A
   folder for an intergovernmental organisation such as the OECD also waits.
 - A new package in an existing edge-case folder, or a new package that is a
-  government's estimate of a policy change, work a government body
-  commissions and publishes, or a government record on a third-party host,
-  follows the proposed treatment in its row of the amendment's table, and
-  its pull request says so.
+  government's estimate of what a tax provision or a policy change costs or
+  raises, work a government body commissions and publishes, or a government
+  record on a third-party host, follows the proposed treatment of every row
+  of the amendment's table that applies to it, and its pull request names
+  those rows.
 
 Do not put Microcosm work in Chronicle:
 
