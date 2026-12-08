@@ -35,7 +35,8 @@ Chronicle may:
 Chronicle must not:
 
 - add records that a non-government body publishes under its own name (a
-  trade association, charity, think tank, university, firm, or aggregator).
+  trade association, charity, think tank, university, firm, or
+  non-government aggregator).
   Every source folder's publisher is named and classified in
   `docs/source-publishers.yaml`. Six existing non-government
   folders (`centax`, `ici`, `isc`, `kff`, `tpa`, `ucl`) stay until their

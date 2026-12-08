@@ -19,8 +19,8 @@
 #                   to publish official figures, which is government.
 #                   Existing folders stay and new ones wait for the ruling; a
 #                   new package in an existing folder follows the proposed
-#                   treatment of every row that applies to it, and its pull
-#                   request names those rows
+#                   treatment of every row of the amendment's table that
+#                   applies to it, and its pull request names those rows
 #   non_government  added before the amendment took effect; stays until its
 #                   migration is ruled on
 #

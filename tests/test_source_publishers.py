@@ -26,9 +26,9 @@ REGISTRY_PATH = ROOT / "docs" / "source-publishers.yaml"
 STATUSES = {"government", "edge_case", "non_government"}
 EDGE_CASES = {"central_bank", "regulator", "public_body", "supranational"}
 # Folders added before the amendment took effect. Neither set may grow: a new
-# non-government source is taken from the government publisher instead, and a
-# new folder in an edge-case category waits for a ruling on the open questions
-# in the 2026-10-21 amendment.
+# non-government folder is not admitted, and a new folder in an edge-case
+# category waits for a ruling on the open questions in the 2026-10-21
+# amendment.
 PREDATING_NON_GOVERNMENT = {"centax", "ici", "isc", "kff", "tpa", "ucl"}
 PREDATING_EDGE_CASE = {
     "eurostat",

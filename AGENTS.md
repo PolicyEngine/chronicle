@@ -22,7 +22,7 @@ and reads folder entries only, so check the folder's publisher and each
 package's publisher yourself. Do not add records that trade associations,
 charities, think tanks, universities, firms, or non-government aggregators
 publish under their own name; a government record that such a body hosts
-or republishes follows the third-party-host row (see below).
+follows the third-party-host row (see below).
 Comparisons against outside scores belong in
 PolicyEngine/policyengine-scorecard, not here. Six existing non-government
 folders (`centax`, `ici`, `isc`, `kff`, `tpa`, `ucl`) stay until their
@@ -37,9 +37,9 @@ questions awaiting a ruling, each with a proposed treatment. Until a ruling:
   Student Loans Company). If one is added, its status is `edge_case`, even
   when the publisher is also a department, and the guard then fails. A
   folder for an intergovernmental organisation such as the OECD also waits.
-- A new package that falls in any row of the amendment's table, whatever
-  its folder, follows the proposed treatment of every row that applies to
-  it, and its pull request names those rows.
+- A new package in an existing folder of any status that falls in a row of
+  the amendment's table follows the proposed treatment of every row of that
+  table that applies to it, and its pull request names those rows.
 
 Do not put Microcosm work in Chronicle:
 

@@ -66,7 +66,7 @@ or department and its agencies, a statistics office, or a public body set up
 to publish official figures. Records that trade associations, charities,
 think tanks, universities, firms, and non-government aggregators publish
 under their own name are not admitted as Chronicle facts; a government
-record that such a body hosts or republishes is an open question.
+record that such a body hosts is an open question.
 Comparisons of PolicyEngine estimates against outside scores live in the
 separate [scorecard](https://github.com/PolicyEngine/policyengine-scorecard).
 [`docs/source-publishers.yaml`](docs/source-publishers.yaml) names the
