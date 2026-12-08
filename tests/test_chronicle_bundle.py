@@ -667,7 +667,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         # amount, at its 20 all-returns rows. Measured with the IRS SOI
         # packages at bundle year 2023: no new geography, period or entity key
         # and no new warning; 55 new duplicate keys (see below).
-        "fact_count": 2416569,
+        "fact_count": 2416703,
         # The same change adds 82,064 geography keys: 46,363 Scottish 2022
         # output areas (UV404), 35,673 LSOA-level keys from the DESNZ LSOA
         # workbooks (Scotland's data zones already exist), the 26 Northern
@@ -687,7 +687,8 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         # districts.
         # chronicle#449 adds 15: the at-large districts of the single-district
         # jurisdictions, eight of the 117th Congress and seven of the 118th.
-        "geography_count": 103337,
+        # chronicle#468 adds 1: statistical_scope:nz-msd-ta-other-unknown.
+        "geography_count": 103338,
         # And 12 period keys: HBAI's FYE 1995 and FYE 1996 (fiscal_year 1994,
         # 1995) and gas_year 2015 to 2024, the period type chronicle#356 adds.
         # chronicle#381 adds 12 more: HMRC's betting and gaming receipts from
@@ -873,7 +874,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
             assert row["aggregate_fact_key"].startswith("ledger.aggregate_fact.v2:")
             assert row["semantic_fact_key"].startswith("ledger.semantic_fact.v2:")
     # The same count as the summary's and the coverage's fact_count pins.
-    assert row_count == 2416569
+    assert row_count == 2416703
     assert provenance_classes <= {
         "administrative",
         "census",
@@ -927,7 +928,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         "jct-tax-expenditures-2024",
         "jct-tax-expenditures-2025",
     ]
-    assert coverage["fact_count"] == 2416569
+    assert coverage["fact_count"] == 2416703
     assert coverage["counts"]["by_source"] == {
         "bea": 446,
         "bfp_economic_outlook": 5,
@@ -961,7 +962,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         "lps": 996,
         "mbie": 5663,
         "mhclg": 220523,
-        "msd": 139,
+        "msd": 273,
         "nbb_national_accounts": 1,
         "nisra": 29227,
         "nithc": 8,
@@ -1177,7 +1178,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     )
     assert (
         table_counts["msd:New Zealand Superannuation and Veteran's Pension - June 2026"]
-        == 46
+        == 180
     )
     assert (
         table_counts[
@@ -3103,6 +3104,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     for year in range(2026, 2037):
         expected_period_counts[f"fiscal_year:{year}"] += 2
     expected_period_counts["fiscal_year:2036"] += 7
+    expected_period_counts["month:2026-06"] += 134
     assert coverage["counts"]["by_period"] == expected_period_counts
     # country:NZ: 330 WFF (#209) + 5 national population (#211) + 27 Treasury
     # (#321) + 3,522 IRD I1 (#318) + 510 IRD I2 (#210) + 103 MSD (#319)
@@ -3116,10 +3118,14 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
             coverage["counts"]["by_geography"][f"region:{regional_council:02d}"] == 31
         )
     assert coverage["counts"]["by_geography"]["region:99"] == 25
-    assert coverage["counts"]["by_geography"]["local_authority:nz-ta-054"] == 57
-    assert coverage["counts"]["by_geography"]["local_authority:nz-ta-057"] == 78
-    assert coverage["counts"]["by_geography"]["local_authority:nz-ta-066"] == 71
+    assert coverage["counts"]["by_geography"]["local_authority:nz-ta-054"] == 59
+    assert coverage["counts"]["by_geography"]["local_authority:nz-ta-057"] == 80
+    assert coverage["counts"]["by_geography"]["local_authority:nz-ta-066"] == 73
     assert coverage["counts"]["by_geography"]["local_authority:nz-ta-067"] == 1
+    assert (
+        coverage["counts"]["by_geography"]["statistical_scope:nz-msd-ta-other-unknown"]
+        == 2
+    )
     assert (
         coverage["counts"]["by_geography"]["statistical_scope:nz-mbie-location-na"]
         == 84
@@ -3263,7 +3269,8 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     # PolicyEngine/uk-autumn-budget-dashboard-2026#316 its unknown recipient region.
     # chronicle#408 adds 275 (see geography_count). chronicle#449 adds the 15
     # at-large congressional districts.
-    assert len(coverage["counts"]["by_geography"]) == 103337
+    # chronicle#468 adds statistical_scope:nz-msd-ta-other-unknown.
+    assert len(coverage["counts"]["by_geography"]) == 103338
     for region in (
         "auckland",
         "bay-of-plenty",
@@ -3340,7 +3347,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         "household": 745946,
         "institutional_sector": 10118,
         "pension_plan": 2,
-        "person": 735637,
+        "person": 735771,
         "return": 16087,
         "social_protection_scheme": 36,
         # chronicle#447 adds 30,222 district-file tax units: 7,200 (item 2.2),
