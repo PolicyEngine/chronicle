@@ -20,10 +20,14 @@ tanks, universities, firms, or aggregators that republish government data:
 take the series from the government publisher instead. Comparisons against
 outside scores belong in PolicyEngine/policyengine-scorecard, not here. Six
 existing non-government folders (`centax`, `ici`, `isc`, `kff`, `tpa`, `ucl`)
-stay pending a ruling. New folders for central banks, regulators, public
-bodies, and supranational bodies also wait for a ruling. Attribute records
-served by third-party hosts to the government body that produced them. See
-the 2026-10-21 amendment to `docs/adr-chronicle-facts-only.md`.
+stay until their migration is ruled on. New folders for central banks,
+regulators, public bodies, and supranational bodies wait for a ruling. Three
+more questions await a ruling: a government's estimates of a policy change,
+work a government body commissions and publishes, and government records on
+a third-party host. Until then, a new package of those kinds follows the
+proposed treatment (name the government body as publisher and prefer the
+government-hosted copy), and its pull request says so. All of these are
+listed in the 2026-10-21 amendment to `docs/adr-chronicle-facts-only.md`.
 
 Do not put Microcosm work in Chronicle:
 

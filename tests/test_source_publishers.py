@@ -4,14 +4,18 @@ Chronicle admits only government-produced records (the 2026-10-21 amendment to
 docs/adr-chronicle-facts-only.md). docs/source-publishers.yaml classifies the
 publisher of each folder under packages/ and db/data/.
 
-The guard checks folder entries and preserves the status of existing
-exceptions. Reviewers verify the classification of new folders and the
-publisher of each package.
+The guard checks folder entries and keeps the grandfathered exceptions as they
+are. It has limits that review covers: it trusts the status written for a new
+folder, so a non-government folder labelled ``government`` passes; it does not
+check the publisher of each package inside a folder; and it lists folders from
+the filesystem, so an untracked leftover directory fails it locally.
 """
 
 from __future__ import annotations
 
 from pathlib import Path
+
+import yaml
 
 from chronicle.yaml_io import safe_load
 
@@ -112,14 +116,39 @@ def test_no_new_edge_case_source_folders():
     )
 
 
-def test_existing_exceptions_keep_their_status():
-    folders = _source_folders()
-
-    for status, exceptions in (
+def test_grandfathered_folders_keep_their_status():
+    # A name stays in a grandfathered set only while its folder exists with that
+    # status. When a folder is migrated away, its name leaves the set in the same
+    # change, so a later folder cannot reuse the name to pass the guard.
+    for status, grandfathered in (
         ("non_government", PREDATING_NON_GOVERNMENT),
         ("edge_case", PREDATING_EDGE_CASE),
     ):
-        reclassified = (exceptions & folders) - _folders_with_status(status)
-        assert not reclassified, (
-            f"existing {status} folders reclassified: {sorted(reclassified)}"
+        missing = grandfathered - _folders_with_status(status)
+        assert not missing, (
+            f"grandfathered {status} folders reclassified or removed: "
+            f"{sorted(missing)}; if a folder was migrated away, remove its name "
+            "from the set in tests/test_source_publishers.py"
         )
+
+
+def _duplicate_keys(node: yaml.Node, path: str = "") -> list[str]:
+    duplicates = []
+    if isinstance(node, yaml.MappingNode):
+        seen = set()
+        for key_node, value_node in node.value:
+            key = key_node.value
+            if key in seen:
+                duplicates.append(f"{path}/{key}")
+            seen.add(key)
+            duplicates += _duplicate_keys(value_node, f"{path}/{key}")
+    elif isinstance(node, yaml.SequenceNode):
+        for index, item in enumerate(node.value):
+            duplicates += _duplicate_keys(item, f"{path}[{index}]")
+    return duplicates
+
+
+def test_registry_has_no_duplicate_keys():
+    # YAML loaders keep the last of two equal keys, so a second entry for a
+    # folder would silently replace the first.
+    assert _duplicate_keys(yaml.compose(REGISTRY_PATH.read_text())) == []

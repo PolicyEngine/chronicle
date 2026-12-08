@@ -35,9 +35,10 @@ Chronicle must not:
   association, charity, think tank, university, firm, or an aggregator that
   republishes government data). Every source folder's publisher is named and
   classified in `docs/source-publishers.yaml`. Six existing non-government
-  folders (`centax`, `ici`, `isc`, `kff`, `tpa`, `ucl`) stay pending a ruling.
-  See the 2026-10-21 amendment to `docs/adr-chronicle-facts-only.md` for the
-  publisher categories awaiting a ruling.
+  folders (`centax`, `ici`, `isc`, `kff`, `tpa`, `ucl`) stay until their
+  migration is ruled on. The 2026-10-21 amendment to
+  `docs/adr-chronicle-facts-only.md` lists the questions awaiting a ruling,
+  with their proposed treatment
 - reconcile across sources
 - age facts to a build year
 - store PolicyEngine-computed values (aged, uprated, forecast, or reconciled

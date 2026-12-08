@@ -3,10 +3,11 @@
 #
 # Chronicle admits only government-produced records: see the 2026-10-21
 # amendment to docs/adr-chronicle-facts-only.md. tests/test_source_publishers.py
-# fails when a folder is missing here, when an entry names no folder, or when a
-# new folder is marked non-government or edge case, or when an existing
-# exception's status changes. It checks folder entries. Package provenance is
-# checked in review.
+# fails when a folder is missing here, when an entry names no folder, when a key
+# repeats, when a new folder is marked non-government or edge case, or when a
+# grandfathered folder changes status or disappears without its name leaving
+# the guard. It checks folder entries and trusts the status written for a new
+# folder; package provenance is checked in review.
 #
 # status:
 #   government      part of a national, subnational, or supranational government
@@ -96,6 +97,8 @@ folders:
       Executive non-departmental public body (GOV.UK). Both packages are
       official statistics; data files are served from Contentful's asset
       host (assets.ctfassets.net), which the Commission's website uses.
+      gsgb_annual_report_2025 was produced for the Commission by the
+      National Centre for Social Research and the University of Glasgow.
   hhs_acf:
     publisher: Administration for Children and Families (HHS)
     status: government
@@ -132,6 +135,10 @@ folders:
     publisher: Joint Research Centre (European Commission)
     status: edge_case
     edge_case: supranational
+    notes: >-
+      euromod_be_baseline_statistics_2025 is EUROMOD model output from an
+      external study report prepared for the JRC by outside authors; it is
+      proposed to move to the scorecard, its only consumer.
   kff:
     publisher: KFF
     status: non_government
@@ -160,7 +167,9 @@ folders:
     publisher: Northern Ireland Transport Holding Company (Translink)
     status: edge_case
     edge_case: public_body
-    notes: Public corporation wholly owned by government.
+    notes: >-
+      Public corporation sponsored by the Department for Infrastructure, its
+      controlling party (Translink annual report 2024/25).
   nrs:
     publisher: National Records of Scotland
     status: government
@@ -205,6 +214,7 @@ folders:
       Rijksdienst voor Sociale Zekerheid / Office national de sécurité
       sociale (Belgium)
     status: government
+    notes: Same office as onss, under its Dutch acronym.
   scotgov:
     publisher: Scottish Government
     status: government
@@ -212,8 +222,9 @@ folders:
     publisher: Federal Pensions Service (SFP/SFPD, Belgium)
     status: government
     notes: >-
-      legal_pension_caseload_2025 is published jointly with Sigedis through
-      PensionStat.be.
+      legal_pension_caseload_2025 names Sigedis as joint publisher. It comes
+      from PensionStat.be, an initiative of Sigedis, the Federal Pensions
+      Service and RSVZ. Sigedis's status is listed with the open questions.
   slc:
     publisher: Student Loans Company
     status: edge_case
