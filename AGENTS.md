@@ -13,20 +13,22 @@ forecast, or reconciled levels — are never Chronicle facts.
 Chronicle admits only government-produced records. Before adding a source
 folder or package, confirm the publisher is part of a government and add or
 update its entry in `docs/source-publishers.yaml`. `tests/test_source_publishers.py`
-fails on an unclassified folder and on a new non-government or edge-case
-folder, but it reads folder entries only, so check each package's publisher
-yourself. Do not add records from trade associations, charities, think
+fails on an unclassified folder and on a new folder marked non-government or
+edge case. It trusts the status you write and reads folder entries only, so
+check the folder's publisher and each package's publisher yourself. Do not add records from trade associations, charities, think
 tanks, universities, firms, or aggregators that republish government data:
 take the series from the government publisher instead. Comparisons against
 outside scores belong in PolicyEngine/policyengine-scorecard, not here. Six
 existing non-government folders (`centax`, `ici`, `isc`, `kff`, `tpa`, `ucl`)
-stay until their migration is ruled on. New folders for central banks,
-regulators, public bodies, and supranational bodies wait for a ruling. Three
-more questions await a ruling: a government's estimates of a policy change,
-work a government body commissions and publishes, and government records on
-a third-party host. Until then, a new package of those kinds follows the
-proposed treatment (name the government body as publisher and prefer the
-government-hosted copy), and its pull request says so. All of these are
+stay until their migration is ruled on. A new folder for a central bank,
+regulator, public body, or supranational body is marked `edge_case`, even
+when the publisher is also a department, and waits for a ruling. Three more
+questions await a ruling: a government's estimates of a policy change, work a
+government body commissions and publishes, and government records on a
+third-party host. Until then, a new package in an existing edge-case folder,
+or of those three kinds, follows the proposed treatment (name the government
+body as publisher and prefer the government-hosted copy), and its pull
+request says so. All of these are
 listed in the 2026-10-21 amendment to `docs/adr-chronicle-facts-only.md`.
 
 Do not put Microcosm work in Chronicle:

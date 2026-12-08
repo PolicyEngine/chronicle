@@ -27,7 +27,8 @@ STATUSES = {"government", "edge_case", "non_government"}
 EDGE_CASES = {"central_bank", "regulator", "public_body", "supranational"}
 # Folders added before the rule took effect. Neither set may grow: a new
 # non-government source is taken from the government publisher instead, and a
-# new folder in an edge-case category waits for the ruling on edge cases.
+# new folder in an edge-case category waits for a ruling on the open questions
+# in the 2026-10-21 amendment.
 PREDATING_NON_GOVERNMENT = {"centax", "ici", "isc", "kff", "tpa", "ucl"}
 PREDATING_EDGE_CASE = {
     "eurostat",
@@ -110,8 +111,9 @@ def test_no_new_edge_case_source_folders():
     edge_cases = _folders_with_status("edge_case")
 
     assert edge_cases <= PREDATING_EDGE_CASE, (
-        "a new folder in an edge-case category waits for the ruling on edge "
-        "cases in docs/adr-chronicle-facts-only.md; "
+        "a new folder in an edge-case category waits for a ruling on the open "
+        "questions in the 2026-10-21 amendment to "
+        "docs/adr-chronicle-facts-only.md; "
         f"new edge-case folders: {sorted(edge_cases - PREDATING_EDGE_CASE)}"
     )
 

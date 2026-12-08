@@ -14,7 +14,9 @@
 #                   supranational government counts is an open question)
 #   edge_case       a category whose treatment awaits a ruling (edge_case names
 #                   it: central_bank, regulator, public_body, supranational);
-#                   existing folders stay, and new ones wait for the ruling
+#                   existing folders stay, new ones wait for the ruling, and
+#                   a new package in an existing folder follows the proposed
+#                   treatment
 #   non_government  added before the rule took effect; stays until its
 #                   migration is ruled on
 #
@@ -137,9 +139,11 @@ folders:
     status: edge_case
     edge_case: supranational
     notes: >-
-      euromod_be_baseline_statistics_2025 is EUROMOD model output from an
-      external study report prepared for the JRC by outside authors; it is
-      proposed to move to the scorecard, its only consumer.
+      euromod_be_baseline_statistics_2025 comes from an external study
+      report prepared for the JRC by outside authors. It combines EUROMOD
+      model output with Belgian administrative statistics and EU-SILC figures
+      that the report reproduces; its model output is proposed to move to the
+      scorecard, its only consumer.
   kff:
     publisher: KFF
     status: non_government
@@ -235,8 +239,11 @@ folders:
       student_loan_borrower_forecasts_england_2025 is DfE's Student loan
       forecasts for England, a plain government record.
   spf_finances:
-    publisher: Federal Public Service Finance (Belgium), released by Statbel
+    publisher: Federal Public Service Finance (Belgium)
     status: government
+    notes: >-
+      pit_2023 is released through Statbel; municipal_tax_rate_ay2026 is FPS
+      Finance's own PDF.
   ssa:
     publisher: Social Security Administration
     status: government
