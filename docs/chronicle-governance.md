@@ -7,17 +7,18 @@ Microcosm turns those facts into active, aged, reconciled calibration targets.
 ## Boundary
 
 The store is facts-only, and the line is who asserted the value, not level
-versus projection. A government's own projection — a CBO baseline, a BFP
-outlook, an SSA trustees table — is a source-backed claim like any other and
-enters Chronicle as a fact typed `assertion: source_projection` (whether its
-estimates of what a tax provision or a policy change costs or raises are
-admitted is an open question in the 2026-10-21 amendment to
-`docs/adr-chronicle-facts-only.md`). A value PolicyEngine computed — an aged,
-uprated, forecast, or reconciled level — is never a fact, whatever object it
-hides in. This keeps three properties intact: every value in Chronicle traces
-to a publisher; facts never churn when models update, so append-only audit
-stays meaningful; and Thesis can resolve forecasts against Chronicle
-observations without scoring model output against model output.
+versus projection. A government's own projection in a record Chronicle
+admits — a CBO baseline, a BFP outlook, an SSA trustees table — is a
+source-backed claim like any other and a fact typed
+`assertion: source_projection` (whether its estimates of the effect of a tax
+provision or a policy change are admitted is an open question in the
+2026-10-21 amendment to `docs/adr-chronicle-facts-only.md`). A value
+PolicyEngine computed — an aged, uprated, forecast, or reconciled level — is
+never a fact, whatever object it hides in. This keeps three properties
+intact: every value in Chronicle traces to a publisher; facts never churn
+when models update, so append-only audit stays meaningful; and Thesis can
+resolve forecasts against Chronicle observations without scoring model
+output against model output.
 
 Chronicle may:
 
@@ -33,10 +34,10 @@ Chronicle may:
 
 Chronicle must not:
 
-- add records that a non-government publisher produced (a trade
-  association, charity, think tank, university, firm, or an aggregator that
-  republishes government data). Every source folder's publisher is named and
-  classified in `docs/source-publishers.yaml`. Six existing non-government
+- add records that a non-government body publishes under its own name (a
+  trade association, charity, think tank, university, firm, or aggregator).
+  Every source folder's publisher is named and classified in
+  `docs/source-publishers.yaml`. Six existing non-government
   folders (`centax`, `ici`, `isc`, `kff`, `tpa`, `ucl`) stay until their
   migration is ruled on. The 2026-10-21 amendment to
   `docs/adr-chronicle-facts-only.md` lists the questions awaiting a ruling,

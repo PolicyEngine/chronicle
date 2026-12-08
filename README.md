@@ -63,18 +63,18 @@ Chronicle admits only government-produced records. A fact's publisher must be
 part of a national or subnational government (whether a supranational one
 counts is an open question): a legislature or one of its offices, a ministry
 or department and its agencies, a statistics office, or a public body set up
-to publish official figures. Records from trade associations, charities, think
-tanks, universities, firms, and aggregators that republish government data
-are not admitted as Chronicle facts; when an aggregator republishes a
-government series, Chronicle takes it from the government publisher.
+to publish official figures. Records that trade associations, charities,
+think tanks, universities, firms, and non-government aggregators publish
+under their own name are not admitted as Chronicle facts; a government
+record that such a body hosts or republishes is an open question.
 Comparisons of PolicyEngine estimates against outside scores live in the
 separate [scorecard](https://github.com/PolicyEngine/policyengine-scorecard).
 [`docs/source-publishers.yaml`](docs/source-publishers.yaml) names the
 publisher of every source folder. The ADR's 2026-10-21 amendment lists the
 questions awaiting a ruling, with their proposed treatment: edge-case
-publishers, a government's estimates of what a tax provision or a policy
-change costs or raises, commissioned work, and government records on
-third-party hosts. Six existing non-government folders (`centax`, `ici`,
+publishers, a government's estimates of the effect of a tax provision or a
+policy change, commissioned work, and government records on third-party
+hosts. Six existing non-government folders (`centax`, `ici`,
 `isc`, `kff`, `tpa`, `ucl`) stay until their migration is ruled on.
 
 | Layer | Owns | Examples |
