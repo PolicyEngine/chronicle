@@ -1,8 +1,10 @@
 # The entire six-sheet publisher workbook is preserved as source cells.
-# O4 emits only the June 2026 summary recipient counts for NZS and VP,
-# including published additional-support, gender, age and ethnicity cuts.
-# Percentages, earlier quarters, TA counts and the overseas-pension table remain
-# source cells outside this package scope. No averages or national sums are made.
+# Emits the June 2026 summary recipient counts for NZS and VP (including
+# published additional-support, gender, age and ethnicity cuts) plus the
+# June 2026 Territorial Authority breakdown (66 mainland TAs and Other/Unknown).
+# Percentages, earlier quarters, TA sheet national totals (already emitted by
+# Summary - latest qtr) and the overseas-pension table remain source cells
+# outside this package scope. No averages or national sums are made.
 # Ethnicity is total-response and is not a partition; pension counts include
 # non-qualified partners below age 65 as the publisher explicitly describes.
 schema_version: ledger.source_package.v1
@@ -16,6 +18,7 @@ dimension_labels:
   msd_nzs_vp.age_group: Published age group
   msd_nzs_vp.ethnic_group: Total-response ethnic group
   msd_nzs_vp.ethnicity_reporting_status: Ethnicity reporting status
+  msd_nzs_vp.territorial_authority: Territorial Authority
 dimension_value_labels:
   msd_nzs_vp.benefit_type:
     nzs: New Zealand Superannuation
@@ -57,7 +60,8 @@ artifact:
   manifest: manifest.yaml
   vintage: june_2026_quarter
   extracted_at: '2026-10-07'
-  extraction_method: xlsx used-range cell parse of every publisher worksheet; June 2026 summary Number columns
+  extraction_method: xlsx used-range cell parse of every publisher worksheet; June 2026 summary Number columns and
+    June 2026 TA Breakdown columns
   parser: xlsx_used_range
   artifact_year: 2026
 record_sets:
@@ -75,7 +79,8 @@ record_sets:
     end_date: '2026-06-30'
     notes: Administrative recipient counts at the end of the June 2026 quarter, not a quarterly average or flow.
       Counts are independently randomly rounded to base 3; published totals are not reconciled to the detail rows.
-      The 30 June 2026 date is inferred from the quarter label Jun-26 and the workbook's latest-quarter titles; no cell states the day.
+      The 30 June 2026 date is inferred from the quarter label Jun-26 and the workbook's latest-quarter titles;
+      no cell states the day.
   geography_id: NZ
   geography_level: country
   geography_name: New Zealand
@@ -1027,6 +1032,1736 @@ record_sets:
     concept_evidence_notes: 'Summary - latest qtr, Veteran''s Pension Number column: published June 2026 recipient
       counts. All information in this data file has been randomly rounded to base 3, data found here is rounded
       independently from other products produced by MSD.'
+    unit: count
+    aggregation: sum
+    value_scale: 1
+    expected_cell_type: number
+    filters:
+      msd_nzs_vp.benefit_type: vp
+    constraints:
+    - variable: msd_nzs_vp.benefit_type
+      operator: ==
+      value: vp
+      label: Veteran's Pension
+- record_set_id: msd_nzs_vp.june2026.nzs_territorial_authority
+  provenance_class: administrative
+  record_set_spec_id: msd_nzs_vp.nzs_territorial_authority.v1
+  source_record_id_prefix: msd_nzs_vp.june2026.nzs_territorial_authority
+  sheet_name: TA Breakdown - over time
+  period_type: month
+  period: 2026-06
+  period_coverage: *id001
+  geography_id: nz-ta-063
+  geography_level: local_authority
+  geography_name: Ashburton District
+  geography_vintage: ta_2025
+  entity: person
+  entity_role: pension_recipient
+  domain: pension_recipients
+  groupby_dimension: msd_nzs_vp.territorial_authority
+  rows:
+  - value_id: nz-ta-063
+    label: Ashburton District
+    ordinal: 0
+    row_number: 5
+    expected_row_header_column: B
+    expected_row_header: Ashburton District
+    geography_id: nz-ta-063
+    geography_level: local_authority
+    geography_name: Ashburton District
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: &id006
+    - column: B
+      row: 2
+      expected_value: New Zealand Superannuation recipients by Territorial Authority - last five quarters
+      label: NZS TA table title
+    - column: B
+      row: 4
+      expected_value: Territorial Authority
+      label: NZS TA row header label
+    - column: G
+      row: 4
+      expected_value: Jun-26
+      label: NZS TA latest quarter label
+  - value_id: nz-ta-076
+    label: Auckland Super City
+    ordinal: 1
+    row_number: 6
+    expected_row_header_column: B
+    expected_row_header: Auckland Super City
+    geography_id: nz-ta-076
+    geography_level: local_authority
+    geography_name: Auckland
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id006
+  - value_id: nz-ta-055
+    label: Buller District
+    ordinal: 2
+    row_number: 7
+    expected_row_header_column: B
+    expected_row_header: Buller District
+    geography_id: nz-ta-055
+    geography_level: local_authority
+    geography_name: Buller District
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id006
+  - value_id: nz-ta-049
+    label: Carterton District
+    ordinal: 3
+    row_number: 8
+    expected_row_header_column: B
+    expected_row_header: Carterton District
+    geography_id: nz-ta-049
+    geography_level: local_authority
+    geography_name: Carterton District
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id006
+  - value_id: nz-ta-032
+    label: Central Hawke's Bay District
+    ordinal: 4
+    row_number: 9
+    expected_row_header_column: B
+    expected_row_header: Central Hawke's Bay District
+    geography_id: nz-ta-032
+    geography_level: local_authority
+    geography_name: Central Hawke's Bay District
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id006
+  - value_id: nz-ta-069
+    label: Central Otago District
+    ordinal: 5
+    row_number: 10
+    expected_row_header_column: B
+    expected_row_header: Central Otago District
+    geography_id: nz-ta-069
+    geography_level: local_authority
+    geography_name: Central Otago District
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id006
+  - value_id: nz-ta-060
+    label: Christchurch City
+    ordinal: 6
+    row_number: 11
+    expected_row_header_column: B
+    expected_row_header: Christchurch City
+    geography_id: nz-ta-060
+    geography_level: local_authority
+    geography_name: Christchurch City
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id006
+  - value_id: nz-ta-072
+    label: Clutha District
+    ordinal: 7
+    row_number: 12
+    expected_row_header_column: B
+    expected_row_header: Clutha District
+    geography_id: nz-ta-072
+    geography_level: local_authority
+    geography_name: Clutha District
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id006
+  - value_id: nz-ta-071
+    label: Dunedin City
+    ordinal: 8
+    row_number: 13
+    expected_row_header_column: B
+    expected_row_header: Dunedin City
+    geography_id: nz-ta-071
+    geography_level: local_authority
+    geography_name: Dunedin City
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id006
+  - value_id: nz-ta-001
+    label: Far North District
+    ordinal: 9
+    row_number: 14
+    expected_row_header_column: B
+    expected_row_header: Far North District
+    geography_id: nz-ta-001
+    geography_level: local_authority
+    geography_name: Far North District
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id006
+  - value_id: nz-ta-028
+    label: Gisborne District
+    ordinal: 10
+    row_number: 15
+    expected_row_header_column: B
+    expected_row_header: Gisborne District
+    geography_id: nz-ta-028
+    geography_level: local_authority
+    geography_name: Gisborne District
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id006
+  - value_id: nz-ta-074
+    label: Gore District
+    ordinal: 11
+    row_number: 16
+    expected_row_header_column: B
+    expected_row_header: Gore District
+    geography_id: nz-ta-074
+    geography_level: local_authority
+    geography_name: Gore District
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id006
+  - value_id: nz-ta-056
+    label: Grey District
+    ordinal: 12
+    row_number: 17
+    expected_row_header_column: B
+    expected_row_header: Grey District
+    geography_id: nz-ta-056
+    geography_level: local_authority
+    geography_name: Grey District
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id006
+  - value_id: nz-ta-016
+    label: Hamilton City
+    ordinal: 13
+    row_number: 18
+    expected_row_header_column: B
+    expected_row_header: Hamilton City
+    geography_id: nz-ta-016
+    geography_level: local_authority
+    geography_name: Hamilton City
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id006
+  - value_id: nz-ta-030
+    label: Hastings District
+    ordinal: 14
+    row_number: 19
+    expected_row_header_column: B
+    expected_row_header: Hastings District
+    geography_id: nz-ta-030
+    geography_level: local_authority
+    geography_name: Hastings District
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id006
+  - value_id: nz-ta-012
+    label: Hauraki District
+    ordinal: 15
+    row_number: 20
+    expected_row_header_column: B
+    expected_row_header: Hauraki District
+    geography_id: nz-ta-012
+    geography_level: local_authority
+    geography_name: Hauraki District
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id006
+  - value_id: nz-ta-042
+    label: Horowhenua District
+    ordinal: 16
+    row_number: 21
+    expected_row_header_column: B
+    expected_row_header: Horowhenua District
+    geography_id: nz-ta-042
+    geography_level: local_authority
+    geography_name: Horowhenua District
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id006
+  - value_id: nz-ta-058
+    label: Hurunui District
+    ordinal: 17
+    row_number: 22
+    expected_row_header_column: B
+    expected_row_header: Hurunui District
+    geography_id: nz-ta-058
+    geography_level: local_authority
+    geography_name: Hurunui District
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id006
+  - value_id: nz-ta-075
+    label: Invercargill City
+    ordinal: 18
+    row_number: 23
+    expected_row_header_column: B
+    expected_row_header: Invercargill City
+    geography_id: nz-ta-075
+    geography_level: local_authority
+    geography_name: Invercargill City
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id006
+  - value_id: nz-ta-054
+    label: Kaikōura District
+    ordinal: 19
+    row_number: 24
+    expected_row_header_column: B
+    expected_row_header: Kaikōura District
+    geography_id: nz-ta-054
+    geography_level: local_authority
+    geography_name: Kaikoura District
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id006
+  - value_id: nz-ta-003
+    label: Kaipara District
+    ordinal: 20
+    row_number: 25
+    expected_row_header_column: B
+    expected_row_header: Kaipara District
+    geography_id: nz-ta-003
+    geography_level: local_authority
+    geography_name: Kaipara District
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id006
+  - value_id: nz-ta-043
+    label: Kāpiti Coast District
+    ordinal: 21
+    row_number: 26
+    expected_row_header_column: B
+    expected_row_header: Kāpiti Coast District
+    geography_id: nz-ta-043
+    geography_level: local_authority
+    geography_name: Kapiti Coast District
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id006
+  - value_id: nz-ta-026
+    label: Kawerau District
+    ordinal: 22
+    row_number: 27
+    expected_row_header_column: B
+    expected_row_header: Kawerau District
+    geography_id: nz-ta-026
+    geography_level: local_authority
+    geography_name: Kawerau District
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id006
+  - value_id: nz-ta-046
+    label: Lower Hutt City
+    ordinal: 23
+    row_number: 28
+    expected_row_header_column: B
+    expected_row_header: Lower Hutt City
+    geography_id: nz-ta-046
+    geography_level: local_authority
+    geography_name: Lower Hutt City
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id006
+  - value_id: nz-ta-065
+    label: Mackenzie District
+    ordinal: 24
+    row_number: 29
+    expected_row_header_column: B
+    expected_row_header: Mackenzie District
+    geography_id: nz-ta-065
+    geography_level: local_authority
+    geography_name: Mackenzie District
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id006
+  - value_id: nz-ta-039
+    label: Manawatū District
+    ordinal: 25
+    row_number: 30
+    expected_row_header_column: B
+    expected_row_header: Manawatū District
+    geography_id: nz-ta-039
+    geography_level: local_authority
+    geography_name: Manawatu District
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id006
+  - value_id: nz-ta-053
+    label: Marlborough District
+    ordinal: 26
+    row_number: 31
+    expected_row_header_column: B
+    expected_row_header: Marlborough District
+    geography_id: nz-ta-053
+    geography_level: local_authority
+    geography_name: Marlborough District
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id006
+  - value_id: nz-ta-048
+    label: Masterton District
+    ordinal: 27
+    row_number: 32
+    expected_row_header_column: B
+    expected_row_header: Masterton District
+    geography_id: nz-ta-048
+    geography_level: local_authority
+    geography_name: Masterton District
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id006
+  - value_id: nz-ta-015
+    label: Matamata-Piako District
+    ordinal: 28
+    row_number: 33
+    expected_row_header_column: B
+    expected_row_header: Matamata-Piako District
+    geography_id: nz-ta-015
+    geography_level: local_authority
+    geography_name: Matamata-Piako District
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id006
+  - value_id: nz-ta-031
+    label: Napier City
+    ordinal: 29
+    row_number: 34
+    expected_row_header_column: B
+    expected_row_header: Napier City
+    geography_id: nz-ta-031
+    geography_level: local_authority
+    geography_name: Napier City
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id006
+  - value_id: nz-ta-052
+    label: Nelson City
+    ordinal: 30
+    row_number: 35
+    expected_row_header_column: B
+    expected_row_header: Nelson City
+    geography_id: nz-ta-052
+    geography_level: local_authority
+    geography_name: Nelson City
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id006
+  - value_id: nz-ta-033
+    label: New Plymouth District
+    ordinal: 31
+    row_number: 36
+    expected_row_header_column: B
+    expected_row_header: New Plymouth District
+    geography_id: nz-ta-033
+    geography_level: local_authority
+    geography_name: New Plymouth District
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id006
+  - value_id: nz-ta-027
+    label: Ōpōtiki District
+    ordinal: 32
+    row_number: 37
+    expected_row_header_column: B
+    expected_row_header: Ōpōtiki District
+    geography_id: nz-ta-027
+    geography_level: local_authority
+    geography_name: Ōpōtiki District
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id006
+  - value_id: nz-ta-018
+    label: Ōtorohanga District
+    ordinal: 33
+    row_number: 38
+    expected_row_header_column: B
+    expected_row_header: Ōtorohanga District
+    geography_id: nz-ta-018
+    geography_level: local_authority
+    geography_name: Ōtorohanga District
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id006
+  - value_id: nz-ta-040
+    label: Palmerston North City
+    ordinal: 34
+    row_number: 39
+    expected_row_header_column: B
+    expected_row_header: Palmerston North City
+    geography_id: nz-ta-040
+    geography_level: local_authority
+    geography_name: Palmerston North City
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id006
+  - value_id: nz-ta-044
+    label: Porirua City
+    ordinal: 35
+    row_number: 40
+    expected_row_header_column: B
+    expected_row_header: Porirua City
+    geography_id: nz-ta-044
+    geography_level: local_authority
+    geography_name: Porirua City
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id006
+  - value_id: nz-ta-070
+    label: Queenstown-Lakes District
+    ordinal: 36
+    row_number: 41
+    expected_row_header_column: B
+    expected_row_header: Queenstown-Lakes District
+    geography_id: nz-ta-070
+    geography_level: local_authority
+    geography_name: Queenstown-Lakes District
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id006
+  - value_id: nz-ta-038
+    label: Rangitikei District
+    ordinal: 37
+    row_number: 42
+    expected_row_header_column: B
+    expected_row_header: Rangitikei District
+    geography_id: nz-ta-038
+    geography_level: local_authority
+    geography_name: Rangitikei District
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id006
+  - value_id: nz-ta-024
+    label: Rotorua District
+    ordinal: 38
+    row_number: 43
+    expected_row_header_column: B
+    expected_row_header: Rotorua District
+    geography_id: nz-ta-024
+    geography_level: local_authority
+    geography_name: Rotorua District
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id006
+  - value_id: nz-ta-036
+    label: Ruapehu District
+    ordinal: 39
+    row_number: 44
+    expected_row_header_column: B
+    expected_row_header: Ruapehu District
+    geography_id: nz-ta-036
+    geography_level: local_authority
+    geography_name: Ruapehu District
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id006
+  - value_id: nz-ta-062
+    label: Selwyn District
+    ordinal: 40
+    row_number: 45
+    expected_row_header_column: B
+    expected_row_header: Selwyn District
+    geography_id: nz-ta-062
+    geography_level: local_authority
+    geography_name: Selwyn District
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id006
+  - value_id: nz-ta-035
+    label: South Taranaki District
+    ordinal: 41
+    row_number: 46
+    expected_row_header_column: B
+    expected_row_header: South Taranaki District
+    geography_id: nz-ta-035
+    geography_level: local_authority
+    geography_name: South Taranaki District
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id006
+  - value_id: nz-ta-019
+    label: South Waikato District
+    ordinal: 42
+    row_number: 47
+    expected_row_header_column: B
+    expected_row_header: South Waikato District
+    geography_id: nz-ta-019
+    geography_level: local_authority
+    geography_name: South Waikato District
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id006
+  - value_id: nz-ta-050
+    label: South Wairarapa District
+    ordinal: 43
+    row_number: 48
+    expected_row_header_column: B
+    expected_row_header: South Wairarapa District
+    geography_id: nz-ta-050
+    geography_level: local_authority
+    geography_name: South Wairarapa District
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id006
+  - value_id: nz-ta-073
+    label: Southland District
+    ordinal: 44
+    row_number: 49
+    expected_row_header_column: B
+    expected_row_header: Southland District
+    geography_id: nz-ta-073
+    geography_level: local_authority
+    geography_name: Southland District
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id006
+  - value_id: nz-ta-034
+    label: Stratford District
+    ordinal: 45
+    row_number: 50
+    expected_row_header_column: B
+    expected_row_header: Stratford District
+    geography_id: nz-ta-034
+    geography_level: local_authority
+    geography_name: Stratford District
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id006
+  - value_id: nz-ta-041
+    label: Tararua District
+    ordinal: 46
+    row_number: 51
+    expected_row_header_column: B
+    expected_row_header: Tararua District
+    geography_id: nz-ta-041
+    geography_level: local_authority
+    geography_name: Tararua District
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id006
+  - value_id: nz-ta-051
+    label: Tasman District
+    ordinal: 47
+    row_number: 52
+    expected_row_header_column: B
+    expected_row_header: Tasman District
+    geography_id: nz-ta-051
+    geography_level: local_authority
+    geography_name: Tasman District
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id006
+  - value_id: nz-ta-021
+    label: Taupō District
+    ordinal: 48
+    row_number: 53
+    expected_row_header_column: B
+    expected_row_header: Taupō District
+    geography_id: nz-ta-021
+    geography_level: local_authority
+    geography_name: Taupo District
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id006
+  - value_id: nz-ta-023
+    label: Tauranga City
+    ordinal: 49
+    row_number: 54
+    expected_row_header_column: B
+    expected_row_header: Tauranga City
+    geography_id: nz-ta-023
+    geography_level: local_authority
+    geography_name: Tauranga City
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id006
+  - value_id: nz-ta-011
+    label: Thames-Coromandel District
+    ordinal: 50
+    row_number: 55
+    expected_row_header_column: B
+    expected_row_header: Thames-Coromandel District
+    geography_id: nz-ta-011
+    geography_level: local_authority
+    geography_name: Thames-Coromandel District
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id006
+  - value_id: nz-ta-064
+    label: Timaru District
+    ordinal: 51
+    row_number: 56
+    expected_row_header_column: B
+    expected_row_header: Timaru District
+    geography_id: nz-ta-064
+    geography_level: local_authority
+    geography_name: Timaru District
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id006
+  - value_id: nz-ta-045
+    label: Upper Hutt City
+    ordinal: 52
+    row_number: 57
+    expected_row_header_column: B
+    expected_row_header: Upper Hutt City
+    geography_id: nz-ta-045
+    geography_level: local_authority
+    geography_name: Upper Hutt City
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id006
+  - value_id: nz-ta-013
+    label: Waikato District
+    ordinal: 53
+    row_number: 58
+    expected_row_header_column: B
+    expected_row_header: Waikato District
+    geography_id: nz-ta-013
+    geography_level: local_authority
+    geography_name: Waikato District
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id006
+  - value_id: nz-ta-059
+    label: Waimakariri District
+    ordinal: 54
+    row_number: 59
+    expected_row_header_column: B
+    expected_row_header: Waimakariri District
+    geography_id: nz-ta-059
+    geography_level: local_authority
+    geography_name: Waimakariri District
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id006
+  - value_id: nz-ta-066
+    label: Waimate District
+    ordinal: 55
+    row_number: 60
+    expected_row_header_column: B
+    expected_row_header: Waimate District
+    geography_id: nz-ta-066
+    geography_level: local_authority
+    geography_name: Waimate District
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id006
+  - value_id: nz-ta-017
+    label: Waipā District
+    ordinal: 56
+    row_number: 61
+    expected_row_header_column: B
+    expected_row_header: Waipā District
+    geography_id: nz-ta-017
+    geography_level: local_authority
+    geography_name: Waipa District
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id006
+  - value_id: nz-ta-029
+    label: Wairoa District
+    ordinal: 57
+    row_number: 62
+    expected_row_header_column: B
+    expected_row_header: Wairoa District
+    geography_id: nz-ta-029
+    geography_level: local_authority
+    geography_name: Wairoa District
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id006
+  - value_id: nz-ta-068
+    label: Waitaki District
+    ordinal: 58
+    row_number: 63
+    expected_row_header_column: B
+    expected_row_header: Waitaki District
+    geography_id: nz-ta-068
+    geography_level: local_authority
+    geography_name: Waitaki District
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id006
+  - value_id: nz-ta-020
+    label: Waitomo District
+    ordinal: 59
+    row_number: 64
+    expected_row_header_column: B
+    expected_row_header: Waitomo District
+    geography_id: nz-ta-020
+    geography_level: local_authority
+    geography_name: Waitomo District
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id006
+  - value_id: nz-ta-047
+    label: Wellington City
+    ordinal: 60
+    row_number: 65
+    expected_row_header_column: B
+    expected_row_header: Wellington City
+    geography_id: nz-ta-047
+    geography_level: local_authority
+    geography_name: Wellington City
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id006
+  - value_id: nz-ta-022
+    label: Western Bay Of Plenty District
+    ordinal: 61
+    row_number: 66
+    expected_row_header_column: B
+    expected_row_header: Western Bay Of Plenty District
+    geography_id: nz-ta-022
+    geography_level: local_authority
+    geography_name: Western Bay of Plenty District
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id006
+  - value_id: nz-ta-057
+    label: Westland District
+    ordinal: 62
+    row_number: 67
+    expected_row_header_column: B
+    expected_row_header: Westland District
+    geography_id: nz-ta-057
+    geography_level: local_authority
+    geography_name: Westland District
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id006
+  - value_id: nz-ta-025
+    label: Whakatāne District
+    ordinal: 63
+    row_number: 68
+    expected_row_header_column: B
+    expected_row_header: Whakatāne District
+    geography_id: nz-ta-025
+    geography_level: local_authority
+    geography_name: Whakatane District
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id006
+  - value_id: nz-ta-037
+    label: Whanganui District
+    ordinal: 64
+    row_number: 69
+    expected_row_header_column: B
+    expected_row_header: Whanganui District
+    geography_id: nz-ta-037
+    geography_level: local_authority
+    geography_name: Whanganui District
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id006
+  - value_id: nz-ta-002
+    label: Whangārei District
+    ordinal: 65
+    row_number: 70
+    expected_row_header_column: B
+    expected_row_header: Whangārei District
+    geography_id: nz-ta-002
+    geography_level: local_authority
+    geography_name: Whangarei District
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id006
+  - value_id: other_unknown
+    label: Other/Unknown
+    ordinal: 66
+    row_number: 71
+    expected_row_header_column: B
+    expected_row_header: Other/Unknown
+    geography_id: nz-msd-ta-other-unknown
+    geography_level: statistical_scope
+    geography_name: Other/Unknown
+    geography_vintage: msd_ta_other_unknown
+    table_record_kind: total
+    guard_cells: *id006
+  measures:
+  - measure_id: nzs_recipients
+    label: New Zealand Superannuation recipients
+    ordinal: 0
+    column: G
+    source_column_id: nzs_jun_26
+    expected_column_header_row: 4
+    expected_column_header: Jun-26
+    concept: msd_nzs_vp.recipient_count
+    source_concept: msd_nzs_vp.recipient_count
+    concept_relation: source_label
+    concept_authority: msd
+    concept_evidence_url: https://www.msd.govt.nz/documents/about-msd-and-our-work/publications-resources/statistics/benefit/2026/quarterly-benefit-fact-sheets-nzs-and-vp-tables-june-2026.xlsx
+    concept_evidence_notes: 'TA Breakdown - over time, New Zealand Superannuation Jun-26 column: published June
+      2026 recipient counts by Territorial Authority. All information in this data file has been randomly rounded
+      to base 3, data found here is rounded independently from other products produced by MSD. Per workbook ''Contents
+      and notes''!C24-C26, Chatham Islands are not reported separately due to low numbers and are included in ''Other/Unknown'',
+      along with Area Outside Territorial Authorities and Unknown Territorial Authority (''Contents and notes''!C16
+      separately notes that people living overseas may also receive NZS or VP, without stating their TA assignment).
+      The 66 named TA rows and ''Other/Unknown'' are emitted unchanged; the sheet''s national Total row is omitted
+      because Summary - latest qtr already emits the national recipient total.'
+    unit: count
+    aggregation: sum
+    value_scale: 1
+    expected_cell_type: number
+    filters:
+      msd_nzs_vp.benefit_type: nzs
+    constraints:
+    - variable: msd_nzs_vp.benefit_type
+      operator: ==
+      value: nzs
+      label: New Zealand Superannuation
+- record_set_id: msd_nzs_vp.june2026.vp_territorial_authority
+  provenance_class: administrative
+  record_set_spec_id: msd_nzs_vp.vp_territorial_authority.v1
+  source_record_id_prefix: msd_nzs_vp.june2026.vp_territorial_authority
+  sheet_name: TA Breakdown - over time
+  period_type: month
+  period: 2026-06
+  period_coverage: *id001
+  geography_id: nz-ta-063
+  geography_level: local_authority
+  geography_name: Ashburton District
+  geography_vintage: ta_2025
+  entity: person
+  entity_role: pension_recipient
+  domain: pension_recipients
+  groupby_dimension: msd_nzs_vp.territorial_authority
+  rows:
+  - value_id: nz-ta-063
+    label: Ashburton District
+    ordinal: 0
+    row_number: 78
+    expected_row_header_column: B
+    expected_row_header: Ashburton District
+    geography_id: nz-ta-063
+    geography_level: local_authority
+    geography_name: Ashburton District
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: &id007
+    - column: B
+      row: 75
+      expected_value: Veteran's Pension recipients by Territorial Authority - last five quarters
+      label: VP TA table title
+    - column: B
+      row: 77
+      expected_value: Territorial Authority
+      label: VP TA row header label
+    - column: G
+      row: 77
+      expected_value: Jun-26
+      label: VP TA latest quarter label
+  - value_id: nz-ta-076
+    label: Auckland Super City
+    ordinal: 1
+    row_number: 79
+    expected_row_header_column: B
+    expected_row_header: Auckland Super City
+    geography_id: nz-ta-076
+    geography_level: local_authority
+    geography_name: Auckland
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id007
+  - value_id: nz-ta-055
+    label: Buller District
+    ordinal: 2
+    row_number: 80
+    expected_row_header_column: B
+    expected_row_header: Buller District
+    geography_id: nz-ta-055
+    geography_level: local_authority
+    geography_name: Buller District
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id007
+  - value_id: nz-ta-049
+    label: Carterton District
+    ordinal: 3
+    row_number: 81
+    expected_row_header_column: B
+    expected_row_header: Carterton District
+    geography_id: nz-ta-049
+    geography_level: local_authority
+    geography_name: Carterton District
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id007
+  - value_id: nz-ta-032
+    label: Central Hawke's Bay District
+    ordinal: 4
+    row_number: 82
+    expected_row_header_column: B
+    expected_row_header: Central Hawke's Bay District
+    geography_id: nz-ta-032
+    geography_level: local_authority
+    geography_name: Central Hawke's Bay District
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id007
+  - value_id: nz-ta-069
+    label: Central Otago District
+    ordinal: 5
+    row_number: 83
+    expected_row_header_column: B
+    expected_row_header: Central Otago District
+    geography_id: nz-ta-069
+    geography_level: local_authority
+    geography_name: Central Otago District
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id007
+  - value_id: nz-ta-060
+    label: Christchurch City
+    ordinal: 6
+    row_number: 84
+    expected_row_header_column: B
+    expected_row_header: Christchurch City
+    geography_id: nz-ta-060
+    geography_level: local_authority
+    geography_name: Christchurch City
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id007
+  - value_id: nz-ta-072
+    label: Clutha District
+    ordinal: 7
+    row_number: 85
+    expected_row_header_column: B
+    expected_row_header: Clutha District
+    geography_id: nz-ta-072
+    geography_level: local_authority
+    geography_name: Clutha District
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id007
+  - value_id: nz-ta-071
+    label: Dunedin City
+    ordinal: 8
+    row_number: 86
+    expected_row_header_column: B
+    expected_row_header: Dunedin City
+    geography_id: nz-ta-071
+    geography_level: local_authority
+    geography_name: Dunedin City
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id007
+  - value_id: nz-ta-001
+    label: Far North District
+    ordinal: 9
+    row_number: 87
+    expected_row_header_column: B
+    expected_row_header: Far North District
+    geography_id: nz-ta-001
+    geography_level: local_authority
+    geography_name: Far North District
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id007
+  - value_id: nz-ta-028
+    label: Gisborne District
+    ordinal: 10
+    row_number: 88
+    expected_row_header_column: B
+    expected_row_header: Gisborne District
+    geography_id: nz-ta-028
+    geography_level: local_authority
+    geography_name: Gisborne District
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id007
+  - value_id: nz-ta-074
+    label: Gore District
+    ordinal: 11
+    row_number: 89
+    expected_row_header_column: B
+    expected_row_header: Gore District
+    geography_id: nz-ta-074
+    geography_level: local_authority
+    geography_name: Gore District
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id007
+  - value_id: nz-ta-056
+    label: Grey District
+    ordinal: 12
+    row_number: 90
+    expected_row_header_column: B
+    expected_row_header: Grey District
+    geography_id: nz-ta-056
+    geography_level: local_authority
+    geography_name: Grey District
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id007
+  - value_id: nz-ta-016
+    label: Hamilton City
+    ordinal: 13
+    row_number: 91
+    expected_row_header_column: B
+    expected_row_header: Hamilton City
+    geography_id: nz-ta-016
+    geography_level: local_authority
+    geography_name: Hamilton City
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id007
+  - value_id: nz-ta-030
+    label: Hastings District
+    ordinal: 14
+    row_number: 92
+    expected_row_header_column: B
+    expected_row_header: Hastings District
+    geography_id: nz-ta-030
+    geography_level: local_authority
+    geography_name: Hastings District
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id007
+  - value_id: nz-ta-012
+    label: Hauraki District
+    ordinal: 15
+    row_number: 93
+    expected_row_header_column: B
+    expected_row_header: Hauraki District
+    geography_id: nz-ta-012
+    geography_level: local_authority
+    geography_name: Hauraki District
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id007
+  - value_id: nz-ta-042
+    label: Horowhenua District
+    ordinal: 16
+    row_number: 94
+    expected_row_header_column: B
+    expected_row_header: Horowhenua District
+    geography_id: nz-ta-042
+    geography_level: local_authority
+    geography_name: Horowhenua District
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id007
+  - value_id: nz-ta-058
+    label: Hurunui District
+    ordinal: 17
+    row_number: 95
+    expected_row_header_column: B
+    expected_row_header: Hurunui District
+    geography_id: nz-ta-058
+    geography_level: local_authority
+    geography_name: Hurunui District
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id007
+  - value_id: nz-ta-075
+    label: Invercargill City
+    ordinal: 18
+    row_number: 96
+    expected_row_header_column: B
+    expected_row_header: Invercargill City
+    geography_id: nz-ta-075
+    geography_level: local_authority
+    geography_name: Invercargill City
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id007
+  - value_id: nz-ta-054
+    label: Kaikōura District
+    ordinal: 19
+    row_number: 97
+    expected_row_header_column: B
+    expected_row_header: Kaikōura District
+    geography_id: nz-ta-054
+    geography_level: local_authority
+    geography_name: Kaikoura District
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id007
+  - value_id: nz-ta-003
+    label: Kaipara District
+    ordinal: 20
+    row_number: 98
+    expected_row_header_column: B
+    expected_row_header: Kaipara District
+    geography_id: nz-ta-003
+    geography_level: local_authority
+    geography_name: Kaipara District
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id007
+  - value_id: nz-ta-043
+    label: Kāpiti Coast District
+    ordinal: 21
+    row_number: 99
+    expected_row_header_column: B
+    expected_row_header: Kāpiti Coast District
+    geography_id: nz-ta-043
+    geography_level: local_authority
+    geography_name: Kapiti Coast District
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id007
+  - value_id: nz-ta-026
+    label: Kawerau District
+    ordinal: 22
+    row_number: 100
+    expected_row_header_column: B
+    expected_row_header: Kawerau District
+    geography_id: nz-ta-026
+    geography_level: local_authority
+    geography_name: Kawerau District
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id007
+  - value_id: nz-ta-046
+    label: Lower Hutt City
+    ordinal: 23
+    row_number: 101
+    expected_row_header_column: B
+    expected_row_header: Lower Hutt City
+    geography_id: nz-ta-046
+    geography_level: local_authority
+    geography_name: Lower Hutt City
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id007
+  - value_id: nz-ta-065
+    label: Mackenzie District
+    ordinal: 24
+    row_number: 102
+    expected_row_header_column: B
+    expected_row_header: Mackenzie District
+    geography_id: nz-ta-065
+    geography_level: local_authority
+    geography_name: Mackenzie District
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id007
+  - value_id: nz-ta-039
+    label: Manawatū District
+    ordinal: 25
+    row_number: 103
+    expected_row_header_column: B
+    expected_row_header: Manawatū District
+    geography_id: nz-ta-039
+    geography_level: local_authority
+    geography_name: Manawatu District
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id007
+  - value_id: nz-ta-053
+    label: Marlborough District
+    ordinal: 26
+    row_number: 104
+    expected_row_header_column: B
+    expected_row_header: Marlborough District
+    geography_id: nz-ta-053
+    geography_level: local_authority
+    geography_name: Marlborough District
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id007
+  - value_id: nz-ta-048
+    label: Masterton District
+    ordinal: 27
+    row_number: 105
+    expected_row_header_column: B
+    expected_row_header: Masterton District
+    geography_id: nz-ta-048
+    geography_level: local_authority
+    geography_name: Masterton District
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id007
+  - value_id: nz-ta-015
+    label: Matamata-Piako District
+    ordinal: 28
+    row_number: 106
+    expected_row_header_column: B
+    expected_row_header: Matamata-Piako District
+    geography_id: nz-ta-015
+    geography_level: local_authority
+    geography_name: Matamata-Piako District
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id007
+  - value_id: nz-ta-031
+    label: Napier City
+    ordinal: 29
+    row_number: 107
+    expected_row_header_column: B
+    expected_row_header: Napier City
+    geography_id: nz-ta-031
+    geography_level: local_authority
+    geography_name: Napier City
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id007
+  - value_id: nz-ta-052
+    label: Nelson City
+    ordinal: 30
+    row_number: 108
+    expected_row_header_column: B
+    expected_row_header: Nelson City
+    geography_id: nz-ta-052
+    geography_level: local_authority
+    geography_name: Nelson City
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id007
+  - value_id: nz-ta-033
+    label: New Plymouth District
+    ordinal: 31
+    row_number: 109
+    expected_row_header_column: B
+    expected_row_header: New Plymouth District
+    geography_id: nz-ta-033
+    geography_level: local_authority
+    geography_name: New Plymouth District
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id007
+  - value_id: nz-ta-027
+    label: Ōpōtiki District
+    ordinal: 32
+    row_number: 110
+    expected_row_header_column: B
+    expected_row_header: Ōpōtiki District
+    geography_id: nz-ta-027
+    geography_level: local_authority
+    geography_name: Ōpōtiki District
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id007
+  - value_id: nz-ta-018
+    label: Ōtorohanga District
+    ordinal: 33
+    row_number: 111
+    expected_row_header_column: B
+    expected_row_header: Ōtorohanga District
+    geography_id: nz-ta-018
+    geography_level: local_authority
+    geography_name: Ōtorohanga District
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id007
+  - value_id: nz-ta-040
+    label: Palmerston North City
+    ordinal: 34
+    row_number: 112
+    expected_row_header_column: B
+    expected_row_header: Palmerston North City
+    geography_id: nz-ta-040
+    geography_level: local_authority
+    geography_name: Palmerston North City
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id007
+  - value_id: nz-ta-044
+    label: Porirua City
+    ordinal: 35
+    row_number: 113
+    expected_row_header_column: B
+    expected_row_header: Porirua City
+    geography_id: nz-ta-044
+    geography_level: local_authority
+    geography_name: Porirua City
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id007
+  - value_id: nz-ta-070
+    label: Queenstown-Lakes District
+    ordinal: 36
+    row_number: 114
+    expected_row_header_column: B
+    expected_row_header: Queenstown-Lakes District
+    geography_id: nz-ta-070
+    geography_level: local_authority
+    geography_name: Queenstown-Lakes District
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id007
+  - value_id: nz-ta-038
+    label: Rangitikei District
+    ordinal: 37
+    row_number: 115
+    expected_row_header_column: B
+    expected_row_header: Rangitikei District
+    geography_id: nz-ta-038
+    geography_level: local_authority
+    geography_name: Rangitikei District
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id007
+  - value_id: nz-ta-024
+    label: Rotorua District
+    ordinal: 38
+    row_number: 116
+    expected_row_header_column: B
+    expected_row_header: Rotorua District
+    geography_id: nz-ta-024
+    geography_level: local_authority
+    geography_name: Rotorua District
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id007
+  - value_id: nz-ta-036
+    label: Ruapehu District
+    ordinal: 39
+    row_number: 117
+    expected_row_header_column: B
+    expected_row_header: Ruapehu District
+    geography_id: nz-ta-036
+    geography_level: local_authority
+    geography_name: Ruapehu District
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id007
+  - value_id: nz-ta-062
+    label: Selwyn District
+    ordinal: 40
+    row_number: 118
+    expected_row_header_column: B
+    expected_row_header: Selwyn District
+    geography_id: nz-ta-062
+    geography_level: local_authority
+    geography_name: Selwyn District
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id007
+  - value_id: nz-ta-035
+    label: South Taranaki District
+    ordinal: 41
+    row_number: 119
+    expected_row_header_column: B
+    expected_row_header: South Taranaki District
+    geography_id: nz-ta-035
+    geography_level: local_authority
+    geography_name: South Taranaki District
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id007
+  - value_id: nz-ta-019
+    label: South Waikato District
+    ordinal: 42
+    row_number: 120
+    expected_row_header_column: B
+    expected_row_header: South Waikato District
+    geography_id: nz-ta-019
+    geography_level: local_authority
+    geography_name: South Waikato District
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id007
+  - value_id: nz-ta-050
+    label: South Wairarapa District
+    ordinal: 43
+    row_number: 121
+    expected_row_header_column: B
+    expected_row_header: South Wairarapa District
+    geography_id: nz-ta-050
+    geography_level: local_authority
+    geography_name: South Wairarapa District
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id007
+  - value_id: nz-ta-073
+    label: Southland District
+    ordinal: 44
+    row_number: 122
+    expected_row_header_column: B
+    expected_row_header: Southland District
+    geography_id: nz-ta-073
+    geography_level: local_authority
+    geography_name: Southland District
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id007
+  - value_id: nz-ta-034
+    label: Stratford District
+    ordinal: 45
+    row_number: 123
+    expected_row_header_column: B
+    expected_row_header: Stratford District
+    geography_id: nz-ta-034
+    geography_level: local_authority
+    geography_name: Stratford District
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id007
+  - value_id: nz-ta-041
+    label: Tararua District
+    ordinal: 46
+    row_number: 124
+    expected_row_header_column: B
+    expected_row_header: Tararua District
+    geography_id: nz-ta-041
+    geography_level: local_authority
+    geography_name: Tararua District
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id007
+  - value_id: nz-ta-051
+    label: Tasman District
+    ordinal: 47
+    row_number: 125
+    expected_row_header_column: B
+    expected_row_header: Tasman District
+    geography_id: nz-ta-051
+    geography_level: local_authority
+    geography_name: Tasman District
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id007
+  - value_id: nz-ta-021
+    label: Taupō District
+    ordinal: 48
+    row_number: 126
+    expected_row_header_column: B
+    expected_row_header: Taupō District
+    geography_id: nz-ta-021
+    geography_level: local_authority
+    geography_name: Taupo District
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id007
+  - value_id: nz-ta-023
+    label: Tauranga City
+    ordinal: 49
+    row_number: 127
+    expected_row_header_column: B
+    expected_row_header: Tauranga City
+    geography_id: nz-ta-023
+    geography_level: local_authority
+    geography_name: Tauranga City
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id007
+  - value_id: nz-ta-011
+    label: Thames-Coromandel District
+    ordinal: 50
+    row_number: 128
+    expected_row_header_column: B
+    expected_row_header: Thames-Coromandel District
+    geography_id: nz-ta-011
+    geography_level: local_authority
+    geography_name: Thames-Coromandel District
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id007
+  - value_id: nz-ta-064
+    label: Timaru District
+    ordinal: 51
+    row_number: 129
+    expected_row_header_column: B
+    expected_row_header: Timaru District
+    geography_id: nz-ta-064
+    geography_level: local_authority
+    geography_name: Timaru District
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id007
+  - value_id: nz-ta-045
+    label: Upper Hutt City
+    ordinal: 52
+    row_number: 130
+    expected_row_header_column: B
+    expected_row_header: Upper Hutt City
+    geography_id: nz-ta-045
+    geography_level: local_authority
+    geography_name: Upper Hutt City
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id007
+  - value_id: nz-ta-013
+    label: Waikato District
+    ordinal: 53
+    row_number: 131
+    expected_row_header_column: B
+    expected_row_header: Waikato District
+    geography_id: nz-ta-013
+    geography_level: local_authority
+    geography_name: Waikato District
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id007
+  - value_id: nz-ta-059
+    label: Waimakariri District
+    ordinal: 54
+    row_number: 132
+    expected_row_header_column: B
+    expected_row_header: Waimakariri District
+    geography_id: nz-ta-059
+    geography_level: local_authority
+    geography_name: Waimakariri District
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id007
+  - value_id: nz-ta-066
+    label: Waimate District
+    ordinal: 55
+    row_number: 133
+    expected_row_header_column: B
+    expected_row_header: Waimate District
+    geography_id: nz-ta-066
+    geography_level: local_authority
+    geography_name: Waimate District
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id007
+  - value_id: nz-ta-017
+    label: Waipā District
+    ordinal: 56
+    row_number: 134
+    expected_row_header_column: B
+    expected_row_header: Waipā District
+    geography_id: nz-ta-017
+    geography_level: local_authority
+    geography_name: Waipa District
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id007
+  - value_id: nz-ta-029
+    label: Wairoa District
+    ordinal: 57
+    row_number: 135
+    expected_row_header_column: B
+    expected_row_header: Wairoa District
+    geography_id: nz-ta-029
+    geography_level: local_authority
+    geography_name: Wairoa District
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id007
+  - value_id: nz-ta-068
+    label: Waitaki District
+    ordinal: 58
+    row_number: 136
+    expected_row_header_column: B
+    expected_row_header: Waitaki District
+    geography_id: nz-ta-068
+    geography_level: local_authority
+    geography_name: Waitaki District
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id007
+  - value_id: nz-ta-020
+    label: Waitomo District
+    ordinal: 59
+    row_number: 137
+    expected_row_header_column: B
+    expected_row_header: Waitomo District
+    geography_id: nz-ta-020
+    geography_level: local_authority
+    geography_name: Waitomo District
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id007
+  - value_id: nz-ta-047
+    label: Wellington City
+    ordinal: 60
+    row_number: 138
+    expected_row_header_column: B
+    expected_row_header: Wellington City
+    geography_id: nz-ta-047
+    geography_level: local_authority
+    geography_name: Wellington City
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id007
+  - value_id: nz-ta-022
+    label: Western Bay Of Plenty District
+    ordinal: 61
+    row_number: 139
+    expected_row_header_column: B
+    expected_row_header: Western Bay Of Plenty District
+    geography_id: nz-ta-022
+    geography_level: local_authority
+    geography_name: Western Bay of Plenty District
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id007
+  - value_id: nz-ta-057
+    label: Westland District
+    ordinal: 62
+    row_number: 140
+    expected_row_header_column: B
+    expected_row_header: Westland District
+    geography_id: nz-ta-057
+    geography_level: local_authority
+    geography_name: Westland District
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id007
+  - value_id: nz-ta-025
+    label: Whakatāne District
+    ordinal: 63
+    row_number: 141
+    expected_row_header_column: B
+    expected_row_header: Whakatāne District
+    geography_id: nz-ta-025
+    geography_level: local_authority
+    geography_name: Whakatane District
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id007
+  - value_id: nz-ta-037
+    label: Whanganui District
+    ordinal: 64
+    row_number: 142
+    expected_row_header_column: B
+    expected_row_header: Whanganui District
+    geography_id: nz-ta-037
+    geography_level: local_authority
+    geography_name: Whanganui District
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id007
+  - value_id: nz-ta-002
+    label: Whangārei District
+    ordinal: 65
+    row_number: 143
+    expected_row_header_column: B
+    expected_row_header: Whangārei District
+    geography_id: nz-ta-002
+    geography_level: local_authority
+    geography_name: Whangarei District
+    geography_vintage: ta_2025
+    table_record_kind: total
+    guard_cells: *id007
+  - value_id: other_unknown
+    label: Other/Unknown
+    ordinal: 66
+    row_number: 144
+    expected_row_header_column: B
+    expected_row_header: Other/Unknown
+    geography_id: nz-msd-ta-other-unknown
+    geography_level: statistical_scope
+    geography_name: Other/Unknown
+    geography_vintage: msd_ta_other_unknown
+    table_record_kind: total
+    guard_cells: *id007
+  measures:
+  - measure_id: vp_recipients
+    label: Veteran's Pension recipients
+    ordinal: 0
+    column: G
+    source_column_id: vp_jun_26
+    expected_column_header_row: 77
+    expected_column_header: Jun-26
+    concept: msd_nzs_vp.recipient_count
+    source_concept: msd_nzs_vp.recipient_count
+    concept_relation: source_label
+    concept_authority: msd
+    concept_evidence_url: https://www.msd.govt.nz/documents/about-msd-and-our-work/publications-resources/statistics/benefit/2026/quarterly-benefit-fact-sheets-nzs-and-vp-tables-june-2026.xlsx
+    concept_evidence_notes: 'TA Breakdown - over time, Veteran''s Pension Jun-26 column: published June 2026 recipient
+      counts by Territorial Authority. All information in this data file has been randomly rounded to base 3, data
+      found here is rounded independently from other products produced by MSD. Per workbook ''Contents and notes''!C24-C26,
+      Chatham Islands are not reported separately due to low numbers and are included in ''Other/Unknown'', along
+      with Area Outside Territorial Authorities and Unknown Territorial Authority (''Contents and notes''!C16 separately
+      notes that people living overseas may also receive NZS or VP, without stating their TA assignment). The 66 named
+      TA rows and ''Other/Unknown'' are emitted unchanged; the sheet''s national Total row is omitted because Summary
+      - latest qtr already emits the national recipient total.'
     unit: count
     aggregation: sum
     value_scale: 1
