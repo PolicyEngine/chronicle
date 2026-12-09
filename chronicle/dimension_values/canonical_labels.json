@@ -3683,6 +3683,23 @@
       "Pre-2016 State Pension": "Pre-2016 State Pension",
       "all": "Total"
     },
+    "census.sehsd_hipm.methodology_note": {
+      "revised_cps_asec_processing": "Revised CPS ASEC processing system",
+      "revised_spm_methodology": "Revised SPM methodology"
+    },
+    "census.sehsd_hipm.poverty_measure": {
+      "hipm": "Health Inclusive Poverty Measure",
+      "official_plus": "Official+",
+      "spm": "Supplemental Poverty Measure"
+    },
+    "census.sehsd_hipm.table_column": {
+      "hipm_margin_of_error": "HIPM poverty rate margin of error",
+      "hipm_rate": "HIPM poverty rate",
+      "official_plus_margin_of_error": "Official+ poverty rate margin of error",
+      "official_plus_rate": "Official+ poverty rate",
+      "spm_margin_of_error": "SPM poverty rate margin of error",
+      "spm_rate": "SPM poverty rate"
+    },
     "census_acs.congressional_district": {
       "0101": "Congressional District 1 (119th Congress), Alabama",
       "0102": "Congressional District 2 (119th Congress), Alabama",
@@ -13584,6 +13601,32 @@
       "section_202_prac": "202/PRAC",
       "section_236_bmir": "S236/BMIR",
       "section_811_prac": "811/PRAC"
+    },
+    "us_poverty_thresholds.family_size": {
+      "eight_people": "Eight people",
+      "five_people": "Five people",
+      "four_people": "Four people",
+      "nine_people_or_more": "Nine people or more",
+      "one_person": "One person (unrelated individual)",
+      "seven_people": "Seven people",
+      "six_people": "Six people",
+      "three_people": "Three people",
+      "two_people": "Two people"
+    },
+    "us_poverty_thresholds.householder_age": {
+      "65_and_over": "65 years and over",
+      "under_65": "Under 65 years"
+    },
+    "us_poverty_thresholds.related_children_under_18": {
+      "eight_or_more": "Eight or more",
+      "five": "Five",
+      "four": "Four",
+      "none": "None",
+      "one": "One",
+      "seven": "Seven",
+      "six": "Six",
+      "three": "Three",
+      "two": "Two"
     },
     "usda_fns.national_scope": {
       "united_states": "United States"
