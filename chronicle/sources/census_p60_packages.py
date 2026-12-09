@@ -5,7 +5,7 @@ from __future__ import annotations
 import re
 from collections import defaultdict
 from collections.abc import Iterable
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from functools import partial
 from pathlib import Path
 from typing import Any
@@ -55,6 +55,11 @@ VINTAGE_2025_NOTE = (
 REFUNDABLE_CREDITS = (
     "Refundable tax credits include the Earned Income Tax Credit (EITC) and the "
     "refundable portion of the Child Tax Credit."
+)
+REFUNDABLE_CHILD_TAX_CREDIT_LABEL_NOTE = (
+    'P60-290 Table 6 prints "Child Tax Credit (refundable portion)" and P60-287 '
+    'Table B-7 prints "Refundable Child Tax Credit". Both use the element ID '
+    "refundable_child_tax_credit."
 )
 PROGRAM_ACRONYMS = (
     "SNAP is the Supplemental Nutrition Assistance Program; SSI is Supplemental "
@@ -192,23 +197,29 @@ class Measure:
     scale: int = 1
 
     def payload(self, ordinal: int) -> dict[str, Any]:
-        measure_id = self.concept.rsplit(".", 1)[1]
+        concept = self.concept
         label = self.label
+        evidence = {}
         if self.statistic == "margin_of_error":
-            measure_id += "_margin_of_error"
+            concept += "_margin_of_error"
             label += " (margin of error)"
+            evidence["concept_evidence_notes"] = (
+                "Census publishes this margin of error at the 90 percent "
+                "confidence level. Margins of error must not be added across rows."
+            )
         return {
-            "measure_id": measure_id,
+            "measure_id": concept.rsplit(".", 1)[1],
             "label": label,
             "ordinal": ordinal,
             "column": self.column,
             "source_column_id": self.column,
             "expected_column_header_row": self.header_row,
             "expected_column_header": self.header,
-            "concept": self.concept,
-            "source_concept": self.concept,
+            "concept": concept,
+            "source_concept": concept,
             "concept_relation": "source_label",
             "concept_authority": "census",
+            **evidence,
             "unit": self.unit,
             "aggregation": "share" if self.unit == "percent" else "sum",
             "value_scale": self.scale,
@@ -616,6 +627,7 @@ def _spm_elements(
     rate_effects = year == 2022
     credit_note = 3 if year == 2024 else 2
     rows = _element_rows(year, credit_note)
+    baseline, *effects = rows
     end = rows[-1].number
     next_header = end + 1
     prior_year_label = "20244" if year == 2025 else str(year - 1)
@@ -670,20 +682,30 @@ def _spm_elements(
 
     if rate_effects:
         concept = "census_cps_spm.element_effect_rate"
-        label = "SPM poverty rate or element effect"
+        label = "Effect on SPM poverty rate"
+        baseline_concept = "census_cps_spm.poverty_rate"
+        baseline_label = "Percent below poverty"
         heading, unit, scale = "Estimate", "percent", 1
-        notes = (
-            "Baseline rates are percentages and element effects are percentage points."
-        )
+        notes = "Element effects are percentage points."
+        baseline_notes = "Baseline SPM poverty rates are percentages."
     else:
         concept = "census_cps_spm.element_effect"
-        label = "SPM poverty count or element effect"
+        label = "Effect on number of people in SPM poverty"
+        baseline_concept = "census_cps_spm.people_below_poverty"
+        baseline_label = "People below poverty"
         heading, unit, scale = "Number", "count", 1000
-        notes = "Baseline and element effects are published in thousands of people."
+        notes = "Element effects are published in thousands of people."
+        baseline_notes = (
+            "Baseline SPM poverty counts are published in thousands of people."
+        )
     notes += (
-        " Element effects retain the publisher's signs. Margins of error use 90% "
-        "confidence. The Z marker means rounds to zero and supplies no fact."
+        " Element effects retain the publisher's signs. The Z marker means "
+        "rounds to zero and supplies no fact."
     )
+    shared_notes = " Margins of error use 90% confidence."
+    if year == 2025:
+        table_note = str(sheet["A59"].value).strip()
+        shared_notes += f" {REFUNDABLE_CHILD_TAX_CREDIT_LABEL_NOTE} {table_note}"
 
     record_sets = []
     for age, column, header in zip(
@@ -691,27 +713,44 @@ def _spm_elements(
     ):
         estimate = get_column_letter(column)
         moe = get_column_letter(column + 1)
+        measures = (
+            Measure(estimate, 5, heading, concept, label, unit, scale=scale),
+            Measure(
+                moe,
+                5,
+                "Margin of error1 (±)",
+                concept,
+                label,
+                unit,
+                statistic="margin_of_error",
+                scale=scale,
+            ),
+        )
+        age_guards = {**expected, f"{estimate}4": header}
         record_sets.extend(
             _record_sets(
                 table,
                 sheet,
                 suffix=age,
-                rows=rows,
-                measures=(
-                    Measure(estimate, 5, heading, concept, label, unit, scale=scale),
-                    Measure(
-                        moe,
-                        5,
-                        "Margin of error1 (±)",
-                        concept,
-                        label,
-                        unit,
-                        statistic="margin_of_error",
-                        scale=scale,
-                    ),
+                rows=effects,
+                measures=measures,
+                expected=age_guards,
+                notes=notes + shared_notes,
+                age_band=age,
+            )
+        )
+        record_sets.extend(
+            _record_sets(
+                table,
+                sheet,
+                suffix=f"{age}.baseline",
+                rows=(baseline,),
+                measures=tuple(
+                    replace(measure, concept=baseline_concept, label=baseline_label)
+                    for measure in measures
                 ),
-                expected={**expected, f"{estimate}4": header},
-                notes=notes,
+                expected=age_guards,
+                notes=baseline_notes + shared_notes,
                 age_band=age,
             )
         )
@@ -743,7 +782,7 @@ def build_census_p60_package(root: Path, *, table: Table) -> dict[str, Any]:
         workbook.close()
 
     title = table.title().replace("\n", " ")
-    return {
+    package = {
         "schema_version": schema_id("source_package"),
         "package_id": table.alias,
         "label": f"Census P60-{table.report} {title}",
@@ -770,6 +809,9 @@ def build_census_p60_package(root: Path, *, table: Table) -> dict[str, Any]:
         },
         "record_sets": record_sets,
     }
+    if table.table == "6":
+        package["notes"] = REFUNDABLE_CHILD_TAX_CREDIT_LABEL_NOTE
+    return package
 
 
 CENSUS_P60_BUILDERS = {

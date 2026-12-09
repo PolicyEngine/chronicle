@@ -68,9 +68,1487 @@ record_sets:
     start_date: '2025-01-01'
     end_date: '2025-12-31'
     source_period_label: '2025'
-    notes: CPS ASEC income year. The population is as of March of the following year (2026). Baseline
-      and element effects are published in thousands of people. Element effects retain the publisher's
-      signs. Margins of error use 90% confidence. The Z marker means rounds to zero and supplies no fact.
+    notes: 'CPS ASEC income year. The population is as of March of the following year (2026). Element
+      effects are published in thousands of people. Element effects retain the publisher''s signs. The
+      Z marker means rounds to zero and supplies no fact. Margins of error use 90% confidence. P60-290
+      Table 6 prints "Child Tax Credit (refundable portion)" and P60-287 Table B-7 prints "Refundable
+      Child Tax Credit". Both use the element ID refundable_child_tax_credit. Note: Details may not sum
+      to totals due to rounding. Estimates are not mutually exclusive, so the components of refundable
+      tax credits, other cash benefits, and other noncash benefits will not sum to the combined estimate
+      shown in this table.'
+  geography_id: 0100000US
+  geography_level: country
+  geography_name: United States
+  geography_vintage: current
+  entity: person
+  domain: poverty
+  groupby_dimension: census_cps_spm.element
+  shared_filters:
+    age_band: all
+  shared_constraints:
+  - variable: age_band
+    operator: ==
+    value: all
+    label: Age band
+  rows:
+  - value_id: social_security
+    label: Social Security
+    ordinal: 0
+    row_number: 9
+    expected_row_header: Social Security
+    guard_cells:
+    - column: A
+      row: 2
+      expected_value: 'Table 6.
+
+        Effect of Individual Elements on the Number of Individuals in Poverty Using the Supplemental Poverty
+        Measure: 2024 and 2025'
+    - column: A
+      row: 3
+      expected_value: (Numbers and margin of error in thousands. People as of March of the following year.
+        Information on confidentiality protection, sampling error, nonsampling error, and definitions
+        is available at <https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar26.pdf>)
+    - column: A
+      row: 4
+      expected_value: Element
+    - column: A
+      row: 6
+      expected_value: '............................2025'
+    - column: A
+      row: 8
+      expected_value: Effect of Additions
+    - column: A
+      row: 23
+      expected_value: Effect of Subtractions
+    - column: A
+      row: 29
+      expected_value: Element
+    - column: A
+      row: 31
+      expected_value: '............................20244'
+    - column: A
+      row: 54
+      expected_value: Z Rounds to zero.
+    - column: A
+      row: 55
+      expected_value: 1 A margin of error (MOE) is a measure of an estimate's variability. The larger
+        the MOE in relation to the size of the estimate, the less reliable the estimate. This number,
+        when added to and subtracted from the estimate, forms the 90 percent confidence interval. MOEs
+        shown in this table are based on standard errors calculated using replicate weights.
+    - column: A
+      row: 56
+      expected_value: 2 Refundable tax credits include the Earned Income Tax Credit (EITC) and the refundable
+        portion of the Child Tax Credit.
+    - column: A
+      row: 57
+      expected_value: 3 SNAP is the Supplemental Nutrition Assistance Program; SSI is Supplemental Security
+        Income; TANF is Temporary Assistance for Needy Families; WIC is the Special Supplemental Nutrition
+        Program for Women, Infants, and Children; FICA is the Federal Insurance Contributions Act.
+    - column: A
+      row: 58
+      expected_value: 4 Estimates for 2024 may not match those published last year due to the implementation
+        of Vintage 2025 population controls.
+    - column: A
+      row: 59
+      expected_value: 'Note: Details may not sum to totals due to rounding. Estimates are not mutually
+        exclusive, so the components of refundable tax credits, other cash benefits, and other noncash
+        benefits will not sum to the combined estimate shown in this table. '
+    - column: B
+      row: 4
+      expected_value: All people
+    filters:
+      census_cps_spm.element: social_security
+    constraints:
+    - variable: census_cps_spm.element
+      operator: ==
+      value: social_security
+      label: SPM element
+    table_record_kind: detail
+  - value_id: refundable_tax_credits
+    label: Refundable tax credits
+    ordinal: 1
+    row_number: 10
+    expected_row_header: Refundable tax credits2
+    guard_cells:
+    - column: A
+      row: 2
+      expected_value: 'Table 6.
+
+        Effect of Individual Elements on the Number of Individuals in Poverty Using the Supplemental Poverty
+        Measure: 2024 and 2025'
+    - column: A
+      row: 3
+      expected_value: (Numbers and margin of error in thousands. People as of March of the following year.
+        Information on confidentiality protection, sampling error, nonsampling error, and definitions
+        is available at <https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar26.pdf>)
+    - column: A
+      row: 4
+      expected_value: Element
+    - column: A
+      row: 6
+      expected_value: '............................2025'
+    - column: A
+      row: 8
+      expected_value: Effect of Additions
+    - column: A
+      row: 23
+      expected_value: Effect of Subtractions
+    - column: A
+      row: 29
+      expected_value: Element
+    - column: A
+      row: 31
+      expected_value: '............................20244'
+    - column: A
+      row: 54
+      expected_value: Z Rounds to zero.
+    - column: A
+      row: 55
+      expected_value: 1 A margin of error (MOE) is a measure of an estimate's variability. The larger
+        the MOE in relation to the size of the estimate, the less reliable the estimate. This number,
+        when added to and subtracted from the estimate, forms the 90 percent confidence interval. MOEs
+        shown in this table are based on standard errors calculated using replicate weights.
+    - column: A
+      row: 56
+      expected_value: 2 Refundable tax credits include the Earned Income Tax Credit (EITC) and the refundable
+        portion of the Child Tax Credit.
+    - column: A
+      row: 57
+      expected_value: 3 SNAP is the Supplemental Nutrition Assistance Program; SSI is Supplemental Security
+        Income; TANF is Temporary Assistance for Needy Families; WIC is the Special Supplemental Nutrition
+        Program for Women, Infants, and Children; FICA is the Federal Insurance Contributions Act.
+    - column: A
+      row: 58
+      expected_value: 4 Estimates for 2024 may not match those published last year due to the implementation
+        of Vintage 2025 population controls.
+    - column: A
+      row: 59
+      expected_value: 'Note: Details may not sum to totals due to rounding. Estimates are not mutually
+        exclusive, so the components of refundable tax credits, other cash benefits, and other noncash
+        benefits will not sum to the combined estimate shown in this table. '
+    - column: B
+      row: 4
+      expected_value: All people
+    filters:
+      census_cps_spm.element: refundable_tax_credits
+    constraints:
+    - variable: census_cps_spm.element
+      operator: ==
+      value: refundable_tax_credits
+      label: SPM element
+    table_record_kind: detail
+  - value_id: earned_income_tax_credit_eitc
+    label: Earned Income Tax Credit (EITC)
+    ordinal: 2
+    row_number: 11
+    expected_row_header: Earned Income Tax Credit (EITC)
+    guard_cells:
+    - column: A
+      row: 2
+      expected_value: 'Table 6.
+
+        Effect of Individual Elements on the Number of Individuals in Poverty Using the Supplemental Poverty
+        Measure: 2024 and 2025'
+    - column: A
+      row: 3
+      expected_value: (Numbers and margin of error in thousands. People as of March of the following year.
+        Information on confidentiality protection, sampling error, nonsampling error, and definitions
+        is available at <https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar26.pdf>)
+    - column: A
+      row: 4
+      expected_value: Element
+    - column: A
+      row: 6
+      expected_value: '............................2025'
+    - column: A
+      row: 8
+      expected_value: Effect of Additions
+    - column: A
+      row: 23
+      expected_value: Effect of Subtractions
+    - column: A
+      row: 29
+      expected_value: Element
+    - column: A
+      row: 31
+      expected_value: '............................20244'
+    - column: A
+      row: 54
+      expected_value: Z Rounds to zero.
+    - column: A
+      row: 55
+      expected_value: 1 A margin of error (MOE) is a measure of an estimate's variability. The larger
+        the MOE in relation to the size of the estimate, the less reliable the estimate. This number,
+        when added to and subtracted from the estimate, forms the 90 percent confidence interval. MOEs
+        shown in this table are based on standard errors calculated using replicate weights.
+    - column: A
+      row: 56
+      expected_value: 2 Refundable tax credits include the Earned Income Tax Credit (EITC) and the refundable
+        portion of the Child Tax Credit.
+    - column: A
+      row: 57
+      expected_value: 3 SNAP is the Supplemental Nutrition Assistance Program; SSI is Supplemental Security
+        Income; TANF is Temporary Assistance for Needy Families; WIC is the Special Supplemental Nutrition
+        Program for Women, Infants, and Children; FICA is the Federal Insurance Contributions Act.
+    - column: A
+      row: 58
+      expected_value: 4 Estimates for 2024 may not match those published last year due to the implementation
+        of Vintage 2025 population controls.
+    - column: A
+      row: 59
+      expected_value: 'Note: Details may not sum to totals due to rounding. Estimates are not mutually
+        exclusive, so the components of refundable tax credits, other cash benefits, and other noncash
+        benefits will not sum to the combined estimate shown in this table. '
+    - column: B
+      row: 4
+      expected_value: All people
+    filters:
+      census_cps_spm.element: earned_income_tax_credit_eitc
+    constraints:
+    - variable: census_cps_spm.element
+      operator: ==
+      value: earned_income_tax_credit_eitc
+      label: SPM element
+    table_record_kind: detail
+  - value_id: snap
+    label: SNAP
+    ordinal: 3
+    row_number: 12
+    expected_row_header: SNAP3
+    guard_cells:
+    - column: A
+      row: 2
+      expected_value: 'Table 6.
+
+        Effect of Individual Elements on the Number of Individuals in Poverty Using the Supplemental Poverty
+        Measure: 2024 and 2025'
+    - column: A
+      row: 3
+      expected_value: (Numbers and margin of error in thousands. People as of March of the following year.
+        Information on confidentiality protection, sampling error, nonsampling error, and definitions
+        is available at <https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar26.pdf>)
+    - column: A
+      row: 4
+      expected_value: Element
+    - column: A
+      row: 6
+      expected_value: '............................2025'
+    - column: A
+      row: 8
+      expected_value: Effect of Additions
+    - column: A
+      row: 23
+      expected_value: Effect of Subtractions
+    - column: A
+      row: 29
+      expected_value: Element
+    - column: A
+      row: 31
+      expected_value: '............................20244'
+    - column: A
+      row: 54
+      expected_value: Z Rounds to zero.
+    - column: A
+      row: 55
+      expected_value: 1 A margin of error (MOE) is a measure of an estimate's variability. The larger
+        the MOE in relation to the size of the estimate, the less reliable the estimate. This number,
+        when added to and subtracted from the estimate, forms the 90 percent confidence interval. MOEs
+        shown in this table are based on standard errors calculated using replicate weights.
+    - column: A
+      row: 56
+      expected_value: 2 Refundable tax credits include the Earned Income Tax Credit (EITC) and the refundable
+        portion of the Child Tax Credit.
+    - column: A
+      row: 57
+      expected_value: 3 SNAP is the Supplemental Nutrition Assistance Program; SSI is Supplemental Security
+        Income; TANF is Temporary Assistance for Needy Families; WIC is the Special Supplemental Nutrition
+        Program for Women, Infants, and Children; FICA is the Federal Insurance Contributions Act.
+    - column: A
+      row: 58
+      expected_value: 4 Estimates for 2024 may not match those published last year due to the implementation
+        of Vintage 2025 population controls.
+    - column: A
+      row: 59
+      expected_value: 'Note: Details may not sum to totals due to rounding. Estimates are not mutually
+        exclusive, so the components of refundable tax credits, other cash benefits, and other noncash
+        benefits will not sum to the combined estimate shown in this table. '
+    - column: B
+      row: 4
+      expected_value: All people
+    filters:
+      census_cps_spm.element: snap
+    constraints:
+    - variable: census_cps_spm.element
+      operator: ==
+      value: snap
+      label: SPM element
+    table_record_kind: detail
+  - value_id: refundable_child_tax_credit
+    label: Refundable Child Tax Credit
+    ordinal: 4
+    row_number: 13
+    expected_row_header: Child Tax Credit (refundable portion)
+    guard_cells:
+    - column: A
+      row: 2
+      expected_value: 'Table 6.
+
+        Effect of Individual Elements on the Number of Individuals in Poverty Using the Supplemental Poverty
+        Measure: 2024 and 2025'
+    - column: A
+      row: 3
+      expected_value: (Numbers and margin of error in thousands. People as of March of the following year.
+        Information on confidentiality protection, sampling error, nonsampling error, and definitions
+        is available at <https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar26.pdf>)
+    - column: A
+      row: 4
+      expected_value: Element
+    - column: A
+      row: 6
+      expected_value: '............................2025'
+    - column: A
+      row: 8
+      expected_value: Effect of Additions
+    - column: A
+      row: 23
+      expected_value: Effect of Subtractions
+    - column: A
+      row: 29
+      expected_value: Element
+    - column: A
+      row: 31
+      expected_value: '............................20244'
+    - column: A
+      row: 54
+      expected_value: Z Rounds to zero.
+    - column: A
+      row: 55
+      expected_value: 1 A margin of error (MOE) is a measure of an estimate's variability. The larger
+        the MOE in relation to the size of the estimate, the less reliable the estimate. This number,
+        when added to and subtracted from the estimate, forms the 90 percent confidence interval. MOEs
+        shown in this table are based on standard errors calculated using replicate weights.
+    - column: A
+      row: 56
+      expected_value: 2 Refundable tax credits include the Earned Income Tax Credit (EITC) and the refundable
+        portion of the Child Tax Credit.
+    - column: A
+      row: 57
+      expected_value: 3 SNAP is the Supplemental Nutrition Assistance Program; SSI is Supplemental Security
+        Income; TANF is Temporary Assistance for Needy Families; WIC is the Special Supplemental Nutrition
+        Program for Women, Infants, and Children; FICA is the Federal Insurance Contributions Act.
+    - column: A
+      row: 58
+      expected_value: 4 Estimates for 2024 may not match those published last year due to the implementation
+        of Vintage 2025 population controls.
+    - column: A
+      row: 59
+      expected_value: 'Note: Details may not sum to totals due to rounding. Estimates are not mutually
+        exclusive, so the components of refundable tax credits, other cash benefits, and other noncash
+        benefits will not sum to the combined estimate shown in this table. '
+    - column: B
+      row: 4
+      expected_value: All people
+    filters:
+      census_cps_spm.element: refundable_child_tax_credit
+    constraints:
+    - variable: census_cps_spm.element
+      operator: ==
+      value: refundable_child_tax_credit
+      label: SPM element
+    table_record_kind: detail
+  - value_id: ssi
+    label: SSI
+    ordinal: 5
+    row_number: 14
+    expected_row_header: SSI3
+    guard_cells:
+    - column: A
+      row: 2
+      expected_value: 'Table 6.
+
+        Effect of Individual Elements on the Number of Individuals in Poverty Using the Supplemental Poverty
+        Measure: 2024 and 2025'
+    - column: A
+      row: 3
+      expected_value: (Numbers and margin of error in thousands. People as of March of the following year.
+        Information on confidentiality protection, sampling error, nonsampling error, and definitions
+        is available at <https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar26.pdf>)
+    - column: A
+      row: 4
+      expected_value: Element
+    - column: A
+      row: 6
+      expected_value: '............................2025'
+    - column: A
+      row: 8
+      expected_value: Effect of Additions
+    - column: A
+      row: 23
+      expected_value: Effect of Subtractions
+    - column: A
+      row: 29
+      expected_value: Element
+    - column: A
+      row: 31
+      expected_value: '............................20244'
+    - column: A
+      row: 54
+      expected_value: Z Rounds to zero.
+    - column: A
+      row: 55
+      expected_value: 1 A margin of error (MOE) is a measure of an estimate's variability. The larger
+        the MOE in relation to the size of the estimate, the less reliable the estimate. This number,
+        when added to and subtracted from the estimate, forms the 90 percent confidence interval. MOEs
+        shown in this table are based on standard errors calculated using replicate weights.
+    - column: A
+      row: 56
+      expected_value: 2 Refundable tax credits include the Earned Income Tax Credit (EITC) and the refundable
+        portion of the Child Tax Credit.
+    - column: A
+      row: 57
+      expected_value: 3 SNAP is the Supplemental Nutrition Assistance Program; SSI is Supplemental Security
+        Income; TANF is Temporary Assistance for Needy Families; WIC is the Special Supplemental Nutrition
+        Program for Women, Infants, and Children; FICA is the Federal Insurance Contributions Act.
+    - column: A
+      row: 58
+      expected_value: 4 Estimates for 2024 may not match those published last year due to the implementation
+        of Vintage 2025 population controls.
+    - column: A
+      row: 59
+      expected_value: 'Note: Details may not sum to totals due to rounding. Estimates are not mutually
+        exclusive, so the components of refundable tax credits, other cash benefits, and other noncash
+        benefits will not sum to the combined estimate shown in this table. '
+    - column: B
+      row: 4
+      expected_value: All people
+    filters:
+      census_cps_spm.element: ssi
+    constraints:
+    - variable: census_cps_spm.element
+      operator: ==
+      value: ssi
+      label: SPM element
+    table_record_kind: detail
+  - value_id: housing_subsidies
+    label: Housing subsidies
+    ordinal: 6
+    row_number: 15
+    expected_row_header: Housing subsidies
+    guard_cells:
+    - column: A
+      row: 2
+      expected_value: 'Table 6.
+
+        Effect of Individual Elements on the Number of Individuals in Poverty Using the Supplemental Poverty
+        Measure: 2024 and 2025'
+    - column: A
+      row: 3
+      expected_value: (Numbers and margin of error in thousands. People as of March of the following year.
+        Information on confidentiality protection, sampling error, nonsampling error, and definitions
+        is available at <https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar26.pdf>)
+    - column: A
+      row: 4
+      expected_value: Element
+    - column: A
+      row: 6
+      expected_value: '............................2025'
+    - column: A
+      row: 8
+      expected_value: Effect of Additions
+    - column: A
+      row: 23
+      expected_value: Effect of Subtractions
+    - column: A
+      row: 29
+      expected_value: Element
+    - column: A
+      row: 31
+      expected_value: '............................20244'
+    - column: A
+      row: 54
+      expected_value: Z Rounds to zero.
+    - column: A
+      row: 55
+      expected_value: 1 A margin of error (MOE) is a measure of an estimate's variability. The larger
+        the MOE in relation to the size of the estimate, the less reliable the estimate. This number,
+        when added to and subtracted from the estimate, forms the 90 percent confidence interval. MOEs
+        shown in this table are based on standard errors calculated using replicate weights.
+    - column: A
+      row: 56
+      expected_value: 2 Refundable tax credits include the Earned Income Tax Credit (EITC) and the refundable
+        portion of the Child Tax Credit.
+    - column: A
+      row: 57
+      expected_value: 3 SNAP is the Supplemental Nutrition Assistance Program; SSI is Supplemental Security
+        Income; TANF is Temporary Assistance for Needy Families; WIC is the Special Supplemental Nutrition
+        Program for Women, Infants, and Children; FICA is the Federal Insurance Contributions Act.
+    - column: A
+      row: 58
+      expected_value: 4 Estimates for 2024 may not match those published last year due to the implementation
+        of Vintage 2025 population controls.
+    - column: A
+      row: 59
+      expected_value: 'Note: Details may not sum to totals due to rounding. Estimates are not mutually
+        exclusive, so the components of refundable tax credits, other cash benefits, and other noncash
+        benefits will not sum to the combined estimate shown in this table. '
+    - column: B
+      row: 4
+      expected_value: All people
+    filters:
+      census_cps_spm.element: housing_subsidies
+    constraints:
+    - variable: census_cps_spm.element
+      operator: ==
+      value: housing_subsidies
+      label: SPM element
+    table_record_kind: detail
+  - value_id: school_lunch
+    label: School lunch
+    ordinal: 7
+    row_number: 16
+    expected_row_header: School lunch
+    guard_cells:
+    - column: A
+      row: 2
+      expected_value: 'Table 6.
+
+        Effect of Individual Elements on the Number of Individuals in Poverty Using the Supplemental Poverty
+        Measure: 2024 and 2025'
+    - column: A
+      row: 3
+      expected_value: (Numbers and margin of error in thousands. People as of March of the following year.
+        Information on confidentiality protection, sampling error, nonsampling error, and definitions
+        is available at <https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar26.pdf>)
+    - column: A
+      row: 4
+      expected_value: Element
+    - column: A
+      row: 6
+      expected_value: '............................2025'
+    - column: A
+      row: 8
+      expected_value: Effect of Additions
+    - column: A
+      row: 23
+      expected_value: Effect of Subtractions
+    - column: A
+      row: 29
+      expected_value: Element
+    - column: A
+      row: 31
+      expected_value: '............................20244'
+    - column: A
+      row: 54
+      expected_value: Z Rounds to zero.
+    - column: A
+      row: 55
+      expected_value: 1 A margin of error (MOE) is a measure of an estimate's variability. The larger
+        the MOE in relation to the size of the estimate, the less reliable the estimate. This number,
+        when added to and subtracted from the estimate, forms the 90 percent confidence interval. MOEs
+        shown in this table are based on standard errors calculated using replicate weights.
+    - column: A
+      row: 56
+      expected_value: 2 Refundable tax credits include the Earned Income Tax Credit (EITC) and the refundable
+        portion of the Child Tax Credit.
+    - column: A
+      row: 57
+      expected_value: 3 SNAP is the Supplemental Nutrition Assistance Program; SSI is Supplemental Security
+        Income; TANF is Temporary Assistance for Needy Families; WIC is the Special Supplemental Nutrition
+        Program for Women, Infants, and Children; FICA is the Federal Insurance Contributions Act.
+    - column: A
+      row: 58
+      expected_value: 4 Estimates for 2024 may not match those published last year due to the implementation
+        of Vintage 2025 population controls.
+    - column: A
+      row: 59
+      expected_value: 'Note: Details may not sum to totals due to rounding. Estimates are not mutually
+        exclusive, so the components of refundable tax credits, other cash benefits, and other noncash
+        benefits will not sum to the combined estimate shown in this table. '
+    - column: B
+      row: 4
+      expected_value: All people
+    filters:
+      census_cps_spm.element: school_lunch
+    constraints:
+    - variable: census_cps_spm.element
+      operator: ==
+      value: school_lunch
+      label: SPM element
+    table_record_kind: detail
+  - value_id: child_support_received
+    label: Child support received
+    ordinal: 8
+    row_number: 17
+    expected_row_header: Child support received
+    guard_cells:
+    - column: A
+      row: 2
+      expected_value: 'Table 6.
+
+        Effect of Individual Elements on the Number of Individuals in Poverty Using the Supplemental Poverty
+        Measure: 2024 and 2025'
+    - column: A
+      row: 3
+      expected_value: (Numbers and margin of error in thousands. People as of March of the following year.
+        Information on confidentiality protection, sampling error, nonsampling error, and definitions
+        is available at <https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar26.pdf>)
+    - column: A
+      row: 4
+      expected_value: Element
+    - column: A
+      row: 6
+      expected_value: '............................2025'
+    - column: A
+      row: 8
+      expected_value: Effect of Additions
+    - column: A
+      row: 23
+      expected_value: Effect of Subtractions
+    - column: A
+      row: 29
+      expected_value: Element
+    - column: A
+      row: 31
+      expected_value: '............................20244'
+    - column: A
+      row: 54
+      expected_value: Z Rounds to zero.
+    - column: A
+      row: 55
+      expected_value: 1 A margin of error (MOE) is a measure of an estimate's variability. The larger
+        the MOE in relation to the size of the estimate, the less reliable the estimate. This number,
+        when added to and subtracted from the estimate, forms the 90 percent confidence interval. MOEs
+        shown in this table are based on standard errors calculated using replicate weights.
+    - column: A
+      row: 56
+      expected_value: 2 Refundable tax credits include the Earned Income Tax Credit (EITC) and the refundable
+        portion of the Child Tax Credit.
+    - column: A
+      row: 57
+      expected_value: 3 SNAP is the Supplemental Nutrition Assistance Program; SSI is Supplemental Security
+        Income; TANF is Temporary Assistance for Needy Families; WIC is the Special Supplemental Nutrition
+        Program for Women, Infants, and Children; FICA is the Federal Insurance Contributions Act.
+    - column: A
+      row: 58
+      expected_value: 4 Estimates for 2024 may not match those published last year due to the implementation
+        of Vintage 2025 population controls.
+    - column: A
+      row: 59
+      expected_value: 'Note: Details may not sum to totals due to rounding. Estimates are not mutually
+        exclusive, so the components of refundable tax credits, other cash benefits, and other noncash
+        benefits will not sum to the combined estimate shown in this table. '
+    - column: B
+      row: 4
+      expected_value: All people
+    filters:
+      census_cps_spm.element: child_support_received
+    constraints:
+    - variable: census_cps_spm.element
+      operator: ==
+      value: child_support_received
+      label: SPM element
+    table_record_kind: detail
+  - value_id: tanf_general_assistance
+    label: TANF/general assistance
+    ordinal: 9
+    row_number: 18
+    expected_row_header: TANF/general assistance3
+    guard_cells:
+    - column: A
+      row: 2
+      expected_value: 'Table 6.
+
+        Effect of Individual Elements on the Number of Individuals in Poverty Using the Supplemental Poverty
+        Measure: 2024 and 2025'
+    - column: A
+      row: 3
+      expected_value: (Numbers and margin of error in thousands. People as of March of the following year.
+        Information on confidentiality protection, sampling error, nonsampling error, and definitions
+        is available at <https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar26.pdf>)
+    - column: A
+      row: 4
+      expected_value: Element
+    - column: A
+      row: 6
+      expected_value: '............................2025'
+    - column: A
+      row: 8
+      expected_value: Effect of Additions
+    - column: A
+      row: 23
+      expected_value: Effect of Subtractions
+    - column: A
+      row: 29
+      expected_value: Element
+    - column: A
+      row: 31
+      expected_value: '............................20244'
+    - column: A
+      row: 54
+      expected_value: Z Rounds to zero.
+    - column: A
+      row: 55
+      expected_value: 1 A margin of error (MOE) is a measure of an estimate's variability. The larger
+        the MOE in relation to the size of the estimate, the less reliable the estimate. This number,
+        when added to and subtracted from the estimate, forms the 90 percent confidence interval. MOEs
+        shown in this table are based on standard errors calculated using replicate weights.
+    - column: A
+      row: 56
+      expected_value: 2 Refundable tax credits include the Earned Income Tax Credit (EITC) and the refundable
+        portion of the Child Tax Credit.
+    - column: A
+      row: 57
+      expected_value: 3 SNAP is the Supplemental Nutrition Assistance Program; SSI is Supplemental Security
+        Income; TANF is Temporary Assistance for Needy Families; WIC is the Special Supplemental Nutrition
+        Program for Women, Infants, and Children; FICA is the Federal Insurance Contributions Act.
+    - column: A
+      row: 58
+      expected_value: 4 Estimates for 2024 may not match those published last year due to the implementation
+        of Vintage 2025 population controls.
+    - column: A
+      row: 59
+      expected_value: 'Note: Details may not sum to totals due to rounding. Estimates are not mutually
+        exclusive, so the components of refundable tax credits, other cash benefits, and other noncash
+        benefits will not sum to the combined estimate shown in this table. '
+    - column: B
+      row: 4
+      expected_value: All people
+    filters:
+      census_cps_spm.element: tanf_general_assistance
+    constraints:
+    - variable: census_cps_spm.element
+      operator: ==
+      value: tanf_general_assistance
+      label: SPM element
+    table_record_kind: detail
+  - value_id: unemployment_insurance
+    label: Unemployment insurance
+    ordinal: 10
+    row_number: 19
+    expected_row_header: Unemployment insurance
+    guard_cells:
+    - column: A
+      row: 2
+      expected_value: 'Table 6.
+
+        Effect of Individual Elements on the Number of Individuals in Poverty Using the Supplemental Poverty
+        Measure: 2024 and 2025'
+    - column: A
+      row: 3
+      expected_value: (Numbers and margin of error in thousands. People as of March of the following year.
+        Information on confidentiality protection, sampling error, nonsampling error, and definitions
+        is available at <https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar26.pdf>)
+    - column: A
+      row: 4
+      expected_value: Element
+    - column: A
+      row: 6
+      expected_value: '............................2025'
+    - column: A
+      row: 8
+      expected_value: Effect of Additions
+    - column: A
+      row: 23
+      expected_value: Effect of Subtractions
+    - column: A
+      row: 29
+      expected_value: Element
+    - column: A
+      row: 31
+      expected_value: '............................20244'
+    - column: A
+      row: 54
+      expected_value: Z Rounds to zero.
+    - column: A
+      row: 55
+      expected_value: 1 A margin of error (MOE) is a measure of an estimate's variability. The larger
+        the MOE in relation to the size of the estimate, the less reliable the estimate. This number,
+        when added to and subtracted from the estimate, forms the 90 percent confidence interval. MOEs
+        shown in this table are based on standard errors calculated using replicate weights.
+    - column: A
+      row: 56
+      expected_value: 2 Refundable tax credits include the Earned Income Tax Credit (EITC) and the refundable
+        portion of the Child Tax Credit.
+    - column: A
+      row: 57
+      expected_value: 3 SNAP is the Supplemental Nutrition Assistance Program; SSI is Supplemental Security
+        Income; TANF is Temporary Assistance for Needy Families; WIC is the Special Supplemental Nutrition
+        Program for Women, Infants, and Children; FICA is the Federal Insurance Contributions Act.
+    - column: A
+      row: 58
+      expected_value: 4 Estimates for 2024 may not match those published last year due to the implementation
+        of Vintage 2025 population controls.
+    - column: A
+      row: 59
+      expected_value: 'Note: Details may not sum to totals due to rounding. Estimates are not mutually
+        exclusive, so the components of refundable tax credits, other cash benefits, and other noncash
+        benefits will not sum to the combined estimate shown in this table. '
+    - column: B
+      row: 4
+      expected_value: All people
+    filters:
+      census_cps_spm.element: unemployment_insurance
+    constraints:
+    - variable: census_cps_spm.element
+      operator: ==
+      value: unemployment_insurance
+      label: SPM element
+    table_record_kind: detail
+  - value_id: energy_assistance
+    label: Energy assistance
+    ordinal: 11
+    row_number: 20
+    expected_row_header: Energy assistance
+    guard_cells:
+    - column: A
+      row: 2
+      expected_value: 'Table 6.
+
+        Effect of Individual Elements on the Number of Individuals in Poverty Using the Supplemental Poverty
+        Measure: 2024 and 2025'
+    - column: A
+      row: 3
+      expected_value: (Numbers and margin of error in thousands. People as of March of the following year.
+        Information on confidentiality protection, sampling error, nonsampling error, and definitions
+        is available at <https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar26.pdf>)
+    - column: A
+      row: 4
+      expected_value: Element
+    - column: A
+      row: 6
+      expected_value: '............................2025'
+    - column: A
+      row: 8
+      expected_value: Effect of Additions
+    - column: A
+      row: 23
+      expected_value: Effect of Subtractions
+    - column: A
+      row: 29
+      expected_value: Element
+    - column: A
+      row: 31
+      expected_value: '............................20244'
+    - column: A
+      row: 54
+      expected_value: Z Rounds to zero.
+    - column: A
+      row: 55
+      expected_value: 1 A margin of error (MOE) is a measure of an estimate's variability. The larger
+        the MOE in relation to the size of the estimate, the less reliable the estimate. This number,
+        when added to and subtracted from the estimate, forms the 90 percent confidence interval. MOEs
+        shown in this table are based on standard errors calculated using replicate weights.
+    - column: A
+      row: 56
+      expected_value: 2 Refundable tax credits include the Earned Income Tax Credit (EITC) and the refundable
+        portion of the Child Tax Credit.
+    - column: A
+      row: 57
+      expected_value: 3 SNAP is the Supplemental Nutrition Assistance Program; SSI is Supplemental Security
+        Income; TANF is Temporary Assistance for Needy Families; WIC is the Special Supplemental Nutrition
+        Program for Women, Infants, and Children; FICA is the Federal Insurance Contributions Act.
+    - column: A
+      row: 58
+      expected_value: 4 Estimates for 2024 may not match those published last year due to the implementation
+        of Vintage 2025 population controls.
+    - column: A
+      row: 59
+      expected_value: 'Note: Details may not sum to totals due to rounding. Estimates are not mutually
+        exclusive, so the components of refundable tax credits, other cash benefits, and other noncash
+        benefits will not sum to the combined estimate shown in this table. '
+    - column: B
+      row: 4
+      expected_value: All people
+    filters:
+      census_cps_spm.element: energy_assistance
+    constraints:
+    - variable: census_cps_spm.element
+      operator: ==
+      value: energy_assistance
+      label: SPM element
+    table_record_kind: detail
+  - value_id: wic
+    label: WIC
+    ordinal: 12
+    row_number: 21
+    expected_row_header: WIC3
+    guard_cells:
+    - column: A
+      row: 2
+      expected_value: 'Table 6.
+
+        Effect of Individual Elements on the Number of Individuals in Poverty Using the Supplemental Poverty
+        Measure: 2024 and 2025'
+    - column: A
+      row: 3
+      expected_value: (Numbers and margin of error in thousands. People as of March of the following year.
+        Information on confidentiality protection, sampling error, nonsampling error, and definitions
+        is available at <https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar26.pdf>)
+    - column: A
+      row: 4
+      expected_value: Element
+    - column: A
+      row: 6
+      expected_value: '............................2025'
+    - column: A
+      row: 8
+      expected_value: Effect of Additions
+    - column: A
+      row: 23
+      expected_value: Effect of Subtractions
+    - column: A
+      row: 29
+      expected_value: Element
+    - column: A
+      row: 31
+      expected_value: '............................20244'
+    - column: A
+      row: 54
+      expected_value: Z Rounds to zero.
+    - column: A
+      row: 55
+      expected_value: 1 A margin of error (MOE) is a measure of an estimate's variability. The larger
+        the MOE in relation to the size of the estimate, the less reliable the estimate. This number,
+        when added to and subtracted from the estimate, forms the 90 percent confidence interval. MOEs
+        shown in this table are based on standard errors calculated using replicate weights.
+    - column: A
+      row: 56
+      expected_value: 2 Refundable tax credits include the Earned Income Tax Credit (EITC) and the refundable
+        portion of the Child Tax Credit.
+    - column: A
+      row: 57
+      expected_value: 3 SNAP is the Supplemental Nutrition Assistance Program; SSI is Supplemental Security
+        Income; TANF is Temporary Assistance for Needy Families; WIC is the Special Supplemental Nutrition
+        Program for Women, Infants, and Children; FICA is the Federal Insurance Contributions Act.
+    - column: A
+      row: 58
+      expected_value: 4 Estimates for 2024 may not match those published last year due to the implementation
+        of Vintage 2025 population controls.
+    - column: A
+      row: 59
+      expected_value: 'Note: Details may not sum to totals due to rounding. Estimates are not mutually
+        exclusive, so the components of refundable tax credits, other cash benefits, and other noncash
+        benefits will not sum to the combined estimate shown in this table. '
+    - column: B
+      row: 4
+      expected_value: All people
+    filters:
+      census_cps_spm.element: wic
+    constraints:
+    - variable: census_cps_spm.element
+      operator: ==
+      value: wic
+      label: SPM element
+    table_record_kind: detail
+  - value_id: workers_compensation
+    label: Workers' compensation
+    ordinal: 13
+    row_number: 22
+    expected_row_header: Workers' compensation
+    guard_cells:
+    - column: A
+      row: 2
+      expected_value: 'Table 6.
+
+        Effect of Individual Elements on the Number of Individuals in Poverty Using the Supplemental Poverty
+        Measure: 2024 and 2025'
+    - column: A
+      row: 3
+      expected_value: (Numbers and margin of error in thousands. People as of March of the following year.
+        Information on confidentiality protection, sampling error, nonsampling error, and definitions
+        is available at <https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar26.pdf>)
+    - column: A
+      row: 4
+      expected_value: Element
+    - column: A
+      row: 6
+      expected_value: '............................2025'
+    - column: A
+      row: 8
+      expected_value: Effect of Additions
+    - column: A
+      row: 23
+      expected_value: Effect of Subtractions
+    - column: A
+      row: 29
+      expected_value: Element
+    - column: A
+      row: 31
+      expected_value: '............................20244'
+    - column: A
+      row: 54
+      expected_value: Z Rounds to zero.
+    - column: A
+      row: 55
+      expected_value: 1 A margin of error (MOE) is a measure of an estimate's variability. The larger
+        the MOE in relation to the size of the estimate, the less reliable the estimate. This number,
+        when added to and subtracted from the estimate, forms the 90 percent confidence interval. MOEs
+        shown in this table are based on standard errors calculated using replicate weights.
+    - column: A
+      row: 56
+      expected_value: 2 Refundable tax credits include the Earned Income Tax Credit (EITC) and the refundable
+        portion of the Child Tax Credit.
+    - column: A
+      row: 57
+      expected_value: 3 SNAP is the Supplemental Nutrition Assistance Program; SSI is Supplemental Security
+        Income; TANF is Temporary Assistance for Needy Families; WIC is the Special Supplemental Nutrition
+        Program for Women, Infants, and Children; FICA is the Federal Insurance Contributions Act.
+    - column: A
+      row: 58
+      expected_value: 4 Estimates for 2024 may not match those published last year due to the implementation
+        of Vintage 2025 population controls.
+    - column: A
+      row: 59
+      expected_value: 'Note: Details may not sum to totals due to rounding. Estimates are not mutually
+        exclusive, so the components of refundable tax credits, other cash benefits, and other noncash
+        benefits will not sum to the combined estimate shown in this table. '
+    - column: B
+      row: 4
+      expected_value: All people
+    filters:
+      census_cps_spm.element: workers_compensation
+    constraints:
+    - variable: census_cps_spm.element
+      operator: ==
+      value: workers_compensation
+      label: SPM element
+    table_record_kind: detail
+  - value_id: child_support_paid
+    label: Child support paid
+    ordinal: 14
+    row_number: 24
+    expected_row_header: Child support paid
+    guard_cells:
+    - column: A
+      row: 2
+      expected_value: 'Table 6.
+
+        Effect of Individual Elements on the Number of Individuals in Poverty Using the Supplemental Poverty
+        Measure: 2024 and 2025'
+    - column: A
+      row: 3
+      expected_value: (Numbers and margin of error in thousands. People as of March of the following year.
+        Information on confidentiality protection, sampling error, nonsampling error, and definitions
+        is available at <https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar26.pdf>)
+    - column: A
+      row: 4
+      expected_value: Element
+    - column: A
+      row: 6
+      expected_value: '............................2025'
+    - column: A
+      row: 8
+      expected_value: Effect of Additions
+    - column: A
+      row: 23
+      expected_value: Effect of Subtractions
+    - column: A
+      row: 29
+      expected_value: Element
+    - column: A
+      row: 31
+      expected_value: '............................20244'
+    - column: A
+      row: 54
+      expected_value: Z Rounds to zero.
+    - column: A
+      row: 55
+      expected_value: 1 A margin of error (MOE) is a measure of an estimate's variability. The larger
+        the MOE in relation to the size of the estimate, the less reliable the estimate. This number,
+        when added to and subtracted from the estimate, forms the 90 percent confidence interval. MOEs
+        shown in this table are based on standard errors calculated using replicate weights.
+    - column: A
+      row: 56
+      expected_value: 2 Refundable tax credits include the Earned Income Tax Credit (EITC) and the refundable
+        portion of the Child Tax Credit.
+    - column: A
+      row: 57
+      expected_value: 3 SNAP is the Supplemental Nutrition Assistance Program; SSI is Supplemental Security
+        Income; TANF is Temporary Assistance for Needy Families; WIC is the Special Supplemental Nutrition
+        Program for Women, Infants, and Children; FICA is the Federal Insurance Contributions Act.
+    - column: A
+      row: 58
+      expected_value: 4 Estimates for 2024 may not match those published last year due to the implementation
+        of Vintage 2025 population controls.
+    - column: A
+      row: 59
+      expected_value: 'Note: Details may not sum to totals due to rounding. Estimates are not mutually
+        exclusive, so the components of refundable tax credits, other cash benefits, and other noncash
+        benefits will not sum to the combined estimate shown in this table. '
+    - column: B
+      row: 4
+      expected_value: All people
+    filters:
+      census_cps_spm.element: child_support_paid
+    constraints:
+    - variable: census_cps_spm.element
+      operator: ==
+      value: child_support_paid
+      label: SPM element
+    table_record_kind: detail
+  - value_id: federal_income_tax
+    label: Federal income tax
+    ordinal: 15
+    row_number: 25
+    expected_row_header: Federal income tax
+    guard_cells:
+    - column: A
+      row: 2
+      expected_value: 'Table 6.
+
+        Effect of Individual Elements on the Number of Individuals in Poverty Using the Supplemental Poverty
+        Measure: 2024 and 2025'
+    - column: A
+      row: 3
+      expected_value: (Numbers and margin of error in thousands. People as of March of the following year.
+        Information on confidentiality protection, sampling error, nonsampling error, and definitions
+        is available at <https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar26.pdf>)
+    - column: A
+      row: 4
+      expected_value: Element
+    - column: A
+      row: 6
+      expected_value: '............................2025'
+    - column: A
+      row: 8
+      expected_value: Effect of Additions
+    - column: A
+      row: 23
+      expected_value: Effect of Subtractions
+    - column: A
+      row: 29
+      expected_value: Element
+    - column: A
+      row: 31
+      expected_value: '............................20244'
+    - column: A
+      row: 54
+      expected_value: Z Rounds to zero.
+    - column: A
+      row: 55
+      expected_value: 1 A margin of error (MOE) is a measure of an estimate's variability. The larger
+        the MOE in relation to the size of the estimate, the less reliable the estimate. This number,
+        when added to and subtracted from the estimate, forms the 90 percent confidence interval. MOEs
+        shown in this table are based on standard errors calculated using replicate weights.
+    - column: A
+      row: 56
+      expected_value: 2 Refundable tax credits include the Earned Income Tax Credit (EITC) and the refundable
+        portion of the Child Tax Credit.
+    - column: A
+      row: 57
+      expected_value: 3 SNAP is the Supplemental Nutrition Assistance Program; SSI is Supplemental Security
+        Income; TANF is Temporary Assistance for Needy Families; WIC is the Special Supplemental Nutrition
+        Program for Women, Infants, and Children; FICA is the Federal Insurance Contributions Act.
+    - column: A
+      row: 58
+      expected_value: 4 Estimates for 2024 may not match those published last year due to the implementation
+        of Vintage 2025 population controls.
+    - column: A
+      row: 59
+      expected_value: 'Note: Details may not sum to totals due to rounding. Estimates are not mutually
+        exclusive, so the components of refundable tax credits, other cash benefits, and other noncash
+        benefits will not sum to the combined estimate shown in this table. '
+    - column: B
+      row: 4
+      expected_value: All people
+    filters:
+      census_cps_spm.element: federal_income_tax
+    constraints:
+    - variable: census_cps_spm.element
+      operator: ==
+      value: federal_income_tax
+      label: SPM element
+    table_record_kind: detail
+  - value_id: work_expenses
+    label: Work expenses
+    ordinal: 16
+    row_number: 26
+    expected_row_header: Work expenses
+    guard_cells:
+    - column: A
+      row: 2
+      expected_value: 'Table 6.
+
+        Effect of Individual Elements on the Number of Individuals in Poverty Using the Supplemental Poverty
+        Measure: 2024 and 2025'
+    - column: A
+      row: 3
+      expected_value: (Numbers and margin of error in thousands. People as of March of the following year.
+        Information on confidentiality protection, sampling error, nonsampling error, and definitions
+        is available at <https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar26.pdf>)
+    - column: A
+      row: 4
+      expected_value: Element
+    - column: A
+      row: 6
+      expected_value: '............................2025'
+    - column: A
+      row: 8
+      expected_value: Effect of Additions
+    - column: A
+      row: 23
+      expected_value: Effect of Subtractions
+    - column: A
+      row: 29
+      expected_value: Element
+    - column: A
+      row: 31
+      expected_value: '............................20244'
+    - column: A
+      row: 54
+      expected_value: Z Rounds to zero.
+    - column: A
+      row: 55
+      expected_value: 1 A margin of error (MOE) is a measure of an estimate's variability. The larger
+        the MOE in relation to the size of the estimate, the less reliable the estimate. This number,
+        when added to and subtracted from the estimate, forms the 90 percent confidence interval. MOEs
+        shown in this table are based on standard errors calculated using replicate weights.
+    - column: A
+      row: 56
+      expected_value: 2 Refundable tax credits include the Earned Income Tax Credit (EITC) and the refundable
+        portion of the Child Tax Credit.
+    - column: A
+      row: 57
+      expected_value: 3 SNAP is the Supplemental Nutrition Assistance Program; SSI is Supplemental Security
+        Income; TANF is Temporary Assistance for Needy Families; WIC is the Special Supplemental Nutrition
+        Program for Women, Infants, and Children; FICA is the Federal Insurance Contributions Act.
+    - column: A
+      row: 58
+      expected_value: 4 Estimates for 2024 may not match those published last year due to the implementation
+        of Vintage 2025 population controls.
+    - column: A
+      row: 59
+      expected_value: 'Note: Details may not sum to totals due to rounding. Estimates are not mutually
+        exclusive, so the components of refundable tax credits, other cash benefits, and other noncash
+        benefits will not sum to the combined estimate shown in this table. '
+    - column: B
+      row: 4
+      expected_value: All people
+    filters:
+      census_cps_spm.element: work_expenses
+    constraints:
+    - variable: census_cps_spm.element
+      operator: ==
+      value: work_expenses
+      label: SPM element
+    table_record_kind: detail
+  - value_id: fica
+    label: FICA
+    ordinal: 17
+    row_number: 27
+    expected_row_header: FICA3
+    guard_cells:
+    - column: A
+      row: 2
+      expected_value: 'Table 6.
+
+        Effect of Individual Elements on the Number of Individuals in Poverty Using the Supplemental Poverty
+        Measure: 2024 and 2025'
+    - column: A
+      row: 3
+      expected_value: (Numbers and margin of error in thousands. People as of March of the following year.
+        Information on confidentiality protection, sampling error, nonsampling error, and definitions
+        is available at <https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar26.pdf>)
+    - column: A
+      row: 4
+      expected_value: Element
+    - column: A
+      row: 6
+      expected_value: '............................2025'
+    - column: A
+      row: 8
+      expected_value: Effect of Additions
+    - column: A
+      row: 23
+      expected_value: Effect of Subtractions
+    - column: A
+      row: 29
+      expected_value: Element
+    - column: A
+      row: 31
+      expected_value: '............................20244'
+    - column: A
+      row: 54
+      expected_value: Z Rounds to zero.
+    - column: A
+      row: 55
+      expected_value: 1 A margin of error (MOE) is a measure of an estimate's variability. The larger
+        the MOE in relation to the size of the estimate, the less reliable the estimate. This number,
+        when added to and subtracted from the estimate, forms the 90 percent confidence interval. MOEs
+        shown in this table are based on standard errors calculated using replicate weights.
+    - column: A
+      row: 56
+      expected_value: 2 Refundable tax credits include the Earned Income Tax Credit (EITC) and the refundable
+        portion of the Child Tax Credit.
+    - column: A
+      row: 57
+      expected_value: 3 SNAP is the Supplemental Nutrition Assistance Program; SSI is Supplemental Security
+        Income; TANF is Temporary Assistance for Needy Families; WIC is the Special Supplemental Nutrition
+        Program for Women, Infants, and Children; FICA is the Federal Insurance Contributions Act.
+    - column: A
+      row: 58
+      expected_value: 4 Estimates for 2024 may not match those published last year due to the implementation
+        of Vintage 2025 population controls.
+    - column: A
+      row: 59
+      expected_value: 'Note: Details may not sum to totals due to rounding. Estimates are not mutually
+        exclusive, so the components of refundable tax credits, other cash benefits, and other noncash
+        benefits will not sum to the combined estimate shown in this table. '
+    - column: B
+      row: 4
+      expected_value: All people
+    filters:
+      census_cps_spm.element: fica
+    constraints:
+    - variable: census_cps_spm.element
+      operator: ==
+      value: fica
+      label: SPM element
+    table_record_kind: detail
+  - value_id: medical_expenses
+    label: Medical expenses
+    ordinal: 18
+    row_number: 28
+    expected_row_header: Medical expenses
+    guard_cells:
+    - column: A
+      row: 2
+      expected_value: 'Table 6.
+
+        Effect of Individual Elements on the Number of Individuals in Poverty Using the Supplemental Poverty
+        Measure: 2024 and 2025'
+    - column: A
+      row: 3
+      expected_value: (Numbers and margin of error in thousands. People as of March of the following year.
+        Information on confidentiality protection, sampling error, nonsampling error, and definitions
+        is available at <https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar26.pdf>)
+    - column: A
+      row: 4
+      expected_value: Element
+    - column: A
+      row: 6
+      expected_value: '............................2025'
+    - column: A
+      row: 8
+      expected_value: Effect of Additions
+    - column: A
+      row: 23
+      expected_value: Effect of Subtractions
+    - column: A
+      row: 29
+      expected_value: Element
+    - column: A
+      row: 31
+      expected_value: '............................20244'
+    - column: A
+      row: 54
+      expected_value: Z Rounds to zero.
+    - column: A
+      row: 55
+      expected_value: 1 A margin of error (MOE) is a measure of an estimate's variability. The larger
+        the MOE in relation to the size of the estimate, the less reliable the estimate. This number,
+        when added to and subtracted from the estimate, forms the 90 percent confidence interval. MOEs
+        shown in this table are based on standard errors calculated using replicate weights.
+    - column: A
+      row: 56
+      expected_value: 2 Refundable tax credits include the Earned Income Tax Credit (EITC) and the refundable
+        portion of the Child Tax Credit.
+    - column: A
+      row: 57
+      expected_value: 3 SNAP is the Supplemental Nutrition Assistance Program; SSI is Supplemental Security
+        Income; TANF is Temporary Assistance for Needy Families; WIC is the Special Supplemental Nutrition
+        Program for Women, Infants, and Children; FICA is the Federal Insurance Contributions Act.
+    - column: A
+      row: 58
+      expected_value: 4 Estimates for 2024 may not match those published last year due to the implementation
+        of Vintage 2025 population controls.
+    - column: A
+      row: 59
+      expected_value: 'Note: Details may not sum to totals due to rounding. Estimates are not mutually
+        exclusive, so the components of refundable tax credits, other cash benefits, and other noncash
+        benefits will not sum to the combined estimate shown in this table. '
+    - column: B
+      row: 4
+      expected_value: All people
+    filters:
+      census_cps_spm.element: medical_expenses
+    constraints:
+    - variable: census_cps_spm.element
+      operator: ==
+      value: medical_expenses
+      label: SPM element
+    table_record_kind: detail
+  measures:
+  - measure_id: element_effect
+    label: Effect on number of people in SPM poverty
+    ordinal: 0
+    column: B
+    source_column_id: B
+    expected_column_header_row: 5
+    expected_column_header: Number
+    concept: census_cps_spm.element_effect
+    source_concept: census_cps_spm.element_effect
+    concept_relation: source_label
+    concept_authority: census
+    unit: count
+    aggregation: sum
+    value_scale: 1000
+    expected_cell_type: number
+    filters:
+      statistic: estimate
+    source_column_dimensions:
+      statistic: estimate
+    constraints:
+    - variable: statistic
+      operator: ==
+      value: estimate
+      label: Statistic
+  - measure_id: element_effect_margin_of_error
+    label: Effect on number of people in SPM poverty (margin of error)
+    ordinal: 1
+    column: C
+    source_column_id: C
+    expected_column_header_row: 5
+    expected_column_header: Margin of error1 (±)
+    concept: census_cps_spm.element_effect_margin_of_error
+    source_concept: census_cps_spm.element_effect_margin_of_error
+    concept_relation: source_label
+    concept_authority: census
+    concept_evidence_notes: Census publishes this margin of error at the 90 percent confidence level.
+      Margins of error must not be added across rows.
+    unit: count
+    aggregation: sum
+    value_scale: 1000
+    expected_cell_type: number
+    filters:
+      statistic: margin_of_error
+    source_column_dimensions:
+      statistic: margin_of_error
+    constraints:
+    - variable: statistic
+      operator: ==
+      value: margin_of_error
+      label: Statistic
+- record_set_id: census_cps_asec.p60_290.table_6.all.baseline
+  record_set_spec_id: census_cps_asec.p60_290.table_6.all.baseline.v1
+  source_record_id_prefix: census_cps_asec.p60_290.table_6.all.baseline
+  sheet_name: Table 6
+  provenance_class: survey_aggregate
+  survey_instrument: CPS ASEC
+  period_type: calendar_year
+  period: 2025
+  period_coverage:
+    basis: calendar
+    start_date: '2025-01-01'
+    end_date: '2025-12-31'
+    source_period_label: '2025'
+    notes: 'CPS ASEC income year. The population is as of March of the following year (2026). Baseline
+      SPM poverty counts are published in thousands of people. Margins of error use 90% confidence. P60-290
+      Table 6 prints "Child Tax Credit (refundable portion)" and P60-287 Table B-7 prints "Refundable
+      Child Tax Credit". Both use the element ID refundable_child_tax_credit. Note: Details may not sum
+      to totals due to rounding. Estimates are not mutually exclusive, so the components of refundable
+      tax credits, other cash benefits, and other noncash benefits will not sum to the combined estimate
+      shown in this table.'
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -159,9 +1637,96 @@ record_sets:
       value: baseline
       label: SPM element
     table_record_kind: total
+  measures:
+  - measure_id: people_below_poverty
+    label: People below poverty
+    ordinal: 0
+    column: B
+    source_column_id: B
+    expected_column_header_row: 5
+    expected_column_header: Number
+    concept: census_cps_spm.people_below_poverty
+    source_concept: census_cps_spm.people_below_poverty
+    concept_relation: source_label
+    concept_authority: census
+    unit: count
+    aggregation: sum
+    value_scale: 1000
+    expected_cell_type: number
+    filters:
+      statistic: estimate
+    source_column_dimensions:
+      statistic: estimate
+    constraints:
+    - variable: statistic
+      operator: ==
+      value: estimate
+      label: Statistic
+  - measure_id: people_below_poverty_margin_of_error
+    label: People below poverty (margin of error)
+    ordinal: 1
+    column: C
+    source_column_id: C
+    expected_column_header_row: 5
+    expected_column_header: Margin of error1 (±)
+    concept: census_cps_spm.people_below_poverty_margin_of_error
+    source_concept: census_cps_spm.people_below_poverty_margin_of_error
+    concept_relation: source_label
+    concept_authority: census
+    concept_evidence_notes: Census publishes this margin of error at the 90 percent confidence level.
+      Margins of error must not be added across rows.
+    unit: count
+    aggregation: sum
+    value_scale: 1000
+    expected_cell_type: number
+    filters:
+      statistic: margin_of_error
+    source_column_dimensions:
+      statistic: margin_of_error
+    constraints:
+    - variable: statistic
+      operator: ==
+      value: margin_of_error
+      label: Statistic
+- record_set_id: census_cps_asec.p60_290.table_6.under_18
+  record_set_spec_id: census_cps_asec.p60_290.table_6.under_18.v1
+  source_record_id_prefix: census_cps_asec.p60_290.table_6.under_18
+  sheet_name: Table 6
+  provenance_class: survey_aggregate
+  survey_instrument: CPS ASEC
+  period_type: calendar_year
+  period: 2025
+  period_coverage:
+    basis: calendar
+    start_date: '2025-01-01'
+    end_date: '2025-12-31'
+    source_period_label: '2025'
+    notes: 'CPS ASEC income year. The population is as of March of the following year (2026). Element
+      effects are published in thousands of people. Element effects retain the publisher''s signs. The
+      Z marker means rounds to zero and supplies no fact. Margins of error use 90% confidence. P60-290
+      Table 6 prints "Child Tax Credit (refundable portion)" and P60-287 Table B-7 prints "Refundable
+      Child Tax Credit". Both use the element ID refundable_child_tax_credit. Note: Details may not sum
+      to totals due to rounding. Estimates are not mutually exclusive, so the components of refundable
+      tax credits, other cash benefits, and other noncash benefits will not sum to the combined estimate
+      shown in this table.'
+  geography_id: 0100000US
+  geography_level: country
+  geography_name: United States
+  geography_vintage: current
+  entity: person
+  domain: poverty
+  groupby_dimension: census_cps_spm.element
+  shared_filters:
+    age_band: under_18
+  shared_constraints:
+  - variable: age_band
+    operator: ==
+    value: under_18
+    label: Age band
+  rows:
   - value_id: social_security
     label: Social Security
-    ordinal: 1
+    ordinal: 0
     row_number: 9
     expected_row_header: Social Security
     guard_cells:
@@ -221,9 +1786,9 @@ record_sets:
       expected_value: 'Note: Details may not sum to totals due to rounding. Estimates are not mutually
         exclusive, so the components of refundable tax credits, other cash benefits, and other noncash
         benefits will not sum to the combined estimate shown in this table. '
-    - column: B
+    - column: D
       row: 4
-      expected_value: All people
+      expected_value: Under 18 years
     filters:
       census_cps_spm.element: social_security
     constraints:
@@ -234,7 +1799,7 @@ record_sets:
     table_record_kind: detail
   - value_id: refundable_tax_credits
     label: Refundable tax credits
-    ordinal: 2
+    ordinal: 1
     row_number: 10
     expected_row_header: Refundable tax credits2
     guard_cells:
@@ -294,9 +1859,9 @@ record_sets:
       expected_value: 'Note: Details may not sum to totals due to rounding. Estimates are not mutually
         exclusive, so the components of refundable tax credits, other cash benefits, and other noncash
         benefits will not sum to the combined estimate shown in this table. '
-    - column: B
+    - column: D
       row: 4
-      expected_value: All people
+      expected_value: Under 18 years
     filters:
       census_cps_spm.element: refundable_tax_credits
     constraints:
@@ -307,7 +1872,7 @@ record_sets:
     table_record_kind: detail
   - value_id: earned_income_tax_credit_eitc
     label: Earned Income Tax Credit (EITC)
-    ordinal: 3
+    ordinal: 2
     row_number: 11
     expected_row_header: Earned Income Tax Credit (EITC)
     guard_cells:
@@ -367,9 +1932,9 @@ record_sets:
       expected_value: 'Note: Details may not sum to totals due to rounding. Estimates are not mutually
         exclusive, so the components of refundable tax credits, other cash benefits, and other noncash
         benefits will not sum to the combined estimate shown in this table. '
-    - column: B
+    - column: D
       row: 4
-      expected_value: All people
+      expected_value: Under 18 years
     filters:
       census_cps_spm.element: earned_income_tax_credit_eitc
     constraints:
@@ -380,7 +1945,7 @@ record_sets:
     table_record_kind: detail
   - value_id: snap
     label: SNAP
-    ordinal: 4
+    ordinal: 3
     row_number: 12
     expected_row_header: SNAP3
     guard_cells:
@@ -440,9 +2005,9 @@ record_sets:
       expected_value: 'Note: Details may not sum to totals due to rounding. Estimates are not mutually
         exclusive, so the components of refundable tax credits, other cash benefits, and other noncash
         benefits will not sum to the combined estimate shown in this table. '
-    - column: B
+    - column: D
       row: 4
-      expected_value: All people
+      expected_value: Under 18 years
     filters:
       census_cps_spm.element: snap
     constraints:
@@ -453,7 +2018,7 @@ record_sets:
     table_record_kind: detail
   - value_id: refundable_child_tax_credit
     label: Refundable Child Tax Credit
-    ordinal: 5
+    ordinal: 4
     row_number: 13
     expected_row_header: Child Tax Credit (refundable portion)
     guard_cells:
@@ -513,9 +2078,9 @@ record_sets:
       expected_value: 'Note: Details may not sum to totals due to rounding. Estimates are not mutually
         exclusive, so the components of refundable tax credits, other cash benefits, and other noncash
         benefits will not sum to the combined estimate shown in this table. '
-    - column: B
+    - column: D
       row: 4
-      expected_value: All people
+      expected_value: Under 18 years
     filters:
       census_cps_spm.element: refundable_child_tax_credit
     constraints:
@@ -526,7 +2091,7 @@ record_sets:
     table_record_kind: detail
   - value_id: ssi
     label: SSI
-    ordinal: 6
+    ordinal: 5
     row_number: 14
     expected_row_header: SSI3
     guard_cells:
@@ -586,9 +2151,9 @@ record_sets:
       expected_value: 'Note: Details may not sum to totals due to rounding. Estimates are not mutually
         exclusive, so the components of refundable tax credits, other cash benefits, and other noncash
         benefits will not sum to the combined estimate shown in this table. '
-    - column: B
+    - column: D
       row: 4
-      expected_value: All people
+      expected_value: Under 18 years
     filters:
       census_cps_spm.element: ssi
     constraints:
@@ -599,7 +2164,7 @@ record_sets:
     table_record_kind: detail
   - value_id: housing_subsidies
     label: Housing subsidies
-    ordinal: 7
+    ordinal: 6
     row_number: 15
     expected_row_header: Housing subsidies
     guard_cells:
@@ -659,9 +2224,9 @@ record_sets:
       expected_value: 'Note: Details may not sum to totals due to rounding. Estimates are not mutually
         exclusive, so the components of refundable tax credits, other cash benefits, and other noncash
         benefits will not sum to the combined estimate shown in this table. '
-    - column: B
+    - column: D
       row: 4
-      expected_value: All people
+      expected_value: Under 18 years
     filters:
       census_cps_spm.element: housing_subsidies
     constraints:
@@ -672,7 +2237,7 @@ record_sets:
     table_record_kind: detail
   - value_id: school_lunch
     label: School lunch
-    ordinal: 8
+    ordinal: 7
     row_number: 16
     expected_row_header: School lunch
     guard_cells:
@@ -732,9 +2297,9 @@ record_sets:
       expected_value: 'Note: Details may not sum to totals due to rounding. Estimates are not mutually
         exclusive, so the components of refundable tax credits, other cash benefits, and other noncash
         benefits will not sum to the combined estimate shown in this table. '
-    - column: B
+    - column: D
       row: 4
-      expected_value: All people
+      expected_value: Under 18 years
     filters:
       census_cps_spm.element: school_lunch
     constraints:
@@ -745,7 +2310,7 @@ record_sets:
     table_record_kind: detail
   - value_id: child_support_received
     label: Child support received
-    ordinal: 9
+    ordinal: 8
     row_number: 17
     expected_row_header: Child support received
     guard_cells:
@@ -805,9 +2370,9 @@ record_sets:
       expected_value: 'Note: Details may not sum to totals due to rounding. Estimates are not mutually
         exclusive, so the components of refundable tax credits, other cash benefits, and other noncash
         benefits will not sum to the combined estimate shown in this table. '
-    - column: B
+    - column: D
       row: 4
-      expected_value: All people
+      expected_value: Under 18 years
     filters:
       census_cps_spm.element: child_support_received
     constraints:
@@ -818,7 +2383,7 @@ record_sets:
     table_record_kind: detail
   - value_id: tanf_general_assistance
     label: TANF/general assistance
-    ordinal: 10
+    ordinal: 9
     row_number: 18
     expected_row_header: TANF/general assistance3
     guard_cells:
@@ -878,9 +2443,9 @@ record_sets:
       expected_value: 'Note: Details may not sum to totals due to rounding. Estimates are not mutually
         exclusive, so the components of refundable tax credits, other cash benefits, and other noncash
         benefits will not sum to the combined estimate shown in this table. '
-    - column: B
+    - column: D
       row: 4
-      expected_value: All people
+      expected_value: Under 18 years
     filters:
       census_cps_spm.element: tanf_general_assistance
     constraints:
@@ -891,7 +2456,7 @@ record_sets:
     table_record_kind: detail
   - value_id: unemployment_insurance
     label: Unemployment insurance
-    ordinal: 11
+    ordinal: 10
     row_number: 19
     expected_row_header: Unemployment insurance
     guard_cells:
@@ -951,9 +2516,9 @@ record_sets:
       expected_value: 'Note: Details may not sum to totals due to rounding. Estimates are not mutually
         exclusive, so the components of refundable tax credits, other cash benefits, and other noncash
         benefits will not sum to the combined estimate shown in this table. '
-    - column: B
+    - column: D
       row: 4
-      expected_value: All people
+      expected_value: Under 18 years
     filters:
       census_cps_spm.element: unemployment_insurance
     constraints:
@@ -964,7 +2529,7 @@ record_sets:
     table_record_kind: detail
   - value_id: energy_assistance
     label: Energy assistance
-    ordinal: 12
+    ordinal: 11
     row_number: 20
     expected_row_header: Energy assistance
     guard_cells:
@@ -1024,9 +2589,9 @@ record_sets:
       expected_value: 'Note: Details may not sum to totals due to rounding. Estimates are not mutually
         exclusive, so the components of refundable tax credits, other cash benefits, and other noncash
         benefits will not sum to the combined estimate shown in this table. '
-    - column: B
+    - column: D
       row: 4
-      expected_value: All people
+      expected_value: Under 18 years
     filters:
       census_cps_spm.element: energy_assistance
     constraints:
@@ -1037,7 +2602,7 @@ record_sets:
     table_record_kind: detail
   - value_id: wic
     label: WIC
-    ordinal: 13
+    ordinal: 12
     row_number: 21
     expected_row_header: WIC3
     guard_cells:
@@ -1097,9 +2662,9 @@ record_sets:
       expected_value: 'Note: Details may not sum to totals due to rounding. Estimates are not mutually
         exclusive, so the components of refundable tax credits, other cash benefits, and other noncash
         benefits will not sum to the combined estimate shown in this table. '
-    - column: B
+    - column: D
       row: 4
-      expected_value: All people
+      expected_value: Under 18 years
     filters:
       census_cps_spm.element: wic
     constraints:
@@ -1110,7 +2675,7 @@ record_sets:
     table_record_kind: detail
   - value_id: workers_compensation
     label: Workers' compensation
-    ordinal: 14
+    ordinal: 13
     row_number: 22
     expected_row_header: Workers' compensation
     guard_cells:
@@ -1170,9 +2735,9 @@ record_sets:
       expected_value: 'Note: Details may not sum to totals due to rounding. Estimates are not mutually
         exclusive, so the components of refundable tax credits, other cash benefits, and other noncash
         benefits will not sum to the combined estimate shown in this table. '
-    - column: B
+    - column: D
       row: 4
-      expected_value: All people
+      expected_value: Under 18 years
     filters:
       census_cps_spm.element: workers_compensation
     constraints:
@@ -1183,7 +2748,7 @@ record_sets:
     table_record_kind: detail
   - value_id: child_support_paid
     label: Child support paid
-    ordinal: 15
+    ordinal: 14
     row_number: 24
     expected_row_header: Child support paid
     guard_cells:
@@ -1243,9 +2808,9 @@ record_sets:
       expected_value: 'Note: Details may not sum to totals due to rounding. Estimates are not mutually
         exclusive, so the components of refundable tax credits, other cash benefits, and other noncash
         benefits will not sum to the combined estimate shown in this table. '
-    - column: B
+    - column: D
       row: 4
-      expected_value: All people
+      expected_value: Under 18 years
     filters:
       census_cps_spm.element: child_support_paid
     constraints:
@@ -1256,7 +2821,7 @@ record_sets:
     table_record_kind: detail
   - value_id: federal_income_tax
     label: Federal income tax
-    ordinal: 16
+    ordinal: 15
     row_number: 25
     expected_row_header: Federal income tax
     guard_cells:
@@ -1316,9 +2881,9 @@ record_sets:
       expected_value: 'Note: Details may not sum to totals due to rounding. Estimates are not mutually
         exclusive, so the components of refundable tax credits, other cash benefits, and other noncash
         benefits will not sum to the combined estimate shown in this table. '
-    - column: B
+    - column: D
       row: 4
-      expected_value: All people
+      expected_value: Under 18 years
     filters:
       census_cps_spm.element: federal_income_tax
     constraints:
@@ -1329,7 +2894,7 @@ record_sets:
     table_record_kind: detail
   - value_id: work_expenses
     label: Work expenses
-    ordinal: 17
+    ordinal: 16
     row_number: 26
     expected_row_header: Work expenses
     guard_cells:
@@ -1389,9 +2954,9 @@ record_sets:
       expected_value: 'Note: Details may not sum to totals due to rounding. Estimates are not mutually
         exclusive, so the components of refundable tax credits, other cash benefits, and other noncash
         benefits will not sum to the combined estimate shown in this table. '
-    - column: B
+    - column: D
       row: 4
-      expected_value: All people
+      expected_value: Under 18 years
     filters:
       census_cps_spm.element: work_expenses
     constraints:
@@ -1402,7 +2967,7 @@ record_sets:
     table_record_kind: detail
   - value_id: fica
     label: FICA
-    ordinal: 18
+    ordinal: 17
     row_number: 27
     expected_row_header: FICA3
     guard_cells:
@@ -1462,9 +3027,9 @@ record_sets:
       expected_value: 'Note: Details may not sum to totals due to rounding. Estimates are not mutually
         exclusive, so the components of refundable tax credits, other cash benefits, and other noncash
         benefits will not sum to the combined estimate shown in this table. '
-    - column: B
+    - column: D
       row: 4
-      expected_value: All people
+      expected_value: Under 18 years
     filters:
       census_cps_spm.element: fica
     constraints:
@@ -1475,7 +3040,7 @@ record_sets:
     table_record_kind: detail
   - value_id: medical_expenses
     label: Medical expenses
-    ordinal: 19
+    ordinal: 18
     row_number: 28
     expected_row_header: Medical expenses
     guard_cells:
@@ -1535,9 +3100,9 @@ record_sets:
       expected_value: 'Note: Details may not sum to totals due to rounding. Estimates are not mutually
         exclusive, so the components of refundable tax credits, other cash benefits, and other noncash
         benefits will not sum to the combined estimate shown in this table. '
-    - column: B
+    - column: D
       row: 4
-      expected_value: All people
+      expected_value: Under 18 years
     filters:
       census_cps_spm.element: medical_expenses
     constraints:
@@ -1548,10 +3113,10 @@ record_sets:
     table_record_kind: detail
   measures:
   - measure_id: element_effect
-    label: SPM poverty count or element effect
+    label: Effect on number of people in SPM poverty
     ordinal: 0
-    column: B
-    source_column_id: B
+    column: D
+    source_column_id: D
     expected_column_header_row: 5
     expected_column_header: Number
     concept: census_cps_spm.element_effect
@@ -1572,16 +3137,18 @@ record_sets:
       value: estimate
       label: Statistic
   - measure_id: element_effect_margin_of_error
-    label: SPM poverty count or element effect (margin of error)
+    label: Effect on number of people in SPM poverty (margin of error)
     ordinal: 1
-    column: C
-    source_column_id: C
+    column: E
+    source_column_id: E
     expected_column_header_row: 5
     expected_column_header: Margin of error1 (±)
-    concept: census_cps_spm.element_effect
-    source_concept: census_cps_spm.element_effect
+    concept: census_cps_spm.element_effect_margin_of_error
+    source_concept: census_cps_spm.element_effect_margin_of_error
     concept_relation: source_label
     concept_authority: census
+    concept_evidence_notes: Census publishes this margin of error at the 90 percent confidence level.
+      Margins of error must not be added across rows.
     unit: count
     aggregation: sum
     value_scale: 1000
@@ -1595,9 +3162,9 @@ record_sets:
       operator: ==
       value: margin_of_error
       label: Statistic
-- record_set_id: census_cps_asec.p60_290.table_6.under_18
-  record_set_spec_id: census_cps_asec.p60_290.table_6.under_18.v1
-  source_record_id_prefix: census_cps_asec.p60_290.table_6.under_18
+- record_set_id: census_cps_asec.p60_290.table_6.under_18.baseline
+  record_set_spec_id: census_cps_asec.p60_290.table_6.under_18.baseline.v1
+  source_record_id_prefix: census_cps_asec.p60_290.table_6.under_18.baseline
   sheet_name: Table 6
   provenance_class: survey_aggregate
   survey_instrument: CPS ASEC
@@ -1608,9 +3175,13 @@ record_sets:
     start_date: '2025-01-01'
     end_date: '2025-12-31'
     source_period_label: '2025'
-    notes: CPS ASEC income year. The population is as of March of the following year (2026). Baseline
-      and element effects are published in thousands of people. Element effects retain the publisher's
-      signs. Margins of error use 90% confidence. The Z marker means rounds to zero and supplies no fact.
+    notes: 'CPS ASEC income year. The population is as of March of the following year (2026). Baseline
+      SPM poverty counts are published in thousands of people. Margins of error use 90% confidence. P60-290
+      Table 6 prints "Child Tax Credit (refundable portion)" and P60-287 Table B-7 prints "Refundable
+      Child Tax Credit". Both use the element ID refundable_child_tax_credit. Note: Details may not sum
+      to totals due to rounding. Estimates are not mutually exclusive, so the components of refundable
+      tax credits, other cash benefits, and other noncash benefits will not sum to the combined estimate
+      shown in this table.'
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -1699,9 +3270,96 @@ record_sets:
       value: baseline
       label: SPM element
     table_record_kind: total
+  measures:
+  - measure_id: people_below_poverty
+    label: People below poverty
+    ordinal: 0
+    column: D
+    source_column_id: D
+    expected_column_header_row: 5
+    expected_column_header: Number
+    concept: census_cps_spm.people_below_poverty
+    source_concept: census_cps_spm.people_below_poverty
+    concept_relation: source_label
+    concept_authority: census
+    unit: count
+    aggregation: sum
+    value_scale: 1000
+    expected_cell_type: number
+    filters:
+      statistic: estimate
+    source_column_dimensions:
+      statistic: estimate
+    constraints:
+    - variable: statistic
+      operator: ==
+      value: estimate
+      label: Statistic
+  - measure_id: people_below_poverty_margin_of_error
+    label: People below poverty (margin of error)
+    ordinal: 1
+    column: E
+    source_column_id: E
+    expected_column_header_row: 5
+    expected_column_header: Margin of error1 (±)
+    concept: census_cps_spm.people_below_poverty_margin_of_error
+    source_concept: census_cps_spm.people_below_poverty_margin_of_error
+    concept_relation: source_label
+    concept_authority: census
+    concept_evidence_notes: Census publishes this margin of error at the 90 percent confidence level.
+      Margins of error must not be added across rows.
+    unit: count
+    aggregation: sum
+    value_scale: 1000
+    expected_cell_type: number
+    filters:
+      statistic: margin_of_error
+    source_column_dimensions:
+      statistic: margin_of_error
+    constraints:
+    - variable: statistic
+      operator: ==
+      value: margin_of_error
+      label: Statistic
+- record_set_id: census_cps_asec.p60_290.table_6.18_to_64
+  record_set_spec_id: census_cps_asec.p60_290.table_6.18_to_64.v1
+  source_record_id_prefix: census_cps_asec.p60_290.table_6.18_to_64
+  sheet_name: Table 6
+  provenance_class: survey_aggregate
+  survey_instrument: CPS ASEC
+  period_type: calendar_year
+  period: 2025
+  period_coverage:
+    basis: calendar
+    start_date: '2025-01-01'
+    end_date: '2025-12-31'
+    source_period_label: '2025'
+    notes: 'CPS ASEC income year. The population is as of March of the following year (2026). Element
+      effects are published in thousands of people. Element effects retain the publisher''s signs. The
+      Z marker means rounds to zero and supplies no fact. Margins of error use 90% confidence. P60-290
+      Table 6 prints "Child Tax Credit (refundable portion)" and P60-287 Table B-7 prints "Refundable
+      Child Tax Credit". Both use the element ID refundable_child_tax_credit. Note: Details may not sum
+      to totals due to rounding. Estimates are not mutually exclusive, so the components of refundable
+      tax credits, other cash benefits, and other noncash benefits will not sum to the combined estimate
+      shown in this table.'
+  geography_id: 0100000US
+  geography_level: country
+  geography_name: United States
+  geography_vintage: current
+  entity: person
+  domain: poverty
+  groupby_dimension: census_cps_spm.element
+  shared_filters:
+    age_band: 18_to_64
+  shared_constraints:
+  - variable: age_band
+    operator: ==
+    value: 18_to_64
+    label: Age band
+  rows:
   - value_id: social_security
     label: Social Security
-    ordinal: 1
+    ordinal: 0
     row_number: 9
     expected_row_header: Social Security
     guard_cells:
@@ -1761,9 +3419,9 @@ record_sets:
       expected_value: 'Note: Details may not sum to totals due to rounding. Estimates are not mutually
         exclusive, so the components of refundable tax credits, other cash benefits, and other noncash
         benefits will not sum to the combined estimate shown in this table. '
-    - column: D
+    - column: F
       row: 4
-      expected_value: Under 18 years
+      expected_value: 18 to 64 years
     filters:
       census_cps_spm.element: social_security
     constraints:
@@ -1774,7 +3432,7 @@ record_sets:
     table_record_kind: detail
   - value_id: refundable_tax_credits
     label: Refundable tax credits
-    ordinal: 2
+    ordinal: 1
     row_number: 10
     expected_row_header: Refundable tax credits2
     guard_cells:
@@ -1834,9 +3492,9 @@ record_sets:
       expected_value: 'Note: Details may not sum to totals due to rounding. Estimates are not mutually
         exclusive, so the components of refundable tax credits, other cash benefits, and other noncash
         benefits will not sum to the combined estimate shown in this table. '
-    - column: D
+    - column: F
       row: 4
-      expected_value: Under 18 years
+      expected_value: 18 to 64 years
     filters:
       census_cps_spm.element: refundable_tax_credits
     constraints:
@@ -1847,7 +3505,7 @@ record_sets:
     table_record_kind: detail
   - value_id: earned_income_tax_credit_eitc
     label: Earned Income Tax Credit (EITC)
-    ordinal: 3
+    ordinal: 2
     row_number: 11
     expected_row_header: Earned Income Tax Credit (EITC)
     guard_cells:
@@ -1907,9 +3565,9 @@ record_sets:
       expected_value: 'Note: Details may not sum to totals due to rounding. Estimates are not mutually
         exclusive, so the components of refundable tax credits, other cash benefits, and other noncash
         benefits will not sum to the combined estimate shown in this table. '
-    - column: D
+    - column: F
       row: 4
-      expected_value: Under 18 years
+      expected_value: 18 to 64 years
     filters:
       census_cps_spm.element: earned_income_tax_credit_eitc
     constraints:
@@ -1920,7 +3578,7 @@ record_sets:
     table_record_kind: detail
   - value_id: snap
     label: SNAP
-    ordinal: 4
+    ordinal: 3
     row_number: 12
     expected_row_header: SNAP3
     guard_cells:
@@ -1980,9 +3638,9 @@ record_sets:
       expected_value: 'Note: Details may not sum to totals due to rounding. Estimates are not mutually
         exclusive, so the components of refundable tax credits, other cash benefits, and other noncash
         benefits will not sum to the combined estimate shown in this table. '
-    - column: D
+    - column: F
       row: 4
-      expected_value: Under 18 years
+      expected_value: 18 to 64 years
     filters:
       census_cps_spm.element: snap
     constraints:
@@ -1993,7 +3651,7 @@ record_sets:
     table_record_kind: detail
   - value_id: refundable_child_tax_credit
     label: Refundable Child Tax Credit
-    ordinal: 5
+    ordinal: 4
     row_number: 13
     expected_row_header: Child Tax Credit (refundable portion)
     guard_cells:
@@ -2053,9 +3711,9 @@ record_sets:
       expected_value: 'Note: Details may not sum to totals due to rounding. Estimates are not mutually
         exclusive, so the components of refundable tax credits, other cash benefits, and other noncash
         benefits will not sum to the combined estimate shown in this table. '
-    - column: D
+    - column: F
       row: 4
-      expected_value: Under 18 years
+      expected_value: 18 to 64 years
     filters:
       census_cps_spm.element: refundable_child_tax_credit
     constraints:
@@ -2066,7 +3724,7 @@ record_sets:
     table_record_kind: detail
   - value_id: ssi
     label: SSI
-    ordinal: 6
+    ordinal: 5
     row_number: 14
     expected_row_header: SSI3
     guard_cells:
@@ -2126,9 +3784,9 @@ record_sets:
       expected_value: 'Note: Details may not sum to totals due to rounding. Estimates are not mutually
         exclusive, so the components of refundable tax credits, other cash benefits, and other noncash
         benefits will not sum to the combined estimate shown in this table. '
-    - column: D
+    - column: F
       row: 4
-      expected_value: Under 18 years
+      expected_value: 18 to 64 years
     filters:
       census_cps_spm.element: ssi
     constraints:
@@ -2139,7 +3797,7 @@ record_sets:
     table_record_kind: detail
   - value_id: housing_subsidies
     label: Housing subsidies
-    ordinal: 7
+    ordinal: 6
     row_number: 15
     expected_row_header: Housing subsidies
     guard_cells:
@@ -2199,9 +3857,9 @@ record_sets:
       expected_value: 'Note: Details may not sum to totals due to rounding. Estimates are not mutually
         exclusive, so the components of refundable tax credits, other cash benefits, and other noncash
         benefits will not sum to the combined estimate shown in this table. '
-    - column: D
+    - column: F
       row: 4
-      expected_value: Under 18 years
+      expected_value: 18 to 64 years
     filters:
       census_cps_spm.element: housing_subsidies
     constraints:
@@ -2212,7 +3870,7 @@ record_sets:
     table_record_kind: detail
   - value_id: school_lunch
     label: School lunch
-    ordinal: 8
+    ordinal: 7
     row_number: 16
     expected_row_header: School lunch
     guard_cells:
@@ -2272,9 +3930,9 @@ record_sets:
       expected_value: 'Note: Details may not sum to totals due to rounding. Estimates are not mutually
         exclusive, so the components of refundable tax credits, other cash benefits, and other noncash
         benefits will not sum to the combined estimate shown in this table. '
-    - column: D
+    - column: F
       row: 4
-      expected_value: Under 18 years
+      expected_value: 18 to 64 years
     filters:
       census_cps_spm.element: school_lunch
     constraints:
@@ -2285,7 +3943,7 @@ record_sets:
     table_record_kind: detail
   - value_id: child_support_received
     label: Child support received
-    ordinal: 9
+    ordinal: 8
     row_number: 17
     expected_row_header: Child support received
     guard_cells:
@@ -2345,9 +4003,9 @@ record_sets:
       expected_value: 'Note: Details may not sum to totals due to rounding. Estimates are not mutually
         exclusive, so the components of refundable tax credits, other cash benefits, and other noncash
         benefits will not sum to the combined estimate shown in this table. '
-    - column: D
+    - column: F
       row: 4
-      expected_value: Under 18 years
+      expected_value: 18 to 64 years
     filters:
       census_cps_spm.element: child_support_received
     constraints:
@@ -2358,7 +4016,7 @@ record_sets:
     table_record_kind: detail
   - value_id: tanf_general_assistance
     label: TANF/general assistance
-    ordinal: 10
+    ordinal: 9
     row_number: 18
     expected_row_header: TANF/general assistance3
     guard_cells:
@@ -2418,9 +4076,9 @@ record_sets:
       expected_value: 'Note: Details may not sum to totals due to rounding. Estimates are not mutually
         exclusive, so the components of refundable tax credits, other cash benefits, and other noncash
         benefits will not sum to the combined estimate shown in this table. '
-    - column: D
+    - column: F
       row: 4
-      expected_value: Under 18 years
+      expected_value: 18 to 64 years
     filters:
       census_cps_spm.element: tanf_general_assistance
     constraints:
@@ -2431,7 +4089,7 @@ record_sets:
     table_record_kind: detail
   - value_id: unemployment_insurance
     label: Unemployment insurance
-    ordinal: 11
+    ordinal: 10
     row_number: 19
     expected_row_header: Unemployment insurance
     guard_cells:
@@ -2491,9 +4149,9 @@ record_sets:
       expected_value: 'Note: Details may not sum to totals due to rounding. Estimates are not mutually
         exclusive, so the components of refundable tax credits, other cash benefits, and other noncash
         benefits will not sum to the combined estimate shown in this table. '
-    - column: D
+    - column: F
       row: 4
-      expected_value: Under 18 years
+      expected_value: 18 to 64 years
     filters:
       census_cps_spm.element: unemployment_insurance
     constraints:
@@ -2504,7 +4162,7 @@ record_sets:
     table_record_kind: detail
   - value_id: energy_assistance
     label: Energy assistance
-    ordinal: 12
+    ordinal: 11
     row_number: 20
     expected_row_header: Energy assistance
     guard_cells:
@@ -2564,9 +4222,9 @@ record_sets:
       expected_value: 'Note: Details may not sum to totals due to rounding. Estimates are not mutually
         exclusive, so the components of refundable tax credits, other cash benefits, and other noncash
         benefits will not sum to the combined estimate shown in this table. '
-    - column: D
+    - column: F
       row: 4
-      expected_value: Under 18 years
+      expected_value: 18 to 64 years
     filters:
       census_cps_spm.element: energy_assistance
     constraints:
@@ -2577,7 +4235,7 @@ record_sets:
     table_record_kind: detail
   - value_id: wic
     label: WIC
-    ordinal: 13
+    ordinal: 12
     row_number: 21
     expected_row_header: WIC3
     guard_cells:
@@ -2637,9 +4295,9 @@ record_sets:
       expected_value: 'Note: Details may not sum to totals due to rounding. Estimates are not mutually
         exclusive, so the components of refundable tax credits, other cash benefits, and other noncash
         benefits will not sum to the combined estimate shown in this table. '
-    - column: D
+    - column: F
       row: 4
-      expected_value: Under 18 years
+      expected_value: 18 to 64 years
     filters:
       census_cps_spm.element: wic
     constraints:
@@ -2650,7 +4308,7 @@ record_sets:
     table_record_kind: detail
   - value_id: workers_compensation
     label: Workers' compensation
-    ordinal: 14
+    ordinal: 13
     row_number: 22
     expected_row_header: Workers' compensation
     guard_cells:
@@ -2710,9 +4368,9 @@ record_sets:
       expected_value: 'Note: Details may not sum to totals due to rounding. Estimates are not mutually
         exclusive, so the components of refundable tax credits, other cash benefits, and other noncash
         benefits will not sum to the combined estimate shown in this table. '
-    - column: D
+    - column: F
       row: 4
-      expected_value: Under 18 years
+      expected_value: 18 to 64 years
     filters:
       census_cps_spm.element: workers_compensation
     constraints:
@@ -2723,7 +4381,7 @@ record_sets:
     table_record_kind: detail
   - value_id: child_support_paid
     label: Child support paid
-    ordinal: 15
+    ordinal: 14
     row_number: 24
     expected_row_header: Child support paid
     guard_cells:
@@ -2783,9 +4441,9 @@ record_sets:
       expected_value: 'Note: Details may not sum to totals due to rounding. Estimates are not mutually
         exclusive, so the components of refundable tax credits, other cash benefits, and other noncash
         benefits will not sum to the combined estimate shown in this table. '
-    - column: D
+    - column: F
       row: 4
-      expected_value: Under 18 years
+      expected_value: 18 to 64 years
     filters:
       census_cps_spm.element: child_support_paid
     constraints:
@@ -2796,7 +4454,7 @@ record_sets:
     table_record_kind: detail
   - value_id: federal_income_tax
     label: Federal income tax
-    ordinal: 16
+    ordinal: 15
     row_number: 25
     expected_row_header: Federal income tax
     guard_cells:
@@ -2856,9 +4514,9 @@ record_sets:
       expected_value: 'Note: Details may not sum to totals due to rounding. Estimates are not mutually
         exclusive, so the components of refundable tax credits, other cash benefits, and other noncash
         benefits will not sum to the combined estimate shown in this table. '
-    - column: D
+    - column: F
       row: 4
-      expected_value: Under 18 years
+      expected_value: 18 to 64 years
     filters:
       census_cps_spm.element: federal_income_tax
     constraints:
@@ -2869,7 +4527,7 @@ record_sets:
     table_record_kind: detail
   - value_id: work_expenses
     label: Work expenses
-    ordinal: 17
+    ordinal: 16
     row_number: 26
     expected_row_header: Work expenses
     guard_cells:
@@ -2929,9 +4587,9 @@ record_sets:
       expected_value: 'Note: Details may not sum to totals due to rounding. Estimates are not mutually
         exclusive, so the components of refundable tax credits, other cash benefits, and other noncash
         benefits will not sum to the combined estimate shown in this table. '
-    - column: D
+    - column: F
       row: 4
-      expected_value: Under 18 years
+      expected_value: 18 to 64 years
     filters:
       census_cps_spm.element: work_expenses
     constraints:
@@ -2942,7 +4600,7 @@ record_sets:
     table_record_kind: detail
   - value_id: fica
     label: FICA
-    ordinal: 18
+    ordinal: 17
     row_number: 27
     expected_row_header: FICA3
     guard_cells:
@@ -3002,9 +4660,9 @@ record_sets:
       expected_value: 'Note: Details may not sum to totals due to rounding. Estimates are not mutually
         exclusive, so the components of refundable tax credits, other cash benefits, and other noncash
         benefits will not sum to the combined estimate shown in this table. '
-    - column: D
+    - column: F
       row: 4
-      expected_value: Under 18 years
+      expected_value: 18 to 64 years
     filters:
       census_cps_spm.element: fica
     constraints:
@@ -3015,7 +4673,7 @@ record_sets:
     table_record_kind: detail
   - value_id: medical_expenses
     label: Medical expenses
-    ordinal: 19
+    ordinal: 18
     row_number: 28
     expected_row_header: Medical expenses
     guard_cells:
@@ -3075,9 +4733,9 @@ record_sets:
       expected_value: 'Note: Details may not sum to totals due to rounding. Estimates are not mutually
         exclusive, so the components of refundable tax credits, other cash benefits, and other noncash
         benefits will not sum to the combined estimate shown in this table. '
-    - column: D
+    - column: F
       row: 4
-      expected_value: Under 18 years
+      expected_value: 18 to 64 years
     filters:
       census_cps_spm.element: medical_expenses
     constraints:
@@ -3088,10 +4746,10 @@ record_sets:
     table_record_kind: detail
   measures:
   - measure_id: element_effect
-    label: SPM poverty count or element effect
+    label: Effect on number of people in SPM poverty
     ordinal: 0
-    column: D
-    source_column_id: D
+    column: F
+    source_column_id: F
     expected_column_header_row: 5
     expected_column_header: Number
     concept: census_cps_spm.element_effect
@@ -3112,16 +4770,18 @@ record_sets:
       value: estimate
       label: Statistic
   - measure_id: element_effect_margin_of_error
-    label: SPM poverty count or element effect (margin of error)
+    label: Effect on number of people in SPM poverty (margin of error)
     ordinal: 1
-    column: E
-    source_column_id: E
+    column: G
+    source_column_id: G
     expected_column_header_row: 5
     expected_column_header: Margin of error1 (±)
-    concept: census_cps_spm.element_effect
-    source_concept: census_cps_spm.element_effect
+    concept: census_cps_spm.element_effect_margin_of_error
+    source_concept: census_cps_spm.element_effect_margin_of_error
     concept_relation: source_label
     concept_authority: census
+    concept_evidence_notes: Census publishes this margin of error at the 90 percent confidence level.
+      Margins of error must not be added across rows.
     unit: count
     aggregation: sum
     value_scale: 1000
@@ -3135,9 +4795,9 @@ record_sets:
       operator: ==
       value: margin_of_error
       label: Statistic
-- record_set_id: census_cps_asec.p60_290.table_6.18_to_64
-  record_set_spec_id: census_cps_asec.p60_290.table_6.18_to_64.v1
-  source_record_id_prefix: census_cps_asec.p60_290.table_6.18_to_64
+- record_set_id: census_cps_asec.p60_290.table_6.18_to_64.baseline
+  record_set_spec_id: census_cps_asec.p60_290.table_6.18_to_64.baseline.v1
+  source_record_id_prefix: census_cps_asec.p60_290.table_6.18_to_64.baseline
   sheet_name: Table 6
   provenance_class: survey_aggregate
   survey_instrument: CPS ASEC
@@ -3148,9 +4808,13 @@ record_sets:
     start_date: '2025-01-01'
     end_date: '2025-12-31'
     source_period_label: '2025'
-    notes: CPS ASEC income year. The population is as of March of the following year (2026). Baseline
-      and element effects are published in thousands of people. Element effects retain the publisher's
-      signs. Margins of error use 90% confidence. The Z marker means rounds to zero and supplies no fact.
+    notes: 'CPS ASEC income year. The population is as of March of the following year (2026). Baseline
+      SPM poverty counts are published in thousands of people. Margins of error use 90% confidence. P60-290
+      Table 6 prints "Child Tax Credit (refundable portion)" and P60-287 Table B-7 prints "Refundable
+      Child Tax Credit". Both use the element ID refundable_child_tax_credit. Note: Details may not sum
+      to totals due to rounding. Estimates are not mutually exclusive, so the components of refundable
+      tax credits, other cash benefits, and other noncash benefits will not sum to the combined estimate
+      shown in this table.'
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -3239,9 +4903,96 @@ record_sets:
       value: baseline
       label: SPM element
     table_record_kind: total
+  measures:
+  - measure_id: people_below_poverty
+    label: People below poverty
+    ordinal: 0
+    column: F
+    source_column_id: F
+    expected_column_header_row: 5
+    expected_column_header: Number
+    concept: census_cps_spm.people_below_poverty
+    source_concept: census_cps_spm.people_below_poverty
+    concept_relation: source_label
+    concept_authority: census
+    unit: count
+    aggregation: sum
+    value_scale: 1000
+    expected_cell_type: number
+    filters:
+      statistic: estimate
+    source_column_dimensions:
+      statistic: estimate
+    constraints:
+    - variable: statistic
+      operator: ==
+      value: estimate
+      label: Statistic
+  - measure_id: people_below_poverty_margin_of_error
+    label: People below poverty (margin of error)
+    ordinal: 1
+    column: G
+    source_column_id: G
+    expected_column_header_row: 5
+    expected_column_header: Margin of error1 (±)
+    concept: census_cps_spm.people_below_poverty_margin_of_error
+    source_concept: census_cps_spm.people_below_poverty_margin_of_error
+    concept_relation: source_label
+    concept_authority: census
+    concept_evidence_notes: Census publishes this margin of error at the 90 percent confidence level.
+      Margins of error must not be added across rows.
+    unit: count
+    aggregation: sum
+    value_scale: 1000
+    expected_cell_type: number
+    filters:
+      statistic: margin_of_error
+    source_column_dimensions:
+      statistic: margin_of_error
+    constraints:
+    - variable: statistic
+      operator: ==
+      value: margin_of_error
+      label: Statistic
+- record_set_id: census_cps_asec.p60_290.table_6.65_and_over
+  record_set_spec_id: census_cps_asec.p60_290.table_6.65_and_over.v1
+  source_record_id_prefix: census_cps_asec.p60_290.table_6.65_and_over
+  sheet_name: Table 6
+  provenance_class: survey_aggregate
+  survey_instrument: CPS ASEC
+  period_type: calendar_year
+  period: 2025
+  period_coverage:
+    basis: calendar
+    start_date: '2025-01-01'
+    end_date: '2025-12-31'
+    source_period_label: '2025'
+    notes: 'CPS ASEC income year. The population is as of March of the following year (2026). Element
+      effects are published in thousands of people. Element effects retain the publisher''s signs. The
+      Z marker means rounds to zero and supplies no fact. Margins of error use 90% confidence. P60-290
+      Table 6 prints "Child Tax Credit (refundable portion)" and P60-287 Table B-7 prints "Refundable
+      Child Tax Credit". Both use the element ID refundable_child_tax_credit. Note: Details may not sum
+      to totals due to rounding. Estimates are not mutually exclusive, so the components of refundable
+      tax credits, other cash benefits, and other noncash benefits will not sum to the combined estimate
+      shown in this table.'
+  geography_id: 0100000US
+  geography_level: country
+  geography_name: United States
+  geography_vintage: current
+  entity: person
+  domain: poverty
+  groupby_dimension: census_cps_spm.element
+  shared_filters:
+    age_band: 65_and_over
+  shared_constraints:
+  - variable: age_band
+    operator: ==
+    value: 65_and_over
+    label: Age band
+  rows:
   - value_id: social_security
     label: Social Security
-    ordinal: 1
+    ordinal: 0
     row_number: 9
     expected_row_header: Social Security
     guard_cells:
@@ -3301,9 +5052,9 @@ record_sets:
       expected_value: 'Note: Details may not sum to totals due to rounding. Estimates are not mutually
         exclusive, so the components of refundable tax credits, other cash benefits, and other noncash
         benefits will not sum to the combined estimate shown in this table. '
-    - column: F
+    - column: H
       row: 4
-      expected_value: 18 to 64 years
+      expected_value: 65 years and older
     filters:
       census_cps_spm.element: social_security
     constraints:
@@ -3314,7 +5065,7 @@ record_sets:
     table_record_kind: detail
   - value_id: refundable_tax_credits
     label: Refundable tax credits
-    ordinal: 2
+    ordinal: 1
     row_number: 10
     expected_row_header: Refundable tax credits2
     guard_cells:
@@ -3374,9 +5125,9 @@ record_sets:
       expected_value: 'Note: Details may not sum to totals due to rounding. Estimates are not mutually
         exclusive, so the components of refundable tax credits, other cash benefits, and other noncash
         benefits will not sum to the combined estimate shown in this table. '
-    - column: F
+    - column: H
       row: 4
-      expected_value: 18 to 64 years
+      expected_value: 65 years and older
     filters:
       census_cps_spm.element: refundable_tax_credits
     constraints:
@@ -3387,7 +5138,7 @@ record_sets:
     table_record_kind: detail
   - value_id: earned_income_tax_credit_eitc
     label: Earned Income Tax Credit (EITC)
-    ordinal: 3
+    ordinal: 2
     row_number: 11
     expected_row_header: Earned Income Tax Credit (EITC)
     guard_cells:
@@ -3447,9 +5198,9 @@ record_sets:
       expected_value: 'Note: Details may not sum to totals due to rounding. Estimates are not mutually
         exclusive, so the components of refundable tax credits, other cash benefits, and other noncash
         benefits will not sum to the combined estimate shown in this table. '
-    - column: F
+    - column: H
       row: 4
-      expected_value: 18 to 64 years
+      expected_value: 65 years and older
     filters:
       census_cps_spm.element: earned_income_tax_credit_eitc
     constraints:
@@ -3460,7 +5211,7 @@ record_sets:
     table_record_kind: detail
   - value_id: snap
     label: SNAP
-    ordinal: 4
+    ordinal: 3
     row_number: 12
     expected_row_header: SNAP3
     guard_cells:
@@ -3520,9 +5271,9 @@ record_sets:
       expected_value: 'Note: Details may not sum to totals due to rounding. Estimates are not mutually
         exclusive, so the components of refundable tax credits, other cash benefits, and other noncash
         benefits will not sum to the combined estimate shown in this table. '
-    - column: F
+    - column: H
       row: 4
-      expected_value: 18 to 64 years
+      expected_value: 65 years and older
     filters:
       census_cps_spm.element: snap
     constraints:
@@ -3533,7 +5284,7 @@ record_sets:
     table_record_kind: detail
   - value_id: refundable_child_tax_credit
     label: Refundable Child Tax Credit
-    ordinal: 5
+    ordinal: 4
     row_number: 13
     expected_row_header: Child Tax Credit (refundable portion)
     guard_cells:
@@ -3593,9 +5344,9 @@ record_sets:
       expected_value: 'Note: Details may not sum to totals due to rounding. Estimates are not mutually
         exclusive, so the components of refundable tax credits, other cash benefits, and other noncash
         benefits will not sum to the combined estimate shown in this table. '
-    - column: F
+    - column: H
       row: 4
-      expected_value: 18 to 64 years
+      expected_value: 65 years and older
     filters:
       census_cps_spm.element: refundable_child_tax_credit
     constraints:
@@ -3606,7 +5357,7 @@ record_sets:
     table_record_kind: detail
   - value_id: ssi
     label: SSI
-    ordinal: 6
+    ordinal: 5
     row_number: 14
     expected_row_header: SSI3
     guard_cells:
@@ -3666,9 +5417,9 @@ record_sets:
       expected_value: 'Note: Details may not sum to totals due to rounding. Estimates are not mutually
         exclusive, so the components of refundable tax credits, other cash benefits, and other noncash
         benefits will not sum to the combined estimate shown in this table. '
-    - column: F
+    - column: H
       row: 4
-      expected_value: 18 to 64 years
+      expected_value: 65 years and older
     filters:
       census_cps_spm.element: ssi
     constraints:
@@ -3679,7 +5430,7 @@ record_sets:
     table_record_kind: detail
   - value_id: housing_subsidies
     label: Housing subsidies
-    ordinal: 7
+    ordinal: 6
     row_number: 15
     expected_row_header: Housing subsidies
     guard_cells:
@@ -3739,9 +5490,9 @@ record_sets:
       expected_value: 'Note: Details may not sum to totals due to rounding. Estimates are not mutually
         exclusive, so the components of refundable tax credits, other cash benefits, and other noncash
         benefits will not sum to the combined estimate shown in this table. '
-    - column: F
+    - column: H
       row: 4
-      expected_value: 18 to 64 years
+      expected_value: 65 years and older
     filters:
       census_cps_spm.element: housing_subsidies
     constraints:
@@ -3752,7 +5503,7 @@ record_sets:
     table_record_kind: detail
   - value_id: school_lunch
     label: School lunch
-    ordinal: 8
+    ordinal: 7
     row_number: 16
     expected_row_header: School lunch
     guard_cells:
@@ -3812,9 +5563,9 @@ record_sets:
       expected_value: 'Note: Details may not sum to totals due to rounding. Estimates are not mutually
         exclusive, so the components of refundable tax credits, other cash benefits, and other noncash
         benefits will not sum to the combined estimate shown in this table. '
-    - column: F
+    - column: H
       row: 4
-      expected_value: 18 to 64 years
+      expected_value: 65 years and older
     filters:
       census_cps_spm.element: school_lunch
     constraints:
@@ -3825,7 +5576,7 @@ record_sets:
     table_record_kind: detail
   - value_id: child_support_received
     label: Child support received
-    ordinal: 9
+    ordinal: 8
     row_number: 17
     expected_row_header: Child support received
     guard_cells:
@@ -3885,9 +5636,9 @@ record_sets:
       expected_value: 'Note: Details may not sum to totals due to rounding. Estimates are not mutually
         exclusive, so the components of refundable tax credits, other cash benefits, and other noncash
         benefits will not sum to the combined estimate shown in this table. '
-    - column: F
+    - column: H
       row: 4
-      expected_value: 18 to 64 years
+      expected_value: 65 years and older
     filters:
       census_cps_spm.element: child_support_received
     constraints:
@@ -3898,7 +5649,7 @@ record_sets:
     table_record_kind: detail
   - value_id: tanf_general_assistance
     label: TANF/general assistance
-    ordinal: 10
+    ordinal: 9
     row_number: 18
     expected_row_header: TANF/general assistance3
     guard_cells:
@@ -3958,9 +5709,9 @@ record_sets:
       expected_value: 'Note: Details may not sum to totals due to rounding. Estimates are not mutually
         exclusive, so the components of refundable tax credits, other cash benefits, and other noncash
         benefits will not sum to the combined estimate shown in this table. '
-    - column: F
+    - column: H
       row: 4
-      expected_value: 18 to 64 years
+      expected_value: 65 years and older
     filters:
       census_cps_spm.element: tanf_general_assistance
     constraints:
@@ -3971,7 +5722,7 @@ record_sets:
     table_record_kind: detail
   - value_id: unemployment_insurance
     label: Unemployment insurance
-    ordinal: 11
+    ordinal: 10
     row_number: 19
     expected_row_header: Unemployment insurance
     guard_cells:
@@ -4031,9 +5782,9 @@ record_sets:
       expected_value: 'Note: Details may not sum to totals due to rounding. Estimates are not mutually
         exclusive, so the components of refundable tax credits, other cash benefits, and other noncash
         benefits will not sum to the combined estimate shown in this table. '
-    - column: F
+    - column: H
       row: 4
-      expected_value: 18 to 64 years
+      expected_value: 65 years and older
     filters:
       census_cps_spm.element: unemployment_insurance
     constraints:
@@ -4044,7 +5795,7 @@ record_sets:
     table_record_kind: detail
   - value_id: energy_assistance
     label: Energy assistance
-    ordinal: 12
+    ordinal: 11
     row_number: 20
     expected_row_header: Energy assistance
     guard_cells:
@@ -4104,9 +5855,9 @@ record_sets:
       expected_value: 'Note: Details may not sum to totals due to rounding. Estimates are not mutually
         exclusive, so the components of refundable tax credits, other cash benefits, and other noncash
         benefits will not sum to the combined estimate shown in this table. '
-    - column: F
+    - column: H
       row: 4
-      expected_value: 18 to 64 years
+      expected_value: 65 years and older
     filters:
       census_cps_spm.element: energy_assistance
     constraints:
@@ -4115,82 +5866,9 @@ record_sets:
       value: energy_assistance
       label: SPM element
     table_record_kind: detail
-  - value_id: wic
-    label: WIC
-    ordinal: 13
-    row_number: 21
-    expected_row_header: WIC3
-    guard_cells:
-    - column: A
-      row: 2
-      expected_value: 'Table 6.
-
-        Effect of Individual Elements on the Number of Individuals in Poverty Using the Supplemental Poverty
-        Measure: 2024 and 2025'
-    - column: A
-      row: 3
-      expected_value: (Numbers and margin of error in thousands. People as of March of the following year.
-        Information on confidentiality protection, sampling error, nonsampling error, and definitions
-        is available at <https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar26.pdf>)
-    - column: A
-      row: 4
-      expected_value: Element
-    - column: A
-      row: 6
-      expected_value: '............................2025'
-    - column: A
-      row: 8
-      expected_value: Effect of Additions
-    - column: A
-      row: 23
-      expected_value: Effect of Subtractions
-    - column: A
-      row: 29
-      expected_value: Element
-    - column: A
-      row: 31
-      expected_value: '............................20244'
-    - column: A
-      row: 54
-      expected_value: Z Rounds to zero.
-    - column: A
-      row: 55
-      expected_value: 1 A margin of error (MOE) is a measure of an estimate's variability. The larger
-        the MOE in relation to the size of the estimate, the less reliable the estimate. This number,
-        when added to and subtracted from the estimate, forms the 90 percent confidence interval. MOEs
-        shown in this table are based on standard errors calculated using replicate weights.
-    - column: A
-      row: 56
-      expected_value: 2 Refundable tax credits include the Earned Income Tax Credit (EITC) and the refundable
-        portion of the Child Tax Credit.
-    - column: A
-      row: 57
-      expected_value: 3 SNAP is the Supplemental Nutrition Assistance Program; SSI is Supplemental Security
-        Income; TANF is Temporary Assistance for Needy Families; WIC is the Special Supplemental Nutrition
-        Program for Women, Infants, and Children; FICA is the Federal Insurance Contributions Act.
-    - column: A
-      row: 58
-      expected_value: 4 Estimates for 2024 may not match those published last year due to the implementation
-        of Vintage 2025 population controls.
-    - column: A
-      row: 59
-      expected_value: 'Note: Details may not sum to totals due to rounding. Estimates are not mutually
-        exclusive, so the components of refundable tax credits, other cash benefits, and other noncash
-        benefits will not sum to the combined estimate shown in this table. '
-    - column: F
-      row: 4
-      expected_value: 18 to 64 years
-    filters:
-      census_cps_spm.element: wic
-    constraints:
-    - variable: census_cps_spm.element
-      operator: ==
-      value: wic
-      label: SPM element
-    table_record_kind: detail
   - value_id: workers_compensation
     label: Workers' compensation
-    ordinal: 14
+    ordinal: 12
     row_number: 22
     expected_row_header: Workers' compensation
     guard_cells:
@@ -4250,9 +5928,9 @@ record_sets:
       expected_value: 'Note: Details may not sum to totals due to rounding. Estimates are not mutually
         exclusive, so the components of refundable tax credits, other cash benefits, and other noncash
         benefits will not sum to the combined estimate shown in this table. '
-    - column: F
+    - column: H
       row: 4
-      expected_value: 18 to 64 years
+      expected_value: 65 years and older
     filters:
       census_cps_spm.element: workers_compensation
     constraints:
@@ -4263,7 +5941,7 @@ record_sets:
     table_record_kind: detail
   - value_id: child_support_paid
     label: Child support paid
-    ordinal: 15
+    ordinal: 13
     row_number: 24
     expected_row_header: Child support paid
     guard_cells:
@@ -4323,9 +6001,9 @@ record_sets:
       expected_value: 'Note: Details may not sum to totals due to rounding. Estimates are not mutually
         exclusive, so the components of refundable tax credits, other cash benefits, and other noncash
         benefits will not sum to the combined estimate shown in this table. '
-    - column: F
+    - column: H
       row: 4
-      expected_value: 18 to 64 years
+      expected_value: 65 years and older
     filters:
       census_cps_spm.element: child_support_paid
     constraints:
@@ -4336,7 +6014,7 @@ record_sets:
     table_record_kind: detail
   - value_id: federal_income_tax
     label: Federal income tax
-    ordinal: 16
+    ordinal: 14
     row_number: 25
     expected_row_header: Federal income tax
     guard_cells:
@@ -4396,9 +6074,9 @@ record_sets:
       expected_value: 'Note: Details may not sum to totals due to rounding. Estimates are not mutually
         exclusive, so the components of refundable tax credits, other cash benefits, and other noncash
         benefits will not sum to the combined estimate shown in this table. '
-    - column: F
+    - column: H
       row: 4
-      expected_value: 18 to 64 years
+      expected_value: 65 years and older
     filters:
       census_cps_spm.element: federal_income_tax
     constraints:
@@ -4409,7 +6087,7 @@ record_sets:
     table_record_kind: detail
   - value_id: work_expenses
     label: Work expenses
-    ordinal: 17
+    ordinal: 15
     row_number: 26
     expected_row_header: Work expenses
     guard_cells:
@@ -4469,9 +6147,9 @@ record_sets:
       expected_value: 'Note: Details may not sum to totals due to rounding. Estimates are not mutually
         exclusive, so the components of refundable tax credits, other cash benefits, and other noncash
         benefits will not sum to the combined estimate shown in this table. '
-    - column: F
+    - column: H
       row: 4
-      expected_value: 18 to 64 years
+      expected_value: 65 years and older
     filters:
       census_cps_spm.element: work_expenses
     constraints:
@@ -4482,7 +6160,7 @@ record_sets:
     table_record_kind: detail
   - value_id: fica
     label: FICA
-    ordinal: 18
+    ordinal: 16
     row_number: 27
     expected_row_header: FICA3
     guard_cells:
@@ -4542,9 +6220,9 @@ record_sets:
       expected_value: 'Note: Details may not sum to totals due to rounding. Estimates are not mutually
         exclusive, so the components of refundable tax credits, other cash benefits, and other noncash
         benefits will not sum to the combined estimate shown in this table. '
-    - column: F
+    - column: H
       row: 4
-      expected_value: 18 to 64 years
+      expected_value: 65 years and older
     filters:
       census_cps_spm.element: fica
     constraints:
@@ -4555,7 +6233,7 @@ record_sets:
     table_record_kind: detail
   - value_id: medical_expenses
     label: Medical expenses
-    ordinal: 19
+    ordinal: 17
     row_number: 28
     expected_row_header: Medical expenses
     guard_cells:
@@ -4615,9 +6293,9 @@ record_sets:
       expected_value: 'Note: Details may not sum to totals due to rounding. Estimates are not mutually
         exclusive, so the components of refundable tax credits, other cash benefits, and other noncash
         benefits will not sum to the combined estimate shown in this table. '
-    - column: F
+    - column: H
       row: 4
-      expected_value: 18 to 64 years
+      expected_value: 65 years and older
     filters:
       census_cps_spm.element: medical_expenses
     constraints:
@@ -4628,10 +6306,10 @@ record_sets:
     table_record_kind: detail
   measures:
   - measure_id: element_effect
-    label: SPM poverty count or element effect
+    label: Effect on number of people in SPM poverty
     ordinal: 0
-    column: F
-    source_column_id: F
+    column: H
+    source_column_id: H
     expected_column_header_row: 5
     expected_column_header: Number
     concept: census_cps_spm.element_effect
@@ -4652,16 +6330,18 @@ record_sets:
       value: estimate
       label: Statistic
   - measure_id: element_effect_margin_of_error
-    label: SPM poverty count or element effect (margin of error)
+    label: Effect on number of people in SPM poverty (margin of error)
     ordinal: 1
-    column: G
-    source_column_id: G
+    column: I
+    source_column_id: I
     expected_column_header_row: 5
     expected_column_header: Margin of error1 (±)
-    concept: census_cps_spm.element_effect
-    source_concept: census_cps_spm.element_effect
+    concept: census_cps_spm.element_effect_margin_of_error
+    source_concept: census_cps_spm.element_effect_margin_of_error
     concept_relation: source_label
     concept_authority: census
+    concept_evidence_notes: Census publishes this margin of error at the 90 percent confidence level.
+      Margins of error must not be added across rows.
     unit: count
     aggregation: sum
     value_scale: 1000
@@ -4675,9 +6355,9 @@ record_sets:
       operator: ==
       value: margin_of_error
       label: Statistic
-- record_set_id: census_cps_asec.p60_290.table_6.65_and_over
-  record_set_spec_id: census_cps_asec.p60_290.table_6.65_and_over.v1
-  source_record_id_prefix: census_cps_asec.p60_290.table_6.65_and_over
+- record_set_id: census_cps_asec.p60_290.table_6.65_and_over.margin_of_error_only
+  record_set_spec_id: census_cps_asec.p60_290.table_6.65_and_over.margin_of_error_only.v1
+  source_record_id_prefix: census_cps_asec.p60_290.table_6.65_and_over.margin_of_error_only
   sheet_name: Table 6
   provenance_class: survey_aggregate
   survey_instrument: CPS ASEC
@@ -4688,9 +6368,149 @@ record_sets:
     start_date: '2025-01-01'
     end_date: '2025-12-31'
     source_period_label: '2025'
-    notes: CPS ASEC income year. The population is as of March of the following year (2026). Baseline
-      and element effects are published in thousands of people. Element effects retain the publisher's
-      signs. Margins of error use 90% confidence. The Z marker means rounds to zero and supplies no fact.
+    notes: 'CPS ASEC income year. The population is as of March of the following year (2026). Element
+      effects are published in thousands of people. Element effects retain the publisher''s signs. The
+      Z marker means rounds to zero and supplies no fact. Margins of error use 90% confidence. P60-290
+      Table 6 prints "Child Tax Credit (refundable portion)" and P60-287 Table B-7 prints "Refundable
+      Child Tax Credit". Both use the element ID refundable_child_tax_credit. Note: Details may not sum
+      to totals due to rounding. Estimates are not mutually exclusive, so the components of refundable
+      tax credits, other cash benefits, and other noncash benefits will not sum to the combined estimate
+      shown in this table.'
+  geography_id: 0100000US
+  geography_level: country
+  geography_name: United States
+  geography_vintage: current
+  entity: person
+  domain: poverty
+  groupby_dimension: census_cps_spm.element
+  shared_filters:
+    age_band: 65_and_over
+  shared_constraints:
+  - variable: age_band
+    operator: ==
+    value: 65_and_over
+    label: Age band
+  rows:
+  - value_id: wic
+    label: WIC
+    ordinal: 0
+    row_number: 21
+    expected_row_header: WIC3
+    guard_cells:
+    - column: A
+      row: 2
+      expected_value: 'Table 6.
+
+        Effect of Individual Elements on the Number of Individuals in Poverty Using the Supplemental Poverty
+        Measure: 2024 and 2025'
+    - column: A
+      row: 3
+      expected_value: (Numbers and margin of error in thousands. People as of March of the following year.
+        Information on confidentiality protection, sampling error, nonsampling error, and definitions
+        is available at <https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar26.pdf>)
+    - column: A
+      row: 4
+      expected_value: Element
+    - column: A
+      row: 6
+      expected_value: '............................2025'
+    - column: A
+      row: 8
+      expected_value: Effect of Additions
+    - column: A
+      row: 23
+      expected_value: Effect of Subtractions
+    - column: A
+      row: 29
+      expected_value: Element
+    - column: A
+      row: 31
+      expected_value: '............................20244'
+    - column: A
+      row: 54
+      expected_value: Z Rounds to zero.
+    - column: A
+      row: 55
+      expected_value: 1 A margin of error (MOE) is a measure of an estimate's variability. The larger
+        the MOE in relation to the size of the estimate, the less reliable the estimate. This number,
+        when added to and subtracted from the estimate, forms the 90 percent confidence interval. MOEs
+        shown in this table are based on standard errors calculated using replicate weights.
+    - column: A
+      row: 56
+      expected_value: 2 Refundable tax credits include the Earned Income Tax Credit (EITC) and the refundable
+        portion of the Child Tax Credit.
+    - column: A
+      row: 57
+      expected_value: 3 SNAP is the Supplemental Nutrition Assistance Program; SSI is Supplemental Security
+        Income; TANF is Temporary Assistance for Needy Families; WIC is the Special Supplemental Nutrition
+        Program for Women, Infants, and Children; FICA is the Federal Insurance Contributions Act.
+    - column: A
+      row: 58
+      expected_value: 4 Estimates for 2024 may not match those published last year due to the implementation
+        of Vintage 2025 population controls.
+    - column: A
+      row: 59
+      expected_value: 'Note: Details may not sum to totals due to rounding. Estimates are not mutually
+        exclusive, so the components of refundable tax credits, other cash benefits, and other noncash
+        benefits will not sum to the combined estimate shown in this table. '
+    - column: H
+      row: 4
+      expected_value: 65 years and older
+    filters:
+      census_cps_spm.element: wic
+    constraints:
+    - variable: census_cps_spm.element
+      operator: ==
+      value: wic
+      label: SPM element
+    table_record_kind: detail
+  measures:
+  - measure_id: element_effect_margin_of_error
+    label: Effect on number of people in SPM poverty (margin of error)
+    ordinal: 0
+    column: I
+    source_column_id: I
+    expected_column_header_row: 5
+    expected_column_header: Margin of error1 (±)
+    concept: census_cps_spm.element_effect_margin_of_error
+    source_concept: census_cps_spm.element_effect_margin_of_error
+    concept_relation: source_label
+    concept_authority: census
+    concept_evidence_notes: Census publishes this margin of error at the 90 percent confidence level.
+      Margins of error must not be added across rows.
+    unit: count
+    aggregation: sum
+    value_scale: 1000
+    expected_cell_type: number
+    filters:
+      statistic: margin_of_error
+    source_column_dimensions:
+      statistic: margin_of_error
+    constraints:
+    - variable: statistic
+      operator: ==
+      value: margin_of_error
+      label: Statistic
+- record_set_id: census_cps_asec.p60_290.table_6.65_and_over.baseline
+  record_set_spec_id: census_cps_asec.p60_290.table_6.65_and_over.baseline.v1
+  source_record_id_prefix: census_cps_asec.p60_290.table_6.65_and_over.baseline
+  sheet_name: Table 6
+  provenance_class: survey_aggregate
+  survey_instrument: CPS ASEC
+  period_type: calendar_year
+  period: 2025
+  period_coverage:
+    basis: calendar
+    start_date: '2025-01-01'
+    end_date: '2025-12-31'
+    source_period_label: '2025'
+    notes: 'CPS ASEC income year. The population is as of March of the following year (2026). Baseline
+      SPM poverty counts are published in thousands of people. Margins of error use 90% confidence. P60-290
+      Table 6 prints "Child Tax Credit (refundable portion)" and P60-287 Table B-7 prints "Refundable
+      Child Tax Credit". Both use the element ID refundable_child_tax_credit. Note: Details may not sum
+      to totals due to rounding. Estimates are not mutually exclusive, so the components of refundable
+      tax credits, other cash benefits, and other noncash benefits will not sum to the combined estimate
+      shown in this table.'
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -4779,1330 +6599,16 @@ record_sets:
       value: baseline
       label: SPM element
     table_record_kind: total
-  - value_id: social_security
-    label: Social Security
-    ordinal: 1
-    row_number: 9
-    expected_row_header: Social Security
-    guard_cells:
-    - column: A
-      row: 2
-      expected_value: 'Table 6.
-
-        Effect of Individual Elements on the Number of Individuals in Poverty Using the Supplemental Poverty
-        Measure: 2024 and 2025'
-    - column: A
-      row: 3
-      expected_value: (Numbers and margin of error in thousands. People as of March of the following year.
-        Information on confidentiality protection, sampling error, nonsampling error, and definitions
-        is available at <https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar26.pdf>)
-    - column: A
-      row: 4
-      expected_value: Element
-    - column: A
-      row: 6
-      expected_value: '............................2025'
-    - column: A
-      row: 8
-      expected_value: Effect of Additions
-    - column: A
-      row: 23
-      expected_value: Effect of Subtractions
-    - column: A
-      row: 29
-      expected_value: Element
-    - column: A
-      row: 31
-      expected_value: '............................20244'
-    - column: A
-      row: 54
-      expected_value: Z Rounds to zero.
-    - column: A
-      row: 55
-      expected_value: 1 A margin of error (MOE) is a measure of an estimate's variability. The larger
-        the MOE in relation to the size of the estimate, the less reliable the estimate. This number,
-        when added to and subtracted from the estimate, forms the 90 percent confidence interval. MOEs
-        shown in this table are based on standard errors calculated using replicate weights.
-    - column: A
-      row: 56
-      expected_value: 2 Refundable tax credits include the Earned Income Tax Credit (EITC) and the refundable
-        portion of the Child Tax Credit.
-    - column: A
-      row: 57
-      expected_value: 3 SNAP is the Supplemental Nutrition Assistance Program; SSI is Supplemental Security
-        Income; TANF is Temporary Assistance for Needy Families; WIC is the Special Supplemental Nutrition
-        Program for Women, Infants, and Children; FICA is the Federal Insurance Contributions Act.
-    - column: A
-      row: 58
-      expected_value: 4 Estimates for 2024 may not match those published last year due to the implementation
-        of Vintage 2025 population controls.
-    - column: A
-      row: 59
-      expected_value: 'Note: Details may not sum to totals due to rounding. Estimates are not mutually
-        exclusive, so the components of refundable tax credits, other cash benefits, and other noncash
-        benefits will not sum to the combined estimate shown in this table. '
-    - column: H
-      row: 4
-      expected_value: 65 years and older
-    filters:
-      census_cps_spm.element: social_security
-    constraints:
-    - variable: census_cps_spm.element
-      operator: ==
-      value: social_security
-      label: SPM element
-    table_record_kind: detail
-  - value_id: refundable_tax_credits
-    label: Refundable tax credits
-    ordinal: 2
-    row_number: 10
-    expected_row_header: Refundable tax credits2
-    guard_cells:
-    - column: A
-      row: 2
-      expected_value: 'Table 6.
-
-        Effect of Individual Elements on the Number of Individuals in Poverty Using the Supplemental Poverty
-        Measure: 2024 and 2025'
-    - column: A
-      row: 3
-      expected_value: (Numbers and margin of error in thousands. People as of March of the following year.
-        Information on confidentiality protection, sampling error, nonsampling error, and definitions
-        is available at <https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar26.pdf>)
-    - column: A
-      row: 4
-      expected_value: Element
-    - column: A
-      row: 6
-      expected_value: '............................2025'
-    - column: A
-      row: 8
-      expected_value: Effect of Additions
-    - column: A
-      row: 23
-      expected_value: Effect of Subtractions
-    - column: A
-      row: 29
-      expected_value: Element
-    - column: A
-      row: 31
-      expected_value: '............................20244'
-    - column: A
-      row: 54
-      expected_value: Z Rounds to zero.
-    - column: A
-      row: 55
-      expected_value: 1 A margin of error (MOE) is a measure of an estimate's variability. The larger
-        the MOE in relation to the size of the estimate, the less reliable the estimate. This number,
-        when added to and subtracted from the estimate, forms the 90 percent confidence interval. MOEs
-        shown in this table are based on standard errors calculated using replicate weights.
-    - column: A
-      row: 56
-      expected_value: 2 Refundable tax credits include the Earned Income Tax Credit (EITC) and the refundable
-        portion of the Child Tax Credit.
-    - column: A
-      row: 57
-      expected_value: 3 SNAP is the Supplemental Nutrition Assistance Program; SSI is Supplemental Security
-        Income; TANF is Temporary Assistance for Needy Families; WIC is the Special Supplemental Nutrition
-        Program for Women, Infants, and Children; FICA is the Federal Insurance Contributions Act.
-    - column: A
-      row: 58
-      expected_value: 4 Estimates for 2024 may not match those published last year due to the implementation
-        of Vintage 2025 population controls.
-    - column: A
-      row: 59
-      expected_value: 'Note: Details may not sum to totals due to rounding. Estimates are not mutually
-        exclusive, so the components of refundable tax credits, other cash benefits, and other noncash
-        benefits will not sum to the combined estimate shown in this table. '
-    - column: H
-      row: 4
-      expected_value: 65 years and older
-    filters:
-      census_cps_spm.element: refundable_tax_credits
-    constraints:
-    - variable: census_cps_spm.element
-      operator: ==
-      value: refundable_tax_credits
-      label: SPM element
-    table_record_kind: detail
-  - value_id: earned_income_tax_credit_eitc
-    label: Earned Income Tax Credit (EITC)
-    ordinal: 3
-    row_number: 11
-    expected_row_header: Earned Income Tax Credit (EITC)
-    guard_cells:
-    - column: A
-      row: 2
-      expected_value: 'Table 6.
-
-        Effect of Individual Elements on the Number of Individuals in Poverty Using the Supplemental Poverty
-        Measure: 2024 and 2025'
-    - column: A
-      row: 3
-      expected_value: (Numbers and margin of error in thousands. People as of March of the following year.
-        Information on confidentiality protection, sampling error, nonsampling error, and definitions
-        is available at <https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar26.pdf>)
-    - column: A
-      row: 4
-      expected_value: Element
-    - column: A
-      row: 6
-      expected_value: '............................2025'
-    - column: A
-      row: 8
-      expected_value: Effect of Additions
-    - column: A
-      row: 23
-      expected_value: Effect of Subtractions
-    - column: A
-      row: 29
-      expected_value: Element
-    - column: A
-      row: 31
-      expected_value: '............................20244'
-    - column: A
-      row: 54
-      expected_value: Z Rounds to zero.
-    - column: A
-      row: 55
-      expected_value: 1 A margin of error (MOE) is a measure of an estimate's variability. The larger
-        the MOE in relation to the size of the estimate, the less reliable the estimate. This number,
-        when added to and subtracted from the estimate, forms the 90 percent confidence interval. MOEs
-        shown in this table are based on standard errors calculated using replicate weights.
-    - column: A
-      row: 56
-      expected_value: 2 Refundable tax credits include the Earned Income Tax Credit (EITC) and the refundable
-        portion of the Child Tax Credit.
-    - column: A
-      row: 57
-      expected_value: 3 SNAP is the Supplemental Nutrition Assistance Program; SSI is Supplemental Security
-        Income; TANF is Temporary Assistance for Needy Families; WIC is the Special Supplemental Nutrition
-        Program for Women, Infants, and Children; FICA is the Federal Insurance Contributions Act.
-    - column: A
-      row: 58
-      expected_value: 4 Estimates for 2024 may not match those published last year due to the implementation
-        of Vintage 2025 population controls.
-    - column: A
-      row: 59
-      expected_value: 'Note: Details may not sum to totals due to rounding. Estimates are not mutually
-        exclusive, so the components of refundable tax credits, other cash benefits, and other noncash
-        benefits will not sum to the combined estimate shown in this table. '
-    - column: H
-      row: 4
-      expected_value: 65 years and older
-    filters:
-      census_cps_spm.element: earned_income_tax_credit_eitc
-    constraints:
-    - variable: census_cps_spm.element
-      operator: ==
-      value: earned_income_tax_credit_eitc
-      label: SPM element
-    table_record_kind: detail
-  - value_id: snap
-    label: SNAP
-    ordinal: 4
-    row_number: 12
-    expected_row_header: SNAP3
-    guard_cells:
-    - column: A
-      row: 2
-      expected_value: 'Table 6.
-
-        Effect of Individual Elements on the Number of Individuals in Poverty Using the Supplemental Poverty
-        Measure: 2024 and 2025'
-    - column: A
-      row: 3
-      expected_value: (Numbers and margin of error in thousands. People as of March of the following year.
-        Information on confidentiality protection, sampling error, nonsampling error, and definitions
-        is available at <https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar26.pdf>)
-    - column: A
-      row: 4
-      expected_value: Element
-    - column: A
-      row: 6
-      expected_value: '............................2025'
-    - column: A
-      row: 8
-      expected_value: Effect of Additions
-    - column: A
-      row: 23
-      expected_value: Effect of Subtractions
-    - column: A
-      row: 29
-      expected_value: Element
-    - column: A
-      row: 31
-      expected_value: '............................20244'
-    - column: A
-      row: 54
-      expected_value: Z Rounds to zero.
-    - column: A
-      row: 55
-      expected_value: 1 A margin of error (MOE) is a measure of an estimate's variability. The larger
-        the MOE in relation to the size of the estimate, the less reliable the estimate. This number,
-        when added to and subtracted from the estimate, forms the 90 percent confidence interval. MOEs
-        shown in this table are based on standard errors calculated using replicate weights.
-    - column: A
-      row: 56
-      expected_value: 2 Refundable tax credits include the Earned Income Tax Credit (EITC) and the refundable
-        portion of the Child Tax Credit.
-    - column: A
-      row: 57
-      expected_value: 3 SNAP is the Supplemental Nutrition Assistance Program; SSI is Supplemental Security
-        Income; TANF is Temporary Assistance for Needy Families; WIC is the Special Supplemental Nutrition
-        Program for Women, Infants, and Children; FICA is the Federal Insurance Contributions Act.
-    - column: A
-      row: 58
-      expected_value: 4 Estimates for 2024 may not match those published last year due to the implementation
-        of Vintage 2025 population controls.
-    - column: A
-      row: 59
-      expected_value: 'Note: Details may not sum to totals due to rounding. Estimates are not mutually
-        exclusive, so the components of refundable tax credits, other cash benefits, and other noncash
-        benefits will not sum to the combined estimate shown in this table. '
-    - column: H
-      row: 4
-      expected_value: 65 years and older
-    filters:
-      census_cps_spm.element: snap
-    constraints:
-    - variable: census_cps_spm.element
-      operator: ==
-      value: snap
-      label: SPM element
-    table_record_kind: detail
-  - value_id: refundable_child_tax_credit
-    label: Refundable Child Tax Credit
-    ordinal: 5
-    row_number: 13
-    expected_row_header: Child Tax Credit (refundable portion)
-    guard_cells:
-    - column: A
-      row: 2
-      expected_value: 'Table 6.
-
-        Effect of Individual Elements on the Number of Individuals in Poverty Using the Supplemental Poverty
-        Measure: 2024 and 2025'
-    - column: A
-      row: 3
-      expected_value: (Numbers and margin of error in thousands. People as of March of the following year.
-        Information on confidentiality protection, sampling error, nonsampling error, and definitions
-        is available at <https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar26.pdf>)
-    - column: A
-      row: 4
-      expected_value: Element
-    - column: A
-      row: 6
-      expected_value: '............................2025'
-    - column: A
-      row: 8
-      expected_value: Effect of Additions
-    - column: A
-      row: 23
-      expected_value: Effect of Subtractions
-    - column: A
-      row: 29
-      expected_value: Element
-    - column: A
-      row: 31
-      expected_value: '............................20244'
-    - column: A
-      row: 54
-      expected_value: Z Rounds to zero.
-    - column: A
-      row: 55
-      expected_value: 1 A margin of error (MOE) is a measure of an estimate's variability. The larger
-        the MOE in relation to the size of the estimate, the less reliable the estimate. This number,
-        when added to and subtracted from the estimate, forms the 90 percent confidence interval. MOEs
-        shown in this table are based on standard errors calculated using replicate weights.
-    - column: A
-      row: 56
-      expected_value: 2 Refundable tax credits include the Earned Income Tax Credit (EITC) and the refundable
-        portion of the Child Tax Credit.
-    - column: A
-      row: 57
-      expected_value: 3 SNAP is the Supplemental Nutrition Assistance Program; SSI is Supplemental Security
-        Income; TANF is Temporary Assistance for Needy Families; WIC is the Special Supplemental Nutrition
-        Program for Women, Infants, and Children; FICA is the Federal Insurance Contributions Act.
-    - column: A
-      row: 58
-      expected_value: 4 Estimates for 2024 may not match those published last year due to the implementation
-        of Vintage 2025 population controls.
-    - column: A
-      row: 59
-      expected_value: 'Note: Details may not sum to totals due to rounding. Estimates are not mutually
-        exclusive, so the components of refundable tax credits, other cash benefits, and other noncash
-        benefits will not sum to the combined estimate shown in this table. '
-    - column: H
-      row: 4
-      expected_value: 65 years and older
-    filters:
-      census_cps_spm.element: refundable_child_tax_credit
-    constraints:
-    - variable: census_cps_spm.element
-      operator: ==
-      value: refundable_child_tax_credit
-      label: SPM element
-    table_record_kind: detail
-  - value_id: ssi
-    label: SSI
-    ordinal: 6
-    row_number: 14
-    expected_row_header: SSI3
-    guard_cells:
-    - column: A
-      row: 2
-      expected_value: 'Table 6.
-
-        Effect of Individual Elements on the Number of Individuals in Poverty Using the Supplemental Poverty
-        Measure: 2024 and 2025'
-    - column: A
-      row: 3
-      expected_value: (Numbers and margin of error in thousands. People as of March of the following year.
-        Information on confidentiality protection, sampling error, nonsampling error, and definitions
-        is available at <https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar26.pdf>)
-    - column: A
-      row: 4
-      expected_value: Element
-    - column: A
-      row: 6
-      expected_value: '............................2025'
-    - column: A
-      row: 8
-      expected_value: Effect of Additions
-    - column: A
-      row: 23
-      expected_value: Effect of Subtractions
-    - column: A
-      row: 29
-      expected_value: Element
-    - column: A
-      row: 31
-      expected_value: '............................20244'
-    - column: A
-      row: 54
-      expected_value: Z Rounds to zero.
-    - column: A
-      row: 55
-      expected_value: 1 A margin of error (MOE) is a measure of an estimate's variability. The larger
-        the MOE in relation to the size of the estimate, the less reliable the estimate. This number,
-        when added to and subtracted from the estimate, forms the 90 percent confidence interval. MOEs
-        shown in this table are based on standard errors calculated using replicate weights.
-    - column: A
-      row: 56
-      expected_value: 2 Refundable tax credits include the Earned Income Tax Credit (EITC) and the refundable
-        portion of the Child Tax Credit.
-    - column: A
-      row: 57
-      expected_value: 3 SNAP is the Supplemental Nutrition Assistance Program; SSI is Supplemental Security
-        Income; TANF is Temporary Assistance for Needy Families; WIC is the Special Supplemental Nutrition
-        Program for Women, Infants, and Children; FICA is the Federal Insurance Contributions Act.
-    - column: A
-      row: 58
-      expected_value: 4 Estimates for 2024 may not match those published last year due to the implementation
-        of Vintage 2025 population controls.
-    - column: A
-      row: 59
-      expected_value: 'Note: Details may not sum to totals due to rounding. Estimates are not mutually
-        exclusive, so the components of refundable tax credits, other cash benefits, and other noncash
-        benefits will not sum to the combined estimate shown in this table. '
-    - column: H
-      row: 4
-      expected_value: 65 years and older
-    filters:
-      census_cps_spm.element: ssi
-    constraints:
-    - variable: census_cps_spm.element
-      operator: ==
-      value: ssi
-      label: SPM element
-    table_record_kind: detail
-  - value_id: housing_subsidies
-    label: Housing subsidies
-    ordinal: 7
-    row_number: 15
-    expected_row_header: Housing subsidies
-    guard_cells:
-    - column: A
-      row: 2
-      expected_value: 'Table 6.
-
-        Effect of Individual Elements on the Number of Individuals in Poverty Using the Supplemental Poverty
-        Measure: 2024 and 2025'
-    - column: A
-      row: 3
-      expected_value: (Numbers and margin of error in thousands. People as of March of the following year.
-        Information on confidentiality protection, sampling error, nonsampling error, and definitions
-        is available at <https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar26.pdf>)
-    - column: A
-      row: 4
-      expected_value: Element
-    - column: A
-      row: 6
-      expected_value: '............................2025'
-    - column: A
-      row: 8
-      expected_value: Effect of Additions
-    - column: A
-      row: 23
-      expected_value: Effect of Subtractions
-    - column: A
-      row: 29
-      expected_value: Element
-    - column: A
-      row: 31
-      expected_value: '............................20244'
-    - column: A
-      row: 54
-      expected_value: Z Rounds to zero.
-    - column: A
-      row: 55
-      expected_value: 1 A margin of error (MOE) is a measure of an estimate's variability. The larger
-        the MOE in relation to the size of the estimate, the less reliable the estimate. This number,
-        when added to and subtracted from the estimate, forms the 90 percent confidence interval. MOEs
-        shown in this table are based on standard errors calculated using replicate weights.
-    - column: A
-      row: 56
-      expected_value: 2 Refundable tax credits include the Earned Income Tax Credit (EITC) and the refundable
-        portion of the Child Tax Credit.
-    - column: A
-      row: 57
-      expected_value: 3 SNAP is the Supplemental Nutrition Assistance Program; SSI is Supplemental Security
-        Income; TANF is Temporary Assistance for Needy Families; WIC is the Special Supplemental Nutrition
-        Program for Women, Infants, and Children; FICA is the Federal Insurance Contributions Act.
-    - column: A
-      row: 58
-      expected_value: 4 Estimates for 2024 may not match those published last year due to the implementation
-        of Vintage 2025 population controls.
-    - column: A
-      row: 59
-      expected_value: 'Note: Details may not sum to totals due to rounding. Estimates are not mutually
-        exclusive, so the components of refundable tax credits, other cash benefits, and other noncash
-        benefits will not sum to the combined estimate shown in this table. '
-    - column: H
-      row: 4
-      expected_value: 65 years and older
-    filters:
-      census_cps_spm.element: housing_subsidies
-    constraints:
-    - variable: census_cps_spm.element
-      operator: ==
-      value: housing_subsidies
-      label: SPM element
-    table_record_kind: detail
-  - value_id: school_lunch
-    label: School lunch
-    ordinal: 8
-    row_number: 16
-    expected_row_header: School lunch
-    guard_cells:
-    - column: A
-      row: 2
-      expected_value: 'Table 6.
-
-        Effect of Individual Elements on the Number of Individuals in Poverty Using the Supplemental Poverty
-        Measure: 2024 and 2025'
-    - column: A
-      row: 3
-      expected_value: (Numbers and margin of error in thousands. People as of March of the following year.
-        Information on confidentiality protection, sampling error, nonsampling error, and definitions
-        is available at <https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar26.pdf>)
-    - column: A
-      row: 4
-      expected_value: Element
-    - column: A
-      row: 6
-      expected_value: '............................2025'
-    - column: A
-      row: 8
-      expected_value: Effect of Additions
-    - column: A
-      row: 23
-      expected_value: Effect of Subtractions
-    - column: A
-      row: 29
-      expected_value: Element
-    - column: A
-      row: 31
-      expected_value: '............................20244'
-    - column: A
-      row: 54
-      expected_value: Z Rounds to zero.
-    - column: A
-      row: 55
-      expected_value: 1 A margin of error (MOE) is a measure of an estimate's variability. The larger
-        the MOE in relation to the size of the estimate, the less reliable the estimate. This number,
-        when added to and subtracted from the estimate, forms the 90 percent confidence interval. MOEs
-        shown in this table are based on standard errors calculated using replicate weights.
-    - column: A
-      row: 56
-      expected_value: 2 Refundable tax credits include the Earned Income Tax Credit (EITC) and the refundable
-        portion of the Child Tax Credit.
-    - column: A
-      row: 57
-      expected_value: 3 SNAP is the Supplemental Nutrition Assistance Program; SSI is Supplemental Security
-        Income; TANF is Temporary Assistance for Needy Families; WIC is the Special Supplemental Nutrition
-        Program for Women, Infants, and Children; FICA is the Federal Insurance Contributions Act.
-    - column: A
-      row: 58
-      expected_value: 4 Estimates for 2024 may not match those published last year due to the implementation
-        of Vintage 2025 population controls.
-    - column: A
-      row: 59
-      expected_value: 'Note: Details may not sum to totals due to rounding. Estimates are not mutually
-        exclusive, so the components of refundable tax credits, other cash benefits, and other noncash
-        benefits will not sum to the combined estimate shown in this table. '
-    - column: H
-      row: 4
-      expected_value: 65 years and older
-    filters:
-      census_cps_spm.element: school_lunch
-    constraints:
-    - variable: census_cps_spm.element
-      operator: ==
-      value: school_lunch
-      label: SPM element
-    table_record_kind: detail
-  - value_id: child_support_received
-    label: Child support received
-    ordinal: 9
-    row_number: 17
-    expected_row_header: Child support received
-    guard_cells:
-    - column: A
-      row: 2
-      expected_value: 'Table 6.
-
-        Effect of Individual Elements on the Number of Individuals in Poverty Using the Supplemental Poverty
-        Measure: 2024 and 2025'
-    - column: A
-      row: 3
-      expected_value: (Numbers and margin of error in thousands. People as of March of the following year.
-        Information on confidentiality protection, sampling error, nonsampling error, and definitions
-        is available at <https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar26.pdf>)
-    - column: A
-      row: 4
-      expected_value: Element
-    - column: A
-      row: 6
-      expected_value: '............................2025'
-    - column: A
-      row: 8
-      expected_value: Effect of Additions
-    - column: A
-      row: 23
-      expected_value: Effect of Subtractions
-    - column: A
-      row: 29
-      expected_value: Element
-    - column: A
-      row: 31
-      expected_value: '............................20244'
-    - column: A
-      row: 54
-      expected_value: Z Rounds to zero.
-    - column: A
-      row: 55
-      expected_value: 1 A margin of error (MOE) is a measure of an estimate's variability. The larger
-        the MOE in relation to the size of the estimate, the less reliable the estimate. This number,
-        when added to and subtracted from the estimate, forms the 90 percent confidence interval. MOEs
-        shown in this table are based on standard errors calculated using replicate weights.
-    - column: A
-      row: 56
-      expected_value: 2 Refundable tax credits include the Earned Income Tax Credit (EITC) and the refundable
-        portion of the Child Tax Credit.
-    - column: A
-      row: 57
-      expected_value: 3 SNAP is the Supplemental Nutrition Assistance Program; SSI is Supplemental Security
-        Income; TANF is Temporary Assistance for Needy Families; WIC is the Special Supplemental Nutrition
-        Program for Women, Infants, and Children; FICA is the Federal Insurance Contributions Act.
-    - column: A
-      row: 58
-      expected_value: 4 Estimates for 2024 may not match those published last year due to the implementation
-        of Vintage 2025 population controls.
-    - column: A
-      row: 59
-      expected_value: 'Note: Details may not sum to totals due to rounding. Estimates are not mutually
-        exclusive, so the components of refundable tax credits, other cash benefits, and other noncash
-        benefits will not sum to the combined estimate shown in this table. '
-    - column: H
-      row: 4
-      expected_value: 65 years and older
-    filters:
-      census_cps_spm.element: child_support_received
-    constraints:
-    - variable: census_cps_spm.element
-      operator: ==
-      value: child_support_received
-      label: SPM element
-    table_record_kind: detail
-  - value_id: tanf_general_assistance
-    label: TANF/general assistance
-    ordinal: 10
-    row_number: 18
-    expected_row_header: TANF/general assistance3
-    guard_cells:
-    - column: A
-      row: 2
-      expected_value: 'Table 6.
-
-        Effect of Individual Elements on the Number of Individuals in Poverty Using the Supplemental Poverty
-        Measure: 2024 and 2025'
-    - column: A
-      row: 3
-      expected_value: (Numbers and margin of error in thousands. People as of March of the following year.
-        Information on confidentiality protection, sampling error, nonsampling error, and definitions
-        is available at <https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar26.pdf>)
-    - column: A
-      row: 4
-      expected_value: Element
-    - column: A
-      row: 6
-      expected_value: '............................2025'
-    - column: A
-      row: 8
-      expected_value: Effect of Additions
-    - column: A
-      row: 23
-      expected_value: Effect of Subtractions
-    - column: A
-      row: 29
-      expected_value: Element
-    - column: A
-      row: 31
-      expected_value: '............................20244'
-    - column: A
-      row: 54
-      expected_value: Z Rounds to zero.
-    - column: A
-      row: 55
-      expected_value: 1 A margin of error (MOE) is a measure of an estimate's variability. The larger
-        the MOE in relation to the size of the estimate, the less reliable the estimate. This number,
-        when added to and subtracted from the estimate, forms the 90 percent confidence interval. MOEs
-        shown in this table are based on standard errors calculated using replicate weights.
-    - column: A
-      row: 56
-      expected_value: 2 Refundable tax credits include the Earned Income Tax Credit (EITC) and the refundable
-        portion of the Child Tax Credit.
-    - column: A
-      row: 57
-      expected_value: 3 SNAP is the Supplemental Nutrition Assistance Program; SSI is Supplemental Security
-        Income; TANF is Temporary Assistance for Needy Families; WIC is the Special Supplemental Nutrition
-        Program for Women, Infants, and Children; FICA is the Federal Insurance Contributions Act.
-    - column: A
-      row: 58
-      expected_value: 4 Estimates for 2024 may not match those published last year due to the implementation
-        of Vintage 2025 population controls.
-    - column: A
-      row: 59
-      expected_value: 'Note: Details may not sum to totals due to rounding. Estimates are not mutually
-        exclusive, so the components of refundable tax credits, other cash benefits, and other noncash
-        benefits will not sum to the combined estimate shown in this table. '
-    - column: H
-      row: 4
-      expected_value: 65 years and older
-    filters:
-      census_cps_spm.element: tanf_general_assistance
-    constraints:
-    - variable: census_cps_spm.element
-      operator: ==
-      value: tanf_general_assistance
-      label: SPM element
-    table_record_kind: detail
-  - value_id: unemployment_insurance
-    label: Unemployment insurance
-    ordinal: 11
-    row_number: 19
-    expected_row_header: Unemployment insurance
-    guard_cells:
-    - column: A
-      row: 2
-      expected_value: 'Table 6.
-
-        Effect of Individual Elements on the Number of Individuals in Poverty Using the Supplemental Poverty
-        Measure: 2024 and 2025'
-    - column: A
-      row: 3
-      expected_value: (Numbers and margin of error in thousands. People as of March of the following year.
-        Information on confidentiality protection, sampling error, nonsampling error, and definitions
-        is available at <https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar26.pdf>)
-    - column: A
-      row: 4
-      expected_value: Element
-    - column: A
-      row: 6
-      expected_value: '............................2025'
-    - column: A
-      row: 8
-      expected_value: Effect of Additions
-    - column: A
-      row: 23
-      expected_value: Effect of Subtractions
-    - column: A
-      row: 29
-      expected_value: Element
-    - column: A
-      row: 31
-      expected_value: '............................20244'
-    - column: A
-      row: 54
-      expected_value: Z Rounds to zero.
-    - column: A
-      row: 55
-      expected_value: 1 A margin of error (MOE) is a measure of an estimate's variability. The larger
-        the MOE in relation to the size of the estimate, the less reliable the estimate. This number,
-        when added to and subtracted from the estimate, forms the 90 percent confidence interval. MOEs
-        shown in this table are based on standard errors calculated using replicate weights.
-    - column: A
-      row: 56
-      expected_value: 2 Refundable tax credits include the Earned Income Tax Credit (EITC) and the refundable
-        portion of the Child Tax Credit.
-    - column: A
-      row: 57
-      expected_value: 3 SNAP is the Supplemental Nutrition Assistance Program; SSI is Supplemental Security
-        Income; TANF is Temporary Assistance for Needy Families; WIC is the Special Supplemental Nutrition
-        Program for Women, Infants, and Children; FICA is the Federal Insurance Contributions Act.
-    - column: A
-      row: 58
-      expected_value: 4 Estimates for 2024 may not match those published last year due to the implementation
-        of Vintage 2025 population controls.
-    - column: A
-      row: 59
-      expected_value: 'Note: Details may not sum to totals due to rounding. Estimates are not mutually
-        exclusive, so the components of refundable tax credits, other cash benefits, and other noncash
-        benefits will not sum to the combined estimate shown in this table. '
-    - column: H
-      row: 4
-      expected_value: 65 years and older
-    filters:
-      census_cps_spm.element: unemployment_insurance
-    constraints:
-    - variable: census_cps_spm.element
-      operator: ==
-      value: unemployment_insurance
-      label: SPM element
-    table_record_kind: detail
-  - value_id: energy_assistance
-    label: Energy assistance
-    ordinal: 12
-    row_number: 20
-    expected_row_header: Energy assistance
-    guard_cells:
-    - column: A
-      row: 2
-      expected_value: 'Table 6.
-
-        Effect of Individual Elements on the Number of Individuals in Poverty Using the Supplemental Poverty
-        Measure: 2024 and 2025'
-    - column: A
-      row: 3
-      expected_value: (Numbers and margin of error in thousands. People as of March of the following year.
-        Information on confidentiality protection, sampling error, nonsampling error, and definitions
-        is available at <https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar26.pdf>)
-    - column: A
-      row: 4
-      expected_value: Element
-    - column: A
-      row: 6
-      expected_value: '............................2025'
-    - column: A
-      row: 8
-      expected_value: Effect of Additions
-    - column: A
-      row: 23
-      expected_value: Effect of Subtractions
-    - column: A
-      row: 29
-      expected_value: Element
-    - column: A
-      row: 31
-      expected_value: '............................20244'
-    - column: A
-      row: 54
-      expected_value: Z Rounds to zero.
-    - column: A
-      row: 55
-      expected_value: 1 A margin of error (MOE) is a measure of an estimate's variability. The larger
-        the MOE in relation to the size of the estimate, the less reliable the estimate. This number,
-        when added to and subtracted from the estimate, forms the 90 percent confidence interval. MOEs
-        shown in this table are based on standard errors calculated using replicate weights.
-    - column: A
-      row: 56
-      expected_value: 2 Refundable tax credits include the Earned Income Tax Credit (EITC) and the refundable
-        portion of the Child Tax Credit.
-    - column: A
-      row: 57
-      expected_value: 3 SNAP is the Supplemental Nutrition Assistance Program; SSI is Supplemental Security
-        Income; TANF is Temporary Assistance for Needy Families; WIC is the Special Supplemental Nutrition
-        Program for Women, Infants, and Children; FICA is the Federal Insurance Contributions Act.
-    - column: A
-      row: 58
-      expected_value: 4 Estimates for 2024 may not match those published last year due to the implementation
-        of Vintage 2025 population controls.
-    - column: A
-      row: 59
-      expected_value: 'Note: Details may not sum to totals due to rounding. Estimates are not mutually
-        exclusive, so the components of refundable tax credits, other cash benefits, and other noncash
-        benefits will not sum to the combined estimate shown in this table. '
-    - column: H
-      row: 4
-      expected_value: 65 years and older
-    filters:
-      census_cps_spm.element: energy_assistance
-    constraints:
-    - variable: census_cps_spm.element
-      operator: ==
-      value: energy_assistance
-      label: SPM element
-    table_record_kind: detail
-  - value_id: workers_compensation
-    label: Workers' compensation
-    ordinal: 13
-    row_number: 22
-    expected_row_header: Workers' compensation
-    guard_cells:
-    - column: A
-      row: 2
-      expected_value: 'Table 6.
-
-        Effect of Individual Elements on the Number of Individuals in Poverty Using the Supplemental Poverty
-        Measure: 2024 and 2025'
-    - column: A
-      row: 3
-      expected_value: (Numbers and margin of error in thousands. People as of March of the following year.
-        Information on confidentiality protection, sampling error, nonsampling error, and definitions
-        is available at <https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar26.pdf>)
-    - column: A
-      row: 4
-      expected_value: Element
-    - column: A
-      row: 6
-      expected_value: '............................2025'
-    - column: A
-      row: 8
-      expected_value: Effect of Additions
-    - column: A
-      row: 23
-      expected_value: Effect of Subtractions
-    - column: A
-      row: 29
-      expected_value: Element
-    - column: A
-      row: 31
-      expected_value: '............................20244'
-    - column: A
-      row: 54
-      expected_value: Z Rounds to zero.
-    - column: A
-      row: 55
-      expected_value: 1 A margin of error (MOE) is a measure of an estimate's variability. The larger
-        the MOE in relation to the size of the estimate, the less reliable the estimate. This number,
-        when added to and subtracted from the estimate, forms the 90 percent confidence interval. MOEs
-        shown in this table are based on standard errors calculated using replicate weights.
-    - column: A
-      row: 56
-      expected_value: 2 Refundable tax credits include the Earned Income Tax Credit (EITC) and the refundable
-        portion of the Child Tax Credit.
-    - column: A
-      row: 57
-      expected_value: 3 SNAP is the Supplemental Nutrition Assistance Program; SSI is Supplemental Security
-        Income; TANF is Temporary Assistance for Needy Families; WIC is the Special Supplemental Nutrition
-        Program for Women, Infants, and Children; FICA is the Federal Insurance Contributions Act.
-    - column: A
-      row: 58
-      expected_value: 4 Estimates for 2024 may not match those published last year due to the implementation
-        of Vintage 2025 population controls.
-    - column: A
-      row: 59
-      expected_value: 'Note: Details may not sum to totals due to rounding. Estimates are not mutually
-        exclusive, so the components of refundable tax credits, other cash benefits, and other noncash
-        benefits will not sum to the combined estimate shown in this table. '
-    - column: H
-      row: 4
-      expected_value: 65 years and older
-    filters:
-      census_cps_spm.element: workers_compensation
-    constraints:
-    - variable: census_cps_spm.element
-      operator: ==
-      value: workers_compensation
-      label: SPM element
-    table_record_kind: detail
-  - value_id: child_support_paid
-    label: Child support paid
-    ordinal: 14
-    row_number: 24
-    expected_row_header: Child support paid
-    guard_cells:
-    - column: A
-      row: 2
-      expected_value: 'Table 6.
-
-        Effect of Individual Elements on the Number of Individuals in Poverty Using the Supplemental Poverty
-        Measure: 2024 and 2025'
-    - column: A
-      row: 3
-      expected_value: (Numbers and margin of error in thousands. People as of March of the following year.
-        Information on confidentiality protection, sampling error, nonsampling error, and definitions
-        is available at <https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar26.pdf>)
-    - column: A
-      row: 4
-      expected_value: Element
-    - column: A
-      row: 6
-      expected_value: '............................2025'
-    - column: A
-      row: 8
-      expected_value: Effect of Additions
-    - column: A
-      row: 23
-      expected_value: Effect of Subtractions
-    - column: A
-      row: 29
-      expected_value: Element
-    - column: A
-      row: 31
-      expected_value: '............................20244'
-    - column: A
-      row: 54
-      expected_value: Z Rounds to zero.
-    - column: A
-      row: 55
-      expected_value: 1 A margin of error (MOE) is a measure of an estimate's variability. The larger
-        the MOE in relation to the size of the estimate, the less reliable the estimate. This number,
-        when added to and subtracted from the estimate, forms the 90 percent confidence interval. MOEs
-        shown in this table are based on standard errors calculated using replicate weights.
-    - column: A
-      row: 56
-      expected_value: 2 Refundable tax credits include the Earned Income Tax Credit (EITC) and the refundable
-        portion of the Child Tax Credit.
-    - column: A
-      row: 57
-      expected_value: 3 SNAP is the Supplemental Nutrition Assistance Program; SSI is Supplemental Security
-        Income; TANF is Temporary Assistance for Needy Families; WIC is the Special Supplemental Nutrition
-        Program for Women, Infants, and Children; FICA is the Federal Insurance Contributions Act.
-    - column: A
-      row: 58
-      expected_value: 4 Estimates for 2024 may not match those published last year due to the implementation
-        of Vintage 2025 population controls.
-    - column: A
-      row: 59
-      expected_value: 'Note: Details may not sum to totals due to rounding. Estimates are not mutually
-        exclusive, so the components of refundable tax credits, other cash benefits, and other noncash
-        benefits will not sum to the combined estimate shown in this table. '
-    - column: H
-      row: 4
-      expected_value: 65 years and older
-    filters:
-      census_cps_spm.element: child_support_paid
-    constraints:
-    - variable: census_cps_spm.element
-      operator: ==
-      value: child_support_paid
-      label: SPM element
-    table_record_kind: detail
-  - value_id: federal_income_tax
-    label: Federal income tax
-    ordinal: 15
-    row_number: 25
-    expected_row_header: Federal income tax
-    guard_cells:
-    - column: A
-      row: 2
-      expected_value: 'Table 6.
-
-        Effect of Individual Elements on the Number of Individuals in Poverty Using the Supplemental Poverty
-        Measure: 2024 and 2025'
-    - column: A
-      row: 3
-      expected_value: (Numbers and margin of error in thousands. People as of March of the following year.
-        Information on confidentiality protection, sampling error, nonsampling error, and definitions
-        is available at <https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar26.pdf>)
-    - column: A
-      row: 4
-      expected_value: Element
-    - column: A
-      row: 6
-      expected_value: '............................2025'
-    - column: A
-      row: 8
-      expected_value: Effect of Additions
-    - column: A
-      row: 23
-      expected_value: Effect of Subtractions
-    - column: A
-      row: 29
-      expected_value: Element
-    - column: A
-      row: 31
-      expected_value: '............................20244'
-    - column: A
-      row: 54
-      expected_value: Z Rounds to zero.
-    - column: A
-      row: 55
-      expected_value: 1 A margin of error (MOE) is a measure of an estimate's variability. The larger
-        the MOE in relation to the size of the estimate, the less reliable the estimate. This number,
-        when added to and subtracted from the estimate, forms the 90 percent confidence interval. MOEs
-        shown in this table are based on standard errors calculated using replicate weights.
-    - column: A
-      row: 56
-      expected_value: 2 Refundable tax credits include the Earned Income Tax Credit (EITC) and the refundable
-        portion of the Child Tax Credit.
-    - column: A
-      row: 57
-      expected_value: 3 SNAP is the Supplemental Nutrition Assistance Program; SSI is Supplemental Security
-        Income; TANF is Temporary Assistance for Needy Families; WIC is the Special Supplemental Nutrition
-        Program for Women, Infants, and Children; FICA is the Federal Insurance Contributions Act.
-    - column: A
-      row: 58
-      expected_value: 4 Estimates for 2024 may not match those published last year due to the implementation
-        of Vintage 2025 population controls.
-    - column: A
-      row: 59
-      expected_value: 'Note: Details may not sum to totals due to rounding. Estimates are not mutually
-        exclusive, so the components of refundable tax credits, other cash benefits, and other noncash
-        benefits will not sum to the combined estimate shown in this table. '
-    - column: H
-      row: 4
-      expected_value: 65 years and older
-    filters:
-      census_cps_spm.element: federal_income_tax
-    constraints:
-    - variable: census_cps_spm.element
-      operator: ==
-      value: federal_income_tax
-      label: SPM element
-    table_record_kind: detail
-  - value_id: work_expenses
-    label: Work expenses
-    ordinal: 16
-    row_number: 26
-    expected_row_header: Work expenses
-    guard_cells:
-    - column: A
-      row: 2
-      expected_value: 'Table 6.
-
-        Effect of Individual Elements on the Number of Individuals in Poverty Using the Supplemental Poverty
-        Measure: 2024 and 2025'
-    - column: A
-      row: 3
-      expected_value: (Numbers and margin of error in thousands. People as of March of the following year.
-        Information on confidentiality protection, sampling error, nonsampling error, and definitions
-        is available at <https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar26.pdf>)
-    - column: A
-      row: 4
-      expected_value: Element
-    - column: A
-      row: 6
-      expected_value: '............................2025'
-    - column: A
-      row: 8
-      expected_value: Effect of Additions
-    - column: A
-      row: 23
-      expected_value: Effect of Subtractions
-    - column: A
-      row: 29
-      expected_value: Element
-    - column: A
-      row: 31
-      expected_value: '............................20244'
-    - column: A
-      row: 54
-      expected_value: Z Rounds to zero.
-    - column: A
-      row: 55
-      expected_value: 1 A margin of error (MOE) is a measure of an estimate's variability. The larger
-        the MOE in relation to the size of the estimate, the less reliable the estimate. This number,
-        when added to and subtracted from the estimate, forms the 90 percent confidence interval. MOEs
-        shown in this table are based on standard errors calculated using replicate weights.
-    - column: A
-      row: 56
-      expected_value: 2 Refundable tax credits include the Earned Income Tax Credit (EITC) and the refundable
-        portion of the Child Tax Credit.
-    - column: A
-      row: 57
-      expected_value: 3 SNAP is the Supplemental Nutrition Assistance Program; SSI is Supplemental Security
-        Income; TANF is Temporary Assistance for Needy Families; WIC is the Special Supplemental Nutrition
-        Program for Women, Infants, and Children; FICA is the Federal Insurance Contributions Act.
-    - column: A
-      row: 58
-      expected_value: 4 Estimates for 2024 may not match those published last year due to the implementation
-        of Vintage 2025 population controls.
-    - column: A
-      row: 59
-      expected_value: 'Note: Details may not sum to totals due to rounding. Estimates are not mutually
-        exclusive, so the components of refundable tax credits, other cash benefits, and other noncash
-        benefits will not sum to the combined estimate shown in this table. '
-    - column: H
-      row: 4
-      expected_value: 65 years and older
-    filters:
-      census_cps_spm.element: work_expenses
-    constraints:
-    - variable: census_cps_spm.element
-      operator: ==
-      value: work_expenses
-      label: SPM element
-    table_record_kind: detail
-  - value_id: fica
-    label: FICA
-    ordinal: 17
-    row_number: 27
-    expected_row_header: FICA3
-    guard_cells:
-    - column: A
-      row: 2
-      expected_value: 'Table 6.
-
-        Effect of Individual Elements on the Number of Individuals in Poverty Using the Supplemental Poverty
-        Measure: 2024 and 2025'
-    - column: A
-      row: 3
-      expected_value: (Numbers and margin of error in thousands. People as of March of the following year.
-        Information on confidentiality protection, sampling error, nonsampling error, and definitions
-        is available at <https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar26.pdf>)
-    - column: A
-      row: 4
-      expected_value: Element
-    - column: A
-      row: 6
-      expected_value: '............................2025'
-    - column: A
-      row: 8
-      expected_value: Effect of Additions
-    - column: A
-      row: 23
-      expected_value: Effect of Subtractions
-    - column: A
-      row: 29
-      expected_value: Element
-    - column: A
-      row: 31
-      expected_value: '............................20244'
-    - column: A
-      row: 54
-      expected_value: Z Rounds to zero.
-    - column: A
-      row: 55
-      expected_value: 1 A margin of error (MOE) is a measure of an estimate's variability. The larger
-        the MOE in relation to the size of the estimate, the less reliable the estimate. This number,
-        when added to and subtracted from the estimate, forms the 90 percent confidence interval. MOEs
-        shown in this table are based on standard errors calculated using replicate weights.
-    - column: A
-      row: 56
-      expected_value: 2 Refundable tax credits include the Earned Income Tax Credit (EITC) and the refundable
-        portion of the Child Tax Credit.
-    - column: A
-      row: 57
-      expected_value: 3 SNAP is the Supplemental Nutrition Assistance Program; SSI is Supplemental Security
-        Income; TANF is Temporary Assistance for Needy Families; WIC is the Special Supplemental Nutrition
-        Program for Women, Infants, and Children; FICA is the Federal Insurance Contributions Act.
-    - column: A
-      row: 58
-      expected_value: 4 Estimates for 2024 may not match those published last year due to the implementation
-        of Vintage 2025 population controls.
-    - column: A
-      row: 59
-      expected_value: 'Note: Details may not sum to totals due to rounding. Estimates are not mutually
-        exclusive, so the components of refundable tax credits, other cash benefits, and other noncash
-        benefits will not sum to the combined estimate shown in this table. '
-    - column: H
-      row: 4
-      expected_value: 65 years and older
-    filters:
-      census_cps_spm.element: fica
-    constraints:
-    - variable: census_cps_spm.element
-      operator: ==
-      value: fica
-      label: SPM element
-    table_record_kind: detail
-  - value_id: medical_expenses
-    label: Medical expenses
-    ordinal: 18
-    row_number: 28
-    expected_row_header: Medical expenses
-    guard_cells:
-    - column: A
-      row: 2
-      expected_value: 'Table 6.
-
-        Effect of Individual Elements on the Number of Individuals in Poverty Using the Supplemental Poverty
-        Measure: 2024 and 2025'
-    - column: A
-      row: 3
-      expected_value: (Numbers and margin of error in thousands. People as of March of the following year.
-        Information on confidentiality protection, sampling error, nonsampling error, and definitions
-        is available at <https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar26.pdf>)
-    - column: A
-      row: 4
-      expected_value: Element
-    - column: A
-      row: 6
-      expected_value: '............................2025'
-    - column: A
-      row: 8
-      expected_value: Effect of Additions
-    - column: A
-      row: 23
-      expected_value: Effect of Subtractions
-    - column: A
-      row: 29
-      expected_value: Element
-    - column: A
-      row: 31
-      expected_value: '............................20244'
-    - column: A
-      row: 54
-      expected_value: Z Rounds to zero.
-    - column: A
-      row: 55
-      expected_value: 1 A margin of error (MOE) is a measure of an estimate's variability. The larger
-        the MOE in relation to the size of the estimate, the less reliable the estimate. This number,
-        when added to and subtracted from the estimate, forms the 90 percent confidence interval. MOEs
-        shown in this table are based on standard errors calculated using replicate weights.
-    - column: A
-      row: 56
-      expected_value: 2 Refundable tax credits include the Earned Income Tax Credit (EITC) and the refundable
-        portion of the Child Tax Credit.
-    - column: A
-      row: 57
-      expected_value: 3 SNAP is the Supplemental Nutrition Assistance Program; SSI is Supplemental Security
-        Income; TANF is Temporary Assistance for Needy Families; WIC is the Special Supplemental Nutrition
-        Program for Women, Infants, and Children; FICA is the Federal Insurance Contributions Act.
-    - column: A
-      row: 58
-      expected_value: 4 Estimates for 2024 may not match those published last year due to the implementation
-        of Vintage 2025 population controls.
-    - column: A
-      row: 59
-      expected_value: 'Note: Details may not sum to totals due to rounding. Estimates are not mutually
-        exclusive, so the components of refundable tax credits, other cash benefits, and other noncash
-        benefits will not sum to the combined estimate shown in this table. '
-    - column: H
-      row: 4
-      expected_value: 65 years and older
-    filters:
-      census_cps_spm.element: medical_expenses
-    constraints:
-    - variable: census_cps_spm.element
-      operator: ==
-      value: medical_expenses
-      label: SPM element
-    table_record_kind: detail
   measures:
-  - measure_id: element_effect
-    label: SPM poverty count or element effect
+  - measure_id: people_below_poverty
+    label: People below poverty
     ordinal: 0
     column: H
     source_column_id: H
     expected_column_header_row: 5
     expected_column_header: Number
-    concept: census_cps_spm.element_effect
-    source_concept: census_cps_spm.element_effect
+    concept: census_cps_spm.people_below_poverty
+    source_concept: census_cps_spm.people_below_poverty
     concept_relation: source_label
     concept_authority: census
     unit: count
@@ -6118,17 +6624,19 @@ record_sets:
       operator: ==
       value: estimate
       label: Statistic
-  - measure_id: element_effect_margin_of_error
-    label: SPM poverty count or element effect (margin of error)
+  - measure_id: people_below_poverty_margin_of_error
+    label: People below poverty (margin of error)
     ordinal: 1
     column: I
     source_column_id: I
     expected_column_header_row: 5
     expected_column_header: Margin of error1 (±)
-    concept: census_cps_spm.element_effect
-    source_concept: census_cps_spm.element_effect
+    concept: census_cps_spm.people_below_poverty_margin_of_error
+    source_concept: census_cps_spm.people_below_poverty_margin_of_error
     concept_relation: source_label
     concept_authority: census
+    concept_evidence_notes: Census publishes this margin of error at the 90 percent confidence level.
+      Margins of error must not be added across rows.
     unit: count
     aggregation: sum
     value_scale: 1000
@@ -6142,132 +6650,5 @@ record_sets:
       operator: ==
       value: margin_of_error
       label: Statistic
-- record_set_id: census_cps_asec.p60_290.table_6.65_and_over.margin_of_error_only
-  record_set_spec_id: census_cps_asec.p60_290.table_6.65_and_over.margin_of_error_only.v1
-  source_record_id_prefix: census_cps_asec.p60_290.table_6.65_and_over.margin_of_error_only
-  sheet_name: Table 6
-  provenance_class: survey_aggregate
-  survey_instrument: CPS ASEC
-  period_type: calendar_year
-  period: 2025
-  period_coverage:
-    basis: calendar
-    start_date: '2025-01-01'
-    end_date: '2025-12-31'
-    source_period_label: '2025'
-    notes: CPS ASEC income year. The population is as of March of the following year (2026). Baseline
-      and element effects are published in thousands of people. Element effects retain the publisher's
-      signs. Margins of error use 90% confidence. The Z marker means rounds to zero and supplies no fact.
-  geography_id: 0100000US
-  geography_level: country
-  geography_name: United States
-  geography_vintage: current
-  entity: person
-  domain: poverty
-  groupby_dimension: census_cps_spm.element
-  shared_filters:
-    age_band: 65_and_over
-  shared_constraints:
-  - variable: age_band
-    operator: ==
-    value: 65_and_over
-    label: Age band
-  rows:
-  - value_id: wic
-    label: WIC
-    ordinal: 0
-    row_number: 21
-    expected_row_header: WIC3
-    guard_cells:
-    - column: A
-      row: 2
-      expected_value: 'Table 6.
-
-        Effect of Individual Elements on the Number of Individuals in Poverty Using the Supplemental Poverty
-        Measure: 2024 and 2025'
-    - column: A
-      row: 3
-      expected_value: (Numbers and margin of error in thousands. People as of March of the following year.
-        Information on confidentiality protection, sampling error, nonsampling error, and definitions
-        is available at <https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar26.pdf>)
-    - column: A
-      row: 4
-      expected_value: Element
-    - column: A
-      row: 6
-      expected_value: '............................2025'
-    - column: A
-      row: 8
-      expected_value: Effect of Additions
-    - column: A
-      row: 23
-      expected_value: Effect of Subtractions
-    - column: A
-      row: 29
-      expected_value: Element
-    - column: A
-      row: 31
-      expected_value: '............................20244'
-    - column: A
-      row: 54
-      expected_value: Z Rounds to zero.
-    - column: A
-      row: 55
-      expected_value: 1 A margin of error (MOE) is a measure of an estimate's variability. The larger
-        the MOE in relation to the size of the estimate, the less reliable the estimate. This number,
-        when added to and subtracted from the estimate, forms the 90 percent confidence interval. MOEs
-        shown in this table are based on standard errors calculated using replicate weights.
-    - column: A
-      row: 56
-      expected_value: 2 Refundable tax credits include the Earned Income Tax Credit (EITC) and the refundable
-        portion of the Child Tax Credit.
-    - column: A
-      row: 57
-      expected_value: 3 SNAP is the Supplemental Nutrition Assistance Program; SSI is Supplemental Security
-        Income; TANF is Temporary Assistance for Needy Families; WIC is the Special Supplemental Nutrition
-        Program for Women, Infants, and Children; FICA is the Federal Insurance Contributions Act.
-    - column: A
-      row: 58
-      expected_value: 4 Estimates for 2024 may not match those published last year due to the implementation
-        of Vintage 2025 population controls.
-    - column: A
-      row: 59
-      expected_value: 'Note: Details may not sum to totals due to rounding. Estimates are not mutually
-        exclusive, so the components of refundable tax credits, other cash benefits, and other noncash
-        benefits will not sum to the combined estimate shown in this table. '
-    - column: H
-      row: 4
-      expected_value: 65 years and older
-    filters:
-      census_cps_spm.element: wic
-    constraints:
-    - variable: census_cps_spm.element
-      operator: ==
-      value: wic
-      label: SPM element
-    table_record_kind: detail
-  measures:
-  - measure_id: element_effect_margin_of_error
-    label: SPM poverty count or element effect (margin of error)
-    ordinal: 0
-    column: I
-    source_column_id: I
-    expected_column_header_row: 5
-    expected_column_header: Margin of error1 (±)
-    concept: census_cps_spm.element_effect
-    source_concept: census_cps_spm.element_effect
-    concept_relation: source_label
-    concept_authority: census
-    unit: count
-    aggregation: sum
-    value_scale: 1000
-    expected_cell_type: number
-    filters:
-      statistic: margin_of_error
-    source_column_dimensions:
-      statistic: margin_of_error
-    constraints:
-    - variable: statistic
-      operator: ==
-      value: margin_of_error
-      label: Statistic
+notes: P60-290 Table 6 prints "Child Tax Credit (refundable portion)" and P60-287 Table B-7 prints "Refundable
+  Child Tax Credit". Both use the element ID refundable_child_tax_credit.

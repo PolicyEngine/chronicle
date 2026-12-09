@@ -162,10 +162,12 @@ record_sets:
     source_column_id: D
     expected_column_header_row: 6
     expected_column_header: Margin of error2 (±)
-    concept: census_cps_spm.people_below_poverty
-    source_concept: census_cps_spm.people_below_poverty
+    concept: census_cps_spm.people_below_poverty_margin_of_error
+    source_concept: census_cps_spm.people_below_poverty_margin_of_error
     concept_relation: source_label
     concept_authority: census
+    concept_evidence_notes: Census publishes this margin of error at the 90 percent confidence level.
+      Margins of error must not be added across rows.
     unit: count
     aggregation: sum
     value_scale: 1000
@@ -210,10 +212,12 @@ record_sets:
     source_column_id: F
     expected_column_header_row: 6
     expected_column_header: Margin of error2 (±)
-    concept: census_cps_spm.poverty_rate
-    source_concept: census_cps_spm.poverty_rate
+    concept: census_cps_spm.poverty_rate_margin_of_error
+    source_concept: census_cps_spm.poverty_rate_margin_of_error
     concept_relation: source_label
     concept_authority: census
+    concept_evidence_notes: Census publishes this margin of error at the 90 percent confidence level.
+      Margins of error must not be added across rows.
     unit: percent
     aggregation: share
     value_scale: 1
@@ -356,10 +360,12 @@ record_sets:
     source_column_id: I
     expected_column_header_row: 6
     expected_column_header: Margin of error2 (±)
-    concept: census_cps_spm.people_below_poverty
-    source_concept: census_cps_spm.people_below_poverty
+    concept: census_cps_spm.people_below_poverty_margin_of_error
+    source_concept: census_cps_spm.people_below_poverty_margin_of_error
     concept_relation: source_label
     concept_authority: census
+    concept_evidence_notes: Census publishes this margin of error at the 90 percent confidence level.
+      Margins of error must not be added across rows.
     unit: count
     aggregation: sum
     value_scale: 1000
@@ -404,10 +410,12 @@ record_sets:
     source_column_id: K
     expected_column_header_row: 6
     expected_column_header: Margin of error2 (±)
-    concept: census_cps_spm.poverty_rate
-    source_concept: census_cps_spm.poverty_rate
+    concept: census_cps_spm.poverty_rate_margin_of_error
+    source_concept: census_cps_spm.poverty_rate_margin_of_error
     concept_relation: source_label
     concept_authority: census
+    concept_evidence_notes: Census publishes this margin of error at the 90 percent confidence level.
+      Margins of error must not be added across rows.
     unit: percent
     aggregation: share
     value_scale: 1
@@ -550,10 +558,12 @@ record_sets:
     source_column_id: N
     expected_column_header_row: 6
     expected_column_header: Margin of error2 (±)
-    concept: census_cps_spm.people_below_poverty
-    source_concept: census_cps_spm.people_below_poverty
+    concept: census_cps_spm.people_below_poverty_margin_of_error
+    source_concept: census_cps_spm.people_below_poverty_margin_of_error
     concept_relation: source_label
     concept_authority: census
+    concept_evidence_notes: Census publishes this margin of error at the 90 percent confidence level.
+      Margins of error must not be added across rows.
     unit: count
     aggregation: sum
     value_scale: 1000
@@ -598,10 +608,12 @@ record_sets:
     source_column_id: P
     expected_column_header_row: 6
     expected_column_header: Margin of error2 (±)
-    concept: census_cps_spm.poverty_rate
-    source_concept: census_cps_spm.poverty_rate
+    concept: census_cps_spm.poverty_rate_margin_of_error
+    source_concept: census_cps_spm.poverty_rate_margin_of_error
     concept_relation: source_label
     concept_authority: census
+    concept_evidence_notes: Census publishes this margin of error at the 90 percent confidence level.
+      Margins of error must not be added across rows.
     unit: percent
     aggregation: share
     value_scale: 1
@@ -744,10 +756,12 @@ record_sets:
     source_column_id: S
     expected_column_header_row: 6
     expected_column_header: Margin of error2 (±)
-    concept: census_cps_spm.people_below_poverty
-    source_concept: census_cps_spm.people_below_poverty
+    concept: census_cps_spm.people_below_poverty_margin_of_error
+    source_concept: census_cps_spm.people_below_poverty_margin_of_error
     concept_relation: source_label
     concept_authority: census
+    concept_evidence_notes: Census publishes this margin of error at the 90 percent confidence level.
+      Margins of error must not be added across rows.
     unit: count
     aggregation: sum
     value_scale: 1000
@@ -792,10 +806,12 @@ record_sets:
     source_column_id: U
     expected_column_header_row: 6
     expected_column_header: Margin of error2 (±)
-    concept: census_cps_spm.poverty_rate
-    source_concept: census_cps_spm.poverty_rate
+    concept: census_cps_spm.poverty_rate_margin_of_error
+    source_concept: census_cps_spm.poverty_rate_margin_of_error
     concept_relation: source_label
     concept_authority: census
+    concept_evidence_notes: Census publishes this margin of error at the 90 percent confidence level.
+      Margins of error must not be added across rows.
     unit: percent
     aggregation: share
     value_scale: 1

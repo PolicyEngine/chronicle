@@ -127,6 +127,12 @@ def _facts(table: Table) -> dict[FactKey, AggregateFact]:
     return facts
 
 
+def _statistic_concept(estimate_concept: str, statistic: str) -> str:
+    if statistic == MOE:
+        return f"{estimate_concept}_margin_of_error"
+    return estimate_concept
+
+
 def _prevalence_cells(table: Table) -> dict[FactKey, tuple[str, str]]:
     if table.kind == "opm":
         # G:K covers the issue year for all four OPM workbooks.
@@ -142,7 +148,7 @@ def _prevalence_cells(table: Table) -> dict[FactKey, tuple[str, str]]:
         measures = PREVALENCE_COLUMNS[1:]
     prefix = f"census_cps_{table.kind}"
     return {
-        FactKey(f"{prefix}.{measure}", age, statistic): (
+        FactKey(_statistic_concept(f"{prefix}.{measure}", statistic), age, statistic): (
             f"{get_column_letter(column + offset)}{row}",
             unit,
         )
@@ -164,14 +170,18 @@ def _element_id(label: str) -> str:
 def _element_cells(table: Table) -> dict[FactKey, tuple[str, str]]:
     sheet = _worksheet(table)
     if table.year == 2022:
-        concept, unit = "census_cps_spm.element_effect_rate", "percent"
+        baseline, effect, unit = RATE, "element_effect_rate", "percent"
     else:
-        concept, unit = "census_cps_spm.element_effect", "count"
+        baseline, effect, unit = BELOW_POVERTY, "element_effect", "count"
     return {
-        FactKey(concept, age, statistic, _element_id(sheet[f"A{row}"].value)): (
-            f"{column}{row}",
-            unit,
-        )
+        FactKey(
+            _statistic_concept(
+                f"census_cps_spm.{baseline if row == 7 else effect}", statistic
+            ),
+            age,
+            statistic,
+            _element_id(sheet[f"A{row}"].value),
+        ): (f"{column}{row}", unit)
         for row in ELEMENT_ROWS[table.year]
         for age, columns in zip(AGE_BANDS, ("BC", "DE", "FG", "HI"), strict=True)
         for statistic, column in zip((ESTIMATE, MOE), columns, strict=True)
@@ -199,6 +209,11 @@ def test_every_census_p60_fact_matches_its_publisher_cell(table):
         value = sheet[address].value
         assert type(value) in (int, float), address
         assert fact.measure.unit == unit
+        assert fact.measure.source_concept == key.concept
+        assert fact.layout.measure_id == key.concept.rsplit(".", 1)[1]
+        if key.statistic == MOE:
+            notes = fact.measure.concept_evidence_notes
+            assert notes and "must not be added across rows" in notes
         assert fact.value == (1_000 * value if unit == "count" else value)
         value_key, *_ = fact.source_cell_keys
         value_cell = cells_by_key[value_key]
@@ -208,6 +223,57 @@ def test_every_census_p60_fact_matches_its_publisher_cell(table):
         assert "March of the following year" in fact.period_coverage.notes
         assert fact.geography.id == "0100000US"
         assert fact.assertion == "observation"
+
+
+@pytest.mark.parametrize("year", REPORT_YEARS)
+def test_spm_element_baselines_have_separate_record_sets(year):
+    table = TABLES[year, "spm-elements"]
+    prefix = f"census_cps_asec.p60_{table.report}.table_{table.table}"
+    specs = {
+        spec.record_set_id: spec
+        for spec in _build(table)[0].build_source_record_set_specs(BUILD_YEAR)
+    }
+    baseline_ids = {f"{prefix}.{age}.baseline" for age in AGE_BANDS}
+    effect_ids = {f"{prefix}.{age}" for age in AGE_BANDS}
+    if year == 2025:
+        effect_ids.add(f"{prefix}.65_and_over.margin_of_error_only")
+    assert set(specs) == baseline_ids | effect_ids
+    for record_set_id in baseline_ids:
+        spec = specs[record_set_id]
+        (row,) = spec.rows
+        assert row.row_number == 7
+        assert row.value_id == "baseline"
+        assert row.table_record_kind == "total"
+        assert {measure.filters["statistic"] for measure in spec.measures} == {
+            ESTIMATE,
+            MOE,
+        }
+    for record_set_id in effect_ids:
+        spec = specs[record_set_id]
+        assert all(row.value_id != "baseline" for row in spec.rows)
+        if year == 2022:
+            assert "percentage points" in spec.period_coverage.notes
+
+
+def test_spm_table_6_documents_publisher_labels_and_non_additivity():
+    table = TABLES[2025, "spm-elements"]
+    previous = TABLES[2024, "spm-elements"]
+    label_290 = _worksheet(table)["A13"].value
+    label_287 = _worksheet(previous)["A13"].value
+    element = "refundable_child_tax_credit"
+    key = FactKey("census_cps_spm.element_effect", "all", ESTIMATE, element)
+    for report in (table, previous):
+        assert _element_cells(report)[key] == ("B13", "count")
+        assert _facts(report)[key].layout.groupby_value_id == element
+
+    package = _build(table)[0]
+    with (package.package_path / "source_package.yaml").open(encoding="utf-8") as file:
+        payload = yaml.safe_load(file)
+    assert all(part in payload["notes"] for part in (label_290, label_287, element))
+    non_additivity = _worksheet(table)["A59"].value.split(". ", maxsplit=1)[1].strip()
+    for spec in package.build_source_record_set_specs(BUILD_YEAR):
+        notes = spec.period_coverage.notes
+        assert all(part in notes for part in (label_290, label_287, non_additivity))
 
 
 @pytest.mark.parametrize("year", REPORT_YEARS)
@@ -314,10 +380,13 @@ def test_povcalc_published_spm_element_effects(
         (2024, "spm", "H5", "Above Poverty"),
         (2024, "spm", "F6", "Confidence interval"),
         (2024, "spm", "A248", "Margins of error use a 95 percent confidence interval."),
+        (2024, "spm-elements", "A13", "Child Tax Credit (refundable portion)"),
         (2025, "opm", "G4", 2024),
         (2025, "opm", "A55", "* An estimate is preliminary."),
         (2025, "opm", "A57", "2024 estimates are from the preceding report."),
         (2025, "spm", "F4", "SPM 2024"),
+        (2025, "spm-elements", "A13", "Refundable Child Tax Credit"),
+        (2025, "spm-elements", "A59", "Note: Details may not sum to totals."),
     ],
 )
 def test_census_p60_selectors_reject_changed_guards(year, kind, address, changed_value):
