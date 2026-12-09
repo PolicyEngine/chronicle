@@ -258,7 +258,10 @@ US_POVERTY_NONFILER_TARGET_COVERAGE: tuple[TargetSourceCoverage, ...] = (
         label="Housing assistance and subsidy controls",
         role="source_gap",
         source_scope="HUD administrative program data",
-        package_aliases=("hud-picture-subsidized-households-2024-us",),
+        package_aliases=(
+            "hud-picture-subsidized-households-2024-state",
+            "hud-picture-subsidized-households-2024-us",
+        ),
         missing_source_packages=(
             "HUD assisted-housing expenditure or unit-count tables",
         ),

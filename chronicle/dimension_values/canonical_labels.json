@@ -13552,6 +13552,16 @@
       "total": "Total",
       "under_1": "No adjusted gross income"
     },
+    "us_housing_assistance.hud_program": {
+      "all_hud_programs": "Summary of All HUD Programs",
+      "housing_choice_vouchers": "Housing Choice Vouchers",
+      "moderate_rehabilitation": "Mod Rehab",
+      "project_based_section_8": "Project Based Section 8",
+      "public_housing": "Public Housing",
+      "section_202_prac": "202/PRAC",
+      "section_236_bmir": "S236/BMIR",
+      "section_811_prac": "811/PRAC"
+    },
     "usda_fns.national_scope": {
       "united_states": "United States"
     },

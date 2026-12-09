@@ -676,8 +676,9 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         # 2024) and HUD's Picture of Subsidized Households 54 (U.S. by program,
         # December 2024). Measured against their SSA and SNAP siblings at bundle
         # year 2023: one new geography key (below), and no new duplicate key or
-        # warning.
-        "fact_count": 2417629,
+        # warning. HUD's Picture state file adds 2,598 (the states, DC, four
+        # outlying areas and HUD's XX rows, by program, December 2024).
+        "fact_count": 2420227,
         # The same change adds 82,064 geography keys: 46,363 Scottish 2022
         # output areas (UV404), 35,673 LSOA-level keys from the DESNZ LSOA
         # workbooks (Scotland's data zones already exist), the 26 Northern
@@ -700,7 +701,9 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         # chronicle#468 adds 1: statistical_scope:nz-msd-ta-other-unknown.
         # SSA Table 5.J1 adds 1: statistical_scope:ssa:all_areas, since its All
         # areas covers outlying areas, foreign countries and unknown.
-        "geography_count": 103339,
+        # HUD's Picture state file adds 2: the Northern Mariana Islands
+        # (0400000US69) and statistical_scope:hud:state_missing, HUD's XX rows.
+        "geography_count": 103341,
         # And 12 period keys: HBAI's FYE 1995 and FYE 1996 (fiscal_year 1994,
         # 1995) and gas_year 2015 to 2024, the period type chronicle#356 adds.
         # chronicle#381 adds 12 more: HMRC's betting and gaming receipts from
@@ -838,8 +841,8 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         # filing-season snapshots and W-2 TY2021 to TY2023.
         # The US poverty gap packages add four: FNS WIC, FNS school food program
         # costs, SSA Supplement Table 5.J1 and HUD's Picture of Subsidized
-        # Households 2024.
-        "source_package_count": 542,
+        # Households 2024. HUD's Picture state file adds one.
+        "source_package_count": 543,
         # 1 semantic-duplicate warning, plus the publisher wording Chronicle
         # keeps as published: values two packages word differently, groupby
         # rows that drift inside one package (chronicle#265, #266), and the
@@ -892,14 +895,14 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
             assert row["aggregate_fact_key"].startswith("ledger.aggregate_fact.v2:")
             assert row["semantic_fact_key"].startswith("ledger.semantic_fact.v2:")
     # The same count as the summary's and the coverage's fact_count pins.
-    assert row_count == 2417629
+    assert row_count == 2420227
     assert provenance_classes <= {
         "administrative",
         "census",
         "model_output",
         "survey_aggregate",
     }
-    assert source_packages["source_package_count"] == 542
+    assert source_packages["source_package_count"] == 543
     # chronicle#449 adds jct-tax-expenditures-2025 (JCX-45-25, fiscal year
     # 2025), which has no artifact for 2023, like its predecessor.
     assert source_packages["skipped_source_count"] == 41
@@ -946,7 +949,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         "jct-tax-expenditures-2024",
         "jct-tax-expenditures-2025",
     ]
-    assert coverage["fact_count"] == 2417629
+    assert coverage["fact_count"] == 2420227
     assert coverage["counts"]["by_source"] == {
         "bea": 446,
         "bfp_economic_outlook": 5,
@@ -971,7 +974,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         "hhs_acf_liheap": 3,
         "hhs_acf_tanf": 168,
         "hmrc": 40025,
-        "hud": 54,
+        "hud": 2652,
         "ici": 12,
         "ird": 4362,
         "irs_soi": 146826,
@@ -1039,8 +1042,9 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     # chronicle#444 adds three: the TY2023 district and county files and W-2
     # TY2023. Its filing-season snapshots use the existing Filing Season
     # Statistics Table 1.
-    # The US poverty gap packages add four, one per package.
-    assert len(table_counts) == 471
+    # The US poverty gap packages add four, one per package, and HUD's Picture
+    # state file one.
+    assert len(table_counts) == 472
     assert (
         table_counts[
             "hmrc:Benefits in kind statistics: July 2026, Tables 1 to 4: company car "
@@ -3133,13 +3137,14 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     # FNS WIC gives five measures and school food program costs eight in each
     # October fiscal year from 1977 to 2025, less the bonus commodity cells that
     # print "--" (FY1977) or nothing (FY2016, FY2018 and FY2025). SSA Table
-    # 5.J1 adds 208 calendar 2024 facts and HUD's Picture 54 for December 2024.
+    # 5.J1 adds 208 calendar 2024 facts and HUD's Picture 54 (U.S.) and 2,598
+    # (states) for December 2024.
     for year in range(1977, 2026):
         key = f"fiscal_year:{year}"
         count = 12 if year in (1977, 2016, 2018, 2025) else 13
         expected_period_counts[key] = expected_period_counts.get(key, 0) + count
     expected_period_counts["calendar_year:2024"] += 208
-    expected_period_counts["month:2024-12"] += 54
+    expected_period_counts["month:2024-12"] += 54 + 2598
     assert coverage["counts"]["by_period"] == expected_period_counts
     # country:NZ: 330 WFF (#209) + 5 national population (#211) + 27 Treasury
     # (#321) + 3,522 IRD I1 (#318) + 510 IRD I2 (#210) + 103 MSD (#319)
@@ -3217,6 +3222,10 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     # States, so its four facts sit at a statistical scope.
     assert coverage["counts"]["by_geography"]["country:0100000US"] == 11731
     assert coverage["counts"]["by_geography"]["statistical_scope:ssa:all_areas"] == 4
+    # HUD's Picture state file puts its XX rows ("XX Missing") at a scope.
+    assert (
+        coverage["counts"]["by_geography"]["statistical_scope:hud:state_missing"] == 17
+    )
     # 255, less Vintage 2024's state total (chronicle#397), + 16 Census Vintage
     # 2025 age groups (15 groups and the total), + 6 from SSA's Supplement
     # Tables 7.B3 (four California cells) and 7.B7 (two), + 8 Historic Table 2
@@ -3232,8 +3241,10 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     # chronicle#449 takes 175 off: the district file's state totals that
     # another package gives (89 of TY2022 and 86 of TY2023). 36 stay for
     # TY2022 and 38 for TY2023.
-    # SSA Table 5.J1 adds 4: California's four types of benefit.
-    assert coverage["counts"]["by_geography"]["state:0400000US06"] == 414
+    # SSA Table 5.J1 adds 4: California's four types of benefit. HUD's Picture
+    # state file adds 51: seven measures for each of its eight programs, less
+    # the S236/BMIR cells HUD codes as missing.
+    assert coverage["counts"]["by_geography"]["state:0400000US06"] == 465
     assert (
         coverage["counts"]["by_geography"]["congressional_district:5001700US0601"]
         == 125
@@ -3311,8 +3322,9 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     # chronicle#408 adds 275 (see geography_count). chronicle#449 adds the 15
     # at-large congressional districts.
     # chronicle#468 adds statistical_scope:nz-msd-ta-other-unknown, and SSA
-    # Table 5.J1 adds statistical_scope:ssa:all_areas.
-    assert len(coverage["counts"]["by_geography"]) == 103339
+    # Table 5.J1 adds statistical_scope:ssa:all_areas. HUD's Picture state file
+    # adds 0400000US69 and statistical_scope:hud:state_missing.
+    assert len(coverage["counts"]["by_geography"]) == 103341
     for region in (
         "auckland",
         "bay-of-plenty",
@@ -3383,16 +3395,18 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     # The US poverty gap packages: people +314 (WIC participation and food cost
     # per person 98, SSA Table 5.J1 208, HUD's people 8), government +535 (WIC
     # costs 147, school food costs 388), households +24 and dwellings +22 (HUD).
+    # HUD's Picture state file: dwellings +1,121, households +1,112 and people
+    # +365.
     assert coverage["counts"]["by_entity"] == {
         "benefit_unit": 33645,
-        "dwelling": 709126,
+        "dwelling": 710247,
         "family": 1755,
         "firm": 1927,
         "government": 14746,
-        "household": 745970,
+        "household": 747082,
         "institutional_sector": 10118,
         "pension_plan": 2,
-        "person": 736086,
+        "person": 736451,
         "return": 16087,
         "social_protection_scheme": 36,
         # chronicle#447 adds 30,222 district-file tax units: 7,200 (item 2.2),
