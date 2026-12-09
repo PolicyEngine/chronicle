@@ -25,6 +25,10 @@ import yaml
 
 from chronicle.epoch import schema_id
 from chronicle.sources.cells import decode_delimited_text
+from chronicle.sources.census_sehsd_hipm_packages import (
+    HIPM_PACKAGE_PATHS,
+    build_census_sehsd_hipm_package,
+)
 from chronicle.sources.us_poverty_gap_packages import (
     HUD_PSH_PACKAGE_ID,
     HUD_PSH_PACKAGE_PATH,
@@ -629,6 +633,13 @@ PACKAGE_BUILDERS: dict[str, tuple[Path, Callable[[Path], dict[str, Any]]]] = {
         HUD_PSH_STATE_PACKAGE_PATH,
         build_hud_picture_subsidized_households_state_package,
     ),
+    **{
+        package_id: (
+            path,
+            partial(build_census_sehsd_hipm_package, package_id=package_id),
+        )
+        for package_id, path in HIPM_PACKAGE_PATHS.items()
+    },
 }
 
 

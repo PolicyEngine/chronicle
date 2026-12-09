@@ -1,0 +1,28 @@
+source_id: census_sehsd
+package_id: census-sehsd-wp2025-14-hipm-2024
+dataset: census_sehsd_wp2025_14_hipm_2024
+publisher: U.S. Census Bureau
+source_page: https://www2.census.gov/library/working-papers/2025/demo/sehsd-wp2025-14.pdf
+table: "Appendix Table 1: Poverty Rates by Measure, 2014-2024"
+vintage: SEHSD-WP-2025-14 (September 9, 2025)
+notes: >-
+  John Creamer's U.S. Census Bureau working paper "Health Inclusive Poverty Measure in
+  the United States: 2024" is preserved unchanged. The cover identifies it as
+  SEHSD-WP-2025-14 (September 9, 2025). Appendix Table 1 on printed page 14 gives
+  national poverty rates in percent for the Health Inclusive Poverty Measure (HIPM),
+  Supplemental Poverty Measure (SPM), and Official+. Parenthesized margins of error
+  (MOE) use survey replicate weights. Footnote 1 marks the 2017 version reflecting the
+  revised CPS ASEC processing system. Footnote 2 marks the 2019 version reflecting the
+  revised SPM methodology. The table note says Official+ includes unrelated individuals
+  under age 15 in the poverty universe. The working paper presents research estimates.
+  The Bureau publishes its official poverty statistics separately. The PDF was fetched
+  on 2026-12-09 (Last-Modified Thu, 11 Dec 2025 16:00:44 GMT).
+files:
+  2024:
+    filename: sehsd-wp2025-14.pdf
+    source_url: https://www2.census.gov/library/working-papers/2025/demo/sehsd-wp2025-14.pdf
+    sha256: f9480b1feb1253828105dd2da36371ec7a88eed1895fdcc3ed9d479d333c177e
+    size_bytes: 663775
+    fetched_at: '2026-12-09T13:55:20+00:00'
+    source_urls:
+    - https://www2.census.gov/library/working-papers/2025/demo/sehsd-wp2025-14.pdf
