@@ -42,6 +42,12 @@ from chronicle.sources.us_poverty_gap_packages import (
     build_usda_fns_school_food_package,
     build_usda_fns_wic_package,
 )
+from chronicle.sources.usda_fns_school_meal_packages import (
+    NSLP,
+    SBP,
+    build_fns_national_monthly_package,
+    build_fns_state_cash_payments_package,
+)
 from chronicle.yaml_io import safe_load as safe_load_yaml
 
 
@@ -619,6 +625,22 @@ PACKAGE_BUILDERS: dict[str, tuple[Path, Callable[[Path], dict[str, Any]]]] = {
     SCHOOL_FOOD_PACKAGE_ID: (
         SCHOOL_FOOD_PACKAGE_PATH,
         build_usda_fns_school_food_package,
+    ),
+    "usda-fns-nslp-national-monthly": (
+        Path("packages/usda_fns/nslp_national_monthly/source_package.yaml"),
+        partial(build_fns_national_monthly_package, program=NSLP),
+    ),
+    "usda-fns-nslp-state-cash-payments": (
+        Path("packages/usda_fns/nslp_state_cash_payments/source_package.yaml"),
+        partial(build_fns_state_cash_payments_package, program=NSLP),
+    ),
+    "usda-fns-sbp-national-monthly": (
+        Path("packages/usda_fns/sbp_national_monthly/source_package.yaml"),
+        partial(build_fns_national_monthly_package, program=SBP),
+    ),
+    "usda-fns-sbp-state-cash-payments": (
+        Path("packages/usda_fns/sbp_state_cash_payments/source_package.yaml"),
+        partial(build_fns_state_cash_payments_package, program=SBP),
     ),
     SSA_5J1_PACKAGE_ID: (SSA_5J1_PACKAGE_PATH, build_ssa_oasdi_table_5j1_package),
     HUD_PSH_PACKAGE_ID: (

@@ -1,0 +1,38 @@
+source_id: usda_fns
+package_id: usda-fns-nslp-national-monthly
+dataset: usda_fns_nslp_national_monthly
+publisher: USDA Food and Nutrition Service
+source_page: https://www.fna.usda.gov/pd/child-nutrition-tables
+table: "NATIONAL SCHOOL LUNCH PROGRAM"
+vintage: Data as of November 13, 2026
+notes: >-
+  The "NSLP National Monthly Data" sheet reports total participation, total
+  lunches, shares of lunches served free and at reduced price, snacks, cash
+  payments and total commodity costs. Cash payments and commodity costs are
+  stored in dollars. Columns I and J contain numbers and -- markers under
+  blank headers. The package omits both columns. In the observation rows,
+  all cells under the identified measure headers contain
+  numbers. The workbook has fiscal-year summaries for FY 2022 to FY 2025 and
+  monthly rows from October 2022 to August 2026, organized by October-start
+  federal fiscal year. Counts and dollar columns use a whole-number display
+  format and may store fractional values. Percentage cells store fractions and
+  use a percentage format. Annual participation is a nine-month average covering
+  October through May plus September. Cash payments use per-meal reimbursement
+  rates adjusted annually for food prices. FY 2026 data are preliminary and all
+  data are subject to revision. The COVID-19 note says many schools served meals
+  through the Summer Food Service Program in SY 2020–2021. A separate-reporting
+  waiver for the Seamless Summer Option began in SY 2021–2022, and the note says
+  FY 2021–2022 data include Seamless Summer Option meals. The workbook is dated
+  November 13, 2026. The www.fns.usda.gov URL redirects to www.fna.usda.gov,
+  which served the bytes. The HTTP Last-Modified header was Fri, 13 Nov 2026
+  15:46:18 GMT.
+files:
+  2026:
+    filename: 36slmonthly-11.xlsx
+    source_url: https://www.fna.usda.gov/sites/default/files/resource-files/36slmonthly-11.xlsx
+    sha256: 8dd4ebc3a18edf29e9706489e68d39a4f9aeb35dec2251d911ef01a7664f613b
+    size_bytes: 17899
+    fetched_at: "2026-12-09T13:53:00+00:00"
+    source_urls:
+    - https://www.fns.usda.gov/sites/default/files/resource-files/36slmonthly-11.xlsx
+    - https://www.fna.usda.gov/sites/default/files/resource-files/36slmonthly-11.xlsx

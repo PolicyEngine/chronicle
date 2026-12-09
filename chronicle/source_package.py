@@ -1415,6 +1415,10 @@ SOURCE_PACKAGE_ALIASES = {
     "ons-uk-business-firm-sector-targets-2025": Path(
         "ons/uk_business_firm_sector_targets_2025"
     ),
+    "usda-fns-nslp-national-monthly": Path("usda_fns/nslp_national_monthly"),
+    "usda-fns-nslp-state-cash-payments": Path("usda_fns/nslp_state_cash_payments"),
+    "usda-fns-sbp-national-monthly": Path("usda_fns/sbp_national_monthly"),
+    "usda-fns-sbp-state-cash-payments": Path("usda_fns/sbp_state_cash_payments"),
     "usda-fns-school-food-program-costs": Path("usda_fns/school_food_program_costs"),
     "usda-fns-wic-program-participation-costs": Path(
         "usda_fns/wic_program_participation_costs"

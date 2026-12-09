@@ -1,0 +1,3705 @@
+schema_version: ledger.source_package.v1
+package_id: usda-fns-sbp-state-cash-payments
+label: USDA FNS School Breakfast Program cash payments by state and other areas, FY 2021 to FY 2025
+fixture: false
+generated_by: uv run python -m chronicle.sources.admin_packages
+artifact:
+  source_name: usda_fns
+  source_table: School Breakfast Program cash payments by state and territory
+  resource_package: db
+  resource_directory: data/usda_fns/sbp_state_cash_payments
+  manifest: manifest.yaml
+  vintage: data_as_of_2026_11_13
+  extracted_at: '2026-12-09'
+  extraction_method: xlsx_used_range parse of sheet 'SBP Cash Payments' (10sbcash-11.xlsx). Cash cells
+    hold unscaled dollars. Cells marked '--' give no fact.
+  parser: xlsx_used_range
+  artifact_year: 2025
+  sheet_name: SBP Cash Payments
+  sheets:
+  - SBP Cash Payments
+dimension_labels:
+  geography: Geography
+dimension_value_labels:
+  geography:
+    guam: Guam
+    puerto_rico: Puerto Rico
+    virgin_islands: Virgin Islands
+    fns_dod: Department of Defense
+    fns_dod_marines: DOD Marines
+    fns_dod_navy: DOD Navy
+    fns_all_areas: 'All areas: states, DC, territories and Department of Defense'
+record_sets:
+- record_set_id: usda_fns.sbp.state_cash.fy2021
+  provenance_class: administrative
+  record_set_spec_id: usda_fns.sbp.state_cash.v1
+  source_record_id_prefix: usda_fns.sbp.state_cash.fy2021
+  sheet_name: SBP Cash Payments
+  period_type: fiscal_year
+  period: 2021
+  period_coverage:
+    start_date: '2020-10-01'
+    end_date: '2021-09-30'
+    basis: fiscal
+    source_period_label: FY 2021
+    notes: Cash payments are based on per-meal rates adjusted annually for changes in food prices. All
+      data are subject to revision. Administrative costs are excluded. Department of Defense activity
+      represents children of armed forces personnel attending schools overseas. The published TOTAL covers
+      states, DC, territories and Department of Defense activity. FNS includes meals served through the
+      Seamless Summer Option.
+  geography_id: usda_fns:all_areas
+  geography_level: statistical_scope
+  geography_name: 'All areas: states, DC, territories and Department of Defense'
+  geography_vintage: current
+  entity: government
+  entity_role: school_food_programs
+  domain: child_nutrition_school_food_programs
+  groupby_dimension: geography
+  rows:
+  - value_id: alabama
+    label: Alabama
+    ordinal: 0
+    row_number: 5
+    geography_id: 0400000US01
+    geography_level: state
+    geography_name: Alabama
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Alabama
+    table_record_kind: detail
+  - value_id: alaska
+    label: Alaska
+    ordinal: 1
+    row_number: 6
+    geography_id: 0400000US02
+    geography_level: state
+    geography_name: Alaska
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Alaska
+    table_record_kind: detail
+  - value_id: arizona
+    label: Arizona
+    ordinal: 2
+    row_number: 8
+    geography_id: 0400000US04
+    geography_level: state
+    geography_name: Arizona
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Arizona
+    table_record_kind: detail
+  - value_id: arkansas
+    label: Arkansas
+    ordinal: 3
+    row_number: 9
+    geography_id: 0400000US05
+    geography_level: state
+    geography_name: Arkansas
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Arkansas
+    table_record_kind: detail
+  - value_id: california
+    label: California
+    ordinal: 4
+    row_number: 10
+    geography_id: 0400000US06
+    geography_level: state
+    geography_name: California
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: California
+    table_record_kind: detail
+  - value_id: colorado
+    label: Colorado
+    ordinal: 5
+    row_number: 11
+    geography_id: 0400000US08
+    geography_level: state
+    geography_name: Colorado
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Colorado
+    table_record_kind: detail
+  - value_id: connecticut
+    label: Connecticut
+    ordinal: 6
+    row_number: 12
+    geography_id: 0400000US09
+    geography_level: state
+    geography_name: Connecticut
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Connecticut
+    table_record_kind: detail
+  - value_id: delaware
+    label: Delaware
+    ordinal: 7
+    row_number: 13
+    geography_id: 0400000US10
+    geography_level: state
+    geography_name: Delaware
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Delaware
+    table_record_kind: detail
+  - value_id: district_of_columbia
+    label: District of Columbia
+    ordinal: 8
+    row_number: 14
+    geography_id: 0400000US11
+    geography_level: state
+    geography_name: District of Columbia
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: District of Columbia
+    table_record_kind: detail
+  - value_id: florida
+    label: Florida
+    ordinal: 9
+    row_number: 15
+    geography_id: 0400000US12
+    geography_level: state
+    geography_name: Florida
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Florida
+    table_record_kind: detail
+  - value_id: georgia
+    label: Georgia
+    ordinal: 10
+    row_number: 16
+    geography_id: 0400000US13
+    geography_level: state
+    geography_name: Georgia
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Georgia
+    table_record_kind: detail
+  - value_id: guam
+    label: Guam
+    ordinal: 11
+    row_number: 17
+    geography_id: 0400000US66
+    geography_level: state
+    geography_name: Guam
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Guam
+    table_record_kind: detail
+  - value_id: hawaii
+    label: Hawaii
+    ordinal: 12
+    row_number: 18
+    geography_id: 0400000US15
+    geography_level: state
+    geography_name: Hawaii
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Hawaii
+    table_record_kind: detail
+  - value_id: idaho
+    label: Idaho
+    ordinal: 13
+    row_number: 19
+    geography_id: 0400000US16
+    geography_level: state
+    geography_name: Idaho
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Idaho
+    table_record_kind: detail
+  - value_id: illinois
+    label: Illinois
+    ordinal: 14
+    row_number: 20
+    geography_id: 0400000US17
+    geography_level: state
+    geography_name: Illinois
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Illinois
+    table_record_kind: detail
+  - value_id: indiana
+    label: Indiana
+    ordinal: 15
+    row_number: 21
+    geography_id: 0400000US18
+    geography_level: state
+    geography_name: Indiana
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Indiana
+    table_record_kind: detail
+  - value_id: iowa
+    label: Iowa
+    ordinal: 16
+    row_number: 22
+    geography_id: 0400000US19
+    geography_level: state
+    geography_name: Iowa
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Iowa
+    table_record_kind: detail
+  - value_id: kansas
+    label: Kansas
+    ordinal: 17
+    row_number: 23
+    geography_id: 0400000US20
+    geography_level: state
+    geography_name: Kansas
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Kansas
+    table_record_kind: detail
+  - value_id: kentucky
+    label: Kentucky
+    ordinal: 18
+    row_number: 24
+    geography_id: 0400000US21
+    geography_level: state
+    geography_name: Kentucky
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Kentucky
+    table_record_kind: detail
+  - value_id: louisiana
+    label: Louisiana
+    ordinal: 19
+    row_number: 25
+    geography_id: 0400000US22
+    geography_level: state
+    geography_name: Louisiana
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Louisiana
+    table_record_kind: detail
+  - value_id: maine
+    label: Maine
+    ordinal: 20
+    row_number: 26
+    geography_id: 0400000US23
+    geography_level: state
+    geography_name: Maine
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Maine
+    table_record_kind: detail
+  - value_id: maryland
+    label: Maryland
+    ordinal: 21
+    row_number: 27
+    geography_id: 0400000US24
+    geography_level: state
+    geography_name: Maryland
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Maryland
+    table_record_kind: detail
+  - value_id: massachusetts
+    label: Massachusetts
+    ordinal: 22
+    row_number: 28
+    geography_id: 0400000US25
+    geography_level: state
+    geography_name: Massachusetts
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Massachusetts
+    table_record_kind: detail
+  - value_id: michigan
+    label: Michigan
+    ordinal: 23
+    row_number: 29
+    geography_id: 0400000US26
+    geography_level: state
+    geography_name: Michigan
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Michigan
+    table_record_kind: detail
+  - value_id: minnesota
+    label: Minnesota
+    ordinal: 24
+    row_number: 30
+    geography_id: 0400000US27
+    geography_level: state
+    geography_name: Minnesota
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Minnesota
+    table_record_kind: detail
+  - value_id: mississippi
+    label: Mississippi
+    ordinal: 25
+    row_number: 31
+    geography_id: 0400000US28
+    geography_level: state
+    geography_name: Mississippi
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Mississippi
+    table_record_kind: detail
+  - value_id: missouri
+    label: Missouri
+    ordinal: 26
+    row_number: 32
+    geography_id: 0400000US29
+    geography_level: state
+    geography_name: Missouri
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Missouri
+    table_record_kind: detail
+  - value_id: montana
+    label: Montana
+    ordinal: 27
+    row_number: 33
+    geography_id: 0400000US30
+    geography_level: state
+    geography_name: Montana
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Montana
+    table_record_kind: detail
+  - value_id: nebraska
+    label: Nebraska
+    ordinal: 28
+    row_number: 34
+    geography_id: 0400000US31
+    geography_level: state
+    geography_name: Nebraska
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Nebraska
+    table_record_kind: detail
+  - value_id: nevada
+    label: Nevada
+    ordinal: 29
+    row_number: 35
+    geography_id: 0400000US32
+    geography_level: state
+    geography_name: Nevada
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Nevada
+    table_record_kind: detail
+  - value_id: new_hampshire
+    label: New Hampshire
+    ordinal: 30
+    row_number: 36
+    geography_id: 0400000US33
+    geography_level: state
+    geography_name: New Hampshire
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: New Hampshire
+    table_record_kind: detail
+  - value_id: new_jersey
+    label: New Jersey
+    ordinal: 31
+    row_number: 37
+    geography_id: 0400000US34
+    geography_level: state
+    geography_name: New Jersey
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: New Jersey
+    table_record_kind: detail
+  - value_id: new_mexico
+    label: New Mexico
+    ordinal: 32
+    row_number: 38
+    geography_id: 0400000US35
+    geography_level: state
+    geography_name: New Mexico
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: New Mexico
+    table_record_kind: detail
+  - value_id: new_york
+    label: New York
+    ordinal: 33
+    row_number: 39
+    geography_id: 0400000US36
+    geography_level: state
+    geography_name: New York
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: New York
+    table_record_kind: detail
+  - value_id: north_carolina
+    label: North Carolina
+    ordinal: 34
+    row_number: 40
+    geography_id: 0400000US37
+    geography_level: state
+    geography_name: North Carolina
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: North Carolina
+    table_record_kind: detail
+  - value_id: north_dakota
+    label: North Dakota
+    ordinal: 35
+    row_number: 41
+    geography_id: 0400000US38
+    geography_level: state
+    geography_name: North Dakota
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: North Dakota
+    table_record_kind: detail
+  - value_id: ohio
+    label: Ohio
+    ordinal: 36
+    row_number: 42
+    geography_id: 0400000US39
+    geography_level: state
+    geography_name: Ohio
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Ohio
+    table_record_kind: detail
+  - value_id: oklahoma
+    label: Oklahoma
+    ordinal: 37
+    row_number: 43
+    geography_id: 0400000US40
+    geography_level: state
+    geography_name: Oklahoma
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Oklahoma
+    table_record_kind: detail
+  - value_id: oregon
+    label: Oregon
+    ordinal: 38
+    row_number: 44
+    geography_id: 0400000US41
+    geography_level: state
+    geography_name: Oregon
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Oregon
+    table_record_kind: detail
+  - value_id: pennsylvania
+    label: Pennsylvania
+    ordinal: 39
+    row_number: 45
+    geography_id: 0400000US42
+    geography_level: state
+    geography_name: Pennsylvania
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Pennsylvania
+    table_record_kind: detail
+  - value_id: puerto_rico
+    label: Puerto Rico
+    ordinal: 40
+    row_number: 46
+    geography_id: 0400000US72
+    geography_level: state
+    geography_name: Puerto Rico
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Puerto Rico
+    table_record_kind: detail
+  - value_id: rhode_island
+    label: Rhode Island
+    ordinal: 41
+    row_number: 47
+    geography_id: 0400000US44
+    geography_level: state
+    geography_name: Rhode Island
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Rhode Island
+    table_record_kind: detail
+  - value_id: south_carolina
+    label: South Carolina
+    ordinal: 42
+    row_number: 48
+    geography_id: 0400000US45
+    geography_level: state
+    geography_name: South Carolina
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: South Carolina
+    table_record_kind: detail
+  - value_id: south_dakota
+    label: South Dakota
+    ordinal: 43
+    row_number: 49
+    geography_id: 0400000US46
+    geography_level: state
+    geography_name: South Dakota
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: South Dakota
+    table_record_kind: detail
+  - value_id: tennessee
+    label: Tennessee
+    ordinal: 44
+    row_number: 50
+    geography_id: 0400000US47
+    geography_level: state
+    geography_name: Tennessee
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Tennessee
+    table_record_kind: detail
+  - value_id: texas
+    label: Texas
+    ordinal: 45
+    row_number: 51
+    geography_id: 0400000US48
+    geography_level: state
+    geography_name: Texas
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Texas
+    table_record_kind: detail
+  - value_id: utah
+    label: Utah
+    ordinal: 46
+    row_number: 52
+    geography_id: 0400000US49
+    geography_level: state
+    geography_name: Utah
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Utah
+    table_record_kind: detail
+  - value_id: vermont
+    label: Vermont
+    ordinal: 47
+    row_number: 53
+    geography_id: 0400000US50
+    geography_level: state
+    geography_name: Vermont
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Vermont
+    table_record_kind: detail
+  - value_id: virginia
+    label: Virginia
+    ordinal: 48
+    row_number: 54
+    geography_id: 0400000US51
+    geography_level: state
+    geography_name: Virginia
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Virginia
+    table_record_kind: detail
+  - value_id: virgin_islands
+    label: Virgin Islands
+    ordinal: 49
+    row_number: 55
+    geography_id: 0400000US78
+    geography_level: state
+    geography_name: Virgin Islands
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Virgin Islands
+    table_record_kind: detail
+  - value_id: washington
+    label: Washington
+    ordinal: 50
+    row_number: 56
+    geography_id: 0400000US53
+    geography_level: state
+    geography_name: Washington
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Washington
+    table_record_kind: detail
+  - value_id: west_virginia
+    label: West Virginia
+    ordinal: 51
+    row_number: 57
+    geography_id: 0400000US54
+    geography_level: state
+    geography_name: West Virginia
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: West Virginia
+    table_record_kind: detail
+  - value_id: wisconsin
+    label: Wisconsin
+    ordinal: 52
+    row_number: 58
+    geography_id: 0400000US55
+    geography_level: state
+    geography_name: Wisconsin
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Wisconsin
+    table_record_kind: detail
+  - value_id: wyoming
+    label: Wyoming
+    ordinal: 53
+    row_number: 59
+    geography_id: 0400000US56
+    geography_level: state
+    geography_name: Wyoming
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Wyoming
+    table_record_kind: detail
+  - value_id: fns_dod
+    label: Department of Defense
+    ordinal: 54
+    row_number: 61
+    geography_id: usda_fns:dod
+    geography_level: statistical_scope
+    geography_name: Department of Defense
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Dept. of Defense
+    table_record_kind: detail
+  - value_id: fns_dod_marines
+    label: DOD Marines
+    ordinal: 55
+    row_number: 62
+    geography_id: usda_fns:dod_marines
+    geography_level: statistical_scope
+    geography_name: DOD Marines
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: DOD Marines
+    table_record_kind: detail
+  - value_id: fns_dod_navy
+    label: DOD Navy
+    ordinal: 56
+    row_number: 63
+    geography_id: usda_fns:dod_navy
+    geography_level: statistical_scope
+    geography_name: DOD Navy
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: DOD Navy
+    table_record_kind: detail
+  - value_id: fns_all_areas
+    label: 'All areas: states, DC, territories and Department of Defense'
+    ordinal: 57
+    row_number: 65
+    geography_id: usda_fns:all_areas
+    geography_level: statistical_scope
+    geography_name: 'All areas: states, DC, territories and Department of Defense'
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: '  TOTAL'
+    table_record_kind: total
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: 'SCHOOL BREAKFAST PROGRAM:  CASH PAYMENTS'
+      label: table title
+    - column: A
+      row: 2
+      expected_value: Data as of November 13, 2026
+      label: data date
+    - column: A
+      row: 3
+      expected_value: State/Territory
+      label: jurisdiction heading
+    - column: F
+      row: 4
+      expected_value: Preliminary
+      label: fiscal year 2025 preliminary label
+    - column: A
+      row: 66
+      expected_value: 'Payments to State agencies are based on per meal rates which are adjusted annually
+        to offset changes in food prices.  Administrative costs are not included.  Department of Defense
+        activity represents children of armed forces personnel attending schools overseas.  '
+      label: cash payments and scope footnote
+    - column: A
+      row: 67
+      expected_value: All data are subject to revision.
+      label: revision note
+    - column: A
+      row: 68
+      expected_value: '** In SY 2020-2021, many schools served meals through the Summer Food Service Program
+        (SFSP) due to the COVID-19 waivers. The COVID-19 waiver which allowed schools to serve meals through
+        the Seamless Summer Option (SSO) and report separately started in SY 2021-2022. FY 2021 - 2022
+        data includes meals served through the SSO. '
+      label: COVID-19 meal service footnote
+    - column: A
+      row: 7
+      expected_value: American Samoa
+      label: unreported jurisdiction
+    - column: B
+      row: 7
+      expected_value: --
+      label: unreported cash payments
+    - column: A
+      row: 60
+      expected_value: Commonwealth of Northern Mariana Islands
+      label: unreported jurisdiction
+    - column: B
+      row: 60
+      expected_value: --
+      label: unreported cash payments
+    - column: A
+      row: 64
+      expected_value: DOD Germany
+      label: unreported jurisdiction
+    - column: B
+      row: 64
+      expected_value: --
+      label: unreported cash payments
+  measures:
+  - measure_id: sbp_cash_payments
+    label: School Breakfast Program cash payments
+    ordinal: 0
+    column: B
+    source_column_id: sbp_cash_payments
+    expected_column_header_row: 3
+    expected_column_header: FY 2021
+    concept: usda_fns.sbp_cash_payments
+    source_concept: usda_fns.sbp_cash_payments
+    concept_relation: source_label
+    concept_authority: ledger-us
+    unit: usd
+    aggregation: sum
+    expected_cell_type: number
+- record_set_id: usda_fns.sbp.state_cash.fy2022
+  provenance_class: administrative
+  record_set_spec_id: usda_fns.sbp.state_cash.v1
+  source_record_id_prefix: usda_fns.sbp.state_cash.fy2022
+  sheet_name: SBP Cash Payments
+  period_type: fiscal_year
+  period: 2022
+  period_coverage:
+    start_date: '2021-10-01'
+    end_date: '2022-09-30'
+    basis: fiscal
+    source_period_label: FY 2022
+    notes: Cash payments are based on per-meal rates adjusted annually for changes in food prices. All
+      data are subject to revision. Administrative costs are excluded. Department of Defense activity
+      represents children of armed forces personnel attending schools overseas. The published TOTAL covers
+      states, DC, territories and Department of Defense activity. FNS includes meals served through the
+      Seamless Summer Option.
+  geography_id: usda_fns:all_areas
+  geography_level: statistical_scope
+  geography_name: 'All areas: states, DC, territories and Department of Defense'
+  geography_vintage: current
+  entity: government
+  entity_role: school_food_programs
+  domain: child_nutrition_school_food_programs
+  groupby_dimension: geography
+  rows:
+  - value_id: alabama
+    label: Alabama
+    ordinal: 0
+    row_number: 5
+    geography_id: 0400000US01
+    geography_level: state
+    geography_name: Alabama
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Alabama
+    table_record_kind: detail
+  - value_id: alaska
+    label: Alaska
+    ordinal: 1
+    row_number: 6
+    geography_id: 0400000US02
+    geography_level: state
+    geography_name: Alaska
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Alaska
+    table_record_kind: detail
+  - value_id: arizona
+    label: Arizona
+    ordinal: 2
+    row_number: 8
+    geography_id: 0400000US04
+    geography_level: state
+    geography_name: Arizona
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Arizona
+    table_record_kind: detail
+  - value_id: arkansas
+    label: Arkansas
+    ordinal: 3
+    row_number: 9
+    geography_id: 0400000US05
+    geography_level: state
+    geography_name: Arkansas
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Arkansas
+    table_record_kind: detail
+  - value_id: california
+    label: California
+    ordinal: 4
+    row_number: 10
+    geography_id: 0400000US06
+    geography_level: state
+    geography_name: California
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: California
+    table_record_kind: detail
+  - value_id: colorado
+    label: Colorado
+    ordinal: 5
+    row_number: 11
+    geography_id: 0400000US08
+    geography_level: state
+    geography_name: Colorado
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Colorado
+    table_record_kind: detail
+  - value_id: connecticut
+    label: Connecticut
+    ordinal: 6
+    row_number: 12
+    geography_id: 0400000US09
+    geography_level: state
+    geography_name: Connecticut
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Connecticut
+    table_record_kind: detail
+  - value_id: delaware
+    label: Delaware
+    ordinal: 7
+    row_number: 13
+    geography_id: 0400000US10
+    geography_level: state
+    geography_name: Delaware
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Delaware
+    table_record_kind: detail
+  - value_id: district_of_columbia
+    label: District of Columbia
+    ordinal: 8
+    row_number: 14
+    geography_id: 0400000US11
+    geography_level: state
+    geography_name: District of Columbia
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: District of Columbia
+    table_record_kind: detail
+  - value_id: florida
+    label: Florida
+    ordinal: 9
+    row_number: 15
+    geography_id: 0400000US12
+    geography_level: state
+    geography_name: Florida
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Florida
+    table_record_kind: detail
+  - value_id: georgia
+    label: Georgia
+    ordinal: 10
+    row_number: 16
+    geography_id: 0400000US13
+    geography_level: state
+    geography_name: Georgia
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Georgia
+    table_record_kind: detail
+  - value_id: guam
+    label: Guam
+    ordinal: 11
+    row_number: 17
+    geography_id: 0400000US66
+    geography_level: state
+    geography_name: Guam
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Guam
+    table_record_kind: detail
+  - value_id: hawaii
+    label: Hawaii
+    ordinal: 12
+    row_number: 18
+    geography_id: 0400000US15
+    geography_level: state
+    geography_name: Hawaii
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Hawaii
+    table_record_kind: detail
+  - value_id: idaho
+    label: Idaho
+    ordinal: 13
+    row_number: 19
+    geography_id: 0400000US16
+    geography_level: state
+    geography_name: Idaho
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Idaho
+    table_record_kind: detail
+  - value_id: illinois
+    label: Illinois
+    ordinal: 14
+    row_number: 20
+    geography_id: 0400000US17
+    geography_level: state
+    geography_name: Illinois
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Illinois
+    table_record_kind: detail
+  - value_id: indiana
+    label: Indiana
+    ordinal: 15
+    row_number: 21
+    geography_id: 0400000US18
+    geography_level: state
+    geography_name: Indiana
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Indiana
+    table_record_kind: detail
+  - value_id: iowa
+    label: Iowa
+    ordinal: 16
+    row_number: 22
+    geography_id: 0400000US19
+    geography_level: state
+    geography_name: Iowa
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Iowa
+    table_record_kind: detail
+  - value_id: kansas
+    label: Kansas
+    ordinal: 17
+    row_number: 23
+    geography_id: 0400000US20
+    geography_level: state
+    geography_name: Kansas
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Kansas
+    table_record_kind: detail
+  - value_id: kentucky
+    label: Kentucky
+    ordinal: 18
+    row_number: 24
+    geography_id: 0400000US21
+    geography_level: state
+    geography_name: Kentucky
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Kentucky
+    table_record_kind: detail
+  - value_id: louisiana
+    label: Louisiana
+    ordinal: 19
+    row_number: 25
+    geography_id: 0400000US22
+    geography_level: state
+    geography_name: Louisiana
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Louisiana
+    table_record_kind: detail
+  - value_id: maine
+    label: Maine
+    ordinal: 20
+    row_number: 26
+    geography_id: 0400000US23
+    geography_level: state
+    geography_name: Maine
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Maine
+    table_record_kind: detail
+  - value_id: maryland
+    label: Maryland
+    ordinal: 21
+    row_number: 27
+    geography_id: 0400000US24
+    geography_level: state
+    geography_name: Maryland
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Maryland
+    table_record_kind: detail
+  - value_id: massachusetts
+    label: Massachusetts
+    ordinal: 22
+    row_number: 28
+    geography_id: 0400000US25
+    geography_level: state
+    geography_name: Massachusetts
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Massachusetts
+    table_record_kind: detail
+  - value_id: michigan
+    label: Michigan
+    ordinal: 23
+    row_number: 29
+    geography_id: 0400000US26
+    geography_level: state
+    geography_name: Michigan
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Michigan
+    table_record_kind: detail
+  - value_id: minnesota
+    label: Minnesota
+    ordinal: 24
+    row_number: 30
+    geography_id: 0400000US27
+    geography_level: state
+    geography_name: Minnesota
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Minnesota
+    table_record_kind: detail
+  - value_id: mississippi
+    label: Mississippi
+    ordinal: 25
+    row_number: 31
+    geography_id: 0400000US28
+    geography_level: state
+    geography_name: Mississippi
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Mississippi
+    table_record_kind: detail
+  - value_id: missouri
+    label: Missouri
+    ordinal: 26
+    row_number: 32
+    geography_id: 0400000US29
+    geography_level: state
+    geography_name: Missouri
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Missouri
+    table_record_kind: detail
+  - value_id: montana
+    label: Montana
+    ordinal: 27
+    row_number: 33
+    geography_id: 0400000US30
+    geography_level: state
+    geography_name: Montana
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Montana
+    table_record_kind: detail
+  - value_id: nebraska
+    label: Nebraska
+    ordinal: 28
+    row_number: 34
+    geography_id: 0400000US31
+    geography_level: state
+    geography_name: Nebraska
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Nebraska
+    table_record_kind: detail
+  - value_id: nevada
+    label: Nevada
+    ordinal: 29
+    row_number: 35
+    geography_id: 0400000US32
+    geography_level: state
+    geography_name: Nevada
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Nevada
+    table_record_kind: detail
+  - value_id: new_hampshire
+    label: New Hampshire
+    ordinal: 30
+    row_number: 36
+    geography_id: 0400000US33
+    geography_level: state
+    geography_name: New Hampshire
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: New Hampshire
+    table_record_kind: detail
+  - value_id: new_jersey
+    label: New Jersey
+    ordinal: 31
+    row_number: 37
+    geography_id: 0400000US34
+    geography_level: state
+    geography_name: New Jersey
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: New Jersey
+    table_record_kind: detail
+  - value_id: new_mexico
+    label: New Mexico
+    ordinal: 32
+    row_number: 38
+    geography_id: 0400000US35
+    geography_level: state
+    geography_name: New Mexico
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: New Mexico
+    table_record_kind: detail
+  - value_id: new_york
+    label: New York
+    ordinal: 33
+    row_number: 39
+    geography_id: 0400000US36
+    geography_level: state
+    geography_name: New York
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: New York
+    table_record_kind: detail
+  - value_id: north_carolina
+    label: North Carolina
+    ordinal: 34
+    row_number: 40
+    geography_id: 0400000US37
+    geography_level: state
+    geography_name: North Carolina
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: North Carolina
+    table_record_kind: detail
+  - value_id: north_dakota
+    label: North Dakota
+    ordinal: 35
+    row_number: 41
+    geography_id: 0400000US38
+    geography_level: state
+    geography_name: North Dakota
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: North Dakota
+    table_record_kind: detail
+  - value_id: ohio
+    label: Ohio
+    ordinal: 36
+    row_number: 42
+    geography_id: 0400000US39
+    geography_level: state
+    geography_name: Ohio
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Ohio
+    table_record_kind: detail
+  - value_id: oklahoma
+    label: Oklahoma
+    ordinal: 37
+    row_number: 43
+    geography_id: 0400000US40
+    geography_level: state
+    geography_name: Oklahoma
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Oklahoma
+    table_record_kind: detail
+  - value_id: oregon
+    label: Oregon
+    ordinal: 38
+    row_number: 44
+    geography_id: 0400000US41
+    geography_level: state
+    geography_name: Oregon
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Oregon
+    table_record_kind: detail
+  - value_id: pennsylvania
+    label: Pennsylvania
+    ordinal: 39
+    row_number: 45
+    geography_id: 0400000US42
+    geography_level: state
+    geography_name: Pennsylvania
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Pennsylvania
+    table_record_kind: detail
+  - value_id: puerto_rico
+    label: Puerto Rico
+    ordinal: 40
+    row_number: 46
+    geography_id: 0400000US72
+    geography_level: state
+    geography_name: Puerto Rico
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Puerto Rico
+    table_record_kind: detail
+  - value_id: rhode_island
+    label: Rhode Island
+    ordinal: 41
+    row_number: 47
+    geography_id: 0400000US44
+    geography_level: state
+    geography_name: Rhode Island
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Rhode Island
+    table_record_kind: detail
+  - value_id: south_carolina
+    label: South Carolina
+    ordinal: 42
+    row_number: 48
+    geography_id: 0400000US45
+    geography_level: state
+    geography_name: South Carolina
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: South Carolina
+    table_record_kind: detail
+  - value_id: south_dakota
+    label: South Dakota
+    ordinal: 43
+    row_number: 49
+    geography_id: 0400000US46
+    geography_level: state
+    geography_name: South Dakota
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: South Dakota
+    table_record_kind: detail
+  - value_id: tennessee
+    label: Tennessee
+    ordinal: 44
+    row_number: 50
+    geography_id: 0400000US47
+    geography_level: state
+    geography_name: Tennessee
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Tennessee
+    table_record_kind: detail
+  - value_id: texas
+    label: Texas
+    ordinal: 45
+    row_number: 51
+    geography_id: 0400000US48
+    geography_level: state
+    geography_name: Texas
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Texas
+    table_record_kind: detail
+  - value_id: utah
+    label: Utah
+    ordinal: 46
+    row_number: 52
+    geography_id: 0400000US49
+    geography_level: state
+    geography_name: Utah
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Utah
+    table_record_kind: detail
+  - value_id: vermont
+    label: Vermont
+    ordinal: 47
+    row_number: 53
+    geography_id: 0400000US50
+    geography_level: state
+    geography_name: Vermont
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Vermont
+    table_record_kind: detail
+  - value_id: virginia
+    label: Virginia
+    ordinal: 48
+    row_number: 54
+    geography_id: 0400000US51
+    geography_level: state
+    geography_name: Virginia
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Virginia
+    table_record_kind: detail
+  - value_id: virgin_islands
+    label: Virgin Islands
+    ordinal: 49
+    row_number: 55
+    geography_id: 0400000US78
+    geography_level: state
+    geography_name: Virgin Islands
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Virgin Islands
+    table_record_kind: detail
+  - value_id: washington
+    label: Washington
+    ordinal: 50
+    row_number: 56
+    geography_id: 0400000US53
+    geography_level: state
+    geography_name: Washington
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Washington
+    table_record_kind: detail
+  - value_id: west_virginia
+    label: West Virginia
+    ordinal: 51
+    row_number: 57
+    geography_id: 0400000US54
+    geography_level: state
+    geography_name: West Virginia
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: West Virginia
+    table_record_kind: detail
+  - value_id: wisconsin
+    label: Wisconsin
+    ordinal: 52
+    row_number: 58
+    geography_id: 0400000US55
+    geography_level: state
+    geography_name: Wisconsin
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Wisconsin
+    table_record_kind: detail
+  - value_id: wyoming
+    label: Wyoming
+    ordinal: 53
+    row_number: 59
+    geography_id: 0400000US56
+    geography_level: state
+    geography_name: Wyoming
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Wyoming
+    table_record_kind: detail
+  - value_id: fns_dod
+    label: Department of Defense
+    ordinal: 54
+    row_number: 61
+    geography_id: usda_fns:dod
+    geography_level: statistical_scope
+    geography_name: Department of Defense
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Dept. of Defense
+    table_record_kind: detail
+  - value_id: fns_dod_marines
+    label: DOD Marines
+    ordinal: 55
+    row_number: 62
+    geography_id: usda_fns:dod_marines
+    geography_level: statistical_scope
+    geography_name: DOD Marines
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: DOD Marines
+    table_record_kind: detail
+  - value_id: fns_dod_navy
+    label: DOD Navy
+    ordinal: 56
+    row_number: 63
+    geography_id: usda_fns:dod_navy
+    geography_level: statistical_scope
+    geography_name: DOD Navy
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: DOD Navy
+    table_record_kind: detail
+  - value_id: fns_all_areas
+    label: 'All areas: states, DC, territories and Department of Defense'
+    ordinal: 57
+    row_number: 65
+    geography_id: usda_fns:all_areas
+    geography_level: statistical_scope
+    geography_name: 'All areas: states, DC, territories and Department of Defense'
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: '  TOTAL'
+    table_record_kind: total
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: 'SCHOOL BREAKFAST PROGRAM:  CASH PAYMENTS'
+      label: table title
+    - column: A
+      row: 2
+      expected_value: Data as of November 13, 2026
+      label: data date
+    - column: A
+      row: 3
+      expected_value: State/Territory
+      label: jurisdiction heading
+    - column: F
+      row: 4
+      expected_value: Preliminary
+      label: fiscal year 2025 preliminary label
+    - column: A
+      row: 66
+      expected_value: 'Payments to State agencies are based on per meal rates which are adjusted annually
+        to offset changes in food prices.  Administrative costs are not included.  Department of Defense
+        activity represents children of armed forces personnel attending schools overseas.  '
+      label: cash payments and scope footnote
+    - column: A
+      row: 67
+      expected_value: All data are subject to revision.
+      label: revision note
+    - column: A
+      row: 68
+      expected_value: '** In SY 2020-2021, many schools served meals through the Summer Food Service Program
+        (SFSP) due to the COVID-19 waivers. The COVID-19 waiver which allowed schools to serve meals through
+        the Seamless Summer Option (SSO) and report separately started in SY 2021-2022. FY 2021 - 2022
+        data includes meals served through the SSO. '
+      label: COVID-19 meal service footnote
+    - column: A
+      row: 7
+      expected_value: American Samoa
+      label: unreported jurisdiction
+    - column: C
+      row: 7
+      expected_value: --
+      label: unreported cash payments
+    - column: A
+      row: 60
+      expected_value: Commonwealth of Northern Mariana Islands
+      label: unreported jurisdiction
+    - column: C
+      row: 60
+      expected_value: --
+      label: unreported cash payments
+    - column: A
+      row: 64
+      expected_value: DOD Germany
+      label: unreported jurisdiction
+    - column: C
+      row: 64
+      expected_value: --
+      label: unreported cash payments
+  measures:
+  - measure_id: sbp_cash_payments
+    label: School Breakfast Program cash payments
+    ordinal: 0
+    column: C
+    source_column_id: sbp_cash_payments
+    expected_column_header_row: 3
+    expected_column_header: FY 2022
+    concept: usda_fns.sbp_cash_payments
+    source_concept: usda_fns.sbp_cash_payments
+    concept_relation: source_label
+    concept_authority: ledger-us
+    unit: usd
+    aggregation: sum
+    expected_cell_type: number
+- record_set_id: usda_fns.sbp.state_cash.fy2023
+  provenance_class: administrative
+  record_set_spec_id: usda_fns.sbp.state_cash.v1
+  source_record_id_prefix: usda_fns.sbp.state_cash.fy2023
+  sheet_name: SBP Cash Payments
+  period_type: fiscal_year
+  period: 2023
+  period_coverage:
+    start_date: '2022-10-01'
+    end_date: '2023-09-30'
+    basis: fiscal
+    source_period_label: FY 2023
+    notes: Cash payments are based on per-meal rates adjusted annually for changes in food prices. All
+      data are subject to revision. Administrative costs are excluded. Department of Defense activity
+      represents children of armed forces personnel attending schools overseas. The published TOTAL covers
+      states, DC, territories and Department of Defense activity.
+  geography_id: usda_fns:all_areas
+  geography_level: statistical_scope
+  geography_name: 'All areas: states, DC, territories and Department of Defense'
+  geography_vintage: current
+  entity: government
+  entity_role: school_food_programs
+  domain: child_nutrition_school_food_programs
+  groupby_dimension: geography
+  rows:
+  - value_id: alabama
+    label: Alabama
+    ordinal: 0
+    row_number: 5
+    geography_id: 0400000US01
+    geography_level: state
+    geography_name: Alabama
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Alabama
+    table_record_kind: detail
+  - value_id: alaska
+    label: Alaska
+    ordinal: 1
+    row_number: 6
+    geography_id: 0400000US02
+    geography_level: state
+    geography_name: Alaska
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Alaska
+    table_record_kind: detail
+  - value_id: arizona
+    label: Arizona
+    ordinal: 2
+    row_number: 8
+    geography_id: 0400000US04
+    geography_level: state
+    geography_name: Arizona
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Arizona
+    table_record_kind: detail
+  - value_id: arkansas
+    label: Arkansas
+    ordinal: 3
+    row_number: 9
+    geography_id: 0400000US05
+    geography_level: state
+    geography_name: Arkansas
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Arkansas
+    table_record_kind: detail
+  - value_id: california
+    label: California
+    ordinal: 4
+    row_number: 10
+    geography_id: 0400000US06
+    geography_level: state
+    geography_name: California
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: California
+    table_record_kind: detail
+  - value_id: colorado
+    label: Colorado
+    ordinal: 5
+    row_number: 11
+    geography_id: 0400000US08
+    geography_level: state
+    geography_name: Colorado
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Colorado
+    table_record_kind: detail
+  - value_id: connecticut
+    label: Connecticut
+    ordinal: 6
+    row_number: 12
+    geography_id: 0400000US09
+    geography_level: state
+    geography_name: Connecticut
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Connecticut
+    table_record_kind: detail
+  - value_id: delaware
+    label: Delaware
+    ordinal: 7
+    row_number: 13
+    geography_id: 0400000US10
+    geography_level: state
+    geography_name: Delaware
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Delaware
+    table_record_kind: detail
+  - value_id: district_of_columbia
+    label: District of Columbia
+    ordinal: 8
+    row_number: 14
+    geography_id: 0400000US11
+    geography_level: state
+    geography_name: District of Columbia
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: District of Columbia
+    table_record_kind: detail
+  - value_id: florida
+    label: Florida
+    ordinal: 9
+    row_number: 15
+    geography_id: 0400000US12
+    geography_level: state
+    geography_name: Florida
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Florida
+    table_record_kind: detail
+  - value_id: georgia
+    label: Georgia
+    ordinal: 10
+    row_number: 16
+    geography_id: 0400000US13
+    geography_level: state
+    geography_name: Georgia
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Georgia
+    table_record_kind: detail
+  - value_id: guam
+    label: Guam
+    ordinal: 11
+    row_number: 17
+    geography_id: 0400000US66
+    geography_level: state
+    geography_name: Guam
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Guam
+    table_record_kind: detail
+  - value_id: hawaii
+    label: Hawaii
+    ordinal: 12
+    row_number: 18
+    geography_id: 0400000US15
+    geography_level: state
+    geography_name: Hawaii
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Hawaii
+    table_record_kind: detail
+  - value_id: idaho
+    label: Idaho
+    ordinal: 13
+    row_number: 19
+    geography_id: 0400000US16
+    geography_level: state
+    geography_name: Idaho
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Idaho
+    table_record_kind: detail
+  - value_id: illinois
+    label: Illinois
+    ordinal: 14
+    row_number: 20
+    geography_id: 0400000US17
+    geography_level: state
+    geography_name: Illinois
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Illinois
+    table_record_kind: detail
+  - value_id: indiana
+    label: Indiana
+    ordinal: 15
+    row_number: 21
+    geography_id: 0400000US18
+    geography_level: state
+    geography_name: Indiana
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Indiana
+    table_record_kind: detail
+  - value_id: iowa
+    label: Iowa
+    ordinal: 16
+    row_number: 22
+    geography_id: 0400000US19
+    geography_level: state
+    geography_name: Iowa
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Iowa
+    table_record_kind: detail
+  - value_id: kansas
+    label: Kansas
+    ordinal: 17
+    row_number: 23
+    geography_id: 0400000US20
+    geography_level: state
+    geography_name: Kansas
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Kansas
+    table_record_kind: detail
+  - value_id: kentucky
+    label: Kentucky
+    ordinal: 18
+    row_number: 24
+    geography_id: 0400000US21
+    geography_level: state
+    geography_name: Kentucky
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Kentucky
+    table_record_kind: detail
+  - value_id: louisiana
+    label: Louisiana
+    ordinal: 19
+    row_number: 25
+    geography_id: 0400000US22
+    geography_level: state
+    geography_name: Louisiana
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Louisiana
+    table_record_kind: detail
+  - value_id: maine
+    label: Maine
+    ordinal: 20
+    row_number: 26
+    geography_id: 0400000US23
+    geography_level: state
+    geography_name: Maine
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Maine
+    table_record_kind: detail
+  - value_id: maryland
+    label: Maryland
+    ordinal: 21
+    row_number: 27
+    geography_id: 0400000US24
+    geography_level: state
+    geography_name: Maryland
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Maryland
+    table_record_kind: detail
+  - value_id: massachusetts
+    label: Massachusetts
+    ordinal: 22
+    row_number: 28
+    geography_id: 0400000US25
+    geography_level: state
+    geography_name: Massachusetts
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Massachusetts
+    table_record_kind: detail
+  - value_id: michigan
+    label: Michigan
+    ordinal: 23
+    row_number: 29
+    geography_id: 0400000US26
+    geography_level: state
+    geography_name: Michigan
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Michigan
+    table_record_kind: detail
+  - value_id: minnesota
+    label: Minnesota
+    ordinal: 24
+    row_number: 30
+    geography_id: 0400000US27
+    geography_level: state
+    geography_name: Minnesota
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Minnesota
+    table_record_kind: detail
+  - value_id: mississippi
+    label: Mississippi
+    ordinal: 25
+    row_number: 31
+    geography_id: 0400000US28
+    geography_level: state
+    geography_name: Mississippi
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Mississippi
+    table_record_kind: detail
+  - value_id: missouri
+    label: Missouri
+    ordinal: 26
+    row_number: 32
+    geography_id: 0400000US29
+    geography_level: state
+    geography_name: Missouri
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Missouri
+    table_record_kind: detail
+  - value_id: montana
+    label: Montana
+    ordinal: 27
+    row_number: 33
+    geography_id: 0400000US30
+    geography_level: state
+    geography_name: Montana
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Montana
+    table_record_kind: detail
+  - value_id: nebraska
+    label: Nebraska
+    ordinal: 28
+    row_number: 34
+    geography_id: 0400000US31
+    geography_level: state
+    geography_name: Nebraska
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Nebraska
+    table_record_kind: detail
+  - value_id: nevada
+    label: Nevada
+    ordinal: 29
+    row_number: 35
+    geography_id: 0400000US32
+    geography_level: state
+    geography_name: Nevada
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Nevada
+    table_record_kind: detail
+  - value_id: new_hampshire
+    label: New Hampshire
+    ordinal: 30
+    row_number: 36
+    geography_id: 0400000US33
+    geography_level: state
+    geography_name: New Hampshire
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: New Hampshire
+    table_record_kind: detail
+  - value_id: new_jersey
+    label: New Jersey
+    ordinal: 31
+    row_number: 37
+    geography_id: 0400000US34
+    geography_level: state
+    geography_name: New Jersey
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: New Jersey
+    table_record_kind: detail
+  - value_id: new_mexico
+    label: New Mexico
+    ordinal: 32
+    row_number: 38
+    geography_id: 0400000US35
+    geography_level: state
+    geography_name: New Mexico
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: New Mexico
+    table_record_kind: detail
+  - value_id: new_york
+    label: New York
+    ordinal: 33
+    row_number: 39
+    geography_id: 0400000US36
+    geography_level: state
+    geography_name: New York
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: New York
+    table_record_kind: detail
+  - value_id: north_carolina
+    label: North Carolina
+    ordinal: 34
+    row_number: 40
+    geography_id: 0400000US37
+    geography_level: state
+    geography_name: North Carolina
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: North Carolina
+    table_record_kind: detail
+  - value_id: north_dakota
+    label: North Dakota
+    ordinal: 35
+    row_number: 41
+    geography_id: 0400000US38
+    geography_level: state
+    geography_name: North Dakota
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: North Dakota
+    table_record_kind: detail
+  - value_id: ohio
+    label: Ohio
+    ordinal: 36
+    row_number: 42
+    geography_id: 0400000US39
+    geography_level: state
+    geography_name: Ohio
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Ohio
+    table_record_kind: detail
+  - value_id: oklahoma
+    label: Oklahoma
+    ordinal: 37
+    row_number: 43
+    geography_id: 0400000US40
+    geography_level: state
+    geography_name: Oklahoma
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Oklahoma
+    table_record_kind: detail
+  - value_id: oregon
+    label: Oregon
+    ordinal: 38
+    row_number: 44
+    geography_id: 0400000US41
+    geography_level: state
+    geography_name: Oregon
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Oregon
+    table_record_kind: detail
+  - value_id: pennsylvania
+    label: Pennsylvania
+    ordinal: 39
+    row_number: 45
+    geography_id: 0400000US42
+    geography_level: state
+    geography_name: Pennsylvania
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Pennsylvania
+    table_record_kind: detail
+  - value_id: puerto_rico
+    label: Puerto Rico
+    ordinal: 40
+    row_number: 46
+    geography_id: 0400000US72
+    geography_level: state
+    geography_name: Puerto Rico
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Puerto Rico
+    table_record_kind: detail
+  - value_id: rhode_island
+    label: Rhode Island
+    ordinal: 41
+    row_number: 47
+    geography_id: 0400000US44
+    geography_level: state
+    geography_name: Rhode Island
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Rhode Island
+    table_record_kind: detail
+  - value_id: south_carolina
+    label: South Carolina
+    ordinal: 42
+    row_number: 48
+    geography_id: 0400000US45
+    geography_level: state
+    geography_name: South Carolina
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: South Carolina
+    table_record_kind: detail
+  - value_id: south_dakota
+    label: South Dakota
+    ordinal: 43
+    row_number: 49
+    geography_id: 0400000US46
+    geography_level: state
+    geography_name: South Dakota
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: South Dakota
+    table_record_kind: detail
+  - value_id: tennessee
+    label: Tennessee
+    ordinal: 44
+    row_number: 50
+    geography_id: 0400000US47
+    geography_level: state
+    geography_name: Tennessee
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Tennessee
+    table_record_kind: detail
+  - value_id: texas
+    label: Texas
+    ordinal: 45
+    row_number: 51
+    geography_id: 0400000US48
+    geography_level: state
+    geography_name: Texas
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Texas
+    table_record_kind: detail
+  - value_id: utah
+    label: Utah
+    ordinal: 46
+    row_number: 52
+    geography_id: 0400000US49
+    geography_level: state
+    geography_name: Utah
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Utah
+    table_record_kind: detail
+  - value_id: vermont
+    label: Vermont
+    ordinal: 47
+    row_number: 53
+    geography_id: 0400000US50
+    geography_level: state
+    geography_name: Vermont
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Vermont
+    table_record_kind: detail
+  - value_id: virginia
+    label: Virginia
+    ordinal: 48
+    row_number: 54
+    geography_id: 0400000US51
+    geography_level: state
+    geography_name: Virginia
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Virginia
+    table_record_kind: detail
+  - value_id: virgin_islands
+    label: Virgin Islands
+    ordinal: 49
+    row_number: 55
+    geography_id: 0400000US78
+    geography_level: state
+    geography_name: Virgin Islands
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Virgin Islands
+    table_record_kind: detail
+  - value_id: washington
+    label: Washington
+    ordinal: 50
+    row_number: 56
+    geography_id: 0400000US53
+    geography_level: state
+    geography_name: Washington
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Washington
+    table_record_kind: detail
+  - value_id: west_virginia
+    label: West Virginia
+    ordinal: 51
+    row_number: 57
+    geography_id: 0400000US54
+    geography_level: state
+    geography_name: West Virginia
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: West Virginia
+    table_record_kind: detail
+  - value_id: wisconsin
+    label: Wisconsin
+    ordinal: 52
+    row_number: 58
+    geography_id: 0400000US55
+    geography_level: state
+    geography_name: Wisconsin
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Wisconsin
+    table_record_kind: detail
+  - value_id: wyoming
+    label: Wyoming
+    ordinal: 53
+    row_number: 59
+    geography_id: 0400000US56
+    geography_level: state
+    geography_name: Wyoming
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Wyoming
+    table_record_kind: detail
+  - value_id: fns_dod
+    label: Department of Defense
+    ordinal: 54
+    row_number: 61
+    geography_id: usda_fns:dod
+    geography_level: statistical_scope
+    geography_name: Department of Defense
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Dept. of Defense
+    table_record_kind: detail
+  - value_id: fns_dod_navy
+    label: DOD Navy
+    ordinal: 55
+    row_number: 63
+    geography_id: usda_fns:dod_navy
+    geography_level: statistical_scope
+    geography_name: DOD Navy
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: DOD Navy
+    table_record_kind: detail
+  - value_id: fns_all_areas
+    label: 'All areas: states, DC, territories and Department of Defense'
+    ordinal: 56
+    row_number: 65
+    geography_id: usda_fns:all_areas
+    geography_level: statistical_scope
+    geography_name: 'All areas: states, DC, territories and Department of Defense'
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: '  TOTAL'
+    table_record_kind: total
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: 'SCHOOL BREAKFAST PROGRAM:  CASH PAYMENTS'
+      label: table title
+    - column: A
+      row: 2
+      expected_value: Data as of November 13, 2026
+      label: data date
+    - column: A
+      row: 3
+      expected_value: State/Territory
+      label: jurisdiction heading
+    - column: F
+      row: 4
+      expected_value: Preliminary
+      label: fiscal year 2025 preliminary label
+    - column: A
+      row: 66
+      expected_value: 'Payments to State agencies are based on per meal rates which are adjusted annually
+        to offset changes in food prices.  Administrative costs are not included.  Department of Defense
+        activity represents children of armed forces personnel attending schools overseas.  '
+      label: cash payments and scope footnote
+    - column: A
+      row: 67
+      expected_value: All data are subject to revision.
+      label: revision note
+    - column: A
+      row: 68
+      expected_value: '** In SY 2020-2021, many schools served meals through the Summer Food Service Program
+        (SFSP) due to the COVID-19 waivers. The COVID-19 waiver which allowed schools to serve meals through
+        the Seamless Summer Option (SSO) and report separately started in SY 2021-2022. FY 2021 - 2022
+        data includes meals served through the SSO. '
+      label: COVID-19 meal service footnote
+    - column: A
+      row: 7
+      expected_value: American Samoa
+      label: unreported jurisdiction
+    - column: D
+      row: 7
+      expected_value: --
+      label: unreported cash payments
+    - column: A
+      row: 60
+      expected_value: Commonwealth of Northern Mariana Islands
+      label: unreported jurisdiction
+    - column: D
+      row: 60
+      expected_value: --
+      label: unreported cash payments
+    - column: A
+      row: 62
+      expected_value: DOD Marines
+      label: unreported jurisdiction
+    - column: D
+      row: 62
+      expected_value: --
+      label: unreported cash payments
+    - column: A
+      row: 64
+      expected_value: DOD Germany
+      label: unreported jurisdiction
+    - column: D
+      row: 64
+      expected_value: --
+      label: unreported cash payments
+  measures:
+  - measure_id: sbp_cash_payments
+    label: School Breakfast Program cash payments
+    ordinal: 0
+    column: D
+    source_column_id: sbp_cash_payments
+    expected_column_header_row: 3
+    expected_column_header: FY 2023
+    concept: usda_fns.sbp_cash_payments
+    source_concept: usda_fns.sbp_cash_payments
+    concept_relation: source_label
+    concept_authority: ledger-us
+    unit: usd
+    aggregation: sum
+    expected_cell_type: number
+- record_set_id: usda_fns.sbp.state_cash.fy2024
+  provenance_class: administrative
+  record_set_spec_id: usda_fns.sbp.state_cash.v1
+  source_record_id_prefix: usda_fns.sbp.state_cash.fy2024
+  sheet_name: SBP Cash Payments
+  period_type: fiscal_year
+  period: 2024
+  period_coverage:
+    start_date: '2023-10-01'
+    end_date: '2024-09-30'
+    basis: fiscal
+    source_period_label: FY 2024
+    notes: Cash payments are based on per-meal rates adjusted annually for changes in food prices. All
+      data are subject to revision. Administrative costs are excluded. Department of Defense activity
+      represents children of armed forces personnel attending schools overseas. The published TOTAL covers
+      states, DC, territories and Department of Defense activity.
+  geography_id: usda_fns:all_areas
+  geography_level: statistical_scope
+  geography_name: 'All areas: states, DC, territories and Department of Defense'
+  geography_vintage: current
+  entity: government
+  entity_role: school_food_programs
+  domain: child_nutrition_school_food_programs
+  groupby_dimension: geography
+  rows:
+  - value_id: alabama
+    label: Alabama
+    ordinal: 0
+    row_number: 5
+    geography_id: 0400000US01
+    geography_level: state
+    geography_name: Alabama
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Alabama
+    table_record_kind: detail
+  - value_id: alaska
+    label: Alaska
+    ordinal: 1
+    row_number: 6
+    geography_id: 0400000US02
+    geography_level: state
+    geography_name: Alaska
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Alaska
+    table_record_kind: detail
+  - value_id: arizona
+    label: Arizona
+    ordinal: 2
+    row_number: 8
+    geography_id: 0400000US04
+    geography_level: state
+    geography_name: Arizona
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Arizona
+    table_record_kind: detail
+  - value_id: arkansas
+    label: Arkansas
+    ordinal: 3
+    row_number: 9
+    geography_id: 0400000US05
+    geography_level: state
+    geography_name: Arkansas
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Arkansas
+    table_record_kind: detail
+  - value_id: california
+    label: California
+    ordinal: 4
+    row_number: 10
+    geography_id: 0400000US06
+    geography_level: state
+    geography_name: California
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: California
+    table_record_kind: detail
+  - value_id: colorado
+    label: Colorado
+    ordinal: 5
+    row_number: 11
+    geography_id: 0400000US08
+    geography_level: state
+    geography_name: Colorado
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Colorado
+    table_record_kind: detail
+  - value_id: connecticut
+    label: Connecticut
+    ordinal: 6
+    row_number: 12
+    geography_id: 0400000US09
+    geography_level: state
+    geography_name: Connecticut
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Connecticut
+    table_record_kind: detail
+  - value_id: delaware
+    label: Delaware
+    ordinal: 7
+    row_number: 13
+    geography_id: 0400000US10
+    geography_level: state
+    geography_name: Delaware
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Delaware
+    table_record_kind: detail
+  - value_id: district_of_columbia
+    label: District of Columbia
+    ordinal: 8
+    row_number: 14
+    geography_id: 0400000US11
+    geography_level: state
+    geography_name: District of Columbia
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: District of Columbia
+    table_record_kind: detail
+  - value_id: florida
+    label: Florida
+    ordinal: 9
+    row_number: 15
+    geography_id: 0400000US12
+    geography_level: state
+    geography_name: Florida
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Florida
+    table_record_kind: detail
+  - value_id: georgia
+    label: Georgia
+    ordinal: 10
+    row_number: 16
+    geography_id: 0400000US13
+    geography_level: state
+    geography_name: Georgia
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Georgia
+    table_record_kind: detail
+  - value_id: guam
+    label: Guam
+    ordinal: 11
+    row_number: 17
+    geography_id: 0400000US66
+    geography_level: state
+    geography_name: Guam
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Guam
+    table_record_kind: detail
+  - value_id: hawaii
+    label: Hawaii
+    ordinal: 12
+    row_number: 18
+    geography_id: 0400000US15
+    geography_level: state
+    geography_name: Hawaii
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Hawaii
+    table_record_kind: detail
+  - value_id: idaho
+    label: Idaho
+    ordinal: 13
+    row_number: 19
+    geography_id: 0400000US16
+    geography_level: state
+    geography_name: Idaho
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Idaho
+    table_record_kind: detail
+  - value_id: illinois
+    label: Illinois
+    ordinal: 14
+    row_number: 20
+    geography_id: 0400000US17
+    geography_level: state
+    geography_name: Illinois
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Illinois
+    table_record_kind: detail
+  - value_id: indiana
+    label: Indiana
+    ordinal: 15
+    row_number: 21
+    geography_id: 0400000US18
+    geography_level: state
+    geography_name: Indiana
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Indiana
+    table_record_kind: detail
+  - value_id: iowa
+    label: Iowa
+    ordinal: 16
+    row_number: 22
+    geography_id: 0400000US19
+    geography_level: state
+    geography_name: Iowa
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Iowa
+    table_record_kind: detail
+  - value_id: kansas
+    label: Kansas
+    ordinal: 17
+    row_number: 23
+    geography_id: 0400000US20
+    geography_level: state
+    geography_name: Kansas
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Kansas
+    table_record_kind: detail
+  - value_id: kentucky
+    label: Kentucky
+    ordinal: 18
+    row_number: 24
+    geography_id: 0400000US21
+    geography_level: state
+    geography_name: Kentucky
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Kentucky
+    table_record_kind: detail
+  - value_id: louisiana
+    label: Louisiana
+    ordinal: 19
+    row_number: 25
+    geography_id: 0400000US22
+    geography_level: state
+    geography_name: Louisiana
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Louisiana
+    table_record_kind: detail
+  - value_id: maine
+    label: Maine
+    ordinal: 20
+    row_number: 26
+    geography_id: 0400000US23
+    geography_level: state
+    geography_name: Maine
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Maine
+    table_record_kind: detail
+  - value_id: maryland
+    label: Maryland
+    ordinal: 21
+    row_number: 27
+    geography_id: 0400000US24
+    geography_level: state
+    geography_name: Maryland
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Maryland
+    table_record_kind: detail
+  - value_id: massachusetts
+    label: Massachusetts
+    ordinal: 22
+    row_number: 28
+    geography_id: 0400000US25
+    geography_level: state
+    geography_name: Massachusetts
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Massachusetts
+    table_record_kind: detail
+  - value_id: michigan
+    label: Michigan
+    ordinal: 23
+    row_number: 29
+    geography_id: 0400000US26
+    geography_level: state
+    geography_name: Michigan
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Michigan
+    table_record_kind: detail
+  - value_id: minnesota
+    label: Minnesota
+    ordinal: 24
+    row_number: 30
+    geography_id: 0400000US27
+    geography_level: state
+    geography_name: Minnesota
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Minnesota
+    table_record_kind: detail
+  - value_id: mississippi
+    label: Mississippi
+    ordinal: 25
+    row_number: 31
+    geography_id: 0400000US28
+    geography_level: state
+    geography_name: Mississippi
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Mississippi
+    table_record_kind: detail
+  - value_id: missouri
+    label: Missouri
+    ordinal: 26
+    row_number: 32
+    geography_id: 0400000US29
+    geography_level: state
+    geography_name: Missouri
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Missouri
+    table_record_kind: detail
+  - value_id: montana
+    label: Montana
+    ordinal: 27
+    row_number: 33
+    geography_id: 0400000US30
+    geography_level: state
+    geography_name: Montana
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Montana
+    table_record_kind: detail
+  - value_id: nebraska
+    label: Nebraska
+    ordinal: 28
+    row_number: 34
+    geography_id: 0400000US31
+    geography_level: state
+    geography_name: Nebraska
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Nebraska
+    table_record_kind: detail
+  - value_id: nevada
+    label: Nevada
+    ordinal: 29
+    row_number: 35
+    geography_id: 0400000US32
+    geography_level: state
+    geography_name: Nevada
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Nevada
+    table_record_kind: detail
+  - value_id: new_hampshire
+    label: New Hampshire
+    ordinal: 30
+    row_number: 36
+    geography_id: 0400000US33
+    geography_level: state
+    geography_name: New Hampshire
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: New Hampshire
+    table_record_kind: detail
+  - value_id: new_jersey
+    label: New Jersey
+    ordinal: 31
+    row_number: 37
+    geography_id: 0400000US34
+    geography_level: state
+    geography_name: New Jersey
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: New Jersey
+    table_record_kind: detail
+  - value_id: new_mexico
+    label: New Mexico
+    ordinal: 32
+    row_number: 38
+    geography_id: 0400000US35
+    geography_level: state
+    geography_name: New Mexico
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: New Mexico
+    table_record_kind: detail
+  - value_id: new_york
+    label: New York
+    ordinal: 33
+    row_number: 39
+    geography_id: 0400000US36
+    geography_level: state
+    geography_name: New York
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: New York
+    table_record_kind: detail
+  - value_id: north_carolina
+    label: North Carolina
+    ordinal: 34
+    row_number: 40
+    geography_id: 0400000US37
+    geography_level: state
+    geography_name: North Carolina
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: North Carolina
+    table_record_kind: detail
+  - value_id: north_dakota
+    label: North Dakota
+    ordinal: 35
+    row_number: 41
+    geography_id: 0400000US38
+    geography_level: state
+    geography_name: North Dakota
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: North Dakota
+    table_record_kind: detail
+  - value_id: ohio
+    label: Ohio
+    ordinal: 36
+    row_number: 42
+    geography_id: 0400000US39
+    geography_level: state
+    geography_name: Ohio
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Ohio
+    table_record_kind: detail
+  - value_id: oklahoma
+    label: Oklahoma
+    ordinal: 37
+    row_number: 43
+    geography_id: 0400000US40
+    geography_level: state
+    geography_name: Oklahoma
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Oklahoma
+    table_record_kind: detail
+  - value_id: oregon
+    label: Oregon
+    ordinal: 38
+    row_number: 44
+    geography_id: 0400000US41
+    geography_level: state
+    geography_name: Oregon
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Oregon
+    table_record_kind: detail
+  - value_id: pennsylvania
+    label: Pennsylvania
+    ordinal: 39
+    row_number: 45
+    geography_id: 0400000US42
+    geography_level: state
+    geography_name: Pennsylvania
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Pennsylvania
+    table_record_kind: detail
+  - value_id: puerto_rico
+    label: Puerto Rico
+    ordinal: 40
+    row_number: 46
+    geography_id: 0400000US72
+    geography_level: state
+    geography_name: Puerto Rico
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Puerto Rico
+    table_record_kind: detail
+  - value_id: rhode_island
+    label: Rhode Island
+    ordinal: 41
+    row_number: 47
+    geography_id: 0400000US44
+    geography_level: state
+    geography_name: Rhode Island
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Rhode Island
+    table_record_kind: detail
+  - value_id: south_carolina
+    label: South Carolina
+    ordinal: 42
+    row_number: 48
+    geography_id: 0400000US45
+    geography_level: state
+    geography_name: South Carolina
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: South Carolina
+    table_record_kind: detail
+  - value_id: south_dakota
+    label: South Dakota
+    ordinal: 43
+    row_number: 49
+    geography_id: 0400000US46
+    geography_level: state
+    geography_name: South Dakota
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: South Dakota
+    table_record_kind: detail
+  - value_id: tennessee
+    label: Tennessee
+    ordinal: 44
+    row_number: 50
+    geography_id: 0400000US47
+    geography_level: state
+    geography_name: Tennessee
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Tennessee
+    table_record_kind: detail
+  - value_id: texas
+    label: Texas
+    ordinal: 45
+    row_number: 51
+    geography_id: 0400000US48
+    geography_level: state
+    geography_name: Texas
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Texas
+    table_record_kind: detail
+  - value_id: utah
+    label: Utah
+    ordinal: 46
+    row_number: 52
+    geography_id: 0400000US49
+    geography_level: state
+    geography_name: Utah
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Utah
+    table_record_kind: detail
+  - value_id: vermont
+    label: Vermont
+    ordinal: 47
+    row_number: 53
+    geography_id: 0400000US50
+    geography_level: state
+    geography_name: Vermont
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Vermont
+    table_record_kind: detail
+  - value_id: virginia
+    label: Virginia
+    ordinal: 48
+    row_number: 54
+    geography_id: 0400000US51
+    geography_level: state
+    geography_name: Virginia
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Virginia
+    table_record_kind: detail
+  - value_id: virgin_islands
+    label: Virgin Islands
+    ordinal: 49
+    row_number: 55
+    geography_id: 0400000US78
+    geography_level: state
+    geography_name: Virgin Islands
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Virgin Islands
+    table_record_kind: detail
+  - value_id: washington
+    label: Washington
+    ordinal: 50
+    row_number: 56
+    geography_id: 0400000US53
+    geography_level: state
+    geography_name: Washington
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Washington
+    table_record_kind: detail
+  - value_id: west_virginia
+    label: West Virginia
+    ordinal: 51
+    row_number: 57
+    geography_id: 0400000US54
+    geography_level: state
+    geography_name: West Virginia
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: West Virginia
+    table_record_kind: detail
+  - value_id: wisconsin
+    label: Wisconsin
+    ordinal: 52
+    row_number: 58
+    geography_id: 0400000US55
+    geography_level: state
+    geography_name: Wisconsin
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Wisconsin
+    table_record_kind: detail
+  - value_id: wyoming
+    label: Wyoming
+    ordinal: 53
+    row_number: 59
+    geography_id: 0400000US56
+    geography_level: state
+    geography_name: Wyoming
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Wyoming
+    table_record_kind: detail
+  - value_id: fns_dod
+    label: Department of Defense
+    ordinal: 54
+    row_number: 61
+    geography_id: usda_fns:dod
+    geography_level: statistical_scope
+    geography_name: Department of Defense
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Dept. of Defense
+    table_record_kind: detail
+  - value_id: fns_dod_navy
+    label: DOD Navy
+    ordinal: 55
+    row_number: 63
+    geography_id: usda_fns:dod_navy
+    geography_level: statistical_scope
+    geography_name: DOD Navy
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: DOD Navy
+    table_record_kind: detail
+  - value_id: fns_all_areas
+    label: 'All areas: states, DC, territories and Department of Defense'
+    ordinal: 56
+    row_number: 65
+    geography_id: usda_fns:all_areas
+    geography_level: statistical_scope
+    geography_name: 'All areas: states, DC, territories and Department of Defense'
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: '  TOTAL'
+    table_record_kind: total
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: 'SCHOOL BREAKFAST PROGRAM:  CASH PAYMENTS'
+      label: table title
+    - column: A
+      row: 2
+      expected_value: Data as of November 13, 2026
+      label: data date
+    - column: A
+      row: 3
+      expected_value: State/Territory
+      label: jurisdiction heading
+    - column: F
+      row: 4
+      expected_value: Preliminary
+      label: fiscal year 2025 preliminary label
+    - column: A
+      row: 66
+      expected_value: 'Payments to State agencies are based on per meal rates which are adjusted annually
+        to offset changes in food prices.  Administrative costs are not included.  Department of Defense
+        activity represents children of armed forces personnel attending schools overseas.  '
+      label: cash payments and scope footnote
+    - column: A
+      row: 67
+      expected_value: All data are subject to revision.
+      label: revision note
+    - column: A
+      row: 68
+      expected_value: '** In SY 2020-2021, many schools served meals through the Summer Food Service Program
+        (SFSP) due to the COVID-19 waivers. The COVID-19 waiver which allowed schools to serve meals through
+        the Seamless Summer Option (SSO) and report separately started in SY 2021-2022. FY 2021 - 2022
+        data includes meals served through the SSO. '
+      label: COVID-19 meal service footnote
+    - column: A
+      row: 7
+      expected_value: American Samoa
+      label: unreported jurisdiction
+    - column: E
+      row: 7
+      expected_value: --
+      label: unreported cash payments
+    - column: A
+      row: 60
+      expected_value: Commonwealth of Northern Mariana Islands
+      label: unreported jurisdiction
+    - column: E
+      row: 60
+      expected_value: --
+      label: unreported cash payments
+    - column: A
+      row: 62
+      expected_value: DOD Marines
+      label: unreported jurisdiction
+    - column: E
+      row: 62
+      expected_value: --
+      label: unreported cash payments
+    - column: A
+      row: 64
+      expected_value: DOD Germany
+      label: unreported jurisdiction
+    - column: E
+      row: 64
+      expected_value: --
+      label: unreported cash payments
+  measures:
+  - measure_id: sbp_cash_payments
+    label: School Breakfast Program cash payments
+    ordinal: 0
+    column: E
+    source_column_id: sbp_cash_payments
+    expected_column_header_row: 3
+    expected_column_header: FY 2024
+    concept: usda_fns.sbp_cash_payments
+    source_concept: usda_fns.sbp_cash_payments
+    concept_relation: source_label
+    concept_authority: ledger-us
+    unit: usd
+    aggregation: sum
+    expected_cell_type: number
+- record_set_id: usda_fns.sbp.state_cash.fy2025
+  provenance_class: administrative
+  record_set_spec_id: usda_fns.sbp.state_cash.v1
+  source_record_id_prefix: usda_fns.sbp.state_cash.fy2025
+  sheet_name: SBP Cash Payments
+  period_type: fiscal_year
+  period: 2025
+  period_coverage:
+    start_date: '2024-10-01'
+    end_date: '2025-09-30'
+    basis: fiscal
+    source_period_label: FY 2025
+    notes: Cash payments are based on per-meal rates adjusted annually for changes in food prices. All
+      data are subject to revision. Administrative costs are excluded. Department of Defense activity
+      represents children of armed forces personnel attending schools overseas. The published TOTAL covers
+      states, DC, territories and Department of Defense activity. FY 2025 data are preliminary.
+  geography_id: usda_fns:all_areas
+  geography_level: statistical_scope
+  geography_name: 'All areas: states, DC, territories and Department of Defense'
+  geography_vintage: current
+  entity: government
+  entity_role: school_food_programs
+  domain: child_nutrition_school_food_programs
+  groupby_dimension: geography
+  rows:
+  - value_id: alabama
+    label: Alabama
+    ordinal: 0
+    row_number: 5
+    geography_id: 0400000US01
+    geography_level: state
+    geography_name: Alabama
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Alabama
+    table_record_kind: detail
+  - value_id: alaska
+    label: Alaska
+    ordinal: 1
+    row_number: 6
+    geography_id: 0400000US02
+    geography_level: state
+    geography_name: Alaska
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Alaska
+    table_record_kind: detail
+  - value_id: arizona
+    label: Arizona
+    ordinal: 2
+    row_number: 8
+    geography_id: 0400000US04
+    geography_level: state
+    geography_name: Arizona
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Arizona
+    table_record_kind: detail
+  - value_id: arkansas
+    label: Arkansas
+    ordinal: 3
+    row_number: 9
+    geography_id: 0400000US05
+    geography_level: state
+    geography_name: Arkansas
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Arkansas
+    table_record_kind: detail
+  - value_id: california
+    label: California
+    ordinal: 4
+    row_number: 10
+    geography_id: 0400000US06
+    geography_level: state
+    geography_name: California
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: California
+    table_record_kind: detail
+  - value_id: colorado
+    label: Colorado
+    ordinal: 5
+    row_number: 11
+    geography_id: 0400000US08
+    geography_level: state
+    geography_name: Colorado
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Colorado
+    table_record_kind: detail
+  - value_id: connecticut
+    label: Connecticut
+    ordinal: 6
+    row_number: 12
+    geography_id: 0400000US09
+    geography_level: state
+    geography_name: Connecticut
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Connecticut
+    table_record_kind: detail
+  - value_id: delaware
+    label: Delaware
+    ordinal: 7
+    row_number: 13
+    geography_id: 0400000US10
+    geography_level: state
+    geography_name: Delaware
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Delaware
+    table_record_kind: detail
+  - value_id: district_of_columbia
+    label: District of Columbia
+    ordinal: 8
+    row_number: 14
+    geography_id: 0400000US11
+    geography_level: state
+    geography_name: District of Columbia
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: District of Columbia
+    table_record_kind: detail
+  - value_id: florida
+    label: Florida
+    ordinal: 9
+    row_number: 15
+    geography_id: 0400000US12
+    geography_level: state
+    geography_name: Florida
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Florida
+    table_record_kind: detail
+  - value_id: georgia
+    label: Georgia
+    ordinal: 10
+    row_number: 16
+    geography_id: 0400000US13
+    geography_level: state
+    geography_name: Georgia
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Georgia
+    table_record_kind: detail
+  - value_id: guam
+    label: Guam
+    ordinal: 11
+    row_number: 17
+    geography_id: 0400000US66
+    geography_level: state
+    geography_name: Guam
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Guam
+    table_record_kind: detail
+  - value_id: hawaii
+    label: Hawaii
+    ordinal: 12
+    row_number: 18
+    geography_id: 0400000US15
+    geography_level: state
+    geography_name: Hawaii
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Hawaii
+    table_record_kind: detail
+  - value_id: idaho
+    label: Idaho
+    ordinal: 13
+    row_number: 19
+    geography_id: 0400000US16
+    geography_level: state
+    geography_name: Idaho
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Idaho
+    table_record_kind: detail
+  - value_id: illinois
+    label: Illinois
+    ordinal: 14
+    row_number: 20
+    geography_id: 0400000US17
+    geography_level: state
+    geography_name: Illinois
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Illinois
+    table_record_kind: detail
+  - value_id: indiana
+    label: Indiana
+    ordinal: 15
+    row_number: 21
+    geography_id: 0400000US18
+    geography_level: state
+    geography_name: Indiana
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Indiana
+    table_record_kind: detail
+  - value_id: iowa
+    label: Iowa
+    ordinal: 16
+    row_number: 22
+    geography_id: 0400000US19
+    geography_level: state
+    geography_name: Iowa
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Iowa
+    table_record_kind: detail
+  - value_id: kansas
+    label: Kansas
+    ordinal: 17
+    row_number: 23
+    geography_id: 0400000US20
+    geography_level: state
+    geography_name: Kansas
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Kansas
+    table_record_kind: detail
+  - value_id: kentucky
+    label: Kentucky
+    ordinal: 18
+    row_number: 24
+    geography_id: 0400000US21
+    geography_level: state
+    geography_name: Kentucky
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Kentucky
+    table_record_kind: detail
+  - value_id: louisiana
+    label: Louisiana
+    ordinal: 19
+    row_number: 25
+    geography_id: 0400000US22
+    geography_level: state
+    geography_name: Louisiana
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Louisiana
+    table_record_kind: detail
+  - value_id: maine
+    label: Maine
+    ordinal: 20
+    row_number: 26
+    geography_id: 0400000US23
+    geography_level: state
+    geography_name: Maine
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Maine
+    table_record_kind: detail
+  - value_id: maryland
+    label: Maryland
+    ordinal: 21
+    row_number: 27
+    geography_id: 0400000US24
+    geography_level: state
+    geography_name: Maryland
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Maryland
+    table_record_kind: detail
+  - value_id: massachusetts
+    label: Massachusetts
+    ordinal: 22
+    row_number: 28
+    geography_id: 0400000US25
+    geography_level: state
+    geography_name: Massachusetts
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Massachusetts
+    table_record_kind: detail
+  - value_id: michigan
+    label: Michigan
+    ordinal: 23
+    row_number: 29
+    geography_id: 0400000US26
+    geography_level: state
+    geography_name: Michigan
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Michigan
+    table_record_kind: detail
+  - value_id: minnesota
+    label: Minnesota
+    ordinal: 24
+    row_number: 30
+    geography_id: 0400000US27
+    geography_level: state
+    geography_name: Minnesota
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Minnesota
+    table_record_kind: detail
+  - value_id: mississippi
+    label: Mississippi
+    ordinal: 25
+    row_number: 31
+    geography_id: 0400000US28
+    geography_level: state
+    geography_name: Mississippi
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Mississippi
+    table_record_kind: detail
+  - value_id: missouri
+    label: Missouri
+    ordinal: 26
+    row_number: 32
+    geography_id: 0400000US29
+    geography_level: state
+    geography_name: Missouri
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Missouri
+    table_record_kind: detail
+  - value_id: montana
+    label: Montana
+    ordinal: 27
+    row_number: 33
+    geography_id: 0400000US30
+    geography_level: state
+    geography_name: Montana
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Montana
+    table_record_kind: detail
+  - value_id: nebraska
+    label: Nebraska
+    ordinal: 28
+    row_number: 34
+    geography_id: 0400000US31
+    geography_level: state
+    geography_name: Nebraska
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Nebraska
+    table_record_kind: detail
+  - value_id: nevada
+    label: Nevada
+    ordinal: 29
+    row_number: 35
+    geography_id: 0400000US32
+    geography_level: state
+    geography_name: Nevada
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Nevada
+    table_record_kind: detail
+  - value_id: new_hampshire
+    label: New Hampshire
+    ordinal: 30
+    row_number: 36
+    geography_id: 0400000US33
+    geography_level: state
+    geography_name: New Hampshire
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: New Hampshire
+    table_record_kind: detail
+  - value_id: new_jersey
+    label: New Jersey
+    ordinal: 31
+    row_number: 37
+    geography_id: 0400000US34
+    geography_level: state
+    geography_name: New Jersey
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: New Jersey
+    table_record_kind: detail
+  - value_id: new_mexico
+    label: New Mexico
+    ordinal: 32
+    row_number: 38
+    geography_id: 0400000US35
+    geography_level: state
+    geography_name: New Mexico
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: New Mexico
+    table_record_kind: detail
+  - value_id: new_york
+    label: New York
+    ordinal: 33
+    row_number: 39
+    geography_id: 0400000US36
+    geography_level: state
+    geography_name: New York
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: New York
+    table_record_kind: detail
+  - value_id: north_carolina
+    label: North Carolina
+    ordinal: 34
+    row_number: 40
+    geography_id: 0400000US37
+    geography_level: state
+    geography_name: North Carolina
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: North Carolina
+    table_record_kind: detail
+  - value_id: north_dakota
+    label: North Dakota
+    ordinal: 35
+    row_number: 41
+    geography_id: 0400000US38
+    geography_level: state
+    geography_name: North Dakota
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: North Dakota
+    table_record_kind: detail
+  - value_id: ohio
+    label: Ohio
+    ordinal: 36
+    row_number: 42
+    geography_id: 0400000US39
+    geography_level: state
+    geography_name: Ohio
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Ohio
+    table_record_kind: detail
+  - value_id: oklahoma
+    label: Oklahoma
+    ordinal: 37
+    row_number: 43
+    geography_id: 0400000US40
+    geography_level: state
+    geography_name: Oklahoma
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Oklahoma
+    table_record_kind: detail
+  - value_id: oregon
+    label: Oregon
+    ordinal: 38
+    row_number: 44
+    geography_id: 0400000US41
+    geography_level: state
+    geography_name: Oregon
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Oregon
+    table_record_kind: detail
+  - value_id: pennsylvania
+    label: Pennsylvania
+    ordinal: 39
+    row_number: 45
+    geography_id: 0400000US42
+    geography_level: state
+    geography_name: Pennsylvania
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Pennsylvania
+    table_record_kind: detail
+  - value_id: puerto_rico
+    label: Puerto Rico
+    ordinal: 40
+    row_number: 46
+    geography_id: 0400000US72
+    geography_level: state
+    geography_name: Puerto Rico
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Puerto Rico
+    table_record_kind: detail
+  - value_id: rhode_island
+    label: Rhode Island
+    ordinal: 41
+    row_number: 47
+    geography_id: 0400000US44
+    geography_level: state
+    geography_name: Rhode Island
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Rhode Island
+    table_record_kind: detail
+  - value_id: south_carolina
+    label: South Carolina
+    ordinal: 42
+    row_number: 48
+    geography_id: 0400000US45
+    geography_level: state
+    geography_name: South Carolina
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: South Carolina
+    table_record_kind: detail
+  - value_id: south_dakota
+    label: South Dakota
+    ordinal: 43
+    row_number: 49
+    geography_id: 0400000US46
+    geography_level: state
+    geography_name: South Dakota
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: South Dakota
+    table_record_kind: detail
+  - value_id: tennessee
+    label: Tennessee
+    ordinal: 44
+    row_number: 50
+    geography_id: 0400000US47
+    geography_level: state
+    geography_name: Tennessee
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Tennessee
+    table_record_kind: detail
+  - value_id: texas
+    label: Texas
+    ordinal: 45
+    row_number: 51
+    geography_id: 0400000US48
+    geography_level: state
+    geography_name: Texas
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Texas
+    table_record_kind: detail
+  - value_id: utah
+    label: Utah
+    ordinal: 46
+    row_number: 52
+    geography_id: 0400000US49
+    geography_level: state
+    geography_name: Utah
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Utah
+    table_record_kind: detail
+  - value_id: vermont
+    label: Vermont
+    ordinal: 47
+    row_number: 53
+    geography_id: 0400000US50
+    geography_level: state
+    geography_name: Vermont
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Vermont
+    table_record_kind: detail
+  - value_id: virginia
+    label: Virginia
+    ordinal: 48
+    row_number: 54
+    geography_id: 0400000US51
+    geography_level: state
+    geography_name: Virginia
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Virginia
+    table_record_kind: detail
+  - value_id: virgin_islands
+    label: Virgin Islands
+    ordinal: 49
+    row_number: 55
+    geography_id: 0400000US78
+    geography_level: state
+    geography_name: Virgin Islands
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Virgin Islands
+    table_record_kind: detail
+  - value_id: washington
+    label: Washington
+    ordinal: 50
+    row_number: 56
+    geography_id: 0400000US53
+    geography_level: state
+    geography_name: Washington
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Washington
+    table_record_kind: detail
+  - value_id: west_virginia
+    label: West Virginia
+    ordinal: 51
+    row_number: 57
+    geography_id: 0400000US54
+    geography_level: state
+    geography_name: West Virginia
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: West Virginia
+    table_record_kind: detail
+  - value_id: wisconsin
+    label: Wisconsin
+    ordinal: 52
+    row_number: 58
+    geography_id: 0400000US55
+    geography_level: state
+    geography_name: Wisconsin
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Wisconsin
+    table_record_kind: detail
+  - value_id: wyoming
+    label: Wyoming
+    ordinal: 53
+    row_number: 59
+    geography_id: 0400000US56
+    geography_level: state
+    geography_name: Wyoming
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Wyoming
+    table_record_kind: detail
+  - value_id: fns_dod
+    label: Department of Defense
+    ordinal: 54
+    row_number: 61
+    geography_id: usda_fns:dod
+    geography_level: statistical_scope
+    geography_name: Department of Defense
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Dept. of Defense
+    table_record_kind: detail
+  - value_id: fns_dod_navy
+    label: DOD Navy
+    ordinal: 55
+    row_number: 63
+    geography_id: usda_fns:dod_navy
+    geography_level: statistical_scope
+    geography_name: DOD Navy
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: DOD Navy
+    table_record_kind: detail
+  - value_id: fns_all_areas
+    label: 'All areas: states, DC, territories and Department of Defense'
+    ordinal: 56
+    row_number: 65
+    geography_id: usda_fns:all_areas
+    geography_level: statistical_scope
+    geography_name: 'All areas: states, DC, territories and Department of Defense'
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: '  TOTAL'
+    table_record_kind: total
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: 'SCHOOL BREAKFAST PROGRAM:  CASH PAYMENTS'
+      label: table title
+    - column: A
+      row: 2
+      expected_value: Data as of November 13, 2026
+      label: data date
+    - column: A
+      row: 3
+      expected_value: State/Territory
+      label: jurisdiction heading
+    - column: F
+      row: 4
+      expected_value: Preliminary
+      label: fiscal year 2025 preliminary label
+    - column: A
+      row: 66
+      expected_value: 'Payments to State agencies are based on per meal rates which are adjusted annually
+        to offset changes in food prices.  Administrative costs are not included.  Department of Defense
+        activity represents children of armed forces personnel attending schools overseas.  '
+      label: cash payments and scope footnote
+    - column: A
+      row: 67
+      expected_value: All data are subject to revision.
+      label: revision note
+    - column: A
+      row: 68
+      expected_value: '** In SY 2020-2021, many schools served meals through the Summer Food Service Program
+        (SFSP) due to the COVID-19 waivers. The COVID-19 waiver which allowed schools to serve meals through
+        the Seamless Summer Option (SSO) and report separately started in SY 2021-2022. FY 2021 - 2022
+        data includes meals served through the SSO. '
+      label: COVID-19 meal service footnote
+    - column: A
+      row: 7
+      expected_value: American Samoa
+      label: unreported jurisdiction
+    - column: F
+      row: 7
+      expected_value: --
+      label: unreported cash payments
+    - column: A
+      row: 60
+      expected_value: Commonwealth of Northern Mariana Islands
+      label: unreported jurisdiction
+    - column: F
+      row: 60
+      expected_value: --
+      label: unreported cash payments
+    - column: A
+      row: 62
+      expected_value: DOD Marines
+      label: unreported jurisdiction
+    - column: F
+      row: 62
+      expected_value: --
+      label: unreported cash payments
+    - column: A
+      row: 64
+      expected_value: DOD Germany
+      label: unreported jurisdiction
+    - column: F
+      row: 64
+      expected_value: --
+      label: unreported cash payments
+  measures:
+  - measure_id: sbp_cash_payments
+    label: School Breakfast Program cash payments
+    ordinal: 0
+    column: F
+    source_column_id: sbp_cash_payments
+    expected_column_header_row: 3
+    expected_column_header: FY 2025
+    concept: usda_fns.sbp_cash_payments
+    source_concept: usda_fns.sbp_cash_payments
+    concept_relation: source_label
+    concept_authority: ledger-us
+    unit: usd
+    aggregation: sum
+    expected_cell_type: number
