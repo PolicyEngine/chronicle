@@ -65,6 +65,30 @@ def test_cps_and_dina_are_validation_only_not_hard_targets():
     assert "dina_distributional_accounts" in validation_ids
 
 
+def test_cps_spm_validation_family_covers_p60_spm_tables():
+    entry = next(
+        entry
+        for entry in coverage_entries(role="validation_only")
+        if entry.family_id == "census_cps_spm"
+    )
+    aliases = set(entry.package_aliases)
+
+    assert aliases == {
+        "census-p60-280-table-b2-spm",
+        "census-p60-280-table-b7-spm-elements",
+        "census-p60-283-table-b2-spm",
+        "census-p60-283-table-b7-spm-elements",
+        "census-p60-287-table-b2-spm",
+        "census-p60-287-table-b7-spm-elements",
+        "census-p60-290-table-4-spm",
+        "census-p60-290-table-6-spm-elements",
+    }
+    assert aliases.isdisjoint(hard_target_package_aliases())
+    for alias in aliases:
+        package = REPO_ROOT / "packages" / SOURCE_PACKAGE_ALIASES[alias]
+        assert (package / "source_package.yaml").is_file(), alias
+
+
 def test_us_poverty_source_gaps_include_spm_specific_components():
     gaps = set(source_gap_family_ids())
 

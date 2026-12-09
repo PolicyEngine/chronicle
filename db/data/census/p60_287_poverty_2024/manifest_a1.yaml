@@ -1,0 +1,34 @@
+source_id: "census_cps_asec"
+package_id: "census-p60-287-table-a1-opm"
+dataset: "census_p60_287_a1"
+publisher: "U.S. Census Bureau"
+source_page: "https://www.census.gov/library/publications/2025/demo/p60-287.html"
+table: "Table A-1. Number and Percentage of People Using the Official Poverty Measure: 2023 and 2024"
+vintage: "Poverty in the United States: 2024 (P60-287)"
+notes: >-
+  Sheet "Table 1", titled "Table A-1. Number and Percentage of People Using the Official
+  Poverty Measure: 2023 and 2024" in A2. A3 states the units and timing: Population in
+  thousands. Margin of error in thousands or percentage points as appropriate. Population as
+  of March of the following year.
+  The table shows 2023 and 2024 with change columns. This package reads the 2024 total and
+  age rows.
+  A55: * An asterisk preceding an estimate indicates change is statistically different from
+  zero at the 90 percent confidence level.
+  A56: Z Rounds to zero.
+  A57: 1 Due to the implementation of the Vintage 2024 population estimates, comparisons of
+  the estimated change in number of people between 2023 and 2024 reflect both demographic
+  change and methodological updates and are therefore not shown in this table.
+  A58: 2 A margin of error (MOE) is a measure of an estimate's variability. The larger the
+  MOE in relation to the size of the estimate, the less reliable the estimate. This number,
+  when added to and subtracted from the estimate, forms the 90 percent confidence interval.
+  MOEs shown in this table are based on standard errors calculated using replicate weights.
+  Publisher Last-Modified was Tue, 09 Sep 2025 13:57:59 GMT.
+files:
+  2024:
+    filename: "tableA1_pov_characteristics.xlsx"
+    source_url: "https://www2.census.gov/programs-surveys/demo/tables/p60/287/tableA1_pov_characteristics.xlsx"
+    sha256: "f9b8185932f57b9ccb6f2b5ba88d2a81a7a7b0e783107373128fbf1b0bc1ff75"
+    size_bytes: 16152
+    fetched_at: "2026-12-09T13:54:53+00:00"
+    source_urls:
+    - "https://www2.census.gov/programs-surveys/demo/tables/p60/287/tableA1_pov_characteristics.xlsx"

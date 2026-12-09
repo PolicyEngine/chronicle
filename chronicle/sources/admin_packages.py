@@ -25,6 +25,7 @@ import yaml
 
 from chronicle.epoch import schema_id
 from chronicle.sources.cells import decode_delimited_text
+from chronicle.sources.census_p60_packages import CENSUS_P60_BUILDERS
 from chronicle.sources.us_poverty_gap_packages import (
     HUD_PSH_PACKAGE_ID,
     HUD_PSH_PACKAGE_PATH,
@@ -614,6 +615,7 @@ PACKAGE_BUILDERS: dict[str, tuple[Path, Callable[[Path], dict[str, Any]]]] = {
         partial(build_irs_soi_county_package, year=2023),
     ),
     PEP_PACKAGE_ID: (PEP_PACKAGE_PATH, build_census_pep_county_package),
+    **CENSUS_P60_BUILDERS,
     SNAP_PACKAGE_ID: (SNAP_PACKAGE_PATH, build_usda_snap_monthly_package),
     WIC_PACKAGE_ID: (WIC_PACKAGE_PATH, build_usda_fns_wic_package),
     SCHOOL_FOOD_PACKAGE_ID: (

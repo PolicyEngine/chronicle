@@ -1,0 +1,33 @@
+source_id: "census_cps_asec"
+package_id: "census-p60-290-table-4-spm"
+dataset: "census_p60_290_4"
+publisher: "U.S. Census Bureau"
+source_page: "https://www.census.gov/library/publications/2026/demo/p60-290.html"
+table: "Table 4. Number and Percentage of People in Poverty Using the Supplemental Poverty Measure: 2024 and 2025"
+vintage: "Poverty in the United States: 2025 (P60-290)"
+notes: >-
+  Sheet "Table 4", titled "Table 4. Number and Percentage of People in Poverty Using the
+  Supplemental Poverty Measure: 2024 and 2025" in A2. A3 states the units and timing:
+  Numbers in thousands. Margin of error in thousands or percentage points as appropriate.
+  People as of March of the following year.
+  This package reads the SPM 2025 group for all people and the three age groups. It contains
+  poverty counts and rates but no total-population column.
+  A67: * An asterisk preceding an estimate indicates change is statistically different from
+  zero at the 90 percent confidence level.
+  A68: Z Rounds to zero.
+  A69: 1 Estimates for 2024 may not match those published last year due to the
+  implementation of Vintage 2025 population controls.
+  A70: 2 A margin of error (MOE) is a measure of an estimate's variability. The larger the
+  MOE in relation to the size of the estimate, the less reliable the estimate. This number,
+  when added to and subtracted from the estimate, forms the 90 percent confidence interval.
+  MOEs shown in this table are based on standard errors calculated using replicate weights.
+  Publisher Last-Modified was Tue, 15 Sep 2026 13:29:53 GMT.
+files:
+  2025:
+    filename: "table_4_spm_person.xlsx"
+    source_url: "https://www2.census.gov/programs-surveys/demo/tables/p60/290/table_4_spm_person.xlsx"
+    sha256: "1ad73ba7a35e9d113d7eae0612b1ca23bc90eac2412fa215833c68a67b2620fe"
+    size_bytes: 16739
+    fetched_at: "2026-12-09T13:54:54+00:00"
+    source_urls:
+    - "https://www2.census.gov/programs-surveys/demo/tables/p60/290/table_4_spm_person.xlsx"

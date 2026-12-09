@@ -1,0 +1,31 @@
+source_id: "census_cps_asec"
+package_id: "census-p60-280-table-a1-opm"
+dataset: "census_p60_280_a1"
+publisher: "U.S. Census Bureau"
+source_page: "https://www.census.gov/library/publications/2023/demo/p60-280.html"
+table: "Table A-1. People in Poverty by Selected Characteristics: 2021 and 2022"
+vintage: "Poverty in the United States: 2022 (P60-280)"
+notes: >-
+  Sheet "Table 1", titled "Table A-1. People in Poverty by Selected Characteristics: 2021
+  and 2022" in A2. A3 states the units and timing: Population in thousands. Margin of error
+  in thousands or percentage points as appropriate. Population as of March of the following
+  year.
+  The table shows 2021 and 2022 with change columns. This package reads the 2022 total and
+  age rows.
+  A55: * An asterisk preceding an estimate indicates change is statistically different from
+  zero at the 90 percent confidence level.
+  A56: Z Rounds to zero.
+  A57: 1 A margin of error (MOE) is a measure of an estimate's variability. The larger the
+  MOE in relation to the size of the estimate, the less reliable the estimate. This number,
+  when added to and subtracted from the estimate, forms the 90 percent confidence interval.
+  MOEs shown in this table are based on standard errors calculated using replicate weights.
+  Publisher Last-Modified was Tue, 12 Sep 2023 13:02:44 GMT.
+files:
+  2022:
+    filename: "tableA1_pov_characteristics.xlsx"
+    source_url: "https://www2.census.gov/programs-surveys/demo/tables/p60/280/tableA1_pov_characteristics.xlsx"
+    sha256: "8c2782c0e694ee03fde5bc928f9a74070e4f746b40b729d2fe458df2f631d3bd"
+    size_bytes: 16186
+    fetched_at: "2026-12-09T13:54:52+00:00"
+    source_urls:
+    - "https://www2.census.gov/programs-surveys/demo/tables/p60/280/tableA1_pov_characteristics.xlsx"

@@ -1,0 +1,38 @@
+source_id: "census_cps_asec"
+package_id: "census-p60-280-table-b7-spm-elements"
+dataset: "census_p60_280_b7"
+publisher: "U.S. Census Bureau"
+source_page: "https://www.census.gov/library/publications/2023/demo/p60-280.html"
+table: "Table B-7. Effect of Individual Elements on Supplemental Poverty Measure Rates: 2021 and 2022"
+vintage: "Poverty in the United States: 2022 (P60-280)"
+notes: >-
+  Sheet "TableB-7", titled "Table B-7. Effect of Individual Elements on Supplemental Poverty
+  Measure Rates: 2021 and 2022" in A2. A3 states the units and timing: Margins of error in
+  percentage points. People as of March of the following year.
+  The two year blocks show rate effects. This package reads the 2022 block with percentages
+  and margins of error in percentage points.
+  A59: Z Rounds to zero.
+  A60: 1 A margin of error (MOE) is a measure of an estimate's variability. The larger the
+  MOE in relation to the size of the estimate, the less reliable the estimate. This number,
+  when added to and subtracted from the estimate, forms the 90 percent confidence interval.
+  MOEs shown in this table are based on standard errors calculated using replicate weights.
+  A61: 2 In 2022, the refundable tax credits included the Earned Income Tax Credit (EITC)
+  and the refundable portion of the Child Tax Credit. In 2021, refundable tax credits
+  included the Earned Income Tax Credit (EITC), Child Tax Credit, and the Child and
+  Dependent Care Credit.
+  A62: 3 SNAP is the Supplemental Nutrition Assistance Program; SSI is Supplemental Security
+  Income; TANF is Temporary Assistance for Needy Families; WIC is the Special Supplemental
+  Nutrition Program for Women, Infants, and Children; FICA is the Federal Insurance
+  Contributions Act.
+  A63: 4 Utility Assistance includes the Affordable Connectivity Program and other energy
+  noncash benefits.
+  Publisher Last-Modified was Tue, 12 Sep 2023 13:02:47 GMT.
+files:
+  2022:
+    filename: "tableB-7.xlsx"
+    source_url: "https://www2.census.gov/programs-surveys/demo/tables/p60/280/tableB-7.xlsx"
+    sha256: "18ea2364e47e54da7622d6b9dcf380d4dfdc789890451d2f3f2986524bd764e1"
+    size_bytes: 15275
+    fetched_at: "2026-12-09T13:54:52+00:00"
+    source_urls:
+    - "https://www2.census.gov/programs-surveys/demo/tables/p60/280/tableB-7.xlsx"
