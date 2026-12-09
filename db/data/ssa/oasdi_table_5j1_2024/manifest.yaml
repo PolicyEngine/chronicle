@@ -1,0 +1,58 @@
+source_id: ssa
+package_id: ssa-oasdi-table-5j1-2024
+source_name: SSA Annual Statistical Supplement, 2025
+publisher: Social Security Administration
+source_page: https://www.ssa.gov/policy/docs/statcomps/supplement/2025/5j.html
+notes: 'SSA''s own workbook for Annual Statistical Supplement 2025 section 5.J (OASDI
+  current-pay benefits: geographic data), with the Internet Archive''s capture of
+  the same section''s web page. Package ssa-oasdi-table-5j1-2024 parses sheet 5.J1,
+  "Estimated total annual benefits paid, by type of benefit: By state or other area,
+  2024 (in millions of dollars)". ssa.gov answers non-browser clients with HTTP 403,
+  as the Table 7.B1 package''s manifest records, so both files come from Wayback Machine
+  id_ captures, which return the bytes ssa.gov served. The Wayback server sent both
+  with Content-Encoding gzip; the files here are the decoded bytes. The gzip bytes
+  of the web page have sha256 17fc488935123e27bf00e8a051b2d7fb580bca767c0f7bfb53a81c8f2f6c77cb
+  (36,916 bytes, the hash PolicyEngine/povcalc#3 pins) and those of the workbook 72da3bfa0512047b018fa3b1402258044a5aba7eb6f42373d759a54fe950cb23
+  (104,667 bytes).'
+files:
+  2024:
+    filename: 5j.xlsx
+    source_url: https://www.ssa.gov/policy/docs/statcomps/supplement/2025/5j.xlsx
+    sha256: d3bf5467192e52505d1442ba203c03ef0c0909d6332320d98f0d9cfad3cbd755
+    size_bytes: 142928
+    fetched_at: '2026-12-09T03:02:00+00:00'
+    source_urls:
+    - https://www.ssa.gov/policy/docs/statcomps/supplement/2025/5j.xlsx
+    - https://web.archive.org/web/20261112032339id_/https://www.ssa.gov/policy/docs/statcomps/supplement/2025/5j.xlsx
+    - https://www.ssa.gov/policy/docs/statcomps/supplement/2025/5j.html
+    notes: 'SSA''s workbook for section 5.J: sheets 5.J1, 5.J2, 5.J3, 5.J4, 5.J5,
+      5.J5.1, 5.J6, 5.J8, 5.J9, 5.J10, 5.J11 and 5.J14. The Wayback capture is dated
+      2026-11-12T03:23:39Z and records ssa.gov''s Last-Modified as Thu, 22 May 2025
+      16:13:11 GMT. Sheet 5.J1 gives estimated benefits paid in 2024 in millions of
+      dollars for All areas, the 50 states and DC, five outlying areas, Foreign countries
+      and Unknown. Its note reads "Totals do not necessarily equal the sum of rounded
+      components."'
+    storage:
+      r2:
+        provider: r2
+        bucket: ledger-raw
+        key: raw/ssa/ssa-oasdi-table-5j1-2024/2024/d3bf5467192e52505d1442ba203c03ef0c0909d6332320d98f0d9cfad3cbd755/5j.xlsx
+        uri: r2://ledger-raw/raw/ssa/ssa-oasdi-table-5j1-2024/2024/d3bf5467192e52505d1442ba203c03ef0c0909d6332320d98f0d9cfad3cbd755/5j.xlsx
+  source_capture:
+    filename: 5j_wayback_20261112032528.html
+    source_url: https://www.ssa.gov/policy/docs/statcomps/supplement/2025/5j.html
+    sha256: 6a569c4a89cc8cb7c0c5b171acc71252b04d25dc7fbf32357189ece70d48fe85
+    size_bytes: 268024
+    fetched_at: '2026-12-09T03:01:34+00:00'
+    source_urls:
+    - https://web.archive.org/web/20261112032528id_/https://www.ssa.gov/policy/docs/statcomps/supplement/2025/5j.html
+    - https://www.ssa.gov/policy/docs/statcomps/supplement/2025/5j.html
+    notes: Wayback Machine id_ capture of the section 5.J web page, dated 2026-11-12T03:25:28Z.
+      The package's fidelity test reads Table 5.J1 from it as an independent rendering
+      of the workbook sheet. Not a fact artifact.
+    storage:
+      r2:
+        provider: r2
+        bucket: ledger-raw
+        key: raw/ssa/ssa-oasdi-table-5j1-2024/source_capture/6a569c4a89cc8cb7c0c5b171acc71252b04d25dc7fbf32357189ece70d48fe85/5j_wayback_20261112032528.html
+        uri: r2://ledger-raw/raw/ssa/ssa-oasdi-table-5j1-2024/source_capture/6a569c4a89cc8cb7c0c5b171acc71252b04d25dc7fbf32357189ece70d48fe85/5j_wayback_20261112032528.html

@@ -1,0 +1,47 @@
+source_id: hud
+package_id: hud-picture-subsidized-households-2024-us
+dataset: hud_picture_subsidized_households_2024_us
+publisher: U.S. Department of Housing and Urban Development, Office of Policy Development
+  and Research
+source_page: https://www.huduser.gov/portal/datasets/assthsg.html
+table: 'Picture of Subsidized Households: 2024, U.S. total'
+vintage: 2024, based on 2020 Census geographies
+notes: 'HUD''s Picture of Subsidized Households for 2024, U.S. summary level, unchanged:
+  the "U.S." file of the "2024 - Based on Census 2020 geographies" release on the
+  HUD User page, with its data dictionary. The workbook''s one sheet, "USTotal_Extract31DEC2024",
+  has a header row of variable names and one row per program at summary level 1 (U.S.
+  total): Summary of All HUD Programs, Public Housing, Housing Choice Vouchers, Mod
+  Rehab, Project Based Section 8, S236/BMIR, 202/PRAC and 811/PRAC. Its Quarter column
+  holds 2024-12-31. The dictionary defines each variable and the missing-value codes:
+  -1 missing, -4 suppressed (fewer than 11 reported families) and -5 non-reporting
+  (reporting rate under 50 percent). Both files were fetched on 2026-12-09 with a
+  plain HTTPS GET from www.huduser.gov.'
+files:
+  2024:
+    filename: US_2024_2020census.xlsx
+    source_url: https://www.huduser.gov/portal/datasets/pictures/files/US_2024_2020census.xlsx
+    sha256: 21c3ebc831fdd142bcb8162ccf72195f1278e07b140881238931ab90ae0682e7
+    size_bytes: 17775
+    fetched_at: '2026-12-09T03:02:36+00:00'
+    notes: Last-Modified Thu, 13 Feb 2025 21:33:28 GMT.
+    storage:
+      r2:
+        provider: r2
+        bucket: ledger-raw
+        key: raw/hud/hud-picture-subsidized-households-2024-us/2024/21c3ebc831fdd142bcb8162ccf72195f1278e07b140881238931ab90ae0682e7/US_2024_2020census.xlsx
+        uri: r2://ledger-raw/raw/hud/hud-picture-subsidized-households-2024-us/2024/21c3ebc831fdd142bcb8162ccf72195f1278e07b140881238931ab90ae0682e7/US_2024_2020census.xlsx
+  data_dictionary:
+    filename: dictionary_2024.pdf
+    source_url: https://www.huduser.gov/portal/datasets/pictures/dictionary_2024.pdf
+    sha256: 333952cf2f5142b82438f05ed0f801c9994fc288196510037f08165290da8d6f
+    size_bytes: 29585
+    fetched_at: '2026-12-09T03:02:36+00:00'
+    notes: '"Data Dictionary for Picture of Subsidized Households: 2024" (Last-Modified
+      Tue, 27 May 2025 17:07:50 GMT). It defines the variables the package reads and
+      the missing-value codes on its last page. Not a fact artifact.'
+    storage:
+      r2:
+        provider: r2
+        bucket: ledger-raw
+        key: raw/hud/hud-picture-subsidized-households-2024-us/data_dictionary/333952cf2f5142b82438f05ed0f801c9994fc288196510037f08165290da8d6f/dictionary_2024.pdf
+        uri: r2://ledger-raw/raw/hud/hud-picture-subsidized-households-2024-us/data_dictionary/333952cf2f5142b82438f05ed0f801c9994fc288196510037f08165290da8d6f/dictionary_2024.pdf
