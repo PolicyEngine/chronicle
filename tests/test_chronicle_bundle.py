@@ -678,7 +678,10 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         # year 2023: one new geography key (below), and no new duplicate key or
         # warning. HUD's Picture state file adds 2,598 (the states, DC, four
         # outlying areas and HUD's XX rows, by program, December 2024).
-        "fact_count": 2420227,
+        # IRS SOI Table 1.4 adds 80 TY2023 tax-unit facts: tax-exempt interest
+        # and total pensions and annuities, returns and amount, at its 20
+        # all-returns rows; 14 new duplicate keys (see below).
+        "fact_count": 2420307,
         # The same change adds 82,064 geography keys: 46,363 Scottish 2022
         # output areas (UV404), 35,673 LSOA-level keys from the DESNZ LSOA
         # workbooks (Scotland's data zones already exist), the 26 Northern
@@ -782,7 +785,11 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         # publish, 8 lines share a key with the TY2023 national package's US
         # row (56), less the taxable income amount's total, whose key Table 1.2
         # already shared. The IRS keys go from 95 to 150.
-        "semantic_duplicate_key_count": 2410,
+        # Table 1.4's tax-exempt interest adds 14: returns and amount at the
+        # same seven classes share a key with the TY2023 national package's US
+        # row. No package publishes total pensions and annuities. The IRS keys
+        # go from 150 to 164.
+        "semantic_duplicate_key_count": 2424,
         # chronicle#310's six FSA portfolio packages (FY2026 files) and the
         # ACS 2024 S1501 state package have no 2023 artifact, so the 2023
         # bundle skips them (10 -> 17); no fact or key count moves.
@@ -895,7 +902,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
             assert row["aggregate_fact_key"].startswith("ledger.aggregate_fact.v2:")
             assert row["semantic_fact_key"].startswith("ledger.semantic_fact.v2:")
     # The same count as the summary's and the coverage's fact_count pins.
-    assert row_count == 2420227
+    assert row_count == 2420307
     assert provenance_classes <= {
         "administrative",
         "census",
@@ -949,7 +956,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         "jct-tax-expenditures-2024",
         "jct-tax-expenditures-2025",
     ]
-    assert coverage["fact_count"] == 2420227
+    assert coverage["fact_count"] == 2420307
     assert coverage["counts"]["by_source"] == {
         "bea": 446,
         "bfp_economic_outlook": 5,
@@ -977,7 +984,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         "hud": 2652,
         "ici": 12,
         "ird": 4362,
-        "irs_soi": 146826,
+        "irs_soi": 146906,
         "isc": 4,
         "jrc_euromod_be": 90,
         "kff": 52,
@@ -2664,6 +2671,9 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     # IRS SOI Table 1.4's taxable interest, ordinary and qualified dividends and
     # taxable income, returns and amount at 20 AGI rows, TY2023.
     expected_period_counts["tax_year:2023"] += 160
+    # IRS SOI Table 1.4's tax-exempt interest and total pensions and annuities,
+    # returns and amount at 20 AGI rows, TY2023.
+    expected_period_counts["tax_year:2023"] += 80
     # chronicle#393: the OBR October 2026 EFO packages, by fiscal and calendar year.
     for key, count in {
         "calendar_year:2024": 1,
@@ -3220,7 +3230,9 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     # The US poverty gap packages add 687: FNS WIC 245 and school food 388 and
     # HUD's Picture 54. SSA Table 5.J1's All areas reaches beyond the United
     # States, so its four facts sit at a statistical scope.
-    assert coverage["counts"]["by_geography"]["country:0100000US"] == 11731
+    # IRS SOI Table 1.4's tax-exempt interest and total pensions and annuities
+    # add 80: four measures at 20 AGI rows.
+    assert coverage["counts"]["by_geography"]["country:0100000US"] == 11811
     assert coverage["counts"]["by_geography"]["statistical_scope:ssa:all_areas"] == 4
     # HUD's Picture state file puts its XX rows ("XX Missing") at a scope.
     assert (
@@ -3420,11 +3432,12 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         # chronicle#449's rule for the district file's totals takes 7,210 off.
         # Historic Table 2's US rows add 44 (Schedule A line 14).
         # IRS SOI Table 1.4 adds 160 (eight all-returns measures at 20 rows).
-        "tax_unit": 148131,
+        # Its tax-exempt interest and total pensions add 80 (four measures).
+        "tax_unit": 148211,
     }
     assert not coverage["duplicates"]["aggregate_fact_keys"]
     # The same count as the summary's semantic_duplicate_key_count pin.
-    assert len(coverage["duplicates"]["semantic_fact_keys"]) == 2410
+    assert len(coverage["duplicates"]["semantic_fact_keys"]) == 2424
     assert Counter(warning["code"] for warning in summary["warnings"]) == {
         "conflicting_geography_name_across_packages": 91,
         "duplicate_semantic_fact_key": 1,
