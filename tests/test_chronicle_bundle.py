@@ -3437,7 +3437,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     }
     assert not coverage["duplicates"]["aggregate_fact_keys"]
     # The same count as the summary's semantic_duplicate_key_count pin.
-    assert len(coverage["duplicates"]["semantic_fact_keys"]) == 2410
+    assert len(coverage["duplicates"]["semantic_fact_keys"]) == 2424
     assert Counter(warning["code"] for warning in summary["warnings"]) == {
         "conflicting_geography_name_across_packages": 91,
         "duplicate_semantic_fact_key": 1,

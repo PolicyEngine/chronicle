@@ -104,6 +104,12 @@ CLASSES_IN_BOTH = {
 }  # fmt: skip
 FOOTNOTE = re.compile(r"\s*\[(\d+)\]$")
 NOT_IN_TOTAL_INCOME = "Not included in total income."
+# The unit banner under the title. The amounts' value_scale of 1000 rests on it,
+# and the package guards no cell of it, so a repinned workbook must keep it.
+UNIT_BANNER = (
+    "(All figures are estimates based on samples\N{EM DASH}money amounts are in "
+    "thousands of dollars)"
+)
 
 
 def _scale(measure_id: str) -> int:
@@ -227,14 +233,12 @@ def _ht2_us_total(year: int, measure_id: str) -> int:
 @pytest.mark.parametrize("year", YEARS)
 def test_every_new_fact_is_its_published_cell(year):
     """Exhaustive: four measures at the 20 all-returns rows of the year."""
-    cells, _ = _built("soi-table-1-4", year)
+    cells, facts = _built("soi-table-1-4", year)
     address_by_key = {build_source_cell_key(cell): cell.address for cell in cells}
-    new = [
-        fact
-        for fact in _facts("soi-table-1-4", year).values()
-        if fact.layout.measure_id in LINES
-    ]
+    # Counted before _facts indexes them, so a repeated record id would show.
+    new = [fact for fact in facts if fact.layout.measure_id in LINES]
 
+    assert len(new) == len({fact.source_record_id for fact in new})
     assert len(new) == len(LINES) * len(ROWS) == 80
     for row_number, value_id in ROWS.items():
         for ordinal, (measure_id, line) in enumerate(
@@ -281,6 +285,16 @@ def test_each_new_column_is_the_line_its_headings_name(year):
         assert number == _column_index(letters), (year, measure_id)
     assert _sheet(year).cell_value(8, 0) == "All returns, total"
     assert _sheet(year).cell_value(28, 0) == "Taxable returns, total"
+
+
+@pytest.mark.parametrize("year", YEARS)
+def test_the_amounts_are_in_thousands_of_dollars(year):
+    """The banner under the title puts the amounts in thousands of dollars.
+
+    The amount measures scale each cell by 1,000. No package guard reads the
+    banner, so this test fails if a repinned workbook changes it.
+    """
+    assert _sheet(year).cell_value(1, 0) == UNIT_BANNER
 
 
 @pytest.mark.parametrize("year", YEARS)
