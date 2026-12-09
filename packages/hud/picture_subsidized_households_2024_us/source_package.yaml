@@ -40,8 +40,9 @@ record_sets:
       and spending per unit-month as federal spending divided by occupied units: operating subsidy plus
       capital improvement cost for public housing, and the housing assistance payment for the voucher,
       Moderate Rehabilitation and multifamily programs, with an amount for administrative cost added for
-      vouchers and Moderate Rehabilitation. The dictionary groups D.C. and the outlying areas with the
-      states and does not say whether the U.S. total includes the outlying areas.'
+      vouchers and Moderate Rehabilitation. HUD''s U.S. total covers the 50 states, D.C., Guam, the Northern
+      Mariana Islands, Puerto Rico, the U.S. Virgin Islands and households HUD could not place in a state:
+      the all-program rows of HUD''s state file add up to its units, households and people.'
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -137,9 +138,12 @@ record_sets:
     end_date: '2024-12-31'
     basis: calendar
     source_period_label: 'Picture of Subsidized Households: 2024 (extract of 31 December 2024)'
-    notes: Households reported as of December 2024 on forms HUD-50058 and HUD-50059 with effective dates
-      spanning the prior 18 months. The rent contribution is the household's gross payment toward rent
-      and utilities; HUD's average excludes zero and missing values.
+    notes: 'Households reported as of December 2024 on forms HUD-50058 and HUD-50059 with effective dates
+      spanning the prior 18 months. The rent contribution is the household''s gross payment toward rent
+      and utilities; HUD''s average excludes zero and missing values. HUD''s U.S. total covers the 50
+      states, D.C., Guam, the Northern Mariana Islands, Puerto Rico, the U.S. Virgin Islands and households
+      HUD could not place in a state: the all-program rows of HUD''s state file add up to its units, households
+      and people.'
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -235,8 +239,10 @@ record_sets:
     end_date: '2024-12-31'
     basis: calendar
     source_period_label: 'Picture of Subsidized Households: 2024 (extract of 31 December 2024)'
-    notes: People in the households reported as of December 2024, whose forms have effective dates spanning
-      the prior 18 months.
+    notes: 'People in the households reported as of December 2024, whose forms have effective dates spanning
+      the prior 18 months. HUD''s U.S. total covers the 50 states, D.C., Guam, the Northern Mariana Islands,
+      Puerto Rico, the U.S. Virgin Islands and households HUD could not place in a state: the all-program
+      rows of HUD''s state file add up to its units, households and people.'
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -309,8 +315,9 @@ record_sets:
       and spending per unit-month as federal spending divided by occupied units: operating subsidy plus
       capital improvement cost for public housing, and the housing assistance payment for the voucher,
       Moderate Rehabilitation and multifamily programs, with an amount for administrative cost added for
-      vouchers and Moderate Rehabilitation. The dictionary groups D.C. and the outlying areas with the
-      states and does not say whether the U.S. total includes the outlying areas.'
+      vouchers and Moderate Rehabilitation. HUD''s U.S. total covers the 50 states, D.C., Guam, the Northern
+      Mariana Islands, Puerto Rico, the U.S. Virgin Islands and households HUD could not place in a state:
+      the all-program rows of HUD''s state file add up to its units, households and people.'
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -406,9 +413,12 @@ record_sets:
     end_date: '2024-12-31'
     basis: calendar
     source_period_label: 'Picture of Subsidized Households: 2024 (extract of 31 December 2024)'
-    notes: Households reported as of December 2024 on forms HUD-50058 and HUD-50059 with effective dates
-      spanning the prior 18 months. The rent contribution is the household's gross payment toward rent
-      and utilities; HUD's average excludes zero and missing values.
+    notes: 'Households reported as of December 2024 on forms HUD-50058 and HUD-50059 with effective dates
+      spanning the prior 18 months. The rent contribution is the household''s gross payment toward rent
+      and utilities; HUD''s average excludes zero and missing values. HUD''s U.S. total covers the 50
+      states, D.C., Guam, the Northern Mariana Islands, Puerto Rico, the U.S. Virgin Islands and households
+      HUD could not place in a state: the all-program rows of HUD''s state file add up to its units, households
+      and people.'
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -504,8 +514,10 @@ record_sets:
     end_date: '2024-12-31'
     basis: calendar
     source_period_label: 'Picture of Subsidized Households: 2024 (extract of 31 December 2024)'
-    notes: People in the households reported as of December 2024, whose forms have effective dates spanning
-      the prior 18 months.
+    notes: 'People in the households reported as of December 2024, whose forms have effective dates spanning
+      the prior 18 months. HUD''s U.S. total covers the 50 states, D.C., Guam, the Northern Mariana Islands,
+      Puerto Rico, the U.S. Virgin Islands and households HUD could not place in a state: the all-program
+      rows of HUD''s state file add up to its units, households and people.'
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -578,8 +590,9 @@ record_sets:
       and spending per unit-month as federal spending divided by occupied units: operating subsidy plus
       capital improvement cost for public housing, and the housing assistance payment for the voucher,
       Moderate Rehabilitation and multifamily programs, with an amount for administrative cost added for
-      vouchers and Moderate Rehabilitation. The dictionary groups D.C. and the outlying areas with the
-      states and does not say whether the U.S. total includes the outlying areas.'
+      vouchers and Moderate Rehabilitation. HUD''s U.S. total covers the 50 states, D.C., Guam, the Northern
+      Mariana Islands, Puerto Rico, the U.S. Virgin Islands and households HUD could not place in a state:
+      the all-program rows of HUD''s state file add up to its units, households and people.'
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -675,9 +688,12 @@ record_sets:
     end_date: '2024-12-31'
     basis: calendar
     source_period_label: 'Picture of Subsidized Households: 2024 (extract of 31 December 2024)'
-    notes: Households reported as of December 2024 on forms HUD-50058 and HUD-50059 with effective dates
-      spanning the prior 18 months. The rent contribution is the household's gross payment toward rent
-      and utilities; HUD's average excludes zero and missing values.
+    notes: 'Households reported as of December 2024 on forms HUD-50058 and HUD-50059 with effective dates
+      spanning the prior 18 months. The rent contribution is the household''s gross payment toward rent
+      and utilities; HUD''s average excludes zero and missing values. HUD''s U.S. total covers the 50
+      states, D.C., Guam, the Northern Mariana Islands, Puerto Rico, the U.S. Virgin Islands and households
+      HUD could not place in a state: the all-program rows of HUD''s state file add up to its units, households
+      and people.'
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -773,8 +789,10 @@ record_sets:
     end_date: '2024-12-31'
     basis: calendar
     source_period_label: 'Picture of Subsidized Households: 2024 (extract of 31 December 2024)'
-    notes: People in the households reported as of December 2024, whose forms have effective dates spanning
-      the prior 18 months.
+    notes: 'People in the households reported as of December 2024, whose forms have effective dates spanning
+      the prior 18 months. HUD''s U.S. total covers the 50 states, D.C., Guam, the Northern Mariana Islands,
+      Puerto Rico, the U.S. Virgin Islands and households HUD could not place in a state: the all-program
+      rows of HUD''s state file add up to its units, households and people.'
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -847,8 +865,9 @@ record_sets:
       and spending per unit-month as federal spending divided by occupied units: operating subsidy plus
       capital improvement cost for public housing, and the housing assistance payment for the voucher,
       Moderate Rehabilitation and multifamily programs, with an amount for administrative cost added for
-      vouchers and Moderate Rehabilitation. The dictionary groups D.C. and the outlying areas with the
-      states and does not say whether the U.S. total includes the outlying areas.'
+      vouchers and Moderate Rehabilitation. HUD''s U.S. total covers the 50 states, D.C., Guam, the Northern
+      Mariana Islands, Puerto Rico, the U.S. Virgin Islands and households HUD could not place in a state:
+      the all-program rows of HUD''s state file add up to its units, households and people.'
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -944,9 +963,12 @@ record_sets:
     end_date: '2024-12-31'
     basis: calendar
     source_period_label: 'Picture of Subsidized Households: 2024 (extract of 31 December 2024)'
-    notes: Households reported as of December 2024 on forms HUD-50058 and HUD-50059 with effective dates
-      spanning the prior 18 months. The rent contribution is the household's gross payment toward rent
-      and utilities; HUD's average excludes zero and missing values.
+    notes: 'Households reported as of December 2024 on forms HUD-50058 and HUD-50059 with effective dates
+      spanning the prior 18 months. The rent contribution is the household''s gross payment toward rent
+      and utilities; HUD''s average excludes zero and missing values. HUD''s U.S. total covers the 50
+      states, D.C., Guam, the Northern Mariana Islands, Puerto Rico, the U.S. Virgin Islands and households
+      HUD could not place in a state: the all-program rows of HUD''s state file add up to its units, households
+      and people.'
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -1042,8 +1064,10 @@ record_sets:
     end_date: '2024-12-31'
     basis: calendar
     source_period_label: 'Picture of Subsidized Households: 2024 (extract of 31 December 2024)'
-    notes: People in the households reported as of December 2024, whose forms have effective dates spanning
-      the prior 18 months.
+    notes: 'People in the households reported as of December 2024, whose forms have effective dates spanning
+      the prior 18 months. HUD''s U.S. total covers the 50 states, D.C., Guam, the Northern Mariana Islands,
+      Puerto Rico, the U.S. Virgin Islands and households HUD could not place in a state: the all-program
+      rows of HUD''s state file add up to its units, households and people.'
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -1116,8 +1140,9 @@ record_sets:
       and spending per unit-month as federal spending divided by occupied units: operating subsidy plus
       capital improvement cost for public housing, and the housing assistance payment for the voucher,
       Moderate Rehabilitation and multifamily programs, with an amount for administrative cost added for
-      vouchers and Moderate Rehabilitation. The dictionary groups D.C. and the outlying areas with the
-      states and does not say whether the U.S. total includes the outlying areas.'
+      vouchers and Moderate Rehabilitation. HUD''s U.S. total covers the 50 states, D.C., Guam, the Northern
+      Mariana Islands, Puerto Rico, the U.S. Virgin Islands and households HUD could not place in a state:
+      the all-program rows of HUD''s state file add up to its units, households and people.'
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -1213,9 +1238,12 @@ record_sets:
     end_date: '2024-12-31'
     basis: calendar
     source_period_label: 'Picture of Subsidized Households: 2024 (extract of 31 December 2024)'
-    notes: Households reported as of December 2024 on forms HUD-50058 and HUD-50059 with effective dates
-      spanning the prior 18 months. The rent contribution is the household's gross payment toward rent
-      and utilities; HUD's average excludes zero and missing values.
+    notes: 'Households reported as of December 2024 on forms HUD-50058 and HUD-50059 with effective dates
+      spanning the prior 18 months. The rent contribution is the household''s gross payment toward rent
+      and utilities; HUD''s average excludes zero and missing values. HUD''s U.S. total covers the 50
+      states, D.C., Guam, the Northern Mariana Islands, Puerto Rico, the U.S. Virgin Islands and households
+      HUD could not place in a state: the all-program rows of HUD''s state file add up to its units, households
+      and people.'
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -1311,8 +1339,10 @@ record_sets:
     end_date: '2024-12-31'
     basis: calendar
     source_period_label: 'Picture of Subsidized Households: 2024 (extract of 31 December 2024)'
-    notes: People in the households reported as of December 2024, whose forms have effective dates spanning
-      the prior 18 months.
+    notes: 'People in the households reported as of December 2024, whose forms have effective dates spanning
+      the prior 18 months. HUD''s U.S. total covers the 50 states, D.C., Guam, the Northern Mariana Islands,
+      Puerto Rico, the U.S. Virgin Islands and households HUD could not place in a state: the all-program
+      rows of HUD''s state file add up to its units, households and people.'
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -1385,8 +1415,9 @@ record_sets:
       and spending per unit-month as federal spending divided by occupied units: operating subsidy plus
       capital improvement cost for public housing, and the housing assistance payment for the voucher,
       Moderate Rehabilitation and multifamily programs, with an amount for administrative cost added for
-      vouchers and Moderate Rehabilitation. The dictionary groups D.C. and the outlying areas with the
-      states and does not say whether the U.S. total includes the outlying areas.'
+      vouchers and Moderate Rehabilitation. HUD''s U.S. total covers the 50 states, D.C., Guam, the Northern
+      Mariana Islands, Puerto Rico, the U.S. Virgin Islands and households HUD could not place in a state:
+      the all-program rows of HUD''s state file add up to its units, households and people.'
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -1454,9 +1485,12 @@ record_sets:
     end_date: '2024-12-31'
     basis: calendar
     source_period_label: 'Picture of Subsidized Households: 2024 (extract of 31 December 2024)'
-    notes: Households reported as of December 2024 on forms HUD-50058 and HUD-50059 with effective dates
-      spanning the prior 18 months. The rent contribution is the household's gross payment toward rent
-      and utilities; HUD's average excludes zero and missing values.
+    notes: 'Households reported as of December 2024 on forms HUD-50058 and HUD-50059 with effective dates
+      spanning the prior 18 months. The rent contribution is the household''s gross payment toward rent
+      and utilities; HUD''s average excludes zero and missing values. HUD''s U.S. total covers the 50
+      states, D.C., Guam, the Northern Mariana Islands, Puerto Rico, the U.S. Virgin Islands and households
+      HUD could not place in a state: the all-program rows of HUD''s state file add up to its units, households
+      and people.'
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -1552,8 +1586,10 @@ record_sets:
     end_date: '2024-12-31'
     basis: calendar
     source_period_label: 'Picture of Subsidized Households: 2024 (extract of 31 December 2024)'
-    notes: People in the households reported as of December 2024, whose forms have effective dates spanning
-      the prior 18 months.
+    notes: 'People in the households reported as of December 2024, whose forms have effective dates spanning
+      the prior 18 months. HUD''s U.S. total covers the 50 states, D.C., Guam, the Northern Mariana Islands,
+      Puerto Rico, the U.S. Virgin Islands and households HUD could not place in a state: the all-program
+      rows of HUD''s state file add up to its units, households and people.'
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -1626,8 +1662,9 @@ record_sets:
       and spending per unit-month as federal spending divided by occupied units: operating subsidy plus
       capital improvement cost for public housing, and the housing assistance payment for the voucher,
       Moderate Rehabilitation and multifamily programs, with an amount for administrative cost added for
-      vouchers and Moderate Rehabilitation. The dictionary groups D.C. and the outlying areas with the
-      states and does not say whether the U.S. total includes the outlying areas.'
+      vouchers and Moderate Rehabilitation. HUD''s U.S. total covers the 50 states, D.C., Guam, the Northern
+      Mariana Islands, Puerto Rico, the U.S. Virgin Islands and households HUD could not place in a state:
+      the all-program rows of HUD''s state file add up to its units, households and people.'
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -1723,9 +1760,12 @@ record_sets:
     end_date: '2024-12-31'
     basis: calendar
     source_period_label: 'Picture of Subsidized Households: 2024 (extract of 31 December 2024)'
-    notes: Households reported as of December 2024 on forms HUD-50058 and HUD-50059 with effective dates
-      spanning the prior 18 months. The rent contribution is the household's gross payment toward rent
-      and utilities; HUD's average excludes zero and missing values.
+    notes: 'Households reported as of December 2024 on forms HUD-50058 and HUD-50059 with effective dates
+      spanning the prior 18 months. The rent contribution is the household''s gross payment toward rent
+      and utilities; HUD''s average excludes zero and missing values. HUD''s U.S. total covers the 50
+      states, D.C., Guam, the Northern Mariana Islands, Puerto Rico, the U.S. Virgin Islands and households
+      HUD could not place in a state: the all-program rows of HUD''s state file add up to its units, households
+      and people.'
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -1821,8 +1861,10 @@ record_sets:
     end_date: '2024-12-31'
     basis: calendar
     source_period_label: 'Picture of Subsidized Households: 2024 (extract of 31 December 2024)'
-    notes: People in the households reported as of December 2024, whose forms have effective dates spanning
-      the prior 18 months.
+    notes: 'People in the households reported as of December 2024, whose forms have effective dates spanning
+      the prior 18 months. HUD''s U.S. total covers the 50 states, D.C., Guam, the Northern Mariana Islands,
+      Puerto Rico, the U.S. Virgin Islands and households HUD could not place in a state: the all-program
+      rows of HUD''s state file add up to its units, households and people.'
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -1895,8 +1937,9 @@ record_sets:
       and spending per unit-month as federal spending divided by occupied units: operating subsidy plus
       capital improvement cost for public housing, and the housing assistance payment for the voucher,
       Moderate Rehabilitation and multifamily programs, with an amount for administrative cost added for
-      vouchers and Moderate Rehabilitation. The dictionary groups D.C. and the outlying areas with the
-      states and does not say whether the U.S. total includes the outlying areas.'
+      vouchers and Moderate Rehabilitation. HUD''s U.S. total covers the 50 states, D.C., Guam, the Northern
+      Mariana Islands, Puerto Rico, the U.S. Virgin Islands and households HUD could not place in a state:
+      the all-program rows of HUD''s state file add up to its units, households and people.'
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -1992,9 +2035,12 @@ record_sets:
     end_date: '2024-12-31'
     basis: calendar
     source_period_label: 'Picture of Subsidized Households: 2024 (extract of 31 December 2024)'
-    notes: Households reported as of December 2024 on forms HUD-50058 and HUD-50059 with effective dates
-      spanning the prior 18 months. The rent contribution is the household's gross payment toward rent
-      and utilities; HUD's average excludes zero and missing values.
+    notes: 'Households reported as of December 2024 on forms HUD-50058 and HUD-50059 with effective dates
+      spanning the prior 18 months. The rent contribution is the household''s gross payment toward rent
+      and utilities; HUD''s average excludes zero and missing values. HUD''s U.S. total covers the 50
+      states, D.C., Guam, the Northern Mariana Islands, Puerto Rico, the U.S. Virgin Islands and households
+      HUD could not place in a state: the all-program rows of HUD''s state file add up to its units, households
+      and people.'
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -2090,8 +2136,10 @@ record_sets:
     end_date: '2024-12-31'
     basis: calendar
     source_period_label: 'Picture of Subsidized Households: 2024 (extract of 31 December 2024)'
-    notes: People in the households reported as of December 2024, whose forms have effective dates spanning
-      the prior 18 months.
+    notes: 'People in the households reported as of December 2024, whose forms have effective dates spanning
+      the prior 18 months. HUD''s U.S. total covers the 50 states, D.C., Guam, the Northern Mariana Islands,
+      Puerto Rico, the U.S. Virgin Islands and households HUD could not place in a state: the all-program
+      rows of HUD''s state file add up to its units, households and people.'
   geography_id: 0100000US
   geography_level: country
   geography_name: United States

@@ -967,9 +967,7 @@ HUD_RECORD_SETS = (
             "housing, and the housing assistance payment for the voucher, "
             "Moderate Rehabilitation and multifamily programs, with an amount "
             "for administrative cost added for vouchers and Moderate "
-            "Rehabilitation. The dictionary groups D.C. and the outlying areas "
-            "with the states and does not say whether the U.S. total includes "
-            "the outlying areas."
+            "Rehabilitation."
         ),
         measures=(
             HudMeasure(
@@ -1058,6 +1056,202 @@ HUD_RECORD_SETS = (
 )
 
 
+HUD_US_SCOPE_NOTE = (
+    "HUD's U.S. total covers the 50 states, D.C., Guam, the Northern Mariana "
+    "Islands, Puerto Rico, the U.S. Virgin Islands and households HUD could not "
+    "place in a state: the all-program rows of HUD's state file add up to its "
+    "units, households and people."
+)
+HUD_STATE_SCOPE_NOTE = (
+    "HUD's state file has a row per program for the 50 states, D.C., Guam, the "
+    "Northern Mariana Islands, Puerto Rico and the U.S. Virgin Islands, and for "
+    "households HUD could not place in a state (XX Missing), which sits at a "
+    "statistical scope. Their all-program rows add up to the U.S. file's units, "
+    "households and people."
+)
+
+HUD_PSH_STATE_PACKAGE_ID = "hud-picture-subsidized-households-2024-state"
+HUD_PSH_STATE_PACKAGE_PATH = Path(
+    "packages/hud/picture_subsidized_households_2024_state/source_package.yaml"
+)
+HUD_PSH_STATE_RESOURCE_DIRECTORY = "data/hud/picture_subsidized_households_2024_state"
+HUD_PSH_STATE_SHEET = "State_Extract31DEC2024"
+# The outlying areas in HUD's state file, named as other Chronicle packages
+# name them (USDA SNAP names 0400000US78 "Virgin Islands").
+HUD_OUTLYING_AREAS = {
+    "66": ("guam", "Guam"),
+    "69": ("northern_mariana_islands", "Northern Mariana Islands"),
+    "72": ("puerto_rico", "Puerto Rico"),
+    "78": ("virgin_islands", "Virgin Islands"),
+}
+HUD_STATE_NOT_REPORTED_CODE = "XX"
+HUD_STATE_NOT_REPORTED_NAME = "XX Missing"
+HUD_STATE_NOT_REPORTED_GEOGRAPHY = {
+    "geography_id": "hud:state_not_reported",
+    "geography_level": "statistical_scope",
+    "geography_name": "Households HUD could not place in a state",
+    "geography_vintage": "current",
+}
+
+
+def _hud_header(worksheet: Any, required: tuple[str, ...]) -> dict[str, str]:
+    """Map each row-1 variable name to its column; reject repeats and gaps."""
+    header: dict[str, str] = {}
+    for cell in worksheet[1]:
+        if not isinstance(cell.value, str):
+            continue
+        if cell.value in header:
+            raise ValueError(f"Picture header repeats the {cell.value!r} column")
+        header[cell.value] = cell.column_letter
+    for variable in (
+        *required,
+        *(m.variable for rs in HUD_RECORD_SETS for m in rs.measures),
+    ):
+        if variable not in header:
+            raise ValueError(f"Picture header has no {variable!r} column")
+    return header
+
+
+def _hud_program_code(worksheet: Any, header: dict[str, str], row_number: int):
+    """The row's program code, or None for an empty row; reject anything else."""
+    code = worksheet[f"{header['program']}{row_number}"].value
+    if code is None:
+        if any(cell.value is not None for cell in worksheet[row_number]):
+            raise ValueError(f"Picture row {row_number} has no program code")
+        return None
+    if worksheet[f"{header['Quarter']}{row_number}"].value != HUD_PSH_EXTRACT_DATE:
+        raise ValueError(f"Picture row {row_number} is not the December 2024 extract")
+    if code not in HUD_PSH_2024_PROGRAM_CODES:
+        raise ValueError(f"Unexpected Picture program code {code!r}")
+    return code
+
+
+def _hud_present_measures(
+    worksheet: Any, header: dict[str, str], row_number: int, record_set: HudRecordSet
+) -> list[HudMeasure]:
+    """The record set's measures whose cell in this row holds a value.
+
+    HUD's missing-value codes give no fact; any other negative or any
+    non-number stops the generator.
+    """
+    present = []
+    for measure in record_set.measures:
+        address = f"{header[measure.variable]}{row_number}"
+        value = worksheet[address].value
+        if not _is_number(value):
+            raise ValueError(f"Picture {address} holds {value!r}, not a number")
+        if value in HUD_MISSING_VALUE_CODES:
+            continue
+        if value < 0:
+            raise ValueError(f"Picture {address} holds an unlisted negative code")
+        present.append(measure)
+    return present
+
+
+def _hud_measure_payloads(
+    header: dict[str, str], measures: list[HudMeasure]
+) -> list[dict[str, Any]]:
+    return [
+        {
+            "measure_id": measure.measure_id,
+            "label": measure.label,
+            "ordinal": ordinal,
+            "column": header[measure.variable],
+            "source_column_id": measure.variable,
+            "expected_column_header_row": 1,
+            "expected_column_header": measure.variable,
+            "concept": measure.concept,
+            "source_concept": measure.concept,
+            "concept_relation": "source_label",
+            "concept_authority": "ledger-us",
+            "unit": measure.unit,
+            "aggregation": measure.aggregation,
+            "expected_cell_type": "number",
+        }
+        for ordinal, measure in enumerate(measures)
+    ]
+
+
+def _hud_program_filter(value_id: str) -> dict[str, Any]:
+    return {
+        "filters": {HUD_PROGRAM_DIMENSION: value_id},
+        "constraints": [
+            {
+                "variable": HUD_PROGRAM_DIMENSION,
+                "operator": "==",
+                "value": value_id,
+                "label": "HUD program",
+            }
+        ],
+    }
+
+
+def _hud_row_guards(
+    header: dict[str, str], row_number: int, gsl: str, sumlevel: int, code: int
+) -> list[dict[str, Any]]:
+    return [
+        {
+            "column": header["gsl"],
+            "row": row_number,
+            "expected_value": gsl,
+            "label": "geographic summary level",
+        },
+        {
+            "column": header["sumlevel"],
+            "row": row_number,
+            "expected_value": sumlevel,
+            "label": "summary level code",
+        },
+        {
+            "column": header["program"],
+            "row": row_number,
+            "expected_value": code,
+            "label": "program code",
+        },
+        {
+            "column": header["Quarter"],
+            "row": row_number,
+            "expected_value": HUD_PSH_EXTRACT_DATE.isoformat(),
+            "label": "extract date",
+        },
+    ]
+
+
+def _hud_period_fields(scope_note: str, record_set: HudRecordSet) -> dict[str, Any]:
+    return {
+        "period_type": "month",
+        "period": "2024-12",
+        "period_coverage": {
+            "start_date": "2024-12-01",
+            "end_date": "2024-12-31",
+            "basis": "calendar",
+            "source_period_label": (
+                "Picture of Subsidized Households: 2024 (extract of 31 December 2024)"
+            ),
+            "notes": f"{record_set.notes} {scope_note}",
+        },
+    }
+
+
+def _hud_artifact(
+    entry: dict[str, Any], resource_directory: str, table: str, sheet: str, method: str
+) -> dict[str, Any]:
+    return {
+        "source_name": "hud",
+        "source_table": table,
+        "resource_package": "db",
+        "resource_directory": resource_directory,
+        "manifest": "manifest.yaml",
+        "vintage": "2024_census_2020_geographies",
+        "extracted_at": _extracted_date(entry),
+        "extraction_method": method,
+        "parser": "xlsx_used_range",
+        "artifact_year": 2024,
+        "sheet_name": sheet,
+        "sheets": [sheet],
+    }
+
+
 def build_hud_picture_subsidized_households_package(
     root: Path = REPO_ROOT,
 ) -> dict[str, Any]:
@@ -1070,125 +1264,38 @@ def build_hud_picture_subsidized_households_package(
         data_only=True,
     )
     worksheet = workbook[HUD_PSH_SHEET]
-    header: dict[str, str] = {}
-    for cell in worksheet[1]:
-        if not isinstance(cell.value, str):
-            continue
-        if cell.value in header:
-            raise ValueError(f"Picture header repeats the {cell.value!r} column")
-        header[cell.value] = cell.column_letter
-    for required in (
-        "gsl",
-        "sumlevel",
-        "program_label",
-        "program",
-        "Quarter",
-        *(m.variable for rs in HUD_RECORD_SETS for m in rs.measures),
-    ):
-        if required not in header:
-            raise ValueError(f"Picture header has no {required!r} column")
-    gsl, sumlevel = header["gsl"], header["sumlevel"]
-    program_label, program = header["program_label"], header["program"]
-    quarter = header["Quarter"]
+    header = _hud_header(
+        worksheet, ("gsl", "sumlevel", "program_label", "program", "Quarter")
+    )
 
     record_sets = []
     seen_programs: set[int] = set()
     for row_number in range(2, worksheet.max_row + 1):
-        code = worksheet[f"{program}{row_number}"].value
+        code = _hud_program_code(worksheet, header, row_number)
         if code is None:
-            if any(cell.value is not None for cell in worksheet[row_number]):
-                raise ValueError(f"Picture row {row_number} has no program code")
             continue
-        if worksheet[f"{quarter}{row_number}"].value != HUD_PSH_EXTRACT_DATE:
-            raise ValueError(
-                f"Picture row {row_number} is not the December 2024 extract"
-            )
-        if worksheet[f"{gsl}{row_number}"].value != "U.S. Total":
+        if worksheet[f"{header['gsl']}{row_number}"].value != "U.S. Total":
             raise ValueError(f"Picture row {row_number} is not a U.S. total row")
-        if worksheet[f"{sumlevel}{row_number}"].value != 1:
+        if worksheet[f"{header['sumlevel']}{row_number}"].value != 1:
             raise ValueError(f"Picture row {row_number} is not summary level 1")
-        if code not in HUD_PROGRAM_VALUE_IDS or code in seen_programs:
+        if code in seen_programs:
             raise ValueError(f"Unexpected Picture program code {code!r}")
         seen_programs.add(code)
-        label = worksheet[f"{program_label}{row_number}"].value
+        label = worksheet[f"{header['program_label']}{row_number}"].value
         value_id = HUD_PROGRAM_VALUE_IDS[code]
         row = {
             "value_id": value_id,
             "label": label,
             "ordinal": 0,
             "row_number": row_number,
-            "expected_row_header_column": program_label,
+            "expected_row_header_column": header["program_label"],
             "expected_row_header": label,
-            "guard_cells": [
-                {
-                    "column": gsl,
-                    "row": row_number,
-                    "expected_value": "U.S. Total",
-                    "label": "geographic summary level",
-                },
-                {
-                    "column": sumlevel,
-                    "row": row_number,
-                    "expected_value": 1,
-                    "label": "summary level code",
-                },
-                {
-                    "column": program,
-                    "row": row_number,
-                    "expected_value": code,
-                    "label": "program code",
-                },
-                {
-                    "column": quarter,
-                    "row": row_number,
-                    "expected_value": HUD_PSH_EXTRACT_DATE.isoformat(),
-                    "label": "extract date",
-                },
-            ],
-            "filters": {HUD_PROGRAM_DIMENSION: value_id},
-            "constraints": [
-                {
-                    "variable": HUD_PROGRAM_DIMENSION,
-                    "operator": "==",
-                    "value": value_id,
-                    "label": "HUD program",
-                }
-            ],
+            "guard_cells": _hud_row_guards(header, row_number, "U.S. Total", 1, code),
+            **_hud_program_filter(value_id),
             "table_record_kind": "total" if code == 1 else "detail",
         }
         for record_set in HUD_RECORD_SETS:
-            measures = []
-            for measure in record_set.measures:
-                column = header[measure.variable]
-                value = worksheet[f"{column}{row_number}"].value
-                if not _is_number(value):
-                    raise ValueError(
-                        f"Picture {column}{row_number} holds {value!r}, not a number"
-                    )
-                if value in HUD_MISSING_VALUE_CODES:
-                    continue
-                if value < 0:
-                    raise ValueError(
-                        f"Picture {column}{row_number} holds an unlisted negative code"
-                    )
-                measures.append(
-                    {
-                        "measure_id": measure.measure_id,
-                        "label": measure.label,
-                        "ordinal": len(measures),
-                        "column": column,
-                        "source_column_id": measure.variable,
-                        "expected_column_header_row": 1,
-                        "expected_column_header": measure.variable,
-                        "concept": measure.concept,
-                        "source_concept": measure.concept,
-                        "concept_relation": "source_label",
-                        "concept_authority": "ledger-us",
-                        "unit": measure.unit,
-                        "aggregation": measure.aggregation,
-                        "expected_cell_type": "number",
-                    }
-                )
+            measures = _hud_present_measures(worksheet, header, row_number, record_set)
             if not measures:
                 continue
             record_set_id = f"hud.psh2024.us.{value_id}.{record_set.token}"
@@ -1199,25 +1306,14 @@ def build_hud_picture_subsidized_households_package(
                     "record_set_spec_id": f"hud.psh.us_{record_set.token}.v1",
                     "source_record_id_prefix": record_set_id,
                     "sheet_name": HUD_PSH_SHEET,
-                    "period_type": "month",
-                    "period": "2024-12",
-                    "period_coverage": {
-                        "start_date": "2024-12-01",
-                        "end_date": "2024-12-31",
-                        "basis": "calendar",
-                        "source_period_label": (
-                            "Picture of Subsidized Households: 2024 "
-                            "(extract of 31 December 2024)"
-                        ),
-                        "notes": record_set.notes,
-                    },
+                    **_hud_period_fields(HUD_US_SCOPE_NOTE, record_set),
                     **US_GEOGRAPHY,
                     "entity": record_set.entity,
                     "entity_role": record_set.entity_role,
                     "domain": "housing_assistance",
                     "groupby_dimension": HUD_PROGRAM_DIMENSION,
                     "rows": [row],
-                    "measures": measures,
+                    "measures": _hud_measure_payloads(header, measures),
                 }
             )
     if seen_programs != HUD_PSH_2024_PROGRAM_CODES:
@@ -1235,25 +1331,223 @@ def build_hud_picture_subsidized_households_package(
         "fixture": False,
         "generated_by": GENERATED_BY,
         "dimension_labels": {HUD_PROGRAM_DIMENSION: "HUD program"},
-        "artifact": {
-            "source_name": "hud",
-            "source_table": "Picture of Subsidized Households: 2024, U.S. total",
-            "resource_package": "db",
-            "resource_directory": HUD_PSH_RESOURCE_DIRECTORY,
-            "manifest": "manifest.yaml",
-            "vintage": "2024_census_2020_geographies",
-            "extracted_at": _extracted_date(entry),
-            "extraction_method": (
+        "artifact": _hud_artifact(
+            entry,
+            HUD_PSH_RESOURCE_DIRECTORY,
+            "Picture of Subsidized Households: 2024, U.S. total",
+            HUD_PSH_SHEET,
+            (
                 f"xlsx_used_range parse of sheet {HUD_PSH_SHEET} of HUD's Picture "
                 "of Subsidized Households 2024 U.S. file (US_2024_2020census.xlsx); "
                 "columns are found by their variable names in row 1, and cells "
                 "holding HUD's missing-value codes give no fact"
             ),
-            "parser": "xlsx_used_range",
-            "artifact_year": artifact_year,
-            "sheet_name": HUD_PSH_SHEET,
-            "sheets": [HUD_PSH_SHEET],
-        },
+        ),
+        "record_sets": record_sets,
+    }
+
+
+def _hud_state_geographies(root: Path) -> dict[str, tuple[str, dict[str, str]]]:
+    """FIPS code -> (row value id, geography) for every jurisdiction in the file.
+
+    The states and D.C. take their ids and names from the SSA 7.B7 package, so
+    the bundle names each one geography as every other US package does.
+    """
+    geographies: dict[str, tuple[str, dict[str, str]]] = {}
+    for area in _ssa_area_template(root):
+        if area["geography_level"] != "state":
+            continue
+        fips = area["geography_id"].removeprefix("0400000US")
+        geographies[fips] = (
+            area["value_id"],
+            {
+                "geography_id": area["geography_id"],
+                "geography_level": "state",
+                "geography_name": area["geography_name"],
+                "geography_vintage": area["geography_vintage"],
+            },
+        )
+    if len(geographies) != 51:
+        raise ValueError("The SSA 7.B7 template no longer lists 50 states and DC")
+    for fips, (value_id, name) in HUD_OUTLYING_AREAS.items():
+        geographies[fips] = (
+            value_id,
+            {
+                "geography_id": f"0400000US{fips}",
+                "geography_level": "state",
+                "geography_name": name,
+                "geography_vintage": "current",
+            },
+        )
+    geographies[HUD_STATE_NOT_REPORTED_CODE] = (
+        "state_not_reported",
+        HUD_STATE_NOT_REPORTED_GEOGRAPHY,
+    )
+    return geographies
+
+
+def build_hud_picture_subsidized_households_state_package(
+    root: Path = REPO_ROOT,
+) -> dict[str, Any]:
+    """Build the 2024 Picture of Subsidized Households state package.
+
+    Each record set holds one program's rows for one group of variables. A
+    row whose cell holds a missing-value code for some of the group's
+    variables goes to a sibling record set without them, named for the
+    variables HUD left out, since a record set reads every measure in every
+    row.
+    """
+    artifact_year = 2024
+    entry = _manifest_file(root, HUD_PSH_STATE_RESOURCE_DIRECTORY, artifact_year)
+    workbook = load_workbook(
+        root / "db" / HUD_PSH_STATE_RESOURCE_DIRECTORY / entry["filename"],
+        read_only=False,
+        data_only=True,
+    )
+    worksheet = workbook[HUD_PSH_STATE_SHEET]
+    header = _hud_header(
+        worksheet,
+        (
+            "gsl",
+            "sumlevel",
+            "program_label",
+            "program",
+            "Quarter",
+            "name",
+            "code",
+            "State",
+        ),
+    )
+    geographies = _hud_state_geographies(root)
+
+    groups: dict[tuple[int, str, tuple[str, ...]], list[dict[str, Any]]] = {}
+    present_measures: dict[tuple[int, str, tuple[str, ...]], list[HudMeasure]] = {}
+    seen: set[tuple[str, int]] = set()
+    for row_number in range(2, worksheet.max_row + 1):
+        code = _hud_program_code(worksheet, header, row_number)
+        if code is None:
+            continue
+        if worksheet[f"{header['gsl']}{row_number}"].value != "state":
+            raise ValueError(f"Picture row {row_number} is not a state row")
+        if worksheet[f"{header['sumlevel']}{row_number}"].value != 3:
+            raise ValueError(f"Picture row {row_number} is not summary level 3")
+        fips = worksheet[f"{header['code']}{row_number}"].value
+        if fips not in geographies:
+            raise ValueError(f"Unexpected Picture state code {fips!r}")
+        if (fips, code) in seen:
+            raise ValueError(f"Picture repeats program {code} for state {fips}")
+        seen.add((fips, code))
+        name = worksheet[f"{header['name']}{row_number}"].value
+        value_id, geography = geographies[fips]
+        # HUD names a jurisdiction by its postal code and name ("CA
+        # California", "VI U.S. Virgin Islands", "XX Missing").
+        if fips == HUD_STATE_NOT_REPORTED_CODE:
+            expected_name = HUD_STATE_NOT_REPORTED_NAME
+        else:
+            postal = worksheet[f"{header['State']}{row_number}"].value
+            hud_name = name[3:] if isinstance(name, str) else ""
+            expected_name = (
+                f"{postal} {hud_name}"
+                if hud_name.removeprefix("U.S. ") == geography["geography_name"]
+                else None
+            )
+        if name != expected_name:
+            raise ValueError(f"Picture row {row_number} names {name!r} for {fips}")
+        row = {
+            "value_id": value_id,
+            "label": name,
+            "row_number": row_number,
+            **geography,
+            "expected_row_header_column": header["name"],
+            "expected_row_header": name,
+            "guard_cells": [
+                *_hud_row_guards(header, row_number, "state", 3, code),
+                {
+                    "column": header["code"],
+                    "row": row_number,
+                    "expected_value": fips,
+                    "label": "state code",
+                },
+            ],
+            **_hud_program_filter(HUD_PROGRAM_VALUE_IDS[code]),
+            "table_record_kind": "detail",
+        }
+        for record_set in HUD_RECORD_SETS:
+            measures = _hud_present_measures(worksheet, header, row_number, record_set)
+            if not measures:
+                continue
+            omitted = tuple(
+                measure.variable
+                for measure in record_set.measures
+                if measure not in measures
+            )
+            key = (code, record_set.token, omitted)
+            groups.setdefault(key, []).append(dict(row))
+            present_measures[key] = measures
+
+    jurisdictions = {fips for fips, _ in seen}
+    if jurisdictions != set(geographies):
+        missing = sorted(set(geographies) - jurisdictions)
+        raise ValueError(f"Picture state file lacks the rows for {missing}")
+    if {fips for fips, code in seen if code == 1} != jurisdictions:
+        raise ValueError("Picture state file lacks an all-program row")
+    if {code for _, code in seen} != HUD_PSH_2024_PROGRAM_CODES:
+        raise ValueError("Picture state file lacks a program")
+
+    record_sets = []
+    tokens = [record_set.token for record_set in HUD_RECORD_SETS]
+    for key in sorted(groups, key=lambda k: (k[0], tokens.index(k[1]), k[2])):
+        code, token, omitted = key
+        record_set = HUD_RECORD_SETS[tokens.index(token)]
+        suffix = f".without_{'_'.join(omitted)}" if omitted else ""
+        record_set_id = (
+            f"hud.psh2024.state.{HUD_PROGRAM_VALUE_IDS[code]}.{token}{suffix}"
+        )
+        rows = [{**row, "ordinal": ordinal} for ordinal, row in enumerate(groups[key])]
+        record_sets.append(
+            {
+                "record_set_id": record_set_id,
+                "provenance_class": "administrative",
+                "record_set_spec_id": (
+                    f"hud.psh.state_{token}{suffix.replace('.', '_')}.v1"
+                ),
+                "source_record_id_prefix": record_set_id,
+                "sheet_name": HUD_PSH_STATE_SHEET,
+                **_hud_period_fields(HUD_STATE_SCOPE_NOTE, record_set),
+                **US_GEOGRAPHY,
+                "entity": record_set.entity,
+                "entity_role": record_set.entity_role,
+                "domain": "housing_assistance",
+                "groupby_dimension": "geography",
+                "rows": rows,
+                "measures": _hud_measure_payloads(header, present_measures[key]),
+            }
+        )
+
+    return {
+        "schema_version": schema_id("source_package"),
+        "package_id": HUD_PSH_STATE_PACKAGE_ID,
+        "label": (
+            "HUD Picture of Subsidized Households 2024, states and outlying areas "
+            "by program: units, occupancy, households, people and average "
+            "spending, rent and income"
+        ),
+        "fixture": False,
+        "generated_by": GENERATED_BY,
+        "dimension_labels": {HUD_PROGRAM_DIMENSION: "HUD program"},
+        "artifact": _hud_artifact(
+            entry,
+            HUD_PSH_STATE_RESOURCE_DIRECTORY,
+            "Picture of Subsidized Households: 2024, states",
+            HUD_PSH_STATE_SHEET,
+            (
+                f"xlsx_used_range parse of sheet {HUD_PSH_STATE_SHEET} of HUD's "
+                "Picture of Subsidized Households 2024 state file "
+                "(STATE_2024_2020census.xlsx); columns are found by their "
+                "variable names in row 1, and cells holding HUD's missing-value "
+                "codes give no fact"
+            ),
+        ),
         "record_sets": record_sets,
     }
 
@@ -1261,6 +1555,8 @@ def build_hud_picture_subsidized_households_package(
 __all__ = [
     "HUD_PSH_PACKAGE_ID",
     "HUD_PSH_PACKAGE_PATH",
+    "HUD_PSH_STATE_PACKAGE_ID",
+    "HUD_PSH_STATE_PACKAGE_PATH",
     "SCHOOL_FOOD_PACKAGE_ID",
     "SCHOOL_FOOD_PACKAGE_PATH",
     "SSA_5J1_PACKAGE_ID",
@@ -1268,6 +1564,7 @@ __all__ = [
     "WIC_PACKAGE_ID",
     "WIC_PACKAGE_PATH",
     "build_hud_picture_subsidized_households_package",
+    "build_hud_picture_subsidized_households_state_package",
     "build_ssa_oasdi_table_5j1_package",
     "build_usda_fns_school_food_package",
     "build_usda_fns_wic_package",
