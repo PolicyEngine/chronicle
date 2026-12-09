@@ -17,7 +17,6 @@ from chronicle.sources.us_poverty_gap_packages import (
     FNS_SCOPE_DIMENSION,
     GENERATED_BY,
     HUD_OUTLYING_AREAS,
-    US_GEOGRAPHY,
     US_POSTAL_CODES,
     _extracted_date,
     _fiscal_coverage,
@@ -51,6 +50,10 @@ COVID_FOOTNOTE = (
     "served through the SSO."
 )
 COVID_NOTE = "FNS includes meals served through the Seamless Summer Option."
+SFSP_NOTE = (
+    "In SY 2020-2021, many schools served meals through the Summer Food Service "
+    "Program (SFSP) due to COVID-19 waivers."
+)
 MONTHLY_FOOTNOTES = (
     (
         "annual participation and reimbursement rates",
@@ -81,7 +84,25 @@ NSLP_SNACK_FOOTNOTE = (
     "Cash payments include the costs of snacks served under the National School "
     "Lunch Program as well as lunches."
 )
-STATE_SCOPE_NOTE = "The published TOTAL covers states, DC, territories and Department of Defense activity."
+FNS_ALL_AREAS_GEOGRAPHY = {
+    "geography_id": "usda_fns:all_areas",
+    "geography_level": "statistical_scope",
+    "geography_name": "All areas: states, DC, territories and Department of Defense",
+    "geography_vintage": "current",
+}
+FNS_ALL_AREAS_VALUE_ID = "fns_all_areas"
+NATIONAL_SCOPE_NOTE = (
+    "FNS national figures are inferred to cover the same scope as the state cash "
+    "table's TOTAL (states, DC, territories and Department of Defense), based on "
+    "agreement of the published annual cash payments. They are not a "
+    "50-states-plus-DC total."
+)
+STATE_SCOPE_NOTE = (
+    "The published TOTAL covers states, DC, territories and Department of Defense "
+    "activity, not just the 50 states and DC. Inferred from the published cells: "
+    "TOTAL adds the Dept. of Defense row to the states, DC and territories; "
+    "DOD Marines and DOD Navy are not separate addends."
+)
 STATE_OMITTED_ROWS = {
     "American Samoa",
     "Commonwealth of Northern Mariana Islands",
@@ -289,6 +310,9 @@ def _record_set(
     coverage: dict[str, str],
     geography: dict[str, str],
     dimension: str,
+    *,
+    entity: str = "government",
+    entity_role: str = "school_food_programs",
 ) -> dict[str, Any]:
     return {
         "record_set_id": record_set_id,
@@ -300,8 +324,8 @@ def _record_set(
         "period": period,
         "period_coverage": coverage,
         **geography,
-        "entity": "government",
-        "entity_role": "school_food_programs",
+        "entity": entity,
+        "entity_role": entity_role,
         "domain": "child_nutrition_school_food_programs",
         "groupby_dimension": dimension,
     }
@@ -384,7 +408,7 @@ def build_fns_national_monthly_package(
         row_number = row["row"]
         period_label = row["expected_value"]
         guards = [*table_guards, section]
-        notes = REIMBURSEMENT_NOTE
+        notes = f"{REIMBURSEMENT_NOTE} {NATIONAL_SCOPE_NOTE}"
         if heading is None:
             notes += " Annual participation is the nine-month average of October through May and September."
             if fiscal_year == 2022:
@@ -411,39 +435,54 @@ def build_fns_national_monthly_package(
             }
             token = f"month{period.replace('-', '')}"
             frequency = "monthly"
-        measures = []
+        program_measures = []
+        participation_measures = []
         for measure, header in columns:
             address = f"{header['column']}{row_number}"
             if sheet[address].value == "--":
                 guards.append(_guard(sheet, address, "--", "unreported measure"))
                 continue
             _require_number(sheet, address, measure.unit)
+            is_participation = measure.measure_id == "total_participation"
+            measures = participation_measures if is_participation else program_measures
             measures.append(
                 _measure(
                     program,
                     measure,
                     header,
                     len(measures),
-                    average=heading is None
-                    and measure.measure_id == "total_participation",
+                    average=heading is None and is_participation,
                 )
             )
-        if measures:
+        for measures, entity, role, suffix, spec_suffix in (
+            (program_measures, "government", "school_food_programs", "", ""),
+            (
+                participation_measures,
+                "person",
+                f"{program.code}_participant",
+                ".participation",
+                "_participation",
+            ),
+        ):
+            if not measures:
+                continue
             record_sets.append(
                 {
                     **_record_set(
-                        f"usda_fns.{program.code}.national.{token}",
-                        f"usda_fns.{program.code}.national_{frequency}.v1",
+                        f"usda_fns.{program.code}.national.{token}{suffix}",
+                        f"usda_fns.{program.code}.national_{frequency}{spec_suffix}.v1",
                         sheet,
                         period,
                         coverage,
-                        US_GEOGRAPHY,
+                        FNS_ALL_AREAS_GEOGRAPHY,
                         FNS_SCOPE_DIMENSION,
+                        entity=entity,
+                        entity_role=role,
                     ),
                     "rows": [
                         {
-                            "value_id": "united_states",
-                            "label": "United States",
+                            "value_id": FNS_ALL_AREAS_VALUE_ID,
+                            "label": FNS_ALL_AREAS_GEOGRAPHY["geography_name"],
                             "ordinal": 0,
                             "row_number": row_number,
                             "expected_row_header_column": "A",
@@ -463,12 +502,8 @@ def build_fns_national_monthly_package(
 def _state_geographies(root: Path) -> dict[str, tuple[str, dict[str, str]]]:
     hud = _hud_state_geographies(root)
     geographies = {}
-    for fips, postal in US_POSTAL_CODES.items():
-        value_id, geography, hud_postal, _ = hud[fips]
-        # FNS supplies names alone. Validate the crosswalk identity before
-        # matching and guarding the literal publisher name in column A.
-        if postal != hud_postal or geography["geography_id"] != f"0400000US{fips}":
-            raise ValueError(f"Inconsistent state crosswalk for FIPS {fips}")
+    for fips in US_POSTAL_CODES:
+        value_id, geography, _, _ = hud[fips]
         name = geography["geography_name"]
         if fips == "69":
             name = "Commonwealth of Northern Mariana Islands"
@@ -477,11 +512,6 @@ def _state_geographies(root: Path) -> dict[str, tuple[str, dict[str, str]]]:
         ("Dept. of Defense", "dod", "Department of Defense"),
         ("DOD Marines", "dod_marines", "DOD Marines"),
         ("DOD Navy", "dod_navy", "DOD Navy"),
-        (
-            "  TOTAL",
-            "all_areas",
-            "All areas: states, DC, territories and Department of Defense",
-        ),
     )
     for row_label, token, name in scopes:
         geographies[row_label] = (
@@ -493,6 +523,7 @@ def _state_geographies(root: Path) -> dict[str, tuple[str, dict[str, str]]]:
                 "geography_vintage": "current",
             },
         )
+    geographies["  TOTAL"] = (FNS_ALL_AREAS_VALUE_ID, FNS_ALL_AREAS_GEOGRAPHY)
     return geographies
 
 
@@ -570,6 +601,8 @@ def build_fns_state_cash_payments_package(
             notes += f" {NSLP_SNACK_FOOTNOTE}"
         if year in (2021, 2022):
             notes += f" {COVID_NOTE}"
+        if year == 2021:
+            notes += f" {SFSP_NOTE}"
         if year == 2025:
             notes += " FY 2025 data are preliminary."
         coverage = _fiscal_coverage(year, notes=notes)

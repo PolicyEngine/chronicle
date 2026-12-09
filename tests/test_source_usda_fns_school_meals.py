@@ -63,7 +63,66 @@ TERRITORY_IDS = {
     "Puerto Rico": "0400000US72",
     "Virgin Islands": "0400000US78",
 }
-STATE_TEMPLATE = REPO / "packages/ssa/ssi_table_7b7_2024/source_package.yaml"
+ALL_AREAS_GEOGRAPHY = (
+    "statistical_scope",
+    "usda_fns:all_areas",
+    "All areas: states, DC, territories and Department of Defense",
+)
+# Independent name-to-FIPS expectations, rather than the SSA template used by
+# the builder's state crosswalk.
+STATE_FIPS = {
+    "Alabama": "01",
+    "Alaska": "02",
+    "Arizona": "04",
+    "Arkansas": "05",
+    "California": "06",
+    "Colorado": "08",
+    "Connecticut": "09",
+    "Delaware": "10",
+    "District of Columbia": "11",
+    "Florida": "12",
+    "Georgia": "13",
+    "Hawaii": "15",
+    "Idaho": "16",
+    "Illinois": "17",
+    "Indiana": "18",
+    "Iowa": "19",
+    "Kansas": "20",
+    "Kentucky": "21",
+    "Louisiana": "22",
+    "Maine": "23",
+    "Maryland": "24",
+    "Massachusetts": "25",
+    "Michigan": "26",
+    "Minnesota": "27",
+    "Mississippi": "28",
+    "Missouri": "29",
+    "Montana": "30",
+    "Nebraska": "31",
+    "Nevada": "32",
+    "New Hampshire": "33",
+    "New Jersey": "34",
+    "New Mexico": "35",
+    "New York": "36",
+    "North Carolina": "37",
+    "North Dakota": "38",
+    "Ohio": "39",
+    "Oklahoma": "40",
+    "Oregon": "41",
+    "Pennsylvania": "42",
+    "Rhode Island": "44",
+    "South Carolina": "45",
+    "South Dakota": "46",
+    "Tennessee": "47",
+    "Texas": "48",
+    "Utah": "49",
+    "Vermont": "50",
+    "Virginia": "51",
+    "Washington": "53",
+    "West Virginia": "54",
+    "Wisconsin": "55",
+    "Wyoming": "56",
+}
 
 
 def _is_number(value):
@@ -165,19 +224,36 @@ def test_national_facts_match_every_labelled_numeric_cell(program):
             else:
                 assert cell.value in {None, "--"}
     for fact in facts:
-        assert (fact.geography.level, fact.geography.id, fact.geography.name) == (
-            "country",
-            "0100000US",
-            "United States",
-        )
+        assert (
+            fact.geography.level,
+            fact.geography.id,
+            fact.geography.name,
+        ) == ALL_AREAS_GEOGRAPHY
         key = (fact.period.type, fact.period.value, fact.layout.measure_id)
         cell, unit = expected.pop(key)
         _assert_cell_value(fact, cell, unit, by_cell_key)
         _assert_period(fact)
         assert fact.period_coverage.source_period_label == sheet[f"A{cell.row}"].value
-        annual_participation = (
-            key[0] == "fiscal_year" and key[2] == "total_participation"
-        )
+        annual = key[0] == "fiscal_year"
+        frequency = "annual" if annual else "monthly"
+        token = f"fy{key[1]}" if annual else f"month{key[1].replace('-', '')}"
+        record_id = f"usda_fns.{program}.national.{token}"
+        spec_id = f"usda_fns.{program}.national_{frequency}"
+        if key[2] == "total_participation":
+            assert (fact.entity.name, fact.entity.role) == (
+                "person",
+                f"{program}_participant",
+            )
+            assert fact.layout.record_set_id == f"{record_id}.participation"
+            assert fact.layout.record_set_spec_id == f"{spec_id}_participation.v1"
+        else:
+            assert (fact.entity.name, fact.entity.role) == (
+                "government",
+                "school_food_programs",
+            )
+            assert fact.layout.record_set_id == record_id
+            assert fact.layout.record_set_spec_id == f"{spec_id}.v1"
+        annual_participation = annual and key[2] == "total_participation"
         aggregation = "share" if unit == "percent" else "sum"
         assert fact.aggregation.method == (
             "mean" if annual_participation else aggregation
@@ -189,23 +265,15 @@ def test_national_facts_match_every_labelled_numeric_cell(program):
         assert any(_is_number(sheet[f"J{row}"].value) for row in rows.values())
 
 
-@cache
-def _fips_by_state_name():
-    reference = yaml.safe_load(STATE_TEMPLATE.read_text("utf-8"))
-    return {
-        row["geography_name"]: row["geography_id"]
-        for row in reference["record_sets"][0]["rows"]
-        if row.get("geography_level") == "state"
-    }
-
-
 @pytest.mark.parametrize("program", ("nslp", "sbp"))
 def test_state_facts_match_every_published_cash_cell(program):
     slug = f"{program}_state_cash_payments"
     _, cells, facts = _build(slug)
     by_cell_key = {build_source_cell_key(cell): cell for cell in cells}
     sheet = _sheet(slug)
-    jurisdiction_ids = _fips_by_state_name() | TERRITORY_IDS
+    jurisdiction_ids = {
+        name: f"0400000US{fips}" for name, fips in STATE_FIPS.items()
+    } | TERRITORY_IDS
     areas = jurisdiction_ids | SCOPE_IDS
     expected = {}
     omissions = set()
@@ -223,7 +291,7 @@ def test_state_facts_match_every_published_cash_cell(program):
             else:
                 assert cell.value == "--"
                 omissions.add(cell.coordinate)
-    assert len(_fips_by_state_name()) == 51
+    assert len(STATE_FIPS) == 51
     assert area_labels == set(areas)
     missing = {f"{column}{row}" for column in "BCDEF" for row in (7, 60, 64)}
     if program == "sbp":
@@ -233,12 +301,22 @@ def test_state_facts_match_every_published_cash_cell(program):
     for fact in facts:
         assert fact.period.type == "fiscal_year"
         assert fact.layout.measure_id == f"{program}_cash_payments"
+        assert (fact.entity.name, fact.entity.role) == (
+            "government",
+            "school_food_programs",
+        )
         cell, label = expected.pop((fact.period.value, fact.geography.id))
         if label in jurisdiction_ids:
             assert fact.geography.level == "state"
             assert fact.geography.name == label
         else:
             assert fact.geography.level == "statistical_scope"
+            if label == "  TOTAL":
+                assert (
+                    fact.geography.level,
+                    fact.geography.id,
+                    fact.geography.name,
+                ) == ALL_AREAS_GEOGRAPHY
         _assert_cell_value(fact, cell, "usd", by_cell_key)
         _assert_period(fact)
         assert fact.period_coverage.source_period_label == (
@@ -255,6 +333,10 @@ def test_fact_coverage_preserves_publisher_qualifications(slug):
         assert "per-meal" in notes
         assert "all data are subject to revision" in notes
         if slug.endswith("_national_monthly"):
+            assert "inferred to cover the same scope" in notes
+            assert "states, dc, territories and department of defense" in notes
+            assert "state cash table's total" in notes
+            assert "not a 50-states-plus-dc total" in notes
             annual = period.type == "fiscal_year"
             assert ("nine-month average" in notes) is annual
             assert ("seamless summer option" in notes) == (period.value == 2022)
@@ -265,7 +347,18 @@ def test_fact_coverage_preserves_publisher_qualifications(slug):
             assert "schools overseas" in notes
             scope = "total covers states, dc, territories and department of defense"
             assert scope in notes
+            assert "inferred from the published cells" in notes
+            assert (
+                "adds the dept. of defense row to the states, dc and territories"
+                in notes
+            )
+            assert "dod marines and dod navy are not separate addends" in notes
             assert ("seamless summer option" in notes) == (period.value in (2021, 2022))
+            sfsp = (
+                "in sy 2020-2021, many schools served meals through the summer food "
+                "service program (sfsp) due to covid-19 waivers"
+            )
+            assert (sfsp in notes) == (period.value == 2021)
             assert ("fy 2025 data are preliminary" in notes) == (period.value == 2025)
             assert ("costs of snacks" in notes) == slug.startswith("nslp_")
 
@@ -278,8 +371,11 @@ def test_fiscal_2024_cash_payments_agree_across_all_three_packages(
     program, published_cents
 ):
     sources = {
-        f"{program}_national_monthly": "0100000US",
+        f"{program}_national_monthly": "usda_fns:all_areas",
         f"{program}_state_cash_payments": "usda_fns:all_areas",
+        # The existing usda-fns-school-food-program-costs package retains its
+        # country geography (0100000US) and is out of scope for the correction.
+        # This comparison checks publisher value agreement, not geography identity.
         "school_food_program_costs": "0100000US",
     }
     for slug, geography in sources.items():

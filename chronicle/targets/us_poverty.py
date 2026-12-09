@@ -280,7 +280,13 @@ US_POVERTY_NONFILER_TARGET_COVERAGE: tuple[TargetSourceCoverage, ...] = (
         label="School lunch and breakfast benefits",
         role="source_gap",
         source_scope="USDA FNS administrative totals",
-        package_aliases=("usda-fns-school-food-program-costs",),
+        package_aliases=(
+            "usda-fns-school-food-program-costs",
+            "usda-fns-nslp-national-monthly",
+            "usda-fns-sbp-national-monthly",
+            "usda-fns-nslp-state-cash-payments",
+            "usda-fns-sbp-state-cash-payments",
+        ),
         notes="Needed for SPM school meal resources.",
     ),
     TargetSourceCoverage(

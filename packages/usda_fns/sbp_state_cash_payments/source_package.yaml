@@ -42,11 +42,14 @@ record_sets:
     end_date: '2021-09-30'
     basis: fiscal
     source_period_label: FY 2021
-    notes: Cash payments are based on per-meal rates adjusted annually for changes in food prices. All
+    notes: 'Cash payments are based on per-meal rates adjusted annually for changes in food prices. All
       data are subject to revision. Administrative costs are excluded. Department of Defense activity
       represents children of armed forces personnel attending schools overseas. The published TOTAL covers
-      states, DC, territories and Department of Defense activity. FNS includes meals served through the
-      Seamless Summer Option.
+      states, DC, territories and Department of Defense activity, not just the 50 states and DC. Inferred
+      from the published cells: TOTAL adds the Dept. of Defense row to the states, DC and territories;
+      DOD Marines and DOD Navy are not separate addends. FNS includes meals served through the Seamless
+      Summer Option. In SY 2020-2021, many schools served meals through the Summer Food Service Program
+      (SFSP) due to COVID-19 waivers.'
   geography_id: usda_fns:all_areas
   geography_level: statistical_scope
   geography_name: 'All areas: states, DC, territories and Department of Defense'
@@ -779,11 +782,13 @@ record_sets:
     end_date: '2022-09-30'
     basis: fiscal
     source_period_label: FY 2022
-    notes: Cash payments are based on per-meal rates adjusted annually for changes in food prices. All
+    notes: 'Cash payments are based on per-meal rates adjusted annually for changes in food prices. All
       data are subject to revision. Administrative costs are excluded. Department of Defense activity
       represents children of armed forces personnel attending schools overseas. The published TOTAL covers
-      states, DC, territories and Department of Defense activity. FNS includes meals served through the
-      Seamless Summer Option.
+      states, DC, territories and Department of Defense activity, not just the 50 states and DC. Inferred
+      from the published cells: TOTAL adds the Dept. of Defense row to the states, DC and territories;
+      DOD Marines and DOD Navy are not separate addends. FNS includes meals served through the Seamless
+      Summer Option.'
   geography_id: usda_fns:all_areas
   geography_level: statistical_scope
   geography_name: 'All areas: states, DC, territories and Department of Defense'
@@ -1516,10 +1521,12 @@ record_sets:
     end_date: '2023-09-30'
     basis: fiscal
     source_period_label: FY 2023
-    notes: Cash payments are based on per-meal rates adjusted annually for changes in food prices. All
+    notes: 'Cash payments are based on per-meal rates adjusted annually for changes in food prices. All
       data are subject to revision. Administrative costs are excluded. Department of Defense activity
       represents children of armed forces personnel attending schools overseas. The published TOTAL covers
-      states, DC, territories and Department of Defense activity.
+      states, DC, territories and Department of Defense activity, not just the 50 states and DC. Inferred
+      from the published cells: TOTAL adds the Dept. of Defense row to the states, DC and territories;
+      DOD Marines and DOD Navy are not separate addends.'
   geography_id: usda_fns:all_areas
   geography_level: statistical_scope
   geography_name: 'All areas: states, DC, territories and Department of Defense'
@@ -2249,10 +2256,12 @@ record_sets:
     end_date: '2024-09-30'
     basis: fiscal
     source_period_label: FY 2024
-    notes: Cash payments are based on per-meal rates adjusted annually for changes in food prices. All
+    notes: 'Cash payments are based on per-meal rates adjusted annually for changes in food prices. All
       data are subject to revision. Administrative costs are excluded. Department of Defense activity
       represents children of armed forces personnel attending schools overseas. The published TOTAL covers
-      states, DC, territories and Department of Defense activity.
+      states, DC, territories and Department of Defense activity, not just the 50 states and DC. Inferred
+      from the published cells: TOTAL adds the Dept. of Defense row to the states, DC and territories;
+      DOD Marines and DOD Navy are not separate addends.'
   geography_id: usda_fns:all_areas
   geography_level: statistical_scope
   geography_name: 'All areas: states, DC, territories and Department of Defense'
@@ -2982,10 +2991,12 @@ record_sets:
     end_date: '2025-09-30'
     basis: fiscal
     source_period_label: FY 2025
-    notes: Cash payments are based on per-meal rates adjusted annually for changes in food prices. All
+    notes: 'Cash payments are based on per-meal rates adjusted annually for changes in food prices. All
       data are subject to revision. Administrative costs are excluded. Department of Defense activity
       represents children of armed forces personnel attending schools overseas. The published TOTAL covers
-      states, DC, territories and Department of Defense activity. FY 2025 data are preliminary.
+      states, DC, territories and Department of Defense activity, not just the 50 states and DC. Inferred
+      from the published cells: TOTAL adds the Dept. of Defense row to the states, DC and territories;
+      DOD Marines and DOD Navy are not separate addends. FY 2025 data are preliminary.'
   geography_id: usda_fns:all_areas
   geography_level: statistical_scope
   geography_name: 'All areas: states, DC, territories and Department of Defense'

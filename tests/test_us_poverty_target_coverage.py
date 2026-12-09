@@ -82,16 +82,23 @@ def test_new_us_source_packages_fill_their_gap_entries():
     """Each package sits on its family; the filled items left the missing list."""
     entries = {entry.family_id: entry for entry in coverage_entries()}
     expected = {
-        "usda_wic": "usda-fns-wic-program-participation-costs",
-        "usda_school_meals": "usda-fns-school-food-program-costs",
-        "hud_assisted_housing": "hud-picture-subsidized-households-2024-us",
-        "social_security_ssi": "ssa-oasdi-table-5j1-2024",
+        "usda_wic": ("usda-fns-wic-program-participation-costs",),
+        "usda_school_meals": (
+            "usda-fns-school-food-program-costs",
+            "usda-fns-nslp-national-monthly",
+            "usda-fns-sbp-national-monthly",
+            "usda-fns-nslp-state-cash-payments",
+            "usda-fns-sbp-state-cash-payments",
+        ),
+        "hud_assisted_housing": ("hud-picture-subsidized-households-2024-us",),
+        "social_security_ssi": ("ssa-oasdi-table-5j1-2024",),
     }
-    for family_id, alias in expected.items():
+    for family_id, aliases in expected.items():
         entry = entries[family_id]
-        assert alias in entry.package_aliases, family_id
-        package = REPO_ROOT / "packages" / SOURCE_PACKAGE_ALIASES[alias]
-        assert (package / "source_package.yaml").exists(), alias
+        for alias in aliases:
+            assert alias in entry.package_aliases, family_id
+            package = REPO_ROOT / "packages" / SOURCE_PACKAGE_ALIASES[alias]
+            assert (package / "source_package.yaml").exists(), alias
     filled = {
         "HUD Picture of Subsidized Households",
         "USDA FNS WIC program data",
