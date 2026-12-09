@@ -107,8 +107,9 @@ record_sets:
     end_date: '1977-09-30'
     basis: fiscal
     source_period_label: Fiscal Year 1977
-    notes: Federal fiscal year, October to September. Participation is the average of the twelve monthly
-      counts.
+    notes: Federal fiscal year, October to September. Total costs also include program evaluation, the
+      Farmers' Market Nutrition Program (from fiscal year 1989), special projects and infrastructure,
+      beyond food and NSA costs (footnote 1).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -269,8 +270,9 @@ record_sets:
     end_date: '1978-09-30'
     basis: fiscal
     source_period_label: Fiscal Year 1978
-    notes: Federal fiscal year, October to September. Participation is the average of the twelve monthly
-      counts.
+    notes: Federal fiscal year, October to September. Total costs also include program evaluation, the
+      Farmers' Market Nutrition Program (from fiscal year 1989), special projects and infrastructure,
+      beyond food and NSA costs (footnote 1).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -431,8 +433,9 @@ record_sets:
     end_date: '1979-09-30'
     basis: fiscal
     source_period_label: Fiscal Year 1979
-    notes: Federal fiscal year, October to September. Participation is the average of the twelve monthly
-      counts.
+    notes: Federal fiscal year, October to September. Total costs also include program evaluation, the
+      Farmers' Market Nutrition Program (from fiscal year 1989), special projects and infrastructure,
+      beyond food and NSA costs (footnote 1).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -593,8 +596,9 @@ record_sets:
     end_date: '1980-09-30'
     basis: fiscal
     source_period_label: Fiscal Year 1980
-    notes: Federal fiscal year, October to September. Participation is the average of the twelve monthly
-      counts.
+    notes: Federal fiscal year, October to September. Total costs also include program evaluation, the
+      Farmers' Market Nutrition Program (from fiscal year 1989), special projects and infrastructure,
+      beyond food and NSA costs (footnote 1).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -755,8 +759,9 @@ record_sets:
     end_date: '1981-09-30'
     basis: fiscal
     source_period_label: Fiscal Year 1981
-    notes: Federal fiscal year, October to September. Participation is the average of the twelve monthly
-      counts.
+    notes: Federal fiscal year, October to September. Total costs also include program evaluation, the
+      Farmers' Market Nutrition Program (from fiscal year 1989), special projects and infrastructure,
+      beyond food and NSA costs (footnote 1).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -917,8 +922,9 @@ record_sets:
     end_date: '1982-09-30'
     basis: fiscal
     source_period_label: Fiscal Year 1982
-    notes: Federal fiscal year, October to September. Participation is the average of the twelve monthly
-      counts.
+    notes: Federal fiscal year, October to September. Total costs also include program evaluation, the
+      Farmers' Market Nutrition Program (from fiscal year 1989), special projects and infrastructure,
+      beyond food and NSA costs (footnote 1).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -1079,8 +1085,9 @@ record_sets:
     end_date: '1983-09-30'
     basis: fiscal
     source_period_label: Fiscal Year 1983
-    notes: Federal fiscal year, October to September. Participation is the average of the twelve monthly
-      counts.
+    notes: Federal fiscal year, October to September. Total costs also include program evaluation, the
+      Farmers' Market Nutrition Program (from fiscal year 1989), special projects and infrastructure,
+      beyond food and NSA costs (footnote 1).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -1241,8 +1248,9 @@ record_sets:
     end_date: '1984-09-30'
     basis: fiscal
     source_period_label: Fiscal Year 1984
-    notes: Federal fiscal year, October to September. Participation is the average of the twelve monthly
-      counts.
+    notes: Federal fiscal year, October to September. Total costs also include program evaluation, the
+      Farmers' Market Nutrition Program (from fiscal year 1989), special projects and infrastructure,
+      beyond food and NSA costs (footnote 1).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -1403,8 +1411,9 @@ record_sets:
     end_date: '1985-09-30'
     basis: fiscal
     source_period_label: Fiscal Year 1985
-    notes: Federal fiscal year, October to September. Participation is the average of the twelve monthly
-      counts.
+    notes: Federal fiscal year, October to September. Total costs also include program evaluation, the
+      Farmers' Market Nutrition Program (from fiscal year 1989), special projects and infrastructure,
+      beyond food and NSA costs (footnote 1).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -1565,8 +1574,9 @@ record_sets:
     end_date: '1986-09-30'
     basis: fiscal
     source_period_label: Fiscal Year 1986
-    notes: Federal fiscal year, October to September. Participation is the average of the twelve monthly
-      counts.
+    notes: Federal fiscal year, October to September. Total costs also include program evaluation, the
+      Farmers' Market Nutrition Program (from fiscal year 1989), special projects and infrastructure,
+      beyond food and NSA costs (footnote 1).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -1727,8 +1737,9 @@ record_sets:
     end_date: '1987-09-30'
     basis: fiscal
     source_period_label: Fiscal Year 1987
-    notes: Federal fiscal year, October to September. Participation is the average of the twelve monthly
-      counts.
+    notes: Federal fiscal year, October to September. Total costs also include program evaluation, the
+      Farmers' Market Nutrition Program (from fiscal year 1989), special projects and infrastructure,
+      beyond food and NSA costs (footnote 1).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -1889,8 +1900,9 @@ record_sets:
     end_date: '1988-09-30'
     basis: fiscal
     source_period_label: Fiscal Year 1988
-    notes: Federal fiscal year, October to September. Participation is the average of the twelve monthly
-      counts.
+    notes: Federal fiscal year, October to September. Total costs also include program evaluation, the
+      Farmers' Market Nutrition Program (from fiscal year 1989), special projects and infrastructure,
+      beyond food and NSA costs (footnote 1).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -2051,8 +2063,9 @@ record_sets:
     end_date: '1989-09-30'
     basis: fiscal
     source_period_label: Fiscal Year 1989
-    notes: Federal fiscal year, October to September. Participation is the average of the twelve monthly
-      counts.
+    notes: Federal fiscal year, October to September. Total costs also include program evaluation, the
+      Farmers' Market Nutrition Program (from fiscal year 1989), special projects and infrastructure,
+      beyond food and NSA costs (footnote 1).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -2213,8 +2226,9 @@ record_sets:
     end_date: '1990-09-30'
     basis: fiscal
     source_period_label: Fiscal Year 1990
-    notes: Federal fiscal year, October to September. Participation is the average of the twelve monthly
-      counts.
+    notes: Federal fiscal year, October to September. Total costs also include program evaluation, the
+      Farmers' Market Nutrition Program (from fiscal year 1989), special projects and infrastructure,
+      beyond food and NSA costs (footnote 1).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -2375,8 +2389,9 @@ record_sets:
     end_date: '1991-09-30'
     basis: fiscal
     source_period_label: Fiscal Year 1991
-    notes: Federal fiscal year, October to September. Participation is the average of the twelve monthly
-      counts.
+    notes: Federal fiscal year, October to September. Total costs also include program evaluation, the
+      Farmers' Market Nutrition Program (from fiscal year 1989), special projects and infrastructure,
+      beyond food and NSA costs (footnote 1).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -2537,8 +2552,9 @@ record_sets:
     end_date: '1992-09-30'
     basis: fiscal
     source_period_label: Fiscal Year 1992
-    notes: Federal fiscal year, October to September. Participation is the average of the twelve monthly
-      counts.
+    notes: Federal fiscal year, October to September. Total costs also include program evaluation, the
+      Farmers' Market Nutrition Program (from fiscal year 1989), special projects and infrastructure,
+      beyond food and NSA costs (footnote 1).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -2699,8 +2715,9 @@ record_sets:
     end_date: '1993-09-30'
     basis: fiscal
     source_period_label: Fiscal Year 1993
-    notes: Federal fiscal year, October to September. Participation is the average of the twelve monthly
-      counts.
+    notes: Federal fiscal year, October to September. Total costs also include program evaluation, the
+      Farmers' Market Nutrition Program (from fiscal year 1989), special projects and infrastructure,
+      beyond food and NSA costs (footnote 1).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -2861,8 +2878,9 @@ record_sets:
     end_date: '1994-09-30'
     basis: fiscal
     source_period_label: Fiscal Year 1994
-    notes: Federal fiscal year, October to September. Participation is the average of the twelve monthly
-      counts.
+    notes: Federal fiscal year, October to September. Total costs also include program evaluation, the
+      Farmers' Market Nutrition Program (from fiscal year 1989), special projects and infrastructure,
+      beyond food and NSA costs (footnote 1).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -3023,8 +3041,9 @@ record_sets:
     end_date: '1995-09-30'
     basis: fiscal
     source_period_label: Fiscal Year 1995
-    notes: Federal fiscal year, October to September. Participation is the average of the twelve monthly
-      counts.
+    notes: Federal fiscal year, October to September. Total costs also include program evaluation, the
+      Farmers' Market Nutrition Program (from fiscal year 1989), special projects and infrastructure,
+      beyond food and NSA costs (footnote 1).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -3185,8 +3204,9 @@ record_sets:
     end_date: '1996-09-30'
     basis: fiscal
     source_period_label: Fiscal Year 1996
-    notes: Federal fiscal year, October to September. Participation is the average of the twelve monthly
-      counts.
+    notes: Federal fiscal year, October to September. Total costs also include program evaluation, the
+      Farmers' Market Nutrition Program (from fiscal year 1989), special projects and infrastructure,
+      beyond food and NSA costs (footnote 1).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -3347,8 +3367,9 @@ record_sets:
     end_date: '1997-09-30'
     basis: fiscal
     source_period_label: Fiscal Year 1997
-    notes: Federal fiscal year, October to September. Participation is the average of the twelve monthly
-      counts.
+    notes: Federal fiscal year, October to September. Total costs also include program evaluation, the
+      Farmers' Market Nutrition Program (from fiscal year 1989), special projects and infrastructure,
+      beyond food and NSA costs (footnote 1).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -3509,8 +3530,9 @@ record_sets:
     end_date: '1998-09-30'
     basis: fiscal
     source_period_label: Fiscal Year 1998
-    notes: Federal fiscal year, October to September. Participation is the average of the twelve monthly
-      counts.
+    notes: Federal fiscal year, October to September. Total costs also include program evaluation, the
+      Farmers' Market Nutrition Program (from fiscal year 1989), special projects and infrastructure,
+      beyond food and NSA costs (footnote 1).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -3671,8 +3693,9 @@ record_sets:
     end_date: '1999-09-30'
     basis: fiscal
     source_period_label: Fiscal Year 1999
-    notes: Federal fiscal year, October to September. Participation is the average of the twelve monthly
-      counts.
+    notes: Federal fiscal year, October to September. Total costs also include program evaluation, the
+      Farmers' Market Nutrition Program (from fiscal year 1989), special projects and infrastructure,
+      beyond food and NSA costs (footnote 1).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -3833,8 +3856,9 @@ record_sets:
     end_date: '2000-09-30'
     basis: fiscal
     source_period_label: Fiscal Year 2000
-    notes: Federal fiscal year, October to September. Participation is the average of the twelve monthly
-      counts.
+    notes: Federal fiscal year, October to September. Total costs also include program evaluation, the
+      Farmers' Market Nutrition Program (from fiscal year 1989), special projects and infrastructure,
+      beyond food and NSA costs (footnote 1).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -3995,8 +4019,9 @@ record_sets:
     end_date: '2001-09-30'
     basis: fiscal
     source_period_label: Fiscal Year 2001
-    notes: Federal fiscal year, October to September. Participation is the average of the twelve monthly
-      counts.
+    notes: Federal fiscal year, October to September. Total costs also include program evaluation, the
+      Farmers' Market Nutrition Program (from fiscal year 1989), special projects and infrastructure,
+      beyond food and NSA costs (footnote 1).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -4157,8 +4182,9 @@ record_sets:
     end_date: '2002-09-30'
     basis: fiscal
     source_period_label: Fiscal Year 2002
-    notes: Federal fiscal year, October to September. Participation is the average of the twelve monthly
-      counts.
+    notes: Federal fiscal year, October to September. Total costs also include program evaluation, the
+      Farmers' Market Nutrition Program (from fiscal year 1989), special projects and infrastructure,
+      beyond food and NSA costs (footnote 1).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -4319,8 +4345,9 @@ record_sets:
     end_date: '2003-09-30'
     basis: fiscal
     source_period_label: Fiscal Year 2003
-    notes: Federal fiscal year, October to September. Participation is the average of the twelve monthly
-      counts.
+    notes: Federal fiscal year, October to September. Total costs also include program evaluation, the
+      Farmers' Market Nutrition Program (from fiscal year 1989), special projects and infrastructure,
+      beyond food and NSA costs (footnote 1).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -4481,8 +4508,9 @@ record_sets:
     end_date: '2004-09-30'
     basis: fiscal
     source_period_label: Fiscal Year 2004
-    notes: Federal fiscal year, October to September. Participation is the average of the twelve monthly
-      counts.
+    notes: Federal fiscal year, October to September. Total costs also include program evaluation, the
+      Farmers' Market Nutrition Program (from fiscal year 1989), special projects and infrastructure,
+      beyond food and NSA costs (footnote 1).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -4643,8 +4671,9 @@ record_sets:
     end_date: '2005-09-30'
     basis: fiscal
     source_period_label: Fiscal Year 2005
-    notes: Federal fiscal year, October to September. Participation is the average of the twelve monthly
-      counts.
+    notes: Federal fiscal year, October to September. Total costs also include program evaluation, the
+      Farmers' Market Nutrition Program (from fiscal year 1989), special projects and infrastructure,
+      beyond food and NSA costs (footnote 1).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -4805,8 +4834,9 @@ record_sets:
     end_date: '2006-09-30'
     basis: fiscal
     source_period_label: Fiscal Year 2006
-    notes: Federal fiscal year, October to September. Participation is the average of the twelve monthly
-      counts.
+    notes: Federal fiscal year, October to September. Total costs also include program evaluation, the
+      Farmers' Market Nutrition Program (from fiscal year 1989), special projects and infrastructure,
+      beyond food and NSA costs (footnote 1).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -4967,8 +4997,9 @@ record_sets:
     end_date: '2007-09-30'
     basis: fiscal
     source_period_label: Fiscal Year 2007
-    notes: Federal fiscal year, October to September. Participation is the average of the twelve monthly
-      counts.
+    notes: Federal fiscal year, October to September. Total costs also include program evaluation, the
+      Farmers' Market Nutrition Program (from fiscal year 1989), special projects and infrastructure,
+      beyond food and NSA costs (footnote 1).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -5129,8 +5160,9 @@ record_sets:
     end_date: '2008-09-30'
     basis: fiscal
     source_period_label: Fiscal Year 2008
-    notes: Federal fiscal year, October to September. Participation is the average of the twelve monthly
-      counts.
+    notes: Federal fiscal year, October to September. Total costs also include program evaluation, the
+      Farmers' Market Nutrition Program (from fiscal year 1989), special projects and infrastructure,
+      beyond food and NSA costs (footnote 1).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -5291,8 +5323,9 @@ record_sets:
     end_date: '2009-09-30'
     basis: fiscal
     source_period_label: Fiscal Year 2009
-    notes: Federal fiscal year, October to September. Participation is the average of the twelve monthly
-      counts.
+    notes: Federal fiscal year, October to September. Total costs also include program evaluation, the
+      Farmers' Market Nutrition Program (from fiscal year 1989), special projects and infrastructure,
+      beyond food and NSA costs (footnote 1).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -5453,8 +5486,9 @@ record_sets:
     end_date: '2010-09-30'
     basis: fiscal
     source_period_label: Fiscal Year 2010
-    notes: Federal fiscal year, October to September. Participation is the average of the twelve monthly
-      counts.
+    notes: Federal fiscal year, October to September. Total costs also include program evaluation, the
+      Farmers' Market Nutrition Program (from fiscal year 1989), special projects and infrastructure,
+      beyond food and NSA costs (footnote 1).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -5615,8 +5649,9 @@ record_sets:
     end_date: '2011-09-30'
     basis: fiscal
     source_period_label: Fiscal Year 2011
-    notes: Federal fiscal year, October to September. Participation is the average of the twelve monthly
-      counts.
+    notes: Federal fiscal year, October to September. Total costs also include program evaluation, the
+      Farmers' Market Nutrition Program (from fiscal year 1989), special projects and infrastructure,
+      beyond food and NSA costs (footnote 1).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -5777,8 +5812,9 @@ record_sets:
     end_date: '2012-09-30'
     basis: fiscal
     source_period_label: Fiscal Year 2012
-    notes: Federal fiscal year, October to September. Participation is the average of the twelve monthly
-      counts.
+    notes: Federal fiscal year, October to September. Total costs also include program evaluation, the
+      Farmers' Market Nutrition Program (from fiscal year 1989), special projects and infrastructure,
+      beyond food and NSA costs (footnote 1).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -5939,8 +5975,9 @@ record_sets:
     end_date: '2013-09-30'
     basis: fiscal
     source_period_label: Fiscal Year 2013
-    notes: Federal fiscal year, October to September. Participation is the average of the twelve monthly
-      counts.
+    notes: Federal fiscal year, October to September. Total costs also include program evaluation, the
+      Farmers' Market Nutrition Program (from fiscal year 1989), special projects and infrastructure,
+      beyond food and NSA costs (footnote 1).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -6101,8 +6138,9 @@ record_sets:
     end_date: '2014-09-30'
     basis: fiscal
     source_period_label: Fiscal Year 2014
-    notes: Federal fiscal year, October to September. Participation is the average of the twelve monthly
-      counts.
+    notes: Federal fiscal year, October to September. Total costs also include program evaluation, the
+      Farmers' Market Nutrition Program (from fiscal year 1989), special projects and infrastructure,
+      beyond food and NSA costs (footnote 1).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -6263,8 +6301,9 @@ record_sets:
     end_date: '2015-09-30'
     basis: fiscal
     source_period_label: Fiscal Year 2015
-    notes: Federal fiscal year, October to September. Participation is the average of the twelve monthly
-      counts.
+    notes: Federal fiscal year, October to September. Total costs also include program evaluation, the
+      Farmers' Market Nutrition Program (from fiscal year 1989), special projects and infrastructure,
+      beyond food and NSA costs (footnote 1).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -6425,8 +6464,9 @@ record_sets:
     end_date: '2016-09-30'
     basis: fiscal
     source_period_label: Fiscal Year 2016
-    notes: Federal fiscal year, October to September. Participation is the average of the twelve monthly
-      counts.
+    notes: Federal fiscal year, October to September. Total costs also include program evaluation, the
+      Farmers' Market Nutrition Program (from fiscal year 1989), special projects and infrastructure,
+      beyond food and NSA costs (footnote 1).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -6587,8 +6627,9 @@ record_sets:
     end_date: '2017-09-30'
     basis: fiscal
     source_period_label: Fiscal Year 2017
-    notes: Federal fiscal year, October to September. Participation is the average of the twelve monthly
-      counts.
+    notes: Federal fiscal year, October to September. Total costs also include program evaluation, the
+      Farmers' Market Nutrition Program (from fiscal year 1989), special projects and infrastructure,
+      beyond food and NSA costs (footnote 1).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -6749,8 +6790,9 @@ record_sets:
     end_date: '2018-09-30'
     basis: fiscal
     source_period_label: Fiscal Year 2018
-    notes: Federal fiscal year, October to September. Participation is the average of the twelve monthly
-      counts.
+    notes: Federal fiscal year, October to September. Total costs also include program evaluation, the
+      Farmers' Market Nutrition Program (from fiscal year 1989), special projects and infrastructure,
+      beyond food and NSA costs (footnote 1).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -6911,8 +6953,9 @@ record_sets:
     end_date: '2019-09-30'
     basis: fiscal
     source_period_label: Fiscal Year 2019
-    notes: Federal fiscal year, October to September. Participation is the average of the twelve monthly
-      counts.
+    notes: Federal fiscal year, October to September. Total costs also include program evaluation, the
+      Farmers' Market Nutrition Program (from fiscal year 1989), special projects and infrastructure,
+      beyond food and NSA costs (footnote 1).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -7073,8 +7116,9 @@ record_sets:
     end_date: '2020-09-30'
     basis: fiscal
     source_period_label: Fiscal Year 2020
-    notes: Federal fiscal year, October to September. Participation is the average of the twelve monthly
-      counts.
+    notes: Federal fiscal year, October to September. Total costs also include program evaluation, the
+      Farmers' Market Nutrition Program (from fiscal year 1989), special projects and infrastructure,
+      beyond food and NSA costs (footnote 1).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -7235,8 +7279,9 @@ record_sets:
     end_date: '2021-09-30'
     basis: fiscal
     source_period_label: Fiscal Year 2021
-    notes: Federal fiscal year, October to September. Participation is the average of the twelve monthly
-      counts.
+    notes: Federal fiscal year, October to September. Total costs also include program evaluation, the
+      Farmers' Market Nutrition Program (from fiscal year 1989), special projects and infrastructure,
+      beyond food and NSA costs (footnote 1).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -7397,8 +7442,9 @@ record_sets:
     end_date: '2022-09-30'
     basis: fiscal
     source_period_label: Fiscal Year 2022
-    notes: Federal fiscal year, October to September. Participation is the average of the twelve monthly
-      counts.
+    notes: Federal fiscal year, October to September. Total costs also include program evaluation, the
+      Farmers' Market Nutrition Program (from fiscal year 1989), special projects and infrastructure,
+      beyond food and NSA costs (footnote 1).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -7559,8 +7605,9 @@ record_sets:
     end_date: '2023-09-30'
     basis: fiscal
     source_period_label: Fiscal Year 2023
-    notes: Federal fiscal year, October to September. Participation is the average of the twelve monthly
-      counts.
+    notes: Federal fiscal year, October to September. Total costs also include program evaluation, the
+      Farmers' Market Nutrition Program (from fiscal year 1989), special projects and infrastructure,
+      beyond food and NSA costs (footnote 1).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -7721,8 +7768,9 @@ record_sets:
     end_date: '2024-09-30'
     basis: fiscal
     source_period_label: Fiscal Year 2024
-    notes: Federal fiscal year, October to September. Participation is the average of the twelve monthly
-      counts.
+    notes: Federal fiscal year, October to September. Total costs also include program evaluation, the
+      Farmers' Market Nutrition Program (from fiscal year 1989), special projects and infrastructure,
+      beyond food and NSA costs (footnote 1).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -7810,8 +7858,8 @@ record_sets:
     end_date: '2025-09-30'
     basis: fiscal
     source_period_label: Fiscal Year 2025
-    notes: Federal fiscal year, October to September. FNS marks fiscal year 2025 data preliminary (cell
-      A59).
+    notes: Federal fiscal year, October to September. FNS marks fiscal year 2025 data preliminary in the
+      sheet's closing note. Participation is the average of the twelve monthly counts.
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -7883,8 +7931,10 @@ record_sets:
     end_date: '2025-09-30'
     basis: fiscal
     source_period_label: Fiscal Year 2025
-    notes: Federal fiscal year, October to September. FNS marks fiscal year 2025 data preliminary (cell
-      A59).
+    notes: Federal fiscal year, October to September. FNS marks fiscal year 2025 data preliminary in the
+      sheet's closing note. Total costs also include program evaluation, the Farmers' Market Nutrition
+      Program (from fiscal year 1989), special projects and infrastructure, beyond food and NSA costs
+      (footnote 1).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States

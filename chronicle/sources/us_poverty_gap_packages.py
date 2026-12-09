@@ -19,6 +19,7 @@ committed YAML with what the workbooks give.
 from __future__ import annotations
 
 from dataclasses import dataclass
+from datetime import datetime
 from pathlib import Path
 from typing import Any
 
@@ -35,6 +36,16 @@ US_GEOGRAPHY = {
     "geography_id": "0100000US",
     "geography_level": "country",
     "geography_name": "United States",
+    "geography_vintage": "current",
+}
+# SSA's "All areas" adds outlying areas, foreign countries and unknown to the
+# states and DC, so it is a statistical scope, not the United States.
+SSA_ALL_AREAS_GEOGRAPHY = {
+    "geography_id": "ssa:all_areas",
+    "geography_level": "statistical_scope",
+    "geography_name": (
+        "All areas: states, DC, outlying areas, foreign countries and unknown"
+    ),
     "geography_vintage": "current",
 }
 
@@ -68,6 +79,11 @@ class AnnualMeasure:
     unit: str
     aggregation: str
     value_scale: int = 1
+    # Words the publisher's heading must contain, unit words included, so a
+    # relabelled or rescaled column stops the generator.
+    heading_tokens: tuple[str, ...] = ()
+    # Whether FNS may leave the cell blank or print "--" for a year.
+    optional: bool = False
 
 
 @dataclass(frozen=True)
@@ -79,6 +95,7 @@ class AnnualRecordSet:
     entity: str
     entity_role: str
     measures: tuple[AnnualMeasure, ...]
+    note: str = ""
 
 
 def _load_yaml(path: Path) -> dict[str, Any]:
@@ -120,6 +137,10 @@ def _fiscal_year_label(value: Any) -> int | None:
     return None
 
 
+def _normalized_heading(value: str) -> str:
+    return " ".join(value.replace("\xa0", " ").split())
+
+
 def _fiscal_coverage(year: int, *, notes: str) -> dict[str, str]:
     return {
         "start_date": f"{year - 1}-10-01",
@@ -138,15 +159,21 @@ def _annual_national_record_sets(
     header_row: int,
     record_sets: tuple[AnnualRecordSet, ...],
     guard_cells: list[dict[str, Any]],
-    coverage_notes: dict[int, str],
-    default_coverage_note: str,
+    base_note: str,
+    year_notes: dict[int, str],
     first_year: int,
+    last_year: int,
 ) -> list[dict[str, Any]]:
     """Map each fiscal-year row of an FNS national table to record sets.
 
     A record set is emitted for a fiscal year only for the measures whose cell
     in that row holds a number; FNS prints ``--`` or leaves a cell blank where
-    it has no value, and those cells give no fact.
+    it has no value, and those cells give no fact. Only a measure marked
+    optional may do so; any other non-number cell stops the generator, as does
+    a heading without the measure's words or a final year other than
+    ``last_year``. Each record set's coverage
+    note joins the table's base note, any note for that fiscal year and the
+    record set's own note.
     """
     year_rows: dict[int, int] = {}
     for (cell,) in worksheet.iter_rows(min_col=1, max_col=1):
@@ -157,8 +184,21 @@ def _annual_national_record_sets(
             raise ValueError(f"Fiscal year {year} appears twice on {worksheet.title}")
         year_rows[year] = cell.row
     years = sorted(year for year in year_rows if year >= first_year)
-    if not years or years != list(range(first_year, years[-1] + 1)):
-        raise ValueError(f"Fiscal years on {worksheet.title} are not contiguous")
+    if years != list(range(first_year, last_year + 1)):
+        raise ValueError(
+            f"Fiscal years on {worksheet.title} do not run {first_year} to {last_year}"
+        )
+    for record_set in record_sets:
+        for measure in record_set.measures:
+            heading = worksheet[f"{measure.column}{header_row}"].value
+            if not isinstance(heading, str) or not all(
+                token in _normalized_heading(heading)
+                for token in measure.heading_tokens
+            ):
+                raise ValueError(
+                    f"{worksheet.title}!{measure.column}{header_row} heading "
+                    f"{heading!r} does not match {measure.measure_id}"
+                )
 
     output = []
     for year in years:
@@ -169,12 +209,13 @@ def _annual_national_record_sets(
             for measure in record_set.measures:
                 value = worksheet[f"{measure.column}{row_number}"].value
                 if not _is_number(value):
-                    continue
-                heading = worksheet[f"{measure.column}{header_row}"].value
-                if not isinstance(heading, str) or not heading.strip():
+                    if measure.optional and value in (None, "--"):
+                        continue
                     raise ValueError(
-                        f"{worksheet.title}!{measure.column}{header_row} has no heading"
+                        f"{worksheet.title}!{measure.column}{row_number} holds "
+                        f"{value!r}, not a number"
                     )
+                heading = worksheet[f"{measure.column}{header_row}"].value
                 payload: dict[str, Any] = {
                     "measure_id": measure.measure_id,
                     "label": measure.label,
@@ -208,7 +249,15 @@ def _annual_national_record_sets(
                     "period": year,
                     "period_coverage": _fiscal_coverage(
                         year,
-                        notes=coverage_notes.get(year, default_coverage_note),
+                        notes=" ".join(
+                            note
+                            for note in (
+                                base_note,
+                                year_notes.get(year, ""),
+                                record_set.note,
+                            )
+                            if note
+                        ),
                     ),
                     **US_GEOGRAPHY,
                     "entity": record_set.entity,
@@ -242,6 +291,7 @@ WIC_RECORD_SETS = (
         measures=(
             AnnualMeasure(
                 measure_id="average_monthly_participation",
+                heading_tokens=("Participation", "(Thousands)"),
                 label="Average monthly participation",
                 column="B",
                 concept="usda_fns.wic_average_monthly_participation",
@@ -251,6 +301,7 @@ WIC_RECORD_SETS = (
             ),
             AnnualMeasure(
                 measure_id="average_monthly_food_cost_per_person",
+                heading_tokens=("Average Monthly Food Cost Per Person (Dollars)",),
                 label="Average monthly food cost per person",
                 column="F",
                 concept="usda_fns.wic_average_monthly_food_cost_per_person",
@@ -258,15 +309,22 @@ WIC_RECORD_SETS = (
                 aggregation="mean",
             ),
         ),
+        note="Participation is the average of the twelve monthly counts.",
     ),
     AnnualRecordSet(
         token="costs",
         spec_token="annual_costs",
         entity="government",
         entity_role="wic_program",
+        note=(
+            "Total costs also include program evaluation, the Farmers' Market "
+            "Nutrition Program (from fiscal year 1989), special projects and "
+            "infrastructure, beyond food and NSA costs (footnote 1)."
+        ),
         measures=(
             AnnualMeasure(
                 measure_id="food_costs",
+                heading_tokens=("Food Costs (Millions of Dollars)",),
                 label="Food costs",
                 column="C",
                 concept="usda_fns.wic_food_cost",
@@ -276,6 +334,7 @@ WIC_RECORD_SETS = (
             ),
             AnnualMeasure(
                 measure_id="nsa_costs",
+                heading_tokens=("NSA Costs", "(Millions"),
                 label="Nutrition services and administrative costs",
                 column="D",
                 concept="usda_fns.wic_nutrition_services_administrative_cost",
@@ -285,6 +344,7 @@ WIC_RECORD_SETS = (
             ),
             AnnualMeasure(
                 measure_id="total_costs",
+                heading_tokens=("Total Costs", "(Millions of Dollars)"),
                 label="Total costs",
                 column="E",
                 concept="usda_fns.wic_total_cost",
@@ -341,17 +401,15 @@ def build_usda_fns_wic_package(root: Path = REPO_ROOT) -> dict[str, Any]:
         header_row=3,
         record_sets=WIC_RECORD_SETS,
         guard_cells=guard_cells,
-        coverage_notes={
+        base_note="Federal fiscal year, October to September.",
+        year_notes={
             2025: (
-                "Federal fiscal year, October to September. FNS marks fiscal "
-                "year 2025 data preliminary (cell A59)."
+                "FNS marks fiscal year 2025 data preliminary in the sheet's "
+                "closing note."
             )
         },
-        default_coverage_note=(
-            "Federal fiscal year, October to September. Participation is the "
-            "average of the twelve monthly counts."
-        ),
         first_year=FIRST_OCTOBER_FISCAL_YEAR,
+        last_year=artifact_year,
     )
     first, last = record_sets[0]["period"], record_sets[-1]["period"]
     return {
@@ -396,11 +454,29 @@ SCHOOL_FOOD_SHEET = "NSLP SBP SMP Annual Sum FY69-25"
 SCHOOL_FOOD_TITLE = "FEDERAL COST OF SCHOOL FOOD PROGRAMS 1]"
 SCHOOL_FOOD_UNITS_ADDRESS = "B7"
 SCHOOL_FOOD_REVISION_NOTE = "All data are subject to revision.\xa0"
+SCHOOL_FOOD_COVID_FOOTNOTE_START = "** In SY 2020-2021, many schools served meals"
+SCHOOL_FOOD_COVID_NOTE_2021 = (
+    "FNS's ** footnote: in school year 2020-21 many schools served meals through "
+    "the Summer Food Service Program under COVID-19 waivers, and fiscal year "
+    "2021 data include meals served through the Seamless Summer Option."
+)
+SCHOOL_FOOD_COVID_NOTE_2022 = (
+    "FNS's ** footnote: fiscal year 2022 data include meals served through the "
+    "Seamless Summer Option under COVID-19 waivers, all of which are eligible "
+    "for reimbursement as free meals."
+)
 
 
 def _school_food_measure(
-    measure_id: str, label: str, column: str, concept: str
+    measure_id: str,
+    label: str,
+    column: str,
+    concept: str,
+    heading: str,
+    *,
+    optional: bool = False,
 ) -> AnnualMeasure:
+    # The B7 banner, guarded and checked below, carries the unit.
     return AnnualMeasure(
         measure_id=measure_id,
         label=label,
@@ -409,6 +485,8 @@ def _school_food_measure(
         unit="usd",
         aggregation="sum",
         value_scale=1_000_000,
+        heading_tokens=(heading,),
+        optional=optional,
     )
 
 
@@ -424,48 +502,57 @@ SCHOOL_FOOD_RECORD_SETS = (
                 "National School Lunch Program cash payments",
                 "B",
                 "usda_fns.nslp_cash_payments",
+                "Cash Payments National School Lunch",
             ),
             _school_food_measure(
                 "sbp_cash_payments",
                 "School Breakfast Program cash payments",
                 "C",
                 "usda_fns.sbp_cash_payments",
+                "Cash Payments School Breakfast",
             ),
             _school_food_measure(
                 "special_milk_cash_payments",
                 "Special Milk Program cash payments",
                 "D",
                 "usda_fns.special_milk_cash_payments",
+                "Cash Payments Special Milk",
             ),
             _school_food_measure(
                 "cash_payments_total",
                 "Cash payments, total",
                 "E",
                 "usda_fns.school_food_cash_payments_total",
+                "Cash Payment Total",
             ),
             _school_food_measure(
                 "entitlement_commodity_costs",
                 "Commodity costs, entitlement",
                 "F",
                 "usda_fns.school_food_entitlement_commodity_cost",
+                "Commodity Costs Entitlement",
             ),
             _school_food_measure(
                 "bonus_commodity_costs",
                 "Commodity costs, bonus",
                 "G",
                 "usda_fns.school_food_bonus_commodity_cost",
+                "Commodity Costs Bonus",
+                optional=True,
             ),
             _school_food_measure(
                 "commodity_costs_total",
                 "Commodity costs, total",
                 "H",
                 "usda_fns.school_food_commodity_cost_total",
+                "Commodity Costs Total",
             ),
             _school_food_measure(
                 "total_federal_cost",
                 "Total federal cost",
                 "I",
                 "usda_fns.school_food_total_federal_cost",
+                "Total Federal Cost",
             ),
         ),
     ),
@@ -498,6 +585,15 @@ def build_usda_fns_school_food_package(root: Path = REPO_ROOT) -> dict[str, Any]
     ]
     if len(revision_rows) != 1:
         raise ValueError("School food revision note not found exactly once")
+    covid_rows = [
+        cell.row
+        for (cell,) in worksheet.iter_rows(min_col=1, max_col=1)
+        if isinstance(cell.value, str)
+        and cell.value.startswith(SCHOOL_FOOD_COVID_FOOTNOTE_START)
+    ]
+    if len(covid_rows) != 1:
+        raise ValueError("School food COVID-19 footnote not found exactly once")
+    covid_footnote = worksheet[f"A{covid_rows[0]}"].value
     guard_cells = [
         {"column": "A", "row": 1, "expected_value": title, "label": "table title"},
         {"column": "A", "row": 2, "expected_value": as_of, "label": "data date"},
@@ -513,6 +609,12 @@ def build_usda_fns_school_food_package(root: Path = REPO_ROOT) -> dict[str, Any]
             "expected_value": SCHOOL_FOOD_REVISION_NOTE,
             "label": "revision note",
         },
+        {
+            "column": "A",
+            "row": covid_rows[0],
+            "expected_value": covid_footnote,
+            "label": "COVID-19 meal service footnote",
+        },
     ]
     record_sets = _annual_national_record_sets(
         worksheet,
@@ -521,12 +623,20 @@ def build_usda_fns_school_food_package(root: Path = REPO_ROOT) -> dict[str, Any]
         header_row=4,
         record_sets=SCHOOL_FOOD_RECORD_SETS,
         guard_cells=guard_cells,
-        coverage_notes={},
-        default_coverage_note=(
+        base_note=(
             "Federal fiscal year, October to September. Costs exclude the "
-            "federal share of state administrative expenses (footnote 1)."
+            "federal share of state administrative expenses (footnote 1). "
+            "Commodity costs are the value of food distributed during the "
+            "fiscal year (footnote 2); breakfast cash excludes start-up costs "
+            "(footnote 3); entitlement commodities include cash in lieu of "
+            "commodities and Commodity Schools (footnote 4)."
         ),
+        year_notes={
+            2021: SCHOOL_FOOD_COVID_NOTE_2021,
+            2022: SCHOOL_FOOD_COVID_NOTE_2022,
+        },
         first_year=FIRST_OCTOBER_FISCAL_YEAR,
+        last_year=artifact_year,
     )
     first, last = record_sets[0]["period"], record_sets[-1]["period"]
     return {
@@ -674,15 +784,25 @@ def build_ssa_oasdi_table_5j1_package(root: Path = REPO_ROOT) -> dict[str, Any]:
                 raise ValueError(
                     f"Table 5.J1 {column}{row_number} ({area['label']}) is not a number"
                 )
+        geography = {
+            key: area[key]
+            for key in (
+                "geography_id",
+                "geography_level",
+                "geography_name",
+                "geography_vintage",
+            )
+        }
+        if area["table_record_kind"] == "total":
+            if geography["geography_id"] != US_GEOGRAPHY["geography_id"]:
+                raise ValueError(f"Unexpected All areas geography {geography!r}")
+            geography = SSA_ALL_AREAS_GEOGRAPHY
         payload = {
             "value_id": area["value_id"],
             "label": area["label"],
             "ordinal": len(rows),
             "row_number": row_number,
-            "geography_id": area["geography_id"],
-            "geography_level": area["geography_level"],
-            "geography_name": area["geography_name"],
-            "geography_vintage": area["geography_vintage"],
+            **geography,
             "expected_row_header_column": area["expected_row_header_column"],
             "expected_row_header": area["expected_row_header"],
             "table_record_kind": area["table_record_kind"],
@@ -764,7 +884,11 @@ def build_ssa_oasdi_table_5j1_package(root: Path = REPO_ROOT) -> dict[str, Any]:
                     "notes": (
                         "Benefits paid during calendar year 2024, estimated by SSA "
                         "from the Master Beneficiary Record; unnegotiated checks "
-                        "are not deducted and lump-sum death payments are excluded."
+                        "are not deducted and lump-sum death payments are excluded. "
+                        "The All areas row is SSA's total for the table: it "
+                        "includes the outlying areas, foreign countries and "
+                        "unknown rows, which this package does not emit, so it "
+                        "exceeds the sum of the states and DC."
                     ),
                 },
                 **US_GEOGRAPHY,
@@ -798,6 +922,9 @@ HUD_PROGRAM_VALUE_IDS = {
     8: "section_202_prac",
     9: "section_811_prac",
 }
+# The 2024 U.S. file has one row per program except Rent Supplement/RAP.
+HUD_PSH_2024_PROGRAM_CODES = frozenset(HUD_PROGRAM_VALUE_IDS) - {6}
+HUD_PSH_EXTRACT_DATE = datetime(2024, 12, 31)
 # HUD's missing-value codes (dictionary, last page): -1 missing, -4 suppressed,
 # -5 non-reporting. A cell holding one of them gives no fact.
 HUD_MISSING_VALUE_CODES = frozenset({-1, -4, -5})
@@ -833,9 +960,16 @@ HUD_RECORD_SETS = (
         entity_role="subsidized_unit",
         notes=(
             "Units under contract for federal subsidy and available for occupancy "
-            "at the Picture's December 2024 extract. HUD divides federal spending "
-            "by occupied units, so spending per occupied unit-month times units "
-            "available times the occupied share gives monthly spending."
+            "at the Picture's December 2024 extract. HUD's data dictionary defines "
+            "the occupied share as occupied units over units available, and "
+            "spending per unit-month as federal spending divided by occupied "
+            "units: operating subsidy plus capital improvement cost for public "
+            "housing, and the housing assistance payment for the voucher, "
+            "Moderate Rehabilitation and multifamily programs, with an amount "
+            "for administrative cost added for vouchers and Moderate "
+            "Rehabilitation. The dictionary groups D.C. and the outlying areas "
+            "with the states and does not say whether the U.S. total includes "
+            "the outlying areas."
         ),
         measures=(
             HudMeasure(
@@ -870,7 +1004,9 @@ HUD_RECORD_SETS = (
         entity_role="assisted_household",
         notes=(
             "Households reported as of December 2024 on forms HUD-50058 and "
-            "HUD-50059 with effective dates spanning the prior 18 months."
+            "HUD-50059 with effective dates spanning the prior 18 months. The "
+            "rent contribution is the household's gross payment toward rent and "
+            "utilities; HUD's average excludes zero and missing values."
         ),
         measures=(
             HudMeasure(
@@ -884,7 +1020,8 @@ HUD_RECORD_SETS = (
             HudMeasure(
                 "rent_per_month",
                 "average_household_rent_contribution_per_month",
-                "Average household contribution towards rent per month",
+                "Average gross household contribution towards rent and utilities "
+                "per month",
                 "hud.average_household_rent_contribution_per_month",
                 "usd_per_month",
                 "mean",
@@ -933,29 +1070,39 @@ def build_hud_picture_subsidized_households_package(
         data_only=True,
     )
     worksheet = workbook[HUD_PSH_SHEET]
-    header = {
-        cell.value: cell.column_letter
-        for cell in worksheet[1]
-        if isinstance(cell.value, str)
-    }
+    header: dict[str, str] = {}
+    for cell in worksheet[1]:
+        if not isinstance(cell.value, str):
+            continue
+        if cell.value in header:
+            raise ValueError(f"Picture header repeats the {cell.value!r} column")
+        header[cell.value] = cell.column_letter
     for required in (
         "gsl",
         "sumlevel",
         "program_label",
         "program",
+        "Quarter",
         *(m.variable for rs in HUD_RECORD_SETS for m in rs.measures),
     ):
         if required not in header:
             raise ValueError(f"Picture header has no {required!r} column")
     gsl, sumlevel = header["gsl"], header["sumlevel"]
     program_label, program = header["program_label"], header["program"]
+    quarter = header["Quarter"]
 
     record_sets = []
     seen_programs: set[int] = set()
     for row_number in range(2, worksheet.max_row + 1):
         code = worksheet[f"{program}{row_number}"].value
         if code is None:
+            if any(cell.value is not None for cell in worksheet[row_number]):
+                raise ValueError(f"Picture row {row_number} has no program code")
             continue
+        if worksheet[f"{quarter}{row_number}"].value != HUD_PSH_EXTRACT_DATE:
+            raise ValueError(
+                f"Picture row {row_number} is not the December 2024 extract"
+            )
         if worksheet[f"{gsl}{row_number}"].value != "U.S. Total":
             raise ValueError(f"Picture row {row_number} is not a U.S. total row")
         if worksheet[f"{sumlevel}{row_number}"].value != 1:
@@ -991,6 +1138,12 @@ def build_hud_picture_subsidized_households_package(
                     "expected_value": code,
                     "label": "program code",
                 },
+                {
+                    "column": quarter,
+                    "row": row_number,
+                    "expected_value": HUD_PSH_EXTRACT_DATE.isoformat(),
+                    "label": "extract date",
+                },
             ],
             "filters": {HUD_PROGRAM_DIMENSION: value_id},
             "constraints": [
@@ -1008,7 +1161,11 @@ def build_hud_picture_subsidized_households_package(
             for measure in record_set.measures:
                 column = header[measure.variable]
                 value = worksheet[f"{column}{row_number}"].value
-                if not _is_number(value) or value in HUD_MISSING_VALUE_CODES:
+                if not _is_number(value):
+                    raise ValueError(
+                        f"Picture {column}{row_number} holds {value!r}, not a number"
+                    )
+                if value in HUD_MISSING_VALUE_CODES:
                     continue
                 if value < 0:
                     raise ValueError(
@@ -1063,8 +1220,9 @@ def build_hud_picture_subsidized_households_package(
                     "measures": measures,
                 }
             )
-    if 1 not in seen_programs:
-        raise ValueError("Picture has no Summary of All HUD Programs row")
+    if seen_programs != HUD_PSH_2024_PROGRAM_CODES:
+        missing = sorted(HUD_PSH_2024_PROGRAM_CODES - seen_programs)
+        raise ValueError(f"Picture lacks the rows for program codes {missing}")
 
     return {
         "schema_version": schema_id("source_package"),

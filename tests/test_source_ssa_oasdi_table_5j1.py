@@ -140,7 +140,9 @@ def package_build():
 
 
 def _area(fact) -> str:
-    return ALL_AREAS if fact.geography.level == "country" else fact.geography.name
+    if fact.geography.level == "statistical_scope":
+        return ALL_AREAS
+    return fact.geography.name
 
 
 def _facts() -> dict[tuple[str, str], object]:
@@ -193,7 +195,10 @@ def test_facts_cover_all_areas_the_states_and_dc_and_nothing_else():
     assert labels[0] == ALL_AREAS
     assert {"Puerto Rico", "Foreign countries", "Unknown"} <= set(labels[52:])
     geographies = {fact.geography.id for fact in facts.values()}
-    assert geographies == {"0100000US"} | {f"0400000US{fips}" for fips in STATE_FIPS}
+    # All areas reaches beyond the United States, so it is not 0100000US.
+    assert geographies == {"ssa:all_areas"} | {
+        f"0400000US{fips}" for fips in STATE_FIPS
+    }
 
 
 def test_types_of_benefit_add_to_the_total_in_every_row():
@@ -233,6 +238,14 @@ def test_facts_carry_calendar_2024():
         assert fact.period_coverage.end_date == "2024-12-31"
         assert fact.measure.unit == "usd"
         assert fact.aggregation.method == "sum"
+
+
+def test_notes_say_all_areas_includes_the_rows_the_package_omits():
+    omitted = set(workbook_rows()) - {_area(fact) for fact in package_build()[2]}
+    assert {"Foreign countries", "Unknown"} <= omitted
+    for fact in package_build()[2]:
+        notes = fact.period_coverage.notes
+        assert "outlying areas, foreign countries and unknown" in notes
 
 
 def test_package_joins_the_default_bundle():

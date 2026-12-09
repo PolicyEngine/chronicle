@@ -675,7 +675,8 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         # Supplement Table 5.J1 208 (All areas, the states and DC, calendar
         # 2024) and HUD's Picture of Subsidized Households 54 (U.S. by program,
         # December 2024). Measured against their SSA and SNAP siblings at bundle
-        # year 2023: no new geography key, duplicate key or warning.
+        # year 2023: one new geography key (below), and no new duplicate key or
+        # warning.
         "fact_count": 2417629,
         # The same change adds 82,064 geography keys: 46,363 Scottish 2022
         # output areas (UV404), 35,673 LSOA-level keys from the DESNZ LSOA
@@ -697,7 +698,9 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         # chronicle#449 adds 15: the at-large districts of the single-district
         # jurisdictions, eight of the 117th Congress and seven of the 118th.
         # chronicle#468 adds 1: statistical_scope:nz-msd-ta-other-unknown.
-        "geography_count": 103338,
+        # SSA Table 5.J1 adds 1: statistical_scope:ssa:all_areas, since its All
+        # areas covers outlying areas, foreign countries and unknown.
+        "geography_count": 103339,
         # And 12 period keys: HBAI's FYE 1995 and FYE 1996 (fiscal_year 1994,
         # 1995) and gas_year 2015 to 2024, the period type chronicle#356 adds.
         # chronicle#381 adds 12 more: HMRC's betting and gaming receipts from
@@ -3209,9 +3212,11 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     # Historic Table 2's US rows add 44: Schedule A line 14, two measures at
     # 11 AGI classes, for TY2022 and TY2023.
     # IRS SOI Table 1.4 adds 160: eight all-returns measures at 20 AGI rows.
-    # The US poverty gap packages add 691: FNS WIC 245 and school food 388,
-    # SSA Table 5.J1's All-areas row 4 and HUD's Picture 54.
-    assert coverage["counts"]["by_geography"]["country:0100000US"] == 11735
+    # The US poverty gap packages add 687: FNS WIC 245 and school food 388 and
+    # HUD's Picture 54. SSA Table 5.J1's All areas reaches beyond the United
+    # States, so its four facts sit at a statistical scope.
+    assert coverage["counts"]["by_geography"]["country:0100000US"] == 11731
+    assert coverage["counts"]["by_geography"]["statistical_scope:ssa:all_areas"] == 4
     # 255, less Vintage 2024's state total (chronicle#397), + 16 Census Vintage
     # 2025 age groups (15 groups and the total), + 6 from SSA's Supplement
     # Tables 7.B3 (four California cells) and 7.B7 (two), + 8 Historic Table 2

@@ -35,7 +35,9 @@ record_sets:
     basis: fiscal
     source_period_label: Fiscal Year 1977
     notes: Federal fiscal year, October to September. Costs exclude the federal share of state administrative
-      expenses (footnote 1).
+      expenses (footnote 1). Commodity costs are the value of food distributed during the fiscal year
+      (footnote 2); breakfast cash excludes start-up costs (footnote 3); entitlement commodities include
+      cash in lieu of commodities and Commodity Schools (footnote 4).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -68,6 +70,14 @@ record_sets:
       row: 66
       expected_value: All data are subject to revision. 
       label: revision note
+    - column: A
+      row: 71
+      expected_value: '** In SY 2020-2021, many schools served meals through the Summer Food Service Program
+        (SFSP) due to the COVID-19 waivers. The COVID-19 waiver which allowed schools to serve meals through
+        the Seamless Summer Option (SSO) and report separately started in SY 2021-2022. FY 2021 - 2022
+        data includes meals served through the SSO. All meals served through the SSO are eligible for
+        reimbursement as free meals. '
+      label: COVID-19 meal service footnote
     table_record_kind: total
   measures:
   - measure_id: nslp_cash_payments
@@ -188,7 +198,9 @@ record_sets:
     basis: fiscal
     source_period_label: Fiscal Year 1978
     notes: Federal fiscal year, October to September. Costs exclude the federal share of state administrative
-      expenses (footnote 1).
+      expenses (footnote 1). Commodity costs are the value of food distributed during the fiscal year
+      (footnote 2); breakfast cash excludes start-up costs (footnote 3); entitlement commodities include
+      cash in lieu of commodities and Commodity Schools (footnote 4).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -221,6 +233,14 @@ record_sets:
       row: 66
       expected_value: All data are subject to revision. 
       label: revision note
+    - column: A
+      row: 71
+      expected_value: '** In SY 2020-2021, many schools served meals through the Summer Food Service Program
+        (SFSP) due to the COVID-19 waivers. The COVID-19 waiver which allowed schools to serve meals through
+        the Seamless Summer Option (SSO) and report separately started in SY 2021-2022. FY 2021 - 2022
+        data includes meals served through the SSO. All meals served through the SSO are eligible for
+        reimbursement as free meals. '
+      label: COVID-19 meal service footnote
     table_record_kind: total
   measures:
   - measure_id: nslp_cash_payments
@@ -356,7 +376,9 @@ record_sets:
     basis: fiscal
     source_period_label: Fiscal Year 1979
     notes: Federal fiscal year, October to September. Costs exclude the federal share of state administrative
-      expenses (footnote 1).
+      expenses (footnote 1). Commodity costs are the value of food distributed during the fiscal year
+      (footnote 2); breakfast cash excludes start-up costs (footnote 3); entitlement commodities include
+      cash in lieu of commodities and Commodity Schools (footnote 4).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -389,6 +411,14 @@ record_sets:
       row: 66
       expected_value: All data are subject to revision. 
       label: revision note
+    - column: A
+      row: 71
+      expected_value: '** In SY 2020-2021, many schools served meals through the Summer Food Service Program
+        (SFSP) due to the COVID-19 waivers. The COVID-19 waiver which allowed schools to serve meals through
+        the Seamless Summer Option (SSO) and report separately started in SY 2021-2022. FY 2021 - 2022
+        data includes meals served through the SSO. All meals served through the SSO are eligible for
+        reimbursement as free meals. '
+      label: COVID-19 meal service footnote
     table_record_kind: total
   measures:
   - measure_id: nslp_cash_payments
@@ -524,7 +554,9 @@ record_sets:
     basis: fiscal
     source_period_label: Fiscal Year 1980
     notes: Federal fiscal year, October to September. Costs exclude the federal share of state administrative
-      expenses (footnote 1).
+      expenses (footnote 1). Commodity costs are the value of food distributed during the fiscal year
+      (footnote 2); breakfast cash excludes start-up costs (footnote 3); entitlement commodities include
+      cash in lieu of commodities and Commodity Schools (footnote 4).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -557,6 +589,14 @@ record_sets:
       row: 66
       expected_value: All data are subject to revision. 
       label: revision note
+    - column: A
+      row: 71
+      expected_value: '** In SY 2020-2021, many schools served meals through the Summer Food Service Program
+        (SFSP) due to the COVID-19 waivers. The COVID-19 waiver which allowed schools to serve meals through
+        the Seamless Summer Option (SSO) and report separately started in SY 2021-2022. FY 2021 - 2022
+        data includes meals served through the SSO. All meals served through the SSO are eligible for
+        reimbursement as free meals. '
+      label: COVID-19 meal service footnote
     table_record_kind: total
   measures:
   - measure_id: nslp_cash_payments
@@ -692,7 +732,9 @@ record_sets:
     basis: fiscal
     source_period_label: Fiscal Year 1981
     notes: Federal fiscal year, October to September. Costs exclude the federal share of state administrative
-      expenses (footnote 1).
+      expenses (footnote 1). Commodity costs are the value of food distributed during the fiscal year
+      (footnote 2); breakfast cash excludes start-up costs (footnote 3); entitlement commodities include
+      cash in lieu of commodities and Commodity Schools (footnote 4).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -725,6 +767,14 @@ record_sets:
       row: 66
       expected_value: All data are subject to revision. 
       label: revision note
+    - column: A
+      row: 71
+      expected_value: '** In SY 2020-2021, many schools served meals through the Summer Food Service Program
+        (SFSP) due to the COVID-19 waivers. The COVID-19 waiver which allowed schools to serve meals through
+        the Seamless Summer Option (SSO) and report separately started in SY 2021-2022. FY 2021 - 2022
+        data includes meals served through the SSO. All meals served through the SSO are eligible for
+        reimbursement as free meals. '
+      label: COVID-19 meal service footnote
     table_record_kind: total
   measures:
   - measure_id: nslp_cash_payments
@@ -860,7 +910,9 @@ record_sets:
     basis: fiscal
     source_period_label: Fiscal Year 1982
     notes: Federal fiscal year, October to September. Costs exclude the federal share of state administrative
-      expenses (footnote 1).
+      expenses (footnote 1). Commodity costs are the value of food distributed during the fiscal year
+      (footnote 2); breakfast cash excludes start-up costs (footnote 3); entitlement commodities include
+      cash in lieu of commodities and Commodity Schools (footnote 4).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -893,6 +945,14 @@ record_sets:
       row: 66
       expected_value: All data are subject to revision. 
       label: revision note
+    - column: A
+      row: 71
+      expected_value: '** In SY 2020-2021, many schools served meals through the Summer Food Service Program
+        (SFSP) due to the COVID-19 waivers. The COVID-19 waiver which allowed schools to serve meals through
+        the Seamless Summer Option (SSO) and report separately started in SY 2021-2022. FY 2021 - 2022
+        data includes meals served through the SSO. All meals served through the SSO are eligible for
+        reimbursement as free meals. '
+      label: COVID-19 meal service footnote
     table_record_kind: total
   measures:
   - measure_id: nslp_cash_payments
@@ -1028,7 +1088,9 @@ record_sets:
     basis: fiscal
     source_period_label: Fiscal Year 1983
     notes: Federal fiscal year, October to September. Costs exclude the federal share of state administrative
-      expenses (footnote 1).
+      expenses (footnote 1). Commodity costs are the value of food distributed during the fiscal year
+      (footnote 2); breakfast cash excludes start-up costs (footnote 3); entitlement commodities include
+      cash in lieu of commodities and Commodity Schools (footnote 4).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -1061,6 +1123,14 @@ record_sets:
       row: 66
       expected_value: All data are subject to revision. 
       label: revision note
+    - column: A
+      row: 71
+      expected_value: '** In SY 2020-2021, many schools served meals through the Summer Food Service Program
+        (SFSP) due to the COVID-19 waivers. The COVID-19 waiver which allowed schools to serve meals through
+        the Seamless Summer Option (SSO) and report separately started in SY 2021-2022. FY 2021 - 2022
+        data includes meals served through the SSO. All meals served through the SSO are eligible for
+        reimbursement as free meals. '
+      label: COVID-19 meal service footnote
     table_record_kind: total
   measures:
   - measure_id: nslp_cash_payments
@@ -1196,7 +1266,9 @@ record_sets:
     basis: fiscal
     source_period_label: Fiscal Year 1984
     notes: Federal fiscal year, October to September. Costs exclude the federal share of state administrative
-      expenses (footnote 1).
+      expenses (footnote 1). Commodity costs are the value of food distributed during the fiscal year
+      (footnote 2); breakfast cash excludes start-up costs (footnote 3); entitlement commodities include
+      cash in lieu of commodities and Commodity Schools (footnote 4).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -1229,6 +1301,14 @@ record_sets:
       row: 66
       expected_value: All data are subject to revision. 
       label: revision note
+    - column: A
+      row: 71
+      expected_value: '** In SY 2020-2021, many schools served meals through the Summer Food Service Program
+        (SFSP) due to the COVID-19 waivers. The COVID-19 waiver which allowed schools to serve meals through
+        the Seamless Summer Option (SSO) and report separately started in SY 2021-2022. FY 2021 - 2022
+        data includes meals served through the SSO. All meals served through the SSO are eligible for
+        reimbursement as free meals. '
+      label: COVID-19 meal service footnote
     table_record_kind: total
   measures:
   - measure_id: nslp_cash_payments
@@ -1364,7 +1444,9 @@ record_sets:
     basis: fiscal
     source_period_label: Fiscal Year 1985
     notes: Federal fiscal year, October to September. Costs exclude the federal share of state administrative
-      expenses (footnote 1).
+      expenses (footnote 1). Commodity costs are the value of food distributed during the fiscal year
+      (footnote 2); breakfast cash excludes start-up costs (footnote 3); entitlement commodities include
+      cash in lieu of commodities and Commodity Schools (footnote 4).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -1397,6 +1479,14 @@ record_sets:
       row: 66
       expected_value: All data are subject to revision. 
       label: revision note
+    - column: A
+      row: 71
+      expected_value: '** In SY 2020-2021, many schools served meals through the Summer Food Service Program
+        (SFSP) due to the COVID-19 waivers. The COVID-19 waiver which allowed schools to serve meals through
+        the Seamless Summer Option (SSO) and report separately started in SY 2021-2022. FY 2021 - 2022
+        data includes meals served through the SSO. All meals served through the SSO are eligible for
+        reimbursement as free meals. '
+      label: COVID-19 meal service footnote
     table_record_kind: total
   measures:
   - measure_id: nslp_cash_payments
@@ -1532,7 +1622,9 @@ record_sets:
     basis: fiscal
     source_period_label: Fiscal Year 1986
     notes: Federal fiscal year, October to September. Costs exclude the federal share of state administrative
-      expenses (footnote 1).
+      expenses (footnote 1). Commodity costs are the value of food distributed during the fiscal year
+      (footnote 2); breakfast cash excludes start-up costs (footnote 3); entitlement commodities include
+      cash in lieu of commodities and Commodity Schools (footnote 4).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -1565,6 +1657,14 @@ record_sets:
       row: 66
       expected_value: All data are subject to revision. 
       label: revision note
+    - column: A
+      row: 71
+      expected_value: '** In SY 2020-2021, many schools served meals through the Summer Food Service Program
+        (SFSP) due to the COVID-19 waivers. The COVID-19 waiver which allowed schools to serve meals through
+        the Seamless Summer Option (SSO) and report separately started in SY 2021-2022. FY 2021 - 2022
+        data includes meals served through the SSO. All meals served through the SSO are eligible for
+        reimbursement as free meals. '
+      label: COVID-19 meal service footnote
     table_record_kind: total
   measures:
   - measure_id: nslp_cash_payments
@@ -1700,7 +1800,9 @@ record_sets:
     basis: fiscal
     source_period_label: Fiscal Year 1987
     notes: Federal fiscal year, October to September. Costs exclude the federal share of state administrative
-      expenses (footnote 1).
+      expenses (footnote 1). Commodity costs are the value of food distributed during the fiscal year
+      (footnote 2); breakfast cash excludes start-up costs (footnote 3); entitlement commodities include
+      cash in lieu of commodities and Commodity Schools (footnote 4).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -1733,6 +1835,14 @@ record_sets:
       row: 66
       expected_value: All data are subject to revision. 
       label: revision note
+    - column: A
+      row: 71
+      expected_value: '** In SY 2020-2021, many schools served meals through the Summer Food Service Program
+        (SFSP) due to the COVID-19 waivers. The COVID-19 waiver which allowed schools to serve meals through
+        the Seamless Summer Option (SSO) and report separately started in SY 2021-2022. FY 2021 - 2022
+        data includes meals served through the SSO. All meals served through the SSO are eligible for
+        reimbursement as free meals. '
+      label: COVID-19 meal service footnote
     table_record_kind: total
   measures:
   - measure_id: nslp_cash_payments
@@ -1868,7 +1978,9 @@ record_sets:
     basis: fiscal
     source_period_label: Fiscal Year 1988
     notes: Federal fiscal year, October to September. Costs exclude the federal share of state administrative
-      expenses (footnote 1).
+      expenses (footnote 1). Commodity costs are the value of food distributed during the fiscal year
+      (footnote 2); breakfast cash excludes start-up costs (footnote 3); entitlement commodities include
+      cash in lieu of commodities and Commodity Schools (footnote 4).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -1901,6 +2013,14 @@ record_sets:
       row: 66
       expected_value: All data are subject to revision. 
       label: revision note
+    - column: A
+      row: 71
+      expected_value: '** In SY 2020-2021, many schools served meals through the Summer Food Service Program
+        (SFSP) due to the COVID-19 waivers. The COVID-19 waiver which allowed schools to serve meals through
+        the Seamless Summer Option (SSO) and report separately started in SY 2021-2022. FY 2021 - 2022
+        data includes meals served through the SSO. All meals served through the SSO are eligible for
+        reimbursement as free meals. '
+      label: COVID-19 meal service footnote
     table_record_kind: total
   measures:
   - measure_id: nslp_cash_payments
@@ -2036,7 +2156,9 @@ record_sets:
     basis: fiscal
     source_period_label: Fiscal Year 1989
     notes: Federal fiscal year, October to September. Costs exclude the federal share of state administrative
-      expenses (footnote 1).
+      expenses (footnote 1). Commodity costs are the value of food distributed during the fiscal year
+      (footnote 2); breakfast cash excludes start-up costs (footnote 3); entitlement commodities include
+      cash in lieu of commodities and Commodity Schools (footnote 4).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -2069,6 +2191,14 @@ record_sets:
       row: 66
       expected_value: All data are subject to revision. 
       label: revision note
+    - column: A
+      row: 71
+      expected_value: '** In SY 2020-2021, many schools served meals through the Summer Food Service Program
+        (SFSP) due to the COVID-19 waivers. The COVID-19 waiver which allowed schools to serve meals through
+        the Seamless Summer Option (SSO) and report separately started in SY 2021-2022. FY 2021 - 2022
+        data includes meals served through the SSO. All meals served through the SSO are eligible for
+        reimbursement as free meals. '
+      label: COVID-19 meal service footnote
     table_record_kind: total
   measures:
   - measure_id: nslp_cash_payments
@@ -2204,7 +2334,9 @@ record_sets:
     basis: fiscal
     source_period_label: Fiscal Year 1990
     notes: Federal fiscal year, October to September. Costs exclude the federal share of state administrative
-      expenses (footnote 1).
+      expenses (footnote 1). Commodity costs are the value of food distributed during the fiscal year
+      (footnote 2); breakfast cash excludes start-up costs (footnote 3); entitlement commodities include
+      cash in lieu of commodities and Commodity Schools (footnote 4).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -2237,6 +2369,14 @@ record_sets:
       row: 66
       expected_value: All data are subject to revision. 
       label: revision note
+    - column: A
+      row: 71
+      expected_value: '** In SY 2020-2021, many schools served meals through the Summer Food Service Program
+        (SFSP) due to the COVID-19 waivers. The COVID-19 waiver which allowed schools to serve meals through
+        the Seamless Summer Option (SSO) and report separately started in SY 2021-2022. FY 2021 - 2022
+        data includes meals served through the SSO. All meals served through the SSO are eligible for
+        reimbursement as free meals. '
+      label: COVID-19 meal service footnote
     table_record_kind: total
   measures:
   - measure_id: nslp_cash_payments
@@ -2372,7 +2512,9 @@ record_sets:
     basis: fiscal
     source_period_label: Fiscal Year 1991
     notes: Federal fiscal year, October to September. Costs exclude the federal share of state administrative
-      expenses (footnote 1).
+      expenses (footnote 1). Commodity costs are the value of food distributed during the fiscal year
+      (footnote 2); breakfast cash excludes start-up costs (footnote 3); entitlement commodities include
+      cash in lieu of commodities and Commodity Schools (footnote 4).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -2405,6 +2547,14 @@ record_sets:
       row: 66
       expected_value: All data are subject to revision. 
       label: revision note
+    - column: A
+      row: 71
+      expected_value: '** In SY 2020-2021, many schools served meals through the Summer Food Service Program
+        (SFSP) due to the COVID-19 waivers. The COVID-19 waiver which allowed schools to serve meals through
+        the Seamless Summer Option (SSO) and report separately started in SY 2021-2022. FY 2021 - 2022
+        data includes meals served through the SSO. All meals served through the SSO are eligible for
+        reimbursement as free meals. '
+      label: COVID-19 meal service footnote
     table_record_kind: total
   measures:
   - measure_id: nslp_cash_payments
@@ -2540,7 +2690,9 @@ record_sets:
     basis: fiscal
     source_period_label: Fiscal Year 1992
     notes: Federal fiscal year, October to September. Costs exclude the federal share of state administrative
-      expenses (footnote 1).
+      expenses (footnote 1). Commodity costs are the value of food distributed during the fiscal year
+      (footnote 2); breakfast cash excludes start-up costs (footnote 3); entitlement commodities include
+      cash in lieu of commodities and Commodity Schools (footnote 4).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -2573,6 +2725,14 @@ record_sets:
       row: 66
       expected_value: All data are subject to revision. 
       label: revision note
+    - column: A
+      row: 71
+      expected_value: '** In SY 2020-2021, many schools served meals through the Summer Food Service Program
+        (SFSP) due to the COVID-19 waivers. The COVID-19 waiver which allowed schools to serve meals through
+        the Seamless Summer Option (SSO) and report separately started in SY 2021-2022. FY 2021 - 2022
+        data includes meals served through the SSO. All meals served through the SSO are eligible for
+        reimbursement as free meals. '
+      label: COVID-19 meal service footnote
     table_record_kind: total
   measures:
   - measure_id: nslp_cash_payments
@@ -2708,7 +2868,9 @@ record_sets:
     basis: fiscal
     source_period_label: Fiscal Year 1993
     notes: Federal fiscal year, October to September. Costs exclude the federal share of state administrative
-      expenses (footnote 1).
+      expenses (footnote 1). Commodity costs are the value of food distributed during the fiscal year
+      (footnote 2); breakfast cash excludes start-up costs (footnote 3); entitlement commodities include
+      cash in lieu of commodities and Commodity Schools (footnote 4).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -2741,6 +2903,14 @@ record_sets:
       row: 66
       expected_value: All data are subject to revision. 
       label: revision note
+    - column: A
+      row: 71
+      expected_value: '** In SY 2020-2021, many schools served meals through the Summer Food Service Program
+        (SFSP) due to the COVID-19 waivers. The COVID-19 waiver which allowed schools to serve meals through
+        the Seamless Summer Option (SSO) and report separately started in SY 2021-2022. FY 2021 - 2022
+        data includes meals served through the SSO. All meals served through the SSO are eligible for
+        reimbursement as free meals. '
+      label: COVID-19 meal service footnote
     table_record_kind: total
   measures:
   - measure_id: nslp_cash_payments
@@ -2876,7 +3046,9 @@ record_sets:
     basis: fiscal
     source_period_label: Fiscal Year 1994
     notes: Federal fiscal year, October to September. Costs exclude the federal share of state administrative
-      expenses (footnote 1).
+      expenses (footnote 1). Commodity costs are the value of food distributed during the fiscal year
+      (footnote 2); breakfast cash excludes start-up costs (footnote 3); entitlement commodities include
+      cash in lieu of commodities and Commodity Schools (footnote 4).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -2909,6 +3081,14 @@ record_sets:
       row: 66
       expected_value: All data are subject to revision. 
       label: revision note
+    - column: A
+      row: 71
+      expected_value: '** In SY 2020-2021, many schools served meals through the Summer Food Service Program
+        (SFSP) due to the COVID-19 waivers. The COVID-19 waiver which allowed schools to serve meals through
+        the Seamless Summer Option (SSO) and report separately started in SY 2021-2022. FY 2021 - 2022
+        data includes meals served through the SSO. All meals served through the SSO are eligible for
+        reimbursement as free meals. '
+      label: COVID-19 meal service footnote
     table_record_kind: total
   measures:
   - measure_id: nslp_cash_payments
@@ -3044,7 +3224,9 @@ record_sets:
     basis: fiscal
     source_period_label: Fiscal Year 1995
     notes: Federal fiscal year, October to September. Costs exclude the federal share of state administrative
-      expenses (footnote 1).
+      expenses (footnote 1). Commodity costs are the value of food distributed during the fiscal year
+      (footnote 2); breakfast cash excludes start-up costs (footnote 3); entitlement commodities include
+      cash in lieu of commodities and Commodity Schools (footnote 4).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -3077,6 +3259,14 @@ record_sets:
       row: 66
       expected_value: All data are subject to revision. 
       label: revision note
+    - column: A
+      row: 71
+      expected_value: '** In SY 2020-2021, many schools served meals through the Summer Food Service Program
+        (SFSP) due to the COVID-19 waivers. The COVID-19 waiver which allowed schools to serve meals through
+        the Seamless Summer Option (SSO) and report separately started in SY 2021-2022. FY 2021 - 2022
+        data includes meals served through the SSO. All meals served through the SSO are eligible for
+        reimbursement as free meals. '
+      label: COVID-19 meal service footnote
     table_record_kind: total
   measures:
   - measure_id: nslp_cash_payments
@@ -3212,7 +3402,9 @@ record_sets:
     basis: fiscal
     source_period_label: Fiscal Year 1996
     notes: Federal fiscal year, October to September. Costs exclude the federal share of state administrative
-      expenses (footnote 1).
+      expenses (footnote 1). Commodity costs are the value of food distributed during the fiscal year
+      (footnote 2); breakfast cash excludes start-up costs (footnote 3); entitlement commodities include
+      cash in lieu of commodities and Commodity Schools (footnote 4).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -3245,6 +3437,14 @@ record_sets:
       row: 66
       expected_value: All data are subject to revision. 
       label: revision note
+    - column: A
+      row: 71
+      expected_value: '** In SY 2020-2021, many schools served meals through the Summer Food Service Program
+        (SFSP) due to the COVID-19 waivers. The COVID-19 waiver which allowed schools to serve meals through
+        the Seamless Summer Option (SSO) and report separately started in SY 2021-2022. FY 2021 - 2022
+        data includes meals served through the SSO. All meals served through the SSO are eligible for
+        reimbursement as free meals. '
+      label: COVID-19 meal service footnote
     table_record_kind: total
   measures:
   - measure_id: nslp_cash_payments
@@ -3380,7 +3580,9 @@ record_sets:
     basis: fiscal
     source_period_label: Fiscal Year 1997
     notes: Federal fiscal year, October to September. Costs exclude the federal share of state administrative
-      expenses (footnote 1).
+      expenses (footnote 1). Commodity costs are the value of food distributed during the fiscal year
+      (footnote 2); breakfast cash excludes start-up costs (footnote 3); entitlement commodities include
+      cash in lieu of commodities and Commodity Schools (footnote 4).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -3413,6 +3615,14 @@ record_sets:
       row: 66
       expected_value: All data are subject to revision. 
       label: revision note
+    - column: A
+      row: 71
+      expected_value: '** In SY 2020-2021, many schools served meals through the Summer Food Service Program
+        (SFSP) due to the COVID-19 waivers. The COVID-19 waiver which allowed schools to serve meals through
+        the Seamless Summer Option (SSO) and report separately started in SY 2021-2022. FY 2021 - 2022
+        data includes meals served through the SSO. All meals served through the SSO are eligible for
+        reimbursement as free meals. '
+      label: COVID-19 meal service footnote
     table_record_kind: total
   measures:
   - measure_id: nslp_cash_payments
@@ -3548,7 +3758,9 @@ record_sets:
     basis: fiscal
     source_period_label: Fiscal Year 1998
     notes: Federal fiscal year, October to September. Costs exclude the federal share of state administrative
-      expenses (footnote 1).
+      expenses (footnote 1). Commodity costs are the value of food distributed during the fiscal year
+      (footnote 2); breakfast cash excludes start-up costs (footnote 3); entitlement commodities include
+      cash in lieu of commodities and Commodity Schools (footnote 4).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -3581,6 +3793,14 @@ record_sets:
       row: 66
       expected_value: All data are subject to revision. 
       label: revision note
+    - column: A
+      row: 71
+      expected_value: '** In SY 2020-2021, many schools served meals through the Summer Food Service Program
+        (SFSP) due to the COVID-19 waivers. The COVID-19 waiver which allowed schools to serve meals through
+        the Seamless Summer Option (SSO) and report separately started in SY 2021-2022. FY 2021 - 2022
+        data includes meals served through the SSO. All meals served through the SSO are eligible for
+        reimbursement as free meals. '
+      label: COVID-19 meal service footnote
     table_record_kind: total
   measures:
   - measure_id: nslp_cash_payments
@@ -3716,7 +3936,9 @@ record_sets:
     basis: fiscal
     source_period_label: Fiscal Year 1999
     notes: Federal fiscal year, October to September. Costs exclude the federal share of state administrative
-      expenses (footnote 1).
+      expenses (footnote 1). Commodity costs are the value of food distributed during the fiscal year
+      (footnote 2); breakfast cash excludes start-up costs (footnote 3); entitlement commodities include
+      cash in lieu of commodities and Commodity Schools (footnote 4).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -3749,6 +3971,14 @@ record_sets:
       row: 66
       expected_value: All data are subject to revision. 
       label: revision note
+    - column: A
+      row: 71
+      expected_value: '** In SY 2020-2021, many schools served meals through the Summer Food Service Program
+        (SFSP) due to the COVID-19 waivers. The COVID-19 waiver which allowed schools to serve meals through
+        the Seamless Summer Option (SSO) and report separately started in SY 2021-2022. FY 2021 - 2022
+        data includes meals served through the SSO. All meals served through the SSO are eligible for
+        reimbursement as free meals. '
+      label: COVID-19 meal service footnote
     table_record_kind: total
   measures:
   - measure_id: nslp_cash_payments
@@ -3884,7 +4114,9 @@ record_sets:
     basis: fiscal
     source_period_label: Fiscal Year 2000
     notes: Federal fiscal year, October to September. Costs exclude the federal share of state administrative
-      expenses (footnote 1).
+      expenses (footnote 1). Commodity costs are the value of food distributed during the fiscal year
+      (footnote 2); breakfast cash excludes start-up costs (footnote 3); entitlement commodities include
+      cash in lieu of commodities and Commodity Schools (footnote 4).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -3917,6 +4149,14 @@ record_sets:
       row: 66
       expected_value: All data are subject to revision. 
       label: revision note
+    - column: A
+      row: 71
+      expected_value: '** In SY 2020-2021, many schools served meals through the Summer Food Service Program
+        (SFSP) due to the COVID-19 waivers. The COVID-19 waiver which allowed schools to serve meals through
+        the Seamless Summer Option (SSO) and report separately started in SY 2021-2022. FY 2021 - 2022
+        data includes meals served through the SSO. All meals served through the SSO are eligible for
+        reimbursement as free meals. '
+      label: COVID-19 meal service footnote
     table_record_kind: total
   measures:
   - measure_id: nslp_cash_payments
@@ -4052,7 +4292,9 @@ record_sets:
     basis: fiscal
     source_period_label: Fiscal Year 2001
     notes: Federal fiscal year, October to September. Costs exclude the federal share of state administrative
-      expenses (footnote 1).
+      expenses (footnote 1). Commodity costs are the value of food distributed during the fiscal year
+      (footnote 2); breakfast cash excludes start-up costs (footnote 3); entitlement commodities include
+      cash in lieu of commodities and Commodity Schools (footnote 4).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -4085,6 +4327,14 @@ record_sets:
       row: 66
       expected_value: All data are subject to revision. 
       label: revision note
+    - column: A
+      row: 71
+      expected_value: '** In SY 2020-2021, many schools served meals through the Summer Food Service Program
+        (SFSP) due to the COVID-19 waivers. The COVID-19 waiver which allowed schools to serve meals through
+        the Seamless Summer Option (SSO) and report separately started in SY 2021-2022. FY 2021 - 2022
+        data includes meals served through the SSO. All meals served through the SSO are eligible for
+        reimbursement as free meals. '
+      label: COVID-19 meal service footnote
     table_record_kind: total
   measures:
   - measure_id: nslp_cash_payments
@@ -4220,7 +4470,9 @@ record_sets:
     basis: fiscal
     source_period_label: Fiscal Year 2002
     notes: Federal fiscal year, October to September. Costs exclude the federal share of state administrative
-      expenses (footnote 1).
+      expenses (footnote 1). Commodity costs are the value of food distributed during the fiscal year
+      (footnote 2); breakfast cash excludes start-up costs (footnote 3); entitlement commodities include
+      cash in lieu of commodities and Commodity Schools (footnote 4).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -4253,6 +4505,14 @@ record_sets:
       row: 66
       expected_value: All data are subject to revision. 
       label: revision note
+    - column: A
+      row: 71
+      expected_value: '** In SY 2020-2021, many schools served meals through the Summer Food Service Program
+        (SFSP) due to the COVID-19 waivers. The COVID-19 waiver which allowed schools to serve meals through
+        the Seamless Summer Option (SSO) and report separately started in SY 2021-2022. FY 2021 - 2022
+        data includes meals served through the SSO. All meals served through the SSO are eligible for
+        reimbursement as free meals. '
+      label: COVID-19 meal service footnote
     table_record_kind: total
   measures:
   - measure_id: nslp_cash_payments
@@ -4388,7 +4648,9 @@ record_sets:
     basis: fiscal
     source_period_label: Fiscal Year 2003
     notes: Federal fiscal year, October to September. Costs exclude the federal share of state administrative
-      expenses (footnote 1).
+      expenses (footnote 1). Commodity costs are the value of food distributed during the fiscal year
+      (footnote 2); breakfast cash excludes start-up costs (footnote 3); entitlement commodities include
+      cash in lieu of commodities and Commodity Schools (footnote 4).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -4421,6 +4683,14 @@ record_sets:
       row: 66
       expected_value: All data are subject to revision. 
       label: revision note
+    - column: A
+      row: 71
+      expected_value: '** In SY 2020-2021, many schools served meals through the Summer Food Service Program
+        (SFSP) due to the COVID-19 waivers. The COVID-19 waiver which allowed schools to serve meals through
+        the Seamless Summer Option (SSO) and report separately started in SY 2021-2022. FY 2021 - 2022
+        data includes meals served through the SSO. All meals served through the SSO are eligible for
+        reimbursement as free meals. '
+      label: COVID-19 meal service footnote
     table_record_kind: total
   measures:
   - measure_id: nslp_cash_payments
@@ -4556,7 +4826,9 @@ record_sets:
     basis: fiscal
     source_period_label: Fiscal Year 2004
     notes: Federal fiscal year, October to September. Costs exclude the federal share of state administrative
-      expenses (footnote 1).
+      expenses (footnote 1). Commodity costs are the value of food distributed during the fiscal year
+      (footnote 2); breakfast cash excludes start-up costs (footnote 3); entitlement commodities include
+      cash in lieu of commodities and Commodity Schools (footnote 4).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -4589,6 +4861,14 @@ record_sets:
       row: 66
       expected_value: All data are subject to revision. 
       label: revision note
+    - column: A
+      row: 71
+      expected_value: '** In SY 2020-2021, many schools served meals through the Summer Food Service Program
+        (SFSP) due to the COVID-19 waivers. The COVID-19 waiver which allowed schools to serve meals through
+        the Seamless Summer Option (SSO) and report separately started in SY 2021-2022. FY 2021 - 2022
+        data includes meals served through the SSO. All meals served through the SSO are eligible for
+        reimbursement as free meals. '
+      label: COVID-19 meal service footnote
     table_record_kind: total
   measures:
   - measure_id: nslp_cash_payments
@@ -4724,7 +5004,9 @@ record_sets:
     basis: fiscal
     source_period_label: Fiscal Year 2005
     notes: Federal fiscal year, October to September. Costs exclude the federal share of state administrative
-      expenses (footnote 1).
+      expenses (footnote 1). Commodity costs are the value of food distributed during the fiscal year
+      (footnote 2); breakfast cash excludes start-up costs (footnote 3); entitlement commodities include
+      cash in lieu of commodities and Commodity Schools (footnote 4).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -4757,6 +5039,14 @@ record_sets:
       row: 66
       expected_value: All data are subject to revision. 
       label: revision note
+    - column: A
+      row: 71
+      expected_value: '** In SY 2020-2021, many schools served meals through the Summer Food Service Program
+        (SFSP) due to the COVID-19 waivers. The COVID-19 waiver which allowed schools to serve meals through
+        the Seamless Summer Option (SSO) and report separately started in SY 2021-2022. FY 2021 - 2022
+        data includes meals served through the SSO. All meals served through the SSO are eligible for
+        reimbursement as free meals. '
+      label: COVID-19 meal service footnote
     table_record_kind: total
   measures:
   - measure_id: nslp_cash_payments
@@ -4892,7 +5182,9 @@ record_sets:
     basis: fiscal
     source_period_label: Fiscal Year 2006
     notes: Federal fiscal year, October to September. Costs exclude the federal share of state administrative
-      expenses (footnote 1).
+      expenses (footnote 1). Commodity costs are the value of food distributed during the fiscal year
+      (footnote 2); breakfast cash excludes start-up costs (footnote 3); entitlement commodities include
+      cash in lieu of commodities and Commodity Schools (footnote 4).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -4925,6 +5217,14 @@ record_sets:
       row: 66
       expected_value: All data are subject to revision. 
       label: revision note
+    - column: A
+      row: 71
+      expected_value: '** In SY 2020-2021, many schools served meals through the Summer Food Service Program
+        (SFSP) due to the COVID-19 waivers. The COVID-19 waiver which allowed schools to serve meals through
+        the Seamless Summer Option (SSO) and report separately started in SY 2021-2022. FY 2021 - 2022
+        data includes meals served through the SSO. All meals served through the SSO are eligible for
+        reimbursement as free meals. '
+      label: COVID-19 meal service footnote
     table_record_kind: total
   measures:
   - measure_id: nslp_cash_payments
@@ -5060,7 +5360,9 @@ record_sets:
     basis: fiscal
     source_period_label: Fiscal Year 2007
     notes: Federal fiscal year, October to September. Costs exclude the federal share of state administrative
-      expenses (footnote 1).
+      expenses (footnote 1). Commodity costs are the value of food distributed during the fiscal year
+      (footnote 2); breakfast cash excludes start-up costs (footnote 3); entitlement commodities include
+      cash in lieu of commodities and Commodity Schools (footnote 4).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -5093,6 +5395,14 @@ record_sets:
       row: 66
       expected_value: All data are subject to revision. 
       label: revision note
+    - column: A
+      row: 71
+      expected_value: '** In SY 2020-2021, many schools served meals through the Summer Food Service Program
+        (SFSP) due to the COVID-19 waivers. The COVID-19 waiver which allowed schools to serve meals through
+        the Seamless Summer Option (SSO) and report separately started in SY 2021-2022. FY 2021 - 2022
+        data includes meals served through the SSO. All meals served through the SSO are eligible for
+        reimbursement as free meals. '
+      label: COVID-19 meal service footnote
     table_record_kind: total
   measures:
   - measure_id: nslp_cash_payments
@@ -5228,7 +5538,9 @@ record_sets:
     basis: fiscal
     source_period_label: Fiscal Year 2008
     notes: Federal fiscal year, October to September. Costs exclude the federal share of state administrative
-      expenses (footnote 1).
+      expenses (footnote 1). Commodity costs are the value of food distributed during the fiscal year
+      (footnote 2); breakfast cash excludes start-up costs (footnote 3); entitlement commodities include
+      cash in lieu of commodities and Commodity Schools (footnote 4).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -5261,6 +5573,14 @@ record_sets:
       row: 66
       expected_value: All data are subject to revision. 
       label: revision note
+    - column: A
+      row: 71
+      expected_value: '** In SY 2020-2021, many schools served meals through the Summer Food Service Program
+        (SFSP) due to the COVID-19 waivers. The COVID-19 waiver which allowed schools to serve meals through
+        the Seamless Summer Option (SSO) and report separately started in SY 2021-2022. FY 2021 - 2022
+        data includes meals served through the SSO. All meals served through the SSO are eligible for
+        reimbursement as free meals. '
+      label: COVID-19 meal service footnote
     table_record_kind: total
   measures:
   - measure_id: nslp_cash_payments
@@ -5396,7 +5716,9 @@ record_sets:
     basis: fiscal
     source_period_label: Fiscal Year 2009
     notes: Federal fiscal year, October to September. Costs exclude the federal share of state administrative
-      expenses (footnote 1).
+      expenses (footnote 1). Commodity costs are the value of food distributed during the fiscal year
+      (footnote 2); breakfast cash excludes start-up costs (footnote 3); entitlement commodities include
+      cash in lieu of commodities and Commodity Schools (footnote 4).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -5429,6 +5751,14 @@ record_sets:
       row: 66
       expected_value: All data are subject to revision. 
       label: revision note
+    - column: A
+      row: 71
+      expected_value: '** In SY 2020-2021, many schools served meals through the Summer Food Service Program
+        (SFSP) due to the COVID-19 waivers. The COVID-19 waiver which allowed schools to serve meals through
+        the Seamless Summer Option (SSO) and report separately started in SY 2021-2022. FY 2021 - 2022
+        data includes meals served through the SSO. All meals served through the SSO are eligible for
+        reimbursement as free meals. '
+      label: COVID-19 meal service footnote
     table_record_kind: total
   measures:
   - measure_id: nslp_cash_payments
@@ -5564,7 +5894,9 @@ record_sets:
     basis: fiscal
     source_period_label: Fiscal Year 2010
     notes: Federal fiscal year, October to September. Costs exclude the federal share of state administrative
-      expenses (footnote 1).
+      expenses (footnote 1). Commodity costs are the value of food distributed during the fiscal year
+      (footnote 2); breakfast cash excludes start-up costs (footnote 3); entitlement commodities include
+      cash in lieu of commodities and Commodity Schools (footnote 4).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -5597,6 +5929,14 @@ record_sets:
       row: 66
       expected_value: All data are subject to revision. 
       label: revision note
+    - column: A
+      row: 71
+      expected_value: '** In SY 2020-2021, many schools served meals through the Summer Food Service Program
+        (SFSP) due to the COVID-19 waivers. The COVID-19 waiver which allowed schools to serve meals through
+        the Seamless Summer Option (SSO) and report separately started in SY 2021-2022. FY 2021 - 2022
+        data includes meals served through the SSO. All meals served through the SSO are eligible for
+        reimbursement as free meals. '
+      label: COVID-19 meal service footnote
     table_record_kind: total
   measures:
   - measure_id: nslp_cash_payments
@@ -5732,7 +6072,9 @@ record_sets:
     basis: fiscal
     source_period_label: Fiscal Year 2011
     notes: Federal fiscal year, October to September. Costs exclude the federal share of state administrative
-      expenses (footnote 1).
+      expenses (footnote 1). Commodity costs are the value of food distributed during the fiscal year
+      (footnote 2); breakfast cash excludes start-up costs (footnote 3); entitlement commodities include
+      cash in lieu of commodities and Commodity Schools (footnote 4).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -5765,6 +6107,14 @@ record_sets:
       row: 66
       expected_value: All data are subject to revision. 
       label: revision note
+    - column: A
+      row: 71
+      expected_value: '** In SY 2020-2021, many schools served meals through the Summer Food Service Program
+        (SFSP) due to the COVID-19 waivers. The COVID-19 waiver which allowed schools to serve meals through
+        the Seamless Summer Option (SSO) and report separately started in SY 2021-2022. FY 2021 - 2022
+        data includes meals served through the SSO. All meals served through the SSO are eligible for
+        reimbursement as free meals. '
+      label: COVID-19 meal service footnote
     table_record_kind: total
   measures:
   - measure_id: nslp_cash_payments
@@ -5900,7 +6250,9 @@ record_sets:
     basis: fiscal
     source_period_label: Fiscal Year 2012
     notes: Federal fiscal year, October to September. Costs exclude the federal share of state administrative
-      expenses (footnote 1).
+      expenses (footnote 1). Commodity costs are the value of food distributed during the fiscal year
+      (footnote 2); breakfast cash excludes start-up costs (footnote 3); entitlement commodities include
+      cash in lieu of commodities and Commodity Schools (footnote 4).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -5933,6 +6285,14 @@ record_sets:
       row: 66
       expected_value: All data are subject to revision. 
       label: revision note
+    - column: A
+      row: 71
+      expected_value: '** In SY 2020-2021, many schools served meals through the Summer Food Service Program
+        (SFSP) due to the COVID-19 waivers. The COVID-19 waiver which allowed schools to serve meals through
+        the Seamless Summer Option (SSO) and report separately started in SY 2021-2022. FY 2021 - 2022
+        data includes meals served through the SSO. All meals served through the SSO are eligible for
+        reimbursement as free meals. '
+      label: COVID-19 meal service footnote
     table_record_kind: total
   measures:
   - measure_id: nslp_cash_payments
@@ -6068,7 +6428,9 @@ record_sets:
     basis: fiscal
     source_period_label: Fiscal Year 2013
     notes: Federal fiscal year, October to September. Costs exclude the federal share of state administrative
-      expenses (footnote 1).
+      expenses (footnote 1). Commodity costs are the value of food distributed during the fiscal year
+      (footnote 2); breakfast cash excludes start-up costs (footnote 3); entitlement commodities include
+      cash in lieu of commodities and Commodity Schools (footnote 4).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -6101,6 +6463,14 @@ record_sets:
       row: 66
       expected_value: All data are subject to revision. 
       label: revision note
+    - column: A
+      row: 71
+      expected_value: '** In SY 2020-2021, many schools served meals through the Summer Food Service Program
+        (SFSP) due to the COVID-19 waivers. The COVID-19 waiver which allowed schools to serve meals through
+        the Seamless Summer Option (SSO) and report separately started in SY 2021-2022. FY 2021 - 2022
+        data includes meals served through the SSO. All meals served through the SSO are eligible for
+        reimbursement as free meals. '
+      label: COVID-19 meal service footnote
     table_record_kind: total
   measures:
   - measure_id: nslp_cash_payments
@@ -6236,7 +6606,9 @@ record_sets:
     basis: fiscal
     source_period_label: Fiscal Year 2014
     notes: Federal fiscal year, October to September. Costs exclude the federal share of state administrative
-      expenses (footnote 1).
+      expenses (footnote 1). Commodity costs are the value of food distributed during the fiscal year
+      (footnote 2); breakfast cash excludes start-up costs (footnote 3); entitlement commodities include
+      cash in lieu of commodities and Commodity Schools (footnote 4).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -6269,6 +6641,14 @@ record_sets:
       row: 66
       expected_value: All data are subject to revision. 
       label: revision note
+    - column: A
+      row: 71
+      expected_value: '** In SY 2020-2021, many schools served meals through the Summer Food Service Program
+        (SFSP) due to the COVID-19 waivers. The COVID-19 waiver which allowed schools to serve meals through
+        the Seamless Summer Option (SSO) and report separately started in SY 2021-2022. FY 2021 - 2022
+        data includes meals served through the SSO. All meals served through the SSO are eligible for
+        reimbursement as free meals. '
+      label: COVID-19 meal service footnote
     table_record_kind: total
   measures:
   - measure_id: nslp_cash_payments
@@ -6404,7 +6784,9 @@ record_sets:
     basis: fiscal
     source_period_label: Fiscal Year 2015
     notes: Federal fiscal year, October to September. Costs exclude the federal share of state administrative
-      expenses (footnote 1).
+      expenses (footnote 1). Commodity costs are the value of food distributed during the fiscal year
+      (footnote 2); breakfast cash excludes start-up costs (footnote 3); entitlement commodities include
+      cash in lieu of commodities and Commodity Schools (footnote 4).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -6437,6 +6819,14 @@ record_sets:
       row: 66
       expected_value: All data are subject to revision. 
       label: revision note
+    - column: A
+      row: 71
+      expected_value: '** In SY 2020-2021, many schools served meals through the Summer Food Service Program
+        (SFSP) due to the COVID-19 waivers. The COVID-19 waiver which allowed schools to serve meals through
+        the Seamless Summer Option (SSO) and report separately started in SY 2021-2022. FY 2021 - 2022
+        data includes meals served through the SSO. All meals served through the SSO are eligible for
+        reimbursement as free meals. '
+      label: COVID-19 meal service footnote
     table_record_kind: total
   measures:
   - measure_id: nslp_cash_payments
@@ -6572,7 +6962,9 @@ record_sets:
     basis: fiscal
     source_period_label: Fiscal Year 2016
     notes: Federal fiscal year, October to September. Costs exclude the federal share of state administrative
-      expenses (footnote 1).
+      expenses (footnote 1). Commodity costs are the value of food distributed during the fiscal year
+      (footnote 2); breakfast cash excludes start-up costs (footnote 3); entitlement commodities include
+      cash in lieu of commodities and Commodity Schools (footnote 4).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -6605,6 +6997,14 @@ record_sets:
       row: 66
       expected_value: All data are subject to revision. 
       label: revision note
+    - column: A
+      row: 71
+      expected_value: '** In SY 2020-2021, many schools served meals through the Summer Food Service Program
+        (SFSP) due to the COVID-19 waivers. The COVID-19 waiver which allowed schools to serve meals through
+        the Seamless Summer Option (SSO) and report separately started in SY 2021-2022. FY 2021 - 2022
+        data includes meals served through the SSO. All meals served through the SSO are eligible for
+        reimbursement as free meals. '
+      label: COVID-19 meal service footnote
     table_record_kind: total
   measures:
   - measure_id: nslp_cash_payments
@@ -6725,7 +7125,9 @@ record_sets:
     basis: fiscal
     source_period_label: Fiscal Year 2017
     notes: Federal fiscal year, October to September. Costs exclude the federal share of state administrative
-      expenses (footnote 1).
+      expenses (footnote 1). Commodity costs are the value of food distributed during the fiscal year
+      (footnote 2); breakfast cash excludes start-up costs (footnote 3); entitlement commodities include
+      cash in lieu of commodities and Commodity Schools (footnote 4).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -6758,6 +7160,14 @@ record_sets:
       row: 66
       expected_value: All data are subject to revision. 
       label: revision note
+    - column: A
+      row: 71
+      expected_value: '** In SY 2020-2021, many schools served meals through the Summer Food Service Program
+        (SFSP) due to the COVID-19 waivers. The COVID-19 waiver which allowed schools to serve meals through
+        the Seamless Summer Option (SSO) and report separately started in SY 2021-2022. FY 2021 - 2022
+        data includes meals served through the SSO. All meals served through the SSO are eligible for
+        reimbursement as free meals. '
+      label: COVID-19 meal service footnote
     table_record_kind: total
   measures:
   - measure_id: nslp_cash_payments
@@ -6893,7 +7303,9 @@ record_sets:
     basis: fiscal
     source_period_label: Fiscal Year 2018
     notes: Federal fiscal year, October to September. Costs exclude the federal share of state administrative
-      expenses (footnote 1).
+      expenses (footnote 1). Commodity costs are the value of food distributed during the fiscal year
+      (footnote 2); breakfast cash excludes start-up costs (footnote 3); entitlement commodities include
+      cash in lieu of commodities and Commodity Schools (footnote 4).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -6926,6 +7338,14 @@ record_sets:
       row: 66
       expected_value: All data are subject to revision. 
       label: revision note
+    - column: A
+      row: 71
+      expected_value: '** In SY 2020-2021, many schools served meals through the Summer Food Service Program
+        (SFSP) due to the COVID-19 waivers. The COVID-19 waiver which allowed schools to serve meals through
+        the Seamless Summer Option (SSO) and report separately started in SY 2021-2022. FY 2021 - 2022
+        data includes meals served through the SSO. All meals served through the SSO are eligible for
+        reimbursement as free meals. '
+      label: COVID-19 meal service footnote
     table_record_kind: total
   measures:
   - measure_id: nslp_cash_payments
@@ -7046,7 +7466,9 @@ record_sets:
     basis: fiscal
     source_period_label: Fiscal Year 2019
     notes: Federal fiscal year, October to September. Costs exclude the federal share of state administrative
-      expenses (footnote 1).
+      expenses (footnote 1). Commodity costs are the value of food distributed during the fiscal year
+      (footnote 2); breakfast cash excludes start-up costs (footnote 3); entitlement commodities include
+      cash in lieu of commodities and Commodity Schools (footnote 4).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -7079,6 +7501,14 @@ record_sets:
       row: 66
       expected_value: All data are subject to revision. 
       label: revision note
+    - column: A
+      row: 71
+      expected_value: '** In SY 2020-2021, many schools served meals through the Summer Food Service Program
+        (SFSP) due to the COVID-19 waivers. The COVID-19 waiver which allowed schools to serve meals through
+        the Seamless Summer Option (SSO) and report separately started in SY 2021-2022. FY 2021 - 2022
+        data includes meals served through the SSO. All meals served through the SSO are eligible for
+        reimbursement as free meals. '
+      label: COVID-19 meal service footnote
     table_record_kind: total
   measures:
   - measure_id: nslp_cash_payments
@@ -7214,7 +7644,9 @@ record_sets:
     basis: fiscal
     source_period_label: Fiscal Year 2020
     notes: Federal fiscal year, October to September. Costs exclude the federal share of state administrative
-      expenses (footnote 1).
+      expenses (footnote 1). Commodity costs are the value of food distributed during the fiscal year
+      (footnote 2); breakfast cash excludes start-up costs (footnote 3); entitlement commodities include
+      cash in lieu of commodities and Commodity Schools (footnote 4).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -7247,6 +7679,14 @@ record_sets:
       row: 66
       expected_value: All data are subject to revision. 
       label: revision note
+    - column: A
+      row: 71
+      expected_value: '** In SY 2020-2021, many schools served meals through the Summer Food Service Program
+        (SFSP) due to the COVID-19 waivers. The COVID-19 waiver which allowed schools to serve meals through
+        the Seamless Summer Option (SSO) and report separately started in SY 2021-2022. FY 2021 - 2022
+        data includes meals served through the SSO. All meals served through the SSO are eligible for
+        reimbursement as free meals. '
+      label: COVID-19 meal service footnote
     table_record_kind: total
   measures:
   - measure_id: nslp_cash_payments
@@ -7381,8 +7821,12 @@ record_sets:
     end_date: '2021-09-30'
     basis: fiscal
     source_period_label: Fiscal Year 2021
-    notes: Federal fiscal year, October to September. Costs exclude the federal share of state administrative
-      expenses (footnote 1).
+    notes: 'Federal fiscal year, October to September. Costs exclude the federal share of state administrative
+      expenses (footnote 1). Commodity costs are the value of food distributed during the fiscal year
+      (footnote 2); breakfast cash excludes start-up costs (footnote 3); entitlement commodities include
+      cash in lieu of commodities and Commodity Schools (footnote 4). FNS''s ** footnote: in school year
+      2020-21 many schools served meals through the Summer Food Service Program under COVID-19 waivers,
+      and fiscal year 2021 data include meals served through the Seamless Summer Option.'
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -7415,6 +7859,14 @@ record_sets:
       row: 66
       expected_value: All data are subject to revision. 
       label: revision note
+    - column: A
+      row: 71
+      expected_value: '** In SY 2020-2021, many schools served meals through the Summer Food Service Program
+        (SFSP) due to the COVID-19 waivers. The COVID-19 waiver which allowed schools to serve meals through
+        the Seamless Summer Option (SSO) and report separately started in SY 2021-2022. FY 2021 - 2022
+        data includes meals served through the SSO. All meals served through the SSO are eligible for
+        reimbursement as free meals. '
+      label: COVID-19 meal service footnote
     table_record_kind: total
   measures:
   - measure_id: nslp_cash_payments
@@ -7549,8 +8001,12 @@ record_sets:
     end_date: '2022-09-30'
     basis: fiscal
     source_period_label: Fiscal Year 2022
-    notes: Federal fiscal year, October to September. Costs exclude the federal share of state administrative
-      expenses (footnote 1).
+    notes: 'Federal fiscal year, October to September. Costs exclude the federal share of state administrative
+      expenses (footnote 1). Commodity costs are the value of food distributed during the fiscal year
+      (footnote 2); breakfast cash excludes start-up costs (footnote 3); entitlement commodities include
+      cash in lieu of commodities and Commodity Schools (footnote 4). FNS''s ** footnote: fiscal year
+      2022 data include meals served through the Seamless Summer Option under COVID-19 waivers, all of
+      which are eligible for reimbursement as free meals.'
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -7583,6 +8039,14 @@ record_sets:
       row: 66
       expected_value: All data are subject to revision. 
       label: revision note
+    - column: A
+      row: 71
+      expected_value: '** In SY 2020-2021, many schools served meals through the Summer Food Service Program
+        (SFSP) due to the COVID-19 waivers. The COVID-19 waiver which allowed schools to serve meals through
+        the Seamless Summer Option (SSO) and report separately started in SY 2021-2022. FY 2021 - 2022
+        data includes meals served through the SSO. All meals served through the SSO are eligible for
+        reimbursement as free meals. '
+      label: COVID-19 meal service footnote
     table_record_kind: total
   measures:
   - measure_id: nslp_cash_payments
@@ -7718,7 +8182,9 @@ record_sets:
     basis: fiscal
     source_period_label: Fiscal Year 2023
     notes: Federal fiscal year, October to September. Costs exclude the federal share of state administrative
-      expenses (footnote 1).
+      expenses (footnote 1). Commodity costs are the value of food distributed during the fiscal year
+      (footnote 2); breakfast cash excludes start-up costs (footnote 3); entitlement commodities include
+      cash in lieu of commodities and Commodity Schools (footnote 4).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -7751,6 +8217,14 @@ record_sets:
       row: 66
       expected_value: All data are subject to revision. 
       label: revision note
+    - column: A
+      row: 71
+      expected_value: '** In SY 2020-2021, many schools served meals through the Summer Food Service Program
+        (SFSP) due to the COVID-19 waivers. The COVID-19 waiver which allowed schools to serve meals through
+        the Seamless Summer Option (SSO) and report separately started in SY 2021-2022. FY 2021 - 2022
+        data includes meals served through the SSO. All meals served through the SSO are eligible for
+        reimbursement as free meals. '
+      label: COVID-19 meal service footnote
     table_record_kind: total
   measures:
   - measure_id: nslp_cash_payments
@@ -7886,7 +8360,9 @@ record_sets:
     basis: fiscal
     source_period_label: Fiscal Year 2024
     notes: Federal fiscal year, October to September. Costs exclude the federal share of state administrative
-      expenses (footnote 1).
+      expenses (footnote 1). Commodity costs are the value of food distributed during the fiscal year
+      (footnote 2); breakfast cash excludes start-up costs (footnote 3); entitlement commodities include
+      cash in lieu of commodities and Commodity Schools (footnote 4).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -7919,6 +8395,14 @@ record_sets:
       row: 66
       expected_value: All data are subject to revision. 
       label: revision note
+    - column: A
+      row: 71
+      expected_value: '** In SY 2020-2021, many schools served meals through the Summer Food Service Program
+        (SFSP) due to the COVID-19 waivers. The COVID-19 waiver which allowed schools to serve meals through
+        the Seamless Summer Option (SSO) and report separately started in SY 2021-2022. FY 2021 - 2022
+        data includes meals served through the SSO. All meals served through the SSO are eligible for
+        reimbursement as free meals. '
+      label: COVID-19 meal service footnote
     table_record_kind: total
   measures:
   - measure_id: nslp_cash_payments
@@ -8054,7 +8538,9 @@ record_sets:
     basis: fiscal
     source_period_label: Fiscal Year 2025
     notes: Federal fiscal year, October to September. Costs exclude the federal share of state administrative
-      expenses (footnote 1).
+      expenses (footnote 1). Commodity costs are the value of food distributed during the fiscal year
+      (footnote 2); breakfast cash excludes start-up costs (footnote 3); entitlement commodities include
+      cash in lieu of commodities and Commodity Schools (footnote 4).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -8087,6 +8573,14 @@ record_sets:
       row: 66
       expected_value: All data are subject to revision. 
       label: revision note
+    - column: A
+      row: 71
+      expected_value: '** In SY 2020-2021, many schools served meals through the Summer Food Service Program
+        (SFSP) due to the COVID-19 waivers. The COVID-19 waiver which allowed schools to serve meals through
+        the Seamless Summer Option (SSO) and report separately started in SY 2021-2022. FY 2021 - 2022
+        data includes meals served through the SSO. All meals served through the SSO are eligible for
+        reimbursement as free meals. '
+      label: COVID-19 meal service footnote
     table_record_kind: total
   measures:
   - measure_id: nslp_cash_payments

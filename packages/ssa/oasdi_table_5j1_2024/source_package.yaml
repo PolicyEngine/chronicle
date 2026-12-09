@@ -34,8 +34,10 @@ record_sets:
     end_date: '2024-12-31'
     basis: calendar
     source_period_label: '2024'
-    notes: Benefits paid during calendar year 2024, estimated by SSA from the Master Beneficiary Record;
-      unnegotiated checks are not deducted and lump-sum death payments are excluded.
+    notes: 'Benefits paid during calendar year 2024, estimated by SSA from the Master Beneficiary Record;
+      unnegotiated checks are not deducted and lump-sum death payments are excluded. The All areas row
+      is SSA''s total for the table: it includes the outlying areas, foreign countries and unknown rows,
+      which this package does not emit, so it exceeds the sum of the states and DC.'
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -49,9 +51,9 @@ record_sets:
     label: All areas
     ordinal: 0
     row_number: 4
-    geography_id: 0100000US
-    geography_level: country
-    geography_name: United States
+    geography_id: ssa:all_areas
+    geography_level: statistical_scope
+    geography_name: 'All areas: states, DC, outlying areas, foreign countries and unknown'
     geography_vintage: current
     expected_row_header_column: C
     expected_row_header: All areas

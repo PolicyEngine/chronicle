@@ -14,6 +14,7 @@ from decimal import Decimal
 from functools import cache
 import hashlib
 from pathlib import Path
+import shutil
 
 import openpyxl
 import pytest
@@ -21,6 +22,10 @@ import yaml
 
 from chronicle.bundle import DEFAULT_BUNDLE_SOURCES
 from chronicle.source_package import SOURCE_PACKAGE_ALIASES, load_source_package
+from chronicle.sources.us_poverty_gap_packages import (
+    WIC_RESOURCE_DIRECTORY,
+    build_usda_fns_wic_package,
+)
 
 REPO = Path(__file__).resolve().parents[1]
 PACKAGE_ID = "usda-fns-wic-program-participation-costs"
@@ -151,6 +156,65 @@ def test_fiscal_2024_costs_match_the_figures_povcalc_reads():
     assert facts[2024, "food_costs"].value == 4_912_700_000
     assert facts[2024, "nsa_costs"].value == 2_264_800_000
     assert facts[2024, "total_costs"].value == 7_340_300_000
+
+
+def test_coverage_notes_follow_each_record_set_and_the_fns_footnotes():
+    sheet = openpyxl.load_workbook(DATA / "wisummary-11.xlsx", data_only=True)[SHEET]
+    footnotes = [
+        cell.value
+        for (cell,) in sheet.iter_rows(min_col=1, max_col=1)
+        if isinstance(cell.value, str) and cell.value.startswith("1]")
+    ]
+    assert len(footnotes) == 1
+    assert "program evaluation" in footnotes[0]
+    assert "Farmers' Market Nutrition Program" in footnotes[0]
+    costs = {"food_costs", "nsa_costs", "total_costs"}
+    for (year, measure_id), fact in _facts().items():
+        note = fact.period_coverage.notes
+        is_cost = measure_id in costs
+        assert ("twelve monthly counts" in note) != is_cost, (year, measure_id)
+        assert ("Farmers' Market Nutrition Program" in note) == is_cost
+        assert ("preliminary" in note) == (year == 2025), (year, measure_id)
+
+
+def _workbook_copy(root: Path) -> Path:
+    target = root / "db" / WIC_RESOURCE_DIRECTORY
+    target.mkdir(parents=True)
+    for name in ("manifest.yaml", "wisummary-11.xlsx"):
+        shutil.copy2(DATA / name, target / name)
+    return target / "wisummary-11.xlsx"
+
+
+def _set_cell(path: Path, address: str, value: object) -> None:
+    workbook = openpyxl.load_workbook(path)
+    workbook[SHEET][address] = value
+    workbook.save(path)
+
+
+def test_generator_builds_from_an_unchanged_copy(tmp_path):
+    _workbook_copy(tmp_path)
+    package = build_usda_fns_wic_package(tmp_path)
+    assert len(package["record_sets"]) == 2 * len(range(1977, 2026))
+
+
+def test_generator_rejects_a_rescaled_heading(tmp_path):
+    _set_cell(_workbook_copy(tmp_path), "B3", "Total Participation* (Millions)")
+    with pytest.raises(ValueError, match="average_monthly_participation"):
+        build_usda_fns_wic_package(tmp_path)
+
+
+def test_generator_rejects_text_in_a_value_cell(tmp_path):
+    address = f"B{workbook_rows()[1980]['row']}"
+    _set_cell(_workbook_copy(tmp_path), address, "848")
+    with pytest.raises(ValueError, match="not a number"):
+        build_usda_fns_wic_package(tmp_path)
+
+
+def test_generator_rejects_a_lost_final_year(tmp_path):
+    address = f"A{workbook_rows()[2025]['row']}"
+    _set_cell(_workbook_copy(tmp_path), address, "FY 2025")
+    with pytest.raises(ValueError, match="do not run 1977 to 2025"):
+        build_usda_fns_wic_package(tmp_path)
 
 
 def test_package_joins_the_default_bundle():

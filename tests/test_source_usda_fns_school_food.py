@@ -14,6 +14,7 @@ from decimal import Decimal
 from functools import cache
 import hashlib
 from pathlib import Path
+import shutil
 
 import openpyxl
 import pytest
@@ -21,6 +22,10 @@ import yaml
 
 from chronicle.bundle import DEFAULT_BUNDLE_SOURCES
 from chronicle.source_package import SOURCE_PACKAGE_ALIASES, load_source_package
+from chronicle.sources.us_poverty_gap_packages import (
+    SCHOOL_FOOD_RESOURCE_DIRECTORY,
+    build_usda_fns_school_food_package,
+)
 
 REPO = Path(__file__).resolve().parents[1]
 PACKAGE_ID = "usda-fns-school-food-program-costs"
@@ -181,6 +186,71 @@ def test_fiscal_2024_costs_match_the_figures_povcalc_reads():
     assert round(facts[2024, "commodity_costs_total"].value, -5) == 1_563_300_000
 
 
+def test_fiscal_2021_and_2022_carry_the_pandemic_meal_service_footnote():
+    sheet = openpyxl.load_workbook(DATA / "cncost-11.xlsx", data_only=True)[SHEET]
+    footnotes = [
+        cell.value
+        for (cell,) in sheet.iter_rows(min_col=1, max_col=1)
+        if isinstance(cell.value, str) and cell.value.startswith("**")
+    ]
+    assert len(footnotes) == 1
+    assert "Seamless Summer Option" in footnotes[0]
+    assert "FY 2021 - 2022" in footnotes[0]
+    for (year, measure_id), fact in _facts().items():
+        flagged = "Seamless Summer Option" in fact.period_coverage.notes
+        assert flagged == (year in (2021, 2022)), (year, measure_id)
+
+
+def test_every_numbered_footnote_on_the_sheet_reaches_the_notes():
+    sheet = openpyxl.load_workbook(DATA / "cncost-11.xlsx", data_only=True)[SHEET]
+    numbered = sorted(
+        cell.value[0]
+        for (cell,) in sheet.iter_rows(min_col=1, max_col=1)
+        if isinstance(cell.value, str) and cell.value[:2] in {"1]", "2]", "3]", "4]"}
+    )
+    assert numbered == ["1", "2", "3", "4"]
+    for fact in package_build()[2]:
+        for number in numbered:
+            assert f"(footnote {number})" in fact.period_coverage.notes
+
+
+def _workbook_copy(root: Path) -> Path:
+    target = root / "db" / SCHOOL_FOOD_RESOURCE_DIRECTORY
+    target.mkdir(parents=True)
+    for name in ("manifest.yaml", "cncost-11.xlsx"):
+        shutil.copy2(DATA / name, target / name)
+    return target / "cncost-11.xlsx"
+
+
+def _set_cell(path: Path, address: str, value: object) -> None:
+    workbook = openpyxl.load_workbook(path)
+    workbook[SHEET][address] = value
+    workbook.save(path)
+
+
+def test_generator_builds_from_an_unchanged_copy(tmp_path):
+    _workbook_copy(tmp_path)
+    package = build_usda_fns_school_food_package(tmp_path)
+    assert len(package["record_sets"]) == len(range(1977, 2026))
+
+
+def test_generator_rejects_a_heading_for_another_program(tmp_path):
+    _set_cell(_workbook_copy(tmp_path), "B4", "Cash Payments School Breakfast 3]")
+    with pytest.raises(ValueError, match="nslp_cash_payments"):
+        build_usda_fns_school_food_package(tmp_path)
+
+
+@pytest.mark.parametrize(
+    ("column", "value"),
+    [("B", None), ("B", "--"), ("G", "n/a")],
+)
+def test_generator_allows_gaps_only_where_fns_prints_them(tmp_path, column, value):
+    address = f"{column}{workbook_rows()[2000]['row']}"
+    _set_cell(_workbook_copy(tmp_path), address, value)
+    with pytest.raises(ValueError, match="not a number"):
+        build_usda_fns_school_food_package(tmp_path)
+
+
 def test_package_joins_the_default_bundle():
     assert SOURCE_PACKAGE_ALIASES[PACKAGE_ID] == Path(
         PACKAGE_PATH.removeprefix("packages/")
@@ -210,7 +280,7 @@ def test_selectors_guard_the_title_date_headings_unit_note_and_every_year_label(
         if year >= FIRST_OCTOBER_FISCAL_YEAR
     ]
     assert _guarded_addresses() == sorted(
-        ["A1", "A2", "B7", "A66"]
+        ["A1", "A2", "B7", "A66", "A71"]
         + [f"{column}4" for column in MEASURES.values()]
         + [f"A{row}" for row in year_rows]
     )

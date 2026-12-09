@@ -15,6 +15,7 @@ from functools import cache
 import hashlib
 from pathlib import Path
 import shutil
+from datetime import datetime
 
 import openpyxl
 import pytest
@@ -238,6 +239,21 @@ def test_facts_carry_december_2024_and_the_program_constraint():
         ] == [(PROGRAM_DIMENSION, "==", value_id)], (value_id, measure_id)
 
 
+def test_rent_and_spending_carry_the_dictionary_definitions():
+    """The 2024 dictionary: rent is a gross payment toward rent and utilities,
+    averaged without zero or missing values; spending is per occupied unit."""
+    for (value_id, measure_id), fact in _facts().items():
+        notes = fact.period_coverage.notes
+        if measure_id == "average_household_rent_contribution_per_month":
+            assert "gross" in fact.layout.measure_label, value_id
+            assert "utilities" in fact.layout.measure_label, value_id
+            assert "excludes zero and missing values" in notes, value_id
+        if measure_id == "average_hud_expenditure_per_occupied_unit_month":
+            assert "per occupied unit" in fact.layout.measure_label, value_id
+            assert "divided by occupied units" in notes, value_id
+            assert "administrative cost" in notes, value_id
+
+
 def test_package_joins_the_default_bundle():
     assert SOURCE_PACKAGE_ALIASES[PACKAGE_ID] == Path(
         PACKAGE_PATH.removeprefix("packages/")
@@ -285,6 +301,50 @@ def test_generator_rejects_an_unknown_program_code(tmp_path):
         build_hud_picture_subsidized_households_package(tmp_path)
 
 
+def test_generator_rejects_text_in_a_selected_numeric_cell(tmp_path):
+    _set_cell(_copy_resources(tmp_path), "public_housing", "hh_income", "17,000")
+    with pytest.raises(ValueError, match="not a number"):
+        build_hud_picture_subsidized_households_package(tmp_path)
+
+
+def test_generator_rejects_a_populated_row_without_a_program_code(tmp_path):
+    _set_cell(_copy_resources(tmp_path), "public_housing", "program", None)
+    with pytest.raises(ValueError, match="no program code"):
+        build_hud_picture_subsidized_households_package(tmp_path)
+
+
+def test_generator_rejects_a_missing_program_row(tmp_path):
+    path = _copy_resources(tmp_path)
+    workbook = openpyxl.load_workbook(path)
+    workbook[SHEET].delete_rows(workbook_rows()["public_housing"]["row"])
+    workbook.save(path)
+    with pytest.raises(ValueError, match="lacks the rows for program codes"):
+        build_hud_picture_subsidized_households_package(tmp_path)
+
+
+def test_generator_rejects_a_repeated_column_heading(tmp_path):
+    path = _copy_resources(tmp_path)
+    workbook = openpyxl.load_workbook(path)
+    sheet = workbook[SHEET]
+    sheet.cell(row=1, column=sheet.max_column + 1, value="hh_income")
+    workbook.save(path)
+    with pytest.raises(ValueError, match="repeats the 'hh_income' column"):
+        build_hud_picture_subsidized_households_package(tmp_path)
+
+
+def test_generator_rejects_another_extract_date(tmp_path):
+    path = _copy_resources(tmp_path)
+    _set_cell(path, "public_housing", "Quarter", datetime(2023, 12, 31))
+    with pytest.raises(ValueError, match="December 2024 extract"):
+        build_hud_picture_subsidized_households_package(tmp_path)
+
+
+def test_generator_builds_from_an_unchanged_copy(tmp_path):
+    _copy_resources(tmp_path)
+    package = build_hud_picture_subsidized_households_package(tmp_path)
+    assert len(package["record_sets"]) == 24
+
+
 def _guarded_addresses() -> list[str]:
     spec = yaml.safe_load(
         (REPO / PACKAGE_PATH / "source_package.yaml").read_text("utf-8")
@@ -300,11 +360,11 @@ def _guarded_addresses() -> list[str]:
     return sorted(addresses)
 
 
-def test_selectors_guard_each_row_label_level_program_and_variable_name():
+def test_selectors_guard_each_row_label_level_program_date_and_variable_name():
     columns = header_columns()
     expected = {f"{columns[variable]}1" for variable, _, _ in MEASURES.values()}
     for row in workbook_rows().values():
-        for variable in ("gsl", "sumlevel", "program", "program_label"):
+        for variable in ("gsl", "sumlevel", "program", "program_label", "Quarter"):
             expected.add(f"{columns[variable]}{row['row']}")
     assert _guarded_addresses() == sorted(expected)
 
