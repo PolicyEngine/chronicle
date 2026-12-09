@@ -690,7 +690,12 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         # rates and their 108 standard errors or margins of error, in one new
         # publisher (census_sehsd) and three packages and tables; 72 new
         # duplicate keys (see below).
-        "fact_count": 2421011,
+        # Census's P60-280, -283, -287 and -290 add 823 person facts at
+        # 0100000US, each report's own income year (2022 to 2025): OPM and SPM
+        # people in poverty and rates by age and the SPM element effects, with
+        # their margins of error, in one new publisher (census_cps_asec) and
+        # twelve packages and tables; no duplicate keys or warnings.
+        "fact_count": 2421834,
         # The same change adds 82,064 geography keys: 46,363 Scottish 2022
         # output areas (UV404), 35,673 LSOA-level keys from the DESNZ LSOA
         # workbooks (Scotland's data zones already exist), the 26 Northern
@@ -826,7 +831,8 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         # and HUD.
         # Census's poverty thresholds add census.
         # Census SEHSD's HIPM working papers add census_sehsd.
-        "source_count": 67,
+        # Census's P60 reports add census_cps_asec.
+        "source_count": 68,
         # chronicle#326/#339/#356/#357/#358 add 28 packages and retire the three
         # all-claims UC area packages. chronicle#381 adds four and replaces the
         # 30 June Consumer Trends package with the 30 September one. GSGB 2025
@@ -867,7 +873,9 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         # Households 2024. HUD's Picture state file adds one.
         # Census's poverty thresholds add eight, one a year from 2018 to 2025.
         # Census SEHSD's HIPM working papers add three, one per paper.
-        "source_package_count": 554,
+        # Census's P60 reports add twelve: the OPM, SPM and SPM element tables
+        # of P60-280, -283, -287 and -290.
+        "source_package_count": 566,
         # 1 semantic-duplicate warning, plus the publisher wording Chronicle
         # keeps as published: values two packages word differently, groupby
         # rows that drift inside one package (chronicle#265, #266), and the
@@ -920,14 +928,14 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
             assert row["aggregate_fact_key"].startswith("ledger.aggregate_fact.v2:")
             assert row["semantic_fact_key"].startswith("ledger.semantic_fact.v2:")
     # The same count as the summary's and the coverage's fact_count pins.
-    assert row_count == 2421011
+    assert row_count == 2421834
     assert provenance_classes <= {
         "administrative",
         "census",
         "model_output",
         "survey_aggregate",
     }
-    assert source_packages["source_package_count"] == 554
+    assert source_packages["source_package_count"] == 566
     # chronicle#449 adds jct-tax-expenditures-2025 (JCX-45-25, fiscal year
     # 2025), which has no artifact for 2023, like its predecessor.
     assert source_packages["skipped_source_count"] == 41
@@ -974,13 +982,14 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         "jct-tax-expenditures-2024",
         "jct-tax-expenditures-2025",
     ]
-    assert coverage["fact_count"] == 2421011
+    assert coverage["fact_count"] == 2421834
     assert coverage["counts"]["by_source"] == {
         "bea": 446,
         "bfp_economic_outlook": 5,
         "cbo": 7,
         "census": 488,
         "census_acs": 468,
+        "census_cps_asec": 823,
         "census_pep": 5834,
         "census_population_projections": 86,
         "census_sehsd": 216,
@@ -1073,7 +1082,8 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     # state file one.
     # Census's poverty thresholds add eight, one per year's workbook.
     # Census SEHSD's HIPM working papers add three, one per paper.
-    assert len(table_counts) == 483
+    # Census's P60 reports add twelve, one per package.
+    assert len(table_counts) == 495
     assert (
         table_counts[
             "hmrc:Benefits in kind statistics: July 2026, Tables 1 to 4: company car "
@@ -3188,6 +3198,10 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         for year in range(2014, last_year + 1):
             rows = 2 if year in (2017, 2019) else 1
             expected_period_counts[f"calendar_year:{year}"] += 6 * rows
+    # Census's P60 reports each read their own income year: P60-280 2022,
+    # P60-283 2023, P60-287 2024 and P60-290 2025.
+    for year, count in {2022: 216, 2023: 204, 2024: 208, 2025: 195}.items():
+        expected_period_counts[f"calendar_year:{year}"] += count
     assert coverage["counts"]["by_period"] == expected_period_counts
     # country:NZ: 330 WFF (#209) + 5 national population (#211) + 27 Treasury
     # (#321) + 3,522 IRD I1 (#318) + 510 IRD I2 (#210) + 103 MSD (#319)
@@ -3267,7 +3281,8 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     # add 80: four measures at 20 AGI rows.
     # Census's poverty thresholds add 488: 61 a year, 2018 to 2025.
     # Census SEHSD's HIPM working papers add 216.
-    assert coverage["counts"]["by_geography"]["country:0100000US"] == 12515
+    # Census's P60 reports add 823.
+    assert coverage["counts"]["by_geography"]["country:0100000US"] == 13338
     assert coverage["counts"]["by_geography"]["statistical_scope:ssa:all_areas"] == 4
     # HUD's Picture state file puts its XX rows ("XX Missing") at a scope.
     assert (
@@ -3446,6 +3461,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     # +365.
     # Census's poverty thresholds add 488 families.
     # Census SEHSD's HIPM working papers add 216 people.
+    # Census's P60 reports add 823 people.
     assert coverage["counts"]["by_entity"] == {
         "benefit_unit": 33645,
         "dwelling": 710247,
@@ -3455,7 +3471,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         "household": 747082,
         "institutional_sector": 10118,
         "pension_plan": 2,
-        "person": 736667,
+        "person": 737490,
         "return": 16087,
         "social_protection_scheme": 36,
         # chronicle#447 adds 30,222 district-file tax units: 7,200 (item 2.2),
