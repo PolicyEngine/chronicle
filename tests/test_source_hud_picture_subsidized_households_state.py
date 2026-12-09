@@ -24,10 +24,19 @@ import pytest
 import yaml
 
 from chronicle.bundle import DEFAULT_BUNDLE_SOURCES
+from chronicle.consumer_contract import (
+    consumer_fact_rows,
+    validate_consumer_fact_contract,
+)
+from chronicle.core import validate_facts
+from chronicle.dimension_labels import dimension_label_issues
 from chronicle.source_package import SOURCE_PACKAGE_ALIASES, load_source_package
 from chronicle.sources.us_poverty_gap_packages import (
+    HUD_PSH_2024_PROGRAM_LABELS,
+    HUD_PSH_2024_STATE_PROGRAM_GAPS,
     HUD_PSH_RESOURCE_DIRECTORY,
     HUD_PSH_STATE_RESOURCE_DIRECTORY,
+    US_POSTAL_CODES,
     build_hud_picture_subsidized_households_state_package,
 )
 from chronicle.targets.us_poverty import coverage_entries
@@ -199,6 +208,42 @@ def test_jurisdictions_are_the_states_dc_outlying_areas_and_hud_xx_scope():
         else:
             assert row["name"] == f"{row['State']} {row['name'][3:]}"
             assert row["name"][3:].removeprefix("U.S. ") == names[code]
+
+
+def test_generator_pins_match_hud_files():
+    """The program labels, postal codes and program gaps the generator pins
+    are those of HUD's stored files."""
+    rows = workbook_rows()
+    codes = {code for code, _ in rows}
+    for (code, program), row in rows.items():
+        assert row["program_label"] == HUD_PSH_2024_PROGRAM_LABELS[row["program"]]
+        if code != "XX":
+            assert row["State"] == US_POSTAL_CODES[code], code
+    for program, row in us_rows().items():
+        assert row["program_label"] == HUD_PSH_2024_PROGRAM_LABELS[row["program"]]
+    gaps = {
+        number: frozenset(
+            codes - {code for code, program in rows if program == value_id}
+        )
+        for number, value_id in PROGRAMS.items()
+        if number in HUD_PSH_2024_PROGRAM_LABELS
+    }
+    assert gaps == HUD_PSH_2024_STATE_PROGRAM_GAPS
+
+
+def test_package_labels_every_dimension_and_value_with_the_us_package():
+    us_package = load_source_package(
+        "packages/hud/picture_subsidized_households_2024_us"
+    )
+    us_facts = list(
+        us_package.build_facts(YEAR, cells=list(us_package.build_source_cells(YEAR)))
+    )
+    facts = list(package_build()[2])
+    assert validate_facts(facts).valid
+    assert validate_consumer_fact_contract(facts).valid
+    for rows in (facts, facts + us_facts):
+        issues = dimension_label_issues(consumer_fact_rows(rows))
+        assert not issues, [issue.to_dict() for issue in issues]
 
 
 def test_every_fact_equals_its_cell_unscaled():
@@ -381,6 +426,67 @@ def test_generator_rejects_a_repeated_state_program_row(tmp_path):
         build_hud_picture_subsidized_households_state_package(tmp_path)
 
 
+def _delete_row(path: Path, key: tuple[str, str]) -> None:
+    workbook = openpyxl.load_workbook(path)
+    workbook[SHEET].delete_rows(workbook_rows()[key]["row"])
+    workbook.save(path)
+
+
+def test_generator_rejects_a_lost_state_program_row(tmp_path):
+    _delete_row(_copy_resources(tmp_path), ("06", "public_housing"))
+    with pytest.raises(ValueError, match=r"program 2 lacks rows for \['06'\]"):
+        build_hud_picture_subsidized_households_state_package(tmp_path)
+
+
+def test_generator_rejects_a_row_for_a_program_the_state_lacks(tmp_path):
+    path = _copy_resources(tmp_path)
+    workbook = openpyxl.load_workbook(path)
+    sheet = workbook[SHEET]
+    source = workbook_rows()["01", "public_housing"]["row"]
+    target = sheet.max_row + 1
+    for column in range(1, sheet.max_column + 1):
+        sheet.cell(row=target, column=column, value=sheet.cell(source, column).value)
+    # Alabama has no Moderate Rehabilitation row in the 2024 file.
+    sheet[f"{header_columns()['program']}{target}"] = 4
+    sheet[f"{header_columns()['program_label']}{target}"] = "Mod Rehab"
+    workbook.save(path)
+    with pytest.raises(ValueError, match=r"program 4 has rows for \['01'\]"):
+        build_hud_picture_subsidized_households_state_package(tmp_path)
+
+
+@pytest.mark.parametrize(
+    ("key", "cells", "message"),
+    [
+        (("06", "public_housing"), {"name": None}, "names None for 06"),
+        (
+            ("06", "public_housing"),
+            {"name": "NY California", "State": "NY"},
+            "names 'NY California' for 06",
+        ),
+        (("06", "public_housing"), {"State": "NY"}, "postal code 'NY' for 06"),
+        (("XX", "all_hud_programs"), {"State": "CA"}, "postal code 'CA' for XX"),
+        (
+            ("01", "project_based_section_8"),
+            {"program": 4},
+            "labels program code 4 'Project Based Section 8'",
+        ),
+        (
+            ("01", "public_housing"),
+            {"program_label": "Housing Choice Vouchers"},
+            "labels program code 2 'Housing Choice Vouchers'",
+        ),
+    ],
+)
+def test_generator_rejects_a_contradictory_name_postal_code_or_program_label(
+    tmp_path, key, cells, message
+):
+    path = _copy_resources(tmp_path)
+    for variable, value in cells.items():
+        _set_cell(path, key, variable, value)
+    with pytest.raises(ValueError, match=message):
+        build_hud_picture_subsidized_households_state_package(tmp_path)
+
+
 def test_generator_rejects_a_lost_jurisdiction(tmp_path):
     path = _copy_resources(tmp_path)
     workbook = openpyxl.load_workbook(path)
@@ -416,13 +522,22 @@ def _sampled_guarded_addresses() -> list[str]:
     return sorted(addresses)
 
 
-def test_selectors_guard_each_row_name_level_program_date_and_state_code():
+def test_selectors_guard_each_row_name_level_program_date_and_state_codes():
     columns = header_columns()
     guarded = set(_sampled_guarded_addresses())
     for (code, _), row in workbook_rows().items():
         if code not in {"06", "XX"}:
             continue
-        for variable in ("name", "gsl", "sumlevel", "program", "Quarter", "code"):
+        for variable in (
+            "name",
+            "gsl",
+            "sumlevel",
+            "program",
+            "program_label",
+            "Quarter",
+            "code",
+            "State",
+        ):
             assert f"{columns[variable]}{row['row']}" in guarded, (code, variable)
     for variable, _, _ in MEASURES.values():
         assert f"{columns[variable]}1" in guarded

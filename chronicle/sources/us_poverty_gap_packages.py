@@ -971,6 +971,19 @@ HUD_PROGRAM_VALUE_IDS = {
 # The 2024 U.S. file has one row per program except Rent Supplement/RAP.
 HUD_PSH_2024_PROGRAM_CODES = frozenset(HUD_PROGRAM_VALUE_IDS) - {6}
 HUD_PSH_EXTRACT_DATE = datetime(2024, 12, 31)
+# Program labels as HUD's 2024 U.S. and state files print them (the
+# dictionary spells code 4 "Moderate Rehabilitation"). A row whose label
+# does not match its code stops the generator.
+HUD_PSH_2024_PROGRAM_LABELS = {
+    1: "Summary of All HUD Programs",
+    2: "Public Housing",
+    3: "Housing Choice Vouchers",
+    4: "Mod Rehab",
+    5: "Project Based Section 8",
+    7: "S236/BMIR",
+    8: "202/PRAC",
+    9: "811/PRAC",
+}
 # HUD's missing-value codes (dictionary, last page): -1 missing, -4 suppressed,
 # -5 non-reporting. A cell holding one of them gives no fact.
 HUD_MISSING_VALUE_CODES = frozenset({-1, -4, -5})
@@ -1128,11 +1141,129 @@ HUD_PSH_STATE_RESOURCE_DIRECTORY = "data/hud/picture_subsidized_households_2024_
 HUD_PSH_STATE_SHEET = "State_Extract31DEC2024"
 # The outlying areas in HUD's state file, named as other Chronicle packages
 # name them (USDA SNAP names 0400000US78 "Virgin Islands").
+# FIPS code -> (row value id, Chronicle name, HUD's name after the postal code).
 HUD_OUTLYING_AREAS = {
-    "66": ("guam", "Guam"),
-    "69": ("northern_mariana_islands", "Northern Mariana Islands"),
-    "72": ("puerto_rico", "Puerto Rico"),
-    "78": ("virgin_islands", "Virgin Islands"),
+    "66": ("guam", "Guam", "Guam"),
+    "69": (
+        "northern_mariana_islands",
+        "Northern Mariana Islands",
+        "Northern Mariana Islands",
+    ),
+    "72": ("puerto_rico", "Puerto Rico", "Puerto Rico"),
+    "78": ("virgin_islands", "Virgin Islands", "U.S. Virgin Islands"),
+}
+# USPS postal codes by FIPS code. HUD names each jurisdiction "<postal>
+# <name>" and repeats the postal code in its State column; both must match.
+US_POSTAL_CODES = {
+    "01": "AL",
+    "02": "AK",
+    "04": "AZ",
+    "05": "AR",
+    "06": "CA",
+    "08": "CO",
+    "09": "CT",
+    "10": "DE",
+    "11": "DC",
+    "12": "FL",
+    "13": "GA",
+    "15": "HI",
+    "16": "ID",
+    "17": "IL",
+    "18": "IN",
+    "19": "IA",
+    "20": "KS",
+    "21": "KY",
+    "22": "LA",
+    "23": "ME",
+    "24": "MD",
+    "25": "MA",
+    "26": "MI",
+    "27": "MN",
+    "28": "MS",
+    "29": "MO",
+    "30": "MT",
+    "31": "NE",
+    "32": "NV",
+    "33": "NH",
+    "34": "NJ",
+    "35": "NM",
+    "36": "NY",
+    "37": "NC",
+    "38": "ND",
+    "39": "OH",
+    "40": "OK",
+    "41": "OR",
+    "42": "PA",
+    "44": "RI",
+    "45": "SC",
+    "46": "SD",
+    "47": "TN",
+    "48": "TX",
+    "49": "UT",
+    "50": "VT",
+    "51": "VA",
+    "53": "WA",
+    "54": "WV",
+    "55": "WI",
+    "56": "WY",
+    "66": "GU",
+    "69": "MP",
+    "72": "PR",
+    "78": "VI",
+}
+# The jurisdictions HUD's 2024 state file has no row for, by program code.
+# Every other jurisdiction must have a row, so a lost row stops the generator.
+HUD_PSH_2024_STATE_PROGRAM_GAPS = {
+    1: frozenset(),
+    2: frozenset({"69", "XX"}),
+    3: frozenset({"XX"}),
+    4: frozenset(
+        {"01", "10", "16", "19", "20", "28", "32", "35", "66", "69", "78", "XX"}
+    ),
+    5: frozenset(),
+    7: frozenset(
+        {
+            "01",
+            "02",
+            "05",
+            "10",
+            "11",
+            "13",
+            "16",
+            "18",
+            "20",
+            "22",
+            "23",
+            "27",
+            "28",
+            "30",
+            "31",
+            "32",
+            "33",
+            "35",
+            "38",
+            "39",
+            "40",
+            "41",
+            "44",
+            "45",
+            "46",
+            "47",
+            "49",
+            "50",
+            "51",
+            "53",
+            "54",
+            "55",
+            "56",
+            "66",
+            "69",
+            "72",
+            "78",
+        }
+    ),
+    8: frozenset({"66", "69"}),
+    9: frozenset({"66", "69", "XX"}),
 }
 # HUD's state file has rows under state code XX, named "XX Missing"; the
 # data dictionary does not say what they hold, so the scope keeps HUD's label.
@@ -1175,6 +1306,11 @@ def _hud_program_code(worksheet: Any, header: dict[str, str], row_number: int):
         raise ValueError(f"Picture row {row_number} is not the December 2024 extract")
     if code not in HUD_PSH_2024_PROGRAM_CODES:
         raise ValueError(f"Unexpected Picture program code {code!r}")
+    label = worksheet[f"{header['program_label']}{row_number}"].value
+    if label != HUD_PSH_2024_PROGRAM_LABELS[code]:
+        raise ValueError(
+            f"Picture row {row_number} labels program code {code} {label!r}"
+        )
     return code
 
 
@@ -1400,17 +1536,22 @@ def build_hud_picture_subsidized_households_package(
     }
 
 
-def _hud_state_geographies(root: Path) -> dict[str, tuple[str, dict[str, str]]]:
-    """FIPS code -> (row value id, geography) for every jurisdiction in the file.
+def _hud_state_geographies(
+    root: Path,
+) -> dict[str, tuple[str, dict[str, str], str, str]]:
+    """FIPS code -> (row value id, geography, postal code, HUD name) for each
+    jurisdiction in the file.
 
     The states and D.C. take their ids and names from the SSA 7.B7 package, so
-    the bundle names each one geography as every other US package does.
+    the bundle names each one geography as every other US package does. HUD's
+    name for each is its postal code and name ("CA California").
     """
-    geographies: dict[str, tuple[str, dict[str, str]]] = {}
+    geographies: dict[str, tuple[str, dict[str, str], str, str]] = {}
     for area in _ssa_area_template(root):
         if area["geography_level"] != "state":
             continue
         fips = area["geography_id"].removeprefix("0400000US")
+        postal = US_POSTAL_CODES[fips]
         geographies[fips] = (
             area["value_id"],
             {
@@ -1419,10 +1560,13 @@ def _hud_state_geographies(root: Path) -> dict[str, tuple[str, dict[str, str]]]:
                 "geography_name": area["geography_name"],
                 "geography_vintage": area["geography_vintage"],
             },
+            postal,
+            f"{postal} {area['geography_name']}",
         )
     if len(geographies) != 51:
         raise ValueError("The SSA 7.B7 template no longer lists 50 states and DC")
-    for fips, (value_id, name) in HUD_OUTLYING_AREAS.items():
+    for fips, (value_id, name, hud_name) in HUD_OUTLYING_AREAS.items():
+        postal = US_POSTAL_CODES[fips]
         geographies[fips] = (
             value_id,
             {
@@ -1431,10 +1575,14 @@ def _hud_state_geographies(root: Path) -> dict[str, tuple[str, dict[str, str]]]:
                 "geography_name": name,
                 "geography_vintage": "current",
             },
+            postal,
+            f"{postal} {hud_name}",
         )
     geographies[HUD_STATE_MISSING_CODE] = (
         "state_missing",
         HUD_STATE_MISSING_GEOGRAPHY,
+        HUD_STATE_MISSING_CODE,
+        HUD_STATE_MISSING_NAME,
     )
     return geographies
 
@@ -1491,21 +1639,14 @@ def build_hud_picture_subsidized_households_state_package(
             raise ValueError(f"Picture repeats program {code} for state {fips}")
         seen.add((fips, code))
         name = worksheet[f"{header['name']}{row_number}"].value
-        value_id, geography = geographies[fips]
-        # HUD names a jurisdiction by its postal code and name ("CA
-        # California", "VI U.S. Virgin Islands", "XX Missing").
-        if fips == HUD_STATE_MISSING_CODE:
-            expected_name = HUD_STATE_MISSING_NAME
-        else:
-            postal = worksheet[f"{header['State']}{row_number}"].value
-            hud_name = name[3:] if isinstance(name, str) else ""
-            expected_name = (
-                f"{postal} {hud_name}"
-                if hud_name.removeprefix("U.S. ") == geography["geography_name"]
-                else None
-            )
+        postal = worksheet[f"{header['State']}{row_number}"].value
+        value_id, geography, expected_postal, expected_name = geographies[fips]
         if name != expected_name:
             raise ValueError(f"Picture row {row_number} names {name!r} for {fips}")
+        if postal != expected_postal:
+            raise ValueError(
+                f"Picture row {row_number} gives postal code {postal!r} for {fips}"
+            )
         row = {
             "value_id": value_id,
             "label": name,
@@ -1520,6 +1661,18 @@ def build_hud_picture_subsidized_households_state_package(
                     "row": row_number,
                     "expected_value": fips,
                     "label": "state code",
+                },
+                {
+                    "column": header["State"],
+                    "row": row_number,
+                    "expected_value": postal,
+                    "label": "postal code",
+                },
+                {
+                    "column": header["program_label"],
+                    "row": row_number,
+                    "expected_value": HUD_PSH_2024_PROGRAM_LABELS[code],
+                    "label": "program label",
                 },
             ],
             **_hud_program_filter(HUD_PROGRAM_VALUE_IDS[code]),
@@ -1546,6 +1699,18 @@ def build_hud_picture_subsidized_households_state_package(
         raise ValueError("Picture state file lacks an all-program row")
     if {code for _, code in seen} != HUD_PSH_2024_PROGRAM_CODES:
         raise ValueError("Picture state file lacks a program")
+    for code, gaps in HUD_PSH_2024_STATE_PROGRAM_GAPS.items():
+        present = {fips for fips, program in seen if program == code}
+        expected = set(geographies) - gaps
+        if present - expected:
+            raise ValueError(
+                f"Picture program {code} has rows for {sorted(present - expected)}, "
+                "which the 2024 file does not"
+            )
+        if expected - present:
+            raise ValueError(
+                f"Picture program {code} lacks rows for {sorted(expected - present)}"
+            )
 
     record_sets = []
     tokens = [record_set.token for record_set in HUD_RECORD_SETS]
@@ -1587,7 +1752,16 @@ def build_hud_picture_subsidized_households_state_package(
         ),
         "fixture": False,
         "generated_by": GENERATED_BY,
-        "dimension_labels": {HUD_PROGRAM_DIMENSION: "HUD program"},
+        "dimension_labels": {
+            "geography": "Geography",
+            HUD_PROGRAM_DIMENSION: "HUD program",
+        },
+        "dimension_value_labels": {
+            HUD_PROGRAM_DIMENSION: {
+                HUD_PROGRAM_VALUE_IDS[code]: label
+                for code, label in sorted(HUD_PSH_2024_PROGRAM_LABELS.items())
+            }
+        },
         "artifact": _hud_artifact(
             entry,
             HUD_PSH_STATE_RESOURCE_DIRECTORY,
