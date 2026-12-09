@@ -3,34 +3,38 @@ package_id: usda-fns-nslp-state-cash-payments
 dataset: usda_fns_nslp_state_cash_payments
 publisher: USDA Food and Nutrition Service
 source_page: https://www.fna.usda.gov/pd/child-nutrition-tables
-table: "NATIONAL SCHOOL LUNCH PROGRAM:  CASH PAYMENTS"
+table: 'NATIONAL SCHOOL LUNCH PROGRAM:  CASH PAYMENTS'
 vintage: Data as of November 13, 2026
-notes: >-
-  The "NSLP Cash Payments" sheet reports cash payments for both lunches and
-  snacks under the National School Lunch Program. The workbook reports FY 2021
-  to FY 2025 cash payments for the 50 states, District of Columbia, territories,
-  Department of Defense rows and the publisher's TOTAL. Fiscal years start in
-  October. FY 2025 is marked Preliminary. Cash payments are in dollars. Cells
-  retain fractional-dollar precision despite the whole-dollar display format.
-  The publisher's TOTAL covers the states, DC, territories and Department of
-  Defense activity. The Department of Defense activity represents children of
-  armed forces personnel attending schools overseas. Payments use per-meal rates
-  adjusted annually for food prices and exclude administrative costs. All data
-  are subject to revision. The American Samoa, Commonwealth of Northern Mariana
-  Islands and DOD Germany rows contain -- for every fiscal year. The COVID-19
-  note says many schools served meals through the Summer Food Service Program in
-  SY 2020–2021. A separate-reporting waiver for the Seamless Summer Option began
-  in SY 2021–2022, and the note says FY 2021–2022 data include Seamless Summer
-  Option meals. The workbook is dated November 13, 2026. The www.fns.usda.gov
-  URL redirects to www.fna.usda.gov, which served the bytes. The HTTP
-  Last-Modified header was Fri, 13 Nov 2026 15:43:53 GMT.
+notes: "The \"NSLP Cash Payments\" sheet reports cash payments for both lunches and\
+  \ snacks under the National School Lunch Program. The workbook reports FY 2021 to\
+  \ FY 2025 cash payments for the 50 states, District of Columbia, territories, Department\
+  \ of Defense rows and the publisher's TOTAL. Fiscal years start in October. FY 2025\
+  \ is marked Preliminary. Cash payments are in dollars. Cells retain fractional-dollar\
+  \ precision despite the whole-dollar display format. The publisher's TOTAL covers\
+  \ the states, DC, territories and Department of Defense activity. The Department\
+  \ of Defense activity represents children of armed forces personnel attending schools\
+  \ overseas. Payments use per-meal rates adjusted annually for food prices and exclude\
+  \ administrative costs. All data are subject to revision. The American Samoa, Commonwealth\
+  \ of Northern Mariana Islands and DOD Germany rows contain -- for every fiscal year.\
+  \ The COVID-19 note says many schools served meals through the Summer Food Service\
+  \ Program in SY 2020\u20132021. A separate-reporting waiver for the Seamless Summer\
+  \ Option began in SY 2021\u20132022, and the note says FY 2021\u20132022 data include\
+  \ Seamless Summer Option meals. The workbook is dated November 13, 2026. The www.fns.usda.gov\
+  \ URL redirects to www.fna.usda.gov, which served the bytes. The HTTP Last-Modified\
+  \ header was Fri, 13 Nov 2026 15:43:53 GMT."
 files:
   2025:
     filename: 06slcash-11.xlsx
     source_url: https://www.fna.usda.gov/sites/default/files/resource-files/06slcash-11.xlsx
     sha256: 8e72cd4297423bc8e8aa5ae44b7d97d315a2ea969b77dd6e6d008abcfcc29527
     size_bytes: 16914
-    fetched_at: "2026-12-09T13:53:02+00:00"
+    fetched_at: '2026-12-09T13:53:02+00:00'
     source_urls:
     - https://www.fns.usda.gov/sites/default/files/resource-files/06slcash-11.xlsx
     - https://www.fna.usda.gov/sites/default/files/resource-files/06slcash-11.xlsx
+    storage:
+      r2:
+        provider: r2
+        bucket: ledger-raw
+        key: raw/usda_fns/usda-fns-nslp-state-cash-payments/2025/8e72cd4297423bc8e8aa5ae44b7d97d315a2ea969b77dd6e6d008abcfcc29527/06slcash-11.xlsx
+        uri: r2://ledger-raw/raw/usda_fns/usda-fns-nslp-state-cash-payments/2025/8e72cd4297423bc8e8aa5ae44b7d97d315a2ea969b77dd6e6d008abcfcc29527/06slcash-11.xlsx
