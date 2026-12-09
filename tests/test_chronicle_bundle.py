@@ -681,7 +681,11 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         # IRS SOI Table 1.4 adds 80 TY2023 tax-unit facts: tax-exempt interest
         # and total pensions and annuities, returns and amount, at its 20
         # all-returns rows; 14 new duplicate keys (see below).
-        "fact_count": 2420307,
+        # Census's poverty thresholds 2018 to 2025 add 488 family facts at
+        # 0100000US, 61 a calendar year (48 matrix thresholds and 13 weighted
+        # averages), in one new publisher (census) and eight packages and
+        # tables; no duplicate keys or warnings.
+        "fact_count": 2420795,
         # The same change adds 82,064 geography keys: 46,363 Scottish 2022
         # output areas (UV404), 35,673 LSOA-level keys from the DESNZ LSOA
         # workbooks (Scotland's data zones already exist), the 26 Northern
@@ -810,7 +814,8 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         # chronicle#381 adds the Gambling Commission, and chronicle#420 item 13
         # Registers of Scotland. The US poverty gap packages add FNS (usda_fns)
         # and HUD.
-        "source_count": 65,
+        # Census's poverty thresholds add census.
+        "source_count": 66,
         # chronicle#326/#339/#356/#357/#358 add 28 packages and retire the three
         # all-claims UC area packages. chronicle#381 adds four and replaces the
         # 30 June Consumer Trends package with the 30 September one. GSGB 2025
@@ -849,7 +854,8 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         # The US poverty gap packages add four: FNS WIC, FNS school food program
         # costs, SSA Supplement Table 5.J1 and HUD's Picture of Subsidized
         # Households 2024. HUD's Picture state file adds one.
-        "source_package_count": 543,
+        # Census's poverty thresholds add eight, one a year from 2018 to 2025.
+        "source_package_count": 551,
         # 1 semantic-duplicate warning, plus the publisher wording Chronicle
         # keeps as published: values two packages word differently, groupby
         # rows that drift inside one package (chronicle#265, #266), and the
@@ -902,14 +908,14 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
             assert row["aggregate_fact_key"].startswith("ledger.aggregate_fact.v2:")
             assert row["semantic_fact_key"].startswith("ledger.semantic_fact.v2:")
     # The same count as the summary's and the coverage's fact_count pins.
-    assert row_count == 2420307
+    assert row_count == 2420795
     assert provenance_classes <= {
         "administrative",
         "census",
         "model_output",
         "survey_aggregate",
     }
-    assert source_packages["source_package_count"] == 543
+    assert source_packages["source_package_count"] == 551
     # chronicle#449 adds jct-tax-expenditures-2025 (JCX-45-25, fiscal year
     # 2025), which has no artifact for 2023, like its predecessor.
     assert source_packages["skipped_source_count"] == 41
@@ -956,11 +962,12 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         "jct-tax-expenditures-2024",
         "jct-tax-expenditures-2025",
     ]
-    assert coverage["fact_count"] == 2420307
+    assert coverage["fact_count"] == 2420795
     assert coverage["counts"]["by_source"] == {
         "bea": 446,
         "bfp_economic_outlook": 5,
         "cbo": 7,
+        "census": 488,
         "census_acs": 468,
         "census_pep": 5834,
         "census_population_projections": 86,
@@ -1051,7 +1058,8 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     # Statistics Table 1.
     # The US poverty gap packages add four, one per package, and HUD's Picture
     # state file one.
-    assert len(table_counts) == 472
+    # Census's poverty thresholds add eight, one per year's workbook.
+    assert len(table_counts) == 480
     assert (
         table_counts[
             "hmrc:Benefits in kind statistics: July 2026, Tables 1 to 4: company car "
@@ -3155,6 +3163,10 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         expected_period_counts[key] = expected_period_counts.get(key, 0) + count
     expected_period_counts["calendar_year:2024"] += 208
     expected_period_counts["month:2024-12"] += 54 + 2598
+    # Census's poverty thresholds: 61 facts in each calendar year 2018 to
+    # 2025.
+    for year in range(2018, 2026):
+        expected_period_counts[f"calendar_year:{year}"] += 61
     assert coverage["counts"]["by_period"] == expected_period_counts
     # country:NZ: 330 WFF (#209) + 5 national population (#211) + 27 Treasury
     # (#321) + 3,522 IRD I1 (#318) + 510 IRD I2 (#210) + 103 MSD (#319)
@@ -3232,7 +3244,8 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     # States, so its four facts sit at a statistical scope.
     # IRS SOI Table 1.4's tax-exempt interest and total pensions and annuities
     # add 80: four measures at 20 AGI rows.
-    assert coverage["counts"]["by_geography"]["country:0100000US"] == 11811
+    # Census's poverty thresholds add 488: 61 a year, 2018 to 2025.
+    assert coverage["counts"]["by_geography"]["country:0100000US"] == 12299
     assert coverage["counts"]["by_geography"]["statistical_scope:ssa:all_areas"] == 4
     # HUD's Picture state file puts its XX rows ("XX Missing") at a scope.
     assert (
@@ -3409,10 +3422,11 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     # costs 147, school food costs 388), households +24 and dwellings +22 (HUD).
     # HUD's Picture state file: dwellings +1,121, households +1,112 and people
     # +365.
+    # Census's poverty thresholds add 488 families.
     assert coverage["counts"]["by_entity"] == {
         "benefit_unit": 33645,
         "dwelling": 710247,
-        "family": 1755,
+        "family": 2243,
         "firm": 1927,
         "government": 14746,
         "household": 747082,
