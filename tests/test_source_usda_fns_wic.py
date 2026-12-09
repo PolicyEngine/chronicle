@@ -174,6 +174,7 @@ def test_coverage_notes_follow_each_record_set_and_the_fns_footnotes():
         is_cost = measure_id in costs
         assert ("twelve monthly counts" in note) != is_cost, (year, measure_id)
         assert ("Farmers' Market Nutrition Program" in note) == is_cost
+        assert ("promotion of breastfeeding" in note) == is_cost
         assert ("preliminary" in note) == (year == 2025), (year, measure_id)
 
 
@@ -197,9 +198,29 @@ def test_generator_builds_from_an_unchanged_copy(tmp_path):
     assert len(package["record_sets"]) == 2 * len(range(1977, 2026))
 
 
-def test_generator_rejects_a_rescaled_heading(tmp_path):
-    _set_cell(_workbook_copy(tmp_path), "B3", "Total Participation* (Millions)")
-    with pytest.raises(ValueError, match="average_monthly_participation"):
+@pytest.mark.parametrize(
+    ("address", "heading", "measure_id"),
+    [
+        ("B3", "Total Participation* (Millions)", "average_monthly_participation"),
+        ("B3", "Child Participation (Thousands)", "average_monthly_participation"),
+        ("D3", "NSA Costs (Millions of Cents)", "nsa_costs"),
+        ("E3", "Total Costs 1] (Thousands of Dollars)", "total_costs"),
+    ],
+)
+def test_generator_rejects_a_relabelled_or_rescaled_heading(
+    tmp_path, address, heading, measure_id
+):
+    _set_cell(_workbook_copy(tmp_path), address, heading)
+    with pytest.raises(ValueError, match=measure_id):
+        build_usda_fns_wic_package(tmp_path)
+
+
+@pytest.mark.parametrize("row", [56, 57, 58, 59])
+def test_generator_rejects_a_changed_footnote(tmp_path, row):
+    path = _workbook_copy(tmp_path)
+    sheet = openpyxl.load_workbook(path)[SHEET]
+    _set_cell(path, f"A{row}", f"{sheet[f'A{row}'].value} Revised.")
+    with pytest.raises(ValueError, match="not found exactly once"):
         build_usda_fns_wic_package(tmp_path)
 
 
@@ -245,7 +266,7 @@ def test_selectors_guard_the_title_date_headings_note_and_every_year_label():
         row["row"] for year, row in rows.items() if year >= FIRST_OCTOBER_FISCAL_YEAR
     ]
     assert _guarded_addresses() == sorted(
-        ["A1", "A2", "B3", "C3", "D3", "E3", "F3", "A59"]
+        ["A1", "A2", "B3", "C3", "D3", "E3", "F3", "A56", "A57", "A58", "A59"]
         + [f"A{row}" for row in year_rows]
     )
 

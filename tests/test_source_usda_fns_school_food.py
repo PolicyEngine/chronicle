@@ -197,8 +197,13 @@ def test_fiscal_2021_and_2022_carry_the_pandemic_meal_service_footnote():
     assert "Seamless Summer Option" in footnotes[0]
     assert "FY 2021 - 2022" in footnotes[0]
     for (year, measure_id), fact in _facts().items():
-        flagged = "Seamless Summer Option" in fact.period_coverage.notes
+        note = fact.period_coverage.notes
+        flagged = "Seamless Summer Option" in note
         assert flagged == (year in (2021, 2022)), (year, measure_id)
+        if flagged:
+            assert "separately from school year 2021-22" in note
+            assert "all of which are eligible for reimbursement as free" in note
+        assert ("Summer Food Service Program" in note) == (year == 2021)
 
 
 def test_every_numbered_footnote_on_the_sheet_reaches_the_notes():
@@ -234,20 +239,64 @@ def test_generator_builds_from_an_unchanged_copy(tmp_path):
     assert len(package["record_sets"]) == len(range(1977, 2026))
 
 
-def test_generator_rejects_a_heading_for_another_program(tmp_path):
-    _set_cell(_workbook_copy(tmp_path), "B4", "Cash Payments School Breakfast 3]")
-    with pytest.raises(ValueError, match="nslp_cash_payments"):
+@pytest.mark.parametrize(
+    ("address", "heading", "measure_id"),
+    [
+        ("B4", "Cash Payments School Breakfast 3]", "nslp_cash_payments"),
+        ("C4", "Cash Payments School Breakfast (Thousands of Dollars)", "sbp"),
+    ],
+)
+def test_generator_rejects_a_relabelled_or_rescaled_heading(
+    tmp_path, address, heading, measure_id
+):
+    _set_cell(_workbook_copy(tmp_path), address, heading)
+    with pytest.raises(ValueError, match=measure_id):
         build_usda_fns_school_food_package(tmp_path)
 
 
 @pytest.mark.parametrize(
-    ("column", "value"),
-    [("B", None), ("B", "--"), ("G", "n/a")],
+    "banner",
+    ["-----Thousands of Dollars-----", "-----Millions of Dollars, in thousands-----"],
 )
-def test_generator_allows_gaps_only_where_fns_prints_them(tmp_path, column, value):
-    address = f"{column}{workbook_rows()[2000]['row']}"
+def test_generator_rejects_another_unit_banner(tmp_path, banner):
+    _set_cell(_workbook_copy(tmp_path), "B7", banner)
+    with pytest.raises(ValueError, match="unit banner"):
+        build_usda_fns_school_food_package(tmp_path)
+
+
+def test_bonus_commodities_have_no_fact_only_in_the_years_fns_leaves_blank():
+    years_with_bonus = {
+        year for year, measure_id in _facts() if measure_id == "bonus_commodity_costs"
+    }
+    blank = set(range(1977, 2026)) - years_with_bonus
+    sheet = openpyxl.load_workbook(DATA / "cncost-11.xlsx", data_only=True)[SHEET]
+    rows = workbook_rows()
+    assert blank == {
+        year
+        for year in range(1977, 2026)
+        if sheet[f"G{rows[year]['row']}"].value in (None, "--")
+    }
+
+
+@pytest.mark.parametrize(
+    ("column", "year", "value"),
+    [("B", 2000, None), ("B", 2000, "--"), ("G", 2000, "n/a"), ("G", 2024, "--")],
+)
+def test_generator_allows_gaps_only_where_fns_prints_them(
+    tmp_path, column, year, value
+):
+    address = f"{column}{workbook_rows()[year]['row']}"
     _set_cell(_workbook_copy(tmp_path), address, value)
     with pytest.raises(ValueError, match="not a number"):
+        build_usda_fns_school_food_package(tmp_path)
+
+
+@pytest.mark.parametrize("row", [66, 67, 68, 69, 70, 71])
+def test_generator_rejects_a_changed_footnote(tmp_path, row):
+    path = _workbook_copy(tmp_path)
+    sheet = openpyxl.load_workbook(path)[SHEET]
+    _set_cell(path, f"A{row}", f"{sheet[f'A{row}'].value} Revised.")
+    with pytest.raises(ValueError, match="not found exactly once"):
         build_usda_fns_school_food_package(tmp_path)
 
 
@@ -280,7 +329,7 @@ def test_selectors_guard_the_title_date_headings_unit_note_and_every_year_label(
         if year >= FIRST_OCTOBER_FISCAL_YEAR
     ]
     assert _guarded_addresses() == sorted(
-        ["A1", "A2", "B7", "A66", "A71"]
+        ["A1", "A2", "B7", "A66", "A67", "A68", "A69", "A70", "A71"]
         + [f"{column}4" for column in MEASURES.values()]
         + [f"A{row}" for row in year_rows]
     )
