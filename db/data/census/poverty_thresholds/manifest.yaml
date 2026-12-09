@@ -3,132 +3,222 @@ package_id: census-poverty-thresholds
 dataset: census_official_poverty_thresholds
 publisher: U.S. Census Bureau
 source_page: https://www.census.gov/data/tables/time-series/demo/income-poverty/historical-poverty-thresholds.html
-table: Poverty Thresholds by Size of Family and Number of Related Children Under 18 Years
+table: Poverty Thresholds by Size of Family and Number of Related Children Under 18
+  Years
 vintage: 2018 to 2025
-notes: >-
-  The Census Bureau publishes one workbook per calendar year. The table on Sheet1
-  gives annual thresholds in dollars for the United States. Column B gives the
-  published weighted averages. Columns C through K give thresholds by the number
-  of related children under 18. Blank child-count combinations have no threshold.
+notes: The Census Bureau publishes one workbook per calendar year. The table on Sheet1
+  gives annual thresholds in dollars for the United States. Column B gives the published
+  weighted averages. Columns C through K give thresholds by the number of related
+  children under 18. Blank child-count combinations have no threshold.
 files:
   2018:
-    filename: "thresh18.xlsx"
-    source_url: "https://www2.census.gov/programs-surveys/cps/tables/time-series/historical-poverty-thresholds/thresh18.xlsx"
-    sha256: "f1abec2ee137a39e04466ec5cf189412228d2c1e5a2d56fd5195bb90ca6ffa55"
+    filename: thresh18.xlsx
+    source_url: https://www2.census.gov/programs-surveys/cps/tables/time-series/historical-poverty-thresholds/thresh18.xlsx
+    sha256: f1abec2ee137a39e04466ec5cf189412228d2c1e5a2d56fd5195bb90ca6ffa55
     size_bytes: 13626
-    fetched_at: "2026-12-09T13:53:19+00:00"
+    fetched_at: '2026-12-09T13:53:19+00:00'
     source_urls:
-    - "https://www2.census.gov/programs-surveys/cps/tables/time-series/historical-poverty-thresholds/thresh18.xlsx"
-    notes: |-
-      Sheet1, A1:V58.
-      Poverty Thresholds for 2018 by Size of Family and Number of Related Children Under 18 Years
+    - https://www2.census.gov/programs-surveys/cps/tables/time-series/historical-poverty-thresholds/thresh18.xlsx
+    notes: 'Sheet1, A1:V58.
+
+      Poverty Thresholds for 2018 by Size of Family and Number of Related Children
+      Under 18 Years
+
       (In dollars)
+
       Source: U.S. Census Bureau, 2019.
-      Note: The source of the weighted average thresholds is the 2019 Current Population Survey Annual Social and Economic Supplement (CPS ASEC).
-      Last-Modified: Wed, 08 Feb 2023 21:18:07 GMT
+
+      Note: The source of the weighted average thresholds is the 2019 Current Population
+      Survey Annual Social and Economic Supplement (CPS ASEC).
+
+      Last-Modified: Wed, 08 Feb 2023 21:18:07 GMT'
+    storage:
+      r2:
+        provider: r2
+        bucket: ledger-raw
+        key: raw/census/census-poverty-thresholds/2018/f1abec2ee137a39e04466ec5cf189412228d2c1e5a2d56fd5195bb90ca6ffa55/thresh18.xlsx
+        uri: r2://ledger-raw/raw/census/census-poverty-thresholds/2018/f1abec2ee137a39e04466ec5cf189412228d2c1e5a2d56fd5195bb90ca6ffa55/thresh18.xlsx
   2019:
-    filename: "thresh19.xlsx"
-    source_url: "https://www2.census.gov/programs-surveys/cps/tables/time-series/historical-poverty-thresholds/thresh19.xlsx"
-    sha256: "e9252e05ef17d0787243eeadec1228524170211f57ac3b58efe32ee909e8ff57"
+    filename: thresh19.xlsx
+    source_url: https://www2.census.gov/programs-surveys/cps/tables/time-series/historical-poverty-thresholds/thresh19.xlsx
+    sha256: e9252e05ef17d0787243eeadec1228524170211f57ac3b58efe32ee909e8ff57
     size_bytes: 14999
-    fetched_at: "2026-12-09T13:53:20+00:00"
+    fetched_at: '2026-12-09T13:53:20+00:00'
     source_urls:
-    - "https://www2.census.gov/programs-surveys/cps/tables/time-series/historical-poverty-thresholds/thresh19.xlsx"
-    notes: |-
-      Sheet1, A1:V58.
-      Poverty Thresholds for 2019 by Size of Family and Number of Related Children Under 18 Years
+    - https://www2.census.gov/programs-surveys/cps/tables/time-series/historical-poverty-thresholds/thresh19.xlsx
+    notes: 'Sheet1, A1:V58.
+
+      Poverty Thresholds for 2019 by Size of Family and Number of Related Children
+      Under 18 Years
+
       (In dollars)
+
       Source: U.S. Census Bureau, 2020.
-      Note: The source of the weighted average thresholds is the 2020 Current Population Survey Annual Social and Economic Supplement (CPS ASEC).
+
+      Note: The source of the weighted average thresholds is the 2020 Current Population
+      Survey Annual Social and Economic Supplement (CPS ASEC).
+
       Sheet2 and Sheet3 are blank.
-      Last-Modified: Wed, 08 Feb 2023 21:18:07 GMT
+
+      Last-Modified: Wed, 08 Feb 2023 21:18:07 GMT'
+    storage:
+      r2:
+        provider: r2
+        bucket: ledger-raw
+        key: raw/census/census-poverty-thresholds/2019/e9252e05ef17d0787243eeadec1228524170211f57ac3b58efe32ee909e8ff57/thresh19.xlsx
+        uri: r2://ledger-raw/raw/census/census-poverty-thresholds/2019/e9252e05ef17d0787243eeadec1228524170211f57ac3b58efe32ee909e8ff57/thresh19.xlsx
   2020:
-    filename: "thresh20.xlsx"
-    source_url: "https://www2.census.gov/programs-surveys/cps/tables/time-series/historical-poverty-thresholds/thresh20.xlsx"
-    sha256: "5739e473550312b7663479711f41d254b477a7d020d92847cb6164dc506767f8"
+    filename: thresh20.xlsx
+    source_url: https://www2.census.gov/programs-surveys/cps/tables/time-series/historical-poverty-thresholds/thresh20.xlsx
+    sha256: 5739e473550312b7663479711f41d254b477a7d020d92847cb6164dc506767f8
     size_bytes: 13751
-    fetched_at: "2026-12-09T13:53:20+00:00"
+    fetched_at: '2026-12-09T13:53:20+00:00'
     source_urls:
-    - "https://www2.census.gov/programs-surveys/cps/tables/time-series/historical-poverty-thresholds/thresh20.xlsx"
-    notes: |-
-      Sheet1, A1:V58.
-      Poverty Thresholds for 2020 by Size of Family and Number of Related Children Under 18 Years
+    - https://www2.census.gov/programs-surveys/cps/tables/time-series/historical-poverty-thresholds/thresh20.xlsx
+    notes: 'Sheet1, A1:V58.
+
+      Poverty Thresholds for 2020 by Size of Family and Number of Related Children
+      Under 18 Years
+
       (In dollars)
+
       Source: U.S. Census Bureau, 2021.
-      Note: The source of the weighted average thresholds is the 2021 Current Population Survey Annual Social and Economic Supplement (CPS ASEC).
-      Last-Modified: Wed, 08 Feb 2023 21:18:08 GMT
+
+      Note: The source of the weighted average thresholds is the 2021 Current Population
+      Survey Annual Social and Economic Supplement (CPS ASEC).
+
+      Last-Modified: Wed, 08 Feb 2023 21:18:08 GMT'
+    storage:
+      r2:
+        provider: r2
+        bucket: ledger-raw
+        key: raw/census/census-poverty-thresholds/2020/5739e473550312b7663479711f41d254b477a7d020d92847cb6164dc506767f8/thresh20.xlsx
+        uri: r2://ledger-raw/raw/census/census-poverty-thresholds/2020/5739e473550312b7663479711f41d254b477a7d020d92847cb6164dc506767f8/thresh20.xlsx
   2021:
-    filename: "thresh21.xlsx"
-    source_url: "https://www2.census.gov/programs-surveys/cps/tables/time-series/historical-poverty-thresholds/thresh21.xlsx"
-    sha256: "9399f4564ed22776f286fbceb72bab288f0cf0c1a70181f3805b3321332734e5"
+    filename: thresh21.xlsx
+    source_url: https://www2.census.gov/programs-surveys/cps/tables/time-series/historical-poverty-thresholds/thresh21.xlsx
+    sha256: 9399f4564ed22776f286fbceb72bab288f0cf0c1a70181f3805b3321332734e5
     size_bytes: 13581
-    fetched_at: "2026-12-09T13:53:20+00:00"
+    fetched_at: '2026-12-09T13:53:20+00:00'
     source_urls:
-    - "https://www2.census.gov/programs-surveys/cps/tables/time-series/historical-poverty-thresholds/thresh21.xlsx"
-    notes: |-
-      Sheet1, A1:V58.
-      Poverty Thresholds for 2021 by Size of Family and Number of Related Children Under 18 Years
+    - https://www2.census.gov/programs-surveys/cps/tables/time-series/historical-poverty-thresholds/thresh21.xlsx
+    notes: 'Sheet1, A1:V58.
+
+      Poverty Thresholds for 2021 by Size of Family and Number of Related Children
+      Under 18 Years
+
       (In dollars)
+
       Source: U.S. Census Bureau, 2022.
-      Note: The source of the weighted average thresholds is the 2022 Current Population Survey Annual Social and Economic Supplement (CPS ASEC).
-      Last-Modified: Wed, 08 Feb 2023 21:18:14 GMT
+
+      Note: The source of the weighted average thresholds is the 2022 Current Population
+      Survey Annual Social and Economic Supplement (CPS ASEC).
+
+      Last-Modified: Wed, 08 Feb 2023 21:18:14 GMT'
+    storage:
+      r2:
+        provider: r2
+        bucket: ledger-raw
+        key: raw/census/census-poverty-thresholds/2021/9399f4564ed22776f286fbceb72bab288f0cf0c1a70181f3805b3321332734e5/thresh21.xlsx
+        uri: r2://ledger-raw/raw/census/census-poverty-thresholds/2021/9399f4564ed22776f286fbceb72bab288f0cf0c1a70181f3805b3321332734e5/thresh21.xlsx
   2022:
-    filename: "thresh22.xlsx"
-    source_url: "https://www2.census.gov/programs-surveys/cps/tables/time-series/historical-poverty-thresholds/thresh22.xlsx"
-    sha256: "5874eb8ecc525f5d26daab34b81165416c669daf62771e65ef52847bd3cbf89f"
+    filename: thresh22.xlsx
+    source_url: https://www2.census.gov/programs-surveys/cps/tables/time-series/historical-poverty-thresholds/thresh22.xlsx
+    sha256: 5874eb8ecc525f5d26daab34b81165416c669daf62771e65ef52847bd3cbf89f
     size_bytes: 13573
-    fetched_at: "2026-12-09T13:53:20+00:00"
+    fetched_at: '2026-12-09T13:53:20+00:00'
     source_urls:
-    - "https://www2.census.gov/programs-surveys/cps/tables/time-series/historical-poverty-thresholds/thresh22.xlsx"
-    notes: |-
-      Sheet1, A1:V58.
-      Poverty Thresholds for 2022 by Size of Family and Number of Related Children Under 18 Years
+    - https://www2.census.gov/programs-surveys/cps/tables/time-series/historical-poverty-thresholds/thresh22.xlsx
+    notes: 'Sheet1, A1:V58.
+
+      Poverty Thresholds for 2022 by Size of Family and Number of Related Children
+      Under 18 Years
+
       (In dollars)
+
       Source: U.S. Census Bureau, 2023.
-      Note: The source of the weighted average thresholds is the 2023 Current Population Survey Annual Social and Economic Supplement (CPS ASEC).
-      Last-Modified: Tue, 12 Sep 2023 14:00:08 GMT
+
+      Note: The source of the weighted average thresholds is the 2023 Current Population
+      Survey Annual Social and Economic Supplement (CPS ASEC).
+
+      Last-Modified: Tue, 12 Sep 2023 14:00:08 GMT'
+    storage:
+      r2:
+        provider: r2
+        bucket: ledger-raw
+        key: raw/census/census-poverty-thresholds/2022/5874eb8ecc525f5d26daab34b81165416c669daf62771e65ef52847bd3cbf89f/thresh22.xlsx
+        uri: r2://ledger-raw/raw/census/census-poverty-thresholds/2022/5874eb8ecc525f5d26daab34b81165416c669daf62771e65ef52847bd3cbf89f/thresh22.xlsx
   2023:
-    filename: "thresh23.xlsx"
-    source_url: "https://www2.census.gov/programs-surveys/cps/tables/time-series/historical-poverty-thresholds/thresh23.xlsx"
-    sha256: "d5399c94c584b48fd179a3007cea414f186691b6e6c3daf3fdf87615ac1d208e"
+    filename: thresh23.xlsx
+    source_url: https://www2.census.gov/programs-surveys/cps/tables/time-series/historical-poverty-thresholds/thresh23.xlsx
+    sha256: d5399c94c584b48fd179a3007cea414f186691b6e6c3daf3fdf87615ac1d208e
     size_bytes: 13360
-    fetched_at: "2026-12-09T13:53:20+00:00"
+    fetched_at: '2026-12-09T13:53:20+00:00'
     source_urls:
-    - "https://www2.census.gov/programs-surveys/cps/tables/time-series/historical-poverty-thresholds/thresh23.xlsx"
-    notes: |-
-      Sheet1, A1:V58.
-      Poverty Thresholds for 2023 by Size of Family and Number of Related Children Under 18 Years
+    - https://www2.census.gov/programs-surveys/cps/tables/time-series/historical-poverty-thresholds/thresh23.xlsx
+    notes: 'Sheet1, A1:V58.
+
+      Poverty Thresholds for 2023 by Size of Family and Number of Related Children
+      Under 18 Years
+
       (In dollars)
+
       Source: U.S. Census Bureau, 2024.
-      Note: The source of the weighted average thresholds is the 2024 Current Population Survey Annual Social and Economic Supplement (CPS ASEC).
-      Last-Modified: Tue, 10 Sep 2024 15:14:54 GMT
+
+      Note: The source of the weighted average thresholds is the 2024 Current Population
+      Survey Annual Social and Economic Supplement (CPS ASEC).
+
+      Last-Modified: Tue, 10 Sep 2024 15:14:54 GMT'
+    storage:
+      r2:
+        provider: r2
+        bucket: ledger-raw
+        key: raw/census/census-poverty-thresholds/2023/d5399c94c584b48fd179a3007cea414f186691b6e6c3daf3fdf87615ac1d208e/thresh23.xlsx
+        uri: r2://ledger-raw/raw/census/census-poverty-thresholds/2023/d5399c94c584b48fd179a3007cea414f186691b6e6c3daf3fdf87615ac1d208e/thresh23.xlsx
   2024:
-    filename: "thresh24.xlsx"
-    source_url: "https://www2.census.gov/programs-surveys/cps/tables/time-series/historical-poverty-thresholds/thresh24.xlsx"
-    sha256: "c05b68dd1d4ff31eccc11e61bcb6c0038b82c128f4215cf8b40b14439b698522"
+    filename: thresh24.xlsx
+    source_url: https://www2.census.gov/programs-surveys/cps/tables/time-series/historical-poverty-thresholds/thresh24.xlsx
+    sha256: c05b68dd1d4ff31eccc11e61bcb6c0038b82c128f4215cf8b40b14439b698522
     size_bytes: 16954
-    fetched_at: "2026-12-09T13:53:20+00:00"
+    fetched_at: '2026-12-09T13:53:20+00:00'
     source_urls:
-    - "https://www2.census.gov/programs-surveys/cps/tables/time-series/historical-poverty-thresholds/thresh24.xlsx"
-    notes: |-
-      Sheet1, A1:V58.
-      Poverty Thresholds for 2024 by Size of Family and Number of Related Children Under 18 Years
+    - https://www2.census.gov/programs-surveys/cps/tables/time-series/historical-poverty-thresholds/thresh24.xlsx
+    notes: 'Sheet1, A1:V58.
+
+      Poverty Thresholds for 2024 by Size of Family and Number of Related Children
+      Under 18 Years
+
       (In dollars)
+
       Source: U.S. Census Bureau, 2025.
-      Note: The source of the weighted average thresholds is the 2025 Current Population Survey Annual Social and Economic Supplement (CPS ASEC).
-      Last-Modified: Tue, 09 Sep 2025 16:30:42 GMT
+
+      Note: The source of the weighted average thresholds is the 2025 Current Population
+      Survey Annual Social and Economic Supplement (CPS ASEC).
+
+      Last-Modified: Tue, 09 Sep 2025 16:30:42 GMT'
+    storage:
+      r2:
+        provider: r2
+        bucket: ledger-raw
+        key: raw/census/census-poverty-thresholds/2024/c05b68dd1d4ff31eccc11e61bcb6c0038b82c128f4215cf8b40b14439b698522/thresh24.xlsx
+        uri: r2://ledger-raw/raw/census/census-poverty-thresholds/2024/c05b68dd1d4ff31eccc11e61bcb6c0038b82c128f4215cf8b40b14439b698522/thresh24.xlsx
   2025:
-    filename: "thresh25.xlsx"
-    source_url: "https://www2.census.gov/programs-surveys/cps/tables/time-series/historical-poverty-thresholds/thresh25.xlsx"
-    sha256: "0d79d6b7f5d3515e8a3953a55a2b055fe50c893d54edacdd635f11c206ffc31d"
+    filename: thresh25.xlsx
+    source_url: https://www2.census.gov/programs-surveys/cps/tables/time-series/historical-poverty-thresholds/thresh25.xlsx
+    sha256: 0d79d6b7f5d3515e8a3953a55a2b055fe50c893d54edacdd635f11c206ffc31d
     size_bytes: 12347
-    fetched_at: "2026-12-09T13:53:20+00:00"
+    fetched_at: '2026-12-09T13:53:20+00:00'
     source_urls:
-    - "https://www2.census.gov/programs-surveys/cps/tables/time-series/historical-poverty-thresholds/thresh25.xlsx"
-    notes: |-
-      Sheet1, A1:K58.
-      Poverty Thresholds for 2025 by Size of Family and Number of Related Children Under 18 Years
-      (In dollars)
-      Source: U.S. Census Bureau, 2026.
-      Note: The source of the weighted average thresholds is the 2026 Current Population Survey Annual Social and Economic Supplement (CPS ASEC; Data Management System (DMS) number P-7534374 and Disclosure Review Board (DRB) approval number: CBDRB-FY26-0280).
-      Last-Modified: Tue, 15 Sep 2026 14:09:31 GMT
+    - https://www2.census.gov/programs-surveys/cps/tables/time-series/historical-poverty-thresholds/thresh25.xlsx
+    notes: "Sheet1, A1:K58.\nPoverty Thresholds for 2025 by Size of Family and Number\
+      \ of Related Children Under 18 Years\n(In dollars)\nSource: U.S. Census Bureau,\
+      \ 2026.\nNote: The source of the weighted average thresholds is the 2026 Current\
+      \ Population Survey Annual Social and Economic Supplement (CPS ASEC; Data Management\
+      \ System (DMS) number\_P-7534374 and Disclosure Review Board (DRB) approval\
+      \ number: CBDRB-FY26-0280).\nLast-Modified: Tue, 15 Sep 2026 14:09:31 GMT"
+    storage:
+      r2:
+        provider: r2
+        bucket: ledger-raw
+        key: raw/census/census-poverty-thresholds/2025/0d79d6b7f5d3515e8a3953a55a2b055fe50c893d54edacdd635f11c206ffc31d/thresh25.xlsx
+        uri: r2://ledger-raw/raw/census/census-poverty-thresholds/2025/0d79d6b7f5d3515e8a3953a55a2b055fe50c893d54edacdd635f11c206ffc31d/thresh25.xlsx
