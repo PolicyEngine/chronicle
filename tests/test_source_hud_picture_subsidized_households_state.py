@@ -231,13 +231,18 @@ def test_generator_pins_match_hud_files():
     assert gaps == HUD_PSH_2024_STATE_PROGRAM_GAPS
 
 
-def test_package_labels_every_dimension_and_value_with_the_us_package():
+@cache
+def us_package_facts() -> tuple:
     us_package = load_source_package(
         "packages/hud/picture_subsidized_households_2024_us"
     )
-    us_facts = list(
+    return tuple(
         us_package.build_facts(YEAR, cells=list(us_package.build_source_cells(YEAR)))
     )
+
+
+def test_package_labels_every_dimension_and_value_with_the_us_package():
+    us_facts = list(us_package_facts())
     facts = list(package_build()[2])
     assert validate_facts(facts).valid
     assert validate_consumer_fact_contract(facts).valid
@@ -322,6 +327,10 @@ def test_program_rows_need_not_add_up_to_hud_us_file():
     assert max(abs(gap) for gap in unit_gaps.values()) == 2
     for fact in package_build()[2]:
         assert "program rows need not" in fact.period_coverage.notes
+    for fact in us_package_facts():
+        notes = fact.period_coverage.notes
+        assert "units differ from this file's by up to 2" in notes
+        assert "fall short where the state file withholds a cell" in notes
 
 
 def test_facts_carry_december_2024_and_the_program_constraint():
