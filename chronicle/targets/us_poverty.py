@@ -130,6 +130,7 @@ US_POVERTY_NONFILER_TARGET_COVERAGE: tuple[TargetSourceCoverage, ...] = (
         source_scope="SSA administrative program totals",
         package_aliases=(
             "ssa-annual-statistical-supplement-2025",
+            "ssa-oasdi-table-5j1-2024",
             "ssa-ssi-table-7b1-2024",
         ),
         notes=("SSA gives program-specific checks on the broader NIPA transfer lines."),
@@ -257,21 +258,21 @@ US_POVERTY_NONFILER_TARGET_COVERAGE: tuple[TargetSourceCoverage, ...] = (
         label="Housing assistance and subsidy controls",
         role="source_gap",
         source_scope="HUD administrative program data",
+        package_aliases=(
+            "hud-picture-subsidized-households-2024-state",
+            "hud-picture-subsidized-households-2024-us",
+        ),
         missing_source_packages=(
-            "HUD Picture of Subsidized Households",
             "HUD assisted-housing expenditure or unit-count tables",
         ),
-        notes=(
-            "Needed for SPM capped housing subsidy resources. Current Chronicle has "
-            "no HUD source package for this family."
-        ),
+        notes="Needed for SPM capped housing subsidy resources.",
     ),
     TargetSourceCoverage(
         family_id="usda_wic",
         label="WIC participation and benefits",
         role="source_gap",
         source_scope="USDA FNS administrative totals",
-        missing_source_packages=("USDA FNS WIC program data",),
+        package_aliases=("usda-fns-wic-program-participation-costs",),
         notes="Needed for SPM WIC resources.",
     ),
     TargetSourceCoverage(
@@ -279,10 +280,7 @@ US_POVERTY_NONFILER_TARGET_COVERAGE: tuple[TargetSourceCoverage, ...] = (
         label="School lunch and breakfast benefits",
         role="source_gap",
         source_scope="USDA FNS administrative totals",
-        missing_source_packages=(
-            "USDA FNS National School Lunch Program data",
-            "USDA FNS School Breakfast Program data",
-        ),
+        package_aliases=("usda-fns-school-food-program-costs",),
         notes="Needed for SPM school meal resources.",
     ),
     TargetSourceCoverage(

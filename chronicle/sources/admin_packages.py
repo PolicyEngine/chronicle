@@ -25,6 +25,23 @@ import yaml
 
 from chronicle.epoch import schema_id
 from chronicle.sources.cells import decode_delimited_text
+from chronicle.sources.us_poverty_gap_packages import (
+    HUD_PSH_PACKAGE_ID,
+    HUD_PSH_PACKAGE_PATH,
+    HUD_PSH_STATE_PACKAGE_ID,
+    HUD_PSH_STATE_PACKAGE_PATH,
+    SCHOOL_FOOD_PACKAGE_ID,
+    SCHOOL_FOOD_PACKAGE_PATH,
+    SSA_5J1_PACKAGE_ID,
+    SSA_5J1_PACKAGE_PATH,
+    WIC_PACKAGE_ID,
+    WIC_PACKAGE_PATH,
+    build_hud_picture_subsidized_households_package,
+    build_hud_picture_subsidized_households_state_package,
+    build_ssa_oasdi_table_5j1_package,
+    build_usda_fns_school_food_package,
+    build_usda_fns_wic_package,
+)
 from chronicle.yaml_io import safe_load as safe_load_yaml
 
 
@@ -598,6 +615,20 @@ PACKAGE_BUILDERS: dict[str, tuple[Path, Callable[[Path], dict[str, Any]]]] = {
     ),
     PEP_PACKAGE_ID: (PEP_PACKAGE_PATH, build_census_pep_county_package),
     SNAP_PACKAGE_ID: (SNAP_PACKAGE_PATH, build_usda_snap_monthly_package),
+    WIC_PACKAGE_ID: (WIC_PACKAGE_PATH, build_usda_fns_wic_package),
+    SCHOOL_FOOD_PACKAGE_ID: (
+        SCHOOL_FOOD_PACKAGE_PATH,
+        build_usda_fns_school_food_package,
+    ),
+    SSA_5J1_PACKAGE_ID: (SSA_5J1_PACKAGE_PATH, build_ssa_oasdi_table_5j1_package),
+    HUD_PSH_PACKAGE_ID: (
+        HUD_PSH_PACKAGE_PATH,
+        build_hud_picture_subsidized_households_package,
+    ),
+    HUD_PSH_STATE_PACKAGE_ID: (
+        HUD_PSH_STATE_PACKAGE_PATH,
+        build_hud_picture_subsidized_households_state_package,
+    ),
 }
 
 

@@ -91,9 +91,7 @@ from chronicle.yaml_io import safe_load as safe_load_yaml
 SOURCE_PACKAGE_RESOURCE_PACKAGE = "packages"
 SOURCE_PACKAGE_SCHEMA_VERSION = schema_id("source_package")
 SOURCE_PACKAGE_ALIASES = {
-    "stats-nz-census-2023-weekly-rent": Path(
-        "stats_nz/census_2023_weekly_rent"
-    ),
+    "stats-nz-census-2023-weekly-rent": Path("stats_nz/census_2023_weekly_rent"),
     "stats-nz-census-2023-weekly-rent-rc-01": Path(
         "stats_nz/census_2023_weekly_rent/rc_01"
     ),
@@ -798,9 +796,7 @@ SOURCE_PACKAGE_ALIASES = {
     "ird-taxable-income-distribution-2025": Path(
         "ird/taxable_income_distribution_2025"
     ),
-    "ird-wage-salary-distribution-2026": Path(
-        "ird/wage_salary_distribution_2026"
-    ),
+    "ird-wage-salary-distribution-2026": Path("ird/wage_salary_distribution_2026"),
     "ird-working-for-families-statistics-sept-2025": Path(
         "ird/working_for_families_statistics_sept_2025"
     ),
@@ -1006,7 +1002,15 @@ SOURCE_PACKAGE_ALIASES = {
     "census-acs-s1501-state-attainment-2024": Path("census/acs_s1501_state_2024"),
     **{
         f"census-acs5-{table}-county-2024": Path(f"census/acs5_{table}_county_2024")
-        for table in ("b01003", "b11001", "b19001", "b19013", "b19025", "b19051", "b19061")
+        for table in (
+            "b01003",
+            "b11001",
+            "b19001",
+            "b19013",
+            "b19025",
+            "b19051",
+            "b19061",
+        )
     },
     **{
         f"census-acs1-{table}-{geography}-2024": Path(
@@ -1156,9 +1160,16 @@ SOURCE_PACKAGE_ALIASES = {
     ),
     "soi-ira-roth-contributions-2022": Path("irs_soi/ira_roth_contributions_2022"),
     "soi-ira-roth-contributions-2023": Path("irs_soi/ira_roth_contributions_2023"),
+    "hud-picture-subsidized-households-2024-state": Path(
+        "hud/picture_subsidized_households_2024_state"
+    ),
+    "hud-picture-subsidized-households-2024-us": Path(
+        "hud/picture_subsidized_households_2024_us"
+    ),
     "ssa-annual-statistical-supplement-2025": Path(
         "ssa/annual_statistical_supplement_2025"
     ),
+    "ssa-oasdi-table-5j1-2024": Path("ssa/oasdi_table_5j1_2024"),
     "ssa-ssi-monthly-statistics-2024-12": Path("ssa/ssi_monthly_statistics_2024_12"),
     "ssa-ssi-monthly-statistics-2025-12": Path("ssa/ssi_monthly_statistics_2025_12"),
     "ssa-ssi-table-7b1-2024": Path("ssa/ssi_table_7b1_2024"),
@@ -1403,6 +1414,10 @@ SOURCE_PACKAGE_ALIASES = {
     "ons-uk-business-firm-targets-2025": Path("ons/uk_business_firm_targets_2025"),
     "ons-uk-business-firm-sector-targets-2025": Path(
         "ons/uk_business_firm_sector_targets_2025"
+    ),
+    "usda-fns-school-food-program-costs": Path("usda_fns/school_food_program_costs"),
+    "usda-fns-wic-program-participation-costs": Path(
+        "usda_fns/wic_program_participation_costs"
     ),
     "usda-snap-fy69-to-current": Path("usda_snap/fy69_to_current"),
     "usda-snap-fy69-to-current-fy2025": Path("usda_snap/fy69_to_current_fy2025"),

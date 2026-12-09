@@ -76,3 +76,29 @@ def test_us_poverty_source_gaps_include_spm_specific_components():
         "dol_workers_compensation",
         "moop_work_childcare_costs",
     }.issubset(gaps)
+
+
+def test_new_us_source_packages_fill_their_gap_entries():
+    """Each package sits on its family; the filled items left the missing list."""
+    entries = {entry.family_id: entry for entry in coverage_entries()}
+    expected = {
+        "usda_wic": "usda-fns-wic-program-participation-costs",
+        "usda_school_meals": "usda-fns-school-food-program-costs",
+        "hud_assisted_housing": "hud-picture-subsidized-households-2024-us",
+        "social_security_ssi": "ssa-oasdi-table-5j1-2024",
+    }
+    for family_id, alias in expected.items():
+        entry = entries[family_id]
+        assert alias in entry.package_aliases, family_id
+        package = REPO_ROOT / "packages" / SOURCE_PACKAGE_ALIASES[alias]
+        assert (package / "source_package.yaml").exists(), alias
+    filled = {
+        "HUD Picture of Subsidized Households",
+        "USDA FNS WIC program data",
+        "USDA FNS National School Lunch Program data",
+        "USDA FNS School Breakfast Program data",
+    }
+    named = {
+        item for entry in coverage_entries() for item in entry.missing_source_packages
+    }
+    assert not filled & named
