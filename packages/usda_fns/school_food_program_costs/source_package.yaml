@@ -71,6 +71,23 @@ record_sets:
       expected_value: All data are subject to revision. 
       label: revision note
     - column: A
+      row: 67
+      expected_value: 1] Does not include payments for the Federal share of State administrative expenses.
+      label: footnote 1
+    - column: A
+      row: 68
+      expected_value: 2] Food distribution costs represent the value of food distributed during the fiscal
+        year.
+      label: footnote 2
+    - column: A
+      row: 69
+      expected_value: 3] Excludes start-up costs.
+      label: footnote 3
+    - column: A
+      row: 70
+      expected_value: 4] Includes cash-in-lieu of commodities and Commodity Schools.
+      label: footnote 4
+    - column: A
       row: 71
       expected_value: '** In SY 2020-2021, many schools served meals through the Summer Food Service Program
         (SFSP) due to the COVID-19 waivers. The COVID-19 waiver which allowed schools to serve meals through
@@ -233,6 +250,23 @@ record_sets:
       row: 66
       expected_value: All data are subject to revision. 
       label: revision note
+    - column: A
+      row: 67
+      expected_value: 1] Does not include payments for the Federal share of State administrative expenses.
+      label: footnote 1
+    - column: A
+      row: 68
+      expected_value: 2] Food distribution costs represent the value of food distributed during the fiscal
+        year.
+      label: footnote 2
+    - column: A
+      row: 69
+      expected_value: 3] Excludes start-up costs.
+      label: footnote 3
+    - column: A
+      row: 70
+      expected_value: 4] Includes cash-in-lieu of commodities and Commodity Schools.
+      label: footnote 4
     - column: A
       row: 71
       expected_value: '** In SY 2020-2021, many schools served meals through the Summer Food Service Program
@@ -412,6 +446,23 @@ record_sets:
       expected_value: All data are subject to revision. 
       label: revision note
     - column: A
+      row: 67
+      expected_value: 1] Does not include payments for the Federal share of State administrative expenses.
+      label: footnote 1
+    - column: A
+      row: 68
+      expected_value: 2] Food distribution costs represent the value of food distributed during the fiscal
+        year.
+      label: footnote 2
+    - column: A
+      row: 69
+      expected_value: 3] Excludes start-up costs.
+      label: footnote 3
+    - column: A
+      row: 70
+      expected_value: 4] Includes cash-in-lieu of commodities and Commodity Schools.
+      label: footnote 4
+    - column: A
       row: 71
       expected_value: '** In SY 2020-2021, many schools served meals through the Summer Food Service Program
         (SFSP) due to the COVID-19 waivers. The COVID-19 waiver which allowed schools to serve meals through
@@ -589,6 +640,23 @@ record_sets:
       row: 66
       expected_value: All data are subject to revision. 
       label: revision note
+    - column: A
+      row: 67
+      expected_value: 1] Does not include payments for the Federal share of State administrative expenses.
+      label: footnote 1
+    - column: A
+      row: 68
+      expected_value: 2] Food distribution costs represent the value of food distributed during the fiscal
+        year.
+      label: footnote 2
+    - column: A
+      row: 69
+      expected_value: 3] Excludes start-up costs.
+      label: footnote 3
+    - column: A
+      row: 70
+      expected_value: 4] Includes cash-in-lieu of commodities and Commodity Schools.
+      label: footnote 4
     - column: A
       row: 71
       expected_value: '** In SY 2020-2021, many schools served meals through the Summer Food Service Program
@@ -768,6 +836,23 @@ record_sets:
       expected_value: All data are subject to revision. 
       label: revision note
     - column: A
+      row: 67
+      expected_value: 1] Does not include payments for the Federal share of State administrative expenses.
+      label: footnote 1
+    - column: A
+      row: 68
+      expected_value: 2] Food distribution costs represent the value of food distributed during the fiscal
+        year.
+      label: footnote 2
+    - column: A
+      row: 69
+      expected_value: 3] Excludes start-up costs.
+      label: footnote 3
+    - column: A
+      row: 70
+      expected_value: 4] Includes cash-in-lieu of commodities and Commodity Schools.
+      label: footnote 4
+    - column: A
       row: 71
       expected_value: '** In SY 2020-2021, many schools served meals through the Summer Food Service Program
         (SFSP) due to the COVID-19 waivers. The COVID-19 waiver which allowed schools to serve meals through
@@ -945,6 +1030,23 @@ record_sets:
       row: 66
       expected_value: All data are subject to revision. 
       label: revision note
+    - column: A
+      row: 67
+      expected_value: 1] Does not include payments for the Federal share of State administrative expenses.
+      label: footnote 1
+    - column: A
+      row: 68
+      expected_value: 2] Food distribution costs represent the value of food distributed during the fiscal
+        year.
+      label: footnote 2
+    - column: A
+      row: 69
+      expected_value: 3] Excludes start-up costs.
+      label: footnote 3
+    - column: A
+      row: 70
+      expected_value: 4] Includes cash-in-lieu of commodities and Commodity Schools.
+      label: footnote 4
     - column: A
       row: 71
       expected_value: '** In SY 2020-2021, many schools served meals through the Summer Food Service Program
@@ -1124,6 +1226,23 @@ record_sets:
       expected_value: All data are subject to revision. 
       label: revision note
     - column: A
+      row: 67
+      expected_value: 1] Does not include payments for the Federal share of State administrative expenses.
+      label: footnote 1
+    - column: A
+      row: 68
+      expected_value: 2] Food distribution costs represent the value of food distributed during the fiscal
+        year.
+      label: footnote 2
+    - column: A
+      row: 69
+      expected_value: 3] Excludes start-up costs.
+      label: footnote 3
+    - column: A
+      row: 70
+      expected_value: 4] Includes cash-in-lieu of commodities and Commodity Schools.
+      label: footnote 4
+    - column: A
       row: 71
       expected_value: '** In SY 2020-2021, many schools served meals through the Summer Food Service Program
         (SFSP) due to the COVID-19 waivers. The COVID-19 waiver which allowed schools to serve meals through
@@ -1301,6 +1420,23 @@ record_sets:
       row: 66
       expected_value: All data are subject to revision. 
       label: revision note
+    - column: A
+      row: 67
+      expected_value: 1] Does not include payments for the Federal share of State administrative expenses.
+      label: footnote 1
+    - column: A
+      row: 68
+      expected_value: 2] Food distribution costs represent the value of food distributed during the fiscal
+        year.
+      label: footnote 2
+    - column: A
+      row: 69
+      expected_value: 3] Excludes start-up costs.
+      label: footnote 3
+    - column: A
+      row: 70
+      expected_value: 4] Includes cash-in-lieu of commodities and Commodity Schools.
+      label: footnote 4
     - column: A
       row: 71
       expected_value: '** In SY 2020-2021, many schools served meals through the Summer Food Service Program
@@ -1480,6 +1616,23 @@ record_sets:
       expected_value: All data are subject to revision. 
       label: revision note
     - column: A
+      row: 67
+      expected_value: 1] Does not include payments for the Federal share of State administrative expenses.
+      label: footnote 1
+    - column: A
+      row: 68
+      expected_value: 2] Food distribution costs represent the value of food distributed during the fiscal
+        year.
+      label: footnote 2
+    - column: A
+      row: 69
+      expected_value: 3] Excludes start-up costs.
+      label: footnote 3
+    - column: A
+      row: 70
+      expected_value: 4] Includes cash-in-lieu of commodities and Commodity Schools.
+      label: footnote 4
+    - column: A
       row: 71
       expected_value: '** In SY 2020-2021, many schools served meals through the Summer Food Service Program
         (SFSP) due to the COVID-19 waivers. The COVID-19 waiver which allowed schools to serve meals through
@@ -1657,6 +1810,23 @@ record_sets:
       row: 66
       expected_value: All data are subject to revision. 
       label: revision note
+    - column: A
+      row: 67
+      expected_value: 1] Does not include payments for the Federal share of State administrative expenses.
+      label: footnote 1
+    - column: A
+      row: 68
+      expected_value: 2] Food distribution costs represent the value of food distributed during the fiscal
+        year.
+      label: footnote 2
+    - column: A
+      row: 69
+      expected_value: 3] Excludes start-up costs.
+      label: footnote 3
+    - column: A
+      row: 70
+      expected_value: 4] Includes cash-in-lieu of commodities and Commodity Schools.
+      label: footnote 4
     - column: A
       row: 71
       expected_value: '** In SY 2020-2021, many schools served meals through the Summer Food Service Program
@@ -1836,6 +2006,23 @@ record_sets:
       expected_value: All data are subject to revision. 
       label: revision note
     - column: A
+      row: 67
+      expected_value: 1] Does not include payments for the Federal share of State administrative expenses.
+      label: footnote 1
+    - column: A
+      row: 68
+      expected_value: 2] Food distribution costs represent the value of food distributed during the fiscal
+        year.
+      label: footnote 2
+    - column: A
+      row: 69
+      expected_value: 3] Excludes start-up costs.
+      label: footnote 3
+    - column: A
+      row: 70
+      expected_value: 4] Includes cash-in-lieu of commodities and Commodity Schools.
+      label: footnote 4
+    - column: A
       row: 71
       expected_value: '** In SY 2020-2021, many schools served meals through the Summer Food Service Program
         (SFSP) due to the COVID-19 waivers. The COVID-19 waiver which allowed schools to serve meals through
@@ -2013,6 +2200,23 @@ record_sets:
       row: 66
       expected_value: All data are subject to revision. 
       label: revision note
+    - column: A
+      row: 67
+      expected_value: 1] Does not include payments for the Federal share of State administrative expenses.
+      label: footnote 1
+    - column: A
+      row: 68
+      expected_value: 2] Food distribution costs represent the value of food distributed during the fiscal
+        year.
+      label: footnote 2
+    - column: A
+      row: 69
+      expected_value: 3] Excludes start-up costs.
+      label: footnote 3
+    - column: A
+      row: 70
+      expected_value: 4] Includes cash-in-lieu of commodities and Commodity Schools.
+      label: footnote 4
     - column: A
       row: 71
       expected_value: '** In SY 2020-2021, many schools served meals through the Summer Food Service Program
@@ -2192,6 +2396,23 @@ record_sets:
       expected_value: All data are subject to revision. 
       label: revision note
     - column: A
+      row: 67
+      expected_value: 1] Does not include payments for the Federal share of State administrative expenses.
+      label: footnote 1
+    - column: A
+      row: 68
+      expected_value: 2] Food distribution costs represent the value of food distributed during the fiscal
+        year.
+      label: footnote 2
+    - column: A
+      row: 69
+      expected_value: 3] Excludes start-up costs.
+      label: footnote 3
+    - column: A
+      row: 70
+      expected_value: 4] Includes cash-in-lieu of commodities and Commodity Schools.
+      label: footnote 4
+    - column: A
       row: 71
       expected_value: '** In SY 2020-2021, many schools served meals through the Summer Food Service Program
         (SFSP) due to the COVID-19 waivers. The COVID-19 waiver which allowed schools to serve meals through
@@ -2369,6 +2590,23 @@ record_sets:
       row: 66
       expected_value: All data are subject to revision. 
       label: revision note
+    - column: A
+      row: 67
+      expected_value: 1] Does not include payments for the Federal share of State administrative expenses.
+      label: footnote 1
+    - column: A
+      row: 68
+      expected_value: 2] Food distribution costs represent the value of food distributed during the fiscal
+        year.
+      label: footnote 2
+    - column: A
+      row: 69
+      expected_value: 3] Excludes start-up costs.
+      label: footnote 3
+    - column: A
+      row: 70
+      expected_value: 4] Includes cash-in-lieu of commodities and Commodity Schools.
+      label: footnote 4
     - column: A
       row: 71
       expected_value: '** In SY 2020-2021, many schools served meals through the Summer Food Service Program
@@ -2548,6 +2786,23 @@ record_sets:
       expected_value: All data are subject to revision. 
       label: revision note
     - column: A
+      row: 67
+      expected_value: 1] Does not include payments for the Federal share of State administrative expenses.
+      label: footnote 1
+    - column: A
+      row: 68
+      expected_value: 2] Food distribution costs represent the value of food distributed during the fiscal
+        year.
+      label: footnote 2
+    - column: A
+      row: 69
+      expected_value: 3] Excludes start-up costs.
+      label: footnote 3
+    - column: A
+      row: 70
+      expected_value: 4] Includes cash-in-lieu of commodities and Commodity Schools.
+      label: footnote 4
+    - column: A
       row: 71
       expected_value: '** In SY 2020-2021, many schools served meals through the Summer Food Service Program
         (SFSP) due to the COVID-19 waivers. The COVID-19 waiver which allowed schools to serve meals through
@@ -2725,6 +2980,23 @@ record_sets:
       row: 66
       expected_value: All data are subject to revision. 
       label: revision note
+    - column: A
+      row: 67
+      expected_value: 1] Does not include payments for the Federal share of State administrative expenses.
+      label: footnote 1
+    - column: A
+      row: 68
+      expected_value: 2] Food distribution costs represent the value of food distributed during the fiscal
+        year.
+      label: footnote 2
+    - column: A
+      row: 69
+      expected_value: 3] Excludes start-up costs.
+      label: footnote 3
+    - column: A
+      row: 70
+      expected_value: 4] Includes cash-in-lieu of commodities and Commodity Schools.
+      label: footnote 4
     - column: A
       row: 71
       expected_value: '** In SY 2020-2021, many schools served meals through the Summer Food Service Program
@@ -2904,6 +3176,23 @@ record_sets:
       expected_value: All data are subject to revision. 
       label: revision note
     - column: A
+      row: 67
+      expected_value: 1] Does not include payments for the Federal share of State administrative expenses.
+      label: footnote 1
+    - column: A
+      row: 68
+      expected_value: 2] Food distribution costs represent the value of food distributed during the fiscal
+        year.
+      label: footnote 2
+    - column: A
+      row: 69
+      expected_value: 3] Excludes start-up costs.
+      label: footnote 3
+    - column: A
+      row: 70
+      expected_value: 4] Includes cash-in-lieu of commodities and Commodity Schools.
+      label: footnote 4
+    - column: A
       row: 71
       expected_value: '** In SY 2020-2021, many schools served meals through the Summer Food Service Program
         (SFSP) due to the COVID-19 waivers. The COVID-19 waiver which allowed schools to serve meals through
@@ -3081,6 +3370,23 @@ record_sets:
       row: 66
       expected_value: All data are subject to revision. 
       label: revision note
+    - column: A
+      row: 67
+      expected_value: 1] Does not include payments for the Federal share of State administrative expenses.
+      label: footnote 1
+    - column: A
+      row: 68
+      expected_value: 2] Food distribution costs represent the value of food distributed during the fiscal
+        year.
+      label: footnote 2
+    - column: A
+      row: 69
+      expected_value: 3] Excludes start-up costs.
+      label: footnote 3
+    - column: A
+      row: 70
+      expected_value: 4] Includes cash-in-lieu of commodities and Commodity Schools.
+      label: footnote 4
     - column: A
       row: 71
       expected_value: '** In SY 2020-2021, many schools served meals through the Summer Food Service Program
@@ -3260,6 +3566,23 @@ record_sets:
       expected_value: All data are subject to revision. 
       label: revision note
     - column: A
+      row: 67
+      expected_value: 1] Does not include payments for the Federal share of State administrative expenses.
+      label: footnote 1
+    - column: A
+      row: 68
+      expected_value: 2] Food distribution costs represent the value of food distributed during the fiscal
+        year.
+      label: footnote 2
+    - column: A
+      row: 69
+      expected_value: 3] Excludes start-up costs.
+      label: footnote 3
+    - column: A
+      row: 70
+      expected_value: 4] Includes cash-in-lieu of commodities and Commodity Schools.
+      label: footnote 4
+    - column: A
       row: 71
       expected_value: '** In SY 2020-2021, many schools served meals through the Summer Food Service Program
         (SFSP) due to the COVID-19 waivers. The COVID-19 waiver which allowed schools to serve meals through
@@ -3437,6 +3760,23 @@ record_sets:
       row: 66
       expected_value: All data are subject to revision. 
       label: revision note
+    - column: A
+      row: 67
+      expected_value: 1] Does not include payments for the Federal share of State administrative expenses.
+      label: footnote 1
+    - column: A
+      row: 68
+      expected_value: 2] Food distribution costs represent the value of food distributed during the fiscal
+        year.
+      label: footnote 2
+    - column: A
+      row: 69
+      expected_value: 3] Excludes start-up costs.
+      label: footnote 3
+    - column: A
+      row: 70
+      expected_value: 4] Includes cash-in-lieu of commodities and Commodity Schools.
+      label: footnote 4
     - column: A
       row: 71
       expected_value: '** In SY 2020-2021, many schools served meals through the Summer Food Service Program
@@ -3616,6 +3956,23 @@ record_sets:
       expected_value: All data are subject to revision. 
       label: revision note
     - column: A
+      row: 67
+      expected_value: 1] Does not include payments for the Federal share of State administrative expenses.
+      label: footnote 1
+    - column: A
+      row: 68
+      expected_value: 2] Food distribution costs represent the value of food distributed during the fiscal
+        year.
+      label: footnote 2
+    - column: A
+      row: 69
+      expected_value: 3] Excludes start-up costs.
+      label: footnote 3
+    - column: A
+      row: 70
+      expected_value: 4] Includes cash-in-lieu of commodities and Commodity Schools.
+      label: footnote 4
+    - column: A
       row: 71
       expected_value: '** In SY 2020-2021, many schools served meals through the Summer Food Service Program
         (SFSP) due to the COVID-19 waivers. The COVID-19 waiver which allowed schools to serve meals through
@@ -3793,6 +4150,23 @@ record_sets:
       row: 66
       expected_value: All data are subject to revision. 
       label: revision note
+    - column: A
+      row: 67
+      expected_value: 1] Does not include payments for the Federal share of State administrative expenses.
+      label: footnote 1
+    - column: A
+      row: 68
+      expected_value: 2] Food distribution costs represent the value of food distributed during the fiscal
+        year.
+      label: footnote 2
+    - column: A
+      row: 69
+      expected_value: 3] Excludes start-up costs.
+      label: footnote 3
+    - column: A
+      row: 70
+      expected_value: 4] Includes cash-in-lieu of commodities and Commodity Schools.
+      label: footnote 4
     - column: A
       row: 71
       expected_value: '** In SY 2020-2021, many schools served meals through the Summer Food Service Program
@@ -3972,6 +4346,23 @@ record_sets:
       expected_value: All data are subject to revision. 
       label: revision note
     - column: A
+      row: 67
+      expected_value: 1] Does not include payments for the Federal share of State administrative expenses.
+      label: footnote 1
+    - column: A
+      row: 68
+      expected_value: 2] Food distribution costs represent the value of food distributed during the fiscal
+        year.
+      label: footnote 2
+    - column: A
+      row: 69
+      expected_value: 3] Excludes start-up costs.
+      label: footnote 3
+    - column: A
+      row: 70
+      expected_value: 4] Includes cash-in-lieu of commodities and Commodity Schools.
+      label: footnote 4
+    - column: A
       row: 71
       expected_value: '** In SY 2020-2021, many schools served meals through the Summer Food Service Program
         (SFSP) due to the COVID-19 waivers. The COVID-19 waiver which allowed schools to serve meals through
@@ -4149,6 +4540,23 @@ record_sets:
       row: 66
       expected_value: All data are subject to revision. 
       label: revision note
+    - column: A
+      row: 67
+      expected_value: 1] Does not include payments for the Federal share of State administrative expenses.
+      label: footnote 1
+    - column: A
+      row: 68
+      expected_value: 2] Food distribution costs represent the value of food distributed during the fiscal
+        year.
+      label: footnote 2
+    - column: A
+      row: 69
+      expected_value: 3] Excludes start-up costs.
+      label: footnote 3
+    - column: A
+      row: 70
+      expected_value: 4] Includes cash-in-lieu of commodities and Commodity Schools.
+      label: footnote 4
     - column: A
       row: 71
       expected_value: '** In SY 2020-2021, many schools served meals through the Summer Food Service Program
@@ -4328,6 +4736,23 @@ record_sets:
       expected_value: All data are subject to revision. 
       label: revision note
     - column: A
+      row: 67
+      expected_value: 1] Does not include payments for the Federal share of State administrative expenses.
+      label: footnote 1
+    - column: A
+      row: 68
+      expected_value: 2] Food distribution costs represent the value of food distributed during the fiscal
+        year.
+      label: footnote 2
+    - column: A
+      row: 69
+      expected_value: 3] Excludes start-up costs.
+      label: footnote 3
+    - column: A
+      row: 70
+      expected_value: 4] Includes cash-in-lieu of commodities and Commodity Schools.
+      label: footnote 4
+    - column: A
       row: 71
       expected_value: '** In SY 2020-2021, many schools served meals through the Summer Food Service Program
         (SFSP) due to the COVID-19 waivers. The COVID-19 waiver which allowed schools to serve meals through
@@ -4505,6 +4930,23 @@ record_sets:
       row: 66
       expected_value: All data are subject to revision. 
       label: revision note
+    - column: A
+      row: 67
+      expected_value: 1] Does not include payments for the Federal share of State administrative expenses.
+      label: footnote 1
+    - column: A
+      row: 68
+      expected_value: 2] Food distribution costs represent the value of food distributed during the fiscal
+        year.
+      label: footnote 2
+    - column: A
+      row: 69
+      expected_value: 3] Excludes start-up costs.
+      label: footnote 3
+    - column: A
+      row: 70
+      expected_value: 4] Includes cash-in-lieu of commodities and Commodity Schools.
+      label: footnote 4
     - column: A
       row: 71
       expected_value: '** In SY 2020-2021, many schools served meals through the Summer Food Service Program
@@ -4684,6 +5126,23 @@ record_sets:
       expected_value: All data are subject to revision. 
       label: revision note
     - column: A
+      row: 67
+      expected_value: 1] Does not include payments for the Federal share of State administrative expenses.
+      label: footnote 1
+    - column: A
+      row: 68
+      expected_value: 2] Food distribution costs represent the value of food distributed during the fiscal
+        year.
+      label: footnote 2
+    - column: A
+      row: 69
+      expected_value: 3] Excludes start-up costs.
+      label: footnote 3
+    - column: A
+      row: 70
+      expected_value: 4] Includes cash-in-lieu of commodities and Commodity Schools.
+      label: footnote 4
+    - column: A
       row: 71
       expected_value: '** In SY 2020-2021, many schools served meals through the Summer Food Service Program
         (SFSP) due to the COVID-19 waivers. The COVID-19 waiver which allowed schools to serve meals through
@@ -4861,6 +5320,23 @@ record_sets:
       row: 66
       expected_value: All data are subject to revision. 
       label: revision note
+    - column: A
+      row: 67
+      expected_value: 1] Does not include payments for the Federal share of State administrative expenses.
+      label: footnote 1
+    - column: A
+      row: 68
+      expected_value: 2] Food distribution costs represent the value of food distributed during the fiscal
+        year.
+      label: footnote 2
+    - column: A
+      row: 69
+      expected_value: 3] Excludes start-up costs.
+      label: footnote 3
+    - column: A
+      row: 70
+      expected_value: 4] Includes cash-in-lieu of commodities and Commodity Schools.
+      label: footnote 4
     - column: A
       row: 71
       expected_value: '** In SY 2020-2021, many schools served meals through the Summer Food Service Program
@@ -5040,6 +5516,23 @@ record_sets:
       expected_value: All data are subject to revision. 
       label: revision note
     - column: A
+      row: 67
+      expected_value: 1] Does not include payments for the Federal share of State administrative expenses.
+      label: footnote 1
+    - column: A
+      row: 68
+      expected_value: 2] Food distribution costs represent the value of food distributed during the fiscal
+        year.
+      label: footnote 2
+    - column: A
+      row: 69
+      expected_value: 3] Excludes start-up costs.
+      label: footnote 3
+    - column: A
+      row: 70
+      expected_value: 4] Includes cash-in-lieu of commodities and Commodity Schools.
+      label: footnote 4
+    - column: A
       row: 71
       expected_value: '** In SY 2020-2021, many schools served meals through the Summer Food Service Program
         (SFSP) due to the COVID-19 waivers. The COVID-19 waiver which allowed schools to serve meals through
@@ -5217,6 +5710,23 @@ record_sets:
       row: 66
       expected_value: All data are subject to revision. 
       label: revision note
+    - column: A
+      row: 67
+      expected_value: 1] Does not include payments for the Federal share of State administrative expenses.
+      label: footnote 1
+    - column: A
+      row: 68
+      expected_value: 2] Food distribution costs represent the value of food distributed during the fiscal
+        year.
+      label: footnote 2
+    - column: A
+      row: 69
+      expected_value: 3] Excludes start-up costs.
+      label: footnote 3
+    - column: A
+      row: 70
+      expected_value: 4] Includes cash-in-lieu of commodities and Commodity Schools.
+      label: footnote 4
     - column: A
       row: 71
       expected_value: '** In SY 2020-2021, many schools served meals through the Summer Food Service Program
@@ -5396,6 +5906,23 @@ record_sets:
       expected_value: All data are subject to revision. 
       label: revision note
     - column: A
+      row: 67
+      expected_value: 1] Does not include payments for the Federal share of State administrative expenses.
+      label: footnote 1
+    - column: A
+      row: 68
+      expected_value: 2] Food distribution costs represent the value of food distributed during the fiscal
+        year.
+      label: footnote 2
+    - column: A
+      row: 69
+      expected_value: 3] Excludes start-up costs.
+      label: footnote 3
+    - column: A
+      row: 70
+      expected_value: 4] Includes cash-in-lieu of commodities and Commodity Schools.
+      label: footnote 4
+    - column: A
       row: 71
       expected_value: '** In SY 2020-2021, many schools served meals through the Summer Food Service Program
         (SFSP) due to the COVID-19 waivers. The COVID-19 waiver which allowed schools to serve meals through
@@ -5573,6 +6100,23 @@ record_sets:
       row: 66
       expected_value: All data are subject to revision. 
       label: revision note
+    - column: A
+      row: 67
+      expected_value: 1] Does not include payments for the Federal share of State administrative expenses.
+      label: footnote 1
+    - column: A
+      row: 68
+      expected_value: 2] Food distribution costs represent the value of food distributed during the fiscal
+        year.
+      label: footnote 2
+    - column: A
+      row: 69
+      expected_value: 3] Excludes start-up costs.
+      label: footnote 3
+    - column: A
+      row: 70
+      expected_value: 4] Includes cash-in-lieu of commodities and Commodity Schools.
+      label: footnote 4
     - column: A
       row: 71
       expected_value: '** In SY 2020-2021, many schools served meals through the Summer Food Service Program
@@ -5752,6 +6296,23 @@ record_sets:
       expected_value: All data are subject to revision. 
       label: revision note
     - column: A
+      row: 67
+      expected_value: 1] Does not include payments for the Federal share of State administrative expenses.
+      label: footnote 1
+    - column: A
+      row: 68
+      expected_value: 2] Food distribution costs represent the value of food distributed during the fiscal
+        year.
+      label: footnote 2
+    - column: A
+      row: 69
+      expected_value: 3] Excludes start-up costs.
+      label: footnote 3
+    - column: A
+      row: 70
+      expected_value: 4] Includes cash-in-lieu of commodities and Commodity Schools.
+      label: footnote 4
+    - column: A
       row: 71
       expected_value: '** In SY 2020-2021, many schools served meals through the Summer Food Service Program
         (SFSP) due to the COVID-19 waivers. The COVID-19 waiver which allowed schools to serve meals through
@@ -5929,6 +6490,23 @@ record_sets:
       row: 66
       expected_value: All data are subject to revision. 
       label: revision note
+    - column: A
+      row: 67
+      expected_value: 1] Does not include payments for the Federal share of State administrative expenses.
+      label: footnote 1
+    - column: A
+      row: 68
+      expected_value: 2] Food distribution costs represent the value of food distributed during the fiscal
+        year.
+      label: footnote 2
+    - column: A
+      row: 69
+      expected_value: 3] Excludes start-up costs.
+      label: footnote 3
+    - column: A
+      row: 70
+      expected_value: 4] Includes cash-in-lieu of commodities and Commodity Schools.
+      label: footnote 4
     - column: A
       row: 71
       expected_value: '** In SY 2020-2021, many schools served meals through the Summer Food Service Program
@@ -6108,6 +6686,23 @@ record_sets:
       expected_value: All data are subject to revision. 
       label: revision note
     - column: A
+      row: 67
+      expected_value: 1] Does not include payments for the Federal share of State administrative expenses.
+      label: footnote 1
+    - column: A
+      row: 68
+      expected_value: 2] Food distribution costs represent the value of food distributed during the fiscal
+        year.
+      label: footnote 2
+    - column: A
+      row: 69
+      expected_value: 3] Excludes start-up costs.
+      label: footnote 3
+    - column: A
+      row: 70
+      expected_value: 4] Includes cash-in-lieu of commodities and Commodity Schools.
+      label: footnote 4
+    - column: A
       row: 71
       expected_value: '** In SY 2020-2021, many schools served meals through the Summer Food Service Program
         (SFSP) due to the COVID-19 waivers. The COVID-19 waiver which allowed schools to serve meals through
@@ -6285,6 +6880,23 @@ record_sets:
       row: 66
       expected_value: All data are subject to revision. 
       label: revision note
+    - column: A
+      row: 67
+      expected_value: 1] Does not include payments for the Federal share of State administrative expenses.
+      label: footnote 1
+    - column: A
+      row: 68
+      expected_value: 2] Food distribution costs represent the value of food distributed during the fiscal
+        year.
+      label: footnote 2
+    - column: A
+      row: 69
+      expected_value: 3] Excludes start-up costs.
+      label: footnote 3
+    - column: A
+      row: 70
+      expected_value: 4] Includes cash-in-lieu of commodities and Commodity Schools.
+      label: footnote 4
     - column: A
       row: 71
       expected_value: '** In SY 2020-2021, many schools served meals through the Summer Food Service Program
@@ -6464,6 +7076,23 @@ record_sets:
       expected_value: All data are subject to revision. 
       label: revision note
     - column: A
+      row: 67
+      expected_value: 1] Does not include payments for the Federal share of State administrative expenses.
+      label: footnote 1
+    - column: A
+      row: 68
+      expected_value: 2] Food distribution costs represent the value of food distributed during the fiscal
+        year.
+      label: footnote 2
+    - column: A
+      row: 69
+      expected_value: 3] Excludes start-up costs.
+      label: footnote 3
+    - column: A
+      row: 70
+      expected_value: 4] Includes cash-in-lieu of commodities and Commodity Schools.
+      label: footnote 4
+    - column: A
       row: 71
       expected_value: '** In SY 2020-2021, many schools served meals through the Summer Food Service Program
         (SFSP) due to the COVID-19 waivers. The COVID-19 waiver which allowed schools to serve meals through
@@ -6641,6 +7270,23 @@ record_sets:
       row: 66
       expected_value: All data are subject to revision. 
       label: revision note
+    - column: A
+      row: 67
+      expected_value: 1] Does not include payments for the Federal share of State administrative expenses.
+      label: footnote 1
+    - column: A
+      row: 68
+      expected_value: 2] Food distribution costs represent the value of food distributed during the fiscal
+        year.
+      label: footnote 2
+    - column: A
+      row: 69
+      expected_value: 3] Excludes start-up costs.
+      label: footnote 3
+    - column: A
+      row: 70
+      expected_value: 4] Includes cash-in-lieu of commodities and Commodity Schools.
+      label: footnote 4
     - column: A
       row: 71
       expected_value: '** In SY 2020-2021, many schools served meals through the Summer Food Service Program
@@ -6820,6 +7466,23 @@ record_sets:
       expected_value: All data are subject to revision. 
       label: revision note
     - column: A
+      row: 67
+      expected_value: 1] Does not include payments for the Federal share of State administrative expenses.
+      label: footnote 1
+    - column: A
+      row: 68
+      expected_value: 2] Food distribution costs represent the value of food distributed during the fiscal
+        year.
+      label: footnote 2
+    - column: A
+      row: 69
+      expected_value: 3] Excludes start-up costs.
+      label: footnote 3
+    - column: A
+      row: 70
+      expected_value: 4] Includes cash-in-lieu of commodities and Commodity Schools.
+      label: footnote 4
+    - column: A
       row: 71
       expected_value: '** In SY 2020-2021, many schools served meals through the Summer Food Service Program
         (SFSP) due to the COVID-19 waivers. The COVID-19 waiver which allowed schools to serve meals through
@@ -6998,6 +7661,23 @@ record_sets:
       expected_value: All data are subject to revision. 
       label: revision note
     - column: A
+      row: 67
+      expected_value: 1] Does not include payments for the Federal share of State administrative expenses.
+      label: footnote 1
+    - column: A
+      row: 68
+      expected_value: 2] Food distribution costs represent the value of food distributed during the fiscal
+        year.
+      label: footnote 2
+    - column: A
+      row: 69
+      expected_value: 3] Excludes start-up costs.
+      label: footnote 3
+    - column: A
+      row: 70
+      expected_value: 4] Includes cash-in-lieu of commodities and Commodity Schools.
+      label: footnote 4
+    - column: A
       row: 71
       expected_value: '** In SY 2020-2021, many schools served meals through the Summer Food Service Program
         (SFSP) due to the COVID-19 waivers. The COVID-19 waiver which allowed schools to serve meals through
@@ -7160,6 +7840,23 @@ record_sets:
       row: 66
       expected_value: All data are subject to revision. 
       label: revision note
+    - column: A
+      row: 67
+      expected_value: 1] Does not include payments for the Federal share of State administrative expenses.
+      label: footnote 1
+    - column: A
+      row: 68
+      expected_value: 2] Food distribution costs represent the value of food distributed during the fiscal
+        year.
+      label: footnote 2
+    - column: A
+      row: 69
+      expected_value: 3] Excludes start-up costs.
+      label: footnote 3
+    - column: A
+      row: 70
+      expected_value: 4] Includes cash-in-lieu of commodities and Commodity Schools.
+      label: footnote 4
     - column: A
       row: 71
       expected_value: '** In SY 2020-2021, many schools served meals through the Summer Food Service Program
@@ -7339,6 +8036,23 @@ record_sets:
       expected_value: All data are subject to revision. 
       label: revision note
     - column: A
+      row: 67
+      expected_value: 1] Does not include payments for the Federal share of State administrative expenses.
+      label: footnote 1
+    - column: A
+      row: 68
+      expected_value: 2] Food distribution costs represent the value of food distributed during the fiscal
+        year.
+      label: footnote 2
+    - column: A
+      row: 69
+      expected_value: 3] Excludes start-up costs.
+      label: footnote 3
+    - column: A
+      row: 70
+      expected_value: 4] Includes cash-in-lieu of commodities and Commodity Schools.
+      label: footnote 4
+    - column: A
       row: 71
       expected_value: '** In SY 2020-2021, many schools served meals through the Summer Food Service Program
         (SFSP) due to the COVID-19 waivers. The COVID-19 waiver which allowed schools to serve meals through
@@ -7501,6 +8215,23 @@ record_sets:
       row: 66
       expected_value: All data are subject to revision. 
       label: revision note
+    - column: A
+      row: 67
+      expected_value: 1] Does not include payments for the Federal share of State administrative expenses.
+      label: footnote 1
+    - column: A
+      row: 68
+      expected_value: 2] Food distribution costs represent the value of food distributed during the fiscal
+        year.
+      label: footnote 2
+    - column: A
+      row: 69
+      expected_value: 3] Excludes start-up costs.
+      label: footnote 3
+    - column: A
+      row: 70
+      expected_value: 4] Includes cash-in-lieu of commodities and Commodity Schools.
+      label: footnote 4
     - column: A
       row: 71
       expected_value: '** In SY 2020-2021, many schools served meals through the Summer Food Service Program
@@ -7680,6 +8411,23 @@ record_sets:
       expected_value: All data are subject to revision. 
       label: revision note
     - column: A
+      row: 67
+      expected_value: 1] Does not include payments for the Federal share of State administrative expenses.
+      label: footnote 1
+    - column: A
+      row: 68
+      expected_value: 2] Food distribution costs represent the value of food distributed during the fiscal
+        year.
+      label: footnote 2
+    - column: A
+      row: 69
+      expected_value: 3] Excludes start-up costs.
+      label: footnote 3
+    - column: A
+      row: 70
+      expected_value: 4] Includes cash-in-lieu of commodities and Commodity Schools.
+      label: footnote 4
+    - column: A
       row: 71
       expected_value: '** In SY 2020-2021, many schools served meals through the Summer Food Service Program
         (SFSP) due to the COVID-19 waivers. The COVID-19 waiver which allowed schools to serve meals through
@@ -7825,8 +8573,10 @@ record_sets:
       expenses (footnote 1). Commodity costs are the value of food distributed during the fiscal year
       (footnote 2); breakfast cash excludes start-up costs (footnote 3); entitlement commodities include
       cash in lieu of commodities and Commodity Schools (footnote 4). FNS''s ** footnote: in school year
-      2020-21 many schools served meals through the Summer Food Service Program under COVID-19 waivers,
-      and fiscal year 2021 data include meals served through the Seamless Summer Option.'
+      2020-21 many schools served meals through the Summer Food Service Program under COVID-19 waivers.
+      A COVID-19 waiver let schools serve meals through the Seamless Summer Option and report them separately
+      from school year 2021-22; fiscal year 2021 and 2022 data include those meals, all of which are eligible
+      for reimbursement as free meals.'
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -7859,6 +8609,23 @@ record_sets:
       row: 66
       expected_value: All data are subject to revision. 
       label: revision note
+    - column: A
+      row: 67
+      expected_value: 1] Does not include payments for the Federal share of State administrative expenses.
+      label: footnote 1
+    - column: A
+      row: 68
+      expected_value: 2] Food distribution costs represent the value of food distributed during the fiscal
+        year.
+      label: footnote 2
+    - column: A
+      row: 69
+      expected_value: 3] Excludes start-up costs.
+      label: footnote 3
+    - column: A
+      row: 70
+      expected_value: 4] Includes cash-in-lieu of commodities and Commodity Schools.
+      label: footnote 4
     - column: A
       row: 71
       expected_value: '** In SY 2020-2021, many schools served meals through the Summer Food Service Program
@@ -8004,9 +8771,10 @@ record_sets:
     notes: 'Federal fiscal year, October to September. Costs exclude the federal share of state administrative
       expenses (footnote 1). Commodity costs are the value of food distributed during the fiscal year
       (footnote 2); breakfast cash excludes start-up costs (footnote 3); entitlement commodities include
-      cash in lieu of commodities and Commodity Schools (footnote 4). FNS''s ** footnote: fiscal year
-      2022 data include meals served through the Seamless Summer Option under COVID-19 waivers, all of
-      which are eligible for reimbursement as free meals.'
+      cash in lieu of commodities and Commodity Schools (footnote 4). FNS''s ** footnote: A COVID-19 waiver
+      let schools serve meals through the Seamless Summer Option and report them separately from school
+      year 2021-22; fiscal year 2021 and 2022 data include those meals, all of which are eligible for
+      reimbursement as free meals.'
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -8039,6 +8807,23 @@ record_sets:
       row: 66
       expected_value: All data are subject to revision. 
       label: revision note
+    - column: A
+      row: 67
+      expected_value: 1] Does not include payments for the Federal share of State administrative expenses.
+      label: footnote 1
+    - column: A
+      row: 68
+      expected_value: 2] Food distribution costs represent the value of food distributed during the fiscal
+        year.
+      label: footnote 2
+    - column: A
+      row: 69
+      expected_value: 3] Excludes start-up costs.
+      label: footnote 3
+    - column: A
+      row: 70
+      expected_value: 4] Includes cash-in-lieu of commodities and Commodity Schools.
+      label: footnote 4
     - column: A
       row: 71
       expected_value: '** In SY 2020-2021, many schools served meals through the Summer Food Service Program
@@ -8218,6 +9003,23 @@ record_sets:
       expected_value: All data are subject to revision. 
       label: revision note
     - column: A
+      row: 67
+      expected_value: 1] Does not include payments for the Federal share of State administrative expenses.
+      label: footnote 1
+    - column: A
+      row: 68
+      expected_value: 2] Food distribution costs represent the value of food distributed during the fiscal
+        year.
+      label: footnote 2
+    - column: A
+      row: 69
+      expected_value: 3] Excludes start-up costs.
+      label: footnote 3
+    - column: A
+      row: 70
+      expected_value: 4] Includes cash-in-lieu of commodities and Commodity Schools.
+      label: footnote 4
+    - column: A
       row: 71
       expected_value: '** In SY 2020-2021, many schools served meals through the Summer Food Service Program
         (SFSP) due to the COVID-19 waivers. The COVID-19 waiver which allowed schools to serve meals through
@@ -8396,6 +9198,23 @@ record_sets:
       expected_value: All data are subject to revision. 
       label: revision note
     - column: A
+      row: 67
+      expected_value: 1] Does not include payments for the Federal share of State administrative expenses.
+      label: footnote 1
+    - column: A
+      row: 68
+      expected_value: 2] Food distribution costs represent the value of food distributed during the fiscal
+        year.
+      label: footnote 2
+    - column: A
+      row: 69
+      expected_value: 3] Excludes start-up costs.
+      label: footnote 3
+    - column: A
+      row: 70
+      expected_value: 4] Includes cash-in-lieu of commodities and Commodity Schools.
+      label: footnote 4
+    - column: A
       row: 71
       expected_value: '** In SY 2020-2021, many schools served meals through the Summer Food Service Program
         (SFSP) due to the COVID-19 waivers. The COVID-19 waiver which allowed schools to serve meals through
@@ -8573,6 +9392,23 @@ record_sets:
       row: 66
       expected_value: All data are subject to revision. 
       label: revision note
+    - column: A
+      row: 67
+      expected_value: 1] Does not include payments for the Federal share of State administrative expenses.
+      label: footnote 1
+    - column: A
+      row: 68
+      expected_value: 2] Food distribution costs represent the value of food distributed during the fiscal
+        year.
+      label: footnote 2
+    - column: A
+      row: 69
+      expected_value: 3] Excludes start-up costs.
+      label: footnote 3
+    - column: A
+      row: 70
+      expected_value: 4] Includes cash-in-lieu of commodities and Commodity Schools.
+      label: footnote 4
     - column: A
       row: 71
       expected_value: '** In SY 2020-2021, many schools served meals through the Summer Food Service Program

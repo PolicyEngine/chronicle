@@ -61,6 +61,22 @@ record_sets:
       expected_value: (Data as of November 13, 2026)
       label: data date
     - column: A
+      row: 56
+      expected_value: '* Participation data are annual averages (6 months in FY 1974; 12 months all subsequent
+        years).'
+      label: participation footnote
+    - column: A
+      row: 57
+      expected_value: 1] In addition to food and NSA costs, total expenditures includes funds for program
+        evaluation, Farmers' Market Nutrition Program (FY 1989 onward), special projects and infrastructure.
+      label: total costs footnote
+    - column: A
+      row: 58
+      expected_value: NSA = Nutrition Services and Administrative costs.  Nutrition Services includes
+        nutrition education, preventative and coordination services (such as health care), and promotion of
+        breastfeeding and immunization.
+      label: NSA definition
+    - column: A
       row: 59
       expected_value: FY 2025 data are preliminary; all data are subject to revision.
       label: revision note
@@ -109,7 +125,9 @@ record_sets:
     source_period_label: Fiscal Year 1977
     notes: Federal fiscal year, October to September. Total costs also include program evaluation, the
       Farmers' Market Nutrition Program (from fiscal year 1989), special projects and infrastructure,
-      beyond food and NSA costs (footnote 1).
+      beyond food and NSA costs (footnote 1). NSA costs are nutrition services and administrative costs;
+      nutrition services include nutrition education, preventive and coordination services such as health
+      care, and promotion of breastfeeding and immunization (FNS's NSA note).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -134,6 +152,22 @@ record_sets:
       row: 2
       expected_value: (Data as of November 13, 2026)
       label: data date
+    - column: A
+      row: 56
+      expected_value: '* Participation data are annual averages (6 months in FY 1974; 12 months all subsequent
+        years).'
+      label: participation footnote
+    - column: A
+      row: 57
+      expected_value: 1] In addition to food and NSA costs, total expenditures includes funds for program
+        evaluation, Farmers' Market Nutrition Program (FY 1989 onward), special projects and infrastructure.
+      label: total costs footnote
+    - column: A
+      row: 58
+      expected_value: NSA = Nutrition Services and Administrative costs.  Nutrition Services includes
+        nutrition education, preventative and coordination services (such as health care), and promotion of
+        breastfeeding and immunization.
+      label: NSA definition
     - column: A
       row: 59
       expected_value: FY 2025 data are preliminary; all data are subject to revision.
@@ -224,6 +258,22 @@ record_sets:
       expected_value: (Data as of November 13, 2026)
       label: data date
     - column: A
+      row: 56
+      expected_value: '* Participation data are annual averages (6 months in FY 1974; 12 months all subsequent
+        years).'
+      label: participation footnote
+    - column: A
+      row: 57
+      expected_value: 1] In addition to food and NSA costs, total expenditures includes funds for program
+        evaluation, Farmers' Market Nutrition Program (FY 1989 onward), special projects and infrastructure.
+      label: total costs footnote
+    - column: A
+      row: 58
+      expected_value: NSA = Nutrition Services and Administrative costs.  Nutrition Services includes
+        nutrition education, preventative and coordination services (such as health care), and promotion of
+        breastfeeding and immunization.
+      label: NSA definition
+    - column: A
       row: 59
       expected_value: FY 2025 data are preliminary; all data are subject to revision.
       label: revision note
@@ -272,7 +322,9 @@ record_sets:
     source_period_label: Fiscal Year 1978
     notes: Federal fiscal year, October to September. Total costs also include program evaluation, the
       Farmers' Market Nutrition Program (from fiscal year 1989), special projects and infrastructure,
-      beyond food and NSA costs (footnote 1).
+      beyond food and NSA costs (footnote 1). NSA costs are nutrition services and administrative costs;
+      nutrition services include nutrition education, preventive and coordination services such as health
+      care, and promotion of breastfeeding and immunization (FNS's NSA note).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -297,6 +349,22 @@ record_sets:
       row: 2
       expected_value: (Data as of November 13, 2026)
       label: data date
+    - column: A
+      row: 56
+      expected_value: '* Participation data are annual averages (6 months in FY 1974; 12 months all subsequent
+        years).'
+      label: participation footnote
+    - column: A
+      row: 57
+      expected_value: 1] In addition to food and NSA costs, total expenditures includes funds for program
+        evaluation, Farmers' Market Nutrition Program (FY 1989 onward), special projects and infrastructure.
+      label: total costs footnote
+    - column: A
+      row: 58
+      expected_value: NSA = Nutrition Services and Administrative costs.  Nutrition Services includes
+        nutrition education, preventative and coordination services (such as health care), and promotion of
+        breastfeeding and immunization.
+      label: NSA definition
     - column: A
       row: 59
       expected_value: FY 2025 data are preliminary; all data are subject to revision.
@@ -387,6 +455,22 @@ record_sets:
       expected_value: (Data as of November 13, 2026)
       label: data date
     - column: A
+      row: 56
+      expected_value: '* Participation data are annual averages (6 months in FY 1974; 12 months all subsequent
+        years).'
+      label: participation footnote
+    - column: A
+      row: 57
+      expected_value: 1] In addition to food and NSA costs, total expenditures includes funds for program
+        evaluation, Farmers' Market Nutrition Program (FY 1989 onward), special projects and infrastructure.
+      label: total costs footnote
+    - column: A
+      row: 58
+      expected_value: NSA = Nutrition Services and Administrative costs.  Nutrition Services includes
+        nutrition education, preventative and coordination services (such as health care), and promotion of
+        breastfeeding and immunization.
+      label: NSA definition
+    - column: A
       row: 59
       expected_value: FY 2025 data are preliminary; all data are subject to revision.
       label: revision note
@@ -435,7 +519,9 @@ record_sets:
     source_period_label: Fiscal Year 1979
     notes: Federal fiscal year, October to September. Total costs also include program evaluation, the
       Farmers' Market Nutrition Program (from fiscal year 1989), special projects and infrastructure,
-      beyond food and NSA costs (footnote 1).
+      beyond food and NSA costs (footnote 1). NSA costs are nutrition services and administrative costs;
+      nutrition services include nutrition education, preventive and coordination services such as health
+      care, and promotion of breastfeeding and immunization (FNS's NSA note).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -460,6 +546,22 @@ record_sets:
       row: 2
       expected_value: (Data as of November 13, 2026)
       label: data date
+    - column: A
+      row: 56
+      expected_value: '* Participation data are annual averages (6 months in FY 1974; 12 months all subsequent
+        years).'
+      label: participation footnote
+    - column: A
+      row: 57
+      expected_value: 1] In addition to food and NSA costs, total expenditures includes funds for program
+        evaluation, Farmers' Market Nutrition Program (FY 1989 onward), special projects and infrastructure.
+      label: total costs footnote
+    - column: A
+      row: 58
+      expected_value: NSA = Nutrition Services and Administrative costs.  Nutrition Services includes
+        nutrition education, preventative and coordination services (such as health care), and promotion of
+        breastfeeding and immunization.
+      label: NSA definition
     - column: A
       row: 59
       expected_value: FY 2025 data are preliminary; all data are subject to revision.
@@ -550,6 +652,22 @@ record_sets:
       expected_value: (Data as of November 13, 2026)
       label: data date
     - column: A
+      row: 56
+      expected_value: '* Participation data are annual averages (6 months in FY 1974; 12 months all subsequent
+        years).'
+      label: participation footnote
+    - column: A
+      row: 57
+      expected_value: 1] In addition to food and NSA costs, total expenditures includes funds for program
+        evaluation, Farmers' Market Nutrition Program (FY 1989 onward), special projects and infrastructure.
+      label: total costs footnote
+    - column: A
+      row: 58
+      expected_value: NSA = Nutrition Services and Administrative costs.  Nutrition Services includes
+        nutrition education, preventative and coordination services (such as health care), and promotion of
+        breastfeeding and immunization.
+      label: NSA definition
+    - column: A
       row: 59
       expected_value: FY 2025 data are preliminary; all data are subject to revision.
       label: revision note
@@ -598,7 +716,9 @@ record_sets:
     source_period_label: Fiscal Year 1980
     notes: Federal fiscal year, October to September. Total costs also include program evaluation, the
       Farmers' Market Nutrition Program (from fiscal year 1989), special projects and infrastructure,
-      beyond food and NSA costs (footnote 1).
+      beyond food and NSA costs (footnote 1). NSA costs are nutrition services and administrative costs;
+      nutrition services include nutrition education, preventive and coordination services such as health
+      care, and promotion of breastfeeding and immunization (FNS's NSA note).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -623,6 +743,22 @@ record_sets:
       row: 2
       expected_value: (Data as of November 13, 2026)
       label: data date
+    - column: A
+      row: 56
+      expected_value: '* Participation data are annual averages (6 months in FY 1974; 12 months all subsequent
+        years).'
+      label: participation footnote
+    - column: A
+      row: 57
+      expected_value: 1] In addition to food and NSA costs, total expenditures includes funds for program
+        evaluation, Farmers' Market Nutrition Program (FY 1989 onward), special projects and infrastructure.
+      label: total costs footnote
+    - column: A
+      row: 58
+      expected_value: NSA = Nutrition Services and Administrative costs.  Nutrition Services includes
+        nutrition education, preventative and coordination services (such as health care), and promotion of
+        breastfeeding and immunization.
+      label: NSA definition
     - column: A
       row: 59
       expected_value: FY 2025 data are preliminary; all data are subject to revision.
@@ -713,6 +849,22 @@ record_sets:
       expected_value: (Data as of November 13, 2026)
       label: data date
     - column: A
+      row: 56
+      expected_value: '* Participation data are annual averages (6 months in FY 1974; 12 months all subsequent
+        years).'
+      label: participation footnote
+    - column: A
+      row: 57
+      expected_value: 1] In addition to food and NSA costs, total expenditures includes funds for program
+        evaluation, Farmers' Market Nutrition Program (FY 1989 onward), special projects and infrastructure.
+      label: total costs footnote
+    - column: A
+      row: 58
+      expected_value: NSA = Nutrition Services and Administrative costs.  Nutrition Services includes
+        nutrition education, preventative and coordination services (such as health care), and promotion of
+        breastfeeding and immunization.
+      label: NSA definition
+    - column: A
       row: 59
       expected_value: FY 2025 data are preliminary; all data are subject to revision.
       label: revision note
@@ -761,7 +913,9 @@ record_sets:
     source_period_label: Fiscal Year 1981
     notes: Federal fiscal year, October to September. Total costs also include program evaluation, the
       Farmers' Market Nutrition Program (from fiscal year 1989), special projects and infrastructure,
-      beyond food and NSA costs (footnote 1).
+      beyond food and NSA costs (footnote 1). NSA costs are nutrition services and administrative costs;
+      nutrition services include nutrition education, preventive and coordination services such as health
+      care, and promotion of breastfeeding and immunization (FNS's NSA note).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -786,6 +940,22 @@ record_sets:
       row: 2
       expected_value: (Data as of November 13, 2026)
       label: data date
+    - column: A
+      row: 56
+      expected_value: '* Participation data are annual averages (6 months in FY 1974; 12 months all subsequent
+        years).'
+      label: participation footnote
+    - column: A
+      row: 57
+      expected_value: 1] In addition to food and NSA costs, total expenditures includes funds for program
+        evaluation, Farmers' Market Nutrition Program (FY 1989 onward), special projects and infrastructure.
+      label: total costs footnote
+    - column: A
+      row: 58
+      expected_value: NSA = Nutrition Services and Administrative costs.  Nutrition Services includes
+        nutrition education, preventative and coordination services (such as health care), and promotion of
+        breastfeeding and immunization.
+      label: NSA definition
     - column: A
       row: 59
       expected_value: FY 2025 data are preliminary; all data are subject to revision.
@@ -876,6 +1046,22 @@ record_sets:
       expected_value: (Data as of November 13, 2026)
       label: data date
     - column: A
+      row: 56
+      expected_value: '* Participation data are annual averages (6 months in FY 1974; 12 months all subsequent
+        years).'
+      label: participation footnote
+    - column: A
+      row: 57
+      expected_value: 1] In addition to food and NSA costs, total expenditures includes funds for program
+        evaluation, Farmers' Market Nutrition Program (FY 1989 onward), special projects and infrastructure.
+      label: total costs footnote
+    - column: A
+      row: 58
+      expected_value: NSA = Nutrition Services and Administrative costs.  Nutrition Services includes
+        nutrition education, preventative and coordination services (such as health care), and promotion of
+        breastfeeding and immunization.
+      label: NSA definition
+    - column: A
       row: 59
       expected_value: FY 2025 data are preliminary; all data are subject to revision.
       label: revision note
@@ -924,7 +1110,9 @@ record_sets:
     source_period_label: Fiscal Year 1982
     notes: Federal fiscal year, October to September. Total costs also include program evaluation, the
       Farmers' Market Nutrition Program (from fiscal year 1989), special projects and infrastructure,
-      beyond food and NSA costs (footnote 1).
+      beyond food and NSA costs (footnote 1). NSA costs are nutrition services and administrative costs;
+      nutrition services include nutrition education, preventive and coordination services such as health
+      care, and promotion of breastfeeding and immunization (FNS's NSA note).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -949,6 +1137,22 @@ record_sets:
       row: 2
       expected_value: (Data as of November 13, 2026)
       label: data date
+    - column: A
+      row: 56
+      expected_value: '* Participation data are annual averages (6 months in FY 1974; 12 months all subsequent
+        years).'
+      label: participation footnote
+    - column: A
+      row: 57
+      expected_value: 1] In addition to food and NSA costs, total expenditures includes funds for program
+        evaluation, Farmers' Market Nutrition Program (FY 1989 onward), special projects and infrastructure.
+      label: total costs footnote
+    - column: A
+      row: 58
+      expected_value: NSA = Nutrition Services and Administrative costs.  Nutrition Services includes
+        nutrition education, preventative and coordination services (such as health care), and promotion of
+        breastfeeding and immunization.
+      label: NSA definition
     - column: A
       row: 59
       expected_value: FY 2025 data are preliminary; all data are subject to revision.
@@ -1039,6 +1243,22 @@ record_sets:
       expected_value: (Data as of November 13, 2026)
       label: data date
     - column: A
+      row: 56
+      expected_value: '* Participation data are annual averages (6 months in FY 1974; 12 months all subsequent
+        years).'
+      label: participation footnote
+    - column: A
+      row: 57
+      expected_value: 1] In addition to food and NSA costs, total expenditures includes funds for program
+        evaluation, Farmers' Market Nutrition Program (FY 1989 onward), special projects and infrastructure.
+      label: total costs footnote
+    - column: A
+      row: 58
+      expected_value: NSA = Nutrition Services and Administrative costs.  Nutrition Services includes
+        nutrition education, preventative and coordination services (such as health care), and promotion of
+        breastfeeding and immunization.
+      label: NSA definition
+    - column: A
       row: 59
       expected_value: FY 2025 data are preliminary; all data are subject to revision.
       label: revision note
@@ -1087,7 +1307,9 @@ record_sets:
     source_period_label: Fiscal Year 1983
     notes: Federal fiscal year, October to September. Total costs also include program evaluation, the
       Farmers' Market Nutrition Program (from fiscal year 1989), special projects and infrastructure,
-      beyond food and NSA costs (footnote 1).
+      beyond food and NSA costs (footnote 1). NSA costs are nutrition services and administrative costs;
+      nutrition services include nutrition education, preventive and coordination services such as health
+      care, and promotion of breastfeeding and immunization (FNS's NSA note).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -1112,6 +1334,22 @@ record_sets:
       row: 2
       expected_value: (Data as of November 13, 2026)
       label: data date
+    - column: A
+      row: 56
+      expected_value: '* Participation data are annual averages (6 months in FY 1974; 12 months all subsequent
+        years).'
+      label: participation footnote
+    - column: A
+      row: 57
+      expected_value: 1] In addition to food and NSA costs, total expenditures includes funds for program
+        evaluation, Farmers' Market Nutrition Program (FY 1989 onward), special projects and infrastructure.
+      label: total costs footnote
+    - column: A
+      row: 58
+      expected_value: NSA = Nutrition Services and Administrative costs.  Nutrition Services includes
+        nutrition education, preventative and coordination services (such as health care), and promotion of
+        breastfeeding and immunization.
+      label: NSA definition
     - column: A
       row: 59
       expected_value: FY 2025 data are preliminary; all data are subject to revision.
@@ -1202,6 +1440,22 @@ record_sets:
       expected_value: (Data as of November 13, 2026)
       label: data date
     - column: A
+      row: 56
+      expected_value: '* Participation data are annual averages (6 months in FY 1974; 12 months all subsequent
+        years).'
+      label: participation footnote
+    - column: A
+      row: 57
+      expected_value: 1] In addition to food and NSA costs, total expenditures includes funds for program
+        evaluation, Farmers' Market Nutrition Program (FY 1989 onward), special projects and infrastructure.
+      label: total costs footnote
+    - column: A
+      row: 58
+      expected_value: NSA = Nutrition Services and Administrative costs.  Nutrition Services includes
+        nutrition education, preventative and coordination services (such as health care), and promotion of
+        breastfeeding and immunization.
+      label: NSA definition
+    - column: A
       row: 59
       expected_value: FY 2025 data are preliminary; all data are subject to revision.
       label: revision note
@@ -1250,7 +1504,9 @@ record_sets:
     source_period_label: Fiscal Year 1984
     notes: Federal fiscal year, October to September. Total costs also include program evaluation, the
       Farmers' Market Nutrition Program (from fiscal year 1989), special projects and infrastructure,
-      beyond food and NSA costs (footnote 1).
+      beyond food and NSA costs (footnote 1). NSA costs are nutrition services and administrative costs;
+      nutrition services include nutrition education, preventive and coordination services such as health
+      care, and promotion of breastfeeding and immunization (FNS's NSA note).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -1275,6 +1531,22 @@ record_sets:
       row: 2
       expected_value: (Data as of November 13, 2026)
       label: data date
+    - column: A
+      row: 56
+      expected_value: '* Participation data are annual averages (6 months in FY 1974; 12 months all subsequent
+        years).'
+      label: participation footnote
+    - column: A
+      row: 57
+      expected_value: 1] In addition to food and NSA costs, total expenditures includes funds for program
+        evaluation, Farmers' Market Nutrition Program (FY 1989 onward), special projects and infrastructure.
+      label: total costs footnote
+    - column: A
+      row: 58
+      expected_value: NSA = Nutrition Services and Administrative costs.  Nutrition Services includes
+        nutrition education, preventative and coordination services (such as health care), and promotion of
+        breastfeeding and immunization.
+      label: NSA definition
     - column: A
       row: 59
       expected_value: FY 2025 data are preliminary; all data are subject to revision.
@@ -1365,6 +1637,22 @@ record_sets:
       expected_value: (Data as of November 13, 2026)
       label: data date
     - column: A
+      row: 56
+      expected_value: '* Participation data are annual averages (6 months in FY 1974; 12 months all subsequent
+        years).'
+      label: participation footnote
+    - column: A
+      row: 57
+      expected_value: 1] In addition to food and NSA costs, total expenditures includes funds for program
+        evaluation, Farmers' Market Nutrition Program (FY 1989 onward), special projects and infrastructure.
+      label: total costs footnote
+    - column: A
+      row: 58
+      expected_value: NSA = Nutrition Services and Administrative costs.  Nutrition Services includes
+        nutrition education, preventative and coordination services (such as health care), and promotion of
+        breastfeeding and immunization.
+      label: NSA definition
+    - column: A
       row: 59
       expected_value: FY 2025 data are preliminary; all data are subject to revision.
       label: revision note
@@ -1413,7 +1701,9 @@ record_sets:
     source_period_label: Fiscal Year 1985
     notes: Federal fiscal year, October to September. Total costs also include program evaluation, the
       Farmers' Market Nutrition Program (from fiscal year 1989), special projects and infrastructure,
-      beyond food and NSA costs (footnote 1).
+      beyond food and NSA costs (footnote 1). NSA costs are nutrition services and administrative costs;
+      nutrition services include nutrition education, preventive and coordination services such as health
+      care, and promotion of breastfeeding and immunization (FNS's NSA note).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -1438,6 +1728,22 @@ record_sets:
       row: 2
       expected_value: (Data as of November 13, 2026)
       label: data date
+    - column: A
+      row: 56
+      expected_value: '* Participation data are annual averages (6 months in FY 1974; 12 months all subsequent
+        years).'
+      label: participation footnote
+    - column: A
+      row: 57
+      expected_value: 1] In addition to food and NSA costs, total expenditures includes funds for program
+        evaluation, Farmers' Market Nutrition Program (FY 1989 onward), special projects and infrastructure.
+      label: total costs footnote
+    - column: A
+      row: 58
+      expected_value: NSA = Nutrition Services and Administrative costs.  Nutrition Services includes
+        nutrition education, preventative and coordination services (such as health care), and promotion of
+        breastfeeding and immunization.
+      label: NSA definition
     - column: A
       row: 59
       expected_value: FY 2025 data are preliminary; all data are subject to revision.
@@ -1528,6 +1834,22 @@ record_sets:
       expected_value: (Data as of November 13, 2026)
       label: data date
     - column: A
+      row: 56
+      expected_value: '* Participation data are annual averages (6 months in FY 1974; 12 months all subsequent
+        years).'
+      label: participation footnote
+    - column: A
+      row: 57
+      expected_value: 1] In addition to food and NSA costs, total expenditures includes funds for program
+        evaluation, Farmers' Market Nutrition Program (FY 1989 onward), special projects and infrastructure.
+      label: total costs footnote
+    - column: A
+      row: 58
+      expected_value: NSA = Nutrition Services and Administrative costs.  Nutrition Services includes
+        nutrition education, preventative and coordination services (such as health care), and promotion of
+        breastfeeding and immunization.
+      label: NSA definition
+    - column: A
       row: 59
       expected_value: FY 2025 data are preliminary; all data are subject to revision.
       label: revision note
@@ -1576,7 +1898,9 @@ record_sets:
     source_period_label: Fiscal Year 1986
     notes: Federal fiscal year, October to September. Total costs also include program evaluation, the
       Farmers' Market Nutrition Program (from fiscal year 1989), special projects and infrastructure,
-      beyond food and NSA costs (footnote 1).
+      beyond food and NSA costs (footnote 1). NSA costs are nutrition services and administrative costs;
+      nutrition services include nutrition education, preventive and coordination services such as health
+      care, and promotion of breastfeeding and immunization (FNS's NSA note).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -1601,6 +1925,22 @@ record_sets:
       row: 2
       expected_value: (Data as of November 13, 2026)
       label: data date
+    - column: A
+      row: 56
+      expected_value: '* Participation data are annual averages (6 months in FY 1974; 12 months all subsequent
+        years).'
+      label: participation footnote
+    - column: A
+      row: 57
+      expected_value: 1] In addition to food and NSA costs, total expenditures includes funds for program
+        evaluation, Farmers' Market Nutrition Program (FY 1989 onward), special projects and infrastructure.
+      label: total costs footnote
+    - column: A
+      row: 58
+      expected_value: NSA = Nutrition Services and Administrative costs.  Nutrition Services includes
+        nutrition education, preventative and coordination services (such as health care), and promotion of
+        breastfeeding and immunization.
+      label: NSA definition
     - column: A
       row: 59
       expected_value: FY 2025 data are preliminary; all data are subject to revision.
@@ -1691,6 +2031,22 @@ record_sets:
       expected_value: (Data as of November 13, 2026)
       label: data date
     - column: A
+      row: 56
+      expected_value: '* Participation data are annual averages (6 months in FY 1974; 12 months all subsequent
+        years).'
+      label: participation footnote
+    - column: A
+      row: 57
+      expected_value: 1] In addition to food and NSA costs, total expenditures includes funds for program
+        evaluation, Farmers' Market Nutrition Program (FY 1989 onward), special projects and infrastructure.
+      label: total costs footnote
+    - column: A
+      row: 58
+      expected_value: NSA = Nutrition Services and Administrative costs.  Nutrition Services includes
+        nutrition education, preventative and coordination services (such as health care), and promotion of
+        breastfeeding and immunization.
+      label: NSA definition
+    - column: A
       row: 59
       expected_value: FY 2025 data are preliminary; all data are subject to revision.
       label: revision note
@@ -1739,7 +2095,9 @@ record_sets:
     source_period_label: Fiscal Year 1987
     notes: Federal fiscal year, October to September. Total costs also include program evaluation, the
       Farmers' Market Nutrition Program (from fiscal year 1989), special projects and infrastructure,
-      beyond food and NSA costs (footnote 1).
+      beyond food and NSA costs (footnote 1). NSA costs are nutrition services and administrative costs;
+      nutrition services include nutrition education, preventive and coordination services such as health
+      care, and promotion of breastfeeding and immunization (FNS's NSA note).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -1764,6 +2122,22 @@ record_sets:
       row: 2
       expected_value: (Data as of November 13, 2026)
       label: data date
+    - column: A
+      row: 56
+      expected_value: '* Participation data are annual averages (6 months in FY 1974; 12 months all subsequent
+        years).'
+      label: participation footnote
+    - column: A
+      row: 57
+      expected_value: 1] In addition to food and NSA costs, total expenditures includes funds for program
+        evaluation, Farmers' Market Nutrition Program (FY 1989 onward), special projects and infrastructure.
+      label: total costs footnote
+    - column: A
+      row: 58
+      expected_value: NSA = Nutrition Services and Administrative costs.  Nutrition Services includes
+        nutrition education, preventative and coordination services (such as health care), and promotion of
+        breastfeeding and immunization.
+      label: NSA definition
     - column: A
       row: 59
       expected_value: FY 2025 data are preliminary; all data are subject to revision.
@@ -1854,6 +2228,22 @@ record_sets:
       expected_value: (Data as of November 13, 2026)
       label: data date
     - column: A
+      row: 56
+      expected_value: '* Participation data are annual averages (6 months in FY 1974; 12 months all subsequent
+        years).'
+      label: participation footnote
+    - column: A
+      row: 57
+      expected_value: 1] In addition to food and NSA costs, total expenditures includes funds for program
+        evaluation, Farmers' Market Nutrition Program (FY 1989 onward), special projects and infrastructure.
+      label: total costs footnote
+    - column: A
+      row: 58
+      expected_value: NSA = Nutrition Services and Administrative costs.  Nutrition Services includes
+        nutrition education, preventative and coordination services (such as health care), and promotion of
+        breastfeeding and immunization.
+      label: NSA definition
+    - column: A
       row: 59
       expected_value: FY 2025 data are preliminary; all data are subject to revision.
       label: revision note
@@ -1902,7 +2292,9 @@ record_sets:
     source_period_label: Fiscal Year 1988
     notes: Federal fiscal year, October to September. Total costs also include program evaluation, the
       Farmers' Market Nutrition Program (from fiscal year 1989), special projects and infrastructure,
-      beyond food and NSA costs (footnote 1).
+      beyond food and NSA costs (footnote 1). NSA costs are nutrition services and administrative costs;
+      nutrition services include nutrition education, preventive and coordination services such as health
+      care, and promotion of breastfeeding and immunization (FNS's NSA note).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -1927,6 +2319,22 @@ record_sets:
       row: 2
       expected_value: (Data as of November 13, 2026)
       label: data date
+    - column: A
+      row: 56
+      expected_value: '* Participation data are annual averages (6 months in FY 1974; 12 months all subsequent
+        years).'
+      label: participation footnote
+    - column: A
+      row: 57
+      expected_value: 1] In addition to food and NSA costs, total expenditures includes funds for program
+        evaluation, Farmers' Market Nutrition Program (FY 1989 onward), special projects and infrastructure.
+      label: total costs footnote
+    - column: A
+      row: 58
+      expected_value: NSA = Nutrition Services and Administrative costs.  Nutrition Services includes
+        nutrition education, preventative and coordination services (such as health care), and promotion of
+        breastfeeding and immunization.
+      label: NSA definition
     - column: A
       row: 59
       expected_value: FY 2025 data are preliminary; all data are subject to revision.
@@ -2017,6 +2425,22 @@ record_sets:
       expected_value: (Data as of November 13, 2026)
       label: data date
     - column: A
+      row: 56
+      expected_value: '* Participation data are annual averages (6 months in FY 1974; 12 months all subsequent
+        years).'
+      label: participation footnote
+    - column: A
+      row: 57
+      expected_value: 1] In addition to food and NSA costs, total expenditures includes funds for program
+        evaluation, Farmers' Market Nutrition Program (FY 1989 onward), special projects and infrastructure.
+      label: total costs footnote
+    - column: A
+      row: 58
+      expected_value: NSA = Nutrition Services and Administrative costs.  Nutrition Services includes
+        nutrition education, preventative and coordination services (such as health care), and promotion of
+        breastfeeding and immunization.
+      label: NSA definition
+    - column: A
       row: 59
       expected_value: FY 2025 data are preliminary; all data are subject to revision.
       label: revision note
@@ -2065,7 +2489,9 @@ record_sets:
     source_period_label: Fiscal Year 1989
     notes: Federal fiscal year, October to September. Total costs also include program evaluation, the
       Farmers' Market Nutrition Program (from fiscal year 1989), special projects and infrastructure,
-      beyond food and NSA costs (footnote 1).
+      beyond food and NSA costs (footnote 1). NSA costs are nutrition services and administrative costs;
+      nutrition services include nutrition education, preventive and coordination services such as health
+      care, and promotion of breastfeeding and immunization (FNS's NSA note).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -2090,6 +2516,22 @@ record_sets:
       row: 2
       expected_value: (Data as of November 13, 2026)
       label: data date
+    - column: A
+      row: 56
+      expected_value: '* Participation data are annual averages (6 months in FY 1974; 12 months all subsequent
+        years).'
+      label: participation footnote
+    - column: A
+      row: 57
+      expected_value: 1] In addition to food and NSA costs, total expenditures includes funds for program
+        evaluation, Farmers' Market Nutrition Program (FY 1989 onward), special projects and infrastructure.
+      label: total costs footnote
+    - column: A
+      row: 58
+      expected_value: NSA = Nutrition Services and Administrative costs.  Nutrition Services includes
+        nutrition education, preventative and coordination services (such as health care), and promotion of
+        breastfeeding and immunization.
+      label: NSA definition
     - column: A
       row: 59
       expected_value: FY 2025 data are preliminary; all data are subject to revision.
@@ -2180,6 +2622,22 @@ record_sets:
       expected_value: (Data as of November 13, 2026)
       label: data date
     - column: A
+      row: 56
+      expected_value: '* Participation data are annual averages (6 months in FY 1974; 12 months all subsequent
+        years).'
+      label: participation footnote
+    - column: A
+      row: 57
+      expected_value: 1] In addition to food and NSA costs, total expenditures includes funds for program
+        evaluation, Farmers' Market Nutrition Program (FY 1989 onward), special projects and infrastructure.
+      label: total costs footnote
+    - column: A
+      row: 58
+      expected_value: NSA = Nutrition Services and Administrative costs.  Nutrition Services includes
+        nutrition education, preventative and coordination services (such as health care), and promotion of
+        breastfeeding and immunization.
+      label: NSA definition
+    - column: A
       row: 59
       expected_value: FY 2025 data are preliminary; all data are subject to revision.
       label: revision note
@@ -2228,7 +2686,9 @@ record_sets:
     source_period_label: Fiscal Year 1990
     notes: Federal fiscal year, October to September. Total costs also include program evaluation, the
       Farmers' Market Nutrition Program (from fiscal year 1989), special projects and infrastructure,
-      beyond food and NSA costs (footnote 1).
+      beyond food and NSA costs (footnote 1). NSA costs are nutrition services and administrative costs;
+      nutrition services include nutrition education, preventive and coordination services such as health
+      care, and promotion of breastfeeding and immunization (FNS's NSA note).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -2253,6 +2713,22 @@ record_sets:
       row: 2
       expected_value: (Data as of November 13, 2026)
       label: data date
+    - column: A
+      row: 56
+      expected_value: '* Participation data are annual averages (6 months in FY 1974; 12 months all subsequent
+        years).'
+      label: participation footnote
+    - column: A
+      row: 57
+      expected_value: 1] In addition to food and NSA costs, total expenditures includes funds for program
+        evaluation, Farmers' Market Nutrition Program (FY 1989 onward), special projects and infrastructure.
+      label: total costs footnote
+    - column: A
+      row: 58
+      expected_value: NSA = Nutrition Services and Administrative costs.  Nutrition Services includes
+        nutrition education, preventative and coordination services (such as health care), and promotion of
+        breastfeeding and immunization.
+      label: NSA definition
     - column: A
       row: 59
       expected_value: FY 2025 data are preliminary; all data are subject to revision.
@@ -2343,6 +2819,22 @@ record_sets:
       expected_value: (Data as of November 13, 2026)
       label: data date
     - column: A
+      row: 56
+      expected_value: '* Participation data are annual averages (6 months in FY 1974; 12 months all subsequent
+        years).'
+      label: participation footnote
+    - column: A
+      row: 57
+      expected_value: 1] In addition to food and NSA costs, total expenditures includes funds for program
+        evaluation, Farmers' Market Nutrition Program (FY 1989 onward), special projects and infrastructure.
+      label: total costs footnote
+    - column: A
+      row: 58
+      expected_value: NSA = Nutrition Services and Administrative costs.  Nutrition Services includes
+        nutrition education, preventative and coordination services (such as health care), and promotion of
+        breastfeeding and immunization.
+      label: NSA definition
+    - column: A
       row: 59
       expected_value: FY 2025 data are preliminary; all data are subject to revision.
       label: revision note
@@ -2391,7 +2883,9 @@ record_sets:
     source_period_label: Fiscal Year 1991
     notes: Federal fiscal year, October to September. Total costs also include program evaluation, the
       Farmers' Market Nutrition Program (from fiscal year 1989), special projects and infrastructure,
-      beyond food and NSA costs (footnote 1).
+      beyond food and NSA costs (footnote 1). NSA costs are nutrition services and administrative costs;
+      nutrition services include nutrition education, preventive and coordination services such as health
+      care, and promotion of breastfeeding and immunization (FNS's NSA note).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -2416,6 +2910,22 @@ record_sets:
       row: 2
       expected_value: (Data as of November 13, 2026)
       label: data date
+    - column: A
+      row: 56
+      expected_value: '* Participation data are annual averages (6 months in FY 1974; 12 months all subsequent
+        years).'
+      label: participation footnote
+    - column: A
+      row: 57
+      expected_value: 1] In addition to food and NSA costs, total expenditures includes funds for program
+        evaluation, Farmers' Market Nutrition Program (FY 1989 onward), special projects and infrastructure.
+      label: total costs footnote
+    - column: A
+      row: 58
+      expected_value: NSA = Nutrition Services and Administrative costs.  Nutrition Services includes
+        nutrition education, preventative and coordination services (such as health care), and promotion of
+        breastfeeding and immunization.
+      label: NSA definition
     - column: A
       row: 59
       expected_value: FY 2025 data are preliminary; all data are subject to revision.
@@ -2506,6 +3016,22 @@ record_sets:
       expected_value: (Data as of November 13, 2026)
       label: data date
     - column: A
+      row: 56
+      expected_value: '* Participation data are annual averages (6 months in FY 1974; 12 months all subsequent
+        years).'
+      label: participation footnote
+    - column: A
+      row: 57
+      expected_value: 1] In addition to food and NSA costs, total expenditures includes funds for program
+        evaluation, Farmers' Market Nutrition Program (FY 1989 onward), special projects and infrastructure.
+      label: total costs footnote
+    - column: A
+      row: 58
+      expected_value: NSA = Nutrition Services and Administrative costs.  Nutrition Services includes
+        nutrition education, preventative and coordination services (such as health care), and promotion of
+        breastfeeding and immunization.
+      label: NSA definition
+    - column: A
       row: 59
       expected_value: FY 2025 data are preliminary; all data are subject to revision.
       label: revision note
@@ -2554,7 +3080,9 @@ record_sets:
     source_period_label: Fiscal Year 1992
     notes: Federal fiscal year, October to September. Total costs also include program evaluation, the
       Farmers' Market Nutrition Program (from fiscal year 1989), special projects and infrastructure,
-      beyond food and NSA costs (footnote 1).
+      beyond food and NSA costs (footnote 1). NSA costs are nutrition services and administrative costs;
+      nutrition services include nutrition education, preventive and coordination services such as health
+      care, and promotion of breastfeeding and immunization (FNS's NSA note).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -2579,6 +3107,22 @@ record_sets:
       row: 2
       expected_value: (Data as of November 13, 2026)
       label: data date
+    - column: A
+      row: 56
+      expected_value: '* Participation data are annual averages (6 months in FY 1974; 12 months all subsequent
+        years).'
+      label: participation footnote
+    - column: A
+      row: 57
+      expected_value: 1] In addition to food and NSA costs, total expenditures includes funds for program
+        evaluation, Farmers' Market Nutrition Program (FY 1989 onward), special projects and infrastructure.
+      label: total costs footnote
+    - column: A
+      row: 58
+      expected_value: NSA = Nutrition Services and Administrative costs.  Nutrition Services includes
+        nutrition education, preventative and coordination services (such as health care), and promotion of
+        breastfeeding and immunization.
+      label: NSA definition
     - column: A
       row: 59
       expected_value: FY 2025 data are preliminary; all data are subject to revision.
@@ -2669,6 +3213,22 @@ record_sets:
       expected_value: (Data as of November 13, 2026)
       label: data date
     - column: A
+      row: 56
+      expected_value: '* Participation data are annual averages (6 months in FY 1974; 12 months all subsequent
+        years).'
+      label: participation footnote
+    - column: A
+      row: 57
+      expected_value: 1] In addition to food and NSA costs, total expenditures includes funds for program
+        evaluation, Farmers' Market Nutrition Program (FY 1989 onward), special projects and infrastructure.
+      label: total costs footnote
+    - column: A
+      row: 58
+      expected_value: NSA = Nutrition Services and Administrative costs.  Nutrition Services includes
+        nutrition education, preventative and coordination services (such as health care), and promotion of
+        breastfeeding and immunization.
+      label: NSA definition
+    - column: A
       row: 59
       expected_value: FY 2025 data are preliminary; all data are subject to revision.
       label: revision note
@@ -2717,7 +3277,9 @@ record_sets:
     source_period_label: Fiscal Year 1993
     notes: Federal fiscal year, October to September. Total costs also include program evaluation, the
       Farmers' Market Nutrition Program (from fiscal year 1989), special projects and infrastructure,
-      beyond food and NSA costs (footnote 1).
+      beyond food and NSA costs (footnote 1). NSA costs are nutrition services and administrative costs;
+      nutrition services include nutrition education, preventive and coordination services such as health
+      care, and promotion of breastfeeding and immunization (FNS's NSA note).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -2742,6 +3304,22 @@ record_sets:
       row: 2
       expected_value: (Data as of November 13, 2026)
       label: data date
+    - column: A
+      row: 56
+      expected_value: '* Participation data are annual averages (6 months in FY 1974; 12 months all subsequent
+        years).'
+      label: participation footnote
+    - column: A
+      row: 57
+      expected_value: 1] In addition to food and NSA costs, total expenditures includes funds for program
+        evaluation, Farmers' Market Nutrition Program (FY 1989 onward), special projects and infrastructure.
+      label: total costs footnote
+    - column: A
+      row: 58
+      expected_value: NSA = Nutrition Services and Administrative costs.  Nutrition Services includes
+        nutrition education, preventative and coordination services (such as health care), and promotion of
+        breastfeeding and immunization.
+      label: NSA definition
     - column: A
       row: 59
       expected_value: FY 2025 data are preliminary; all data are subject to revision.
@@ -2832,6 +3410,22 @@ record_sets:
       expected_value: (Data as of November 13, 2026)
       label: data date
     - column: A
+      row: 56
+      expected_value: '* Participation data are annual averages (6 months in FY 1974; 12 months all subsequent
+        years).'
+      label: participation footnote
+    - column: A
+      row: 57
+      expected_value: 1] In addition to food and NSA costs, total expenditures includes funds for program
+        evaluation, Farmers' Market Nutrition Program (FY 1989 onward), special projects and infrastructure.
+      label: total costs footnote
+    - column: A
+      row: 58
+      expected_value: NSA = Nutrition Services and Administrative costs.  Nutrition Services includes
+        nutrition education, preventative and coordination services (such as health care), and promotion of
+        breastfeeding and immunization.
+      label: NSA definition
+    - column: A
       row: 59
       expected_value: FY 2025 data are preliminary; all data are subject to revision.
       label: revision note
@@ -2880,7 +3474,9 @@ record_sets:
     source_period_label: Fiscal Year 1994
     notes: Federal fiscal year, October to September. Total costs also include program evaluation, the
       Farmers' Market Nutrition Program (from fiscal year 1989), special projects and infrastructure,
-      beyond food and NSA costs (footnote 1).
+      beyond food and NSA costs (footnote 1). NSA costs are nutrition services and administrative costs;
+      nutrition services include nutrition education, preventive and coordination services such as health
+      care, and promotion of breastfeeding and immunization (FNS's NSA note).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -2905,6 +3501,22 @@ record_sets:
       row: 2
       expected_value: (Data as of November 13, 2026)
       label: data date
+    - column: A
+      row: 56
+      expected_value: '* Participation data are annual averages (6 months in FY 1974; 12 months all subsequent
+        years).'
+      label: participation footnote
+    - column: A
+      row: 57
+      expected_value: 1] In addition to food and NSA costs, total expenditures includes funds for program
+        evaluation, Farmers' Market Nutrition Program (FY 1989 onward), special projects and infrastructure.
+      label: total costs footnote
+    - column: A
+      row: 58
+      expected_value: NSA = Nutrition Services and Administrative costs.  Nutrition Services includes
+        nutrition education, preventative and coordination services (such as health care), and promotion of
+        breastfeeding and immunization.
+      label: NSA definition
     - column: A
       row: 59
       expected_value: FY 2025 data are preliminary; all data are subject to revision.
@@ -2995,6 +3607,22 @@ record_sets:
       expected_value: (Data as of November 13, 2026)
       label: data date
     - column: A
+      row: 56
+      expected_value: '* Participation data are annual averages (6 months in FY 1974; 12 months all subsequent
+        years).'
+      label: participation footnote
+    - column: A
+      row: 57
+      expected_value: 1] In addition to food and NSA costs, total expenditures includes funds for program
+        evaluation, Farmers' Market Nutrition Program (FY 1989 onward), special projects and infrastructure.
+      label: total costs footnote
+    - column: A
+      row: 58
+      expected_value: NSA = Nutrition Services and Administrative costs.  Nutrition Services includes
+        nutrition education, preventative and coordination services (such as health care), and promotion of
+        breastfeeding and immunization.
+      label: NSA definition
+    - column: A
       row: 59
       expected_value: FY 2025 data are preliminary; all data are subject to revision.
       label: revision note
@@ -3043,7 +3671,9 @@ record_sets:
     source_period_label: Fiscal Year 1995
     notes: Federal fiscal year, October to September. Total costs also include program evaluation, the
       Farmers' Market Nutrition Program (from fiscal year 1989), special projects and infrastructure,
-      beyond food and NSA costs (footnote 1).
+      beyond food and NSA costs (footnote 1). NSA costs are nutrition services and administrative costs;
+      nutrition services include nutrition education, preventive and coordination services such as health
+      care, and promotion of breastfeeding and immunization (FNS's NSA note).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -3068,6 +3698,22 @@ record_sets:
       row: 2
       expected_value: (Data as of November 13, 2026)
       label: data date
+    - column: A
+      row: 56
+      expected_value: '* Participation data are annual averages (6 months in FY 1974; 12 months all subsequent
+        years).'
+      label: participation footnote
+    - column: A
+      row: 57
+      expected_value: 1] In addition to food and NSA costs, total expenditures includes funds for program
+        evaluation, Farmers' Market Nutrition Program (FY 1989 onward), special projects and infrastructure.
+      label: total costs footnote
+    - column: A
+      row: 58
+      expected_value: NSA = Nutrition Services and Administrative costs.  Nutrition Services includes
+        nutrition education, preventative and coordination services (such as health care), and promotion of
+        breastfeeding and immunization.
+      label: NSA definition
     - column: A
       row: 59
       expected_value: FY 2025 data are preliminary; all data are subject to revision.
@@ -3158,6 +3804,22 @@ record_sets:
       expected_value: (Data as of November 13, 2026)
       label: data date
     - column: A
+      row: 56
+      expected_value: '* Participation data are annual averages (6 months in FY 1974; 12 months all subsequent
+        years).'
+      label: participation footnote
+    - column: A
+      row: 57
+      expected_value: 1] In addition to food and NSA costs, total expenditures includes funds for program
+        evaluation, Farmers' Market Nutrition Program (FY 1989 onward), special projects and infrastructure.
+      label: total costs footnote
+    - column: A
+      row: 58
+      expected_value: NSA = Nutrition Services and Administrative costs.  Nutrition Services includes
+        nutrition education, preventative and coordination services (such as health care), and promotion of
+        breastfeeding and immunization.
+      label: NSA definition
+    - column: A
       row: 59
       expected_value: FY 2025 data are preliminary; all data are subject to revision.
       label: revision note
@@ -3206,7 +3868,9 @@ record_sets:
     source_period_label: Fiscal Year 1996
     notes: Federal fiscal year, October to September. Total costs also include program evaluation, the
       Farmers' Market Nutrition Program (from fiscal year 1989), special projects and infrastructure,
-      beyond food and NSA costs (footnote 1).
+      beyond food and NSA costs (footnote 1). NSA costs are nutrition services and administrative costs;
+      nutrition services include nutrition education, preventive and coordination services such as health
+      care, and promotion of breastfeeding and immunization (FNS's NSA note).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -3231,6 +3895,22 @@ record_sets:
       row: 2
       expected_value: (Data as of November 13, 2026)
       label: data date
+    - column: A
+      row: 56
+      expected_value: '* Participation data are annual averages (6 months in FY 1974; 12 months all subsequent
+        years).'
+      label: participation footnote
+    - column: A
+      row: 57
+      expected_value: 1] In addition to food and NSA costs, total expenditures includes funds for program
+        evaluation, Farmers' Market Nutrition Program (FY 1989 onward), special projects and infrastructure.
+      label: total costs footnote
+    - column: A
+      row: 58
+      expected_value: NSA = Nutrition Services and Administrative costs.  Nutrition Services includes
+        nutrition education, preventative and coordination services (such as health care), and promotion of
+        breastfeeding and immunization.
+      label: NSA definition
     - column: A
       row: 59
       expected_value: FY 2025 data are preliminary; all data are subject to revision.
@@ -3321,6 +4001,22 @@ record_sets:
       expected_value: (Data as of November 13, 2026)
       label: data date
     - column: A
+      row: 56
+      expected_value: '* Participation data are annual averages (6 months in FY 1974; 12 months all subsequent
+        years).'
+      label: participation footnote
+    - column: A
+      row: 57
+      expected_value: 1] In addition to food and NSA costs, total expenditures includes funds for program
+        evaluation, Farmers' Market Nutrition Program (FY 1989 onward), special projects and infrastructure.
+      label: total costs footnote
+    - column: A
+      row: 58
+      expected_value: NSA = Nutrition Services and Administrative costs.  Nutrition Services includes
+        nutrition education, preventative and coordination services (such as health care), and promotion of
+        breastfeeding and immunization.
+      label: NSA definition
+    - column: A
       row: 59
       expected_value: FY 2025 data are preliminary; all data are subject to revision.
       label: revision note
@@ -3369,7 +4065,9 @@ record_sets:
     source_period_label: Fiscal Year 1997
     notes: Federal fiscal year, October to September. Total costs also include program evaluation, the
       Farmers' Market Nutrition Program (from fiscal year 1989), special projects and infrastructure,
-      beyond food and NSA costs (footnote 1).
+      beyond food and NSA costs (footnote 1). NSA costs are nutrition services and administrative costs;
+      nutrition services include nutrition education, preventive and coordination services such as health
+      care, and promotion of breastfeeding and immunization (FNS's NSA note).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -3394,6 +4092,22 @@ record_sets:
       row: 2
       expected_value: (Data as of November 13, 2026)
       label: data date
+    - column: A
+      row: 56
+      expected_value: '* Participation data are annual averages (6 months in FY 1974; 12 months all subsequent
+        years).'
+      label: participation footnote
+    - column: A
+      row: 57
+      expected_value: 1] In addition to food and NSA costs, total expenditures includes funds for program
+        evaluation, Farmers' Market Nutrition Program (FY 1989 onward), special projects and infrastructure.
+      label: total costs footnote
+    - column: A
+      row: 58
+      expected_value: NSA = Nutrition Services and Administrative costs.  Nutrition Services includes
+        nutrition education, preventative and coordination services (such as health care), and promotion of
+        breastfeeding and immunization.
+      label: NSA definition
     - column: A
       row: 59
       expected_value: FY 2025 data are preliminary; all data are subject to revision.
@@ -3484,6 +4198,22 @@ record_sets:
       expected_value: (Data as of November 13, 2026)
       label: data date
     - column: A
+      row: 56
+      expected_value: '* Participation data are annual averages (6 months in FY 1974; 12 months all subsequent
+        years).'
+      label: participation footnote
+    - column: A
+      row: 57
+      expected_value: 1] In addition to food and NSA costs, total expenditures includes funds for program
+        evaluation, Farmers' Market Nutrition Program (FY 1989 onward), special projects and infrastructure.
+      label: total costs footnote
+    - column: A
+      row: 58
+      expected_value: NSA = Nutrition Services and Administrative costs.  Nutrition Services includes
+        nutrition education, preventative and coordination services (such as health care), and promotion of
+        breastfeeding and immunization.
+      label: NSA definition
+    - column: A
       row: 59
       expected_value: FY 2025 data are preliminary; all data are subject to revision.
       label: revision note
@@ -3532,7 +4262,9 @@ record_sets:
     source_period_label: Fiscal Year 1998
     notes: Federal fiscal year, October to September. Total costs also include program evaluation, the
       Farmers' Market Nutrition Program (from fiscal year 1989), special projects and infrastructure,
-      beyond food and NSA costs (footnote 1).
+      beyond food and NSA costs (footnote 1). NSA costs are nutrition services and administrative costs;
+      nutrition services include nutrition education, preventive and coordination services such as health
+      care, and promotion of breastfeeding and immunization (FNS's NSA note).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -3557,6 +4289,22 @@ record_sets:
       row: 2
       expected_value: (Data as of November 13, 2026)
       label: data date
+    - column: A
+      row: 56
+      expected_value: '* Participation data are annual averages (6 months in FY 1974; 12 months all subsequent
+        years).'
+      label: participation footnote
+    - column: A
+      row: 57
+      expected_value: 1] In addition to food and NSA costs, total expenditures includes funds for program
+        evaluation, Farmers' Market Nutrition Program (FY 1989 onward), special projects and infrastructure.
+      label: total costs footnote
+    - column: A
+      row: 58
+      expected_value: NSA = Nutrition Services and Administrative costs.  Nutrition Services includes
+        nutrition education, preventative and coordination services (such as health care), and promotion of
+        breastfeeding and immunization.
+      label: NSA definition
     - column: A
       row: 59
       expected_value: FY 2025 data are preliminary; all data are subject to revision.
@@ -3647,6 +4395,22 @@ record_sets:
       expected_value: (Data as of November 13, 2026)
       label: data date
     - column: A
+      row: 56
+      expected_value: '* Participation data are annual averages (6 months in FY 1974; 12 months all subsequent
+        years).'
+      label: participation footnote
+    - column: A
+      row: 57
+      expected_value: 1] In addition to food and NSA costs, total expenditures includes funds for program
+        evaluation, Farmers' Market Nutrition Program (FY 1989 onward), special projects and infrastructure.
+      label: total costs footnote
+    - column: A
+      row: 58
+      expected_value: NSA = Nutrition Services and Administrative costs.  Nutrition Services includes
+        nutrition education, preventative and coordination services (such as health care), and promotion of
+        breastfeeding and immunization.
+      label: NSA definition
+    - column: A
       row: 59
       expected_value: FY 2025 data are preliminary; all data are subject to revision.
       label: revision note
@@ -3695,7 +4459,9 @@ record_sets:
     source_period_label: Fiscal Year 1999
     notes: Federal fiscal year, October to September. Total costs also include program evaluation, the
       Farmers' Market Nutrition Program (from fiscal year 1989), special projects and infrastructure,
-      beyond food and NSA costs (footnote 1).
+      beyond food and NSA costs (footnote 1). NSA costs are nutrition services and administrative costs;
+      nutrition services include nutrition education, preventive and coordination services such as health
+      care, and promotion of breastfeeding and immunization (FNS's NSA note).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -3720,6 +4486,22 @@ record_sets:
       row: 2
       expected_value: (Data as of November 13, 2026)
       label: data date
+    - column: A
+      row: 56
+      expected_value: '* Participation data are annual averages (6 months in FY 1974; 12 months all subsequent
+        years).'
+      label: participation footnote
+    - column: A
+      row: 57
+      expected_value: 1] In addition to food and NSA costs, total expenditures includes funds for program
+        evaluation, Farmers' Market Nutrition Program (FY 1989 onward), special projects and infrastructure.
+      label: total costs footnote
+    - column: A
+      row: 58
+      expected_value: NSA = Nutrition Services and Administrative costs.  Nutrition Services includes
+        nutrition education, preventative and coordination services (such as health care), and promotion of
+        breastfeeding and immunization.
+      label: NSA definition
     - column: A
       row: 59
       expected_value: FY 2025 data are preliminary; all data are subject to revision.
@@ -3810,6 +4592,22 @@ record_sets:
       expected_value: (Data as of November 13, 2026)
       label: data date
     - column: A
+      row: 56
+      expected_value: '* Participation data are annual averages (6 months in FY 1974; 12 months all subsequent
+        years).'
+      label: participation footnote
+    - column: A
+      row: 57
+      expected_value: 1] In addition to food and NSA costs, total expenditures includes funds for program
+        evaluation, Farmers' Market Nutrition Program (FY 1989 onward), special projects and infrastructure.
+      label: total costs footnote
+    - column: A
+      row: 58
+      expected_value: NSA = Nutrition Services and Administrative costs.  Nutrition Services includes
+        nutrition education, preventative and coordination services (such as health care), and promotion of
+        breastfeeding and immunization.
+      label: NSA definition
+    - column: A
       row: 59
       expected_value: FY 2025 data are preliminary; all data are subject to revision.
       label: revision note
@@ -3858,7 +4656,9 @@ record_sets:
     source_period_label: Fiscal Year 2000
     notes: Federal fiscal year, October to September. Total costs also include program evaluation, the
       Farmers' Market Nutrition Program (from fiscal year 1989), special projects and infrastructure,
-      beyond food and NSA costs (footnote 1).
+      beyond food and NSA costs (footnote 1). NSA costs are nutrition services and administrative costs;
+      nutrition services include nutrition education, preventive and coordination services such as health
+      care, and promotion of breastfeeding and immunization (FNS's NSA note).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -3883,6 +4683,22 @@ record_sets:
       row: 2
       expected_value: (Data as of November 13, 2026)
       label: data date
+    - column: A
+      row: 56
+      expected_value: '* Participation data are annual averages (6 months in FY 1974; 12 months all subsequent
+        years).'
+      label: participation footnote
+    - column: A
+      row: 57
+      expected_value: 1] In addition to food and NSA costs, total expenditures includes funds for program
+        evaluation, Farmers' Market Nutrition Program (FY 1989 onward), special projects and infrastructure.
+      label: total costs footnote
+    - column: A
+      row: 58
+      expected_value: NSA = Nutrition Services and Administrative costs.  Nutrition Services includes
+        nutrition education, preventative and coordination services (such as health care), and promotion of
+        breastfeeding and immunization.
+      label: NSA definition
     - column: A
       row: 59
       expected_value: FY 2025 data are preliminary; all data are subject to revision.
@@ -3973,6 +4789,22 @@ record_sets:
       expected_value: (Data as of November 13, 2026)
       label: data date
     - column: A
+      row: 56
+      expected_value: '* Participation data are annual averages (6 months in FY 1974; 12 months all subsequent
+        years).'
+      label: participation footnote
+    - column: A
+      row: 57
+      expected_value: 1] In addition to food and NSA costs, total expenditures includes funds for program
+        evaluation, Farmers' Market Nutrition Program (FY 1989 onward), special projects and infrastructure.
+      label: total costs footnote
+    - column: A
+      row: 58
+      expected_value: NSA = Nutrition Services and Administrative costs.  Nutrition Services includes
+        nutrition education, preventative and coordination services (such as health care), and promotion of
+        breastfeeding and immunization.
+      label: NSA definition
+    - column: A
       row: 59
       expected_value: FY 2025 data are preliminary; all data are subject to revision.
       label: revision note
@@ -4021,7 +4853,9 @@ record_sets:
     source_period_label: Fiscal Year 2001
     notes: Federal fiscal year, October to September. Total costs also include program evaluation, the
       Farmers' Market Nutrition Program (from fiscal year 1989), special projects and infrastructure,
-      beyond food and NSA costs (footnote 1).
+      beyond food and NSA costs (footnote 1). NSA costs are nutrition services and administrative costs;
+      nutrition services include nutrition education, preventive and coordination services such as health
+      care, and promotion of breastfeeding and immunization (FNS's NSA note).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -4046,6 +4880,22 @@ record_sets:
       row: 2
       expected_value: (Data as of November 13, 2026)
       label: data date
+    - column: A
+      row: 56
+      expected_value: '* Participation data are annual averages (6 months in FY 1974; 12 months all subsequent
+        years).'
+      label: participation footnote
+    - column: A
+      row: 57
+      expected_value: 1] In addition to food and NSA costs, total expenditures includes funds for program
+        evaluation, Farmers' Market Nutrition Program (FY 1989 onward), special projects and infrastructure.
+      label: total costs footnote
+    - column: A
+      row: 58
+      expected_value: NSA = Nutrition Services and Administrative costs.  Nutrition Services includes
+        nutrition education, preventative and coordination services (such as health care), and promotion of
+        breastfeeding and immunization.
+      label: NSA definition
     - column: A
       row: 59
       expected_value: FY 2025 data are preliminary; all data are subject to revision.
@@ -4136,6 +4986,22 @@ record_sets:
       expected_value: (Data as of November 13, 2026)
       label: data date
     - column: A
+      row: 56
+      expected_value: '* Participation data are annual averages (6 months in FY 1974; 12 months all subsequent
+        years).'
+      label: participation footnote
+    - column: A
+      row: 57
+      expected_value: 1] In addition to food and NSA costs, total expenditures includes funds for program
+        evaluation, Farmers' Market Nutrition Program (FY 1989 onward), special projects and infrastructure.
+      label: total costs footnote
+    - column: A
+      row: 58
+      expected_value: NSA = Nutrition Services and Administrative costs.  Nutrition Services includes
+        nutrition education, preventative and coordination services (such as health care), and promotion of
+        breastfeeding and immunization.
+      label: NSA definition
+    - column: A
       row: 59
       expected_value: FY 2025 data are preliminary; all data are subject to revision.
       label: revision note
@@ -4184,7 +5050,9 @@ record_sets:
     source_period_label: Fiscal Year 2002
     notes: Federal fiscal year, October to September. Total costs also include program evaluation, the
       Farmers' Market Nutrition Program (from fiscal year 1989), special projects and infrastructure,
-      beyond food and NSA costs (footnote 1).
+      beyond food and NSA costs (footnote 1). NSA costs are nutrition services and administrative costs;
+      nutrition services include nutrition education, preventive and coordination services such as health
+      care, and promotion of breastfeeding and immunization (FNS's NSA note).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -4209,6 +5077,22 @@ record_sets:
       row: 2
       expected_value: (Data as of November 13, 2026)
       label: data date
+    - column: A
+      row: 56
+      expected_value: '* Participation data are annual averages (6 months in FY 1974; 12 months all subsequent
+        years).'
+      label: participation footnote
+    - column: A
+      row: 57
+      expected_value: 1] In addition to food and NSA costs, total expenditures includes funds for program
+        evaluation, Farmers' Market Nutrition Program (FY 1989 onward), special projects and infrastructure.
+      label: total costs footnote
+    - column: A
+      row: 58
+      expected_value: NSA = Nutrition Services and Administrative costs.  Nutrition Services includes
+        nutrition education, preventative and coordination services (such as health care), and promotion of
+        breastfeeding and immunization.
+      label: NSA definition
     - column: A
       row: 59
       expected_value: FY 2025 data are preliminary; all data are subject to revision.
@@ -4299,6 +5183,22 @@ record_sets:
       expected_value: (Data as of November 13, 2026)
       label: data date
     - column: A
+      row: 56
+      expected_value: '* Participation data are annual averages (6 months in FY 1974; 12 months all subsequent
+        years).'
+      label: participation footnote
+    - column: A
+      row: 57
+      expected_value: 1] In addition to food and NSA costs, total expenditures includes funds for program
+        evaluation, Farmers' Market Nutrition Program (FY 1989 onward), special projects and infrastructure.
+      label: total costs footnote
+    - column: A
+      row: 58
+      expected_value: NSA = Nutrition Services and Administrative costs.  Nutrition Services includes
+        nutrition education, preventative and coordination services (such as health care), and promotion of
+        breastfeeding and immunization.
+      label: NSA definition
+    - column: A
       row: 59
       expected_value: FY 2025 data are preliminary; all data are subject to revision.
       label: revision note
@@ -4347,7 +5247,9 @@ record_sets:
     source_period_label: Fiscal Year 2003
     notes: Federal fiscal year, October to September. Total costs also include program evaluation, the
       Farmers' Market Nutrition Program (from fiscal year 1989), special projects and infrastructure,
-      beyond food and NSA costs (footnote 1).
+      beyond food and NSA costs (footnote 1). NSA costs are nutrition services and administrative costs;
+      nutrition services include nutrition education, preventive and coordination services such as health
+      care, and promotion of breastfeeding and immunization (FNS's NSA note).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -4372,6 +5274,22 @@ record_sets:
       row: 2
       expected_value: (Data as of November 13, 2026)
       label: data date
+    - column: A
+      row: 56
+      expected_value: '* Participation data are annual averages (6 months in FY 1974; 12 months all subsequent
+        years).'
+      label: participation footnote
+    - column: A
+      row: 57
+      expected_value: 1] In addition to food and NSA costs, total expenditures includes funds for program
+        evaluation, Farmers' Market Nutrition Program (FY 1989 onward), special projects and infrastructure.
+      label: total costs footnote
+    - column: A
+      row: 58
+      expected_value: NSA = Nutrition Services and Administrative costs.  Nutrition Services includes
+        nutrition education, preventative and coordination services (such as health care), and promotion of
+        breastfeeding and immunization.
+      label: NSA definition
     - column: A
       row: 59
       expected_value: FY 2025 data are preliminary; all data are subject to revision.
@@ -4462,6 +5380,22 @@ record_sets:
       expected_value: (Data as of November 13, 2026)
       label: data date
     - column: A
+      row: 56
+      expected_value: '* Participation data are annual averages (6 months in FY 1974; 12 months all subsequent
+        years).'
+      label: participation footnote
+    - column: A
+      row: 57
+      expected_value: 1] In addition to food and NSA costs, total expenditures includes funds for program
+        evaluation, Farmers' Market Nutrition Program (FY 1989 onward), special projects and infrastructure.
+      label: total costs footnote
+    - column: A
+      row: 58
+      expected_value: NSA = Nutrition Services and Administrative costs.  Nutrition Services includes
+        nutrition education, preventative and coordination services (such as health care), and promotion of
+        breastfeeding and immunization.
+      label: NSA definition
+    - column: A
       row: 59
       expected_value: FY 2025 data are preliminary; all data are subject to revision.
       label: revision note
@@ -4510,7 +5444,9 @@ record_sets:
     source_period_label: Fiscal Year 2004
     notes: Federal fiscal year, October to September. Total costs also include program evaluation, the
       Farmers' Market Nutrition Program (from fiscal year 1989), special projects and infrastructure,
-      beyond food and NSA costs (footnote 1).
+      beyond food and NSA costs (footnote 1). NSA costs are nutrition services and administrative costs;
+      nutrition services include nutrition education, preventive and coordination services such as health
+      care, and promotion of breastfeeding and immunization (FNS's NSA note).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -4535,6 +5471,22 @@ record_sets:
       row: 2
       expected_value: (Data as of November 13, 2026)
       label: data date
+    - column: A
+      row: 56
+      expected_value: '* Participation data are annual averages (6 months in FY 1974; 12 months all subsequent
+        years).'
+      label: participation footnote
+    - column: A
+      row: 57
+      expected_value: 1] In addition to food and NSA costs, total expenditures includes funds for program
+        evaluation, Farmers' Market Nutrition Program (FY 1989 onward), special projects and infrastructure.
+      label: total costs footnote
+    - column: A
+      row: 58
+      expected_value: NSA = Nutrition Services and Administrative costs.  Nutrition Services includes
+        nutrition education, preventative and coordination services (such as health care), and promotion of
+        breastfeeding and immunization.
+      label: NSA definition
     - column: A
       row: 59
       expected_value: FY 2025 data are preliminary; all data are subject to revision.
@@ -4625,6 +5577,22 @@ record_sets:
       expected_value: (Data as of November 13, 2026)
       label: data date
     - column: A
+      row: 56
+      expected_value: '* Participation data are annual averages (6 months in FY 1974; 12 months all subsequent
+        years).'
+      label: participation footnote
+    - column: A
+      row: 57
+      expected_value: 1] In addition to food and NSA costs, total expenditures includes funds for program
+        evaluation, Farmers' Market Nutrition Program (FY 1989 onward), special projects and infrastructure.
+      label: total costs footnote
+    - column: A
+      row: 58
+      expected_value: NSA = Nutrition Services and Administrative costs.  Nutrition Services includes
+        nutrition education, preventative and coordination services (such as health care), and promotion of
+        breastfeeding and immunization.
+      label: NSA definition
+    - column: A
       row: 59
       expected_value: FY 2025 data are preliminary; all data are subject to revision.
       label: revision note
@@ -4673,7 +5641,9 @@ record_sets:
     source_period_label: Fiscal Year 2005
     notes: Federal fiscal year, October to September. Total costs also include program evaluation, the
       Farmers' Market Nutrition Program (from fiscal year 1989), special projects and infrastructure,
-      beyond food and NSA costs (footnote 1).
+      beyond food and NSA costs (footnote 1). NSA costs are nutrition services and administrative costs;
+      nutrition services include nutrition education, preventive and coordination services such as health
+      care, and promotion of breastfeeding and immunization (FNS's NSA note).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -4698,6 +5668,22 @@ record_sets:
       row: 2
       expected_value: (Data as of November 13, 2026)
       label: data date
+    - column: A
+      row: 56
+      expected_value: '* Participation data are annual averages (6 months in FY 1974; 12 months all subsequent
+        years).'
+      label: participation footnote
+    - column: A
+      row: 57
+      expected_value: 1] In addition to food and NSA costs, total expenditures includes funds for program
+        evaluation, Farmers' Market Nutrition Program (FY 1989 onward), special projects and infrastructure.
+      label: total costs footnote
+    - column: A
+      row: 58
+      expected_value: NSA = Nutrition Services and Administrative costs.  Nutrition Services includes
+        nutrition education, preventative and coordination services (such as health care), and promotion of
+        breastfeeding and immunization.
+      label: NSA definition
     - column: A
       row: 59
       expected_value: FY 2025 data are preliminary; all data are subject to revision.
@@ -4788,6 +5774,22 @@ record_sets:
       expected_value: (Data as of November 13, 2026)
       label: data date
     - column: A
+      row: 56
+      expected_value: '* Participation data are annual averages (6 months in FY 1974; 12 months all subsequent
+        years).'
+      label: participation footnote
+    - column: A
+      row: 57
+      expected_value: 1] In addition to food and NSA costs, total expenditures includes funds for program
+        evaluation, Farmers' Market Nutrition Program (FY 1989 onward), special projects and infrastructure.
+      label: total costs footnote
+    - column: A
+      row: 58
+      expected_value: NSA = Nutrition Services and Administrative costs.  Nutrition Services includes
+        nutrition education, preventative and coordination services (such as health care), and promotion of
+        breastfeeding and immunization.
+      label: NSA definition
+    - column: A
       row: 59
       expected_value: FY 2025 data are preliminary; all data are subject to revision.
       label: revision note
@@ -4836,7 +5838,9 @@ record_sets:
     source_period_label: Fiscal Year 2006
     notes: Federal fiscal year, October to September. Total costs also include program evaluation, the
       Farmers' Market Nutrition Program (from fiscal year 1989), special projects and infrastructure,
-      beyond food and NSA costs (footnote 1).
+      beyond food and NSA costs (footnote 1). NSA costs are nutrition services and administrative costs;
+      nutrition services include nutrition education, preventive and coordination services such as health
+      care, and promotion of breastfeeding and immunization (FNS's NSA note).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -4861,6 +5865,22 @@ record_sets:
       row: 2
       expected_value: (Data as of November 13, 2026)
       label: data date
+    - column: A
+      row: 56
+      expected_value: '* Participation data are annual averages (6 months in FY 1974; 12 months all subsequent
+        years).'
+      label: participation footnote
+    - column: A
+      row: 57
+      expected_value: 1] In addition to food and NSA costs, total expenditures includes funds for program
+        evaluation, Farmers' Market Nutrition Program (FY 1989 onward), special projects and infrastructure.
+      label: total costs footnote
+    - column: A
+      row: 58
+      expected_value: NSA = Nutrition Services and Administrative costs.  Nutrition Services includes
+        nutrition education, preventative and coordination services (such as health care), and promotion of
+        breastfeeding and immunization.
+      label: NSA definition
     - column: A
       row: 59
       expected_value: FY 2025 data are preliminary; all data are subject to revision.
@@ -4951,6 +5971,22 @@ record_sets:
       expected_value: (Data as of November 13, 2026)
       label: data date
     - column: A
+      row: 56
+      expected_value: '* Participation data are annual averages (6 months in FY 1974; 12 months all subsequent
+        years).'
+      label: participation footnote
+    - column: A
+      row: 57
+      expected_value: 1] In addition to food and NSA costs, total expenditures includes funds for program
+        evaluation, Farmers' Market Nutrition Program (FY 1989 onward), special projects and infrastructure.
+      label: total costs footnote
+    - column: A
+      row: 58
+      expected_value: NSA = Nutrition Services and Administrative costs.  Nutrition Services includes
+        nutrition education, preventative and coordination services (such as health care), and promotion of
+        breastfeeding and immunization.
+      label: NSA definition
+    - column: A
       row: 59
       expected_value: FY 2025 data are preliminary; all data are subject to revision.
       label: revision note
@@ -4999,7 +6035,9 @@ record_sets:
     source_period_label: Fiscal Year 2007
     notes: Federal fiscal year, October to September. Total costs also include program evaluation, the
       Farmers' Market Nutrition Program (from fiscal year 1989), special projects and infrastructure,
-      beyond food and NSA costs (footnote 1).
+      beyond food and NSA costs (footnote 1). NSA costs are nutrition services and administrative costs;
+      nutrition services include nutrition education, preventive and coordination services such as health
+      care, and promotion of breastfeeding and immunization (FNS's NSA note).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -5024,6 +6062,22 @@ record_sets:
       row: 2
       expected_value: (Data as of November 13, 2026)
       label: data date
+    - column: A
+      row: 56
+      expected_value: '* Participation data are annual averages (6 months in FY 1974; 12 months all subsequent
+        years).'
+      label: participation footnote
+    - column: A
+      row: 57
+      expected_value: 1] In addition to food and NSA costs, total expenditures includes funds for program
+        evaluation, Farmers' Market Nutrition Program (FY 1989 onward), special projects and infrastructure.
+      label: total costs footnote
+    - column: A
+      row: 58
+      expected_value: NSA = Nutrition Services and Administrative costs.  Nutrition Services includes
+        nutrition education, preventative and coordination services (such as health care), and promotion of
+        breastfeeding and immunization.
+      label: NSA definition
     - column: A
       row: 59
       expected_value: FY 2025 data are preliminary; all data are subject to revision.
@@ -5114,6 +6168,22 @@ record_sets:
       expected_value: (Data as of November 13, 2026)
       label: data date
     - column: A
+      row: 56
+      expected_value: '* Participation data are annual averages (6 months in FY 1974; 12 months all subsequent
+        years).'
+      label: participation footnote
+    - column: A
+      row: 57
+      expected_value: 1] In addition to food and NSA costs, total expenditures includes funds for program
+        evaluation, Farmers' Market Nutrition Program (FY 1989 onward), special projects and infrastructure.
+      label: total costs footnote
+    - column: A
+      row: 58
+      expected_value: NSA = Nutrition Services and Administrative costs.  Nutrition Services includes
+        nutrition education, preventative and coordination services (such as health care), and promotion of
+        breastfeeding and immunization.
+      label: NSA definition
+    - column: A
       row: 59
       expected_value: FY 2025 data are preliminary; all data are subject to revision.
       label: revision note
@@ -5162,7 +6232,9 @@ record_sets:
     source_period_label: Fiscal Year 2008
     notes: Federal fiscal year, October to September. Total costs also include program evaluation, the
       Farmers' Market Nutrition Program (from fiscal year 1989), special projects and infrastructure,
-      beyond food and NSA costs (footnote 1).
+      beyond food and NSA costs (footnote 1). NSA costs are nutrition services and administrative costs;
+      nutrition services include nutrition education, preventive and coordination services such as health
+      care, and promotion of breastfeeding and immunization (FNS's NSA note).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -5187,6 +6259,22 @@ record_sets:
       row: 2
       expected_value: (Data as of November 13, 2026)
       label: data date
+    - column: A
+      row: 56
+      expected_value: '* Participation data are annual averages (6 months in FY 1974; 12 months all subsequent
+        years).'
+      label: participation footnote
+    - column: A
+      row: 57
+      expected_value: 1] In addition to food and NSA costs, total expenditures includes funds for program
+        evaluation, Farmers' Market Nutrition Program (FY 1989 onward), special projects and infrastructure.
+      label: total costs footnote
+    - column: A
+      row: 58
+      expected_value: NSA = Nutrition Services and Administrative costs.  Nutrition Services includes
+        nutrition education, preventative and coordination services (such as health care), and promotion of
+        breastfeeding and immunization.
+      label: NSA definition
     - column: A
       row: 59
       expected_value: FY 2025 data are preliminary; all data are subject to revision.
@@ -5277,6 +6365,22 @@ record_sets:
       expected_value: (Data as of November 13, 2026)
       label: data date
     - column: A
+      row: 56
+      expected_value: '* Participation data are annual averages (6 months in FY 1974; 12 months all subsequent
+        years).'
+      label: participation footnote
+    - column: A
+      row: 57
+      expected_value: 1] In addition to food and NSA costs, total expenditures includes funds for program
+        evaluation, Farmers' Market Nutrition Program (FY 1989 onward), special projects and infrastructure.
+      label: total costs footnote
+    - column: A
+      row: 58
+      expected_value: NSA = Nutrition Services and Administrative costs.  Nutrition Services includes
+        nutrition education, preventative and coordination services (such as health care), and promotion of
+        breastfeeding and immunization.
+      label: NSA definition
+    - column: A
       row: 59
       expected_value: FY 2025 data are preliminary; all data are subject to revision.
       label: revision note
@@ -5325,7 +6429,9 @@ record_sets:
     source_period_label: Fiscal Year 2009
     notes: Federal fiscal year, October to September. Total costs also include program evaluation, the
       Farmers' Market Nutrition Program (from fiscal year 1989), special projects and infrastructure,
-      beyond food and NSA costs (footnote 1).
+      beyond food and NSA costs (footnote 1). NSA costs are nutrition services and administrative costs;
+      nutrition services include nutrition education, preventive and coordination services such as health
+      care, and promotion of breastfeeding and immunization (FNS's NSA note).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -5350,6 +6456,22 @@ record_sets:
       row: 2
       expected_value: (Data as of November 13, 2026)
       label: data date
+    - column: A
+      row: 56
+      expected_value: '* Participation data are annual averages (6 months in FY 1974; 12 months all subsequent
+        years).'
+      label: participation footnote
+    - column: A
+      row: 57
+      expected_value: 1] In addition to food and NSA costs, total expenditures includes funds for program
+        evaluation, Farmers' Market Nutrition Program (FY 1989 onward), special projects and infrastructure.
+      label: total costs footnote
+    - column: A
+      row: 58
+      expected_value: NSA = Nutrition Services and Administrative costs.  Nutrition Services includes
+        nutrition education, preventative and coordination services (such as health care), and promotion of
+        breastfeeding and immunization.
+      label: NSA definition
     - column: A
       row: 59
       expected_value: FY 2025 data are preliminary; all data are subject to revision.
@@ -5440,6 +6562,22 @@ record_sets:
       expected_value: (Data as of November 13, 2026)
       label: data date
     - column: A
+      row: 56
+      expected_value: '* Participation data are annual averages (6 months in FY 1974; 12 months all subsequent
+        years).'
+      label: participation footnote
+    - column: A
+      row: 57
+      expected_value: 1] In addition to food and NSA costs, total expenditures includes funds for program
+        evaluation, Farmers' Market Nutrition Program (FY 1989 onward), special projects and infrastructure.
+      label: total costs footnote
+    - column: A
+      row: 58
+      expected_value: NSA = Nutrition Services and Administrative costs.  Nutrition Services includes
+        nutrition education, preventative and coordination services (such as health care), and promotion of
+        breastfeeding and immunization.
+      label: NSA definition
+    - column: A
       row: 59
       expected_value: FY 2025 data are preliminary; all data are subject to revision.
       label: revision note
@@ -5488,7 +6626,9 @@ record_sets:
     source_period_label: Fiscal Year 2010
     notes: Federal fiscal year, October to September. Total costs also include program evaluation, the
       Farmers' Market Nutrition Program (from fiscal year 1989), special projects and infrastructure,
-      beyond food and NSA costs (footnote 1).
+      beyond food and NSA costs (footnote 1). NSA costs are nutrition services and administrative costs;
+      nutrition services include nutrition education, preventive and coordination services such as health
+      care, and promotion of breastfeeding and immunization (FNS's NSA note).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -5513,6 +6653,22 @@ record_sets:
       row: 2
       expected_value: (Data as of November 13, 2026)
       label: data date
+    - column: A
+      row: 56
+      expected_value: '* Participation data are annual averages (6 months in FY 1974; 12 months all subsequent
+        years).'
+      label: participation footnote
+    - column: A
+      row: 57
+      expected_value: 1] In addition to food and NSA costs, total expenditures includes funds for program
+        evaluation, Farmers' Market Nutrition Program (FY 1989 onward), special projects and infrastructure.
+      label: total costs footnote
+    - column: A
+      row: 58
+      expected_value: NSA = Nutrition Services and Administrative costs.  Nutrition Services includes
+        nutrition education, preventative and coordination services (such as health care), and promotion of
+        breastfeeding and immunization.
+      label: NSA definition
     - column: A
       row: 59
       expected_value: FY 2025 data are preliminary; all data are subject to revision.
@@ -5603,6 +6759,22 @@ record_sets:
       expected_value: (Data as of November 13, 2026)
       label: data date
     - column: A
+      row: 56
+      expected_value: '* Participation data are annual averages (6 months in FY 1974; 12 months all subsequent
+        years).'
+      label: participation footnote
+    - column: A
+      row: 57
+      expected_value: 1] In addition to food and NSA costs, total expenditures includes funds for program
+        evaluation, Farmers' Market Nutrition Program (FY 1989 onward), special projects and infrastructure.
+      label: total costs footnote
+    - column: A
+      row: 58
+      expected_value: NSA = Nutrition Services and Administrative costs.  Nutrition Services includes
+        nutrition education, preventative and coordination services (such as health care), and promotion of
+        breastfeeding and immunization.
+      label: NSA definition
+    - column: A
       row: 59
       expected_value: FY 2025 data are preliminary; all data are subject to revision.
       label: revision note
@@ -5651,7 +6823,9 @@ record_sets:
     source_period_label: Fiscal Year 2011
     notes: Federal fiscal year, October to September. Total costs also include program evaluation, the
       Farmers' Market Nutrition Program (from fiscal year 1989), special projects and infrastructure,
-      beyond food and NSA costs (footnote 1).
+      beyond food and NSA costs (footnote 1). NSA costs are nutrition services and administrative costs;
+      nutrition services include nutrition education, preventive and coordination services such as health
+      care, and promotion of breastfeeding and immunization (FNS's NSA note).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -5676,6 +6850,22 @@ record_sets:
       row: 2
       expected_value: (Data as of November 13, 2026)
       label: data date
+    - column: A
+      row: 56
+      expected_value: '* Participation data are annual averages (6 months in FY 1974; 12 months all subsequent
+        years).'
+      label: participation footnote
+    - column: A
+      row: 57
+      expected_value: 1] In addition to food and NSA costs, total expenditures includes funds for program
+        evaluation, Farmers' Market Nutrition Program (FY 1989 onward), special projects and infrastructure.
+      label: total costs footnote
+    - column: A
+      row: 58
+      expected_value: NSA = Nutrition Services and Administrative costs.  Nutrition Services includes
+        nutrition education, preventative and coordination services (such as health care), and promotion of
+        breastfeeding and immunization.
+      label: NSA definition
     - column: A
       row: 59
       expected_value: FY 2025 data are preliminary; all data are subject to revision.
@@ -5766,6 +6956,22 @@ record_sets:
       expected_value: (Data as of November 13, 2026)
       label: data date
     - column: A
+      row: 56
+      expected_value: '* Participation data are annual averages (6 months in FY 1974; 12 months all subsequent
+        years).'
+      label: participation footnote
+    - column: A
+      row: 57
+      expected_value: 1] In addition to food and NSA costs, total expenditures includes funds for program
+        evaluation, Farmers' Market Nutrition Program (FY 1989 onward), special projects and infrastructure.
+      label: total costs footnote
+    - column: A
+      row: 58
+      expected_value: NSA = Nutrition Services and Administrative costs.  Nutrition Services includes
+        nutrition education, preventative and coordination services (such as health care), and promotion of
+        breastfeeding and immunization.
+      label: NSA definition
+    - column: A
       row: 59
       expected_value: FY 2025 data are preliminary; all data are subject to revision.
       label: revision note
@@ -5814,7 +7020,9 @@ record_sets:
     source_period_label: Fiscal Year 2012
     notes: Federal fiscal year, October to September. Total costs also include program evaluation, the
       Farmers' Market Nutrition Program (from fiscal year 1989), special projects and infrastructure,
-      beyond food and NSA costs (footnote 1).
+      beyond food and NSA costs (footnote 1). NSA costs are nutrition services and administrative costs;
+      nutrition services include nutrition education, preventive and coordination services such as health
+      care, and promotion of breastfeeding and immunization (FNS's NSA note).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -5839,6 +7047,22 @@ record_sets:
       row: 2
       expected_value: (Data as of November 13, 2026)
       label: data date
+    - column: A
+      row: 56
+      expected_value: '* Participation data are annual averages (6 months in FY 1974; 12 months all subsequent
+        years).'
+      label: participation footnote
+    - column: A
+      row: 57
+      expected_value: 1] In addition to food and NSA costs, total expenditures includes funds for program
+        evaluation, Farmers' Market Nutrition Program (FY 1989 onward), special projects and infrastructure.
+      label: total costs footnote
+    - column: A
+      row: 58
+      expected_value: NSA = Nutrition Services and Administrative costs.  Nutrition Services includes
+        nutrition education, preventative and coordination services (such as health care), and promotion of
+        breastfeeding and immunization.
+      label: NSA definition
     - column: A
       row: 59
       expected_value: FY 2025 data are preliminary; all data are subject to revision.
@@ -5929,6 +7153,22 @@ record_sets:
       expected_value: (Data as of November 13, 2026)
       label: data date
     - column: A
+      row: 56
+      expected_value: '* Participation data are annual averages (6 months in FY 1974; 12 months all subsequent
+        years).'
+      label: participation footnote
+    - column: A
+      row: 57
+      expected_value: 1] In addition to food and NSA costs, total expenditures includes funds for program
+        evaluation, Farmers' Market Nutrition Program (FY 1989 onward), special projects and infrastructure.
+      label: total costs footnote
+    - column: A
+      row: 58
+      expected_value: NSA = Nutrition Services and Administrative costs.  Nutrition Services includes
+        nutrition education, preventative and coordination services (such as health care), and promotion of
+        breastfeeding and immunization.
+      label: NSA definition
+    - column: A
       row: 59
       expected_value: FY 2025 data are preliminary; all data are subject to revision.
       label: revision note
@@ -5977,7 +7217,9 @@ record_sets:
     source_period_label: Fiscal Year 2013
     notes: Federal fiscal year, October to September. Total costs also include program evaluation, the
       Farmers' Market Nutrition Program (from fiscal year 1989), special projects and infrastructure,
-      beyond food and NSA costs (footnote 1).
+      beyond food and NSA costs (footnote 1). NSA costs are nutrition services and administrative costs;
+      nutrition services include nutrition education, preventive and coordination services such as health
+      care, and promotion of breastfeeding and immunization (FNS's NSA note).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -6002,6 +7244,22 @@ record_sets:
       row: 2
       expected_value: (Data as of November 13, 2026)
       label: data date
+    - column: A
+      row: 56
+      expected_value: '* Participation data are annual averages (6 months in FY 1974; 12 months all subsequent
+        years).'
+      label: participation footnote
+    - column: A
+      row: 57
+      expected_value: 1] In addition to food and NSA costs, total expenditures includes funds for program
+        evaluation, Farmers' Market Nutrition Program (FY 1989 onward), special projects and infrastructure.
+      label: total costs footnote
+    - column: A
+      row: 58
+      expected_value: NSA = Nutrition Services and Administrative costs.  Nutrition Services includes
+        nutrition education, preventative and coordination services (such as health care), and promotion of
+        breastfeeding and immunization.
+      label: NSA definition
     - column: A
       row: 59
       expected_value: FY 2025 data are preliminary; all data are subject to revision.
@@ -6092,6 +7350,22 @@ record_sets:
       expected_value: (Data as of November 13, 2026)
       label: data date
     - column: A
+      row: 56
+      expected_value: '* Participation data are annual averages (6 months in FY 1974; 12 months all subsequent
+        years).'
+      label: participation footnote
+    - column: A
+      row: 57
+      expected_value: 1] In addition to food and NSA costs, total expenditures includes funds for program
+        evaluation, Farmers' Market Nutrition Program (FY 1989 onward), special projects and infrastructure.
+      label: total costs footnote
+    - column: A
+      row: 58
+      expected_value: NSA = Nutrition Services and Administrative costs.  Nutrition Services includes
+        nutrition education, preventative and coordination services (such as health care), and promotion of
+        breastfeeding and immunization.
+      label: NSA definition
+    - column: A
       row: 59
       expected_value: FY 2025 data are preliminary; all data are subject to revision.
       label: revision note
@@ -6140,7 +7414,9 @@ record_sets:
     source_period_label: Fiscal Year 2014
     notes: Federal fiscal year, October to September. Total costs also include program evaluation, the
       Farmers' Market Nutrition Program (from fiscal year 1989), special projects and infrastructure,
-      beyond food and NSA costs (footnote 1).
+      beyond food and NSA costs (footnote 1). NSA costs are nutrition services and administrative costs;
+      nutrition services include nutrition education, preventive and coordination services such as health
+      care, and promotion of breastfeeding and immunization (FNS's NSA note).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -6165,6 +7441,22 @@ record_sets:
       row: 2
       expected_value: (Data as of November 13, 2026)
       label: data date
+    - column: A
+      row: 56
+      expected_value: '* Participation data are annual averages (6 months in FY 1974; 12 months all subsequent
+        years).'
+      label: participation footnote
+    - column: A
+      row: 57
+      expected_value: 1] In addition to food and NSA costs, total expenditures includes funds for program
+        evaluation, Farmers' Market Nutrition Program (FY 1989 onward), special projects and infrastructure.
+      label: total costs footnote
+    - column: A
+      row: 58
+      expected_value: NSA = Nutrition Services and Administrative costs.  Nutrition Services includes
+        nutrition education, preventative and coordination services (such as health care), and promotion of
+        breastfeeding and immunization.
+      label: NSA definition
     - column: A
       row: 59
       expected_value: FY 2025 data are preliminary; all data are subject to revision.
@@ -6255,6 +7547,22 @@ record_sets:
       expected_value: (Data as of November 13, 2026)
       label: data date
     - column: A
+      row: 56
+      expected_value: '* Participation data are annual averages (6 months in FY 1974; 12 months all subsequent
+        years).'
+      label: participation footnote
+    - column: A
+      row: 57
+      expected_value: 1] In addition to food and NSA costs, total expenditures includes funds for program
+        evaluation, Farmers' Market Nutrition Program (FY 1989 onward), special projects and infrastructure.
+      label: total costs footnote
+    - column: A
+      row: 58
+      expected_value: NSA = Nutrition Services and Administrative costs.  Nutrition Services includes
+        nutrition education, preventative and coordination services (such as health care), and promotion of
+        breastfeeding and immunization.
+      label: NSA definition
+    - column: A
       row: 59
       expected_value: FY 2025 data are preliminary; all data are subject to revision.
       label: revision note
@@ -6303,7 +7611,9 @@ record_sets:
     source_period_label: Fiscal Year 2015
     notes: Federal fiscal year, October to September. Total costs also include program evaluation, the
       Farmers' Market Nutrition Program (from fiscal year 1989), special projects and infrastructure,
-      beyond food and NSA costs (footnote 1).
+      beyond food and NSA costs (footnote 1). NSA costs are nutrition services and administrative costs;
+      nutrition services include nutrition education, preventive and coordination services such as health
+      care, and promotion of breastfeeding and immunization (FNS's NSA note).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -6328,6 +7638,22 @@ record_sets:
       row: 2
       expected_value: (Data as of November 13, 2026)
       label: data date
+    - column: A
+      row: 56
+      expected_value: '* Participation data are annual averages (6 months in FY 1974; 12 months all subsequent
+        years).'
+      label: participation footnote
+    - column: A
+      row: 57
+      expected_value: 1] In addition to food and NSA costs, total expenditures includes funds for program
+        evaluation, Farmers' Market Nutrition Program (FY 1989 onward), special projects and infrastructure.
+      label: total costs footnote
+    - column: A
+      row: 58
+      expected_value: NSA = Nutrition Services and Administrative costs.  Nutrition Services includes
+        nutrition education, preventative and coordination services (such as health care), and promotion of
+        breastfeeding and immunization.
+      label: NSA definition
     - column: A
       row: 59
       expected_value: FY 2025 data are preliminary; all data are subject to revision.
@@ -6418,6 +7744,22 @@ record_sets:
       expected_value: (Data as of November 13, 2026)
       label: data date
     - column: A
+      row: 56
+      expected_value: '* Participation data are annual averages (6 months in FY 1974; 12 months all subsequent
+        years).'
+      label: participation footnote
+    - column: A
+      row: 57
+      expected_value: 1] In addition to food and NSA costs, total expenditures includes funds for program
+        evaluation, Farmers' Market Nutrition Program (FY 1989 onward), special projects and infrastructure.
+      label: total costs footnote
+    - column: A
+      row: 58
+      expected_value: NSA = Nutrition Services and Administrative costs.  Nutrition Services includes
+        nutrition education, preventative and coordination services (such as health care), and promotion of
+        breastfeeding and immunization.
+      label: NSA definition
+    - column: A
       row: 59
       expected_value: FY 2025 data are preliminary; all data are subject to revision.
       label: revision note
@@ -6466,7 +7808,9 @@ record_sets:
     source_period_label: Fiscal Year 2016
     notes: Federal fiscal year, October to September. Total costs also include program evaluation, the
       Farmers' Market Nutrition Program (from fiscal year 1989), special projects and infrastructure,
-      beyond food and NSA costs (footnote 1).
+      beyond food and NSA costs (footnote 1). NSA costs are nutrition services and administrative costs;
+      nutrition services include nutrition education, preventive and coordination services such as health
+      care, and promotion of breastfeeding and immunization (FNS's NSA note).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -6491,6 +7835,22 @@ record_sets:
       row: 2
       expected_value: (Data as of November 13, 2026)
       label: data date
+    - column: A
+      row: 56
+      expected_value: '* Participation data are annual averages (6 months in FY 1974; 12 months all subsequent
+        years).'
+      label: participation footnote
+    - column: A
+      row: 57
+      expected_value: 1] In addition to food and NSA costs, total expenditures includes funds for program
+        evaluation, Farmers' Market Nutrition Program (FY 1989 onward), special projects and infrastructure.
+      label: total costs footnote
+    - column: A
+      row: 58
+      expected_value: NSA = Nutrition Services and Administrative costs.  Nutrition Services includes
+        nutrition education, preventative and coordination services (such as health care), and promotion of
+        breastfeeding and immunization.
+      label: NSA definition
     - column: A
       row: 59
       expected_value: FY 2025 data are preliminary; all data are subject to revision.
@@ -6581,6 +7941,22 @@ record_sets:
       expected_value: (Data as of November 13, 2026)
       label: data date
     - column: A
+      row: 56
+      expected_value: '* Participation data are annual averages (6 months in FY 1974; 12 months all subsequent
+        years).'
+      label: participation footnote
+    - column: A
+      row: 57
+      expected_value: 1] In addition to food and NSA costs, total expenditures includes funds for program
+        evaluation, Farmers' Market Nutrition Program (FY 1989 onward), special projects and infrastructure.
+      label: total costs footnote
+    - column: A
+      row: 58
+      expected_value: NSA = Nutrition Services and Administrative costs.  Nutrition Services includes
+        nutrition education, preventative and coordination services (such as health care), and promotion of
+        breastfeeding and immunization.
+      label: NSA definition
+    - column: A
       row: 59
       expected_value: FY 2025 data are preliminary; all data are subject to revision.
       label: revision note
@@ -6629,7 +8005,9 @@ record_sets:
     source_period_label: Fiscal Year 2017
     notes: Federal fiscal year, October to September. Total costs also include program evaluation, the
       Farmers' Market Nutrition Program (from fiscal year 1989), special projects and infrastructure,
-      beyond food and NSA costs (footnote 1).
+      beyond food and NSA costs (footnote 1). NSA costs are nutrition services and administrative costs;
+      nutrition services include nutrition education, preventive and coordination services such as health
+      care, and promotion of breastfeeding and immunization (FNS's NSA note).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -6654,6 +8032,22 @@ record_sets:
       row: 2
       expected_value: (Data as of November 13, 2026)
       label: data date
+    - column: A
+      row: 56
+      expected_value: '* Participation data are annual averages (6 months in FY 1974; 12 months all subsequent
+        years).'
+      label: participation footnote
+    - column: A
+      row: 57
+      expected_value: 1] In addition to food and NSA costs, total expenditures includes funds for program
+        evaluation, Farmers' Market Nutrition Program (FY 1989 onward), special projects and infrastructure.
+      label: total costs footnote
+    - column: A
+      row: 58
+      expected_value: NSA = Nutrition Services and Administrative costs.  Nutrition Services includes
+        nutrition education, preventative and coordination services (such as health care), and promotion of
+        breastfeeding and immunization.
+      label: NSA definition
     - column: A
       row: 59
       expected_value: FY 2025 data are preliminary; all data are subject to revision.
@@ -6744,6 +8138,22 @@ record_sets:
       expected_value: (Data as of November 13, 2026)
       label: data date
     - column: A
+      row: 56
+      expected_value: '* Participation data are annual averages (6 months in FY 1974; 12 months all subsequent
+        years).'
+      label: participation footnote
+    - column: A
+      row: 57
+      expected_value: 1] In addition to food and NSA costs, total expenditures includes funds for program
+        evaluation, Farmers' Market Nutrition Program (FY 1989 onward), special projects and infrastructure.
+      label: total costs footnote
+    - column: A
+      row: 58
+      expected_value: NSA = Nutrition Services and Administrative costs.  Nutrition Services includes
+        nutrition education, preventative and coordination services (such as health care), and promotion of
+        breastfeeding and immunization.
+      label: NSA definition
+    - column: A
       row: 59
       expected_value: FY 2025 data are preliminary; all data are subject to revision.
       label: revision note
@@ -6792,7 +8202,9 @@ record_sets:
     source_period_label: Fiscal Year 2018
     notes: Federal fiscal year, October to September. Total costs also include program evaluation, the
       Farmers' Market Nutrition Program (from fiscal year 1989), special projects and infrastructure,
-      beyond food and NSA costs (footnote 1).
+      beyond food and NSA costs (footnote 1). NSA costs are nutrition services and administrative costs;
+      nutrition services include nutrition education, preventive and coordination services such as health
+      care, and promotion of breastfeeding and immunization (FNS's NSA note).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -6817,6 +8229,22 @@ record_sets:
       row: 2
       expected_value: (Data as of November 13, 2026)
       label: data date
+    - column: A
+      row: 56
+      expected_value: '* Participation data are annual averages (6 months in FY 1974; 12 months all subsequent
+        years).'
+      label: participation footnote
+    - column: A
+      row: 57
+      expected_value: 1] In addition to food and NSA costs, total expenditures includes funds for program
+        evaluation, Farmers' Market Nutrition Program (FY 1989 onward), special projects and infrastructure.
+      label: total costs footnote
+    - column: A
+      row: 58
+      expected_value: NSA = Nutrition Services and Administrative costs.  Nutrition Services includes
+        nutrition education, preventative and coordination services (such as health care), and promotion of
+        breastfeeding and immunization.
+      label: NSA definition
     - column: A
       row: 59
       expected_value: FY 2025 data are preliminary; all data are subject to revision.
@@ -6907,6 +8335,22 @@ record_sets:
       expected_value: (Data as of November 13, 2026)
       label: data date
     - column: A
+      row: 56
+      expected_value: '* Participation data are annual averages (6 months in FY 1974; 12 months all subsequent
+        years).'
+      label: participation footnote
+    - column: A
+      row: 57
+      expected_value: 1] In addition to food and NSA costs, total expenditures includes funds for program
+        evaluation, Farmers' Market Nutrition Program (FY 1989 onward), special projects and infrastructure.
+      label: total costs footnote
+    - column: A
+      row: 58
+      expected_value: NSA = Nutrition Services and Administrative costs.  Nutrition Services includes
+        nutrition education, preventative and coordination services (such as health care), and promotion of
+        breastfeeding and immunization.
+      label: NSA definition
+    - column: A
       row: 59
       expected_value: FY 2025 data are preliminary; all data are subject to revision.
       label: revision note
@@ -6955,7 +8399,9 @@ record_sets:
     source_period_label: Fiscal Year 2019
     notes: Federal fiscal year, October to September. Total costs also include program evaluation, the
       Farmers' Market Nutrition Program (from fiscal year 1989), special projects and infrastructure,
-      beyond food and NSA costs (footnote 1).
+      beyond food and NSA costs (footnote 1). NSA costs are nutrition services and administrative costs;
+      nutrition services include nutrition education, preventive and coordination services such as health
+      care, and promotion of breastfeeding and immunization (FNS's NSA note).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -6980,6 +8426,22 @@ record_sets:
       row: 2
       expected_value: (Data as of November 13, 2026)
       label: data date
+    - column: A
+      row: 56
+      expected_value: '* Participation data are annual averages (6 months in FY 1974; 12 months all subsequent
+        years).'
+      label: participation footnote
+    - column: A
+      row: 57
+      expected_value: 1] In addition to food and NSA costs, total expenditures includes funds for program
+        evaluation, Farmers' Market Nutrition Program (FY 1989 onward), special projects and infrastructure.
+      label: total costs footnote
+    - column: A
+      row: 58
+      expected_value: NSA = Nutrition Services and Administrative costs.  Nutrition Services includes
+        nutrition education, preventative and coordination services (such as health care), and promotion of
+        breastfeeding and immunization.
+      label: NSA definition
     - column: A
       row: 59
       expected_value: FY 2025 data are preliminary; all data are subject to revision.
@@ -7070,6 +8532,22 @@ record_sets:
       expected_value: (Data as of November 13, 2026)
       label: data date
     - column: A
+      row: 56
+      expected_value: '* Participation data are annual averages (6 months in FY 1974; 12 months all subsequent
+        years).'
+      label: participation footnote
+    - column: A
+      row: 57
+      expected_value: 1] In addition to food and NSA costs, total expenditures includes funds for program
+        evaluation, Farmers' Market Nutrition Program (FY 1989 onward), special projects and infrastructure.
+      label: total costs footnote
+    - column: A
+      row: 58
+      expected_value: NSA = Nutrition Services and Administrative costs.  Nutrition Services includes
+        nutrition education, preventative and coordination services (such as health care), and promotion of
+        breastfeeding and immunization.
+      label: NSA definition
+    - column: A
       row: 59
       expected_value: FY 2025 data are preliminary; all data are subject to revision.
       label: revision note
@@ -7118,7 +8596,9 @@ record_sets:
     source_period_label: Fiscal Year 2020
     notes: Federal fiscal year, October to September. Total costs also include program evaluation, the
       Farmers' Market Nutrition Program (from fiscal year 1989), special projects and infrastructure,
-      beyond food and NSA costs (footnote 1).
+      beyond food and NSA costs (footnote 1). NSA costs are nutrition services and administrative costs;
+      nutrition services include nutrition education, preventive and coordination services such as health
+      care, and promotion of breastfeeding and immunization (FNS's NSA note).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -7143,6 +8623,22 @@ record_sets:
       row: 2
       expected_value: (Data as of November 13, 2026)
       label: data date
+    - column: A
+      row: 56
+      expected_value: '* Participation data are annual averages (6 months in FY 1974; 12 months all subsequent
+        years).'
+      label: participation footnote
+    - column: A
+      row: 57
+      expected_value: 1] In addition to food and NSA costs, total expenditures includes funds for program
+        evaluation, Farmers' Market Nutrition Program (FY 1989 onward), special projects and infrastructure.
+      label: total costs footnote
+    - column: A
+      row: 58
+      expected_value: NSA = Nutrition Services and Administrative costs.  Nutrition Services includes
+        nutrition education, preventative and coordination services (such as health care), and promotion of
+        breastfeeding and immunization.
+      label: NSA definition
     - column: A
       row: 59
       expected_value: FY 2025 data are preliminary; all data are subject to revision.
@@ -7233,6 +8729,22 @@ record_sets:
       expected_value: (Data as of November 13, 2026)
       label: data date
     - column: A
+      row: 56
+      expected_value: '* Participation data are annual averages (6 months in FY 1974; 12 months all subsequent
+        years).'
+      label: participation footnote
+    - column: A
+      row: 57
+      expected_value: 1] In addition to food and NSA costs, total expenditures includes funds for program
+        evaluation, Farmers' Market Nutrition Program (FY 1989 onward), special projects and infrastructure.
+      label: total costs footnote
+    - column: A
+      row: 58
+      expected_value: NSA = Nutrition Services and Administrative costs.  Nutrition Services includes
+        nutrition education, preventative and coordination services (such as health care), and promotion of
+        breastfeeding and immunization.
+      label: NSA definition
+    - column: A
       row: 59
       expected_value: FY 2025 data are preliminary; all data are subject to revision.
       label: revision note
@@ -7281,7 +8793,9 @@ record_sets:
     source_period_label: Fiscal Year 2021
     notes: Federal fiscal year, October to September. Total costs also include program evaluation, the
       Farmers' Market Nutrition Program (from fiscal year 1989), special projects and infrastructure,
-      beyond food and NSA costs (footnote 1).
+      beyond food and NSA costs (footnote 1). NSA costs are nutrition services and administrative costs;
+      nutrition services include nutrition education, preventive and coordination services such as health
+      care, and promotion of breastfeeding and immunization (FNS's NSA note).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -7306,6 +8820,22 @@ record_sets:
       row: 2
       expected_value: (Data as of November 13, 2026)
       label: data date
+    - column: A
+      row: 56
+      expected_value: '* Participation data are annual averages (6 months in FY 1974; 12 months all subsequent
+        years).'
+      label: participation footnote
+    - column: A
+      row: 57
+      expected_value: 1] In addition to food and NSA costs, total expenditures includes funds for program
+        evaluation, Farmers' Market Nutrition Program (FY 1989 onward), special projects and infrastructure.
+      label: total costs footnote
+    - column: A
+      row: 58
+      expected_value: NSA = Nutrition Services and Administrative costs.  Nutrition Services includes
+        nutrition education, preventative and coordination services (such as health care), and promotion of
+        breastfeeding and immunization.
+      label: NSA definition
     - column: A
       row: 59
       expected_value: FY 2025 data are preliminary; all data are subject to revision.
@@ -7396,6 +8926,22 @@ record_sets:
       expected_value: (Data as of November 13, 2026)
       label: data date
     - column: A
+      row: 56
+      expected_value: '* Participation data are annual averages (6 months in FY 1974; 12 months all subsequent
+        years).'
+      label: participation footnote
+    - column: A
+      row: 57
+      expected_value: 1] In addition to food and NSA costs, total expenditures includes funds for program
+        evaluation, Farmers' Market Nutrition Program (FY 1989 onward), special projects and infrastructure.
+      label: total costs footnote
+    - column: A
+      row: 58
+      expected_value: NSA = Nutrition Services and Administrative costs.  Nutrition Services includes
+        nutrition education, preventative and coordination services (such as health care), and promotion of
+        breastfeeding and immunization.
+      label: NSA definition
+    - column: A
       row: 59
       expected_value: FY 2025 data are preliminary; all data are subject to revision.
       label: revision note
@@ -7444,7 +8990,9 @@ record_sets:
     source_period_label: Fiscal Year 2022
     notes: Federal fiscal year, October to September. Total costs also include program evaluation, the
       Farmers' Market Nutrition Program (from fiscal year 1989), special projects and infrastructure,
-      beyond food and NSA costs (footnote 1).
+      beyond food and NSA costs (footnote 1). NSA costs are nutrition services and administrative costs;
+      nutrition services include nutrition education, preventive and coordination services such as health
+      care, and promotion of breastfeeding and immunization (FNS's NSA note).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -7469,6 +9017,22 @@ record_sets:
       row: 2
       expected_value: (Data as of November 13, 2026)
       label: data date
+    - column: A
+      row: 56
+      expected_value: '* Participation data are annual averages (6 months in FY 1974; 12 months all subsequent
+        years).'
+      label: participation footnote
+    - column: A
+      row: 57
+      expected_value: 1] In addition to food and NSA costs, total expenditures includes funds for program
+        evaluation, Farmers' Market Nutrition Program (FY 1989 onward), special projects and infrastructure.
+      label: total costs footnote
+    - column: A
+      row: 58
+      expected_value: NSA = Nutrition Services and Administrative costs.  Nutrition Services includes
+        nutrition education, preventative and coordination services (such as health care), and promotion of
+        breastfeeding and immunization.
+      label: NSA definition
     - column: A
       row: 59
       expected_value: FY 2025 data are preliminary; all data are subject to revision.
@@ -7559,6 +9123,22 @@ record_sets:
       expected_value: (Data as of November 13, 2026)
       label: data date
     - column: A
+      row: 56
+      expected_value: '* Participation data are annual averages (6 months in FY 1974; 12 months all subsequent
+        years).'
+      label: participation footnote
+    - column: A
+      row: 57
+      expected_value: 1] In addition to food and NSA costs, total expenditures includes funds for program
+        evaluation, Farmers' Market Nutrition Program (FY 1989 onward), special projects and infrastructure.
+      label: total costs footnote
+    - column: A
+      row: 58
+      expected_value: NSA = Nutrition Services and Administrative costs.  Nutrition Services includes
+        nutrition education, preventative and coordination services (such as health care), and promotion of
+        breastfeeding and immunization.
+      label: NSA definition
+    - column: A
       row: 59
       expected_value: FY 2025 data are preliminary; all data are subject to revision.
       label: revision note
@@ -7607,7 +9187,9 @@ record_sets:
     source_period_label: Fiscal Year 2023
     notes: Federal fiscal year, October to September. Total costs also include program evaluation, the
       Farmers' Market Nutrition Program (from fiscal year 1989), special projects and infrastructure,
-      beyond food and NSA costs (footnote 1).
+      beyond food and NSA costs (footnote 1). NSA costs are nutrition services and administrative costs;
+      nutrition services include nutrition education, preventive and coordination services such as health
+      care, and promotion of breastfeeding and immunization (FNS's NSA note).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -7632,6 +9214,22 @@ record_sets:
       row: 2
       expected_value: (Data as of November 13, 2026)
       label: data date
+    - column: A
+      row: 56
+      expected_value: '* Participation data are annual averages (6 months in FY 1974; 12 months all subsequent
+        years).'
+      label: participation footnote
+    - column: A
+      row: 57
+      expected_value: 1] In addition to food and NSA costs, total expenditures includes funds for program
+        evaluation, Farmers' Market Nutrition Program (FY 1989 onward), special projects and infrastructure.
+      label: total costs footnote
+    - column: A
+      row: 58
+      expected_value: NSA = Nutrition Services and Administrative costs.  Nutrition Services includes
+        nutrition education, preventative and coordination services (such as health care), and promotion of
+        breastfeeding and immunization.
+      label: NSA definition
     - column: A
       row: 59
       expected_value: FY 2025 data are preliminary; all data are subject to revision.
@@ -7722,6 +9320,22 @@ record_sets:
       expected_value: (Data as of November 13, 2026)
       label: data date
     - column: A
+      row: 56
+      expected_value: '* Participation data are annual averages (6 months in FY 1974; 12 months all subsequent
+        years).'
+      label: participation footnote
+    - column: A
+      row: 57
+      expected_value: 1] In addition to food and NSA costs, total expenditures includes funds for program
+        evaluation, Farmers' Market Nutrition Program (FY 1989 onward), special projects and infrastructure.
+      label: total costs footnote
+    - column: A
+      row: 58
+      expected_value: NSA = Nutrition Services and Administrative costs.  Nutrition Services includes
+        nutrition education, preventative and coordination services (such as health care), and promotion of
+        breastfeeding and immunization.
+      label: NSA definition
+    - column: A
       row: 59
       expected_value: FY 2025 data are preliminary; all data are subject to revision.
       label: revision note
@@ -7770,7 +9384,9 @@ record_sets:
     source_period_label: Fiscal Year 2024
     notes: Federal fiscal year, October to September. Total costs also include program evaluation, the
       Farmers' Market Nutrition Program (from fiscal year 1989), special projects and infrastructure,
-      beyond food and NSA costs (footnote 1).
+      beyond food and NSA costs (footnote 1). NSA costs are nutrition services and administrative costs;
+      nutrition services include nutrition education, preventive and coordination services such as health
+      care, and promotion of breastfeeding and immunization (FNS's NSA note).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -7795,6 +9411,22 @@ record_sets:
       row: 2
       expected_value: (Data as of November 13, 2026)
       label: data date
+    - column: A
+      row: 56
+      expected_value: '* Participation data are annual averages (6 months in FY 1974; 12 months all subsequent
+        years).'
+      label: participation footnote
+    - column: A
+      row: 57
+      expected_value: 1] In addition to food and NSA costs, total expenditures includes funds for program
+        evaluation, Farmers' Market Nutrition Program (FY 1989 onward), special projects and infrastructure.
+      label: total costs footnote
+    - column: A
+      row: 58
+      expected_value: NSA = Nutrition Services and Administrative costs.  Nutrition Services includes
+        nutrition education, preventative and coordination services (such as health care), and promotion of
+        breastfeeding and immunization.
+      label: NSA definition
     - column: A
       row: 59
       expected_value: FY 2025 data are preliminary; all data are subject to revision.
@@ -7885,6 +9517,22 @@ record_sets:
       expected_value: (Data as of November 13, 2026)
       label: data date
     - column: A
+      row: 56
+      expected_value: '* Participation data are annual averages (6 months in FY 1974; 12 months all subsequent
+        years).'
+      label: participation footnote
+    - column: A
+      row: 57
+      expected_value: 1] In addition to food and NSA costs, total expenditures includes funds for program
+        evaluation, Farmers' Market Nutrition Program (FY 1989 onward), special projects and infrastructure.
+      label: total costs footnote
+    - column: A
+      row: 58
+      expected_value: NSA = Nutrition Services and Administrative costs.  Nutrition Services includes
+        nutrition education, preventative and coordination services (such as health care), and promotion of
+        breastfeeding and immunization.
+      label: NSA definition
+    - column: A
       row: 59
       expected_value: FY 2025 data are preliminary; all data are subject to revision.
       label: revision note
@@ -7934,7 +9582,9 @@ record_sets:
     notes: Federal fiscal year, October to September. FNS marks fiscal year 2025 data preliminary in the
       sheet's closing note. Total costs also include program evaluation, the Farmers' Market Nutrition
       Program (from fiscal year 1989), special projects and infrastructure, beyond food and NSA costs
-      (footnote 1).
+      (footnote 1). NSA costs are nutrition services and administrative costs; nutrition services include
+      nutrition education, preventive and coordination services such as health care, and promotion of
+      breastfeeding and immunization (FNS's NSA note).
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -7959,6 +9609,22 @@ record_sets:
       row: 2
       expected_value: (Data as of November 13, 2026)
       label: data date
+    - column: A
+      row: 56
+      expected_value: '* Participation data are annual averages (6 months in FY 1974; 12 months all subsequent
+        years).'
+      label: participation footnote
+    - column: A
+      row: 57
+      expected_value: 1] In addition to food and NSA costs, total expenditures includes funds for program
+        evaluation, Farmers' Market Nutrition Program (FY 1989 onward), special projects and infrastructure.
+      label: total costs footnote
+    - column: A
+      row: 58
+      expected_value: NSA = Nutrition Services and Administrative costs.  Nutrition Services includes
+        nutrition education, preventative and coordination services (such as health care), and promotion of
+        breastfeeding and immunization.
+      label: NSA definition
     - column: A
       row: 59
       expected_value: FY 2025 data are preliminary; all data are subject to revision.

@@ -3310,8 +3310,9 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     # PolicyEngine/uk-autumn-budget-dashboard-2026#316 its unknown recipient region.
     # chronicle#408 adds 275 (see geography_count). chronicle#449 adds the 15
     # at-large congressional districts.
-    # chronicle#468 adds statistical_scope:nz-msd-ta-other-unknown.
-    assert len(coverage["counts"]["by_geography"]) == 103338
+    # chronicle#468 adds statistical_scope:nz-msd-ta-other-unknown, and SSA
+    # Table 5.J1 adds statistical_scope:ssa:all_areas.
+    assert len(coverage["counts"]["by_geography"]) == 103339
     for region in (
         "auckland",
         "bay-of-plenty",

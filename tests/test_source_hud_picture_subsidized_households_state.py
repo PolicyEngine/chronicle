@@ -3,7 +3,7 @@
 ``hud-picture-subsidized-households-2024-state`` reads the one sheet of HUD's
 state-level Picture workbook (``STATE_2024_2020census.xlsx``): one row per
 program at summary level 3 for each state, D.C., the four outlying areas in
-the file and households HUD could not place in a state ("XX Missing"), with
+the file and state code XX ("XX Missing", undefined in the dictionary), with
 variables named in row 1 and HUD's missing-value codes (-1 missing, -4
 suppressed, -5 non-reporting) in cells without data. These tests read the
 stored workbooks directly with openpyxl, not through Chronicle's parsers, and
@@ -44,7 +44,7 @@ STATE_TEMPLATE = REPO / "packages/ssa/ssi_table_7b7_2024/source_package.yaml"
 YEAR = 2024
 PROGRAM_DIMENSION = "us_housing_assistance.hud_program"
 MISSING_VALUE_CODES = {-1, -4, -5}
-NOT_REPORTED = "hud:state_not_reported"
+STATE_MISSING = "hud:state_missing"
 # Program code -> value id, from the "program" variable of the data dictionary.
 PROGRAMS = {
     1: "all_hud_programs",
@@ -122,7 +122,7 @@ def package_build():
 
 
 def _hud_code(geography_id: str) -> str:
-    if geography_id == NOT_REPORTED:
+    if geography_id == STATE_MISSING:
         return "XX"
     assert geography_id.startswith("0400000US"), geography_id
     return geography_id.removeprefix("0400000US")
@@ -168,7 +168,7 @@ def test_every_row_is_a_state_row_of_the_december_2024_extract():
     assert codes == {code for code, program in rows if program == "all_hud_programs"}
 
 
-def test_jurisdictions_are_the_states_dc_outlying_areas_and_hud_unplaced_scope():
+def test_jurisdictions_are_the_states_dc_outlying_areas_and_hud_xx_scope():
     template = yaml.safe_load(STATE_TEMPLATE.read_text("utf-8"))
     states = {
         row["geography_id"]: row["geography_name"]
@@ -184,7 +184,7 @@ def test_jurisdictions_are_the_states_dc_outlying_areas_and_hud_unplaced_scope()
     assert {(level, id_) for level, id_, _ in geographies} == (
         {("state", geography_id) for geography_id in states}
         | {("state", f"0400000US{code}") for code in ("66", "69", "72", "78")}
-        | {("statistical_scope", NOT_REPORTED)}
+        | {("statistical_scope", STATE_MISSING)}
     )
     for level, geography_id, name in geographies:
         if geography_id in states:
@@ -245,7 +245,7 @@ def test_facts_carry_december_2024_and_the_program_constraint():
         assert fact.period.value == "2024-12"
         assert fact.period_coverage.start_date == "2024-12-01"
         assert fact.period_coverage.end_date == "2024-12-31"
-        assert "XX Missing" in fact.period_coverage.notes
+        assert '"XX Missing"' in fact.period_coverage.notes
         assert fact.filters == {PROGRAM_DIMENSION: program}
         assert [
             (constraint.variable, constraint.operator, constraint.value)

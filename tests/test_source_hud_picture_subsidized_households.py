@@ -322,6 +322,20 @@ def test_generator_rejects_a_missing_program_row(tmp_path):
         build_hud_picture_subsidized_households_package(tmp_path)
 
 
+def test_generator_names_a_program_the_2024_file_should_not_hold(tmp_path):
+    path = _copy_resources(tmp_path)
+    workbook = openpyxl.load_workbook(path)
+    sheet = workbook[SHEET]
+    source = workbook_rows()["public_housing"]["row"]
+    target = sheet.max_row + 1
+    for column in range(1, sheet.max_column + 1):
+        sheet.cell(row=target, column=column, value=sheet.cell(source, column).value)
+    sheet[f"{header_columns()['program']}{target}"] = 6
+    workbook.save(path)
+    with pytest.raises(ValueError, match="Unexpected Picture program code 6"):
+        build_hud_picture_subsidized_households_package(tmp_path)
+
+
 def test_generator_rejects_a_repeated_column_heading(tmp_path):
     path = _copy_resources(tmp_path)
     workbook = openpyxl.load_workbook(path)
