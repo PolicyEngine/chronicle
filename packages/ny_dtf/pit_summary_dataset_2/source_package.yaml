@@ -16,14 +16,17 @@
 # county) are not read, nor are the nonresident, part-year resident and All Filers
 # rows: none of them is a county or state.
 #
-# Layout: one record set per NY AGI range, whose filters and constraints carry DTF's
-# range label and the residency status verbatim, as the parsed row's own columns
+# Layout: one record set per NY AGI range value (DTF's 15 ranges, then its total
+# 'All Income Ranges'), whose filters and constraints carry DTF's range label and the
+# residency status verbatim, as the parsed row's own columns
 # evidence them; its rows are the geographies (table_record_kind: total), selected
 # by Tax Year, NYS Residency Status, Place of Residence and range. The range labels
 # keep DTF's padding (for example '$  500,000 - 999,999'). Chronicle states no
 # numeric bounds for them; DTF bases the ranges on federal-source NYAGI. The filter
 # and constraint variables are DTF's data.ny.gov field names without a ny_dtf.
-# prefix, because the consumer contract refuses source-namespaced constraints.
+# prefix, because the consumer contract refuses source-namespaced constraints. The
+# last record set, ...full_year_resident.all_income_ranges, is DTF's total over the
+# 15 ranges, not a band; only its label says so.
 #
 # Suppression: DTF blanks every amount of a row whose return count tax secrecy
 # keeps it from disclosing and marks the row 'd/' in Notes (data dictionary). A

@@ -15,13 +15,19 @@ notes: >-
   Full-Year Resident rows of New York State and its 62 counties. The data
   dictionary (DTF_PersonalIncomeTaxFilersSummaryDataset2_DataDictionary.pdf) and the
   overview (DTF_PersonalIncomeTaxFilers_Overview.pdf) are attached to the dataset
-  page. The export is not byte-stable: four downloads on 2026-12-09 returned the
-  same rows in one of two orders (sha256 1c001d42...87b7 and bdf50d2c...73bc; the
-  sorted lines are identical), so a refetch from source_url may not match the
-  declared SHA-256 even when the data have not changed. The server marks this
-  export endpoint deprecated, with a Sunset response header of 22 December 2026.
-  storage.r2 is the content-addressed locator chronicle publish-raw uploads to; no
-  upload or archival completion is asserted.
+  page; both are kept here as entries that emit no facts. The export is not
+  byte-stable: downloads on 2026-12-09 returned the same rows in one of two orders,
+  sha256 bdf50d2c1325b953fb7c188488d51c68cbc9224563781e7fc4572135c61373bc (the
+  committed file) and
+  1c001d4237d3294a9a6f05fa3c8dcc730352fa374f25ea60db08017fc58487b7, so a refetch
+  from source_url may not match the declared SHA-256 even when the data have not
+  changed. Both orders give the same order-free id: their lines sorted bytewise
+  (LC_ALL=C sort) hash to sha256
+  b68f3b414ec842eed11c39ce31e08e8ccd97a47aad98dfc28e6aba20a3379c6e. The server marks
+  this export endpoint deprecated, with a Sunset response header of 22 December 2026.
+  The CSV's bytes were uploaded to storage.r2 on 2026-12-09 with chronicle
+  publish-raw and checked there with chronicle verify-raw. The two PDFs' storage.r2
+  entries name the keys publish-raw uploads them to; their upload is not asserted.
 files:
   2024:
     filename: pit_summary_dataset_2_f3t7-zvbx.csv
@@ -30,9 +36,43 @@ files:
     sha256: bdf50d2c1325b953fb7c188488d51c68cbc9224563781e7fc4572135c61373bc
     size_bytes: 7087075
     fetched_at: '2026-12-09T17:20:18+00:00'
+    notes: Last-Modified Thu, 17 Sep 2026 17:55:37 GMT.
     storage:
       r2:
         provider: r2
         bucket: ledger-raw
         key: raw/ny_dtf/ny-dtf-pit-summary-dataset-2/2024/bdf50d2c1325b953fb7c188488d51c68cbc9224563781e7fc4572135c61373bc/pit_summary_dataset_2_f3t7-zvbx.csv
         uri: r2://ledger-raw/raw/ny_dtf/ny-dtf-pit-summary-dataset-2/2024/bdf50d2c1325b953fb7c188488d51c68cbc9224563781e7fc4572135c61373bc/pit_summary_dataset_2_f3t7-zvbx.csv
+  data_dictionary:
+    filename: DTF_PersonalIncomeTaxFilersSummaryDataset2_DataDictionary.pdf
+    source_url: https://data.ny.gov/api/views/f3t7-zvbx/files/1a9f521e-07d6-4797-85f0-9cfe5ab3b7ea?download=true&filename=DTF_PersonalIncomeTaxFilersSummaryDataset2_DataDictionary.pdf
+    sha256: 1c9bd5024278ef74ad927c01594c0c24041b725f94e500c9d9412921d60228c6
+    size_bytes: 183165
+    fetched_at: '2026-12-09T21:57:42+00:00'
+    notes: '"Personal Income Tax Filers, Summary Dataset 2 – Major Items and Income & Deduction
+      Components by Place of Residence and Broad Income Range: Beginning Tax Year 2015,
+      Data Dictionary (8/18)" (Last-Modified Thu, 23 Apr 2026 17:58:38 GMT), attached to
+      the dataset page. It defines the fields the package reads and the d/ suppression
+      note, which the measures'' concept_evidence_notes quote. Not a fact artifact.'
+    storage:
+      r2:
+        provider: r2
+        bucket: ledger-raw
+        key: raw/ny_dtf/ny-dtf-pit-summary-dataset-2/data_dictionary/1c9bd5024278ef74ad927c01594c0c24041b725f94e500c9d9412921d60228c6/DTF_PersonalIncomeTaxFilersSummaryDataset2_DataDictionary.pdf
+        uri: r2://ledger-raw/raw/ny_dtf/ny-dtf-pit-summary-dataset-2/data_dictionary/1c9bd5024278ef74ad927c01594c0c24041b725f94e500c9d9412921d60228c6/DTF_PersonalIncomeTaxFilersSummaryDataset2_DataDictionary.pdf
+  overview:
+    filename: DTF_PersonalIncomeTaxFilers_Overview.pdf
+    source_url: https://data.ny.gov/api/views/f3t7-zvbx/files/fa69e5ee-c3a7-451f-abf1-88e55721e5ef?download=true&filename=DTF_PersonalIncomeTaxFilers_Overview.pdf
+    sha256: b80085798314783c9f904485abcabfef6f2371a6e0c6128fb959dd5732acc210
+    size_bytes: 296415
+    fetched_at: '2026-12-09T21:57:42+00:00'
+    notes: 'DTF''s overview of the four Personal Income Tax Filers summary datasets
+      (Last-Modified Thu, 23 Apr 2026 17:58:09 GMT), attached to the dataset page. It
+      describes the processing year, residency status and place of residence. Not a
+      fact artifact.'
+    storage:
+      r2:
+        provider: r2
+        bucket: ledger-raw
+        key: raw/ny_dtf/ny-dtf-pit-summary-dataset-2/overview/b80085798314783c9f904485abcabfef6f2371a6e0c6128fb959dd5732acc210/DTF_PersonalIncomeTaxFilers_Overview.pdf
+        uri: r2://ledger-raw/raw/ny_dtf/ny-dtf-pit-summary-dataset-2/overview/b80085798314783c9f904485abcabfef6f2371a6e0c6128fb959dd5732acc210/DTF_PersonalIncomeTaxFilers_Overview.pdf

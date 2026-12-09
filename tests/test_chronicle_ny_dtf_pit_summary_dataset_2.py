@@ -37,6 +37,30 @@ CSV_PATH = RAW_DIR / "pit_summary_dataset_2_f3t7-zvbx.csv"
 CSV_SHA256 = "bdf50d2c1325b953fb7c188488d51c68cbc9224563781e7fc4572135c61373bc"
 CSV_SIZE = 7_087_075
 CSV_URL = "https://data.ny.gov/api/views/f3t7-zvbx/rows.csv?accessType=DOWNLOAD"
+# The export's other row order, and the id both orders share once their lines are
+# sorted bytewise (LC_ALL=C sort).
+CSV_OTHER_ORDER_SHA256 = (
+    "1c001d4237d3294a9a6f05fa3c8dcc730352fa374f25ea60db08017fc58487b7"
+)
+CSV_SORTED_LINES_SHA256 = (
+    "b68f3b414ec842eed11c39ce31e08e8ccd97a47aad98dfc28e6aba20a3379c6e"
+)
+# DTF's attachments to the dataset page, kept as manifest entries with no facts:
+# key -> (filename, data.ny.gov asset id, sha256, size in bytes)
+PDFS = {
+    "data_dictionary": (
+        "DTF_PersonalIncomeTaxFilersSummaryDataset2_DataDictionary.pdf",
+        "1a9f521e-07d6-4797-85f0-9cfe5ab3b7ea",
+        "1c9bd5024278ef74ad927c01594c0c24041b725f94e500c9d9412921d60228c6",
+        183_165,
+    ),
+    "overview": (
+        "DTF_PersonalIncomeTaxFilers_Overview.pdf",
+        "fa69e5ee-c3a7-451f-abf1-88e55721e5ef",
+        "b80085798314783c9f904485abcabfef6f2371a6e0c6128fb959dd5732acc210",
+        296_415,
+    ),
+}
 YEAR = 2024
 
 RESIDENCY = "Full-Year Resident"
@@ -51,6 +75,22 @@ MEASURES = {
     ),
     "taxable_income": ("Q", "Taxable Income"),
 }
+# measure_id -> (unit, aggregation, source_column_id); each measure's concept is
+# ny_dtf.<source_column_id> and its source concept ny_dtf.<CSV header>.
+MEASURE_SEMANTICS = {
+    "return_count": ("count", "sum", "number_of_returns"),
+    "federal_adjusted_gross_income": ("usd", "sum", "federal_adjusted_gross_income"),
+    "federal_amount_of_ny_adjusted_gross_income": (
+        "usd",
+        "sum",
+        "federal_amount_of_ny_adjusted_gross_income",
+    ),
+    "taxable_income": ("usd", "sum", "taxable_income"),
+}
+DICTIONARY_CITATION = (
+    "DTF, Personal Income Tax Filers, Summary Dataset 2, Data Dictionary (8/18), "
+    "attached to https://data.ny.gov/d/f3t7-zvbx: "
+)
 # DTF's range labels in its "Sort on Income Range" order, padding included.
 RANGES = (
     "Under $1",
@@ -172,10 +212,9 @@ def test_alias_points_at_the_package_directory():
 
 def test_manifest_registers_the_publisher_file():
     manifest = yaml.safe_load((RAW_DIR / "manifest.yaml").read_text())
-    (year,) = manifest["files"]
     entry = manifest["files"][YEAR]
 
-    assert year == YEAR
+    assert set(manifest["files"]) == {YEAR, *PDFS}
     assert manifest["source_id"] == "ny_dtf"
     assert manifest["package_id"] == PACKAGE
     assert manifest["source_page"] == "https://data.ny.gov/d/f3t7-zvbx"
@@ -188,6 +227,44 @@ def test_manifest_registers_the_publisher_file():
     assert entry["storage"]["r2"]["bucket"] == "ledger-raw"
     assert entry["storage"]["r2"]["key"] == key
     assert entry["storage"]["r2"]["uri"] == f"r2://ledger-raw/{key}"
+    assert entry["notes"] == "Last-Modified Thu, 17 Sep 2026 17:55:37 GMT."
+
+
+@pytest.mark.parametrize("key", PDFS)
+def test_manifest_pins_dtfs_attachments(key):
+    """The dictionary and overview the measures' notes quote are pinned by sha256,
+    so a replaced attachment is detectable; they emit no facts."""
+    filename, asset, sha256, size = PDFS[key]
+    entry = yaml.safe_load((RAW_DIR / "manifest.yaml").read_text())["files"][key]
+    path = RAW_DIR / filename
+
+    assert entry["filename"] == filename
+    assert entry["source_url"] == (
+        f"https://data.ny.gov/api/views/f3t7-zvbx/files/{asset}"
+        f"?download=true&filename={filename}"
+    )
+    assert hashlib.sha256(path.read_bytes()).hexdigest() == entry["sha256"] == sha256
+    assert path.stat().st_size == entry["size_bytes"] == size
+    assert path.read_bytes().startswith(b"%PDF-")
+    assert "Not a fact artifact." in entry["notes"]
+    r2_key = f"raw/ny_dtf/{PACKAGE}/{key}/{sha256}/{filename}"
+    assert entry["storage"]["r2"]["key"] == r2_key
+    assert entry["storage"]["r2"]["uri"] == f"r2://ledger-raw/{r2_key}"
+
+
+def test_both_export_row_orders_share_an_order_free_id():
+    """Sorting the committed file's lines bytewise gives the id the manifest
+    records for both row orders the export returns."""
+    data = CSV_PATH.read_bytes()
+    assert data.endswith(b"\n")
+    lines = sorted(line + b"\n" for line in data[:-1].split(b"\n"))
+    sorted_sha = hashlib.sha256(b"".join(lines)).hexdigest()
+    notes = yaml.safe_load((RAW_DIR / "manifest.yaml").read_text())["notes"]
+
+    assert sorted_sha == CSV_SORTED_LINES_SHA256
+    assert CSV_SORTED_LINES_SHA256 in notes
+    assert CSV_OTHER_ORDER_SHA256 in notes
+    assert CSV_SHA256 in notes
 
 
 def test_csv_holds_ten_tax_years_with_the_2024_resident_grid():
@@ -221,6 +298,11 @@ def test_facts_are_their_publisher_cells(built):
         row = resident[(place, range_)]
         _column, header = MEASURES[fact.layout.measure_id]
         assert fact.value == int(row[header]), fact.source_record_id
+        unit, aggregation, source_column_id = MEASURE_SEMANTICS[fact.layout.measure_id]
+        assert fact.measure.unit == unit, fact.source_record_id
+        assert fact.aggregation.method == aggregation, fact.source_record_id
+        assert fact.measure.concept == f"ny_dtf.{source_column_id}"
+        assert fact.measure.source_concept == f"ny_dtf.{header}"
         level, geography_id = _geography_for(place)
         assert (fact.geography.level, fact.geography.id) == (level, geography_id)
         assert fact.geography.name == (
@@ -312,13 +394,73 @@ def test_boroughs_add_up_to_the_all_new_york_city_row(built, range_):
         assert int(nyc["Taxable Income"]) == 185_940_603_836
 
 
-def test_state_ranges_add_up_to_all_income_ranges(built):
-    index = _fact_index(built)
-    for measure_id in MEASURES:
+def test_state_ranges_add_up_to_all_income_ranges():
+    resident = _resident_rows()
+    for _column, header in MEASURES.values():
+        parts = sum(int(resident[(STATE_PLACE, r)][header]) for r in RANGES[:-1])
+        assert parts == int(resident[(STATE_PLACE, RANGES[-1])][header]), header
+
+
+@pytest.mark.parametrize("range_", RANGES)
+def test_all_places_is_new_york_city_counties_outside_and_other_places(range_):
+    """DTF's three aggregate places add up to its All Places (state) row, so the
+    rest of the state is the state row less the five boroughs: the counties
+    outside New York City plus 'Other Places- NYS Resident'."""
+    resident = _resident_rows()
+    for _column, header in MEASURES.values():
         parts = sum(
-            index[(STATE_PLACE, range_, measure_id)].value for range_ in RANGES[:-1]
+            int(resident[(place, range_)][header]) for place in AGGREGATE_PLACES
         )
-        assert parts == index[(STATE_PLACE, RANGES[-1], measure_id)].value
+        assert parts == int(resident[(STATE_PLACE, range_)][header]), header
+        boroughs = sum(int(resident[(place, range_)][header]) for place in BOROUGHS)
+        assert boroughs == int(resident[("All New York City", range_)][header])
+
+
+@pytest.mark.parametrize("range_", RANGES)
+def test_other_counties_fall_short_of_counties_outside_by_suppressed_cells(
+    built, range_
+):
+    """The 57 county facts outside New York City add up to DTF's 'All Counties
+    Outside of New York City' row, except in the two ranges where DTF blanks
+    Hamilton and Schuyler: there they fall short, by cells DTF does not show."""
+    index = _fact_index(built)
+    outside = _resident_rows()[("All Counties Outside of New York City", range_)]
+    suppressed = {place for place, r in SUPPRESSED if r == range_}
+
+    for measure_id, (_column, header) in MEASURES.items():
+        counties = sum(
+            index[(place, range_, measure_id)].value
+            for place in COUNTIES
+            if place not in suppressed
+        )
+        if suppressed:
+            assert counties < int(outside[header]), (range_, measure_id)
+        else:
+            assert counties == int(outside[header]), (range_, measure_id)
+
+
+def test_other_places_holds_millionaire_returns_outside_any_county():
+    """At $1,000,000 and over, 'Other Places- NYS Resident' (returns DTF could
+    not place in a county) holds 75 returns, which no county fact includes."""
+    row = _resident_rows()[("Other Places- NYS Resident", "$1,000,000 and Over")]
+    assert int(row["Number of Returns"]) == 75
+    assert int(row["Federal Adjusted Gross Income"]) == 491_461_485
+
+
+def test_2019_has_no_hamilton_millionaire_row():
+    """2019's one missing row: Hamilton's full-year residents at $1,000,000 and
+    over are absent, not blanked, so a 2019 row list must leave it out."""
+    rows = _csv_rows()
+
+    def keys(year: int) -> set[tuple[str, str, str]]:
+        return {
+            (row["NYS Residency Status"], row["Place of Residence"], row[RANGE].strip())
+            for row in rows
+            if row["Tax Year"] == str(year)
+        }
+
+    assert keys(2024) - keys(2019) == {(RESIDENCY, "Hamilton", "$1,000,000 and Over")}
+    assert keys(2019) <= keys(2024)
 
 
 def test_suppressed_rows_are_blank_in_the_csv_and_emit_no_fact(built):
@@ -385,6 +527,19 @@ def test_selected_rows_and_record_sets_line_up():
             assert measure["column"] == column
             assert header[column_index_from_string(column) - 1] == csv_header
             assert measure["expected_column_header"] == csv_header
+            unit, aggregation, source_column_id = MEASURE_SEMANTICS[
+                measure["measure_id"]
+            ]
+            assert measure["unit"] == unit
+            assert measure["aggregation"] == aggregation
+            assert measure["source_column_id"] == source_column_id
+            assert measure["concept"] == f"ny_dtf.{source_column_id}"
+            assert measure["source_concept"] == f"ny_dtf.{csv_header}"
+            assert measure["concept_relation"] == "source_label"
+            assert measure["concept_authority"] == "ny_dtf"
+            assert measure["concept_evidence_notes"].startswith(
+                f"{DICTIONARY_CITATION}'{csv_header}' is "
+            )
 
 
 @pytest.mark.parametrize("year", [2023, 2025])
