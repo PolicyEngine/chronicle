@@ -1,0 +1,690 @@
+schema_version: ledger.source_package.v1
+package_id: ssa-oasdi-table-5j1-2024
+label: SSA Annual Statistical Supplement 2025 Table 5.J1 estimated OASDI benefits paid by type of benefit
+  and state, 2024
+fixture: false
+generated_by: uv run python -m chronicle.sources.admin_packages
+dimension_labels:
+  geography: Geography
+artifact:
+  source_name: ssa
+  source_table: SSA Annual Statistical Supplement 2025 Table 5.J1
+  resource_package: db
+  resource_directory: data/ssa/oasdi_table_5j1_2024
+  manifest: manifest.yaml
+  vintage: annual_statistical_supplement_2025
+  extracted_at: '2026-12-09'
+  extraction_method: xlsx_used_range parse of sheet 5.J1 of SSA's Annual Statistical Supplement 2025 section
+    5.J workbook (5j.xlsx); the cells hold millions of dollars, which the measures scale to dollars
+  parser: xlsx_used_range
+  artifact_year: 2024
+  sheet_name: 5.J1
+  sheets:
+  - 5.J1
+record_sets:
+- record_set_id: ssa_supplement.cy2024.oasdi_estimated_benefits_paid.by_area
+  provenance_class: administrative
+  record_set_spec_id: ssa_supplement.oasdi_estimated_benefits_paid_by_area.v1
+  source_record_id_prefix: ssa_supplement.cy2024.oasdi_estimated_benefits_paid.by_area
+  sheet_name: 5.J1
+  period_type: calendar_year
+  period: 2024
+  period_coverage:
+    start_date: '2024-01-01'
+    end_date: '2024-12-31'
+    basis: calendar
+    source_period_label: '2024'
+    notes: Benefits paid during calendar year 2024, estimated by SSA from the Master Beneficiary Record;
+      unnegotiated checks are not deducted and lump-sum death payments are excluded.
+  geography_id: 0100000US
+  geography_level: country
+  geography_name: United States
+  geography_vintage: current
+  entity: person
+  entity_role: oasdi_beneficiary
+  domain: social_security_and_ssi_payments
+  groupby_dimension: geography
+  rows:
+  - value_id: all_areas
+    label: All areas
+    ordinal: 0
+    row_number: 4
+    geography_id: 0100000US
+    geography_level: country
+    geography_name: United States
+    geography_vintage: current
+    expected_row_header_column: C
+    expected_row_header: All areas
+    table_record_kind: total
+    guard_cells:
+    - column: A
+      row: 2
+      expected_value: 'Table 5.J1—Estimated total annual benefits paid, by type of benefit: By state or
+        other area, 2024 (in millions of dollars)'
+      label: Table 5.J1 title
+    - column: A
+      row: 68
+      expected_value: Totals do not necessarily equal the sum of rounded components.
+      label: rounding note
+  - value_id: alabama
+    label: Alabama
+    ordinal: 1
+    row_number: 5
+    geography_id: 0400000US01
+    geography_level: state
+    geography_name: Alabama
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Alabama
+    table_record_kind: detail
+  - value_id: alaska
+    label: Alaska
+    ordinal: 2
+    row_number: 6
+    geography_id: 0400000US02
+    geography_level: state
+    geography_name: Alaska
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Alaska
+    table_record_kind: detail
+  - value_id: arizona
+    label: Arizona
+    ordinal: 3
+    row_number: 7
+    geography_id: 0400000US04
+    geography_level: state
+    geography_name: Arizona
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Arizona
+    table_record_kind: detail
+  - value_id: arkansas
+    label: Arkansas
+    ordinal: 4
+    row_number: 8
+    geography_id: 0400000US05
+    geography_level: state
+    geography_name: Arkansas
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Arkansas
+    table_record_kind: detail
+  - value_id: california
+    label: California
+    ordinal: 5
+    row_number: 9
+    geography_id: 0400000US06
+    geography_level: state
+    geography_name: California
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: California
+    table_record_kind: detail
+  - value_id: colorado
+    label: Colorado
+    ordinal: 6
+    row_number: 10
+    geography_id: 0400000US08
+    geography_level: state
+    geography_name: Colorado
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Colorado
+    table_record_kind: detail
+  - value_id: connecticut
+    label: Connecticut
+    ordinal: 7
+    row_number: 11
+    geography_id: 0400000US09
+    geography_level: state
+    geography_name: Connecticut
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Connecticut
+    table_record_kind: detail
+  - value_id: delaware
+    label: Delaware
+    ordinal: 8
+    row_number: 12
+    geography_id: 0400000US10
+    geography_level: state
+    geography_name: Delaware
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Delaware
+    table_record_kind: detail
+  - value_id: district_of_columbia
+    label: District of Columbia
+    ordinal: 9
+    row_number: 13
+    geography_id: 0400000US11
+    geography_level: state
+    geography_name: District of Columbia
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: District of Columbia
+    table_record_kind: detail
+  - value_id: florida
+    label: Florida
+    ordinal: 10
+    row_number: 14
+    geography_id: 0400000US12
+    geography_level: state
+    geography_name: Florida
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Florida
+    table_record_kind: detail
+  - value_id: georgia
+    label: Georgia
+    ordinal: 11
+    row_number: 15
+    geography_id: 0400000US13
+    geography_level: state
+    geography_name: Georgia
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Georgia
+    table_record_kind: detail
+  - value_id: hawaii
+    label: Hawaii
+    ordinal: 12
+    row_number: 16
+    geography_id: 0400000US15
+    geography_level: state
+    geography_name: Hawaii
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Hawaii
+    table_record_kind: detail
+  - value_id: idaho
+    label: Idaho
+    ordinal: 13
+    row_number: 17
+    geography_id: 0400000US16
+    geography_level: state
+    geography_name: Idaho
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Idaho
+    table_record_kind: detail
+  - value_id: illinois
+    label: Illinois
+    ordinal: 14
+    row_number: 18
+    geography_id: 0400000US17
+    geography_level: state
+    geography_name: Illinois
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Illinois
+    table_record_kind: detail
+  - value_id: indiana
+    label: Indiana
+    ordinal: 15
+    row_number: 19
+    geography_id: 0400000US18
+    geography_level: state
+    geography_name: Indiana
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Indiana
+    table_record_kind: detail
+  - value_id: iowa
+    label: Iowa
+    ordinal: 16
+    row_number: 20
+    geography_id: 0400000US19
+    geography_level: state
+    geography_name: Iowa
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Iowa
+    table_record_kind: detail
+  - value_id: kansas
+    label: Kansas
+    ordinal: 17
+    row_number: 21
+    geography_id: 0400000US20
+    geography_level: state
+    geography_name: Kansas
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Kansas
+    table_record_kind: detail
+  - value_id: kentucky
+    label: Kentucky
+    ordinal: 18
+    row_number: 22
+    geography_id: 0400000US21
+    geography_level: state
+    geography_name: Kentucky
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Kentucky
+    table_record_kind: detail
+  - value_id: louisiana
+    label: Louisiana
+    ordinal: 19
+    row_number: 23
+    geography_id: 0400000US22
+    geography_level: state
+    geography_name: Louisiana
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Louisiana
+    table_record_kind: detail
+  - value_id: maine
+    label: Maine
+    ordinal: 20
+    row_number: 24
+    geography_id: 0400000US23
+    geography_level: state
+    geography_name: Maine
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Maine
+    table_record_kind: detail
+  - value_id: maryland
+    label: Maryland
+    ordinal: 21
+    row_number: 25
+    geography_id: 0400000US24
+    geography_level: state
+    geography_name: Maryland
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Maryland
+    table_record_kind: detail
+  - value_id: massachusetts
+    label: Massachusetts
+    ordinal: 22
+    row_number: 26
+    geography_id: 0400000US25
+    geography_level: state
+    geography_name: Massachusetts
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Massachusetts
+    table_record_kind: detail
+  - value_id: michigan
+    label: Michigan
+    ordinal: 23
+    row_number: 27
+    geography_id: 0400000US26
+    geography_level: state
+    geography_name: Michigan
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Michigan
+    table_record_kind: detail
+  - value_id: minnesota
+    label: Minnesota
+    ordinal: 24
+    row_number: 28
+    geography_id: 0400000US27
+    geography_level: state
+    geography_name: Minnesota
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Minnesota
+    table_record_kind: detail
+  - value_id: mississippi
+    label: Mississippi
+    ordinal: 25
+    row_number: 29
+    geography_id: 0400000US28
+    geography_level: state
+    geography_name: Mississippi
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Mississippi
+    table_record_kind: detail
+  - value_id: missouri
+    label: Missouri
+    ordinal: 26
+    row_number: 30
+    geography_id: 0400000US29
+    geography_level: state
+    geography_name: Missouri
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Missouri
+    table_record_kind: detail
+  - value_id: montana
+    label: Montana
+    ordinal: 27
+    row_number: 31
+    geography_id: 0400000US30
+    geography_level: state
+    geography_name: Montana
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Montana
+    table_record_kind: detail
+  - value_id: nebraska
+    label: Nebraska
+    ordinal: 28
+    row_number: 32
+    geography_id: 0400000US31
+    geography_level: state
+    geography_name: Nebraska
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Nebraska
+    table_record_kind: detail
+  - value_id: nevada
+    label: Nevada
+    ordinal: 29
+    row_number: 33
+    geography_id: 0400000US32
+    geography_level: state
+    geography_name: Nevada
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Nevada
+    table_record_kind: detail
+  - value_id: new_hampshire
+    label: New Hampshire
+    ordinal: 30
+    row_number: 34
+    geography_id: 0400000US33
+    geography_level: state
+    geography_name: New Hampshire
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: New Hampshire
+    table_record_kind: detail
+  - value_id: new_jersey
+    label: New Jersey
+    ordinal: 31
+    row_number: 35
+    geography_id: 0400000US34
+    geography_level: state
+    geography_name: New Jersey
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: New Jersey
+    table_record_kind: detail
+  - value_id: new_mexico
+    label: New Mexico
+    ordinal: 32
+    row_number: 36
+    geography_id: 0400000US35
+    geography_level: state
+    geography_name: New Mexico
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: New Mexico
+    table_record_kind: detail
+  - value_id: new_york
+    label: New York
+    ordinal: 33
+    row_number: 37
+    geography_id: 0400000US36
+    geography_level: state
+    geography_name: New York
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: New York
+    table_record_kind: detail
+  - value_id: north_carolina
+    label: North Carolina
+    ordinal: 34
+    row_number: 38
+    geography_id: 0400000US37
+    geography_level: state
+    geography_name: North Carolina
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: North Carolina
+    table_record_kind: detail
+  - value_id: north_dakota
+    label: North Dakota
+    ordinal: 35
+    row_number: 39
+    geography_id: 0400000US38
+    geography_level: state
+    geography_name: North Dakota
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: North Dakota
+    table_record_kind: detail
+  - value_id: ohio
+    label: Ohio
+    ordinal: 36
+    row_number: 40
+    geography_id: 0400000US39
+    geography_level: state
+    geography_name: Ohio
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Ohio
+    table_record_kind: detail
+  - value_id: oklahoma
+    label: Oklahoma
+    ordinal: 37
+    row_number: 41
+    geography_id: 0400000US40
+    geography_level: state
+    geography_name: Oklahoma
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Oklahoma
+    table_record_kind: detail
+  - value_id: oregon
+    label: Oregon
+    ordinal: 38
+    row_number: 42
+    geography_id: 0400000US41
+    geography_level: state
+    geography_name: Oregon
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Oregon
+    table_record_kind: detail
+  - value_id: pennsylvania
+    label: Pennsylvania
+    ordinal: 39
+    row_number: 43
+    geography_id: 0400000US42
+    geography_level: state
+    geography_name: Pennsylvania
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Pennsylvania
+    table_record_kind: detail
+  - value_id: rhode_island
+    label: Rhode Island
+    ordinal: 40
+    row_number: 44
+    geography_id: 0400000US44
+    geography_level: state
+    geography_name: Rhode Island
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Rhode Island
+    table_record_kind: detail
+  - value_id: south_carolina
+    label: South Carolina
+    ordinal: 41
+    row_number: 45
+    geography_id: 0400000US45
+    geography_level: state
+    geography_name: South Carolina
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: South Carolina
+    table_record_kind: detail
+  - value_id: south_dakota
+    label: South Dakota
+    ordinal: 42
+    row_number: 46
+    geography_id: 0400000US46
+    geography_level: state
+    geography_name: South Dakota
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: South Dakota
+    table_record_kind: detail
+  - value_id: tennessee
+    label: Tennessee
+    ordinal: 43
+    row_number: 47
+    geography_id: 0400000US47
+    geography_level: state
+    geography_name: Tennessee
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Tennessee
+    table_record_kind: detail
+  - value_id: texas
+    label: Texas
+    ordinal: 44
+    row_number: 48
+    geography_id: 0400000US48
+    geography_level: state
+    geography_name: Texas
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Texas
+    table_record_kind: detail
+  - value_id: utah
+    label: Utah
+    ordinal: 45
+    row_number: 49
+    geography_id: 0400000US49
+    geography_level: state
+    geography_name: Utah
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Utah
+    table_record_kind: detail
+  - value_id: vermont
+    label: Vermont
+    ordinal: 46
+    row_number: 50
+    geography_id: 0400000US50
+    geography_level: state
+    geography_name: Vermont
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Vermont
+    table_record_kind: detail
+  - value_id: virginia
+    label: Virginia
+    ordinal: 47
+    row_number: 51
+    geography_id: 0400000US51
+    geography_level: state
+    geography_name: Virginia
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Virginia
+    table_record_kind: detail
+  - value_id: washington
+    label: Washington
+    ordinal: 48
+    row_number: 52
+    geography_id: 0400000US53
+    geography_level: state
+    geography_name: Washington
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Washington
+    table_record_kind: detail
+  - value_id: west_virginia
+    label: West Virginia
+    ordinal: 49
+    row_number: 53
+    geography_id: 0400000US54
+    geography_level: state
+    geography_name: West Virginia
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: West Virginia
+    table_record_kind: detail
+  - value_id: wisconsin
+    label: Wisconsin
+    ordinal: 50
+    row_number: 54
+    geography_id: 0400000US55
+    geography_level: state
+    geography_name: Wisconsin
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Wisconsin
+    table_record_kind: detail
+  - value_id: wyoming
+    label: Wyoming
+    ordinal: 51
+    row_number: 55
+    geography_id: 0400000US56
+    geography_level: state
+    geography_name: Wyoming
+    geography_vintage: current
+    expected_row_header_column: A
+    expected_row_header: Wyoming
+    table_record_kind: detail
+  measures:
+  - measure_id: total_oasdi
+    label: 'Estimated annual benefits paid: Total, OASDI'
+    ordinal: 0
+    column: D
+    source_column_id: total_oasdi
+    expected_column_header_row: 3
+    expected_column_header: Total, OASDI
+    concept: ssa.oasdi_estimated_annual_benefits_paid
+    source_concept: ssa.oasdi_estimated_annual_benefits_paid
+    concept_relation: source_label
+    concept_authority: ledger-us
+    unit: usd
+    aggregation: sum
+    expected_cell_type: number
+    value_scale: 1000000
+  - measure_id: retirement
+    label: 'Estimated annual benefits paid: Retirement'
+    ordinal: 1
+    column: E
+    source_column_id: retirement
+    expected_column_header_row: 3
+    expected_column_header: Retirement
+    concept: ssa.oasdi_retirement_estimated_annual_benefits_paid
+    source_concept: ssa.oasdi_retirement_estimated_annual_benefits_paid
+    concept_relation: source_label
+    concept_authority: ledger-us
+    unit: usd
+    aggregation: sum
+    expected_cell_type: number
+    value_scale: 1000000
+  - measure_id: survivors
+    label: 'Estimated annual benefits paid: Survivors'
+    ordinal: 2
+    column: F
+    source_column_id: survivors
+    expected_column_header_row: 3
+    expected_column_header: Survivors
+    concept: ssa.oasdi_survivors_estimated_annual_benefits_paid
+    source_concept: ssa.oasdi_survivors_estimated_annual_benefits_paid
+    concept_relation: source_label
+    concept_authority: ledger-us
+    unit: usd
+    aggregation: sum
+    expected_cell_type: number
+    value_scale: 1000000
+  - measure_id: disability
+    label: 'Estimated annual benefits paid: Disability'
+    ordinal: 3
+    column: G
+    source_column_id: disability
+    expected_column_header_row: 3
+    expected_column_header: Disability
+    concept: ssa.oasdi_disability_estimated_annual_benefits_paid
+    source_concept: ssa.oasdi_disability_estimated_annual_benefits_paid
+    concept_relation: source_label
+    concept_authority: ledger-us
+    unit: usd
+    aggregation: sum
+    expected_cell_type: number
+    value_scale: 1000000

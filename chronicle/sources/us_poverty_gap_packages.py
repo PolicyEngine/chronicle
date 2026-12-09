@@ -1,0 +1,788 @@
+"""Generate the source packages that fill the US poverty gap list's FNS, SSA and HUD rows.
+
+``chronicle/targets/us_poverty.py`` listed WIC, school meals and HUD assisted
+housing as source gaps, and the Poverty Explorer's benchmark script
+(PolicyEngine/povcalc#3) read WIC, school meals and SSA Table 5.J1 from their
+publishers because Chronicle had no package for them. Each builder here writes
+one package from its registered workbook: it reads every row number, row
+label, column heading, title and guard value from the workbook's own cells and
+maps them to Chronicle selectors. It types no fact value, downloads nothing and
+computes nothing: Chronicle's parser reads each value from its cell when the
+package is built, and ``value_scale`` only re-expresses the publisher's stated
+unit (thousands, millions of dollars) in units.
+
+``chronicle.sources.admin_packages`` registers the builders, so
+``uv run python -m chronicle.sources.admin_packages --check`` compares the
+committed YAML with what the workbooks give.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any
+
+from openpyxl import load_workbook
+
+from chronicle.epoch import schema_id
+from chronicle.yaml_io import safe_load as safe_load_yaml
+
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
+GENERATED_BY = "uv run python -m chronicle.sources.admin_packages"
+
+US_GEOGRAPHY = {
+    "geography_id": "0100000US",
+    "geography_level": "country",
+    "geography_name": "United States",
+    "geography_vintage": "current",
+}
+
+# Federal fiscal year Y has run from 1 October of Y-1 to 30 September of Y
+# since fiscal year 1977 (Congressional Budget and Impoundment Control Act of
+# 1974). Before it the year ran from 1 July to 30 June, and the transition
+# quarter (July to September 1976) belongs to neither. The FNS annual packages
+# start at fiscal year 1977 so that every period has one October-to-September
+# span.
+FIRST_OCTOBER_FISCAL_YEAR = 1977
+
+# The FNS national tables have one row per fiscal year and no geography
+# column; every record set groups by this one-value dimension.
+FNS_SCOPE_DIMENSION = "usda_fns.national_scope"
+
+WIC_PACKAGE_ID = "usda-fns-wic-program-participation-costs"
+WIC_PACKAGE_PATH = Path(
+    "packages/usda_fns/wic_program_participation_costs/source_package.yaml"
+)
+WIC_RESOURCE_DIRECTORY = "data/usda_fns/wic_program_participation_costs"
+
+
+@dataclass(frozen=True)
+class AnnualMeasure:
+    """One column of an FNS annual national table."""
+
+    measure_id: str
+    label: str
+    column: str
+    concept: str
+    unit: str
+    aggregation: str
+    value_scale: int = 1
+
+
+@dataclass(frozen=True)
+class AnnualRecordSet:
+    """A group of FNS columns that share an entity, emitted once per fiscal year."""
+
+    token: str
+    spec_token: str
+    entity: str
+    entity_role: str
+    measures: tuple[AnnualMeasure, ...]
+
+
+def _load_yaml(path: Path) -> dict[str, Any]:
+    with path.open(encoding="utf-8") as file:
+        payload = safe_load_yaml(file)
+    if not isinstance(payload, dict):
+        raise TypeError(f"Expected a YAML mapping in {path}")
+    return payload
+
+
+def _manifest_file(root: Path, resource_directory: str, year: int) -> dict[str, Any]:
+    manifest = _load_yaml(root / "db" / resource_directory / "manifest.yaml")
+    files = manifest.get("files", {})
+    entry = files.get(year, files.get(str(year)))
+    if not isinstance(entry, dict):
+        raise ValueError(f"{resource_directory} manifest has no file for {year}")
+    return entry
+
+
+def _extracted_date(entry: dict[str, Any]) -> str:
+    fetched_at = str(entry["fetched_at"])
+    return fetched_at[:10]
+
+
+def _is_number(value: Any) -> bool:
+    return isinstance(value, int | float) and not isinstance(value, bool)
+
+
+def _fiscal_year_label(value: Any) -> int | None:
+    """Return the fiscal year a column-A label names, or None for other rows.
+
+    FNS stores some year labels as numbers and others as text (the WIC sheet
+    switches to text at 1989), so both forms are read; nothing looser.
+    """
+    if _is_number(value) and float(value).is_integer():
+        return int(value)
+    if isinstance(value, str) and value.isascii() and value.isdigit():
+        return int(value)
+    return None
+
+
+def _fiscal_coverage(year: int, *, notes: str) -> dict[str, str]:
+    return {
+        "start_date": f"{year - 1}-10-01",
+        "end_date": f"{year}-09-30",
+        "basis": "fiscal",
+        "source_period_label": f"Fiscal Year {year}",
+        "notes": notes,
+    }
+
+
+def _annual_national_record_sets(
+    worksheet: Any,
+    *,
+    id_prefix: str,
+    domain: str,
+    header_row: int,
+    record_sets: tuple[AnnualRecordSet, ...],
+    guard_cells: list[dict[str, Any]],
+    coverage_notes: dict[int, str],
+    default_coverage_note: str,
+    first_year: int,
+) -> list[dict[str, Any]]:
+    """Map each fiscal-year row of an FNS national table to record sets.
+
+    A record set is emitted for a fiscal year only for the measures whose cell
+    in that row holds a number; FNS prints ``--`` or leaves a cell blank where
+    it has no value, and those cells give no fact.
+    """
+    year_rows: dict[int, int] = {}
+    for (cell,) in worksheet.iter_rows(min_col=1, max_col=1):
+        year = _fiscal_year_label(cell.value)
+        if year is None:
+            continue
+        if year in year_rows:
+            raise ValueError(f"Fiscal year {year} appears twice on {worksheet.title}")
+        year_rows[year] = cell.row
+    years = sorted(year for year in year_rows if year >= first_year)
+    if not years or years != list(range(first_year, years[-1] + 1)):
+        raise ValueError(f"Fiscal years on {worksheet.title} are not contiguous")
+
+    output = []
+    for year in years:
+        row_number = year_rows[year]
+        row_header = worksheet.cell(row=row_number, column=1).value
+        for record_set in record_sets:
+            measures = []
+            for measure in record_set.measures:
+                value = worksheet[f"{measure.column}{row_number}"].value
+                if not _is_number(value):
+                    continue
+                heading = worksheet[f"{measure.column}{header_row}"].value
+                if not isinstance(heading, str) or not heading.strip():
+                    raise ValueError(
+                        f"{worksheet.title}!{measure.column}{header_row} has no heading"
+                    )
+                payload: dict[str, Any] = {
+                    "measure_id": measure.measure_id,
+                    "label": measure.label,
+                    "ordinal": len(measures),
+                    "column": measure.column,
+                    "source_column_id": measure.measure_id,
+                    "expected_column_header_row": header_row,
+                    "expected_column_header": heading,
+                    "concept": measure.concept,
+                    "source_concept": measure.concept,
+                    "concept_relation": "source_label",
+                    "concept_authority": "ledger-us",
+                    "unit": measure.unit,
+                    "aggregation": measure.aggregation,
+                    "expected_cell_type": "number",
+                }
+                if measure.value_scale != 1:
+                    payload["value_scale"] = measure.value_scale
+                measures.append(payload)
+            if not measures:
+                continue
+            record_set_id = f"{id_prefix}.fy{year}.{record_set.token}"
+            output.append(
+                {
+                    "record_set_id": record_set_id,
+                    "provenance_class": "administrative",
+                    "record_set_spec_id": f"{id_prefix}.{record_set.spec_token}.v1",
+                    "source_record_id_prefix": record_set_id,
+                    "sheet_name": worksheet.title,
+                    "period_type": "fiscal_year",
+                    "period": year,
+                    "period_coverage": _fiscal_coverage(
+                        year,
+                        notes=coverage_notes.get(year, default_coverage_note),
+                    ),
+                    **US_GEOGRAPHY,
+                    "entity": record_set.entity,
+                    "entity_role": record_set.entity_role,
+                    "domain": domain,
+                    "groupby_dimension": FNS_SCOPE_DIMENSION,
+                    "rows": [
+                        {
+                            "value_id": "united_states",
+                            "label": "United States",
+                            "ordinal": 0,
+                            "row_number": row_number,
+                            "expected_row_header_column": "A",
+                            "expected_row_header": row_header,
+                            "guard_cells": guard_cells,
+                            "table_record_kind": "total",
+                        }
+                    ],
+                    "measures": measures,
+                }
+            )
+    return output
+
+
+WIC_RECORD_SETS = (
+    AnnualRecordSet(
+        token="participation",
+        spec_token="annual_participation",
+        entity="person",
+        entity_role="wic_participant",
+        measures=(
+            AnnualMeasure(
+                measure_id="average_monthly_participation",
+                label="Average monthly participation",
+                column="B",
+                concept="usda_fns.wic_average_monthly_participation",
+                unit="count",
+                aggregation="mean",
+                value_scale=1000,
+            ),
+            AnnualMeasure(
+                measure_id="average_monthly_food_cost_per_person",
+                label="Average monthly food cost per person",
+                column="F",
+                concept="usda_fns.wic_average_monthly_food_cost_per_person",
+                unit="usd_per_month",
+                aggregation="mean",
+            ),
+        ),
+    ),
+    AnnualRecordSet(
+        token="costs",
+        spec_token="annual_costs",
+        entity="government",
+        entity_role="wic_program",
+        measures=(
+            AnnualMeasure(
+                measure_id="food_costs",
+                label="Food costs",
+                column="C",
+                concept="usda_fns.wic_food_cost",
+                unit="usd",
+                aggregation="sum",
+                value_scale=1_000_000,
+            ),
+            AnnualMeasure(
+                measure_id="nsa_costs",
+                label="Nutrition services and administrative costs",
+                column="D",
+                concept="usda_fns.wic_nutrition_services_administrative_cost",
+                unit="usd",
+                aggregation="sum",
+                value_scale=1_000_000,
+            ),
+            AnnualMeasure(
+                measure_id="total_costs",
+                label="Total costs",
+                column="E",
+                concept="usda_fns.wic_total_cost",
+                unit="usd",
+                aggregation="sum",
+                value_scale=1_000_000,
+            ),
+        ),
+    ),
+)
+WIC_SHEET = "Annual Participation and costs"
+WIC_TITLE = "WIC PROGRAM PARTICIPATION AND COSTS"
+WIC_PRELIMINARY_NOTE = "FY 2025 data are preliminary; all data are subject to revision."
+
+
+def build_usda_fns_wic_package(root: Path = REPO_ROOT) -> dict[str, Any]:
+    """Build the WIC annual national package from ``wisummary-11.xlsx``."""
+    artifact_year = 2025
+    entry = _manifest_file(root, WIC_RESOURCE_DIRECTORY, artifact_year)
+    workbook = load_workbook(
+        root / "db" / WIC_RESOURCE_DIRECTORY / entry["filename"],
+        read_only=False,
+        data_only=True,
+    )
+    worksheet = workbook[WIC_SHEET]
+    title = worksheet["A1"].value
+    as_of = worksheet["A2"].value
+    if title != WIC_TITLE:
+        raise ValueError(f"Unexpected WIC title {title!r}")
+    if not isinstance(as_of, str) or "Data as of" not in as_of:
+        raise ValueError(f"Unexpected WIC data date {as_of!r}")
+    footnote_rows = {
+        cell.row: cell.value
+        for (cell,) in worksheet.iter_rows(min_col=1, max_col=1)
+        if cell.value == WIC_PRELIMINARY_NOTE
+    }
+    if len(footnote_rows) != 1:
+        raise ValueError("WIC preliminary-data footnote not found exactly once")
+    (footnote_row,) = footnote_rows
+    guard_cells = [
+        {"column": "A", "row": 1, "expected_value": title, "label": "table title"},
+        {"column": "A", "row": 2, "expected_value": as_of, "label": "data date"},
+        {
+            "column": "A",
+            "row": footnote_row,
+            "expected_value": WIC_PRELIMINARY_NOTE,
+            "label": "revision note",
+        },
+    ]
+    record_sets = _annual_national_record_sets(
+        worksheet,
+        id_prefix="usda_fns.wic",
+        domain="special_supplemental_nutrition_program_wic",
+        header_row=3,
+        record_sets=WIC_RECORD_SETS,
+        guard_cells=guard_cells,
+        coverage_notes={
+            2025: (
+                "Federal fiscal year, October to September. FNS marks fiscal "
+                "year 2025 data preliminary (cell A59)."
+            )
+        },
+        default_coverage_note=(
+            "Federal fiscal year, October to September. Participation is the "
+            "average of the twelve monthly counts."
+        ),
+        first_year=FIRST_OCTOBER_FISCAL_YEAR,
+    )
+    first, last = record_sets[0]["period"], record_sets[-1]["period"]
+    return {
+        "schema_version": schema_id("source_package"),
+        "package_id": WIC_PACKAGE_ID,
+        "label": (
+            "USDA FNS WIC program participation and costs, fiscal years "
+            f"{first} to {last}"
+        ),
+        "fixture": False,
+        "generated_by": GENERATED_BY,
+        "dimension_labels": {FNS_SCOPE_DIMENSION: "National scope"},
+        "artifact": {
+            "source_name": "usda_fns",
+            "source_table": "WIC Program Participation and Costs",
+            "resource_package": "db",
+            "resource_directory": WIC_RESOURCE_DIRECTORY,
+            "manifest": "manifest.yaml",
+            "vintage": "data_as_of_2026_11_13",
+            "extracted_at": _extracted_date(entry),
+            "extraction_method": (
+                "xlsx_used_range parse of sheet 'Annual Participation and costs' "
+                "of FNS's WIC Program Participation and Costs workbook "
+                "(wisummary-11.xlsx); participation cells hold thousands and cost "
+                "cells millions of dollars, which the measures scale to units"
+            ),
+            "parser": "xlsx_used_range",
+            "artifact_year": artifact_year,
+            "sheet_name": WIC_SHEET,
+            "sheets": [WIC_SHEET],
+        },
+        "record_sets": record_sets,
+    }
+
+
+SCHOOL_FOOD_PACKAGE_ID = "usda-fns-school-food-program-costs"
+SCHOOL_FOOD_PACKAGE_PATH = Path(
+    "packages/usda_fns/school_food_program_costs/source_package.yaml"
+)
+SCHOOL_FOOD_RESOURCE_DIRECTORY = "data/usda_fns/school_food_program_costs"
+SCHOOL_FOOD_SHEET = "NSLP SBP SMP Annual Sum FY69-25"
+SCHOOL_FOOD_TITLE = "FEDERAL COST OF SCHOOL FOOD PROGRAMS 1]"
+SCHOOL_FOOD_UNITS_ADDRESS = "B7"
+SCHOOL_FOOD_REVISION_NOTE = "All data are subject to revision.\xa0"
+
+
+def _school_food_measure(
+    measure_id: str, label: str, column: str, concept: str
+) -> AnnualMeasure:
+    return AnnualMeasure(
+        measure_id=measure_id,
+        label=label,
+        column=column,
+        concept=concept,
+        unit="usd",
+        aggregation="sum",
+        value_scale=1_000_000,
+    )
+
+
+SCHOOL_FOOD_RECORD_SETS = (
+    AnnualRecordSet(
+        token="costs",
+        spec_token="annual_costs",
+        entity="government",
+        entity_role="school_food_programs",
+        measures=(
+            _school_food_measure(
+                "nslp_cash_payments",
+                "National School Lunch Program cash payments",
+                "B",
+                "usda_fns.nslp_cash_payments",
+            ),
+            _school_food_measure(
+                "sbp_cash_payments",
+                "School Breakfast Program cash payments",
+                "C",
+                "usda_fns.sbp_cash_payments",
+            ),
+            _school_food_measure(
+                "special_milk_cash_payments",
+                "Special Milk Program cash payments",
+                "D",
+                "usda_fns.special_milk_cash_payments",
+            ),
+            _school_food_measure(
+                "cash_payments_total",
+                "Cash payments, total",
+                "E",
+                "usda_fns.school_food_cash_payments_total",
+            ),
+            _school_food_measure(
+                "entitlement_commodity_costs",
+                "Commodity costs, entitlement",
+                "F",
+                "usda_fns.school_food_entitlement_commodity_cost",
+            ),
+            _school_food_measure(
+                "bonus_commodity_costs",
+                "Commodity costs, bonus",
+                "G",
+                "usda_fns.school_food_bonus_commodity_cost",
+            ),
+            _school_food_measure(
+                "commodity_costs_total",
+                "Commodity costs, total",
+                "H",
+                "usda_fns.school_food_commodity_cost_total",
+            ),
+            _school_food_measure(
+                "total_federal_cost",
+                "Total federal cost",
+                "I",
+                "usda_fns.school_food_total_federal_cost",
+            ),
+        ),
+    ),
+)
+
+
+def build_usda_fns_school_food_package(root: Path = REPO_ROOT) -> dict[str, Any]:
+    """Build the school food programs' annual cost package from ``cncost-11.xlsx``."""
+    artifact_year = 2025
+    entry = _manifest_file(root, SCHOOL_FOOD_RESOURCE_DIRECTORY, artifact_year)
+    workbook = load_workbook(
+        root / "db" / SCHOOL_FOOD_RESOURCE_DIRECTORY / entry["filename"],
+        read_only=False,
+        data_only=True,
+    )
+    worksheet = workbook[SCHOOL_FOOD_SHEET]
+    title = worksheet["A1"].value
+    as_of = worksheet["A2"].value
+    units = worksheet[SCHOOL_FOOD_UNITS_ADDRESS].value
+    if title != SCHOOL_FOOD_TITLE:
+        raise ValueError(f"Unexpected school food title {title!r}")
+    if not isinstance(as_of, str) or not as_of.startswith("Data as of"):
+        raise ValueError(f"Unexpected school food data date {as_of!r}")
+    if not isinstance(units, str) or "Millions of Dollars" not in units:
+        raise ValueError(f"Unexpected school food unit banner {units!r}")
+    revision_rows = [
+        cell.row
+        for (cell,) in worksheet.iter_rows(min_col=1, max_col=1)
+        if cell.value == SCHOOL_FOOD_REVISION_NOTE
+    ]
+    if len(revision_rows) != 1:
+        raise ValueError("School food revision note not found exactly once")
+    guard_cells = [
+        {"column": "A", "row": 1, "expected_value": title, "label": "table title"},
+        {"column": "A", "row": 2, "expected_value": as_of, "label": "data date"},
+        {
+            "column": "B",
+            "row": 7,
+            "expected_value": units,
+            "label": "unit banner",
+        },
+        {
+            "column": "A",
+            "row": revision_rows[0],
+            "expected_value": SCHOOL_FOOD_REVISION_NOTE,
+            "label": "revision note",
+        },
+    ]
+    record_sets = _annual_national_record_sets(
+        worksheet,
+        id_prefix="usda_fns.school_food",
+        domain="child_nutrition_school_food_programs",
+        header_row=4,
+        record_sets=SCHOOL_FOOD_RECORD_SETS,
+        guard_cells=guard_cells,
+        coverage_notes={},
+        default_coverage_note=(
+            "Federal fiscal year, October to September. Costs exclude the "
+            "federal share of state administrative expenses (footnote 1)."
+        ),
+        first_year=FIRST_OCTOBER_FISCAL_YEAR,
+    )
+    first, last = record_sets[0]["period"], record_sets[-1]["period"]
+    return {
+        "schema_version": schema_id("source_package"),
+        "package_id": SCHOOL_FOOD_PACKAGE_ID,
+        "label": (
+            "USDA FNS federal cost of school food programs, fiscal years "
+            f"{first} to {last}"
+        ),
+        "fixture": False,
+        "generated_by": GENERATED_BY,
+        "dimension_labels": {FNS_SCOPE_DIMENSION: "National scope"},
+        "artifact": {
+            "source_name": "usda_fns",
+            "source_table": "Federal Cost of School Food Programs",
+            "resource_package": "db",
+            "resource_directory": SCHOOL_FOOD_RESOURCE_DIRECTORY,
+            "manifest": "manifest.yaml",
+            "vintage": "data_as_of_2026_11_13",
+            "extracted_at": _extracted_date(entry),
+            "extraction_method": (
+                f"xlsx_used_range parse of sheet '{SCHOOL_FOOD_SHEET}' of FNS's "
+                "Federal Cost of School Food Programs workbook (cncost-11.xlsx); "
+                "every cell holds millions of dollars, which the measures scale "
+                "to dollars"
+            ),
+            "parser": "xlsx_used_range",
+            "artifact_year": artifact_year,
+            "sheet_name": SCHOOL_FOOD_SHEET,
+            "sheets": [SCHOOL_FOOD_SHEET],
+        },
+        "record_sets": record_sets,
+    }
+
+SSA_5J1_PACKAGE_ID = "ssa-oasdi-table-5j1-2024"
+SSA_5J1_PACKAGE_PATH = Path("packages/ssa/oasdi_table_5j1_2024/source_package.yaml")
+SSA_5J1_RESOURCE_DIRECTORY = "data/ssa/oasdi_table_5j1_2024"
+SSA_5J1_SHEET = "5.J1"
+# The area set and each area's geography come from the Table 7.B7 package, so
+# the section 5.J and 7.B packages name All areas, the 50 states and DC the same
+# way and the label register keeps one label per area.
+SSA_AREA_TEMPLATE_PACKAGE = Path("packages/ssa/ssi_table_7b7_2024/source_package.yaml")
+SSA_5J1_HEADER_ROW = 3
+SSA_5J1_MEASURES = (
+    ("D", "total_oasdi", "Total, OASDI", "ssa.oasdi_estimated_annual_benefits_paid"),
+    (
+        "E",
+        "retirement",
+        "Retirement",
+        "ssa.oasdi_retirement_estimated_annual_benefits_paid",
+    ),
+    (
+        "F",
+        "survivors",
+        "Survivors",
+        "ssa.oasdi_survivors_estimated_annual_benefits_paid",
+    ),
+    (
+        "G",
+        "disability",
+        "Disability",
+        "ssa.oasdi_disability_estimated_annual_benefits_paid",
+    ),
+)
+SSA_5J1_ROUNDING_NOTE = "Totals do not necessarily equal the sum of rounded components."
+
+
+def _ssa_area_template(root: Path) -> list[dict[str, Any]]:
+    package = _load_yaml(root / SSA_AREA_TEMPLATE_PACKAGE)
+    areas = []
+    seen: set[str] = set()
+    for row in package["record_sets"][0]["rows"]:
+        if row["value_id"] in seen:
+            continue
+        seen.add(row["value_id"])
+        areas.append(
+            {
+                key: row[key]
+                for key in (
+                    "value_id",
+                    "label",
+                    "geography_id",
+                    "geography_level",
+                    "geography_name",
+                    "geography_vintage",
+                    "expected_row_header_column",
+                    "expected_row_header",
+                    "table_record_kind",
+                )
+            }
+        )
+    return areas
+
+
+def build_ssa_oasdi_table_5j1_package(root: Path = REPO_ROOT) -> dict[str, Any]:
+    """Build Table 5.J1 (OASDI benefits paid by state, 2024) from ``5j.xlsx``."""
+    artifact_year = 2024
+    entry = _manifest_file(root, SSA_5J1_RESOURCE_DIRECTORY, artifact_year)
+    workbook = load_workbook(
+        root / "db" / SSA_5J1_RESOURCE_DIRECTORY / entry["filename"],
+        read_only=False,
+        data_only=True,
+    )
+    worksheet = workbook[SSA_5J1_SHEET]
+    title = worksheet["A2"].value
+    if not isinstance(title, str) or not title.startswith("Table 5.J1\u2014"):
+        raise ValueError(f"Unexpected Table 5.J1 title {title!r}")
+    if "in millions of\xa0dollars" not in title or "2024" not in title:
+        raise ValueError(f"Table 5.J1 title does not state 2024 millions: {title!r}")
+    note_rows = [
+        cell.row
+        for (cell,) in worksheet.iter_rows(min_col=1, max_col=1)
+        if cell.value == SSA_5J1_ROUNDING_NOTE
+    ]
+    if len(note_rows) != 1:
+        raise ValueError("Table 5.J1 rounding note not found exactly once")
+    guard_cells = [
+        {"column": "A", "row": 2, "expected_value": title, "label": "Table 5.J1 title"},
+        {
+            "column": "A",
+            "row": note_rows[0],
+            "expected_value": SSA_5J1_ROUNDING_NOTE,
+            "label": "rounding note",
+        },
+    ]
+
+    row_by_label: dict[tuple[str, str], int] = {}
+    for row in worksheet.iter_rows(min_row=SSA_5J1_HEADER_ROW + 1, max_col=3):
+        for cell in row:
+            if isinstance(cell.value, str) and cell.value.strip():
+                key = (cell.column_letter, cell.value)
+                if key in row_by_label:
+                    raise ValueError(f"Table 5.J1 repeats the label {cell.value!r}")
+                row_by_label[key] = cell.row
+
+    rows = []
+    for area in _ssa_area_template(root):
+        key = (area["expected_row_header_column"], area["expected_row_header"])
+        if key not in row_by_label:
+            raise ValueError(f"Table 5.J1 has no row for {area['label']!r}")
+        row_number = row_by_label[key]
+        for column, *_ in SSA_5J1_MEASURES:
+            if not _is_number(worksheet[f"{column}{row_number}"].value):
+                raise ValueError(
+                    f"Table 5.J1 {column}{row_number} ({area['label']}) is not a number"
+                )
+        payload = {
+            "value_id": area["value_id"],
+            "label": area["label"],
+            "ordinal": len(rows),
+            "row_number": row_number,
+            "geography_id": area["geography_id"],
+            "geography_level": area["geography_level"],
+            "geography_name": area["geography_name"],
+            "geography_vintage": area["geography_vintage"],
+            "expected_row_header_column": area["expected_row_header_column"],
+            "expected_row_header": area["expected_row_header"],
+            "table_record_kind": area["table_record_kind"],
+        }
+        if area["table_record_kind"] == "total":
+            payload["guard_cells"] = guard_cells
+        rows.append(payload)
+
+    measures = []
+    for column, measure_id, label, concept in SSA_5J1_MEASURES:
+        heading = worksheet[f"{column}{SSA_5J1_HEADER_ROW}"].value
+        if heading != label:
+            raise ValueError(f"Table 5.J1 {column}{SSA_5J1_HEADER_ROW} reads {heading!r}")
+        measures.append(
+            {
+                "measure_id": measure_id,
+                "label": f"Estimated annual benefits paid: {label}",
+                "ordinal": len(measures),
+                "column": column,
+                "source_column_id": measure_id,
+                "expected_column_header_row": SSA_5J1_HEADER_ROW,
+                "expected_column_header": heading,
+                "concept": concept,
+                "source_concept": concept,
+                "concept_relation": "source_label",
+                "concept_authority": "ledger-us",
+                "unit": "usd",
+                "aggregation": "sum",
+                "expected_cell_type": "number",
+                "value_scale": 1_000_000,
+            }
+        )
+
+    record_set_id = "ssa_supplement.cy2024.oasdi_estimated_benefits_paid.by_area"
+    return {
+        "schema_version": schema_id("source_package"),
+        "package_id": SSA_5J1_PACKAGE_ID,
+        "label": (
+            "SSA Annual Statistical Supplement 2025 Table 5.J1 estimated OASDI "
+            "benefits paid by type of benefit and state, 2024"
+        ),
+        "fixture": False,
+        "generated_by": GENERATED_BY,
+        "dimension_labels": {"geography": "Geography"},
+        "artifact": {
+            "source_name": "ssa",
+            "source_table": "SSA Annual Statistical Supplement 2025 Table 5.J1",
+            "resource_package": "db",
+            "resource_directory": SSA_5J1_RESOURCE_DIRECTORY,
+            "manifest": "manifest.yaml",
+            "vintage": "annual_statistical_supplement_2025",
+            "extracted_at": _extracted_date(entry),
+            "extraction_method": (
+                "xlsx_used_range parse of sheet 5.J1 of SSA's Annual Statistical "
+                "Supplement 2025 section 5.J workbook (5j.xlsx); the cells hold "
+                "millions of dollars, which the measures scale to dollars"
+            ),
+            "parser": "xlsx_used_range",
+            "artifact_year": artifact_year,
+            "sheet_name": SSA_5J1_SHEET,
+            "sheets": [SSA_5J1_SHEET],
+        },
+        "record_sets": [
+            {
+                "record_set_id": record_set_id,
+                "provenance_class": "administrative",
+                "record_set_spec_id": "ssa_supplement.oasdi_estimated_benefits_paid_by_area.v1",
+                "source_record_id_prefix": record_set_id,
+                "sheet_name": SSA_5J1_SHEET,
+                "period_type": "calendar_year",
+                "period": 2024,
+                "period_coverage": {
+                    "start_date": "2024-01-01",
+                    "end_date": "2024-12-31",
+                    "basis": "calendar",
+                    "source_period_label": "2024",
+                    "notes": (
+                        "Benefits paid during calendar year 2024, estimated by SSA "
+                        "from the Master Beneficiary Record; unnegotiated checks "
+                        "are not deducted and lump-sum death payments are excluded."
+                    ),
+                },
+                **US_GEOGRAPHY,
+                "entity": "person",
+                "entity_role": "oasdi_beneficiary",
+                "domain": "social_security_and_ssi_payments",
+                "groupby_dimension": "geography",
+                "rows": rows,
+                "measures": measures,
+            }
+        ],
+    }
+
+__all__ = [
+    "SCHOOL_FOOD_PACKAGE_ID",
+    "SCHOOL_FOOD_PACKAGE_PATH",
+    "SSA_5J1_PACKAGE_ID",
+    "SSA_5J1_PACKAGE_PATH",
+    "WIC_PACKAGE_ID",
+    "WIC_PACKAGE_PATH",
+    "build_ssa_oasdi_table_5j1_package",
+    "build_usda_fns_school_food_package",
+    "build_usda_fns_wic_package",
+]
