@@ -1,37 +1,40 @@
-source_id: "census_cps_asec"
-package_id: "census-p60-283-table-b7-spm-elements"
-dataset: "census_p60_283_b7"
-publisher: "U.S. Census Bureau"
-source_page: "https://www.census.gov/library/publications/2024/demo/p60-283.html"
-table: "Table B-7. Effect of Individual Elements on the Number of Individuals in Poverty Using the Supplemental Poverty Measure: 2022 and 2023"
-vintage: "Poverty in the United States: 2023 (P60-283)"
-notes: >-
-  Sheet "TableB-7", titled "Table B-7. Effect of Individual Elements on the Number of
-  Individuals in Poverty Using the Supplemental Poverty Measure: 2022 and 2023" in A2. A3
-  states the units and timing: Numbers and margin of error in thousands. People as of March
-  of the following year.
-  The two year blocks show changes in the number of people. This package reads the 2023
-  block.
-  A56: Z Rounds to zero.
-  A57: 1 A margin of error (MOE) is a measure of an estimate's variability. The larger the
-  MOE in relation to the size of the estimate, the less reliable the estimate. This number,
-  when added to and subtracted from the estimate, forms the 90 percent confidence interval.
-  MOEs shown in this table are based on standard errors calculated using replicate weights.
-  A58: 2 Refundable tax credits include the Earned Income Tax Credit (EITC) and the
-  refundable portion of the Child Tax Credit.
-  A59: 3 SNAP is the Supplemental Nutrition Assistance Program; SSI is Supplemental Security
-  Income; TANF is Temporary Assistance for Needy Families; WIC is the Special Supplemental
+source_id: census_cps_asec
+package_id: census-p60-283-table-b7-spm-elements
+dataset: census_p60_283_b7
+publisher: U.S. Census Bureau
+source_page: https://www.census.gov/library/publications/2024/demo/p60-283.html
+table: 'Table B-7. Effect of Individual Elements on the Number of Individuals in Poverty
+  Using the Supplemental Poverty Measure: 2022 and 2023'
+vintage: 'Poverty in the United States: 2023 (P60-283)'
+notes: 'Sheet "TableB-7", titled "Table B-7. Effect of Individual Elements on the
+  Number of Individuals in Poverty Using the Supplemental Poverty Measure: 2022 and
+  2023" in A2. A3 states the units and timing: Numbers and margin of error in thousands.
+  People as of March of the following year. The two year blocks show changes in the
+  number of people. This package reads the 2023 block. A56: Z Rounds to zero. A57:
+  1 A margin of error (MOE) is a measure of an estimate''s variability. The larger
+  the MOE in relation to the size of the estimate, the less reliable the estimate.
+  This number, when added to and subtracted from the estimate, forms the 90 percent
+  confidence interval. MOEs shown in this table are based on standard errors calculated
+  using replicate weights. A58: 2 Refundable tax credits include the Earned Income
+  Tax Credit (EITC) and the refundable portion of the Child Tax Credit. A59: 3 SNAP
+  is the Supplemental Nutrition Assistance Program; SSI is Supplemental Security Income;
+  TANF is Temporary Assistance for Needy Families; WIC is the Special Supplemental
   Nutrition Program for Women, Infants, and Children; FICA is the Federal Insurance
-  Contributions Act.
-  A60: 4 Utility Assistance includes the Affordable Connectivity Program and other noncash
-  energy benefits.
-  Publisher Last-Modified was Tue, 10 Sep 2024 13:36:47 GMT.
+  Contributions Act. A60: 4 Utility Assistance includes the Affordable Connectivity
+  Program and other noncash energy benefits. Publisher Last-Modified was Tue, 10 Sep
+  2024 13:36:47 GMT.'
 files:
   2023:
-    filename: "tableB-7.xlsx"
-    source_url: "https://www2.census.gov/programs-surveys/demo/tables/p60/283/tableB-7.xlsx"
-    sha256: "913f4f23cbe5a1b286a93ec84aaf84d01f5821f722f7a7d2f7d06ad47166aded"
+    filename: tableB-7.xlsx
+    source_url: https://www2.census.gov/programs-surveys/demo/tables/p60/283/tableB-7.xlsx
+    sha256: 913f4f23cbe5a1b286a93ec84aaf84d01f5821f722f7a7d2f7d06ad47166aded
     size_bytes: 14090
-    fetched_at: "2026-12-09T13:54:53+00:00"
+    fetched_at: '2026-12-09T13:54:53+00:00'
     source_urls:
-    - "https://www2.census.gov/programs-surveys/demo/tables/p60/283/tableB-7.xlsx"
+    - https://www2.census.gov/programs-surveys/demo/tables/p60/283/tableB-7.xlsx
+    storage:
+      r2:
+        provider: r2
+        bucket: ledger-raw
+        key: raw/census_cps_asec/census-p60-283-table-b7-spm-elements/2023/913f4f23cbe5a1b286a93ec84aaf84d01f5821f722f7a7d2f7d06ad47166aded/tableB-7.xlsx
+        uri: r2://ledger-raw/raw/census_cps_asec/census-p60-283-table-b7-spm-elements/2023/913f4f23cbe5a1b286a93ec84aaf84d01f5821f722f7a7d2f7d06ad47166aded/tableB-7.xlsx

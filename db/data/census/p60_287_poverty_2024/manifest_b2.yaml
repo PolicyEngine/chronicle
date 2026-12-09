@@ -1,35 +1,40 @@
-source_id: "census_cps_asec"
-package_id: "census-p60-287-table-b2-spm"
-dataset: "census_p60_287_b2"
-publisher: "U.S. Census Bureau"
-source_page: "https://www.census.gov/library/publications/2025/demo/p60-287.html"
-table: "Table B-2. Number and Percentage of People in Poverty Using the Supplemental Poverty Measure by Age, Race, and Hispanic Origin: 2009 to 2024"
-vintage: "Poverty in the United States: 2024 (P60-287)"
-notes: >-
-  Sheet "TableB-2", titled "Table B-2. Number and Percentage of People in Poverty Using the
-  Supplemental Poverty Measure by Age, Race, and Hispanic Origin: 2009 to 2024" in A2. A3
-  states the units and timing: Population in thousands. Margins of error in thousands or
-  percentage points as appropriate. Population as of March of the following year.
-  The table shows 2009 through 2024 by race, Hispanic origin, and age. This package reads
-  the 2024 row of the ALL RACES block.
-  A248: 2 A margin of error (MOE) is a measure of an estimate's variability. The larger the
-  MOE in relation to the size of the estimate, the less reliable the estimate. This number,
-  when added to and subtracted from the estimate, forms the 90 percent confidence interval.
-  MOEs shown in this table are based on standard errors calculated using replicate weights.
-  A249: 3 Due to the implementation of the Vintage 2024 population estimates, comparisons of
-  the estimated change in number of people between 2023 and 2024 reflect both demographic
-  change and methodological updates.
-  A250: 4 Implementation of 2020 Census-based population controls.
-  A251: 5 Estimates reflect the implementation of revised Supplemental Poverty Measure
-  methodology. More information is provided in the SPM technical documentation available at
-  <https://www2.census.gov/programs-surveys/supplemental-poverty-measure/datasets/spm/spm_techdoc.pdf>.
-  Publisher Last-Modified was Tue, 09 Sep 2025 13:57:59 GMT.
+source_id: census_cps_asec
+package_id: census-p60-287-table-b2-spm
+dataset: census_p60_287_b2
+publisher: U.S. Census Bureau
+source_page: https://www.census.gov/library/publications/2025/demo/p60-287.html
+table: 'Table B-2. Number and Percentage of People in Poverty Using the Supplemental
+  Poverty Measure by Age, Race, and Hispanic Origin: 2009 to 2024'
+vintage: 'Poverty in the United States: 2024 (P60-287)'
+notes: 'Sheet "TableB-2", titled "Table B-2. Number and Percentage of People in Poverty
+  Using the Supplemental Poverty Measure by Age, Race, and Hispanic Origin: 2009 to
+  2024" in A2. A3 states the units and timing: Population in thousands. Margins of
+  error in thousands or percentage points as appropriate. Population as of March of
+  the following year. The table shows 2009 through 2024 by race, Hispanic origin,
+  and age. This package reads the 2024 row of the ALL RACES block. A248: 2 A margin
+  of error (MOE) is a measure of an estimate''s variability. The larger the MOE in
+  relation to the size of the estimate, the less reliable the estimate. This number,
+  when added to and subtracted from the estimate, forms the 90 percent confidence
+  interval. MOEs shown in this table are based on standard errors calculated using
+  replicate weights. A249: 3 Due to the implementation of the Vintage 2024 population
+  estimates, comparisons of the estimated change in number of people between 2023
+  and 2024 reflect both demographic change and methodological updates. A250: 4 Implementation
+  of 2020 Census-based population controls. A251: 5 Estimates reflect the implementation
+  of revised Supplemental Poverty Measure methodology. More information is provided
+  in the SPM technical documentation available at <https://www2.census.gov/programs-surveys/supplemental-poverty-measure/datasets/spm/spm_techdoc.pdf>.
+  Publisher Last-Modified was Tue, 09 Sep 2025 13:57:59 GMT.'
 files:
   2024:
-    filename: "tableB-2.xlsx"
-    source_url: "https://www2.census.gov/programs-surveys/demo/tables/p60/287/tableB-2.xlsx"
-    sha256: "8cdb688380c543c1bd3bc47e2124ec6872511eff8c03c8340b1adacdbd1525fe"
+    filename: tableB-2.xlsx
+    source_url: https://www2.census.gov/programs-surveys/demo/tables/p60/287/tableB-2.xlsx
+    sha256: 8cdb688380c543c1bd3bc47e2124ec6872511eff8c03c8340b1adacdbd1525fe
     size_bytes: 43484
-    fetched_at: "2026-12-09T13:54:54+00:00"
+    fetched_at: '2026-12-09T13:54:54+00:00'
     source_urls:
-    - "https://www2.census.gov/programs-surveys/demo/tables/p60/287/tableB-2.xlsx"
+    - https://www2.census.gov/programs-surveys/demo/tables/p60/287/tableB-2.xlsx
+    storage:
+      r2:
+        provider: r2
+        bucket: ledger-raw
+        key: raw/census_cps_asec/census-p60-287-table-b2-spm/2024/8cdb688380c543c1bd3bc47e2124ec6872511eff8c03c8340b1adacdbd1525fe/tableB-2.xlsx
+        uri: r2://ledger-raw/raw/census_cps_asec/census-p60-287-table-b2-spm/2024/8cdb688380c543c1bd3bc47e2124ec6872511eff8c03c8340b1adacdbd1525fe/tableB-2.xlsx

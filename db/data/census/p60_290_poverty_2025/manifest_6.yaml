@@ -1,37 +1,40 @@
-source_id: "census_cps_asec"
-package_id: "census-p60-290-table-6-spm-elements"
-dataset: "census_p60_290_6"
-publisher: "U.S. Census Bureau"
-source_page: "https://www.census.gov/library/publications/2026/demo/p60-290.html"
-table: "Table 6. Effect of Individual Elements on the Number of Individuals in Poverty Using the Supplemental Poverty Measure: 2024 and 2025"
-vintage: "Poverty in the United States: 2025 (P60-290)"
-notes: >-
-  Sheet "Table 6", titled "Table 6. Effect of Individual Elements on the Number of
-  Individuals in Poverty Using the Supplemental Poverty Measure: 2024 and 2025" in A2. A3
-  states the units and timing: Numbers and margin of error in thousands. People as of March
-  of the following year.
-  The two year blocks show changes in the number of people. This package reads the 2025
-  block.
-  A54: Z Rounds to zero.
-  A55: 1 A margin of error (MOE) is a measure of an estimate's variability. The larger the
-  MOE in relation to the size of the estimate, the less reliable the estimate. This number,
-  when added to and subtracted from the estimate, forms the 90 percent confidence interval.
-  MOEs shown in this table are based on standard errors calculated using replicate weights.
-  A56: 2 Refundable tax credits include the Earned Income Tax Credit (EITC) and the
-  refundable portion of the Child Tax Credit.
-  A57: 3 SNAP is the Supplemental Nutrition Assistance Program; SSI is Supplemental Security
-  Income; TANF is Temporary Assistance for Needy Families; WIC is the Special Supplemental
+source_id: census_cps_asec
+package_id: census-p60-290-table-6-spm-elements
+dataset: census_p60_290_6
+publisher: U.S. Census Bureau
+source_page: https://www.census.gov/library/publications/2026/demo/p60-290.html
+table: 'Table 6. Effect of Individual Elements on the Number of Individuals in Poverty
+  Using the Supplemental Poverty Measure: 2024 and 2025'
+vintage: 'Poverty in the United States: 2025 (P60-290)'
+notes: 'Sheet "Table 6", titled "Table 6. Effect of Individual Elements on the Number
+  of Individuals in Poverty Using the Supplemental Poverty Measure: 2024 and 2025"
+  in A2. A3 states the units and timing: Numbers and margin of error in thousands.
+  People as of March of the following year. The two year blocks show changes in the
+  number of people. This package reads the 2025 block. A54: Z Rounds to zero. A55:
+  1 A margin of error (MOE) is a measure of an estimate''s variability. The larger
+  the MOE in relation to the size of the estimate, the less reliable the estimate.
+  This number, when added to and subtracted from the estimate, forms the 90 percent
+  confidence interval. MOEs shown in this table are based on standard errors calculated
+  using replicate weights. A56: 2 Refundable tax credits include the Earned Income
+  Tax Credit (EITC) and the refundable portion of the Child Tax Credit. A57: 3 SNAP
+  is the Supplemental Nutrition Assistance Program; SSI is Supplemental Security Income;
+  TANF is Temporary Assistance for Needy Families; WIC is the Special Supplemental
   Nutrition Program for Women, Infants, and Children; FICA is the Federal Insurance
-  Contributions Act.
-  A58: 4 Estimates for 2024 may not match those published last year due to the
-  implementation of Vintage 2025 population controls.
-  Publisher Last-Modified was Tue, 15 Sep 2026 13:29:53 GMT.
+  Contributions Act. A58: 4 Estimates for 2024 may not match those published last
+  year due to the implementation of Vintage 2025 population controls. Publisher Last-Modified
+  was Tue, 15 Sep 2026 13:29:53 GMT.'
 files:
   2025:
-    filename: "table_6_spm_program_effect_counts.xlsx"
-    source_url: "https://www2.census.gov/programs-surveys/demo/tables/p60/290/table_6_spm_program_effect_counts.xlsx"
-    sha256: "08c64d6e088456c3f73100ae5ae2d6182edf020ce8a924049a5a11ca07531c35"
+    filename: table_6_spm_program_effect_counts.xlsx
+    source_url: https://www2.census.gov/programs-surveys/demo/tables/p60/290/table_6_spm_program_effect_counts.xlsx
+    sha256: 08c64d6e088456c3f73100ae5ae2d6182edf020ce8a924049a5a11ca07531c35
     size_bytes: 14217
-    fetched_at: "2026-12-09T13:54:54+00:00"
+    fetched_at: '2026-12-09T13:54:54+00:00'
     source_urls:
-    - "https://www2.census.gov/programs-surveys/demo/tables/p60/290/table_6_spm_program_effect_counts.xlsx"
+    - https://www2.census.gov/programs-surveys/demo/tables/p60/290/table_6_spm_program_effect_counts.xlsx
+    storage:
+      r2:
+        provider: r2
+        bucket: ledger-raw
+        key: raw/census_cps_asec/census-p60-290-table-6-spm-elements/2025/08c64d6e088456c3f73100ae5ae2d6182edf020ce8a924049a5a11ca07531c35/table_6_spm_program_effect_counts.xlsx
+        uri: r2://ledger-raw/raw/census_cps_asec/census-p60-290-table-6-spm-elements/2025/08c64d6e088456c3f73100ae5ae2d6182edf020ce8a924049a5a11ca07531c35/table_6_spm_program_effect_counts.xlsx
