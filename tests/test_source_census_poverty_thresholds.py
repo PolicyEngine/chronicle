@@ -158,8 +158,21 @@ def test_every_fact_matches_its_published_cell_and_blank_cells_have_no_fact(year
 def test_facts_keep_the_publisher_reference_year_and_national_annual_dollars(year):
     package, _, facts = _build(year)
     assert package.artifact.artifact_year == year
+    asec_year = year + 1
+    assert f"the {asec_year} Current Population Survey" in _workbook_values(year)["A24"]
     for fact in facts:
         assert (fact.period.type, fact.period.value) == ("calendar_year", year)
+        coverage = fact.period_coverage
+        if fact.layout.measure_id == "weighted_average_annual_threshold":
+            assert coverage is not None
+            assert coverage.start_date == f"{year}-01-01"
+            assert coverage.end_date == f"{year}-12-31"
+            assert coverage.basis == "calendar"
+            assert coverage.source_period_label == (
+                f"{year} poverty thresholds; weighted averages from the {asec_year} CPS ASEC"
+            )
+        else:
+            assert coverage is None
         assert (fact.geography.level, fact.geography.id, fact.geography.name) == (
             "country",
             "0100000US",
@@ -214,8 +227,20 @@ def test_changed_guard_cell_stops_fact_build(address):
         package.build_facts(BUILD_YEAR, cells=changed)
 
 
-@pytest.mark.parametrize("address", ("A2", "A3", "C6", "A9", "A23", "A24"))
-def test_generator_rejects_a_workbook_with_changed_text(tmp_path, address):
+@pytest.mark.parametrize(
+    ("address", "value"),
+    (
+        ("A2", "changed"),
+        ("A3", "changed"),
+        ("C6", "changed"),
+        ("A9", "changed"),
+        ("A23", "changed"),
+        ("A24", "changed"),
+        ("D9", 1),
+        ("C9", "Z"),
+    ),
+)
+def test_generator_rejects_a_workbook_with_invalid_cells(tmp_path, address, value):
     year = 2025
     data = tmp_path / "db/data/census/poverty_thresholds"
     data.mkdir(parents=True)
@@ -223,7 +248,7 @@ def test_generator_rejects_a_workbook_with_changed_text(tmp_path, address):
     target_path = data / source_path.name
     workbook = load_workbook(source_path)
     try:
-        workbook[SHEET][address] = "changed"
+        workbook[SHEET][address] = value
         workbook.save(target_path)
     finally:
         workbook.close()

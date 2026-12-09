@@ -26,6 +26,9 @@ FAMILY_SIZE = "us_poverty_thresholds.family_size"
 HOUSEHOLDER_AGE = "us_poverty_thresholds.householder_age"
 RELATED_CHILDREN = "us_poverty_thresholds.related_children_under_18"
 CPS_ASEC = "Current Population Survey Annual Social and Economic Supplement"
+WEIGHTED_SOURCE_NOTE_PREFIX = (
+    "Note: The source of the weighted average thresholds is the "
+)
 
 
 @dataclass(frozen=True)
@@ -136,14 +139,18 @@ def build_census_poverty_thresholds_package(
         ),
         _guard_cell(
             layout.note,
-            f"Note: The source of the weighted average thresholds is "
-            f"the {year + 1} {CPS_ASEC}{layout.note_suffix}",
+            f"{WEIGHTED_SOURCE_NOTE_PREFIX}{year + 1} {CPS_ASEC}{layout.note_suffix}",
             "weighted average source note",
         ),
     ]
     workbook = load_workbook(path)
     try:
-        _check_layout(workbook[layout.sheet], layout, common_guards)
+        sheet = workbook[layout.sheet]
+        _check_layout(sheet, layout, common_guards)
+        source_note = sheet[layout.note].value
+        weighted_asec_year = source_note.removeprefix(
+            WEIGHTED_SOURCE_NOTE_PREFIX
+        ).partition(" ")[0]
     finally:
         workbook.close()
 
@@ -185,7 +192,7 @@ def build_census_poverty_thresholds_package(
                     *layout.weighted_header,
                 ),
                 filters={HOUSEHOLDER_AGE: age} if age is not None else {},
-                weighted=True,
+                weighted_asec_year=weighted_asec_year,
             )
         )
 
@@ -233,7 +240,6 @@ def build_census_poverty_thresholds_package(
                     *layout.child_headers[0],
                 ),
                 filters=family_filters,
-                weighted=False,
             )
         )
 
@@ -388,9 +394,23 @@ def _record_set(
     rows: list[dict[str, Any]],
     measure: dict[str, Any],
     filters: dict[str, str],
-    weighted: bool,
+    weighted_asec_year: str | None = None,
 ) -> dict[str, Any]:
     record_set_id = f"{DOMAIN}.{year}.{token}"
+    weighted_metadata = {}
+    if weighted_asec_year is not None:
+        weighted_metadata = {
+            "survey_instrument": f"{CPS_ASEC} (CPS ASEC)",
+            "period_coverage": {
+                "start_date": f"{year}-01-01",
+                "end_date": f"{year}-12-31",
+                "basis": "calendar",
+                "source_period_label": (
+                    f"{year} poverty thresholds; weighted averages from "
+                    f"the {weighted_asec_year} CPS ASEC"
+                ),
+            },
+        }
     return {
         "record_set_id": record_set_id,
         "record_set_spec_id": f"{DOMAIN}.{token.split('.')[0]}.v1",
@@ -402,8 +422,10 @@ def _record_set(
         "entity": "family",
         "entity_role": "poverty_threshold_family_unit",
         "domain": "poverty_thresholds",
-        "provenance_class": "survey_aggregate" if weighted else "administrative",
-        **({"survey_instrument": f"{CPS_ASEC} (CPS ASEC)"} if weighted else {}),
+        "provenance_class": "survey_aggregate"
+        if weighted_metadata
+        else "administrative",
+        **weighted_metadata,
         "groupby_dimension": groupby,
         "shared_filters": filters,
         "shared_constraints": _constraints(filters),

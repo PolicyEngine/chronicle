@@ -61,6 +61,11 @@ record_sets:
   domain: poverty_thresholds
   provenance_class: survey_aggregate
   survey_instrument: Current Population Survey Annual Social and Economic Supplement (CPS ASEC)
+  period_coverage:
+    start_date: '2023-01-01'
+    end_date: '2023-12-31'
+    basis: calendar
+    source_period_label: 2023 poverty thresholds; weighted averages from the 2024 CPS ASEC
   groupby_dimension: us_poverty_thresholds.family_size
   shared_filters: {}
   shared_constraints: []
@@ -494,6 +499,11 @@ record_sets:
   domain: poverty_thresholds
   provenance_class: survey_aggregate
   survey_instrument: Current Population Survey Annual Social and Economic Supplement (CPS ASEC)
+  period_coverage:
+    start_date: '2023-01-01'
+    end_date: '2023-12-31'
+    basis: calendar
+    source_period_label: 2023 poverty thresholds; weighted averages from the 2024 CPS ASEC
   groupby_dimension: us_poverty_thresholds.family_size
   shared_filters:
     us_poverty_thresholds.householder_age: under_65
@@ -631,6 +641,11 @@ record_sets:
   domain: poverty_thresholds
   provenance_class: survey_aggregate
   survey_instrument: Current Population Survey Annual Social and Economic Supplement (CPS ASEC)
+  period_coverage:
+    start_date: '2023-01-01'
+    end_date: '2023-12-31'
+    basis: calendar
+    source_period_label: 2023 poverty thresholds; weighted averages from the 2024 CPS ASEC
   groupby_dimension: us_poverty_thresholds.family_size
   shared_filters:
     us_poverty_thresholds.householder_age: 65_and_over
