@@ -561,6 +561,7 @@ def build_usda_fns_school_food_package(root: Path = REPO_ROOT) -> dict[str, Any]
         "record_sets": record_sets,
     }
 
+
 SSA_5J1_PACKAGE_ID = "ssa-oasdi-table-5j1-2024"
 SSA_5J1_PACKAGE_PATH = Path("packages/ssa/oasdi_table_5j1_2024/source_package.yaml")
 SSA_5J1_RESOURCE_DIRECTORY = "data/ssa/oasdi_table_5j1_2024"
@@ -694,7 +695,9 @@ def build_ssa_oasdi_table_5j1_package(root: Path = REPO_ROOT) -> dict[str, Any]:
     for column, measure_id, label, concept in SSA_5J1_MEASURES:
         heading = worksheet[f"{column}{SSA_5J1_HEADER_ROW}"].value
         if heading != label:
-            raise ValueError(f"Table 5.J1 {column}{SSA_5J1_HEADER_ROW} reads {heading!r}")
+            raise ValueError(
+                f"Table 5.J1 {column}{SSA_5J1_HEADER_ROW} reads {heading!r}"
+            )
         measures.append(
             {
                 "measure_id": measure_id,
@@ -775,13 +778,328 @@ def build_ssa_oasdi_table_5j1_package(root: Path = REPO_ROOT) -> dict[str, Any]:
         ],
     }
 
+
+HUD_PSH_PACKAGE_ID = "hud-picture-subsidized-households-2024-us"
+HUD_PSH_PACKAGE_PATH = Path(
+    "packages/hud/picture_subsidized_households_2024_us/source_package.yaml"
+)
+HUD_PSH_RESOURCE_DIRECTORY = "data/hud/picture_subsidized_households_2024_us"
+HUD_PSH_SHEET = "USTotal_Extract31DEC2024"
+HUD_PROGRAM_DIMENSION = "us_housing_assistance.hud_program"
+# Program codes from the 2024 data dictionary's "program" variable.
+HUD_PROGRAM_VALUE_IDS = {
+    1: "all_hud_programs",
+    2: "public_housing",
+    3: "housing_choice_vouchers",
+    4: "moderate_rehabilitation",
+    5: "project_based_section_8",
+    6: "rent_supplement_rap",
+    7: "section_236_bmir",
+    8: "section_202_prac",
+    9: "section_811_prac",
+}
+# HUD's missing-value codes (dictionary, last page): -1 missing, -4 suppressed,
+# -5 non-reporting. A cell holding one of them gives no fact.
+HUD_MISSING_VALUE_CODES = frozenset({-1, -4, -5})
+
+
+@dataclass(frozen=True)
+class HudMeasure:
+    """One Picture of Subsidized Households variable read as a measure."""
+
+    variable: str
+    measure_id: str
+    label: str
+    concept: str
+    unit: str
+    aggregation: str
+
+
+@dataclass(frozen=True)
+class HudRecordSet:
+    """Picture variables that share an entity."""
+
+    token: str
+    entity: str
+    entity_role: str
+    notes: str
+    measures: tuple[HudMeasure, ...]
+
+
+HUD_RECORD_SETS = (
+    HudRecordSet(
+        token="units",
+        entity="dwelling",
+        entity_role="subsidized_unit",
+        notes=(
+            "Units under contract for federal subsidy and available for occupancy "
+            "at the Picture's December 2024 extract; federal spending per "
+            "unit-month averages over occupied units."
+        ),
+        measures=(
+            HudMeasure(
+                "total_units",
+                "subsidized_units_available",
+                "Subsidized units available",
+                "hud.subsidized_units_available",
+                "count",
+                "sum",
+            ),
+            HudMeasure(
+                "spending_per_month",
+                "average_hud_expenditure_per_unit_month",
+                "Average HUD expenditure per unit per month",
+                "hud.average_federal_spending_per_unit_month",
+                "usd_per_month",
+                "mean",
+            ),
+        ),
+    ),
+    HudRecordSet(
+        token="households",
+        entity="household",
+        entity_role="assisted_household",
+        notes=(
+            "Households reported as of December 2024 on forms HUD-50058 and "
+            "HUD-50059 with effective dates spanning the prior 18 months."
+        ),
+        measures=(
+            HudMeasure(
+                "number_reported",
+                "households_reported",
+                "Households reported",
+                "hud.assisted_households_reported",
+                "count",
+                "sum",
+            ),
+            HudMeasure(
+                "rent_per_month",
+                "average_household_rent_contribution_per_month",
+                "Average household contribution towards rent per month",
+                "hud.average_household_rent_contribution_per_month",
+                "usd_per_month",
+                "mean",
+            ),
+            HudMeasure(
+                "hh_income",
+                "average_household_income_per_year",
+                "Average household income per year",
+                "hud.average_assisted_household_income_per_year",
+                "usd",
+                "mean",
+            ),
+        ),
+    ),
+    HudRecordSet(
+        token="people",
+        entity="person",
+        entity_role="assisted_person",
+        notes=(
+            "People in the households reported as of December 2024, whose forms "
+            "have effective dates spanning the prior 18 months."
+        ),
+        measures=(
+            HudMeasure(
+                "people_total",
+                "people_total",
+                "Number of people",
+                "hud.people_in_reported_households",
+                "count",
+                "sum",
+            ),
+        ),
+    ),
+)
+
+
+def build_hud_picture_subsidized_households_package(
+    root: Path = REPO_ROOT,
+) -> dict[str, Any]:
+    """Build the 2024 Picture of Subsidized Households U.S. package."""
+    artifact_year = 2024
+    entry = _manifest_file(root, HUD_PSH_RESOURCE_DIRECTORY, artifact_year)
+    workbook = load_workbook(
+        root / "db" / HUD_PSH_RESOURCE_DIRECTORY / entry["filename"],
+        read_only=False,
+        data_only=True,
+    )
+    worksheet = workbook[HUD_PSH_SHEET]
+    header = {
+        cell.value: cell.column_letter
+        for cell in worksheet[1]
+        if isinstance(cell.value, str)
+    }
+    for required in (
+        "gsl",
+        "sumlevel",
+        "program_label",
+        "program",
+        *(m.variable for rs in HUD_RECORD_SETS for m in rs.measures),
+    ):
+        if required not in header:
+            raise ValueError(f"Picture header has no {required!r} column")
+    gsl, sumlevel = header["gsl"], header["sumlevel"]
+    program_label, program = header["program_label"], header["program"]
+
+    record_sets = []
+    seen_programs: set[int] = set()
+    for row_number in range(2, worksheet.max_row + 1):
+        code = worksheet[f"{program}{row_number}"].value
+        if code is None:
+            continue
+        if worksheet[f"{gsl}{row_number}"].value != "U.S. Total":
+            raise ValueError(f"Picture row {row_number} is not a U.S. total row")
+        if worksheet[f"{sumlevel}{row_number}"].value != 1:
+            raise ValueError(f"Picture row {row_number} is not summary level 1")
+        if code not in HUD_PROGRAM_VALUE_IDS or code in seen_programs:
+            raise ValueError(f"Unexpected Picture program code {code!r}")
+        seen_programs.add(code)
+        label = worksheet[f"{program_label}{row_number}"].value
+        value_id = HUD_PROGRAM_VALUE_IDS[code]
+        row = {
+            "value_id": value_id,
+            "label": label,
+            "ordinal": 0,
+            "row_number": row_number,
+            "expected_row_header_column": program_label,
+            "expected_row_header": label,
+            "guard_cells": [
+                {
+                    "column": gsl,
+                    "row": row_number,
+                    "expected_value": "U.S. Total",
+                    "label": "geographic summary level",
+                },
+                {
+                    "column": sumlevel,
+                    "row": row_number,
+                    "expected_value": 1,
+                    "label": "summary level code",
+                },
+                {
+                    "column": program,
+                    "row": row_number,
+                    "expected_value": code,
+                    "label": "program code",
+                },
+            ],
+            "filters": {HUD_PROGRAM_DIMENSION: value_id},
+            "constraints": [
+                {
+                    "variable": HUD_PROGRAM_DIMENSION,
+                    "operator": "==",
+                    "value": value_id,
+                    "label": "HUD program",
+                }
+            ],
+            "table_record_kind": "total" if code == 1 else "detail",
+        }
+        for record_set in HUD_RECORD_SETS:
+            measures = []
+            for measure in record_set.measures:
+                column = header[measure.variable]
+                value = worksheet[f"{column}{row_number}"].value
+                if not _is_number(value) or value in HUD_MISSING_VALUE_CODES:
+                    continue
+                if value < 0:
+                    raise ValueError(
+                        f"Picture {column}{row_number} holds an unlisted negative code"
+                    )
+                measures.append(
+                    {
+                        "measure_id": measure.measure_id,
+                        "label": measure.label,
+                        "ordinal": len(measures),
+                        "column": column,
+                        "source_column_id": measure.variable,
+                        "expected_column_header_row": 1,
+                        "expected_column_header": measure.variable,
+                        "concept": measure.concept,
+                        "source_concept": measure.concept,
+                        "concept_relation": "source_label",
+                        "concept_authority": "ledger-us",
+                        "unit": measure.unit,
+                        "aggregation": measure.aggregation,
+                        "expected_cell_type": "number",
+                    }
+                )
+            if not measures:
+                continue
+            record_set_id = f"hud.psh2024.us.{value_id}.{record_set.token}"
+            record_sets.append(
+                {
+                    "record_set_id": record_set_id,
+                    "provenance_class": "administrative",
+                    "record_set_spec_id": f"hud.psh.us_{record_set.token}.v1",
+                    "source_record_id_prefix": record_set_id,
+                    "sheet_name": HUD_PSH_SHEET,
+                    "period_type": "month",
+                    "period": "2024-12",
+                    "period_coverage": {
+                        "start_date": "2024-12-01",
+                        "end_date": "2024-12-31",
+                        "basis": "calendar",
+                        "source_period_label": (
+                            "Picture of Subsidized Households: 2024 "
+                            "(extract of 31 December 2024)"
+                        ),
+                        "notes": record_set.notes,
+                    },
+                    **US_GEOGRAPHY,
+                    "entity": record_set.entity,
+                    "entity_role": record_set.entity_role,
+                    "domain": "housing_assistance",
+                    "groupby_dimension": HUD_PROGRAM_DIMENSION,
+                    "rows": [row],
+                    "measures": measures,
+                }
+            )
+    if 1 not in seen_programs:
+        raise ValueError("Picture has no Summary of All HUD Programs row")
+
+    return {
+        "schema_version": schema_id("source_package"),
+        "package_id": HUD_PSH_PACKAGE_ID,
+        "label": (
+            "HUD Picture of Subsidized Households 2024, U.S. totals by program: "
+            "units, households, people and average spending, rent and income"
+        ),
+        "fixture": False,
+        "generated_by": GENERATED_BY,
+        "dimension_labels": {HUD_PROGRAM_DIMENSION: "HUD program"},
+        "artifact": {
+            "source_name": "hud",
+            "source_table": "Picture of Subsidized Households: 2024, U.S. total",
+            "resource_package": "db",
+            "resource_directory": HUD_PSH_RESOURCE_DIRECTORY,
+            "manifest": "manifest.yaml",
+            "vintage": "2024_census_2020_geographies",
+            "extracted_at": _extracted_date(entry),
+            "extraction_method": (
+                f"xlsx_used_range parse of sheet {HUD_PSH_SHEET} of HUD's Picture "
+                "of Subsidized Households 2024 U.S. file (US_2024_2020census.xlsx); "
+                "columns are found by their variable names in row 1, and cells "
+                "holding HUD's missing-value codes give no fact"
+            ),
+            "parser": "xlsx_used_range",
+            "artifact_year": artifact_year,
+            "sheet_name": HUD_PSH_SHEET,
+            "sheets": [HUD_PSH_SHEET],
+        },
+        "record_sets": record_sets,
+    }
+
+
 __all__ = [
+    "HUD_PSH_PACKAGE_ID",
+    "HUD_PSH_PACKAGE_PATH",
     "SCHOOL_FOOD_PACKAGE_ID",
     "SCHOOL_FOOD_PACKAGE_PATH",
     "SSA_5J1_PACKAGE_ID",
     "SSA_5J1_PACKAGE_PATH",
     "WIC_PACKAGE_ID",
     "WIC_PACKAGE_PATH",
+    "build_hud_picture_subsidized_households_package",
     "build_ssa_oasdi_table_5j1_package",
     "build_usda_fns_school_food_package",
     "build_usda_fns_wic_package",

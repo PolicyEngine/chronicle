@@ -13552,6 +13552,9 @@
       "total": "Total",
       "under_1": "No adjusted gross income"
     },
+    "usda_fns.national_scope": {
+      "united_states": "United States"
+    },
     "usda_snap.state_or_territory": {
       "ak": "Alaska",
       "al": "Alabama",

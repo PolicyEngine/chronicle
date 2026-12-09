@@ -1,0 +1,1907 @@
+schema_version: ledger.source_package.v1
+package_id: hud-picture-subsidized-households-2024-us
+label: 'HUD Picture of Subsidized Households 2024, U.S. totals by program: units, households, people and
+  average spending, rent and income'
+fixture: false
+generated_by: uv run python -m chronicle.sources.admin_packages
+dimension_labels:
+  us_housing_assistance.hud_program: HUD program
+artifact:
+  source_name: hud
+  source_table: 'Picture of Subsidized Households: 2024, U.S. total'
+  resource_package: db
+  resource_directory: data/hud/picture_subsidized_households_2024_us
+  manifest: manifest.yaml
+  vintage: 2024_census_2020_geographies
+  extracted_at: '2026-12-09'
+  extraction_method: xlsx_used_range parse of sheet USTotal_Extract31DEC2024 of HUD's Picture of Subsidized
+    Households 2024 U.S. file (US_2024_2020census.xlsx); columns are found by their variable names in
+    row 1, and cells holding HUD's missing-value codes give no fact
+  parser: xlsx_used_range
+  artifact_year: 2024
+  sheet_name: USTotal_Extract31DEC2024
+  sheets:
+  - USTotal_Extract31DEC2024
+record_sets:
+- record_set_id: hud.psh2024.us.all_hud_programs.units
+  provenance_class: administrative
+  record_set_spec_id: hud.psh.us_units.v1
+  source_record_id_prefix: hud.psh2024.us.all_hud_programs.units
+  sheet_name: USTotal_Extract31DEC2024
+  period_type: month
+  period: 2024-12
+  period_coverage:
+    start_date: '2024-12-01'
+    end_date: '2024-12-31'
+    basis: calendar
+    source_period_label: 'Picture of Subsidized Households: 2024 (extract of 31 December 2024)'
+    notes: Units under contract for federal subsidy and available for occupancy at the Picture's December
+      2024 extract; federal spending per unit-month averages over occupied units.
+  geography_id: 0100000US
+  geography_level: country
+  geography_name: United States
+  geography_vintage: current
+  entity: dwelling
+  entity_role: subsidized_unit
+  domain: housing_assistance
+  groupby_dimension: us_housing_assistance.hud_program
+  rows:
+  - value_id: all_hud_programs
+    label: Summary of All HUD Programs
+    ordinal: 0
+    row_number: 2
+    expected_row_header_column: E
+    expected_row_header: Summary of All HUD Programs
+    guard_cells:
+    - column: A
+      row: 2
+      expected_value: U.S. Total
+      label: geographic summary level
+    - column: D
+      row: 2
+      expected_value: 1
+      label: summary level code
+    - column: F
+      row: 2
+      expected_value: 1
+      label: program code
+    filters:
+      us_housing_assistance.hud_program: all_hud_programs
+    constraints:
+    - variable: us_housing_assistance.hud_program
+      operator: ==
+      value: all_hud_programs
+      label: HUD program
+    table_record_kind: total
+  measures:
+  - measure_id: subsidized_units_available
+    label: Subsidized units available
+    ordinal: 0
+    column: J
+    source_column_id: total_units
+    expected_column_header_row: 1
+    expected_column_header: total_units
+    concept: hud.subsidized_units_available
+    source_concept: hud.subsidized_units_available
+    concept_relation: source_label
+    concept_authority: ledger-us
+    unit: count
+    aggregation: sum
+    expected_cell_type: number
+  - measure_id: average_hud_expenditure_per_unit_month
+    label: Average HUD expenditure per unit per month
+    ordinal: 1
+    column: S
+    source_column_id: spending_per_month
+    expected_column_header_row: 1
+    expected_column_header: spending_per_month
+    concept: hud.average_federal_spending_per_unit_month
+    source_concept: hud.average_federal_spending_per_unit_month
+    concept_relation: source_label
+    concept_authority: ledger-us
+    unit: usd_per_month
+    aggregation: mean
+    expected_cell_type: number
+- record_set_id: hud.psh2024.us.all_hud_programs.households
+  provenance_class: administrative
+  record_set_spec_id: hud.psh.us_households.v1
+  source_record_id_prefix: hud.psh2024.us.all_hud_programs.households
+  sheet_name: USTotal_Extract31DEC2024
+  period_type: month
+  period: 2024-12
+  period_coverage:
+    start_date: '2024-12-01'
+    end_date: '2024-12-31'
+    basis: calendar
+    source_period_label: 'Picture of Subsidized Households: 2024 (extract of 31 December 2024)'
+    notes: Households reported as of December 2024 on forms HUD-50058 and HUD-50059 with effective dates
+      spanning the prior 18 months.
+  geography_id: 0100000US
+  geography_level: country
+  geography_name: United States
+  geography_vintage: current
+  entity: household
+  entity_role: assisted_household
+  domain: housing_assistance
+  groupby_dimension: us_housing_assistance.hud_program
+  rows:
+  - value_id: all_hud_programs
+    label: Summary of All HUD Programs
+    ordinal: 0
+    row_number: 2
+    expected_row_header_column: E
+    expected_row_header: Summary of All HUD Programs
+    guard_cells:
+    - column: A
+      row: 2
+      expected_value: U.S. Total
+      label: geographic summary level
+    - column: D
+      row: 2
+      expected_value: 1
+      label: summary level code
+    - column: F
+      row: 2
+      expected_value: 1
+      label: program code
+    filters:
+      us_housing_assistance.hud_program: all_hud_programs
+    constraints:
+    - variable: us_housing_assistance.hud_program
+      operator: ==
+      value: all_hud_programs
+      label: HUD program
+    table_record_kind: total
+  measures:
+  - measure_id: households_reported
+    label: Households reported
+    ordinal: 0
+    column: L
+    source_column_id: number_reported
+    expected_column_header_row: 1
+    expected_column_header: number_reported
+    concept: hud.assisted_households_reported
+    source_concept: hud.assisted_households_reported
+    concept_relation: source_label
+    concept_authority: ledger-us
+    unit: count
+    aggregation: sum
+    expected_cell_type: number
+  - measure_id: average_household_rent_contribution_per_month
+    label: Average household contribution towards rent per month
+    ordinal: 1
+    column: R
+    source_column_id: rent_per_month
+    expected_column_header_row: 1
+    expected_column_header: rent_per_month
+    concept: hud.average_household_rent_contribution_per_month
+    source_concept: hud.average_household_rent_contribution_per_month
+    concept_relation: source_label
+    concept_authority: ledger-us
+    unit: usd_per_month
+    aggregation: mean
+    expected_cell_type: number
+  - measure_id: average_household_income_per_year
+    label: Average household income per year
+    ordinal: 2
+    column: T
+    source_column_id: hh_income
+    expected_column_header_row: 1
+    expected_column_header: hh_income
+    concept: hud.average_assisted_household_income_per_year
+    source_concept: hud.average_assisted_household_income_per_year
+    concept_relation: source_label
+    concept_authority: ledger-us
+    unit: usd
+    aggregation: mean
+    expected_cell_type: number
+- record_set_id: hud.psh2024.us.all_hud_programs.people
+  provenance_class: administrative
+  record_set_spec_id: hud.psh.us_people.v1
+  source_record_id_prefix: hud.psh2024.us.all_hud_programs.people
+  sheet_name: USTotal_Extract31DEC2024
+  period_type: month
+  period: 2024-12
+  period_coverage:
+    start_date: '2024-12-01'
+    end_date: '2024-12-31'
+    basis: calendar
+    source_period_label: 'Picture of Subsidized Households: 2024 (extract of 31 December 2024)'
+    notes: People in the households reported as of December 2024, whose forms have effective dates spanning
+      the prior 18 months.
+  geography_id: 0100000US
+  geography_level: country
+  geography_name: United States
+  geography_vintage: current
+  entity: person
+  entity_role: assisted_person
+  domain: housing_assistance
+  groupby_dimension: us_housing_assistance.hud_program
+  rows:
+  - value_id: all_hud_programs
+    label: Summary of All HUD Programs
+    ordinal: 0
+    row_number: 2
+    expected_row_header_column: E
+    expected_row_header: Summary of All HUD Programs
+    guard_cells:
+    - column: A
+      row: 2
+      expected_value: U.S. Total
+      label: geographic summary level
+    - column: D
+      row: 2
+      expected_value: 1
+      label: summary level code
+    - column: F
+      row: 2
+      expected_value: 1
+      label: program code
+    filters:
+      us_housing_assistance.hud_program: all_hud_programs
+    constraints:
+    - variable: us_housing_assistance.hud_program
+      operator: ==
+      value: all_hud_programs
+      label: HUD program
+    table_record_kind: total
+  measures:
+  - measure_id: people_total
+    label: Number of people
+    ordinal: 0
+    column: Q
+    source_column_id: people_total
+    expected_column_header_row: 1
+    expected_column_header: people_total
+    concept: hud.people_in_reported_households
+    source_concept: hud.people_in_reported_households
+    concept_relation: source_label
+    concept_authority: ledger-us
+    unit: count
+    aggregation: sum
+    expected_cell_type: number
+- record_set_id: hud.psh2024.us.public_housing.units
+  provenance_class: administrative
+  record_set_spec_id: hud.psh.us_units.v1
+  source_record_id_prefix: hud.psh2024.us.public_housing.units
+  sheet_name: USTotal_Extract31DEC2024
+  period_type: month
+  period: 2024-12
+  period_coverage:
+    start_date: '2024-12-01'
+    end_date: '2024-12-31'
+    basis: calendar
+    source_period_label: 'Picture of Subsidized Households: 2024 (extract of 31 December 2024)'
+    notes: Units under contract for federal subsidy and available for occupancy at the Picture's December
+      2024 extract; federal spending per unit-month averages over occupied units.
+  geography_id: 0100000US
+  geography_level: country
+  geography_name: United States
+  geography_vintage: current
+  entity: dwelling
+  entity_role: subsidized_unit
+  domain: housing_assistance
+  groupby_dimension: us_housing_assistance.hud_program
+  rows:
+  - value_id: public_housing
+    label: Public Housing
+    ordinal: 0
+    row_number: 3
+    expected_row_header_column: E
+    expected_row_header: Public Housing
+    guard_cells:
+    - column: A
+      row: 3
+      expected_value: U.S. Total
+      label: geographic summary level
+    - column: D
+      row: 3
+      expected_value: 1
+      label: summary level code
+    - column: F
+      row: 3
+      expected_value: 2
+      label: program code
+    filters:
+      us_housing_assistance.hud_program: public_housing
+    constraints:
+    - variable: us_housing_assistance.hud_program
+      operator: ==
+      value: public_housing
+      label: HUD program
+    table_record_kind: detail
+  measures:
+  - measure_id: subsidized_units_available
+    label: Subsidized units available
+    ordinal: 0
+    column: J
+    source_column_id: total_units
+    expected_column_header_row: 1
+    expected_column_header: total_units
+    concept: hud.subsidized_units_available
+    source_concept: hud.subsidized_units_available
+    concept_relation: source_label
+    concept_authority: ledger-us
+    unit: count
+    aggregation: sum
+    expected_cell_type: number
+  - measure_id: average_hud_expenditure_per_unit_month
+    label: Average HUD expenditure per unit per month
+    ordinal: 1
+    column: S
+    source_column_id: spending_per_month
+    expected_column_header_row: 1
+    expected_column_header: spending_per_month
+    concept: hud.average_federal_spending_per_unit_month
+    source_concept: hud.average_federal_spending_per_unit_month
+    concept_relation: source_label
+    concept_authority: ledger-us
+    unit: usd_per_month
+    aggregation: mean
+    expected_cell_type: number
+- record_set_id: hud.psh2024.us.public_housing.households
+  provenance_class: administrative
+  record_set_spec_id: hud.psh.us_households.v1
+  source_record_id_prefix: hud.psh2024.us.public_housing.households
+  sheet_name: USTotal_Extract31DEC2024
+  period_type: month
+  period: 2024-12
+  period_coverage:
+    start_date: '2024-12-01'
+    end_date: '2024-12-31'
+    basis: calendar
+    source_period_label: 'Picture of Subsidized Households: 2024 (extract of 31 December 2024)'
+    notes: Households reported as of December 2024 on forms HUD-50058 and HUD-50059 with effective dates
+      spanning the prior 18 months.
+  geography_id: 0100000US
+  geography_level: country
+  geography_name: United States
+  geography_vintage: current
+  entity: household
+  entity_role: assisted_household
+  domain: housing_assistance
+  groupby_dimension: us_housing_assistance.hud_program
+  rows:
+  - value_id: public_housing
+    label: Public Housing
+    ordinal: 0
+    row_number: 3
+    expected_row_header_column: E
+    expected_row_header: Public Housing
+    guard_cells:
+    - column: A
+      row: 3
+      expected_value: U.S. Total
+      label: geographic summary level
+    - column: D
+      row: 3
+      expected_value: 1
+      label: summary level code
+    - column: F
+      row: 3
+      expected_value: 2
+      label: program code
+    filters:
+      us_housing_assistance.hud_program: public_housing
+    constraints:
+    - variable: us_housing_assistance.hud_program
+      operator: ==
+      value: public_housing
+      label: HUD program
+    table_record_kind: detail
+  measures:
+  - measure_id: households_reported
+    label: Households reported
+    ordinal: 0
+    column: L
+    source_column_id: number_reported
+    expected_column_header_row: 1
+    expected_column_header: number_reported
+    concept: hud.assisted_households_reported
+    source_concept: hud.assisted_households_reported
+    concept_relation: source_label
+    concept_authority: ledger-us
+    unit: count
+    aggregation: sum
+    expected_cell_type: number
+  - measure_id: average_household_rent_contribution_per_month
+    label: Average household contribution towards rent per month
+    ordinal: 1
+    column: R
+    source_column_id: rent_per_month
+    expected_column_header_row: 1
+    expected_column_header: rent_per_month
+    concept: hud.average_household_rent_contribution_per_month
+    source_concept: hud.average_household_rent_contribution_per_month
+    concept_relation: source_label
+    concept_authority: ledger-us
+    unit: usd_per_month
+    aggregation: mean
+    expected_cell_type: number
+  - measure_id: average_household_income_per_year
+    label: Average household income per year
+    ordinal: 2
+    column: T
+    source_column_id: hh_income
+    expected_column_header_row: 1
+    expected_column_header: hh_income
+    concept: hud.average_assisted_household_income_per_year
+    source_concept: hud.average_assisted_household_income_per_year
+    concept_relation: source_label
+    concept_authority: ledger-us
+    unit: usd
+    aggregation: mean
+    expected_cell_type: number
+- record_set_id: hud.psh2024.us.public_housing.people
+  provenance_class: administrative
+  record_set_spec_id: hud.psh.us_people.v1
+  source_record_id_prefix: hud.psh2024.us.public_housing.people
+  sheet_name: USTotal_Extract31DEC2024
+  period_type: month
+  period: 2024-12
+  period_coverage:
+    start_date: '2024-12-01'
+    end_date: '2024-12-31'
+    basis: calendar
+    source_period_label: 'Picture of Subsidized Households: 2024 (extract of 31 December 2024)'
+    notes: People in the households reported as of December 2024, whose forms have effective dates spanning
+      the prior 18 months.
+  geography_id: 0100000US
+  geography_level: country
+  geography_name: United States
+  geography_vintage: current
+  entity: person
+  entity_role: assisted_person
+  domain: housing_assistance
+  groupby_dimension: us_housing_assistance.hud_program
+  rows:
+  - value_id: public_housing
+    label: Public Housing
+    ordinal: 0
+    row_number: 3
+    expected_row_header_column: E
+    expected_row_header: Public Housing
+    guard_cells:
+    - column: A
+      row: 3
+      expected_value: U.S. Total
+      label: geographic summary level
+    - column: D
+      row: 3
+      expected_value: 1
+      label: summary level code
+    - column: F
+      row: 3
+      expected_value: 2
+      label: program code
+    filters:
+      us_housing_assistance.hud_program: public_housing
+    constraints:
+    - variable: us_housing_assistance.hud_program
+      operator: ==
+      value: public_housing
+      label: HUD program
+    table_record_kind: detail
+  measures:
+  - measure_id: people_total
+    label: Number of people
+    ordinal: 0
+    column: Q
+    source_column_id: people_total
+    expected_column_header_row: 1
+    expected_column_header: people_total
+    concept: hud.people_in_reported_households
+    source_concept: hud.people_in_reported_households
+    concept_relation: source_label
+    concept_authority: ledger-us
+    unit: count
+    aggregation: sum
+    expected_cell_type: number
+- record_set_id: hud.psh2024.us.housing_choice_vouchers.units
+  provenance_class: administrative
+  record_set_spec_id: hud.psh.us_units.v1
+  source_record_id_prefix: hud.psh2024.us.housing_choice_vouchers.units
+  sheet_name: USTotal_Extract31DEC2024
+  period_type: month
+  period: 2024-12
+  period_coverage:
+    start_date: '2024-12-01'
+    end_date: '2024-12-31'
+    basis: calendar
+    source_period_label: 'Picture of Subsidized Households: 2024 (extract of 31 December 2024)'
+    notes: Units under contract for federal subsidy and available for occupancy at the Picture's December
+      2024 extract; federal spending per unit-month averages over occupied units.
+  geography_id: 0100000US
+  geography_level: country
+  geography_name: United States
+  geography_vintage: current
+  entity: dwelling
+  entity_role: subsidized_unit
+  domain: housing_assistance
+  groupby_dimension: us_housing_assistance.hud_program
+  rows:
+  - value_id: housing_choice_vouchers
+    label: Housing Choice Vouchers
+    ordinal: 0
+    row_number: 4
+    expected_row_header_column: E
+    expected_row_header: Housing Choice Vouchers
+    guard_cells:
+    - column: A
+      row: 4
+      expected_value: U.S. Total
+      label: geographic summary level
+    - column: D
+      row: 4
+      expected_value: 1
+      label: summary level code
+    - column: F
+      row: 4
+      expected_value: 3
+      label: program code
+    filters:
+      us_housing_assistance.hud_program: housing_choice_vouchers
+    constraints:
+    - variable: us_housing_assistance.hud_program
+      operator: ==
+      value: housing_choice_vouchers
+      label: HUD program
+    table_record_kind: detail
+  measures:
+  - measure_id: subsidized_units_available
+    label: Subsidized units available
+    ordinal: 0
+    column: J
+    source_column_id: total_units
+    expected_column_header_row: 1
+    expected_column_header: total_units
+    concept: hud.subsidized_units_available
+    source_concept: hud.subsidized_units_available
+    concept_relation: source_label
+    concept_authority: ledger-us
+    unit: count
+    aggregation: sum
+    expected_cell_type: number
+  - measure_id: average_hud_expenditure_per_unit_month
+    label: Average HUD expenditure per unit per month
+    ordinal: 1
+    column: S
+    source_column_id: spending_per_month
+    expected_column_header_row: 1
+    expected_column_header: spending_per_month
+    concept: hud.average_federal_spending_per_unit_month
+    source_concept: hud.average_federal_spending_per_unit_month
+    concept_relation: source_label
+    concept_authority: ledger-us
+    unit: usd_per_month
+    aggregation: mean
+    expected_cell_type: number
+- record_set_id: hud.psh2024.us.housing_choice_vouchers.households
+  provenance_class: administrative
+  record_set_spec_id: hud.psh.us_households.v1
+  source_record_id_prefix: hud.psh2024.us.housing_choice_vouchers.households
+  sheet_name: USTotal_Extract31DEC2024
+  period_type: month
+  period: 2024-12
+  period_coverage:
+    start_date: '2024-12-01'
+    end_date: '2024-12-31'
+    basis: calendar
+    source_period_label: 'Picture of Subsidized Households: 2024 (extract of 31 December 2024)'
+    notes: Households reported as of December 2024 on forms HUD-50058 and HUD-50059 with effective dates
+      spanning the prior 18 months.
+  geography_id: 0100000US
+  geography_level: country
+  geography_name: United States
+  geography_vintage: current
+  entity: household
+  entity_role: assisted_household
+  domain: housing_assistance
+  groupby_dimension: us_housing_assistance.hud_program
+  rows:
+  - value_id: housing_choice_vouchers
+    label: Housing Choice Vouchers
+    ordinal: 0
+    row_number: 4
+    expected_row_header_column: E
+    expected_row_header: Housing Choice Vouchers
+    guard_cells:
+    - column: A
+      row: 4
+      expected_value: U.S. Total
+      label: geographic summary level
+    - column: D
+      row: 4
+      expected_value: 1
+      label: summary level code
+    - column: F
+      row: 4
+      expected_value: 3
+      label: program code
+    filters:
+      us_housing_assistance.hud_program: housing_choice_vouchers
+    constraints:
+    - variable: us_housing_assistance.hud_program
+      operator: ==
+      value: housing_choice_vouchers
+      label: HUD program
+    table_record_kind: detail
+  measures:
+  - measure_id: households_reported
+    label: Households reported
+    ordinal: 0
+    column: L
+    source_column_id: number_reported
+    expected_column_header_row: 1
+    expected_column_header: number_reported
+    concept: hud.assisted_households_reported
+    source_concept: hud.assisted_households_reported
+    concept_relation: source_label
+    concept_authority: ledger-us
+    unit: count
+    aggregation: sum
+    expected_cell_type: number
+  - measure_id: average_household_rent_contribution_per_month
+    label: Average household contribution towards rent per month
+    ordinal: 1
+    column: R
+    source_column_id: rent_per_month
+    expected_column_header_row: 1
+    expected_column_header: rent_per_month
+    concept: hud.average_household_rent_contribution_per_month
+    source_concept: hud.average_household_rent_contribution_per_month
+    concept_relation: source_label
+    concept_authority: ledger-us
+    unit: usd_per_month
+    aggregation: mean
+    expected_cell_type: number
+  - measure_id: average_household_income_per_year
+    label: Average household income per year
+    ordinal: 2
+    column: T
+    source_column_id: hh_income
+    expected_column_header_row: 1
+    expected_column_header: hh_income
+    concept: hud.average_assisted_household_income_per_year
+    source_concept: hud.average_assisted_household_income_per_year
+    concept_relation: source_label
+    concept_authority: ledger-us
+    unit: usd
+    aggregation: mean
+    expected_cell_type: number
+- record_set_id: hud.psh2024.us.housing_choice_vouchers.people
+  provenance_class: administrative
+  record_set_spec_id: hud.psh.us_people.v1
+  source_record_id_prefix: hud.psh2024.us.housing_choice_vouchers.people
+  sheet_name: USTotal_Extract31DEC2024
+  period_type: month
+  period: 2024-12
+  period_coverage:
+    start_date: '2024-12-01'
+    end_date: '2024-12-31'
+    basis: calendar
+    source_period_label: 'Picture of Subsidized Households: 2024 (extract of 31 December 2024)'
+    notes: People in the households reported as of December 2024, whose forms have effective dates spanning
+      the prior 18 months.
+  geography_id: 0100000US
+  geography_level: country
+  geography_name: United States
+  geography_vintage: current
+  entity: person
+  entity_role: assisted_person
+  domain: housing_assistance
+  groupby_dimension: us_housing_assistance.hud_program
+  rows:
+  - value_id: housing_choice_vouchers
+    label: Housing Choice Vouchers
+    ordinal: 0
+    row_number: 4
+    expected_row_header_column: E
+    expected_row_header: Housing Choice Vouchers
+    guard_cells:
+    - column: A
+      row: 4
+      expected_value: U.S. Total
+      label: geographic summary level
+    - column: D
+      row: 4
+      expected_value: 1
+      label: summary level code
+    - column: F
+      row: 4
+      expected_value: 3
+      label: program code
+    filters:
+      us_housing_assistance.hud_program: housing_choice_vouchers
+    constraints:
+    - variable: us_housing_assistance.hud_program
+      operator: ==
+      value: housing_choice_vouchers
+      label: HUD program
+    table_record_kind: detail
+  measures:
+  - measure_id: people_total
+    label: Number of people
+    ordinal: 0
+    column: Q
+    source_column_id: people_total
+    expected_column_header_row: 1
+    expected_column_header: people_total
+    concept: hud.people_in_reported_households
+    source_concept: hud.people_in_reported_households
+    concept_relation: source_label
+    concept_authority: ledger-us
+    unit: count
+    aggregation: sum
+    expected_cell_type: number
+- record_set_id: hud.psh2024.us.moderate_rehabilitation.units
+  provenance_class: administrative
+  record_set_spec_id: hud.psh.us_units.v1
+  source_record_id_prefix: hud.psh2024.us.moderate_rehabilitation.units
+  sheet_name: USTotal_Extract31DEC2024
+  period_type: month
+  period: 2024-12
+  period_coverage:
+    start_date: '2024-12-01'
+    end_date: '2024-12-31'
+    basis: calendar
+    source_period_label: 'Picture of Subsidized Households: 2024 (extract of 31 December 2024)'
+    notes: Units under contract for federal subsidy and available for occupancy at the Picture's December
+      2024 extract; federal spending per unit-month averages over occupied units.
+  geography_id: 0100000US
+  geography_level: country
+  geography_name: United States
+  geography_vintage: current
+  entity: dwelling
+  entity_role: subsidized_unit
+  domain: housing_assistance
+  groupby_dimension: us_housing_assistance.hud_program
+  rows:
+  - value_id: moderate_rehabilitation
+    label: Mod Rehab
+    ordinal: 0
+    row_number: 5
+    expected_row_header_column: E
+    expected_row_header: Mod Rehab
+    guard_cells:
+    - column: A
+      row: 5
+      expected_value: U.S. Total
+      label: geographic summary level
+    - column: D
+      row: 5
+      expected_value: 1
+      label: summary level code
+    - column: F
+      row: 5
+      expected_value: 4
+      label: program code
+    filters:
+      us_housing_assistance.hud_program: moderate_rehabilitation
+    constraints:
+    - variable: us_housing_assistance.hud_program
+      operator: ==
+      value: moderate_rehabilitation
+      label: HUD program
+    table_record_kind: detail
+  measures:
+  - measure_id: subsidized_units_available
+    label: Subsidized units available
+    ordinal: 0
+    column: J
+    source_column_id: total_units
+    expected_column_header_row: 1
+    expected_column_header: total_units
+    concept: hud.subsidized_units_available
+    source_concept: hud.subsidized_units_available
+    concept_relation: source_label
+    concept_authority: ledger-us
+    unit: count
+    aggregation: sum
+    expected_cell_type: number
+  - measure_id: average_hud_expenditure_per_unit_month
+    label: Average HUD expenditure per unit per month
+    ordinal: 1
+    column: S
+    source_column_id: spending_per_month
+    expected_column_header_row: 1
+    expected_column_header: spending_per_month
+    concept: hud.average_federal_spending_per_unit_month
+    source_concept: hud.average_federal_spending_per_unit_month
+    concept_relation: source_label
+    concept_authority: ledger-us
+    unit: usd_per_month
+    aggregation: mean
+    expected_cell_type: number
+- record_set_id: hud.psh2024.us.moderate_rehabilitation.households
+  provenance_class: administrative
+  record_set_spec_id: hud.psh.us_households.v1
+  source_record_id_prefix: hud.psh2024.us.moderate_rehabilitation.households
+  sheet_name: USTotal_Extract31DEC2024
+  period_type: month
+  period: 2024-12
+  period_coverage:
+    start_date: '2024-12-01'
+    end_date: '2024-12-31'
+    basis: calendar
+    source_period_label: 'Picture of Subsidized Households: 2024 (extract of 31 December 2024)'
+    notes: Households reported as of December 2024 on forms HUD-50058 and HUD-50059 with effective dates
+      spanning the prior 18 months.
+  geography_id: 0100000US
+  geography_level: country
+  geography_name: United States
+  geography_vintage: current
+  entity: household
+  entity_role: assisted_household
+  domain: housing_assistance
+  groupby_dimension: us_housing_assistance.hud_program
+  rows:
+  - value_id: moderate_rehabilitation
+    label: Mod Rehab
+    ordinal: 0
+    row_number: 5
+    expected_row_header_column: E
+    expected_row_header: Mod Rehab
+    guard_cells:
+    - column: A
+      row: 5
+      expected_value: U.S. Total
+      label: geographic summary level
+    - column: D
+      row: 5
+      expected_value: 1
+      label: summary level code
+    - column: F
+      row: 5
+      expected_value: 4
+      label: program code
+    filters:
+      us_housing_assistance.hud_program: moderate_rehabilitation
+    constraints:
+    - variable: us_housing_assistance.hud_program
+      operator: ==
+      value: moderate_rehabilitation
+      label: HUD program
+    table_record_kind: detail
+  measures:
+  - measure_id: households_reported
+    label: Households reported
+    ordinal: 0
+    column: L
+    source_column_id: number_reported
+    expected_column_header_row: 1
+    expected_column_header: number_reported
+    concept: hud.assisted_households_reported
+    source_concept: hud.assisted_households_reported
+    concept_relation: source_label
+    concept_authority: ledger-us
+    unit: count
+    aggregation: sum
+    expected_cell_type: number
+  - measure_id: average_household_rent_contribution_per_month
+    label: Average household contribution towards rent per month
+    ordinal: 1
+    column: R
+    source_column_id: rent_per_month
+    expected_column_header_row: 1
+    expected_column_header: rent_per_month
+    concept: hud.average_household_rent_contribution_per_month
+    source_concept: hud.average_household_rent_contribution_per_month
+    concept_relation: source_label
+    concept_authority: ledger-us
+    unit: usd_per_month
+    aggregation: mean
+    expected_cell_type: number
+  - measure_id: average_household_income_per_year
+    label: Average household income per year
+    ordinal: 2
+    column: T
+    source_column_id: hh_income
+    expected_column_header_row: 1
+    expected_column_header: hh_income
+    concept: hud.average_assisted_household_income_per_year
+    source_concept: hud.average_assisted_household_income_per_year
+    concept_relation: source_label
+    concept_authority: ledger-us
+    unit: usd
+    aggregation: mean
+    expected_cell_type: number
+- record_set_id: hud.psh2024.us.moderate_rehabilitation.people
+  provenance_class: administrative
+  record_set_spec_id: hud.psh.us_people.v1
+  source_record_id_prefix: hud.psh2024.us.moderate_rehabilitation.people
+  sheet_name: USTotal_Extract31DEC2024
+  period_type: month
+  period: 2024-12
+  period_coverage:
+    start_date: '2024-12-01'
+    end_date: '2024-12-31'
+    basis: calendar
+    source_period_label: 'Picture of Subsidized Households: 2024 (extract of 31 December 2024)'
+    notes: People in the households reported as of December 2024, whose forms have effective dates spanning
+      the prior 18 months.
+  geography_id: 0100000US
+  geography_level: country
+  geography_name: United States
+  geography_vintage: current
+  entity: person
+  entity_role: assisted_person
+  domain: housing_assistance
+  groupby_dimension: us_housing_assistance.hud_program
+  rows:
+  - value_id: moderate_rehabilitation
+    label: Mod Rehab
+    ordinal: 0
+    row_number: 5
+    expected_row_header_column: E
+    expected_row_header: Mod Rehab
+    guard_cells:
+    - column: A
+      row: 5
+      expected_value: U.S. Total
+      label: geographic summary level
+    - column: D
+      row: 5
+      expected_value: 1
+      label: summary level code
+    - column: F
+      row: 5
+      expected_value: 4
+      label: program code
+    filters:
+      us_housing_assistance.hud_program: moderate_rehabilitation
+    constraints:
+    - variable: us_housing_assistance.hud_program
+      operator: ==
+      value: moderate_rehabilitation
+      label: HUD program
+    table_record_kind: detail
+  measures:
+  - measure_id: people_total
+    label: Number of people
+    ordinal: 0
+    column: Q
+    source_column_id: people_total
+    expected_column_header_row: 1
+    expected_column_header: people_total
+    concept: hud.people_in_reported_households
+    source_concept: hud.people_in_reported_households
+    concept_relation: source_label
+    concept_authority: ledger-us
+    unit: count
+    aggregation: sum
+    expected_cell_type: number
+- record_set_id: hud.psh2024.us.project_based_section_8.units
+  provenance_class: administrative
+  record_set_spec_id: hud.psh.us_units.v1
+  source_record_id_prefix: hud.psh2024.us.project_based_section_8.units
+  sheet_name: USTotal_Extract31DEC2024
+  period_type: month
+  period: 2024-12
+  period_coverage:
+    start_date: '2024-12-01'
+    end_date: '2024-12-31'
+    basis: calendar
+    source_period_label: 'Picture of Subsidized Households: 2024 (extract of 31 December 2024)'
+    notes: Units under contract for federal subsidy and available for occupancy at the Picture's December
+      2024 extract; federal spending per unit-month averages over occupied units.
+  geography_id: 0100000US
+  geography_level: country
+  geography_name: United States
+  geography_vintage: current
+  entity: dwelling
+  entity_role: subsidized_unit
+  domain: housing_assistance
+  groupby_dimension: us_housing_assistance.hud_program
+  rows:
+  - value_id: project_based_section_8
+    label: Project Based Section 8
+    ordinal: 0
+    row_number: 6
+    expected_row_header_column: E
+    expected_row_header: Project Based Section 8
+    guard_cells:
+    - column: A
+      row: 6
+      expected_value: U.S. Total
+      label: geographic summary level
+    - column: D
+      row: 6
+      expected_value: 1
+      label: summary level code
+    - column: F
+      row: 6
+      expected_value: 5
+      label: program code
+    filters:
+      us_housing_assistance.hud_program: project_based_section_8
+    constraints:
+    - variable: us_housing_assistance.hud_program
+      operator: ==
+      value: project_based_section_8
+      label: HUD program
+    table_record_kind: detail
+  measures:
+  - measure_id: subsidized_units_available
+    label: Subsidized units available
+    ordinal: 0
+    column: J
+    source_column_id: total_units
+    expected_column_header_row: 1
+    expected_column_header: total_units
+    concept: hud.subsidized_units_available
+    source_concept: hud.subsidized_units_available
+    concept_relation: source_label
+    concept_authority: ledger-us
+    unit: count
+    aggregation: sum
+    expected_cell_type: number
+  - measure_id: average_hud_expenditure_per_unit_month
+    label: Average HUD expenditure per unit per month
+    ordinal: 1
+    column: S
+    source_column_id: spending_per_month
+    expected_column_header_row: 1
+    expected_column_header: spending_per_month
+    concept: hud.average_federal_spending_per_unit_month
+    source_concept: hud.average_federal_spending_per_unit_month
+    concept_relation: source_label
+    concept_authority: ledger-us
+    unit: usd_per_month
+    aggregation: mean
+    expected_cell_type: number
+- record_set_id: hud.psh2024.us.project_based_section_8.households
+  provenance_class: administrative
+  record_set_spec_id: hud.psh.us_households.v1
+  source_record_id_prefix: hud.psh2024.us.project_based_section_8.households
+  sheet_name: USTotal_Extract31DEC2024
+  period_type: month
+  period: 2024-12
+  period_coverage:
+    start_date: '2024-12-01'
+    end_date: '2024-12-31'
+    basis: calendar
+    source_period_label: 'Picture of Subsidized Households: 2024 (extract of 31 December 2024)'
+    notes: Households reported as of December 2024 on forms HUD-50058 and HUD-50059 with effective dates
+      spanning the prior 18 months.
+  geography_id: 0100000US
+  geography_level: country
+  geography_name: United States
+  geography_vintage: current
+  entity: household
+  entity_role: assisted_household
+  domain: housing_assistance
+  groupby_dimension: us_housing_assistance.hud_program
+  rows:
+  - value_id: project_based_section_8
+    label: Project Based Section 8
+    ordinal: 0
+    row_number: 6
+    expected_row_header_column: E
+    expected_row_header: Project Based Section 8
+    guard_cells:
+    - column: A
+      row: 6
+      expected_value: U.S. Total
+      label: geographic summary level
+    - column: D
+      row: 6
+      expected_value: 1
+      label: summary level code
+    - column: F
+      row: 6
+      expected_value: 5
+      label: program code
+    filters:
+      us_housing_assistance.hud_program: project_based_section_8
+    constraints:
+    - variable: us_housing_assistance.hud_program
+      operator: ==
+      value: project_based_section_8
+      label: HUD program
+    table_record_kind: detail
+  measures:
+  - measure_id: households_reported
+    label: Households reported
+    ordinal: 0
+    column: L
+    source_column_id: number_reported
+    expected_column_header_row: 1
+    expected_column_header: number_reported
+    concept: hud.assisted_households_reported
+    source_concept: hud.assisted_households_reported
+    concept_relation: source_label
+    concept_authority: ledger-us
+    unit: count
+    aggregation: sum
+    expected_cell_type: number
+  - measure_id: average_household_rent_contribution_per_month
+    label: Average household contribution towards rent per month
+    ordinal: 1
+    column: R
+    source_column_id: rent_per_month
+    expected_column_header_row: 1
+    expected_column_header: rent_per_month
+    concept: hud.average_household_rent_contribution_per_month
+    source_concept: hud.average_household_rent_contribution_per_month
+    concept_relation: source_label
+    concept_authority: ledger-us
+    unit: usd_per_month
+    aggregation: mean
+    expected_cell_type: number
+  - measure_id: average_household_income_per_year
+    label: Average household income per year
+    ordinal: 2
+    column: T
+    source_column_id: hh_income
+    expected_column_header_row: 1
+    expected_column_header: hh_income
+    concept: hud.average_assisted_household_income_per_year
+    source_concept: hud.average_assisted_household_income_per_year
+    concept_relation: source_label
+    concept_authority: ledger-us
+    unit: usd
+    aggregation: mean
+    expected_cell_type: number
+- record_set_id: hud.psh2024.us.project_based_section_8.people
+  provenance_class: administrative
+  record_set_spec_id: hud.psh.us_people.v1
+  source_record_id_prefix: hud.psh2024.us.project_based_section_8.people
+  sheet_name: USTotal_Extract31DEC2024
+  period_type: month
+  period: 2024-12
+  period_coverage:
+    start_date: '2024-12-01'
+    end_date: '2024-12-31'
+    basis: calendar
+    source_period_label: 'Picture of Subsidized Households: 2024 (extract of 31 December 2024)'
+    notes: People in the households reported as of December 2024, whose forms have effective dates spanning
+      the prior 18 months.
+  geography_id: 0100000US
+  geography_level: country
+  geography_name: United States
+  geography_vintage: current
+  entity: person
+  entity_role: assisted_person
+  domain: housing_assistance
+  groupby_dimension: us_housing_assistance.hud_program
+  rows:
+  - value_id: project_based_section_8
+    label: Project Based Section 8
+    ordinal: 0
+    row_number: 6
+    expected_row_header_column: E
+    expected_row_header: Project Based Section 8
+    guard_cells:
+    - column: A
+      row: 6
+      expected_value: U.S. Total
+      label: geographic summary level
+    - column: D
+      row: 6
+      expected_value: 1
+      label: summary level code
+    - column: F
+      row: 6
+      expected_value: 5
+      label: program code
+    filters:
+      us_housing_assistance.hud_program: project_based_section_8
+    constraints:
+    - variable: us_housing_assistance.hud_program
+      operator: ==
+      value: project_based_section_8
+      label: HUD program
+    table_record_kind: detail
+  measures:
+  - measure_id: people_total
+    label: Number of people
+    ordinal: 0
+    column: Q
+    source_column_id: people_total
+    expected_column_header_row: 1
+    expected_column_header: people_total
+    concept: hud.people_in_reported_households
+    source_concept: hud.people_in_reported_households
+    concept_relation: source_label
+    concept_authority: ledger-us
+    unit: count
+    aggregation: sum
+    expected_cell_type: number
+- record_set_id: hud.psh2024.us.section_236_bmir.units
+  provenance_class: administrative
+  record_set_spec_id: hud.psh.us_units.v1
+  source_record_id_prefix: hud.psh2024.us.section_236_bmir.units
+  sheet_name: USTotal_Extract31DEC2024
+  period_type: month
+  period: 2024-12
+  period_coverage:
+    start_date: '2024-12-01'
+    end_date: '2024-12-31'
+    basis: calendar
+    source_period_label: 'Picture of Subsidized Households: 2024 (extract of 31 December 2024)'
+    notes: Units under contract for federal subsidy and available for occupancy at the Picture's December
+      2024 extract; federal spending per unit-month averages over occupied units.
+  geography_id: 0100000US
+  geography_level: country
+  geography_name: United States
+  geography_vintage: current
+  entity: dwelling
+  entity_role: subsidized_unit
+  domain: housing_assistance
+  groupby_dimension: us_housing_assistance.hud_program
+  rows:
+  - value_id: section_236_bmir
+    label: S236/BMIR
+    ordinal: 0
+    row_number: 7
+    expected_row_header_column: E
+    expected_row_header: S236/BMIR
+    guard_cells:
+    - column: A
+      row: 7
+      expected_value: U.S. Total
+      label: geographic summary level
+    - column: D
+      row: 7
+      expected_value: 1
+      label: summary level code
+    - column: F
+      row: 7
+      expected_value: 7
+      label: program code
+    filters:
+      us_housing_assistance.hud_program: section_236_bmir
+    constraints:
+    - variable: us_housing_assistance.hud_program
+      operator: ==
+      value: section_236_bmir
+      label: HUD program
+    table_record_kind: detail
+  measures:
+  - measure_id: subsidized_units_available
+    label: Subsidized units available
+    ordinal: 0
+    column: J
+    source_column_id: total_units
+    expected_column_header_row: 1
+    expected_column_header: total_units
+    concept: hud.subsidized_units_available
+    source_concept: hud.subsidized_units_available
+    concept_relation: source_label
+    concept_authority: ledger-us
+    unit: count
+    aggregation: sum
+    expected_cell_type: number
+- record_set_id: hud.psh2024.us.section_236_bmir.households
+  provenance_class: administrative
+  record_set_spec_id: hud.psh.us_households.v1
+  source_record_id_prefix: hud.psh2024.us.section_236_bmir.households
+  sheet_name: USTotal_Extract31DEC2024
+  period_type: month
+  period: 2024-12
+  period_coverage:
+    start_date: '2024-12-01'
+    end_date: '2024-12-31'
+    basis: calendar
+    source_period_label: 'Picture of Subsidized Households: 2024 (extract of 31 December 2024)'
+    notes: Households reported as of December 2024 on forms HUD-50058 and HUD-50059 with effective dates
+      spanning the prior 18 months.
+  geography_id: 0100000US
+  geography_level: country
+  geography_name: United States
+  geography_vintage: current
+  entity: household
+  entity_role: assisted_household
+  domain: housing_assistance
+  groupby_dimension: us_housing_assistance.hud_program
+  rows:
+  - value_id: section_236_bmir
+    label: S236/BMIR
+    ordinal: 0
+    row_number: 7
+    expected_row_header_column: E
+    expected_row_header: S236/BMIR
+    guard_cells:
+    - column: A
+      row: 7
+      expected_value: U.S. Total
+      label: geographic summary level
+    - column: D
+      row: 7
+      expected_value: 1
+      label: summary level code
+    - column: F
+      row: 7
+      expected_value: 7
+      label: program code
+    filters:
+      us_housing_assistance.hud_program: section_236_bmir
+    constraints:
+    - variable: us_housing_assistance.hud_program
+      operator: ==
+      value: section_236_bmir
+      label: HUD program
+    table_record_kind: detail
+  measures:
+  - measure_id: households_reported
+    label: Households reported
+    ordinal: 0
+    column: L
+    source_column_id: number_reported
+    expected_column_header_row: 1
+    expected_column_header: number_reported
+    concept: hud.assisted_households_reported
+    source_concept: hud.assisted_households_reported
+    concept_relation: source_label
+    concept_authority: ledger-us
+    unit: count
+    aggregation: sum
+    expected_cell_type: number
+  - measure_id: average_household_rent_contribution_per_month
+    label: Average household contribution towards rent per month
+    ordinal: 1
+    column: R
+    source_column_id: rent_per_month
+    expected_column_header_row: 1
+    expected_column_header: rent_per_month
+    concept: hud.average_household_rent_contribution_per_month
+    source_concept: hud.average_household_rent_contribution_per_month
+    concept_relation: source_label
+    concept_authority: ledger-us
+    unit: usd_per_month
+    aggregation: mean
+    expected_cell_type: number
+  - measure_id: average_household_income_per_year
+    label: Average household income per year
+    ordinal: 2
+    column: T
+    source_column_id: hh_income
+    expected_column_header_row: 1
+    expected_column_header: hh_income
+    concept: hud.average_assisted_household_income_per_year
+    source_concept: hud.average_assisted_household_income_per_year
+    concept_relation: source_label
+    concept_authority: ledger-us
+    unit: usd
+    aggregation: mean
+    expected_cell_type: number
+- record_set_id: hud.psh2024.us.section_236_bmir.people
+  provenance_class: administrative
+  record_set_spec_id: hud.psh.us_people.v1
+  source_record_id_prefix: hud.psh2024.us.section_236_bmir.people
+  sheet_name: USTotal_Extract31DEC2024
+  period_type: month
+  period: 2024-12
+  period_coverage:
+    start_date: '2024-12-01'
+    end_date: '2024-12-31'
+    basis: calendar
+    source_period_label: 'Picture of Subsidized Households: 2024 (extract of 31 December 2024)'
+    notes: People in the households reported as of December 2024, whose forms have effective dates spanning
+      the prior 18 months.
+  geography_id: 0100000US
+  geography_level: country
+  geography_name: United States
+  geography_vintage: current
+  entity: person
+  entity_role: assisted_person
+  domain: housing_assistance
+  groupby_dimension: us_housing_assistance.hud_program
+  rows:
+  - value_id: section_236_bmir
+    label: S236/BMIR
+    ordinal: 0
+    row_number: 7
+    expected_row_header_column: E
+    expected_row_header: S236/BMIR
+    guard_cells:
+    - column: A
+      row: 7
+      expected_value: U.S. Total
+      label: geographic summary level
+    - column: D
+      row: 7
+      expected_value: 1
+      label: summary level code
+    - column: F
+      row: 7
+      expected_value: 7
+      label: program code
+    filters:
+      us_housing_assistance.hud_program: section_236_bmir
+    constraints:
+    - variable: us_housing_assistance.hud_program
+      operator: ==
+      value: section_236_bmir
+      label: HUD program
+    table_record_kind: detail
+  measures:
+  - measure_id: people_total
+    label: Number of people
+    ordinal: 0
+    column: Q
+    source_column_id: people_total
+    expected_column_header_row: 1
+    expected_column_header: people_total
+    concept: hud.people_in_reported_households
+    source_concept: hud.people_in_reported_households
+    concept_relation: source_label
+    concept_authority: ledger-us
+    unit: count
+    aggregation: sum
+    expected_cell_type: number
+- record_set_id: hud.psh2024.us.section_202_prac.units
+  provenance_class: administrative
+  record_set_spec_id: hud.psh.us_units.v1
+  source_record_id_prefix: hud.psh2024.us.section_202_prac.units
+  sheet_name: USTotal_Extract31DEC2024
+  period_type: month
+  period: 2024-12
+  period_coverage:
+    start_date: '2024-12-01'
+    end_date: '2024-12-31'
+    basis: calendar
+    source_period_label: 'Picture of Subsidized Households: 2024 (extract of 31 December 2024)'
+    notes: Units under contract for federal subsidy and available for occupancy at the Picture's December
+      2024 extract; federal spending per unit-month averages over occupied units.
+  geography_id: 0100000US
+  geography_level: country
+  geography_name: United States
+  geography_vintage: current
+  entity: dwelling
+  entity_role: subsidized_unit
+  domain: housing_assistance
+  groupby_dimension: us_housing_assistance.hud_program
+  rows:
+  - value_id: section_202_prac
+    label: 202/PRAC
+    ordinal: 0
+    row_number: 8
+    expected_row_header_column: E
+    expected_row_header: 202/PRAC
+    guard_cells:
+    - column: A
+      row: 8
+      expected_value: U.S. Total
+      label: geographic summary level
+    - column: D
+      row: 8
+      expected_value: 1
+      label: summary level code
+    - column: F
+      row: 8
+      expected_value: 8
+      label: program code
+    filters:
+      us_housing_assistance.hud_program: section_202_prac
+    constraints:
+    - variable: us_housing_assistance.hud_program
+      operator: ==
+      value: section_202_prac
+      label: HUD program
+    table_record_kind: detail
+  measures:
+  - measure_id: subsidized_units_available
+    label: Subsidized units available
+    ordinal: 0
+    column: J
+    source_column_id: total_units
+    expected_column_header_row: 1
+    expected_column_header: total_units
+    concept: hud.subsidized_units_available
+    source_concept: hud.subsidized_units_available
+    concept_relation: source_label
+    concept_authority: ledger-us
+    unit: count
+    aggregation: sum
+    expected_cell_type: number
+  - measure_id: average_hud_expenditure_per_unit_month
+    label: Average HUD expenditure per unit per month
+    ordinal: 1
+    column: S
+    source_column_id: spending_per_month
+    expected_column_header_row: 1
+    expected_column_header: spending_per_month
+    concept: hud.average_federal_spending_per_unit_month
+    source_concept: hud.average_federal_spending_per_unit_month
+    concept_relation: source_label
+    concept_authority: ledger-us
+    unit: usd_per_month
+    aggregation: mean
+    expected_cell_type: number
+- record_set_id: hud.psh2024.us.section_202_prac.households
+  provenance_class: administrative
+  record_set_spec_id: hud.psh.us_households.v1
+  source_record_id_prefix: hud.psh2024.us.section_202_prac.households
+  sheet_name: USTotal_Extract31DEC2024
+  period_type: month
+  period: 2024-12
+  period_coverage:
+    start_date: '2024-12-01'
+    end_date: '2024-12-31'
+    basis: calendar
+    source_period_label: 'Picture of Subsidized Households: 2024 (extract of 31 December 2024)'
+    notes: Households reported as of December 2024 on forms HUD-50058 and HUD-50059 with effective dates
+      spanning the prior 18 months.
+  geography_id: 0100000US
+  geography_level: country
+  geography_name: United States
+  geography_vintage: current
+  entity: household
+  entity_role: assisted_household
+  domain: housing_assistance
+  groupby_dimension: us_housing_assistance.hud_program
+  rows:
+  - value_id: section_202_prac
+    label: 202/PRAC
+    ordinal: 0
+    row_number: 8
+    expected_row_header_column: E
+    expected_row_header: 202/PRAC
+    guard_cells:
+    - column: A
+      row: 8
+      expected_value: U.S. Total
+      label: geographic summary level
+    - column: D
+      row: 8
+      expected_value: 1
+      label: summary level code
+    - column: F
+      row: 8
+      expected_value: 8
+      label: program code
+    filters:
+      us_housing_assistance.hud_program: section_202_prac
+    constraints:
+    - variable: us_housing_assistance.hud_program
+      operator: ==
+      value: section_202_prac
+      label: HUD program
+    table_record_kind: detail
+  measures:
+  - measure_id: households_reported
+    label: Households reported
+    ordinal: 0
+    column: L
+    source_column_id: number_reported
+    expected_column_header_row: 1
+    expected_column_header: number_reported
+    concept: hud.assisted_households_reported
+    source_concept: hud.assisted_households_reported
+    concept_relation: source_label
+    concept_authority: ledger-us
+    unit: count
+    aggregation: sum
+    expected_cell_type: number
+  - measure_id: average_household_rent_contribution_per_month
+    label: Average household contribution towards rent per month
+    ordinal: 1
+    column: R
+    source_column_id: rent_per_month
+    expected_column_header_row: 1
+    expected_column_header: rent_per_month
+    concept: hud.average_household_rent_contribution_per_month
+    source_concept: hud.average_household_rent_contribution_per_month
+    concept_relation: source_label
+    concept_authority: ledger-us
+    unit: usd_per_month
+    aggregation: mean
+    expected_cell_type: number
+  - measure_id: average_household_income_per_year
+    label: Average household income per year
+    ordinal: 2
+    column: T
+    source_column_id: hh_income
+    expected_column_header_row: 1
+    expected_column_header: hh_income
+    concept: hud.average_assisted_household_income_per_year
+    source_concept: hud.average_assisted_household_income_per_year
+    concept_relation: source_label
+    concept_authority: ledger-us
+    unit: usd
+    aggregation: mean
+    expected_cell_type: number
+- record_set_id: hud.psh2024.us.section_202_prac.people
+  provenance_class: administrative
+  record_set_spec_id: hud.psh.us_people.v1
+  source_record_id_prefix: hud.psh2024.us.section_202_prac.people
+  sheet_name: USTotal_Extract31DEC2024
+  period_type: month
+  period: 2024-12
+  period_coverage:
+    start_date: '2024-12-01'
+    end_date: '2024-12-31'
+    basis: calendar
+    source_period_label: 'Picture of Subsidized Households: 2024 (extract of 31 December 2024)'
+    notes: People in the households reported as of December 2024, whose forms have effective dates spanning
+      the prior 18 months.
+  geography_id: 0100000US
+  geography_level: country
+  geography_name: United States
+  geography_vintage: current
+  entity: person
+  entity_role: assisted_person
+  domain: housing_assistance
+  groupby_dimension: us_housing_assistance.hud_program
+  rows:
+  - value_id: section_202_prac
+    label: 202/PRAC
+    ordinal: 0
+    row_number: 8
+    expected_row_header_column: E
+    expected_row_header: 202/PRAC
+    guard_cells:
+    - column: A
+      row: 8
+      expected_value: U.S. Total
+      label: geographic summary level
+    - column: D
+      row: 8
+      expected_value: 1
+      label: summary level code
+    - column: F
+      row: 8
+      expected_value: 8
+      label: program code
+    filters:
+      us_housing_assistance.hud_program: section_202_prac
+    constraints:
+    - variable: us_housing_assistance.hud_program
+      operator: ==
+      value: section_202_prac
+      label: HUD program
+    table_record_kind: detail
+  measures:
+  - measure_id: people_total
+    label: Number of people
+    ordinal: 0
+    column: Q
+    source_column_id: people_total
+    expected_column_header_row: 1
+    expected_column_header: people_total
+    concept: hud.people_in_reported_households
+    source_concept: hud.people_in_reported_households
+    concept_relation: source_label
+    concept_authority: ledger-us
+    unit: count
+    aggregation: sum
+    expected_cell_type: number
+- record_set_id: hud.psh2024.us.section_811_prac.units
+  provenance_class: administrative
+  record_set_spec_id: hud.psh.us_units.v1
+  source_record_id_prefix: hud.psh2024.us.section_811_prac.units
+  sheet_name: USTotal_Extract31DEC2024
+  period_type: month
+  period: 2024-12
+  period_coverage:
+    start_date: '2024-12-01'
+    end_date: '2024-12-31'
+    basis: calendar
+    source_period_label: 'Picture of Subsidized Households: 2024 (extract of 31 December 2024)'
+    notes: Units under contract for federal subsidy and available for occupancy at the Picture's December
+      2024 extract; federal spending per unit-month averages over occupied units.
+  geography_id: 0100000US
+  geography_level: country
+  geography_name: United States
+  geography_vintage: current
+  entity: dwelling
+  entity_role: subsidized_unit
+  domain: housing_assistance
+  groupby_dimension: us_housing_assistance.hud_program
+  rows:
+  - value_id: section_811_prac
+    label: 811/PRAC
+    ordinal: 0
+    row_number: 9
+    expected_row_header_column: E
+    expected_row_header: 811/PRAC
+    guard_cells:
+    - column: A
+      row: 9
+      expected_value: U.S. Total
+      label: geographic summary level
+    - column: D
+      row: 9
+      expected_value: 1
+      label: summary level code
+    - column: F
+      row: 9
+      expected_value: 9
+      label: program code
+    filters:
+      us_housing_assistance.hud_program: section_811_prac
+    constraints:
+    - variable: us_housing_assistance.hud_program
+      operator: ==
+      value: section_811_prac
+      label: HUD program
+    table_record_kind: detail
+  measures:
+  - measure_id: subsidized_units_available
+    label: Subsidized units available
+    ordinal: 0
+    column: J
+    source_column_id: total_units
+    expected_column_header_row: 1
+    expected_column_header: total_units
+    concept: hud.subsidized_units_available
+    source_concept: hud.subsidized_units_available
+    concept_relation: source_label
+    concept_authority: ledger-us
+    unit: count
+    aggregation: sum
+    expected_cell_type: number
+  - measure_id: average_hud_expenditure_per_unit_month
+    label: Average HUD expenditure per unit per month
+    ordinal: 1
+    column: S
+    source_column_id: spending_per_month
+    expected_column_header_row: 1
+    expected_column_header: spending_per_month
+    concept: hud.average_federal_spending_per_unit_month
+    source_concept: hud.average_federal_spending_per_unit_month
+    concept_relation: source_label
+    concept_authority: ledger-us
+    unit: usd_per_month
+    aggregation: mean
+    expected_cell_type: number
+- record_set_id: hud.psh2024.us.section_811_prac.households
+  provenance_class: administrative
+  record_set_spec_id: hud.psh.us_households.v1
+  source_record_id_prefix: hud.psh2024.us.section_811_prac.households
+  sheet_name: USTotal_Extract31DEC2024
+  period_type: month
+  period: 2024-12
+  period_coverage:
+    start_date: '2024-12-01'
+    end_date: '2024-12-31'
+    basis: calendar
+    source_period_label: 'Picture of Subsidized Households: 2024 (extract of 31 December 2024)'
+    notes: Households reported as of December 2024 on forms HUD-50058 and HUD-50059 with effective dates
+      spanning the prior 18 months.
+  geography_id: 0100000US
+  geography_level: country
+  geography_name: United States
+  geography_vintage: current
+  entity: household
+  entity_role: assisted_household
+  domain: housing_assistance
+  groupby_dimension: us_housing_assistance.hud_program
+  rows:
+  - value_id: section_811_prac
+    label: 811/PRAC
+    ordinal: 0
+    row_number: 9
+    expected_row_header_column: E
+    expected_row_header: 811/PRAC
+    guard_cells:
+    - column: A
+      row: 9
+      expected_value: U.S. Total
+      label: geographic summary level
+    - column: D
+      row: 9
+      expected_value: 1
+      label: summary level code
+    - column: F
+      row: 9
+      expected_value: 9
+      label: program code
+    filters:
+      us_housing_assistance.hud_program: section_811_prac
+    constraints:
+    - variable: us_housing_assistance.hud_program
+      operator: ==
+      value: section_811_prac
+      label: HUD program
+    table_record_kind: detail
+  measures:
+  - measure_id: households_reported
+    label: Households reported
+    ordinal: 0
+    column: L
+    source_column_id: number_reported
+    expected_column_header_row: 1
+    expected_column_header: number_reported
+    concept: hud.assisted_households_reported
+    source_concept: hud.assisted_households_reported
+    concept_relation: source_label
+    concept_authority: ledger-us
+    unit: count
+    aggregation: sum
+    expected_cell_type: number
+  - measure_id: average_household_rent_contribution_per_month
+    label: Average household contribution towards rent per month
+    ordinal: 1
+    column: R
+    source_column_id: rent_per_month
+    expected_column_header_row: 1
+    expected_column_header: rent_per_month
+    concept: hud.average_household_rent_contribution_per_month
+    source_concept: hud.average_household_rent_contribution_per_month
+    concept_relation: source_label
+    concept_authority: ledger-us
+    unit: usd_per_month
+    aggregation: mean
+    expected_cell_type: number
+  - measure_id: average_household_income_per_year
+    label: Average household income per year
+    ordinal: 2
+    column: T
+    source_column_id: hh_income
+    expected_column_header_row: 1
+    expected_column_header: hh_income
+    concept: hud.average_assisted_household_income_per_year
+    source_concept: hud.average_assisted_household_income_per_year
+    concept_relation: source_label
+    concept_authority: ledger-us
+    unit: usd
+    aggregation: mean
+    expected_cell_type: number
+- record_set_id: hud.psh2024.us.section_811_prac.people
+  provenance_class: administrative
+  record_set_spec_id: hud.psh.us_people.v1
+  source_record_id_prefix: hud.psh2024.us.section_811_prac.people
+  sheet_name: USTotal_Extract31DEC2024
+  period_type: month
+  period: 2024-12
+  period_coverage:
+    start_date: '2024-12-01'
+    end_date: '2024-12-31'
+    basis: calendar
+    source_period_label: 'Picture of Subsidized Households: 2024 (extract of 31 December 2024)'
+    notes: People in the households reported as of December 2024, whose forms have effective dates spanning
+      the prior 18 months.
+  geography_id: 0100000US
+  geography_level: country
+  geography_name: United States
+  geography_vintage: current
+  entity: person
+  entity_role: assisted_person
+  domain: housing_assistance
+  groupby_dimension: us_housing_assistance.hud_program
+  rows:
+  - value_id: section_811_prac
+    label: 811/PRAC
+    ordinal: 0
+    row_number: 9
+    expected_row_header_column: E
+    expected_row_header: 811/PRAC
+    guard_cells:
+    - column: A
+      row: 9
+      expected_value: U.S. Total
+      label: geographic summary level
+    - column: D
+      row: 9
+      expected_value: 1
+      label: summary level code
+    - column: F
+      row: 9
+      expected_value: 9
+      label: program code
+    filters:
+      us_housing_assistance.hud_program: section_811_prac
+    constraints:
+    - variable: us_housing_assistance.hud_program
+      operator: ==
+      value: section_811_prac
+      label: HUD program
+    table_record_kind: detail
+  measures:
+  - measure_id: people_total
+    label: Number of people
+    ordinal: 0
+    column: Q
+    source_column_id: people_total
+    expected_column_header_row: 1
+    expected_column_header: people_total
+    concept: hud.people_in_reported_households
+    source_concept: hud.people_in_reported_households
+    concept_relation: source_label
+    concept_authority: ledger-us
+    unit: count
+    aggregation: sum
+    expected_cell_type: number

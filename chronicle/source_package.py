@@ -1156,6 +1156,9 @@ SOURCE_PACKAGE_ALIASES = {
     ),
     "soi-ira-roth-contributions-2022": Path("irs_soi/ira_roth_contributions_2022"),
     "soi-ira-roth-contributions-2023": Path("irs_soi/ira_roth_contributions_2023"),
+    "hud-picture-subsidized-households-2024-us": Path(
+        "hud/picture_subsidized_households_2024_us"
+    ),
     "ssa-annual-statistical-supplement-2025": Path(
         "ssa/annual_statistical_supplement_2025"
     ),
