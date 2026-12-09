@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from collections import defaultdict
+from dataclasses import replace
 from decimal import Decimal
 from functools import cache
 import hashlib
@@ -15,6 +16,7 @@ import yaml
 from chronicle.consumer_contract import validate_consumer_fact_contract
 from chronicle.source_package import load_source_package
 from chronicle.sources.cells import build_source_cell_key
+from chronicle.sources.census_sehsd_hipm_packages import build_census_sehsd_hipm_package
 
 REPO = Path(__file__).resolve().parents[1]
 BUILD_YEAR = 2023
@@ -44,6 +46,7 @@ PAPERS = {
         "margin_of_error",
     ),
 }
+RATE_CONCEPT = "census_sehsd.poverty_rate"
 POVERTY_MEASURE = "census.sehsd_hipm.poverty_measure"
 METHODOLOGY = "census.sehsd_hipm.methodology_note"
 MARKED_YEARS = {
@@ -98,6 +101,23 @@ def _pdf_table(pdf, page_number, title, end_year, uncertainty):
     return rows
 
 
+def _patch_table_text(monkeypatch, alias, change):
+    _, _, page_number, title, _ = PAPERS[alias]
+
+    def read_pdf_with_changed_table(*args, **kwargs):
+        reader = PdfReader(*args, **kwargs)
+        page = reader.pages[page_number - 1]
+        lines = page.extract_text().splitlines()
+        (title_index,) = [
+            index for index, line in enumerate(lines) if line.strip() == title
+        ]
+        change(lines, title_index)
+        monkeypatch.setattr(page, "extract_text", lambda: "\n".join(lines))
+        return reader
+
+    monkeypatch.setattr("pypdf.PdfReader", read_pdf_with_changed_table)
+
+
 @pytest.mark.parametrize("alias", PAPERS)
 def test_manifest_pins_each_stored_working_paper(alias):
     package = load_source_package(alias)
@@ -137,6 +157,7 @@ def test_every_hipm_fact_matches_its_pdf_table_cell(alias):
                 line_number,
                 ordinal,
                 values[ordinal - 1].strip("()"),
+                year_label,
             )
 
     by_coordinate = {(cell.row_number, cell.column_number): cell for cell in cells}
@@ -148,20 +169,28 @@ def test_every_hipm_fact_matches_its_pdf_table_cell(alias):
         line_number = by_coordinate[cell.row_number, 2].raw_value
         number_cells_by_line[page_number, line_number].append(cell)
 
+    paper_token = paper_id.removeprefix("SEHSD-WP-").replace("-", "_")
+    record_set_prefix = f"census_sehsd.wp{paper_token}.poverty_rates"
     for fact in facts:
+        statistic = fact.filters["statistic"]
         key = (
             fact.period.value,
             fact.filters.get(METHODOLOGY),
             fact.filters[POVERTY_MEASURE],
-            fact.filters["statistic"],
+            statistic,
         )
         assert key in expected
-        line_number, ordinal, value_text = expected.pop(key)
+        line_number, ordinal, value_text, year_label = expected.pop(key)
         # The first number is the year label. Check the exact following cell,
         # since identical uncertainty figures often repeat on the same line.
         value_cell = number_cells_by_line[table_page, line_number][ordinal]
         assert fact.source_cell_keys[0] == build_source_cell_key(value_cell), key
         assert Decimal(str(fact.value)) == Decimal(value_text), key
+        suffix = "" if statistic == "estimate" else f"_{statistic}"
+        assert fact.measure.concept == RATE_CONCEPT + suffix
+        assert fact.layout.record_set_id == f"{record_set_prefix}.y{year_label}{suffix}"
+        assert fact.layout.record_set_spec_id == f"{record_set_prefix}{suffix}.v1"
+        assert fact.layout.measure_id == f"poverty_rate{suffix}"
         assert fact.measure.unit == "percent"
         assert fact.period.type == "calendar_year"
         assert fact.geography.id == "0100000US"
@@ -183,11 +212,92 @@ def test_hipm_rates_match_povcalc_and_preserve_the_published_2022_revision():
         for fact in _package_build(alias)[2]:
             if (
                 fact.filters[POVERTY_MEASURE] == "hipm"
-                and fact.filters["statistic"] == "estimate"
+                and fact.measure.concept == RATE_CONCEPT
                 and METHODOLOGY not in fact.filters
             ):
-                estimates[alias, fact.period.value] = fact.value
+                key = alias, fact.period.value
+                assert key not in estimates
+                estimates[key] = fact.value
     assert estimates[WP_2022, 2022] == 14.0
     assert estimates[WP_2023, 2023] == 14.8
     assert estimates[WP_2024, 2024] == 14.8
     assert estimates[WP_2023, 2022] == 14.3
+
+
+@pytest.mark.parametrize("alias", (WP_2022, WP_2023))
+@pytest.mark.parametrize(
+    ("change", "message"),
+    (
+        ("uncertainty_heading", "unexpected rate table headings or units"),
+        ("number_token", "unexpected rate row for 2014"),
+        ("missing_line", "unexpected rate row for 2014"),
+        ("uncertainty_note", "unexpected rate table uncertainty note"),
+    ),
+)
+def test_generator_rejects_changed_table_text(monkeypatch, alias, change, message):
+    _, end_year, _, _, _ = PAPERS[alias]
+
+    def change_text(lines, title_index):
+        first_row = title_index + 3
+        if change == "uncertainty_heading":
+            wrong_heading = "MOE" if alias == WP_2022 else "se"
+            lines[title_index + 2] = " ".join([f"Percent {wrong_heading}"] * 3)
+        elif change == "number_token":
+            columns = lines[first_row].split()
+            columns[1] += "0"
+            lines[first_row] = " ".join(columns)
+        elif change == "missing_line":
+            del lines[first_row]
+        else:
+            note_index = first_row + end_year - 2014 + 1 + len(MARKED_YEARS)
+            lines[note_index] += " Changed."
+
+    _patch_table_text(monkeypatch, alias, change_text)
+    with pytest.raises(ValueError, match=message):
+        build_census_sehsd_hipm_package(REPO, package_id=alias)
+
+
+def test_generator_accepts_official_plus_spacing_and_pins_extracted_text(monkeypatch):
+    def change_spacing(lines, title_index):
+        lines[title_index + 1] = "HIPM SPM Official+"
+
+    _patch_table_text(monkeypatch, WP_2022, change_spacing)
+    package = build_census_sehsd_hipm_package(REPO, package_id=WP_2022)
+    heading = next(
+        guard
+        for record_set in package["record_sets"]
+        for row in record_set["rows"]
+        for guard in row["guard_cells"]
+        if guard["label"] == "HIPM, SPM and Official+ headings and units"
+    )
+    assert heading["column"] == "F"
+    assert heading["expected_value"].endswith(
+        "HIPM SPM Official+ Percent se Percent se Percent se"
+    )
+
+
+@pytest.mark.parametrize("alias", (WP_2022, WP_2023))
+@pytest.mark.parametrize(
+    "label",
+    (
+        "HIPM, SPM and Official+ headings and units",
+        "survey replicate-weight uncertainty note",
+    ),
+)
+def test_changed_guard_cell_stops_fact_build(alias, label):
+    package, cells, _ = _package_build(alias)
+    guard_address = next(
+        guard.address
+        for spec in package.build_source_record_specs(BUILD_YEAR)
+        for guard in spec.selector.guard_cells
+        if guard.label == label
+    )
+    changed = [
+        replace(cell, raw_value="changed", display_value="changed")
+        if cell.address == guard_address
+        else cell
+        for cell in cells
+    ]
+    assert changed != cells
+    with pytest.raises(ValueError, match="got 'changed'"):
+        package.build_facts(BUILD_YEAR, cells=changed)

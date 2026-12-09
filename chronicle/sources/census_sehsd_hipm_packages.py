@@ -30,6 +30,7 @@ class Paper:
     uncertainty_heading: str
     uncertainty_note: str
     survey_source: str
+    method_note: str = ""
 
 
 PAPERS = {
@@ -41,7 +42,7 @@ PAPERS = {
         14,
         4,
         "Appendix Table 1: Poverty Rates by Measures, 2014-2022",
-        "HIPM SPM Official +",
+        "HIPM SPM Official+",
         "se",
         "Standard errors (se) in parentheses; generated using survey replicate weights.",
         "Source: U.S. Census Bureau, Current Population Survey, 2015 to 2023 Annual Social and Economic",
@@ -58,6 +59,11 @@ PAPERS = {
         "MOE",
         "In percent. Margins of error (MOE) in parentheses; generated using survey replicate weights.",
         "Source: U.S. Census Bureau, Current Population Survey, 2015 - 2024 Annual Social and Economic",
+        method_note=(
+            "This paper revises the HIPM method as shown in Appendix Table 2 "
+            "(Methodological Update Using 2022 Data). It reports a 2022 HIPM rate "
+            "of 14.3 percent. SEHSD-WP-2024-05 reports 14.0 percent using the earlier method."
+        ),
     ),
     "census-sehsd-wp2025-14-hipm-2024": Paper(
         "sehsd_wp2025_14_hipm_2024",
@@ -116,6 +122,12 @@ FOOTNOTES = {
         "22019 reflects implementation of revised SPM methodology.",
     ),
 }
+WP2024_05_SPM_FOOTNOTE_NOTE = (
+    "SEHSD-WP-2024-05 prints footnote 2 on the 2019 row with an SPM rate of "
+    "11.7 percent. SEHSD-WP-2024-24 and SEHSD-WP-2025-14 print it on the "
+    "11.8 percent row. A publisher footnote-placement discrepancy is inferred "
+    "from the printed tables."
+)
 # The year label can have a fused footnote digit. The parenthesized fields
 # are uncertainty columns, interleaved with the three rates at paper precision.
 DATA_LINE = re.compile(r"([0-9]{4,5})" + r" ([0-9]+\.[0-9]) \(([0-9]+\.[0-9])\)" * 3)
@@ -215,7 +227,9 @@ def _table_data(
     # The two header lines and the uncertainty note have no standalone numeric
     # cells. The parser's five-line context retains their full normalized text.
     units = " ".join([f"Percent {paper.uncertainty_heading}"] * 3)
-    if not title.context.endswith(f"{title.text} {paper.measure_headings} {units}"):
+    # pypdf versions differ in spacing before the plus sign.
+    headings_context = title.context.replace("Official +", "Official+")
+    if not headings_context.endswith(f"{title.text} {paper.measure_headings} {units}"):
         raise ValueError(f"{paper.paper_id}: unexpected rate table headings or units")
     last = rows[-1][0]
     footnote1 = require_text(page, last.line + 2, FOOTNOTES["20171"][3])
@@ -307,7 +321,9 @@ def build_census_sehsd_hipm_package(root: Path, *, package_id: str) -> dict[str,
         "separately. Official+ includes unrelated individuals under age 15 in the poverty "
         f"universe. The parenthesized {uncertainty_plural} use survey replicate weights."
     )
-    measure = {
+    if paper.method_note:
+        notes += f" {paper.method_note}"
+    rate_measure = {
         "measure_id": "poverty_rate",
         "label": "Poverty rate",
         "ordinal": 0,
@@ -325,6 +341,20 @@ def build_census_sehsd_hipm_package(root: Path, *, package_id: str) -> dict[str,
         "aggregation": "rate",
         "expected_cell_type": "number",
     }
+    uncertainty_concept = f"{concept}_{uncertainty}"
+    measures = {
+        "estimate": rate_measure,
+        uncertainty: {
+            **rate_measure,
+            "measure_id": f"poverty_rate_{uncertainty}",
+            "label": f"Poverty rate {uncertainty_label}",
+            "concept": uncertainty_concept,
+            "source_concept": uncertainty_concept,
+            "concept_evidence_notes": (
+                f"{notes} The publisher's {uncertainty_plural} must not be added across rows."
+            ),
+        },
+    }
     record_sets = []
     for year_number, *numbers in table_rows:
         year_label = year_number.token
@@ -336,14 +366,17 @@ def build_census_sehsd_hipm_package(root: Path, *, package_id: str) -> dict[str,
             period_notes += f" The footnote on {label} marks the {year_label} row."
         else:
             period = int(year_label)
-        record_set_id = f"{record_set_prefix}.y{year_label}"
-        rows = []
+        if paper.paper_id == "SEHSD-WP-2024-05" and period == 2019:
+            period_notes += f" {WP2024_05_SPM_FOOTNOTE_NOTE}"
+        rows_by_statistic: dict[str, list[dict[str, Any]]] = {
+            statistic: [] for statistic in measures
+        }
         for ordinal, (
             number,
             (value_id, label, poverty_measure, statistic),
         ) in enumerate(zip(numbers, columns, strict=True)):
             filters = {MEASURE_DIMENSION: poverty_measure, "statistic": statistic}
-            rows.append(
+            rows_by_statistic[statistic].append(
                 {
                     "value_id": value_id,
                     "label": label,
@@ -364,35 +397,38 @@ def build_census_sehsd_hipm_package(root: Path, *, package_id: str) -> dict[str,
                     "constraints": _constraints(filters),
                 }
             )
-        record_sets.append(
-            {
-                "record_set_id": record_set_id,
-                "record_set_spec_id": f"{record_set_prefix}.v1",
-                "source_record_id_prefix": record_set_id,
-                "sheet_name": SHEET,
-                "period_type": "calendar_year",
-                "period": period,
-                "period_coverage": {
-                    "start_date": f"{period}-01-01",
-                    "end_date": f"{period}-12-31",
-                    "basis": "survey_reference",
-                    "source_period_label": year_label,
-                    "notes": period_notes,
-                },
-                **US_GEOGRAPHY,
-                "entity": "person",
-                "entity_role": "poverty_universe",
-                "domain": "poverty",
-                "provenance_class": "survey_aggregate",
-                "survey_instrument": "Current Population Survey Annual Social and Economic Supplement",
-                "assertion": "observation",
-                "groupby_dimension": COLUMN_DIMENSION,
-                "shared_filters": shared_filters,
-                "shared_constraints": _constraints(shared_filters),
-                "rows": rows,
-                "measures": [measure],
-            }
-        )
+        for statistic, rows in rows_by_statistic.items():
+            suffix = "" if statistic == "estimate" else f"_{statistic}"
+            record_set_id = f"{record_set_prefix}.y{year_label}{suffix}"
+            record_sets.append(
+                {
+                    "record_set_id": record_set_id,
+                    "record_set_spec_id": f"{record_set_prefix}{suffix}.v1",
+                    "source_record_id_prefix": record_set_id,
+                    "sheet_name": SHEET,
+                    "period_type": "calendar_year",
+                    "period": period,
+                    "period_coverage": {
+                        "start_date": f"{period}-01-01",
+                        "end_date": f"{period}-12-31",
+                        "basis": "survey_reference",
+                        "source_period_label": year_label,
+                        "notes": period_notes,
+                    },
+                    **US_GEOGRAPHY,
+                    "entity": "person",
+                    "entity_role": "poverty_universe",
+                    "domain": "poverty",
+                    "provenance_class": "survey_aggregate",
+                    "survey_instrument": "Current Population Survey Annual Social and Economic Supplement",
+                    "assertion": "observation",
+                    "groupby_dimension": COLUMN_DIMENSION,
+                    "shared_filters": shared_filters,
+                    "shared_constraints": _constraints(shared_filters),
+                    "rows": rows,
+                    "measures": [measures[statistic]],
+                }
+            )
 
     return {
         "schema_version": schema_id("source_package"),

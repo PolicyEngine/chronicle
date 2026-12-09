@@ -141,78 +141,6 @@ record_sets:
       operator: ==
       value: estimate
       label: Statistic
-  - value_id: hipm_standard_error
-    label: HIPM poverty rate standard error
-    ordinal: 1
-    row_number: 417
-    source_row_id: '2014'
-    source_column_id: hipm_standard_error
-    expected_row_header_column: C
-    expected_row_header: 2014 16.8 (0.2) 15.6 (0.2) 14.8 (0.2)
-    guard_cells:
-    - column: A
-      expected_value: 14
-      label: PDF page number
-    - column: B
-      expected_value: 7
-      label: PDF extracted line number
-    - column: D
-      expected_value: '0.2'
-      label: printed number text
-    - column: C
-      expected_value: March 2024
-      label: working paper publication and revision date
-      row: 4
-    - column: C
-      expected_value: SEHSD-WP-2024-05
-      label: Census working paper number
-      row: 5
-    - column: C
-      expected_value: 'Appendix Table 1: Poverty Rates by Measures, 2014-2022'
-      label: appendix table title and reference-year range
-      row: 412
-    - column: F
-      expected_value: '14 Appendix A: Supplemental Tables Appendix Table 1: Poverty Rates by Measures,
-        2014-2022 HIPM SPM Official + Percent se Percent se Percent se'
-      label: HIPM, SPM and Official+ headings and units
-      row: 412
-    - column: F
-      expected_value: 2020 11.4 (0.2) 9.2 (0.1) 11.5 (0.2) 2021 9.5 (0.2) 7.8 (0.1) 11.6 (0.2) 2022 14.0
-        (0.2) 12.4 (0.2) 11.5 (0.2) Standard errors (se) in parentheses; generated using survey replicate
-        weights. 12017 reflects implementation of revised CPS ASEC processing system.
-      label: survey replicate-weight uncertainty note
-      row: 485
-    - column: C
-      expected_value: 12017 reflects implementation of revised CPS ASEC processing system.
-      label: 2017 CPS ASEC processing footnote
-      row: 492
-    - column: C
-      expected_value: 22019 reflects implementation of revised SPM methodology.
-      label: 2019 SPM methodology footnote
-      row: 493
-    - column: C
-      expected_value: 'Note: Official poverty+ estimates include unrelated individuals under age 15 in
-        poverty universe.'
-      label: Official+ poverty universe definition
-      row: 494
-    - column: C
-      expected_value: 'Source: U.S. Census Bureau, Current Population Survey, 2015 to 2023 Annual Social
-        and Economic'
-      label: CPS ASEC source and survey years
-      row: 495
-    table_record_kind: total
-    filters:
-      census.sehsd_hipm.poverty_measure: hipm
-      statistic: standard_error
-    constraints:
-    - variable: census.sehsd_hipm.poverty_measure
-      operator: ==
-      value: hipm
-      label: Poverty measure
-    - variable: statistic
-      operator: ==
-      value: standard_error
-      label: Statistic
   - value_id: spm_rate
     label: SPM poverty rate
     ordinal: 2
@@ -285,78 +213,6 @@ record_sets:
       operator: ==
       value: estimate
       label: Statistic
-  - value_id: spm_standard_error
-    label: SPM poverty rate standard error
-    ordinal: 3
-    row_number: 419
-    source_row_id: '2014'
-    source_column_id: spm_standard_error
-    expected_row_header_column: C
-    expected_row_header: 2014 16.8 (0.2) 15.6 (0.2) 14.8 (0.2)
-    guard_cells:
-    - column: A
-      expected_value: 14
-      label: PDF page number
-    - column: B
-      expected_value: 7
-      label: PDF extracted line number
-    - column: D
-      expected_value: '0.2'
-      label: printed number text
-    - column: C
-      expected_value: March 2024
-      label: working paper publication and revision date
-      row: 4
-    - column: C
-      expected_value: SEHSD-WP-2024-05
-      label: Census working paper number
-      row: 5
-    - column: C
-      expected_value: 'Appendix Table 1: Poverty Rates by Measures, 2014-2022'
-      label: appendix table title and reference-year range
-      row: 412
-    - column: F
-      expected_value: '14 Appendix A: Supplemental Tables Appendix Table 1: Poverty Rates by Measures,
-        2014-2022 HIPM SPM Official + Percent se Percent se Percent se'
-      label: HIPM, SPM and Official+ headings and units
-      row: 412
-    - column: F
-      expected_value: 2020 11.4 (0.2) 9.2 (0.1) 11.5 (0.2) 2021 9.5 (0.2) 7.8 (0.1) 11.6 (0.2) 2022 14.0
-        (0.2) 12.4 (0.2) 11.5 (0.2) Standard errors (se) in parentheses; generated using survey replicate
-        weights. 12017 reflects implementation of revised CPS ASEC processing system.
-      label: survey replicate-weight uncertainty note
-      row: 485
-    - column: C
-      expected_value: 12017 reflects implementation of revised CPS ASEC processing system.
-      label: 2017 CPS ASEC processing footnote
-      row: 492
-    - column: C
-      expected_value: 22019 reflects implementation of revised SPM methodology.
-      label: 2019 SPM methodology footnote
-      row: 493
-    - column: C
-      expected_value: 'Note: Official poverty+ estimates include unrelated individuals under age 15 in
-        poverty universe.'
-      label: Official+ poverty universe definition
-      row: 494
-    - column: C
-      expected_value: 'Source: U.S. Census Bureau, Current Population Survey, 2015 to 2023 Annual Social
-        and Economic'
-      label: CPS ASEC source and survey years
-      row: 495
-    table_record_kind: total
-    filters:
-      census.sehsd_hipm.poverty_measure: spm
-      statistic: standard_error
-    constraints:
-    - variable: census.sehsd_hipm.poverty_measure
-      operator: ==
-      value: spm
-      label: Poverty measure
-    - variable: statistic
-      operator: ==
-      value: standard_error
-      label: Statistic
   - value_id: official_plus_rate
     label: Official+ poverty rate
     ordinal: 4
@@ -428,6 +284,201 @@ record_sets:
     - variable: statistic
       operator: ==
       value: estimate
+      label: Statistic
+  measures:
+  - measure_id: poverty_rate
+    label: Poverty rate
+    ordinal: 0
+    column: E
+    source_column_id: numeric_value
+    expected_column_header_row: 1
+    expected_column_header: numeric_value
+    concept: census_sehsd.poverty_rate
+    source_concept: census_sehsd.poverty_rate
+    concept_relation: source_label
+    concept_authority: census
+    concept_evidence_url: https://www2.census.gov/library/working-papers/2024/demo/sehsd-wp2024-05.pdf
+    concept_evidence_notes: 'SEHSD-WP-2024-05 (March 2024), Appendix Table 1: Poverty Rates by Measures,
+      2014-2022. These are U.S. Census Bureau working paper research estimates from the Current Population
+      Survey Annual Social and Economic Supplement (CPS ASEC). The Bureau publishes its official poverty
+      statistics separately. Official+ includes unrelated individuals under age 15 in the poverty universe.
+      The parenthesized standard errors use survey replicate weights.'
+    unit: percent
+    aggregation: rate
+    expected_cell_type: number
+- record_set_id: census_sehsd.wp2024_05.poverty_rates.y2014_standard_error
+  record_set_spec_id: census_sehsd.wp2024_05.poverty_rates_standard_error.v1
+  source_record_id_prefix: census_sehsd.wp2024_05.poverty_rates.y2014_standard_error
+  sheet_name: document_numbers
+  period_type: calendar_year
+  period: 2014
+  period_coverage:
+    start_date: '2014-01-01'
+    end_date: '2014-12-31'
+    basis: survey_reference
+    source_period_label: '2014'
+    notes: 'SEHSD-WP-2024-05 (March 2024), Appendix Table 1: Poverty Rates by Measures, 2014-2022. These
+      are U.S. Census Bureau working paper research estimates from the Current Population Survey Annual
+      Social and Economic Supplement (CPS ASEC). The Bureau publishes its official poverty statistics
+      separately. Official+ includes unrelated individuals under age 15 in the poverty universe. The parenthesized
+      standard errors use survey replicate weights.'
+  geography_id: 0100000US
+  geography_level: country
+  geography_name: United States
+  geography_vintage: current
+  entity: person
+  entity_role: poverty_universe
+  domain: poverty
+  provenance_class: survey_aggregate
+  survey_instrument: Current Population Survey Annual Social and Economic Supplement
+  assertion: observation
+  groupby_dimension: census.sehsd_hipm.table_column
+  shared_filters: {}
+  shared_constraints: []
+  rows:
+  - value_id: hipm_standard_error
+    label: HIPM poverty rate standard error
+    ordinal: 1
+    row_number: 417
+    source_row_id: '2014'
+    source_column_id: hipm_standard_error
+    expected_row_header_column: C
+    expected_row_header: 2014 16.8 (0.2) 15.6 (0.2) 14.8 (0.2)
+    guard_cells:
+    - column: A
+      expected_value: 14
+      label: PDF page number
+    - column: B
+      expected_value: 7
+      label: PDF extracted line number
+    - column: D
+      expected_value: '0.2'
+      label: printed number text
+    - column: C
+      expected_value: March 2024
+      label: working paper publication and revision date
+      row: 4
+    - column: C
+      expected_value: SEHSD-WP-2024-05
+      label: Census working paper number
+      row: 5
+    - column: C
+      expected_value: 'Appendix Table 1: Poverty Rates by Measures, 2014-2022'
+      label: appendix table title and reference-year range
+      row: 412
+    - column: F
+      expected_value: '14 Appendix A: Supplemental Tables Appendix Table 1: Poverty Rates by Measures,
+        2014-2022 HIPM SPM Official + Percent se Percent se Percent se'
+      label: HIPM, SPM and Official+ headings and units
+      row: 412
+    - column: F
+      expected_value: 2020 11.4 (0.2) 9.2 (0.1) 11.5 (0.2) 2021 9.5 (0.2) 7.8 (0.1) 11.6 (0.2) 2022 14.0
+        (0.2) 12.4 (0.2) 11.5 (0.2) Standard errors (se) in parentheses; generated using survey replicate
+        weights. 12017 reflects implementation of revised CPS ASEC processing system.
+      label: survey replicate-weight uncertainty note
+      row: 485
+    - column: C
+      expected_value: 12017 reflects implementation of revised CPS ASEC processing system.
+      label: 2017 CPS ASEC processing footnote
+      row: 492
+    - column: C
+      expected_value: 22019 reflects implementation of revised SPM methodology.
+      label: 2019 SPM methodology footnote
+      row: 493
+    - column: C
+      expected_value: 'Note: Official poverty+ estimates include unrelated individuals under age 15 in
+        poverty universe.'
+      label: Official+ poverty universe definition
+      row: 494
+    - column: C
+      expected_value: 'Source: U.S. Census Bureau, Current Population Survey, 2015 to 2023 Annual Social
+        and Economic'
+      label: CPS ASEC source and survey years
+      row: 495
+    table_record_kind: total
+    filters:
+      census.sehsd_hipm.poverty_measure: hipm
+      statistic: standard_error
+    constraints:
+    - variable: census.sehsd_hipm.poverty_measure
+      operator: ==
+      value: hipm
+      label: Poverty measure
+    - variable: statistic
+      operator: ==
+      value: standard_error
+      label: Statistic
+  - value_id: spm_standard_error
+    label: SPM poverty rate standard error
+    ordinal: 3
+    row_number: 419
+    source_row_id: '2014'
+    source_column_id: spm_standard_error
+    expected_row_header_column: C
+    expected_row_header: 2014 16.8 (0.2) 15.6 (0.2) 14.8 (0.2)
+    guard_cells:
+    - column: A
+      expected_value: 14
+      label: PDF page number
+    - column: B
+      expected_value: 7
+      label: PDF extracted line number
+    - column: D
+      expected_value: '0.2'
+      label: printed number text
+    - column: C
+      expected_value: March 2024
+      label: working paper publication and revision date
+      row: 4
+    - column: C
+      expected_value: SEHSD-WP-2024-05
+      label: Census working paper number
+      row: 5
+    - column: C
+      expected_value: 'Appendix Table 1: Poverty Rates by Measures, 2014-2022'
+      label: appendix table title and reference-year range
+      row: 412
+    - column: F
+      expected_value: '14 Appendix A: Supplemental Tables Appendix Table 1: Poverty Rates by Measures,
+        2014-2022 HIPM SPM Official + Percent se Percent se Percent se'
+      label: HIPM, SPM and Official+ headings and units
+      row: 412
+    - column: F
+      expected_value: 2020 11.4 (0.2) 9.2 (0.1) 11.5 (0.2) 2021 9.5 (0.2) 7.8 (0.1) 11.6 (0.2) 2022 14.0
+        (0.2) 12.4 (0.2) 11.5 (0.2) Standard errors (se) in parentheses; generated using survey replicate
+        weights. 12017 reflects implementation of revised CPS ASEC processing system.
+      label: survey replicate-weight uncertainty note
+      row: 485
+    - column: C
+      expected_value: 12017 reflects implementation of revised CPS ASEC processing system.
+      label: 2017 CPS ASEC processing footnote
+      row: 492
+    - column: C
+      expected_value: 22019 reflects implementation of revised SPM methodology.
+      label: 2019 SPM methodology footnote
+      row: 493
+    - column: C
+      expected_value: 'Note: Official poverty+ estimates include unrelated individuals under age 15 in
+        poverty universe.'
+      label: Official+ poverty universe definition
+      row: 494
+    - column: C
+      expected_value: 'Source: U.S. Census Bureau, Current Population Survey, 2015 to 2023 Annual Social
+        and Economic'
+      label: CPS ASEC source and survey years
+      row: 495
+    table_record_kind: total
+    filters:
+      census.sehsd_hipm.poverty_measure: spm
+      statistic: standard_error
+    constraints:
+    - variable: census.sehsd_hipm.poverty_measure
+      operator: ==
+      value: spm
+      label: Poverty measure
+    - variable: statistic
+      operator: ==
+      value: standard_error
       label: Statistic
   - value_id: official_plus_standard_error
     label: Official+ poverty rate standard error
@@ -502,15 +553,15 @@ record_sets:
       value: standard_error
       label: Statistic
   measures:
-  - measure_id: poverty_rate
-    label: Poverty rate
+  - measure_id: poverty_rate_standard_error
+    label: Poverty rate standard error
     ordinal: 0
     column: E
     source_column_id: numeric_value
     expected_column_header_row: 1
     expected_column_header: numeric_value
-    concept: census_sehsd.poverty_rate
-    source_concept: census_sehsd.poverty_rate
+    concept: census_sehsd.poverty_rate_standard_error
+    source_concept: census_sehsd.poverty_rate_standard_error
     concept_relation: source_label
     concept_authority: census
     concept_evidence_url: https://www2.census.gov/library/working-papers/2024/demo/sehsd-wp2024-05.pdf
@@ -518,7 +569,8 @@ record_sets:
       2014-2022. These are U.S. Census Bureau working paper research estimates from the Current Population
       Survey Annual Social and Economic Supplement (CPS ASEC). The Bureau publishes its official poverty
       statistics separately. Official+ includes unrelated individuals under age 15 in the poverty universe.
-      The parenthesized standard errors use survey replicate weights.'
+      The parenthesized standard errors use survey replicate weights. The publisher''s standard errors
+      must not be added across rows.'
     unit: percent
     aggregation: rate
     expected_cell_type: number
@@ -624,78 +676,6 @@ record_sets:
       operator: ==
       value: estimate
       label: Statistic
-  - value_id: hipm_standard_error
-    label: HIPM poverty rate standard error
-    ordinal: 1
-    row_number: 424
-    source_row_id: '2015'
-    source_column_id: hipm_standard_error
-    expected_row_header_column: C
-    expected_row_header: 2015 15.5 (0.2) 14.5 (0.2) 13.5 (0.2)
-    guard_cells:
-    - column: A
-      expected_value: 14
-      label: PDF page number
-    - column: B
-      expected_value: 8
-      label: PDF extracted line number
-    - column: D
-      expected_value: '0.2'
-      label: printed number text
-    - column: C
-      expected_value: March 2024
-      label: working paper publication and revision date
-      row: 4
-    - column: C
-      expected_value: SEHSD-WP-2024-05
-      label: Census working paper number
-      row: 5
-    - column: C
-      expected_value: 'Appendix Table 1: Poverty Rates by Measures, 2014-2022'
-      label: appendix table title and reference-year range
-      row: 412
-    - column: F
-      expected_value: '14 Appendix A: Supplemental Tables Appendix Table 1: Poverty Rates by Measures,
-        2014-2022 HIPM SPM Official + Percent se Percent se Percent se'
-      label: HIPM, SPM and Official+ headings and units
-      row: 412
-    - column: F
-      expected_value: 2020 11.4 (0.2) 9.2 (0.1) 11.5 (0.2) 2021 9.5 (0.2) 7.8 (0.1) 11.6 (0.2) 2022 14.0
-        (0.2) 12.4 (0.2) 11.5 (0.2) Standard errors (se) in parentheses; generated using survey replicate
-        weights. 12017 reflects implementation of revised CPS ASEC processing system.
-      label: survey replicate-weight uncertainty note
-      row: 485
-    - column: C
-      expected_value: 12017 reflects implementation of revised CPS ASEC processing system.
-      label: 2017 CPS ASEC processing footnote
-      row: 492
-    - column: C
-      expected_value: 22019 reflects implementation of revised SPM methodology.
-      label: 2019 SPM methodology footnote
-      row: 493
-    - column: C
-      expected_value: 'Note: Official poverty+ estimates include unrelated individuals under age 15 in
-        poverty universe.'
-      label: Official+ poverty universe definition
-      row: 494
-    - column: C
-      expected_value: 'Source: U.S. Census Bureau, Current Population Survey, 2015 to 2023 Annual Social
-        and Economic'
-      label: CPS ASEC source and survey years
-      row: 495
-    table_record_kind: total
-    filters:
-      census.sehsd_hipm.poverty_measure: hipm
-      statistic: standard_error
-    constraints:
-    - variable: census.sehsd_hipm.poverty_measure
-      operator: ==
-      value: hipm
-      label: Poverty measure
-    - variable: statistic
-      operator: ==
-      value: standard_error
-      label: Statistic
   - value_id: spm_rate
     label: SPM poverty rate
     ordinal: 2
@@ -768,78 +748,6 @@ record_sets:
       operator: ==
       value: estimate
       label: Statistic
-  - value_id: spm_standard_error
-    label: SPM poverty rate standard error
-    ordinal: 3
-    row_number: 426
-    source_row_id: '2015'
-    source_column_id: spm_standard_error
-    expected_row_header_column: C
-    expected_row_header: 2015 15.5 (0.2) 14.5 (0.2) 13.5 (0.2)
-    guard_cells:
-    - column: A
-      expected_value: 14
-      label: PDF page number
-    - column: B
-      expected_value: 8
-      label: PDF extracted line number
-    - column: D
-      expected_value: '0.2'
-      label: printed number text
-    - column: C
-      expected_value: March 2024
-      label: working paper publication and revision date
-      row: 4
-    - column: C
-      expected_value: SEHSD-WP-2024-05
-      label: Census working paper number
-      row: 5
-    - column: C
-      expected_value: 'Appendix Table 1: Poverty Rates by Measures, 2014-2022'
-      label: appendix table title and reference-year range
-      row: 412
-    - column: F
-      expected_value: '14 Appendix A: Supplemental Tables Appendix Table 1: Poverty Rates by Measures,
-        2014-2022 HIPM SPM Official + Percent se Percent se Percent se'
-      label: HIPM, SPM and Official+ headings and units
-      row: 412
-    - column: F
-      expected_value: 2020 11.4 (0.2) 9.2 (0.1) 11.5 (0.2) 2021 9.5 (0.2) 7.8 (0.1) 11.6 (0.2) 2022 14.0
-        (0.2) 12.4 (0.2) 11.5 (0.2) Standard errors (se) in parentheses; generated using survey replicate
-        weights. 12017 reflects implementation of revised CPS ASEC processing system.
-      label: survey replicate-weight uncertainty note
-      row: 485
-    - column: C
-      expected_value: 12017 reflects implementation of revised CPS ASEC processing system.
-      label: 2017 CPS ASEC processing footnote
-      row: 492
-    - column: C
-      expected_value: 22019 reflects implementation of revised SPM methodology.
-      label: 2019 SPM methodology footnote
-      row: 493
-    - column: C
-      expected_value: 'Note: Official poverty+ estimates include unrelated individuals under age 15 in
-        poverty universe.'
-      label: Official+ poverty universe definition
-      row: 494
-    - column: C
-      expected_value: 'Source: U.S. Census Bureau, Current Population Survey, 2015 to 2023 Annual Social
-        and Economic'
-      label: CPS ASEC source and survey years
-      row: 495
-    table_record_kind: total
-    filters:
-      census.sehsd_hipm.poverty_measure: spm
-      statistic: standard_error
-    constraints:
-    - variable: census.sehsd_hipm.poverty_measure
-      operator: ==
-      value: spm
-      label: Poverty measure
-    - variable: statistic
-      operator: ==
-      value: standard_error
-      label: Statistic
   - value_id: official_plus_rate
     label: Official+ poverty rate
     ordinal: 4
@@ -911,6 +819,201 @@ record_sets:
     - variable: statistic
       operator: ==
       value: estimate
+      label: Statistic
+  measures:
+  - measure_id: poverty_rate
+    label: Poverty rate
+    ordinal: 0
+    column: E
+    source_column_id: numeric_value
+    expected_column_header_row: 1
+    expected_column_header: numeric_value
+    concept: census_sehsd.poverty_rate
+    source_concept: census_sehsd.poverty_rate
+    concept_relation: source_label
+    concept_authority: census
+    concept_evidence_url: https://www2.census.gov/library/working-papers/2024/demo/sehsd-wp2024-05.pdf
+    concept_evidence_notes: 'SEHSD-WP-2024-05 (March 2024), Appendix Table 1: Poverty Rates by Measures,
+      2014-2022. These are U.S. Census Bureau working paper research estimates from the Current Population
+      Survey Annual Social and Economic Supplement (CPS ASEC). The Bureau publishes its official poverty
+      statistics separately. Official+ includes unrelated individuals under age 15 in the poverty universe.
+      The parenthesized standard errors use survey replicate weights.'
+    unit: percent
+    aggregation: rate
+    expected_cell_type: number
+- record_set_id: census_sehsd.wp2024_05.poverty_rates.y2015_standard_error
+  record_set_spec_id: census_sehsd.wp2024_05.poverty_rates_standard_error.v1
+  source_record_id_prefix: census_sehsd.wp2024_05.poverty_rates.y2015_standard_error
+  sheet_name: document_numbers
+  period_type: calendar_year
+  period: 2015
+  period_coverage:
+    start_date: '2015-01-01'
+    end_date: '2015-12-31'
+    basis: survey_reference
+    source_period_label: '2015'
+    notes: 'SEHSD-WP-2024-05 (March 2024), Appendix Table 1: Poverty Rates by Measures, 2014-2022. These
+      are U.S. Census Bureau working paper research estimates from the Current Population Survey Annual
+      Social and Economic Supplement (CPS ASEC). The Bureau publishes its official poverty statistics
+      separately. Official+ includes unrelated individuals under age 15 in the poverty universe. The parenthesized
+      standard errors use survey replicate weights.'
+  geography_id: 0100000US
+  geography_level: country
+  geography_name: United States
+  geography_vintage: current
+  entity: person
+  entity_role: poverty_universe
+  domain: poverty
+  provenance_class: survey_aggregate
+  survey_instrument: Current Population Survey Annual Social and Economic Supplement
+  assertion: observation
+  groupby_dimension: census.sehsd_hipm.table_column
+  shared_filters: {}
+  shared_constraints: []
+  rows:
+  - value_id: hipm_standard_error
+    label: HIPM poverty rate standard error
+    ordinal: 1
+    row_number: 424
+    source_row_id: '2015'
+    source_column_id: hipm_standard_error
+    expected_row_header_column: C
+    expected_row_header: 2015 15.5 (0.2) 14.5 (0.2) 13.5 (0.2)
+    guard_cells:
+    - column: A
+      expected_value: 14
+      label: PDF page number
+    - column: B
+      expected_value: 8
+      label: PDF extracted line number
+    - column: D
+      expected_value: '0.2'
+      label: printed number text
+    - column: C
+      expected_value: March 2024
+      label: working paper publication and revision date
+      row: 4
+    - column: C
+      expected_value: SEHSD-WP-2024-05
+      label: Census working paper number
+      row: 5
+    - column: C
+      expected_value: 'Appendix Table 1: Poverty Rates by Measures, 2014-2022'
+      label: appendix table title and reference-year range
+      row: 412
+    - column: F
+      expected_value: '14 Appendix A: Supplemental Tables Appendix Table 1: Poverty Rates by Measures,
+        2014-2022 HIPM SPM Official + Percent se Percent se Percent se'
+      label: HIPM, SPM and Official+ headings and units
+      row: 412
+    - column: F
+      expected_value: 2020 11.4 (0.2) 9.2 (0.1) 11.5 (0.2) 2021 9.5 (0.2) 7.8 (0.1) 11.6 (0.2) 2022 14.0
+        (0.2) 12.4 (0.2) 11.5 (0.2) Standard errors (se) in parentheses; generated using survey replicate
+        weights. 12017 reflects implementation of revised CPS ASEC processing system.
+      label: survey replicate-weight uncertainty note
+      row: 485
+    - column: C
+      expected_value: 12017 reflects implementation of revised CPS ASEC processing system.
+      label: 2017 CPS ASEC processing footnote
+      row: 492
+    - column: C
+      expected_value: 22019 reflects implementation of revised SPM methodology.
+      label: 2019 SPM methodology footnote
+      row: 493
+    - column: C
+      expected_value: 'Note: Official poverty+ estimates include unrelated individuals under age 15 in
+        poverty universe.'
+      label: Official+ poverty universe definition
+      row: 494
+    - column: C
+      expected_value: 'Source: U.S. Census Bureau, Current Population Survey, 2015 to 2023 Annual Social
+        and Economic'
+      label: CPS ASEC source and survey years
+      row: 495
+    table_record_kind: total
+    filters:
+      census.sehsd_hipm.poverty_measure: hipm
+      statistic: standard_error
+    constraints:
+    - variable: census.sehsd_hipm.poverty_measure
+      operator: ==
+      value: hipm
+      label: Poverty measure
+    - variable: statistic
+      operator: ==
+      value: standard_error
+      label: Statistic
+  - value_id: spm_standard_error
+    label: SPM poverty rate standard error
+    ordinal: 3
+    row_number: 426
+    source_row_id: '2015'
+    source_column_id: spm_standard_error
+    expected_row_header_column: C
+    expected_row_header: 2015 15.5 (0.2) 14.5 (0.2) 13.5 (0.2)
+    guard_cells:
+    - column: A
+      expected_value: 14
+      label: PDF page number
+    - column: B
+      expected_value: 8
+      label: PDF extracted line number
+    - column: D
+      expected_value: '0.2'
+      label: printed number text
+    - column: C
+      expected_value: March 2024
+      label: working paper publication and revision date
+      row: 4
+    - column: C
+      expected_value: SEHSD-WP-2024-05
+      label: Census working paper number
+      row: 5
+    - column: C
+      expected_value: 'Appendix Table 1: Poverty Rates by Measures, 2014-2022'
+      label: appendix table title and reference-year range
+      row: 412
+    - column: F
+      expected_value: '14 Appendix A: Supplemental Tables Appendix Table 1: Poverty Rates by Measures,
+        2014-2022 HIPM SPM Official + Percent se Percent se Percent se'
+      label: HIPM, SPM and Official+ headings and units
+      row: 412
+    - column: F
+      expected_value: 2020 11.4 (0.2) 9.2 (0.1) 11.5 (0.2) 2021 9.5 (0.2) 7.8 (0.1) 11.6 (0.2) 2022 14.0
+        (0.2) 12.4 (0.2) 11.5 (0.2) Standard errors (se) in parentheses; generated using survey replicate
+        weights. 12017 reflects implementation of revised CPS ASEC processing system.
+      label: survey replicate-weight uncertainty note
+      row: 485
+    - column: C
+      expected_value: 12017 reflects implementation of revised CPS ASEC processing system.
+      label: 2017 CPS ASEC processing footnote
+      row: 492
+    - column: C
+      expected_value: 22019 reflects implementation of revised SPM methodology.
+      label: 2019 SPM methodology footnote
+      row: 493
+    - column: C
+      expected_value: 'Note: Official poverty+ estimates include unrelated individuals under age 15 in
+        poverty universe.'
+      label: Official+ poverty universe definition
+      row: 494
+    - column: C
+      expected_value: 'Source: U.S. Census Bureau, Current Population Survey, 2015 to 2023 Annual Social
+        and Economic'
+      label: CPS ASEC source and survey years
+      row: 495
+    table_record_kind: total
+    filters:
+      census.sehsd_hipm.poverty_measure: spm
+      statistic: standard_error
+    constraints:
+    - variable: census.sehsd_hipm.poverty_measure
+      operator: ==
+      value: spm
+      label: Poverty measure
+    - variable: statistic
+      operator: ==
+      value: standard_error
       label: Statistic
   - value_id: official_plus_standard_error
     label: Official+ poverty rate standard error
@@ -985,15 +1088,15 @@ record_sets:
       value: standard_error
       label: Statistic
   measures:
-  - measure_id: poverty_rate
-    label: Poverty rate
+  - measure_id: poverty_rate_standard_error
+    label: Poverty rate standard error
     ordinal: 0
     column: E
     source_column_id: numeric_value
     expected_column_header_row: 1
     expected_column_header: numeric_value
-    concept: census_sehsd.poverty_rate
-    source_concept: census_sehsd.poverty_rate
+    concept: census_sehsd.poverty_rate_standard_error
+    source_concept: census_sehsd.poverty_rate_standard_error
     concept_relation: source_label
     concept_authority: census
     concept_evidence_url: https://www2.census.gov/library/working-papers/2024/demo/sehsd-wp2024-05.pdf
@@ -1001,7 +1104,8 @@ record_sets:
       2014-2022. These are U.S. Census Bureau working paper research estimates from the Current Population
       Survey Annual Social and Economic Supplement (CPS ASEC). The Bureau publishes its official poverty
       statistics separately. Official+ includes unrelated individuals under age 15 in the poverty universe.
-      The parenthesized standard errors use survey replicate weights.'
+      The parenthesized standard errors use survey replicate weights. The publisher''s standard errors
+      must not be added across rows.'
     unit: percent
     aggregation: rate
     expected_cell_type: number
@@ -1107,78 +1211,6 @@ record_sets:
       operator: ==
       value: estimate
       label: Statistic
-  - value_id: hipm_standard_error
-    label: HIPM poverty rate standard error
-    ordinal: 1
-    row_number: 431
-    source_row_id: '2016'
-    source_column_id: hipm_standard_error
-    expected_row_header_column: C
-    expected_row_header: 2016 14.7 (0.2) 14.0 (0.2) 12.7 (0.1)
-    guard_cells:
-    - column: A
-      expected_value: 14
-      label: PDF page number
-    - column: B
-      expected_value: 9
-      label: PDF extracted line number
-    - column: D
-      expected_value: '0.2'
-      label: printed number text
-    - column: C
-      expected_value: March 2024
-      label: working paper publication and revision date
-      row: 4
-    - column: C
-      expected_value: SEHSD-WP-2024-05
-      label: Census working paper number
-      row: 5
-    - column: C
-      expected_value: 'Appendix Table 1: Poverty Rates by Measures, 2014-2022'
-      label: appendix table title and reference-year range
-      row: 412
-    - column: F
-      expected_value: '14 Appendix A: Supplemental Tables Appendix Table 1: Poverty Rates by Measures,
-        2014-2022 HIPM SPM Official + Percent se Percent se Percent se'
-      label: HIPM, SPM and Official+ headings and units
-      row: 412
-    - column: F
-      expected_value: 2020 11.4 (0.2) 9.2 (0.1) 11.5 (0.2) 2021 9.5 (0.2) 7.8 (0.1) 11.6 (0.2) 2022 14.0
-        (0.2) 12.4 (0.2) 11.5 (0.2) Standard errors (se) in parentheses; generated using survey replicate
-        weights. 12017 reflects implementation of revised CPS ASEC processing system.
-      label: survey replicate-weight uncertainty note
-      row: 485
-    - column: C
-      expected_value: 12017 reflects implementation of revised CPS ASEC processing system.
-      label: 2017 CPS ASEC processing footnote
-      row: 492
-    - column: C
-      expected_value: 22019 reflects implementation of revised SPM methodology.
-      label: 2019 SPM methodology footnote
-      row: 493
-    - column: C
-      expected_value: 'Note: Official poverty+ estimates include unrelated individuals under age 15 in
-        poverty universe.'
-      label: Official+ poverty universe definition
-      row: 494
-    - column: C
-      expected_value: 'Source: U.S. Census Bureau, Current Population Survey, 2015 to 2023 Annual Social
-        and Economic'
-      label: CPS ASEC source and survey years
-      row: 495
-    table_record_kind: total
-    filters:
-      census.sehsd_hipm.poverty_measure: hipm
-      statistic: standard_error
-    constraints:
-    - variable: census.sehsd_hipm.poverty_measure
-      operator: ==
-      value: hipm
-      label: Poverty measure
-    - variable: statistic
-      operator: ==
-      value: standard_error
-      label: Statistic
   - value_id: spm_rate
     label: SPM poverty rate
     ordinal: 2
@@ -1251,78 +1283,6 @@ record_sets:
       operator: ==
       value: estimate
       label: Statistic
-  - value_id: spm_standard_error
-    label: SPM poverty rate standard error
-    ordinal: 3
-    row_number: 433
-    source_row_id: '2016'
-    source_column_id: spm_standard_error
-    expected_row_header_column: C
-    expected_row_header: 2016 14.7 (0.2) 14.0 (0.2) 12.7 (0.1)
-    guard_cells:
-    - column: A
-      expected_value: 14
-      label: PDF page number
-    - column: B
-      expected_value: 9
-      label: PDF extracted line number
-    - column: D
-      expected_value: '0.2'
-      label: printed number text
-    - column: C
-      expected_value: March 2024
-      label: working paper publication and revision date
-      row: 4
-    - column: C
-      expected_value: SEHSD-WP-2024-05
-      label: Census working paper number
-      row: 5
-    - column: C
-      expected_value: 'Appendix Table 1: Poverty Rates by Measures, 2014-2022'
-      label: appendix table title and reference-year range
-      row: 412
-    - column: F
-      expected_value: '14 Appendix A: Supplemental Tables Appendix Table 1: Poverty Rates by Measures,
-        2014-2022 HIPM SPM Official + Percent se Percent se Percent se'
-      label: HIPM, SPM and Official+ headings and units
-      row: 412
-    - column: F
-      expected_value: 2020 11.4 (0.2) 9.2 (0.1) 11.5 (0.2) 2021 9.5 (0.2) 7.8 (0.1) 11.6 (0.2) 2022 14.0
-        (0.2) 12.4 (0.2) 11.5 (0.2) Standard errors (se) in parentheses; generated using survey replicate
-        weights. 12017 reflects implementation of revised CPS ASEC processing system.
-      label: survey replicate-weight uncertainty note
-      row: 485
-    - column: C
-      expected_value: 12017 reflects implementation of revised CPS ASEC processing system.
-      label: 2017 CPS ASEC processing footnote
-      row: 492
-    - column: C
-      expected_value: 22019 reflects implementation of revised SPM methodology.
-      label: 2019 SPM methodology footnote
-      row: 493
-    - column: C
-      expected_value: 'Note: Official poverty+ estimates include unrelated individuals under age 15 in
-        poverty universe.'
-      label: Official+ poverty universe definition
-      row: 494
-    - column: C
-      expected_value: 'Source: U.S. Census Bureau, Current Population Survey, 2015 to 2023 Annual Social
-        and Economic'
-      label: CPS ASEC source and survey years
-      row: 495
-    table_record_kind: total
-    filters:
-      census.sehsd_hipm.poverty_measure: spm
-      statistic: standard_error
-    constraints:
-    - variable: census.sehsd_hipm.poverty_measure
-      operator: ==
-      value: spm
-      label: Poverty measure
-    - variable: statistic
-      operator: ==
-      value: standard_error
-      label: Statistic
   - value_id: official_plus_rate
     label: Official+ poverty rate
     ordinal: 4
@@ -1394,6 +1354,201 @@ record_sets:
     - variable: statistic
       operator: ==
       value: estimate
+      label: Statistic
+  measures:
+  - measure_id: poverty_rate
+    label: Poverty rate
+    ordinal: 0
+    column: E
+    source_column_id: numeric_value
+    expected_column_header_row: 1
+    expected_column_header: numeric_value
+    concept: census_sehsd.poverty_rate
+    source_concept: census_sehsd.poverty_rate
+    concept_relation: source_label
+    concept_authority: census
+    concept_evidence_url: https://www2.census.gov/library/working-papers/2024/demo/sehsd-wp2024-05.pdf
+    concept_evidence_notes: 'SEHSD-WP-2024-05 (March 2024), Appendix Table 1: Poverty Rates by Measures,
+      2014-2022. These are U.S. Census Bureau working paper research estimates from the Current Population
+      Survey Annual Social and Economic Supplement (CPS ASEC). The Bureau publishes its official poverty
+      statistics separately. Official+ includes unrelated individuals under age 15 in the poverty universe.
+      The parenthesized standard errors use survey replicate weights.'
+    unit: percent
+    aggregation: rate
+    expected_cell_type: number
+- record_set_id: census_sehsd.wp2024_05.poverty_rates.y2016_standard_error
+  record_set_spec_id: census_sehsd.wp2024_05.poverty_rates_standard_error.v1
+  source_record_id_prefix: census_sehsd.wp2024_05.poverty_rates.y2016_standard_error
+  sheet_name: document_numbers
+  period_type: calendar_year
+  period: 2016
+  period_coverage:
+    start_date: '2016-01-01'
+    end_date: '2016-12-31'
+    basis: survey_reference
+    source_period_label: '2016'
+    notes: 'SEHSD-WP-2024-05 (March 2024), Appendix Table 1: Poverty Rates by Measures, 2014-2022. These
+      are U.S. Census Bureau working paper research estimates from the Current Population Survey Annual
+      Social and Economic Supplement (CPS ASEC). The Bureau publishes its official poverty statistics
+      separately. Official+ includes unrelated individuals under age 15 in the poverty universe. The parenthesized
+      standard errors use survey replicate weights.'
+  geography_id: 0100000US
+  geography_level: country
+  geography_name: United States
+  geography_vintage: current
+  entity: person
+  entity_role: poverty_universe
+  domain: poverty
+  provenance_class: survey_aggregate
+  survey_instrument: Current Population Survey Annual Social and Economic Supplement
+  assertion: observation
+  groupby_dimension: census.sehsd_hipm.table_column
+  shared_filters: {}
+  shared_constraints: []
+  rows:
+  - value_id: hipm_standard_error
+    label: HIPM poverty rate standard error
+    ordinal: 1
+    row_number: 431
+    source_row_id: '2016'
+    source_column_id: hipm_standard_error
+    expected_row_header_column: C
+    expected_row_header: 2016 14.7 (0.2) 14.0 (0.2) 12.7 (0.1)
+    guard_cells:
+    - column: A
+      expected_value: 14
+      label: PDF page number
+    - column: B
+      expected_value: 9
+      label: PDF extracted line number
+    - column: D
+      expected_value: '0.2'
+      label: printed number text
+    - column: C
+      expected_value: March 2024
+      label: working paper publication and revision date
+      row: 4
+    - column: C
+      expected_value: SEHSD-WP-2024-05
+      label: Census working paper number
+      row: 5
+    - column: C
+      expected_value: 'Appendix Table 1: Poverty Rates by Measures, 2014-2022'
+      label: appendix table title and reference-year range
+      row: 412
+    - column: F
+      expected_value: '14 Appendix A: Supplemental Tables Appendix Table 1: Poverty Rates by Measures,
+        2014-2022 HIPM SPM Official + Percent se Percent se Percent se'
+      label: HIPM, SPM and Official+ headings and units
+      row: 412
+    - column: F
+      expected_value: 2020 11.4 (0.2) 9.2 (0.1) 11.5 (0.2) 2021 9.5 (0.2) 7.8 (0.1) 11.6 (0.2) 2022 14.0
+        (0.2) 12.4 (0.2) 11.5 (0.2) Standard errors (se) in parentheses; generated using survey replicate
+        weights. 12017 reflects implementation of revised CPS ASEC processing system.
+      label: survey replicate-weight uncertainty note
+      row: 485
+    - column: C
+      expected_value: 12017 reflects implementation of revised CPS ASEC processing system.
+      label: 2017 CPS ASEC processing footnote
+      row: 492
+    - column: C
+      expected_value: 22019 reflects implementation of revised SPM methodology.
+      label: 2019 SPM methodology footnote
+      row: 493
+    - column: C
+      expected_value: 'Note: Official poverty+ estimates include unrelated individuals under age 15 in
+        poverty universe.'
+      label: Official+ poverty universe definition
+      row: 494
+    - column: C
+      expected_value: 'Source: U.S. Census Bureau, Current Population Survey, 2015 to 2023 Annual Social
+        and Economic'
+      label: CPS ASEC source and survey years
+      row: 495
+    table_record_kind: total
+    filters:
+      census.sehsd_hipm.poverty_measure: hipm
+      statistic: standard_error
+    constraints:
+    - variable: census.sehsd_hipm.poverty_measure
+      operator: ==
+      value: hipm
+      label: Poverty measure
+    - variable: statistic
+      operator: ==
+      value: standard_error
+      label: Statistic
+  - value_id: spm_standard_error
+    label: SPM poverty rate standard error
+    ordinal: 3
+    row_number: 433
+    source_row_id: '2016'
+    source_column_id: spm_standard_error
+    expected_row_header_column: C
+    expected_row_header: 2016 14.7 (0.2) 14.0 (0.2) 12.7 (0.1)
+    guard_cells:
+    - column: A
+      expected_value: 14
+      label: PDF page number
+    - column: B
+      expected_value: 9
+      label: PDF extracted line number
+    - column: D
+      expected_value: '0.2'
+      label: printed number text
+    - column: C
+      expected_value: March 2024
+      label: working paper publication and revision date
+      row: 4
+    - column: C
+      expected_value: SEHSD-WP-2024-05
+      label: Census working paper number
+      row: 5
+    - column: C
+      expected_value: 'Appendix Table 1: Poverty Rates by Measures, 2014-2022'
+      label: appendix table title and reference-year range
+      row: 412
+    - column: F
+      expected_value: '14 Appendix A: Supplemental Tables Appendix Table 1: Poverty Rates by Measures,
+        2014-2022 HIPM SPM Official + Percent se Percent se Percent se'
+      label: HIPM, SPM and Official+ headings and units
+      row: 412
+    - column: F
+      expected_value: 2020 11.4 (0.2) 9.2 (0.1) 11.5 (0.2) 2021 9.5 (0.2) 7.8 (0.1) 11.6 (0.2) 2022 14.0
+        (0.2) 12.4 (0.2) 11.5 (0.2) Standard errors (se) in parentheses; generated using survey replicate
+        weights. 12017 reflects implementation of revised CPS ASEC processing system.
+      label: survey replicate-weight uncertainty note
+      row: 485
+    - column: C
+      expected_value: 12017 reflects implementation of revised CPS ASEC processing system.
+      label: 2017 CPS ASEC processing footnote
+      row: 492
+    - column: C
+      expected_value: 22019 reflects implementation of revised SPM methodology.
+      label: 2019 SPM methodology footnote
+      row: 493
+    - column: C
+      expected_value: 'Note: Official poverty+ estimates include unrelated individuals under age 15 in
+        poverty universe.'
+      label: Official+ poverty universe definition
+      row: 494
+    - column: C
+      expected_value: 'Source: U.S. Census Bureau, Current Population Survey, 2015 to 2023 Annual Social
+        and Economic'
+      label: CPS ASEC source and survey years
+      row: 495
+    table_record_kind: total
+    filters:
+      census.sehsd_hipm.poverty_measure: spm
+      statistic: standard_error
+    constraints:
+    - variable: census.sehsd_hipm.poverty_measure
+      operator: ==
+      value: spm
+      label: Poverty measure
+    - variable: statistic
+      operator: ==
+      value: standard_error
       label: Statistic
   - value_id: official_plus_standard_error
     label: Official+ poverty rate standard error
@@ -1468,15 +1623,15 @@ record_sets:
       value: standard_error
       label: Statistic
   measures:
-  - measure_id: poverty_rate
-    label: Poverty rate
+  - measure_id: poverty_rate_standard_error
+    label: Poverty rate standard error
     ordinal: 0
     column: E
     source_column_id: numeric_value
     expected_column_header_row: 1
     expected_column_header: numeric_value
-    concept: census_sehsd.poverty_rate
-    source_concept: census_sehsd.poverty_rate
+    concept: census_sehsd.poverty_rate_standard_error
+    source_concept: census_sehsd.poverty_rate_standard_error
     concept_relation: source_label
     concept_authority: census
     concept_evidence_url: https://www2.census.gov/library/working-papers/2024/demo/sehsd-wp2024-05.pdf
@@ -1484,7 +1639,8 @@ record_sets:
       2014-2022. These are U.S. Census Bureau working paper research estimates from the Current Population
       Survey Annual Social and Economic Supplement (CPS ASEC). The Bureau publishes its official poverty
       statistics separately. Official+ includes unrelated individuals under age 15 in the poverty universe.
-      The parenthesized standard errors use survey replicate weights.'
+      The parenthesized standard errors use survey replicate weights. The publisher''s standard errors
+      must not be added across rows.'
     unit: percent
     aggregation: rate
     expected_cell_type: number
@@ -1596,78 +1752,6 @@ record_sets:
       operator: ==
       value: estimate
       label: Statistic
-  - value_id: hipm_standard_error
-    label: HIPM poverty rate standard error
-    ordinal: 1
-    row_number: 438
-    source_row_id: '20171'
-    source_column_id: hipm_standard_error
-    expected_row_header_column: C
-    expected_row_header: 20171 14.8 (0.2) 13.0 (0.2) 12.3 (0.2)
-    guard_cells:
-    - column: A
-      expected_value: 14
-      label: PDF page number
-    - column: B
-      expected_value: 10
-      label: PDF extracted line number
-    - column: D
-      expected_value: '0.2'
-      label: printed number text
-    - column: C
-      expected_value: March 2024
-      label: working paper publication and revision date
-      row: 4
-    - column: C
-      expected_value: SEHSD-WP-2024-05
-      label: Census working paper number
-      row: 5
-    - column: C
-      expected_value: 'Appendix Table 1: Poverty Rates by Measures, 2014-2022'
-      label: appendix table title and reference-year range
-      row: 412
-    - column: F
-      expected_value: '14 Appendix A: Supplemental Tables Appendix Table 1: Poverty Rates by Measures,
-        2014-2022 HIPM SPM Official + Percent se Percent se Percent se'
-      label: HIPM, SPM and Official+ headings and units
-      row: 412
-    - column: F
-      expected_value: 2020 11.4 (0.2) 9.2 (0.1) 11.5 (0.2) 2021 9.5 (0.2) 7.8 (0.1) 11.6 (0.2) 2022 14.0
-        (0.2) 12.4 (0.2) 11.5 (0.2) Standard errors (se) in parentheses; generated using survey replicate
-        weights. 12017 reflects implementation of revised CPS ASEC processing system.
-      label: survey replicate-weight uncertainty note
-      row: 485
-    - column: C
-      expected_value: 12017 reflects implementation of revised CPS ASEC processing system.
-      label: 2017 CPS ASEC processing footnote
-      row: 492
-    - column: C
-      expected_value: 22019 reflects implementation of revised SPM methodology.
-      label: 2019 SPM methodology footnote
-      row: 493
-    - column: C
-      expected_value: 'Note: Official poverty+ estimates include unrelated individuals under age 15 in
-        poverty universe.'
-      label: Official+ poverty universe definition
-      row: 494
-    - column: C
-      expected_value: 'Source: U.S. Census Bureau, Current Population Survey, 2015 to 2023 Annual Social
-        and Economic'
-      label: CPS ASEC source and survey years
-      row: 495
-    table_record_kind: total
-    filters:
-      census.sehsd_hipm.poverty_measure: hipm
-      statistic: standard_error
-    constraints:
-    - variable: census.sehsd_hipm.poverty_measure
-      operator: ==
-      value: hipm
-      label: Poverty measure
-    - variable: statistic
-      operator: ==
-      value: standard_error
-      label: Statistic
   - value_id: spm_rate
     label: SPM poverty rate
     ordinal: 2
@@ -1740,78 +1824,6 @@ record_sets:
       operator: ==
       value: estimate
       label: Statistic
-  - value_id: spm_standard_error
-    label: SPM poverty rate standard error
-    ordinal: 3
-    row_number: 440
-    source_row_id: '20171'
-    source_column_id: spm_standard_error
-    expected_row_header_column: C
-    expected_row_header: 20171 14.8 (0.2) 13.0 (0.2) 12.3 (0.2)
-    guard_cells:
-    - column: A
-      expected_value: 14
-      label: PDF page number
-    - column: B
-      expected_value: 10
-      label: PDF extracted line number
-    - column: D
-      expected_value: '0.2'
-      label: printed number text
-    - column: C
-      expected_value: March 2024
-      label: working paper publication and revision date
-      row: 4
-    - column: C
-      expected_value: SEHSD-WP-2024-05
-      label: Census working paper number
-      row: 5
-    - column: C
-      expected_value: 'Appendix Table 1: Poverty Rates by Measures, 2014-2022'
-      label: appendix table title and reference-year range
-      row: 412
-    - column: F
-      expected_value: '14 Appendix A: Supplemental Tables Appendix Table 1: Poverty Rates by Measures,
-        2014-2022 HIPM SPM Official + Percent se Percent se Percent se'
-      label: HIPM, SPM and Official+ headings and units
-      row: 412
-    - column: F
-      expected_value: 2020 11.4 (0.2) 9.2 (0.1) 11.5 (0.2) 2021 9.5 (0.2) 7.8 (0.1) 11.6 (0.2) 2022 14.0
-        (0.2) 12.4 (0.2) 11.5 (0.2) Standard errors (se) in parentheses; generated using survey replicate
-        weights. 12017 reflects implementation of revised CPS ASEC processing system.
-      label: survey replicate-weight uncertainty note
-      row: 485
-    - column: C
-      expected_value: 12017 reflects implementation of revised CPS ASEC processing system.
-      label: 2017 CPS ASEC processing footnote
-      row: 492
-    - column: C
-      expected_value: 22019 reflects implementation of revised SPM methodology.
-      label: 2019 SPM methodology footnote
-      row: 493
-    - column: C
-      expected_value: 'Note: Official poverty+ estimates include unrelated individuals under age 15 in
-        poverty universe.'
-      label: Official+ poverty universe definition
-      row: 494
-    - column: C
-      expected_value: 'Source: U.S. Census Bureau, Current Population Survey, 2015 to 2023 Annual Social
-        and Economic'
-      label: CPS ASEC source and survey years
-      row: 495
-    table_record_kind: total
-    filters:
-      census.sehsd_hipm.poverty_measure: spm
-      statistic: standard_error
-    constraints:
-    - variable: census.sehsd_hipm.poverty_measure
-      operator: ==
-      value: spm
-      label: Poverty measure
-    - variable: statistic
-      operator: ==
-      value: standard_error
-      label: Statistic
   - value_id: official_plus_rate
     label: Official+ poverty rate
     ordinal: 4
@@ -1883,6 +1895,207 @@ record_sets:
     - variable: statistic
       operator: ==
       value: estimate
+      label: Statistic
+  measures:
+  - measure_id: poverty_rate
+    label: Poverty rate
+    ordinal: 0
+    column: E
+    source_column_id: numeric_value
+    expected_column_header_row: 1
+    expected_column_header: numeric_value
+    concept: census_sehsd.poverty_rate
+    source_concept: census_sehsd.poverty_rate
+    concept_relation: source_label
+    concept_authority: census
+    concept_evidence_url: https://www2.census.gov/library/working-papers/2024/demo/sehsd-wp2024-05.pdf
+    concept_evidence_notes: 'SEHSD-WP-2024-05 (March 2024), Appendix Table 1: Poverty Rates by Measures,
+      2014-2022. These are U.S. Census Bureau working paper research estimates from the Current Population
+      Survey Annual Social and Economic Supplement (CPS ASEC). The Bureau publishes its official poverty
+      statistics separately. Official+ includes unrelated individuals under age 15 in the poverty universe.
+      The parenthesized standard errors use survey replicate weights.'
+    unit: percent
+    aggregation: rate
+    expected_cell_type: number
+- record_set_id: census_sehsd.wp2024_05.poverty_rates.y20171_standard_error
+  record_set_spec_id: census_sehsd.wp2024_05.poverty_rates_standard_error.v1
+  source_record_id_prefix: census_sehsd.wp2024_05.poverty_rates.y20171_standard_error
+  sheet_name: document_numbers
+  period_type: calendar_year
+  period: 2017
+  period_coverage:
+    start_date: '2017-01-01'
+    end_date: '2017-12-31'
+    basis: survey_reference
+    source_period_label: '20171'
+    notes: 'SEHSD-WP-2024-05 (March 2024), Appendix Table 1: Poverty Rates by Measures, 2014-2022. These
+      are U.S. Census Bureau working paper research estimates from the Current Population Survey Annual
+      Social and Economic Supplement (CPS ASEC). The Bureau publishes its official poverty statistics
+      separately. Official+ includes unrelated individuals under age 15 in the poverty universe. The parenthesized
+      standard errors use survey replicate weights. The footnote on Revised CPS ASEC processing system
+      marks the 20171 row.'
+  geography_id: 0100000US
+  geography_level: country
+  geography_name: United States
+  geography_vintage: current
+  entity: person
+  entity_role: poverty_universe
+  domain: poverty
+  provenance_class: survey_aggregate
+  survey_instrument: Current Population Survey Annual Social and Economic Supplement
+  assertion: observation
+  groupby_dimension: census.sehsd_hipm.table_column
+  shared_filters:
+    census.sehsd_hipm.methodology_note: revised_cps_asec_processing
+  shared_constraints:
+  - variable: census.sehsd_hipm.methodology_note
+    operator: ==
+    value: revised_cps_asec_processing
+    label: Poverty methodology footnote
+  rows:
+  - value_id: hipm_standard_error
+    label: HIPM poverty rate standard error
+    ordinal: 1
+    row_number: 438
+    source_row_id: '20171'
+    source_column_id: hipm_standard_error
+    expected_row_header_column: C
+    expected_row_header: 20171 14.8 (0.2) 13.0 (0.2) 12.3 (0.2)
+    guard_cells:
+    - column: A
+      expected_value: 14
+      label: PDF page number
+    - column: B
+      expected_value: 10
+      label: PDF extracted line number
+    - column: D
+      expected_value: '0.2'
+      label: printed number text
+    - column: C
+      expected_value: March 2024
+      label: working paper publication and revision date
+      row: 4
+    - column: C
+      expected_value: SEHSD-WP-2024-05
+      label: Census working paper number
+      row: 5
+    - column: C
+      expected_value: 'Appendix Table 1: Poverty Rates by Measures, 2014-2022'
+      label: appendix table title and reference-year range
+      row: 412
+    - column: F
+      expected_value: '14 Appendix A: Supplemental Tables Appendix Table 1: Poverty Rates by Measures,
+        2014-2022 HIPM SPM Official + Percent se Percent se Percent se'
+      label: HIPM, SPM and Official+ headings and units
+      row: 412
+    - column: F
+      expected_value: 2020 11.4 (0.2) 9.2 (0.1) 11.5 (0.2) 2021 9.5 (0.2) 7.8 (0.1) 11.6 (0.2) 2022 14.0
+        (0.2) 12.4 (0.2) 11.5 (0.2) Standard errors (se) in parentheses; generated using survey replicate
+        weights. 12017 reflects implementation of revised CPS ASEC processing system.
+      label: survey replicate-weight uncertainty note
+      row: 485
+    - column: C
+      expected_value: 12017 reflects implementation of revised CPS ASEC processing system.
+      label: 2017 CPS ASEC processing footnote
+      row: 492
+    - column: C
+      expected_value: 22019 reflects implementation of revised SPM methodology.
+      label: 2019 SPM methodology footnote
+      row: 493
+    - column: C
+      expected_value: 'Note: Official poverty+ estimates include unrelated individuals under age 15 in
+        poverty universe.'
+      label: Official+ poverty universe definition
+      row: 494
+    - column: C
+      expected_value: 'Source: U.S. Census Bureau, Current Population Survey, 2015 to 2023 Annual Social
+        and Economic'
+      label: CPS ASEC source and survey years
+      row: 495
+    table_record_kind: total
+    filters:
+      census.sehsd_hipm.poverty_measure: hipm
+      statistic: standard_error
+    constraints:
+    - variable: census.sehsd_hipm.poverty_measure
+      operator: ==
+      value: hipm
+      label: Poverty measure
+    - variable: statistic
+      operator: ==
+      value: standard_error
+      label: Statistic
+  - value_id: spm_standard_error
+    label: SPM poverty rate standard error
+    ordinal: 3
+    row_number: 440
+    source_row_id: '20171'
+    source_column_id: spm_standard_error
+    expected_row_header_column: C
+    expected_row_header: 20171 14.8 (0.2) 13.0 (0.2) 12.3 (0.2)
+    guard_cells:
+    - column: A
+      expected_value: 14
+      label: PDF page number
+    - column: B
+      expected_value: 10
+      label: PDF extracted line number
+    - column: D
+      expected_value: '0.2'
+      label: printed number text
+    - column: C
+      expected_value: March 2024
+      label: working paper publication and revision date
+      row: 4
+    - column: C
+      expected_value: SEHSD-WP-2024-05
+      label: Census working paper number
+      row: 5
+    - column: C
+      expected_value: 'Appendix Table 1: Poverty Rates by Measures, 2014-2022'
+      label: appendix table title and reference-year range
+      row: 412
+    - column: F
+      expected_value: '14 Appendix A: Supplemental Tables Appendix Table 1: Poverty Rates by Measures,
+        2014-2022 HIPM SPM Official + Percent se Percent se Percent se'
+      label: HIPM, SPM and Official+ headings and units
+      row: 412
+    - column: F
+      expected_value: 2020 11.4 (0.2) 9.2 (0.1) 11.5 (0.2) 2021 9.5 (0.2) 7.8 (0.1) 11.6 (0.2) 2022 14.0
+        (0.2) 12.4 (0.2) 11.5 (0.2) Standard errors (se) in parentheses; generated using survey replicate
+        weights. 12017 reflects implementation of revised CPS ASEC processing system.
+      label: survey replicate-weight uncertainty note
+      row: 485
+    - column: C
+      expected_value: 12017 reflects implementation of revised CPS ASEC processing system.
+      label: 2017 CPS ASEC processing footnote
+      row: 492
+    - column: C
+      expected_value: 22019 reflects implementation of revised SPM methodology.
+      label: 2019 SPM methodology footnote
+      row: 493
+    - column: C
+      expected_value: 'Note: Official poverty+ estimates include unrelated individuals under age 15 in
+        poverty universe.'
+      label: Official+ poverty universe definition
+      row: 494
+    - column: C
+      expected_value: 'Source: U.S. Census Bureau, Current Population Survey, 2015 to 2023 Annual Social
+        and Economic'
+      label: CPS ASEC source and survey years
+      row: 495
+    table_record_kind: total
+    filters:
+      census.sehsd_hipm.poverty_measure: spm
+      statistic: standard_error
+    constraints:
+    - variable: census.sehsd_hipm.poverty_measure
+      operator: ==
+      value: spm
+      label: Poverty measure
+    - variable: statistic
+      operator: ==
+      value: standard_error
       label: Statistic
   - value_id: official_plus_standard_error
     label: Official+ poverty rate standard error
@@ -1957,15 +2170,15 @@ record_sets:
       value: standard_error
       label: Statistic
   measures:
-  - measure_id: poverty_rate
-    label: Poverty rate
+  - measure_id: poverty_rate_standard_error
+    label: Poverty rate standard error
     ordinal: 0
     column: E
     source_column_id: numeric_value
     expected_column_header_row: 1
     expected_column_header: numeric_value
-    concept: census_sehsd.poverty_rate
-    source_concept: census_sehsd.poverty_rate
+    concept: census_sehsd.poverty_rate_standard_error
+    source_concept: census_sehsd.poverty_rate_standard_error
     concept_relation: source_label
     concept_authority: census
     concept_evidence_url: https://www2.census.gov/library/working-papers/2024/demo/sehsd-wp2024-05.pdf
@@ -1973,7 +2186,8 @@ record_sets:
       2014-2022. These are U.S. Census Bureau working paper research estimates from the Current Population
       Survey Annual Social and Economic Supplement (CPS ASEC). The Bureau publishes its official poverty
       statistics separately. Official+ includes unrelated individuals under age 15 in the poverty universe.
-      The parenthesized standard errors use survey replicate weights.'
+      The parenthesized standard errors use survey replicate weights. The publisher''s standard errors
+      must not be added across rows.'
     unit: percent
     aggregation: rate
     expected_cell_type: number
@@ -2079,78 +2293,6 @@ record_sets:
       operator: ==
       value: estimate
       label: Statistic
-  - value_id: hipm_standard_error
-    label: HIPM poverty rate standard error
-    ordinal: 1
-    row_number: 445
-    source_row_id: '2017'
-    source_column_id: hipm_standard_error
-    expected_row_header_column: C
-    expected_row_header: 2017 15.3 (0.2) 13.9 (0.2) 12.3 (0.2)
-    guard_cells:
-    - column: A
-      expected_value: 14
-      label: PDF page number
-    - column: B
-      expected_value: 11
-      label: PDF extracted line number
-    - column: D
-      expected_value: '0.2'
-      label: printed number text
-    - column: C
-      expected_value: March 2024
-      label: working paper publication and revision date
-      row: 4
-    - column: C
-      expected_value: SEHSD-WP-2024-05
-      label: Census working paper number
-      row: 5
-    - column: C
-      expected_value: 'Appendix Table 1: Poverty Rates by Measures, 2014-2022'
-      label: appendix table title and reference-year range
-      row: 412
-    - column: F
-      expected_value: '14 Appendix A: Supplemental Tables Appendix Table 1: Poverty Rates by Measures,
-        2014-2022 HIPM SPM Official + Percent se Percent se Percent se'
-      label: HIPM, SPM and Official+ headings and units
-      row: 412
-    - column: F
-      expected_value: 2020 11.4 (0.2) 9.2 (0.1) 11.5 (0.2) 2021 9.5 (0.2) 7.8 (0.1) 11.6 (0.2) 2022 14.0
-        (0.2) 12.4 (0.2) 11.5 (0.2) Standard errors (se) in parentheses; generated using survey replicate
-        weights. 12017 reflects implementation of revised CPS ASEC processing system.
-      label: survey replicate-weight uncertainty note
-      row: 485
-    - column: C
-      expected_value: 12017 reflects implementation of revised CPS ASEC processing system.
-      label: 2017 CPS ASEC processing footnote
-      row: 492
-    - column: C
-      expected_value: 22019 reflects implementation of revised SPM methodology.
-      label: 2019 SPM methodology footnote
-      row: 493
-    - column: C
-      expected_value: 'Note: Official poverty+ estimates include unrelated individuals under age 15 in
-        poverty universe.'
-      label: Official+ poverty universe definition
-      row: 494
-    - column: C
-      expected_value: 'Source: U.S. Census Bureau, Current Population Survey, 2015 to 2023 Annual Social
-        and Economic'
-      label: CPS ASEC source and survey years
-      row: 495
-    table_record_kind: total
-    filters:
-      census.sehsd_hipm.poverty_measure: hipm
-      statistic: standard_error
-    constraints:
-    - variable: census.sehsd_hipm.poverty_measure
-      operator: ==
-      value: hipm
-      label: Poverty measure
-    - variable: statistic
-      operator: ==
-      value: standard_error
-      label: Statistic
   - value_id: spm_rate
     label: SPM poverty rate
     ordinal: 2
@@ -2223,78 +2365,6 @@ record_sets:
       operator: ==
       value: estimate
       label: Statistic
-  - value_id: spm_standard_error
-    label: SPM poverty rate standard error
-    ordinal: 3
-    row_number: 447
-    source_row_id: '2017'
-    source_column_id: spm_standard_error
-    expected_row_header_column: C
-    expected_row_header: 2017 15.3 (0.2) 13.9 (0.2) 12.3 (0.2)
-    guard_cells:
-    - column: A
-      expected_value: 14
-      label: PDF page number
-    - column: B
-      expected_value: 11
-      label: PDF extracted line number
-    - column: D
-      expected_value: '0.2'
-      label: printed number text
-    - column: C
-      expected_value: March 2024
-      label: working paper publication and revision date
-      row: 4
-    - column: C
-      expected_value: SEHSD-WP-2024-05
-      label: Census working paper number
-      row: 5
-    - column: C
-      expected_value: 'Appendix Table 1: Poverty Rates by Measures, 2014-2022'
-      label: appendix table title and reference-year range
-      row: 412
-    - column: F
-      expected_value: '14 Appendix A: Supplemental Tables Appendix Table 1: Poverty Rates by Measures,
-        2014-2022 HIPM SPM Official + Percent se Percent se Percent se'
-      label: HIPM, SPM and Official+ headings and units
-      row: 412
-    - column: F
-      expected_value: 2020 11.4 (0.2) 9.2 (0.1) 11.5 (0.2) 2021 9.5 (0.2) 7.8 (0.1) 11.6 (0.2) 2022 14.0
-        (0.2) 12.4 (0.2) 11.5 (0.2) Standard errors (se) in parentheses; generated using survey replicate
-        weights. 12017 reflects implementation of revised CPS ASEC processing system.
-      label: survey replicate-weight uncertainty note
-      row: 485
-    - column: C
-      expected_value: 12017 reflects implementation of revised CPS ASEC processing system.
-      label: 2017 CPS ASEC processing footnote
-      row: 492
-    - column: C
-      expected_value: 22019 reflects implementation of revised SPM methodology.
-      label: 2019 SPM methodology footnote
-      row: 493
-    - column: C
-      expected_value: 'Note: Official poverty+ estimates include unrelated individuals under age 15 in
-        poverty universe.'
-      label: Official+ poverty universe definition
-      row: 494
-    - column: C
-      expected_value: 'Source: U.S. Census Bureau, Current Population Survey, 2015 to 2023 Annual Social
-        and Economic'
-      label: CPS ASEC source and survey years
-      row: 495
-    table_record_kind: total
-    filters:
-      census.sehsd_hipm.poverty_measure: spm
-      statistic: standard_error
-    constraints:
-    - variable: census.sehsd_hipm.poverty_measure
-      operator: ==
-      value: spm
-      label: Poverty measure
-    - variable: statistic
-      operator: ==
-      value: standard_error
-      label: Statistic
   - value_id: official_plus_rate
     label: Official+ poverty rate
     ordinal: 4
@@ -2366,6 +2436,201 @@ record_sets:
     - variable: statistic
       operator: ==
       value: estimate
+      label: Statistic
+  measures:
+  - measure_id: poverty_rate
+    label: Poverty rate
+    ordinal: 0
+    column: E
+    source_column_id: numeric_value
+    expected_column_header_row: 1
+    expected_column_header: numeric_value
+    concept: census_sehsd.poverty_rate
+    source_concept: census_sehsd.poverty_rate
+    concept_relation: source_label
+    concept_authority: census
+    concept_evidence_url: https://www2.census.gov/library/working-papers/2024/demo/sehsd-wp2024-05.pdf
+    concept_evidence_notes: 'SEHSD-WP-2024-05 (March 2024), Appendix Table 1: Poverty Rates by Measures,
+      2014-2022. These are U.S. Census Bureau working paper research estimates from the Current Population
+      Survey Annual Social and Economic Supplement (CPS ASEC). The Bureau publishes its official poverty
+      statistics separately. Official+ includes unrelated individuals under age 15 in the poverty universe.
+      The parenthesized standard errors use survey replicate weights.'
+    unit: percent
+    aggregation: rate
+    expected_cell_type: number
+- record_set_id: census_sehsd.wp2024_05.poverty_rates.y2017_standard_error
+  record_set_spec_id: census_sehsd.wp2024_05.poverty_rates_standard_error.v1
+  source_record_id_prefix: census_sehsd.wp2024_05.poverty_rates.y2017_standard_error
+  sheet_name: document_numbers
+  period_type: calendar_year
+  period: 2017
+  period_coverage:
+    start_date: '2017-01-01'
+    end_date: '2017-12-31'
+    basis: survey_reference
+    source_period_label: '2017'
+    notes: 'SEHSD-WP-2024-05 (March 2024), Appendix Table 1: Poverty Rates by Measures, 2014-2022. These
+      are U.S. Census Bureau working paper research estimates from the Current Population Survey Annual
+      Social and Economic Supplement (CPS ASEC). The Bureau publishes its official poverty statistics
+      separately. Official+ includes unrelated individuals under age 15 in the poverty universe. The parenthesized
+      standard errors use survey replicate weights.'
+  geography_id: 0100000US
+  geography_level: country
+  geography_name: United States
+  geography_vintage: current
+  entity: person
+  entity_role: poverty_universe
+  domain: poverty
+  provenance_class: survey_aggregate
+  survey_instrument: Current Population Survey Annual Social and Economic Supplement
+  assertion: observation
+  groupby_dimension: census.sehsd_hipm.table_column
+  shared_filters: {}
+  shared_constraints: []
+  rows:
+  - value_id: hipm_standard_error
+    label: HIPM poverty rate standard error
+    ordinal: 1
+    row_number: 445
+    source_row_id: '2017'
+    source_column_id: hipm_standard_error
+    expected_row_header_column: C
+    expected_row_header: 2017 15.3 (0.2) 13.9 (0.2) 12.3 (0.2)
+    guard_cells:
+    - column: A
+      expected_value: 14
+      label: PDF page number
+    - column: B
+      expected_value: 11
+      label: PDF extracted line number
+    - column: D
+      expected_value: '0.2'
+      label: printed number text
+    - column: C
+      expected_value: March 2024
+      label: working paper publication and revision date
+      row: 4
+    - column: C
+      expected_value: SEHSD-WP-2024-05
+      label: Census working paper number
+      row: 5
+    - column: C
+      expected_value: 'Appendix Table 1: Poverty Rates by Measures, 2014-2022'
+      label: appendix table title and reference-year range
+      row: 412
+    - column: F
+      expected_value: '14 Appendix A: Supplemental Tables Appendix Table 1: Poverty Rates by Measures,
+        2014-2022 HIPM SPM Official + Percent se Percent se Percent se'
+      label: HIPM, SPM and Official+ headings and units
+      row: 412
+    - column: F
+      expected_value: 2020 11.4 (0.2) 9.2 (0.1) 11.5 (0.2) 2021 9.5 (0.2) 7.8 (0.1) 11.6 (0.2) 2022 14.0
+        (0.2) 12.4 (0.2) 11.5 (0.2) Standard errors (se) in parentheses; generated using survey replicate
+        weights. 12017 reflects implementation of revised CPS ASEC processing system.
+      label: survey replicate-weight uncertainty note
+      row: 485
+    - column: C
+      expected_value: 12017 reflects implementation of revised CPS ASEC processing system.
+      label: 2017 CPS ASEC processing footnote
+      row: 492
+    - column: C
+      expected_value: 22019 reflects implementation of revised SPM methodology.
+      label: 2019 SPM methodology footnote
+      row: 493
+    - column: C
+      expected_value: 'Note: Official poverty+ estimates include unrelated individuals under age 15 in
+        poverty universe.'
+      label: Official+ poverty universe definition
+      row: 494
+    - column: C
+      expected_value: 'Source: U.S. Census Bureau, Current Population Survey, 2015 to 2023 Annual Social
+        and Economic'
+      label: CPS ASEC source and survey years
+      row: 495
+    table_record_kind: total
+    filters:
+      census.sehsd_hipm.poverty_measure: hipm
+      statistic: standard_error
+    constraints:
+    - variable: census.sehsd_hipm.poverty_measure
+      operator: ==
+      value: hipm
+      label: Poverty measure
+    - variable: statistic
+      operator: ==
+      value: standard_error
+      label: Statistic
+  - value_id: spm_standard_error
+    label: SPM poverty rate standard error
+    ordinal: 3
+    row_number: 447
+    source_row_id: '2017'
+    source_column_id: spm_standard_error
+    expected_row_header_column: C
+    expected_row_header: 2017 15.3 (0.2) 13.9 (0.2) 12.3 (0.2)
+    guard_cells:
+    - column: A
+      expected_value: 14
+      label: PDF page number
+    - column: B
+      expected_value: 11
+      label: PDF extracted line number
+    - column: D
+      expected_value: '0.2'
+      label: printed number text
+    - column: C
+      expected_value: March 2024
+      label: working paper publication and revision date
+      row: 4
+    - column: C
+      expected_value: SEHSD-WP-2024-05
+      label: Census working paper number
+      row: 5
+    - column: C
+      expected_value: 'Appendix Table 1: Poverty Rates by Measures, 2014-2022'
+      label: appendix table title and reference-year range
+      row: 412
+    - column: F
+      expected_value: '14 Appendix A: Supplemental Tables Appendix Table 1: Poverty Rates by Measures,
+        2014-2022 HIPM SPM Official + Percent se Percent se Percent se'
+      label: HIPM, SPM and Official+ headings and units
+      row: 412
+    - column: F
+      expected_value: 2020 11.4 (0.2) 9.2 (0.1) 11.5 (0.2) 2021 9.5 (0.2) 7.8 (0.1) 11.6 (0.2) 2022 14.0
+        (0.2) 12.4 (0.2) 11.5 (0.2) Standard errors (se) in parentheses; generated using survey replicate
+        weights. 12017 reflects implementation of revised CPS ASEC processing system.
+      label: survey replicate-weight uncertainty note
+      row: 485
+    - column: C
+      expected_value: 12017 reflects implementation of revised CPS ASEC processing system.
+      label: 2017 CPS ASEC processing footnote
+      row: 492
+    - column: C
+      expected_value: 22019 reflects implementation of revised SPM methodology.
+      label: 2019 SPM methodology footnote
+      row: 493
+    - column: C
+      expected_value: 'Note: Official poverty+ estimates include unrelated individuals under age 15 in
+        poverty universe.'
+      label: Official+ poverty universe definition
+      row: 494
+    - column: C
+      expected_value: 'Source: U.S. Census Bureau, Current Population Survey, 2015 to 2023 Annual Social
+        and Economic'
+      label: CPS ASEC source and survey years
+      row: 495
+    table_record_kind: total
+    filters:
+      census.sehsd_hipm.poverty_measure: spm
+      statistic: standard_error
+    constraints:
+    - variable: census.sehsd_hipm.poverty_measure
+      operator: ==
+      value: spm
+      label: Poverty measure
+    - variable: statistic
+      operator: ==
+      value: standard_error
       label: Statistic
   - value_id: official_plus_standard_error
     label: Official+ poverty rate standard error
@@ -2440,15 +2705,15 @@ record_sets:
       value: standard_error
       label: Statistic
   measures:
-  - measure_id: poverty_rate
-    label: Poverty rate
+  - measure_id: poverty_rate_standard_error
+    label: Poverty rate standard error
     ordinal: 0
     column: E
     source_column_id: numeric_value
     expected_column_header_row: 1
     expected_column_header: numeric_value
-    concept: census_sehsd.poverty_rate
-    source_concept: census_sehsd.poverty_rate
+    concept: census_sehsd.poverty_rate_standard_error
+    source_concept: census_sehsd.poverty_rate_standard_error
     concept_relation: source_label
     concept_authority: census
     concept_evidence_url: https://www2.census.gov/library/working-papers/2024/demo/sehsd-wp2024-05.pdf
@@ -2456,7 +2721,8 @@ record_sets:
       2014-2022. These are U.S. Census Bureau working paper research estimates from the Current Population
       Survey Annual Social and Economic Supplement (CPS ASEC). The Bureau publishes its official poverty
       statistics separately. Official+ includes unrelated individuals under age 15 in the poverty universe.
-      The parenthesized standard errors use survey replicate weights.'
+      The parenthesized standard errors use survey replicate weights. The publisher''s standard errors
+      must not be added across rows.'
     unit: percent
     aggregation: rate
     expected_cell_type: number
@@ -2562,78 +2828,6 @@ record_sets:
       operator: ==
       value: estimate
       label: Statistic
-  - value_id: hipm_standard_error
-    label: HIPM poverty rate standard error
-    ordinal: 1
-    row_number: 452
-    source_row_id: '2018'
-    source_column_id: hipm_standard_error
-    expected_row_header_column: C
-    expected_row_header: 2018 15.2 (0.2) 12.8 (0.2) 11.8 (0.1)
-    guard_cells:
-    - column: A
-      expected_value: 14
-      label: PDF page number
-    - column: B
-      expected_value: 12
-      label: PDF extracted line number
-    - column: D
-      expected_value: '0.2'
-      label: printed number text
-    - column: C
-      expected_value: March 2024
-      label: working paper publication and revision date
-      row: 4
-    - column: C
-      expected_value: SEHSD-WP-2024-05
-      label: Census working paper number
-      row: 5
-    - column: C
-      expected_value: 'Appendix Table 1: Poverty Rates by Measures, 2014-2022'
-      label: appendix table title and reference-year range
-      row: 412
-    - column: F
-      expected_value: '14 Appendix A: Supplemental Tables Appendix Table 1: Poverty Rates by Measures,
-        2014-2022 HIPM SPM Official + Percent se Percent se Percent se'
-      label: HIPM, SPM and Official+ headings and units
-      row: 412
-    - column: F
-      expected_value: 2020 11.4 (0.2) 9.2 (0.1) 11.5 (0.2) 2021 9.5 (0.2) 7.8 (0.1) 11.6 (0.2) 2022 14.0
-        (0.2) 12.4 (0.2) 11.5 (0.2) Standard errors (se) in parentheses; generated using survey replicate
-        weights. 12017 reflects implementation of revised CPS ASEC processing system.
-      label: survey replicate-weight uncertainty note
-      row: 485
-    - column: C
-      expected_value: 12017 reflects implementation of revised CPS ASEC processing system.
-      label: 2017 CPS ASEC processing footnote
-      row: 492
-    - column: C
-      expected_value: 22019 reflects implementation of revised SPM methodology.
-      label: 2019 SPM methodology footnote
-      row: 493
-    - column: C
-      expected_value: 'Note: Official poverty+ estimates include unrelated individuals under age 15 in
-        poverty universe.'
-      label: Official+ poverty universe definition
-      row: 494
-    - column: C
-      expected_value: 'Source: U.S. Census Bureau, Current Population Survey, 2015 to 2023 Annual Social
-        and Economic'
-      label: CPS ASEC source and survey years
-      row: 495
-    table_record_kind: total
-    filters:
-      census.sehsd_hipm.poverty_measure: hipm
-      statistic: standard_error
-    constraints:
-    - variable: census.sehsd_hipm.poverty_measure
-      operator: ==
-      value: hipm
-      label: Poverty measure
-    - variable: statistic
-      operator: ==
-      value: standard_error
-      label: Statistic
   - value_id: spm_rate
     label: SPM poverty rate
     ordinal: 2
@@ -2706,78 +2900,6 @@ record_sets:
       operator: ==
       value: estimate
       label: Statistic
-  - value_id: spm_standard_error
-    label: SPM poverty rate standard error
-    ordinal: 3
-    row_number: 454
-    source_row_id: '2018'
-    source_column_id: spm_standard_error
-    expected_row_header_column: C
-    expected_row_header: 2018 15.2 (0.2) 12.8 (0.2) 11.8 (0.1)
-    guard_cells:
-    - column: A
-      expected_value: 14
-      label: PDF page number
-    - column: B
-      expected_value: 12
-      label: PDF extracted line number
-    - column: D
-      expected_value: '0.2'
-      label: printed number text
-    - column: C
-      expected_value: March 2024
-      label: working paper publication and revision date
-      row: 4
-    - column: C
-      expected_value: SEHSD-WP-2024-05
-      label: Census working paper number
-      row: 5
-    - column: C
-      expected_value: 'Appendix Table 1: Poverty Rates by Measures, 2014-2022'
-      label: appendix table title and reference-year range
-      row: 412
-    - column: F
-      expected_value: '14 Appendix A: Supplemental Tables Appendix Table 1: Poverty Rates by Measures,
-        2014-2022 HIPM SPM Official + Percent se Percent se Percent se'
-      label: HIPM, SPM and Official+ headings and units
-      row: 412
-    - column: F
-      expected_value: 2020 11.4 (0.2) 9.2 (0.1) 11.5 (0.2) 2021 9.5 (0.2) 7.8 (0.1) 11.6 (0.2) 2022 14.0
-        (0.2) 12.4 (0.2) 11.5 (0.2) Standard errors (se) in parentheses; generated using survey replicate
-        weights. 12017 reflects implementation of revised CPS ASEC processing system.
-      label: survey replicate-weight uncertainty note
-      row: 485
-    - column: C
-      expected_value: 12017 reflects implementation of revised CPS ASEC processing system.
-      label: 2017 CPS ASEC processing footnote
-      row: 492
-    - column: C
-      expected_value: 22019 reflects implementation of revised SPM methodology.
-      label: 2019 SPM methodology footnote
-      row: 493
-    - column: C
-      expected_value: 'Note: Official poverty+ estimates include unrelated individuals under age 15 in
-        poverty universe.'
-      label: Official+ poverty universe definition
-      row: 494
-    - column: C
-      expected_value: 'Source: U.S. Census Bureau, Current Population Survey, 2015 to 2023 Annual Social
-        and Economic'
-      label: CPS ASEC source and survey years
-      row: 495
-    table_record_kind: total
-    filters:
-      census.sehsd_hipm.poverty_measure: spm
-      statistic: standard_error
-    constraints:
-    - variable: census.sehsd_hipm.poverty_measure
-      operator: ==
-      value: spm
-      label: Poverty measure
-    - variable: statistic
-      operator: ==
-      value: standard_error
-      label: Statistic
   - value_id: official_plus_rate
     label: Official+ poverty rate
     ordinal: 4
@@ -2849,6 +2971,201 @@ record_sets:
     - variable: statistic
       operator: ==
       value: estimate
+      label: Statistic
+  measures:
+  - measure_id: poverty_rate
+    label: Poverty rate
+    ordinal: 0
+    column: E
+    source_column_id: numeric_value
+    expected_column_header_row: 1
+    expected_column_header: numeric_value
+    concept: census_sehsd.poverty_rate
+    source_concept: census_sehsd.poverty_rate
+    concept_relation: source_label
+    concept_authority: census
+    concept_evidence_url: https://www2.census.gov/library/working-papers/2024/demo/sehsd-wp2024-05.pdf
+    concept_evidence_notes: 'SEHSD-WP-2024-05 (March 2024), Appendix Table 1: Poverty Rates by Measures,
+      2014-2022. These are U.S. Census Bureau working paper research estimates from the Current Population
+      Survey Annual Social and Economic Supplement (CPS ASEC). The Bureau publishes its official poverty
+      statistics separately. Official+ includes unrelated individuals under age 15 in the poverty universe.
+      The parenthesized standard errors use survey replicate weights.'
+    unit: percent
+    aggregation: rate
+    expected_cell_type: number
+- record_set_id: census_sehsd.wp2024_05.poverty_rates.y2018_standard_error
+  record_set_spec_id: census_sehsd.wp2024_05.poverty_rates_standard_error.v1
+  source_record_id_prefix: census_sehsd.wp2024_05.poverty_rates.y2018_standard_error
+  sheet_name: document_numbers
+  period_type: calendar_year
+  period: 2018
+  period_coverage:
+    start_date: '2018-01-01'
+    end_date: '2018-12-31'
+    basis: survey_reference
+    source_period_label: '2018'
+    notes: 'SEHSD-WP-2024-05 (March 2024), Appendix Table 1: Poverty Rates by Measures, 2014-2022. These
+      are U.S. Census Bureau working paper research estimates from the Current Population Survey Annual
+      Social and Economic Supplement (CPS ASEC). The Bureau publishes its official poverty statistics
+      separately. Official+ includes unrelated individuals under age 15 in the poverty universe. The parenthesized
+      standard errors use survey replicate weights.'
+  geography_id: 0100000US
+  geography_level: country
+  geography_name: United States
+  geography_vintage: current
+  entity: person
+  entity_role: poverty_universe
+  domain: poverty
+  provenance_class: survey_aggregate
+  survey_instrument: Current Population Survey Annual Social and Economic Supplement
+  assertion: observation
+  groupby_dimension: census.sehsd_hipm.table_column
+  shared_filters: {}
+  shared_constraints: []
+  rows:
+  - value_id: hipm_standard_error
+    label: HIPM poverty rate standard error
+    ordinal: 1
+    row_number: 452
+    source_row_id: '2018'
+    source_column_id: hipm_standard_error
+    expected_row_header_column: C
+    expected_row_header: 2018 15.2 (0.2) 12.8 (0.2) 11.8 (0.1)
+    guard_cells:
+    - column: A
+      expected_value: 14
+      label: PDF page number
+    - column: B
+      expected_value: 12
+      label: PDF extracted line number
+    - column: D
+      expected_value: '0.2'
+      label: printed number text
+    - column: C
+      expected_value: March 2024
+      label: working paper publication and revision date
+      row: 4
+    - column: C
+      expected_value: SEHSD-WP-2024-05
+      label: Census working paper number
+      row: 5
+    - column: C
+      expected_value: 'Appendix Table 1: Poverty Rates by Measures, 2014-2022'
+      label: appendix table title and reference-year range
+      row: 412
+    - column: F
+      expected_value: '14 Appendix A: Supplemental Tables Appendix Table 1: Poverty Rates by Measures,
+        2014-2022 HIPM SPM Official + Percent se Percent se Percent se'
+      label: HIPM, SPM and Official+ headings and units
+      row: 412
+    - column: F
+      expected_value: 2020 11.4 (0.2) 9.2 (0.1) 11.5 (0.2) 2021 9.5 (0.2) 7.8 (0.1) 11.6 (0.2) 2022 14.0
+        (0.2) 12.4 (0.2) 11.5 (0.2) Standard errors (se) in parentheses; generated using survey replicate
+        weights. 12017 reflects implementation of revised CPS ASEC processing system.
+      label: survey replicate-weight uncertainty note
+      row: 485
+    - column: C
+      expected_value: 12017 reflects implementation of revised CPS ASEC processing system.
+      label: 2017 CPS ASEC processing footnote
+      row: 492
+    - column: C
+      expected_value: 22019 reflects implementation of revised SPM methodology.
+      label: 2019 SPM methodology footnote
+      row: 493
+    - column: C
+      expected_value: 'Note: Official poverty+ estimates include unrelated individuals under age 15 in
+        poverty universe.'
+      label: Official+ poverty universe definition
+      row: 494
+    - column: C
+      expected_value: 'Source: U.S. Census Bureau, Current Population Survey, 2015 to 2023 Annual Social
+        and Economic'
+      label: CPS ASEC source and survey years
+      row: 495
+    table_record_kind: total
+    filters:
+      census.sehsd_hipm.poverty_measure: hipm
+      statistic: standard_error
+    constraints:
+    - variable: census.sehsd_hipm.poverty_measure
+      operator: ==
+      value: hipm
+      label: Poverty measure
+    - variable: statistic
+      operator: ==
+      value: standard_error
+      label: Statistic
+  - value_id: spm_standard_error
+    label: SPM poverty rate standard error
+    ordinal: 3
+    row_number: 454
+    source_row_id: '2018'
+    source_column_id: spm_standard_error
+    expected_row_header_column: C
+    expected_row_header: 2018 15.2 (0.2) 12.8 (0.2) 11.8 (0.1)
+    guard_cells:
+    - column: A
+      expected_value: 14
+      label: PDF page number
+    - column: B
+      expected_value: 12
+      label: PDF extracted line number
+    - column: D
+      expected_value: '0.2'
+      label: printed number text
+    - column: C
+      expected_value: March 2024
+      label: working paper publication and revision date
+      row: 4
+    - column: C
+      expected_value: SEHSD-WP-2024-05
+      label: Census working paper number
+      row: 5
+    - column: C
+      expected_value: 'Appendix Table 1: Poverty Rates by Measures, 2014-2022'
+      label: appendix table title and reference-year range
+      row: 412
+    - column: F
+      expected_value: '14 Appendix A: Supplemental Tables Appendix Table 1: Poverty Rates by Measures,
+        2014-2022 HIPM SPM Official + Percent se Percent se Percent se'
+      label: HIPM, SPM and Official+ headings and units
+      row: 412
+    - column: F
+      expected_value: 2020 11.4 (0.2) 9.2 (0.1) 11.5 (0.2) 2021 9.5 (0.2) 7.8 (0.1) 11.6 (0.2) 2022 14.0
+        (0.2) 12.4 (0.2) 11.5 (0.2) Standard errors (se) in parentheses; generated using survey replicate
+        weights. 12017 reflects implementation of revised CPS ASEC processing system.
+      label: survey replicate-weight uncertainty note
+      row: 485
+    - column: C
+      expected_value: 12017 reflects implementation of revised CPS ASEC processing system.
+      label: 2017 CPS ASEC processing footnote
+      row: 492
+    - column: C
+      expected_value: 22019 reflects implementation of revised SPM methodology.
+      label: 2019 SPM methodology footnote
+      row: 493
+    - column: C
+      expected_value: 'Note: Official poverty+ estimates include unrelated individuals under age 15 in
+        poverty universe.'
+      label: Official+ poverty universe definition
+      row: 494
+    - column: C
+      expected_value: 'Source: U.S. Census Bureau, Current Population Survey, 2015 to 2023 Annual Social
+        and Economic'
+      label: CPS ASEC source and survey years
+      row: 495
+    table_record_kind: total
+    filters:
+      census.sehsd_hipm.poverty_measure: spm
+      statistic: standard_error
+    constraints:
+    - variable: census.sehsd_hipm.poverty_measure
+      operator: ==
+      value: spm
+      label: Poverty measure
+    - variable: statistic
+      operator: ==
+      value: standard_error
       label: Statistic
   - value_id: official_plus_standard_error
     label: Official+ poverty rate standard error
@@ -2923,15 +3240,15 @@ record_sets:
       value: standard_error
       label: Statistic
   measures:
-  - measure_id: poverty_rate
-    label: Poverty rate
+  - measure_id: poverty_rate_standard_error
+    label: Poverty rate standard error
     ordinal: 0
     column: E
     source_column_id: numeric_value
     expected_column_header_row: 1
     expected_column_header: numeric_value
-    concept: census_sehsd.poverty_rate
-    source_concept: census_sehsd.poverty_rate
+    concept: census_sehsd.poverty_rate_standard_error
+    source_concept: census_sehsd.poverty_rate_standard_error
     concept_relation: source_label
     concept_authority: census
     concept_evidence_url: https://www2.census.gov/library/working-papers/2024/demo/sehsd-wp2024-05.pdf
@@ -2939,7 +3256,8 @@ record_sets:
       2014-2022. These are U.S. Census Bureau working paper research estimates from the Current Population
       Survey Annual Social and Economic Supplement (CPS ASEC). The Bureau publishes its official poverty
       statistics separately. Official+ includes unrelated individuals under age 15 in the poverty universe.
-      The parenthesized standard errors use survey replicate weights.'
+      The parenthesized standard errors use survey replicate weights. The publisher''s standard errors
+      must not be added across rows.'
     unit: percent
     aggregation: rate
     expected_cell_type: number
@@ -2959,7 +3277,9 @@ record_sets:
       Social and Economic Supplement (CPS ASEC). The Bureau publishes its official poverty statistics
       separately. Official+ includes unrelated individuals under age 15 in the poverty universe. The parenthesized
       standard errors use survey replicate weights. The footnote on Revised SPM methodology marks the
-      20192 row.'
+      20192 row. SEHSD-WP-2024-05 prints footnote 2 on the 2019 row with an SPM rate of 11.7 percent.
+      SEHSD-WP-2024-24 and SEHSD-WP-2025-14 print it on the 11.8 percent row. A publisher footnote-placement
+      discrepancy is inferred from the printed tables.'
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -3051,78 +3371,6 @@ record_sets:
       operator: ==
       value: estimate
       label: Statistic
-  - value_id: hipm_standard_error
-    label: HIPM poverty rate standard error
-    ordinal: 1
-    row_number: 459
-    source_row_id: '20192'
-    source_column_id: hipm_standard_error
-    expected_row_header_column: C
-    expected_row_header: 20192 14.0 (0.2) 11.7 (0.2) 10.5 (0.1)
-    guard_cells:
-    - column: A
-      expected_value: 14
-      label: PDF page number
-    - column: B
-      expected_value: 13
-      label: PDF extracted line number
-    - column: D
-      expected_value: '0.2'
-      label: printed number text
-    - column: C
-      expected_value: March 2024
-      label: working paper publication and revision date
-      row: 4
-    - column: C
-      expected_value: SEHSD-WP-2024-05
-      label: Census working paper number
-      row: 5
-    - column: C
-      expected_value: 'Appendix Table 1: Poverty Rates by Measures, 2014-2022'
-      label: appendix table title and reference-year range
-      row: 412
-    - column: F
-      expected_value: '14 Appendix A: Supplemental Tables Appendix Table 1: Poverty Rates by Measures,
-        2014-2022 HIPM SPM Official + Percent se Percent se Percent se'
-      label: HIPM, SPM and Official+ headings and units
-      row: 412
-    - column: F
-      expected_value: 2020 11.4 (0.2) 9.2 (0.1) 11.5 (0.2) 2021 9.5 (0.2) 7.8 (0.1) 11.6 (0.2) 2022 14.0
-        (0.2) 12.4 (0.2) 11.5 (0.2) Standard errors (se) in parentheses; generated using survey replicate
-        weights. 12017 reflects implementation of revised CPS ASEC processing system.
-      label: survey replicate-weight uncertainty note
-      row: 485
-    - column: C
-      expected_value: 12017 reflects implementation of revised CPS ASEC processing system.
-      label: 2017 CPS ASEC processing footnote
-      row: 492
-    - column: C
-      expected_value: 22019 reflects implementation of revised SPM methodology.
-      label: 2019 SPM methodology footnote
-      row: 493
-    - column: C
-      expected_value: 'Note: Official poverty+ estimates include unrelated individuals under age 15 in
-        poverty universe.'
-      label: Official+ poverty universe definition
-      row: 494
-    - column: C
-      expected_value: 'Source: U.S. Census Bureau, Current Population Survey, 2015 to 2023 Annual Social
-        and Economic'
-      label: CPS ASEC source and survey years
-      row: 495
-    table_record_kind: total
-    filters:
-      census.sehsd_hipm.poverty_measure: hipm
-      statistic: standard_error
-    constraints:
-    - variable: census.sehsd_hipm.poverty_measure
-      operator: ==
-      value: hipm
-      label: Poverty measure
-    - variable: statistic
-      operator: ==
-      value: standard_error
-      label: Statistic
   - value_id: spm_rate
     label: SPM poverty rate
     ordinal: 2
@@ -3195,78 +3443,6 @@ record_sets:
       operator: ==
       value: estimate
       label: Statistic
-  - value_id: spm_standard_error
-    label: SPM poverty rate standard error
-    ordinal: 3
-    row_number: 461
-    source_row_id: '20192'
-    source_column_id: spm_standard_error
-    expected_row_header_column: C
-    expected_row_header: 20192 14.0 (0.2) 11.7 (0.2) 10.5 (0.1)
-    guard_cells:
-    - column: A
-      expected_value: 14
-      label: PDF page number
-    - column: B
-      expected_value: 13
-      label: PDF extracted line number
-    - column: D
-      expected_value: '0.2'
-      label: printed number text
-    - column: C
-      expected_value: March 2024
-      label: working paper publication and revision date
-      row: 4
-    - column: C
-      expected_value: SEHSD-WP-2024-05
-      label: Census working paper number
-      row: 5
-    - column: C
-      expected_value: 'Appendix Table 1: Poverty Rates by Measures, 2014-2022'
-      label: appendix table title and reference-year range
-      row: 412
-    - column: F
-      expected_value: '14 Appendix A: Supplemental Tables Appendix Table 1: Poverty Rates by Measures,
-        2014-2022 HIPM SPM Official + Percent se Percent se Percent se'
-      label: HIPM, SPM and Official+ headings and units
-      row: 412
-    - column: F
-      expected_value: 2020 11.4 (0.2) 9.2 (0.1) 11.5 (0.2) 2021 9.5 (0.2) 7.8 (0.1) 11.6 (0.2) 2022 14.0
-        (0.2) 12.4 (0.2) 11.5 (0.2) Standard errors (se) in parentheses; generated using survey replicate
-        weights. 12017 reflects implementation of revised CPS ASEC processing system.
-      label: survey replicate-weight uncertainty note
-      row: 485
-    - column: C
-      expected_value: 12017 reflects implementation of revised CPS ASEC processing system.
-      label: 2017 CPS ASEC processing footnote
-      row: 492
-    - column: C
-      expected_value: 22019 reflects implementation of revised SPM methodology.
-      label: 2019 SPM methodology footnote
-      row: 493
-    - column: C
-      expected_value: 'Note: Official poverty+ estimates include unrelated individuals under age 15 in
-        poverty universe.'
-      label: Official+ poverty universe definition
-      row: 494
-    - column: C
-      expected_value: 'Source: U.S. Census Bureau, Current Population Survey, 2015 to 2023 Annual Social
-        and Economic'
-      label: CPS ASEC source and survey years
-      row: 495
-    table_record_kind: total
-    filters:
-      census.sehsd_hipm.poverty_measure: spm
-      statistic: standard_error
-    constraints:
-    - variable: census.sehsd_hipm.poverty_measure
-      operator: ==
-      value: spm
-      label: Poverty measure
-    - variable: statistic
-      operator: ==
-      value: standard_error
-      label: Statistic
   - value_id: official_plus_rate
     label: Official+ poverty rate
     ordinal: 4
@@ -3338,6 +3514,209 @@ record_sets:
     - variable: statistic
       operator: ==
       value: estimate
+      label: Statistic
+  measures:
+  - measure_id: poverty_rate
+    label: Poverty rate
+    ordinal: 0
+    column: E
+    source_column_id: numeric_value
+    expected_column_header_row: 1
+    expected_column_header: numeric_value
+    concept: census_sehsd.poverty_rate
+    source_concept: census_sehsd.poverty_rate
+    concept_relation: source_label
+    concept_authority: census
+    concept_evidence_url: https://www2.census.gov/library/working-papers/2024/demo/sehsd-wp2024-05.pdf
+    concept_evidence_notes: 'SEHSD-WP-2024-05 (March 2024), Appendix Table 1: Poverty Rates by Measures,
+      2014-2022. These are U.S. Census Bureau working paper research estimates from the Current Population
+      Survey Annual Social and Economic Supplement (CPS ASEC). The Bureau publishes its official poverty
+      statistics separately. Official+ includes unrelated individuals under age 15 in the poverty universe.
+      The parenthesized standard errors use survey replicate weights.'
+    unit: percent
+    aggregation: rate
+    expected_cell_type: number
+- record_set_id: census_sehsd.wp2024_05.poverty_rates.y20192_standard_error
+  record_set_spec_id: census_sehsd.wp2024_05.poverty_rates_standard_error.v1
+  source_record_id_prefix: census_sehsd.wp2024_05.poverty_rates.y20192_standard_error
+  sheet_name: document_numbers
+  period_type: calendar_year
+  period: 2019
+  period_coverage:
+    start_date: '2019-01-01'
+    end_date: '2019-12-31'
+    basis: survey_reference
+    source_period_label: '20192'
+    notes: 'SEHSD-WP-2024-05 (March 2024), Appendix Table 1: Poverty Rates by Measures, 2014-2022. These
+      are U.S. Census Bureau working paper research estimates from the Current Population Survey Annual
+      Social and Economic Supplement (CPS ASEC). The Bureau publishes its official poverty statistics
+      separately. Official+ includes unrelated individuals under age 15 in the poverty universe. The parenthesized
+      standard errors use survey replicate weights. The footnote on Revised SPM methodology marks the
+      20192 row. SEHSD-WP-2024-05 prints footnote 2 on the 2019 row with an SPM rate of 11.7 percent.
+      SEHSD-WP-2024-24 and SEHSD-WP-2025-14 print it on the 11.8 percent row. A publisher footnote-placement
+      discrepancy is inferred from the printed tables.'
+  geography_id: 0100000US
+  geography_level: country
+  geography_name: United States
+  geography_vintage: current
+  entity: person
+  entity_role: poverty_universe
+  domain: poverty
+  provenance_class: survey_aggregate
+  survey_instrument: Current Population Survey Annual Social and Economic Supplement
+  assertion: observation
+  groupby_dimension: census.sehsd_hipm.table_column
+  shared_filters:
+    census.sehsd_hipm.methodology_note: revised_spm_methodology
+  shared_constraints:
+  - variable: census.sehsd_hipm.methodology_note
+    operator: ==
+    value: revised_spm_methodology
+    label: Poverty methodology footnote
+  rows:
+  - value_id: hipm_standard_error
+    label: HIPM poverty rate standard error
+    ordinal: 1
+    row_number: 459
+    source_row_id: '20192'
+    source_column_id: hipm_standard_error
+    expected_row_header_column: C
+    expected_row_header: 20192 14.0 (0.2) 11.7 (0.2) 10.5 (0.1)
+    guard_cells:
+    - column: A
+      expected_value: 14
+      label: PDF page number
+    - column: B
+      expected_value: 13
+      label: PDF extracted line number
+    - column: D
+      expected_value: '0.2'
+      label: printed number text
+    - column: C
+      expected_value: March 2024
+      label: working paper publication and revision date
+      row: 4
+    - column: C
+      expected_value: SEHSD-WP-2024-05
+      label: Census working paper number
+      row: 5
+    - column: C
+      expected_value: 'Appendix Table 1: Poverty Rates by Measures, 2014-2022'
+      label: appendix table title and reference-year range
+      row: 412
+    - column: F
+      expected_value: '14 Appendix A: Supplemental Tables Appendix Table 1: Poverty Rates by Measures,
+        2014-2022 HIPM SPM Official + Percent se Percent se Percent se'
+      label: HIPM, SPM and Official+ headings and units
+      row: 412
+    - column: F
+      expected_value: 2020 11.4 (0.2) 9.2 (0.1) 11.5 (0.2) 2021 9.5 (0.2) 7.8 (0.1) 11.6 (0.2) 2022 14.0
+        (0.2) 12.4 (0.2) 11.5 (0.2) Standard errors (se) in parentheses; generated using survey replicate
+        weights. 12017 reflects implementation of revised CPS ASEC processing system.
+      label: survey replicate-weight uncertainty note
+      row: 485
+    - column: C
+      expected_value: 12017 reflects implementation of revised CPS ASEC processing system.
+      label: 2017 CPS ASEC processing footnote
+      row: 492
+    - column: C
+      expected_value: 22019 reflects implementation of revised SPM methodology.
+      label: 2019 SPM methodology footnote
+      row: 493
+    - column: C
+      expected_value: 'Note: Official poverty+ estimates include unrelated individuals under age 15 in
+        poverty universe.'
+      label: Official+ poverty universe definition
+      row: 494
+    - column: C
+      expected_value: 'Source: U.S. Census Bureau, Current Population Survey, 2015 to 2023 Annual Social
+        and Economic'
+      label: CPS ASEC source and survey years
+      row: 495
+    table_record_kind: total
+    filters:
+      census.sehsd_hipm.poverty_measure: hipm
+      statistic: standard_error
+    constraints:
+    - variable: census.sehsd_hipm.poverty_measure
+      operator: ==
+      value: hipm
+      label: Poverty measure
+    - variable: statistic
+      operator: ==
+      value: standard_error
+      label: Statistic
+  - value_id: spm_standard_error
+    label: SPM poverty rate standard error
+    ordinal: 3
+    row_number: 461
+    source_row_id: '20192'
+    source_column_id: spm_standard_error
+    expected_row_header_column: C
+    expected_row_header: 20192 14.0 (0.2) 11.7 (0.2) 10.5 (0.1)
+    guard_cells:
+    - column: A
+      expected_value: 14
+      label: PDF page number
+    - column: B
+      expected_value: 13
+      label: PDF extracted line number
+    - column: D
+      expected_value: '0.2'
+      label: printed number text
+    - column: C
+      expected_value: March 2024
+      label: working paper publication and revision date
+      row: 4
+    - column: C
+      expected_value: SEHSD-WP-2024-05
+      label: Census working paper number
+      row: 5
+    - column: C
+      expected_value: 'Appendix Table 1: Poverty Rates by Measures, 2014-2022'
+      label: appendix table title and reference-year range
+      row: 412
+    - column: F
+      expected_value: '14 Appendix A: Supplemental Tables Appendix Table 1: Poverty Rates by Measures,
+        2014-2022 HIPM SPM Official + Percent se Percent se Percent se'
+      label: HIPM, SPM and Official+ headings and units
+      row: 412
+    - column: F
+      expected_value: 2020 11.4 (0.2) 9.2 (0.1) 11.5 (0.2) 2021 9.5 (0.2) 7.8 (0.1) 11.6 (0.2) 2022 14.0
+        (0.2) 12.4 (0.2) 11.5 (0.2) Standard errors (se) in parentheses; generated using survey replicate
+        weights. 12017 reflects implementation of revised CPS ASEC processing system.
+      label: survey replicate-weight uncertainty note
+      row: 485
+    - column: C
+      expected_value: 12017 reflects implementation of revised CPS ASEC processing system.
+      label: 2017 CPS ASEC processing footnote
+      row: 492
+    - column: C
+      expected_value: 22019 reflects implementation of revised SPM methodology.
+      label: 2019 SPM methodology footnote
+      row: 493
+    - column: C
+      expected_value: 'Note: Official poverty+ estimates include unrelated individuals under age 15 in
+        poverty universe.'
+      label: Official+ poverty universe definition
+      row: 494
+    - column: C
+      expected_value: 'Source: U.S. Census Bureau, Current Population Survey, 2015 to 2023 Annual Social
+        and Economic'
+      label: CPS ASEC source and survey years
+      row: 495
+    table_record_kind: total
+    filters:
+      census.sehsd_hipm.poverty_measure: spm
+      statistic: standard_error
+    constraints:
+    - variable: census.sehsd_hipm.poverty_measure
+      operator: ==
+      value: spm
+      label: Poverty measure
+    - variable: statistic
+      operator: ==
+      value: standard_error
       label: Statistic
   - value_id: official_plus_standard_error
     label: Official+ poverty rate standard error
@@ -3412,15 +3791,15 @@ record_sets:
       value: standard_error
       label: Statistic
   measures:
-  - measure_id: poverty_rate
-    label: Poverty rate
+  - measure_id: poverty_rate_standard_error
+    label: Poverty rate standard error
     ordinal: 0
     column: E
     source_column_id: numeric_value
     expected_column_header_row: 1
     expected_column_header: numeric_value
-    concept: census_sehsd.poverty_rate
-    source_concept: census_sehsd.poverty_rate
+    concept: census_sehsd.poverty_rate_standard_error
+    source_concept: census_sehsd.poverty_rate_standard_error
     concept_relation: source_label
     concept_authority: census
     concept_evidence_url: https://www2.census.gov/library/working-papers/2024/demo/sehsd-wp2024-05.pdf
@@ -3428,7 +3807,8 @@ record_sets:
       2014-2022. These are U.S. Census Bureau working paper research estimates from the Current Population
       Survey Annual Social and Economic Supplement (CPS ASEC). The Bureau publishes its official poverty
       statistics separately. Official+ includes unrelated individuals under age 15 in the poverty universe.
-      The parenthesized standard errors use survey replicate weights.'
+      The parenthesized standard errors use survey replicate weights. The publisher''s standard errors
+      must not be added across rows.'
     unit: percent
     aggregation: rate
     expected_cell_type: number
@@ -3447,7 +3827,9 @@ record_sets:
       are U.S. Census Bureau working paper research estimates from the Current Population Survey Annual
       Social and Economic Supplement (CPS ASEC). The Bureau publishes its official poverty statistics
       separately. Official+ includes unrelated individuals under age 15 in the poverty universe. The parenthesized
-      standard errors use survey replicate weights.'
+      standard errors use survey replicate weights. SEHSD-WP-2024-05 prints footnote 2 on the 2019 row
+      with an SPM rate of 11.7 percent. SEHSD-WP-2024-24 and SEHSD-WP-2025-14 print it on the 11.8 percent
+      row. A publisher footnote-placement discrepancy is inferred from the printed tables.'
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -3534,78 +3916,6 @@ record_sets:
       operator: ==
       value: estimate
       label: Statistic
-  - value_id: hipm_standard_error
-    label: HIPM poverty rate standard error
-    ordinal: 1
-    row_number: 466
-    source_row_id: '2019'
-    source_column_id: hipm_standard_error
-    expected_row_header_column: C
-    expected_row_header: 2019 14.0 (0.2) 11.8 (0.2) 10.5 (0.1)
-    guard_cells:
-    - column: A
-      expected_value: 14
-      label: PDF page number
-    - column: B
-      expected_value: 14
-      label: PDF extracted line number
-    - column: D
-      expected_value: '0.2'
-      label: printed number text
-    - column: C
-      expected_value: March 2024
-      label: working paper publication and revision date
-      row: 4
-    - column: C
-      expected_value: SEHSD-WP-2024-05
-      label: Census working paper number
-      row: 5
-    - column: C
-      expected_value: 'Appendix Table 1: Poverty Rates by Measures, 2014-2022'
-      label: appendix table title and reference-year range
-      row: 412
-    - column: F
-      expected_value: '14 Appendix A: Supplemental Tables Appendix Table 1: Poverty Rates by Measures,
-        2014-2022 HIPM SPM Official + Percent se Percent se Percent se'
-      label: HIPM, SPM and Official+ headings and units
-      row: 412
-    - column: F
-      expected_value: 2020 11.4 (0.2) 9.2 (0.1) 11.5 (0.2) 2021 9.5 (0.2) 7.8 (0.1) 11.6 (0.2) 2022 14.0
-        (0.2) 12.4 (0.2) 11.5 (0.2) Standard errors (se) in parentheses; generated using survey replicate
-        weights. 12017 reflects implementation of revised CPS ASEC processing system.
-      label: survey replicate-weight uncertainty note
-      row: 485
-    - column: C
-      expected_value: 12017 reflects implementation of revised CPS ASEC processing system.
-      label: 2017 CPS ASEC processing footnote
-      row: 492
-    - column: C
-      expected_value: 22019 reflects implementation of revised SPM methodology.
-      label: 2019 SPM methodology footnote
-      row: 493
-    - column: C
-      expected_value: 'Note: Official poverty+ estimates include unrelated individuals under age 15 in
-        poverty universe.'
-      label: Official+ poverty universe definition
-      row: 494
-    - column: C
-      expected_value: 'Source: U.S. Census Bureau, Current Population Survey, 2015 to 2023 Annual Social
-        and Economic'
-      label: CPS ASEC source and survey years
-      row: 495
-    table_record_kind: total
-    filters:
-      census.sehsd_hipm.poverty_measure: hipm
-      statistic: standard_error
-    constraints:
-    - variable: census.sehsd_hipm.poverty_measure
-      operator: ==
-      value: hipm
-      label: Poverty measure
-    - variable: statistic
-      operator: ==
-      value: standard_error
-      label: Statistic
   - value_id: spm_rate
     label: SPM poverty rate
     ordinal: 2
@@ -3678,78 +3988,6 @@ record_sets:
       operator: ==
       value: estimate
       label: Statistic
-  - value_id: spm_standard_error
-    label: SPM poverty rate standard error
-    ordinal: 3
-    row_number: 468
-    source_row_id: '2019'
-    source_column_id: spm_standard_error
-    expected_row_header_column: C
-    expected_row_header: 2019 14.0 (0.2) 11.8 (0.2) 10.5 (0.1)
-    guard_cells:
-    - column: A
-      expected_value: 14
-      label: PDF page number
-    - column: B
-      expected_value: 14
-      label: PDF extracted line number
-    - column: D
-      expected_value: '0.2'
-      label: printed number text
-    - column: C
-      expected_value: March 2024
-      label: working paper publication and revision date
-      row: 4
-    - column: C
-      expected_value: SEHSD-WP-2024-05
-      label: Census working paper number
-      row: 5
-    - column: C
-      expected_value: 'Appendix Table 1: Poverty Rates by Measures, 2014-2022'
-      label: appendix table title and reference-year range
-      row: 412
-    - column: F
-      expected_value: '14 Appendix A: Supplemental Tables Appendix Table 1: Poverty Rates by Measures,
-        2014-2022 HIPM SPM Official + Percent se Percent se Percent se'
-      label: HIPM, SPM and Official+ headings and units
-      row: 412
-    - column: F
-      expected_value: 2020 11.4 (0.2) 9.2 (0.1) 11.5 (0.2) 2021 9.5 (0.2) 7.8 (0.1) 11.6 (0.2) 2022 14.0
-        (0.2) 12.4 (0.2) 11.5 (0.2) Standard errors (se) in parentheses; generated using survey replicate
-        weights. 12017 reflects implementation of revised CPS ASEC processing system.
-      label: survey replicate-weight uncertainty note
-      row: 485
-    - column: C
-      expected_value: 12017 reflects implementation of revised CPS ASEC processing system.
-      label: 2017 CPS ASEC processing footnote
-      row: 492
-    - column: C
-      expected_value: 22019 reflects implementation of revised SPM methodology.
-      label: 2019 SPM methodology footnote
-      row: 493
-    - column: C
-      expected_value: 'Note: Official poverty+ estimates include unrelated individuals under age 15 in
-        poverty universe.'
-      label: Official+ poverty universe definition
-      row: 494
-    - column: C
-      expected_value: 'Source: U.S. Census Bureau, Current Population Survey, 2015 to 2023 Annual Social
-        and Economic'
-      label: CPS ASEC source and survey years
-      row: 495
-    table_record_kind: total
-    filters:
-      census.sehsd_hipm.poverty_measure: spm
-      statistic: standard_error
-    constraints:
-    - variable: census.sehsd_hipm.poverty_measure
-      operator: ==
-      value: spm
-      label: Poverty measure
-    - variable: statistic
-      operator: ==
-      value: standard_error
-      label: Statistic
   - value_id: official_plus_rate
     label: Official+ poverty rate
     ordinal: 4
@@ -3821,6 +4059,203 @@ record_sets:
     - variable: statistic
       operator: ==
       value: estimate
+      label: Statistic
+  measures:
+  - measure_id: poverty_rate
+    label: Poverty rate
+    ordinal: 0
+    column: E
+    source_column_id: numeric_value
+    expected_column_header_row: 1
+    expected_column_header: numeric_value
+    concept: census_sehsd.poverty_rate
+    source_concept: census_sehsd.poverty_rate
+    concept_relation: source_label
+    concept_authority: census
+    concept_evidence_url: https://www2.census.gov/library/working-papers/2024/demo/sehsd-wp2024-05.pdf
+    concept_evidence_notes: 'SEHSD-WP-2024-05 (March 2024), Appendix Table 1: Poverty Rates by Measures,
+      2014-2022. These are U.S. Census Bureau working paper research estimates from the Current Population
+      Survey Annual Social and Economic Supplement (CPS ASEC). The Bureau publishes its official poverty
+      statistics separately. Official+ includes unrelated individuals under age 15 in the poverty universe.
+      The parenthesized standard errors use survey replicate weights.'
+    unit: percent
+    aggregation: rate
+    expected_cell_type: number
+- record_set_id: census_sehsd.wp2024_05.poverty_rates.y2019_standard_error
+  record_set_spec_id: census_sehsd.wp2024_05.poverty_rates_standard_error.v1
+  source_record_id_prefix: census_sehsd.wp2024_05.poverty_rates.y2019_standard_error
+  sheet_name: document_numbers
+  period_type: calendar_year
+  period: 2019
+  period_coverage:
+    start_date: '2019-01-01'
+    end_date: '2019-12-31'
+    basis: survey_reference
+    source_period_label: '2019'
+    notes: 'SEHSD-WP-2024-05 (March 2024), Appendix Table 1: Poverty Rates by Measures, 2014-2022. These
+      are U.S. Census Bureau working paper research estimates from the Current Population Survey Annual
+      Social and Economic Supplement (CPS ASEC). The Bureau publishes its official poverty statistics
+      separately. Official+ includes unrelated individuals under age 15 in the poverty universe. The parenthesized
+      standard errors use survey replicate weights. SEHSD-WP-2024-05 prints footnote 2 on the 2019 row
+      with an SPM rate of 11.7 percent. SEHSD-WP-2024-24 and SEHSD-WP-2025-14 print it on the 11.8 percent
+      row. A publisher footnote-placement discrepancy is inferred from the printed tables.'
+  geography_id: 0100000US
+  geography_level: country
+  geography_name: United States
+  geography_vintage: current
+  entity: person
+  entity_role: poverty_universe
+  domain: poverty
+  provenance_class: survey_aggregate
+  survey_instrument: Current Population Survey Annual Social and Economic Supplement
+  assertion: observation
+  groupby_dimension: census.sehsd_hipm.table_column
+  shared_filters: {}
+  shared_constraints: []
+  rows:
+  - value_id: hipm_standard_error
+    label: HIPM poverty rate standard error
+    ordinal: 1
+    row_number: 466
+    source_row_id: '2019'
+    source_column_id: hipm_standard_error
+    expected_row_header_column: C
+    expected_row_header: 2019 14.0 (0.2) 11.8 (0.2) 10.5 (0.1)
+    guard_cells:
+    - column: A
+      expected_value: 14
+      label: PDF page number
+    - column: B
+      expected_value: 14
+      label: PDF extracted line number
+    - column: D
+      expected_value: '0.2'
+      label: printed number text
+    - column: C
+      expected_value: March 2024
+      label: working paper publication and revision date
+      row: 4
+    - column: C
+      expected_value: SEHSD-WP-2024-05
+      label: Census working paper number
+      row: 5
+    - column: C
+      expected_value: 'Appendix Table 1: Poverty Rates by Measures, 2014-2022'
+      label: appendix table title and reference-year range
+      row: 412
+    - column: F
+      expected_value: '14 Appendix A: Supplemental Tables Appendix Table 1: Poverty Rates by Measures,
+        2014-2022 HIPM SPM Official + Percent se Percent se Percent se'
+      label: HIPM, SPM and Official+ headings and units
+      row: 412
+    - column: F
+      expected_value: 2020 11.4 (0.2) 9.2 (0.1) 11.5 (0.2) 2021 9.5 (0.2) 7.8 (0.1) 11.6 (0.2) 2022 14.0
+        (0.2) 12.4 (0.2) 11.5 (0.2) Standard errors (se) in parentheses; generated using survey replicate
+        weights. 12017 reflects implementation of revised CPS ASEC processing system.
+      label: survey replicate-weight uncertainty note
+      row: 485
+    - column: C
+      expected_value: 12017 reflects implementation of revised CPS ASEC processing system.
+      label: 2017 CPS ASEC processing footnote
+      row: 492
+    - column: C
+      expected_value: 22019 reflects implementation of revised SPM methodology.
+      label: 2019 SPM methodology footnote
+      row: 493
+    - column: C
+      expected_value: 'Note: Official poverty+ estimates include unrelated individuals under age 15 in
+        poverty universe.'
+      label: Official+ poverty universe definition
+      row: 494
+    - column: C
+      expected_value: 'Source: U.S. Census Bureau, Current Population Survey, 2015 to 2023 Annual Social
+        and Economic'
+      label: CPS ASEC source and survey years
+      row: 495
+    table_record_kind: total
+    filters:
+      census.sehsd_hipm.poverty_measure: hipm
+      statistic: standard_error
+    constraints:
+    - variable: census.sehsd_hipm.poverty_measure
+      operator: ==
+      value: hipm
+      label: Poverty measure
+    - variable: statistic
+      operator: ==
+      value: standard_error
+      label: Statistic
+  - value_id: spm_standard_error
+    label: SPM poverty rate standard error
+    ordinal: 3
+    row_number: 468
+    source_row_id: '2019'
+    source_column_id: spm_standard_error
+    expected_row_header_column: C
+    expected_row_header: 2019 14.0 (0.2) 11.8 (0.2) 10.5 (0.1)
+    guard_cells:
+    - column: A
+      expected_value: 14
+      label: PDF page number
+    - column: B
+      expected_value: 14
+      label: PDF extracted line number
+    - column: D
+      expected_value: '0.2'
+      label: printed number text
+    - column: C
+      expected_value: March 2024
+      label: working paper publication and revision date
+      row: 4
+    - column: C
+      expected_value: SEHSD-WP-2024-05
+      label: Census working paper number
+      row: 5
+    - column: C
+      expected_value: 'Appendix Table 1: Poverty Rates by Measures, 2014-2022'
+      label: appendix table title and reference-year range
+      row: 412
+    - column: F
+      expected_value: '14 Appendix A: Supplemental Tables Appendix Table 1: Poverty Rates by Measures,
+        2014-2022 HIPM SPM Official + Percent se Percent se Percent se'
+      label: HIPM, SPM and Official+ headings and units
+      row: 412
+    - column: F
+      expected_value: 2020 11.4 (0.2) 9.2 (0.1) 11.5 (0.2) 2021 9.5 (0.2) 7.8 (0.1) 11.6 (0.2) 2022 14.0
+        (0.2) 12.4 (0.2) 11.5 (0.2) Standard errors (se) in parentheses; generated using survey replicate
+        weights. 12017 reflects implementation of revised CPS ASEC processing system.
+      label: survey replicate-weight uncertainty note
+      row: 485
+    - column: C
+      expected_value: 12017 reflects implementation of revised CPS ASEC processing system.
+      label: 2017 CPS ASEC processing footnote
+      row: 492
+    - column: C
+      expected_value: 22019 reflects implementation of revised SPM methodology.
+      label: 2019 SPM methodology footnote
+      row: 493
+    - column: C
+      expected_value: 'Note: Official poverty+ estimates include unrelated individuals under age 15 in
+        poverty universe.'
+      label: Official+ poverty universe definition
+      row: 494
+    - column: C
+      expected_value: 'Source: U.S. Census Bureau, Current Population Survey, 2015 to 2023 Annual Social
+        and Economic'
+      label: CPS ASEC source and survey years
+      row: 495
+    table_record_kind: total
+    filters:
+      census.sehsd_hipm.poverty_measure: spm
+      statistic: standard_error
+    constraints:
+    - variable: census.sehsd_hipm.poverty_measure
+      operator: ==
+      value: spm
+      label: Poverty measure
+    - variable: statistic
+      operator: ==
+      value: standard_error
       label: Statistic
   - value_id: official_plus_standard_error
     label: Official+ poverty rate standard error
@@ -3895,15 +4330,15 @@ record_sets:
       value: standard_error
       label: Statistic
   measures:
-  - measure_id: poverty_rate
-    label: Poverty rate
+  - measure_id: poverty_rate_standard_error
+    label: Poverty rate standard error
     ordinal: 0
     column: E
     source_column_id: numeric_value
     expected_column_header_row: 1
     expected_column_header: numeric_value
-    concept: census_sehsd.poverty_rate
-    source_concept: census_sehsd.poverty_rate
+    concept: census_sehsd.poverty_rate_standard_error
+    source_concept: census_sehsd.poverty_rate_standard_error
     concept_relation: source_label
     concept_authority: census
     concept_evidence_url: https://www2.census.gov/library/working-papers/2024/demo/sehsd-wp2024-05.pdf
@@ -3911,7 +4346,8 @@ record_sets:
       2014-2022. These are U.S. Census Bureau working paper research estimates from the Current Population
       Survey Annual Social and Economic Supplement (CPS ASEC). The Bureau publishes its official poverty
       statistics separately. Official+ includes unrelated individuals under age 15 in the poverty universe.
-      The parenthesized standard errors use survey replicate weights.'
+      The parenthesized standard errors use survey replicate weights. The publisher''s standard errors
+      must not be added across rows.'
     unit: percent
     aggregation: rate
     expected_cell_type: number
@@ -4017,78 +4453,6 @@ record_sets:
       operator: ==
       value: estimate
       label: Statistic
-  - value_id: hipm_standard_error
-    label: HIPM poverty rate standard error
-    ordinal: 1
-    row_number: 473
-    source_row_id: '2020'
-    source_column_id: hipm_standard_error
-    expected_row_header_column: C
-    expected_row_header: 2020 11.4 (0.2) 9.2 (0.1) 11.5 (0.2)
-    guard_cells:
-    - column: A
-      expected_value: 14
-      label: PDF page number
-    - column: B
-      expected_value: 15
-      label: PDF extracted line number
-    - column: D
-      expected_value: '0.2'
-      label: printed number text
-    - column: C
-      expected_value: March 2024
-      label: working paper publication and revision date
-      row: 4
-    - column: C
-      expected_value: SEHSD-WP-2024-05
-      label: Census working paper number
-      row: 5
-    - column: C
-      expected_value: 'Appendix Table 1: Poverty Rates by Measures, 2014-2022'
-      label: appendix table title and reference-year range
-      row: 412
-    - column: F
-      expected_value: '14 Appendix A: Supplemental Tables Appendix Table 1: Poverty Rates by Measures,
-        2014-2022 HIPM SPM Official + Percent se Percent se Percent se'
-      label: HIPM, SPM and Official+ headings and units
-      row: 412
-    - column: F
-      expected_value: 2020 11.4 (0.2) 9.2 (0.1) 11.5 (0.2) 2021 9.5 (0.2) 7.8 (0.1) 11.6 (0.2) 2022 14.0
-        (0.2) 12.4 (0.2) 11.5 (0.2) Standard errors (se) in parentheses; generated using survey replicate
-        weights. 12017 reflects implementation of revised CPS ASEC processing system.
-      label: survey replicate-weight uncertainty note
-      row: 485
-    - column: C
-      expected_value: 12017 reflects implementation of revised CPS ASEC processing system.
-      label: 2017 CPS ASEC processing footnote
-      row: 492
-    - column: C
-      expected_value: 22019 reflects implementation of revised SPM methodology.
-      label: 2019 SPM methodology footnote
-      row: 493
-    - column: C
-      expected_value: 'Note: Official poverty+ estimates include unrelated individuals under age 15 in
-        poverty universe.'
-      label: Official+ poverty universe definition
-      row: 494
-    - column: C
-      expected_value: 'Source: U.S. Census Bureau, Current Population Survey, 2015 to 2023 Annual Social
-        and Economic'
-      label: CPS ASEC source and survey years
-      row: 495
-    table_record_kind: total
-    filters:
-      census.sehsd_hipm.poverty_measure: hipm
-      statistic: standard_error
-    constraints:
-    - variable: census.sehsd_hipm.poverty_measure
-      operator: ==
-      value: hipm
-      label: Poverty measure
-    - variable: statistic
-      operator: ==
-      value: standard_error
-      label: Statistic
   - value_id: spm_rate
     label: SPM poverty rate
     ordinal: 2
@@ -4161,78 +4525,6 @@ record_sets:
       operator: ==
       value: estimate
       label: Statistic
-  - value_id: spm_standard_error
-    label: SPM poverty rate standard error
-    ordinal: 3
-    row_number: 475
-    source_row_id: '2020'
-    source_column_id: spm_standard_error
-    expected_row_header_column: C
-    expected_row_header: 2020 11.4 (0.2) 9.2 (0.1) 11.5 (0.2)
-    guard_cells:
-    - column: A
-      expected_value: 14
-      label: PDF page number
-    - column: B
-      expected_value: 15
-      label: PDF extracted line number
-    - column: D
-      expected_value: '0.1'
-      label: printed number text
-    - column: C
-      expected_value: March 2024
-      label: working paper publication and revision date
-      row: 4
-    - column: C
-      expected_value: SEHSD-WP-2024-05
-      label: Census working paper number
-      row: 5
-    - column: C
-      expected_value: 'Appendix Table 1: Poverty Rates by Measures, 2014-2022'
-      label: appendix table title and reference-year range
-      row: 412
-    - column: F
-      expected_value: '14 Appendix A: Supplemental Tables Appendix Table 1: Poverty Rates by Measures,
-        2014-2022 HIPM SPM Official + Percent se Percent se Percent se'
-      label: HIPM, SPM and Official+ headings and units
-      row: 412
-    - column: F
-      expected_value: 2020 11.4 (0.2) 9.2 (0.1) 11.5 (0.2) 2021 9.5 (0.2) 7.8 (0.1) 11.6 (0.2) 2022 14.0
-        (0.2) 12.4 (0.2) 11.5 (0.2) Standard errors (se) in parentheses; generated using survey replicate
-        weights. 12017 reflects implementation of revised CPS ASEC processing system.
-      label: survey replicate-weight uncertainty note
-      row: 485
-    - column: C
-      expected_value: 12017 reflects implementation of revised CPS ASEC processing system.
-      label: 2017 CPS ASEC processing footnote
-      row: 492
-    - column: C
-      expected_value: 22019 reflects implementation of revised SPM methodology.
-      label: 2019 SPM methodology footnote
-      row: 493
-    - column: C
-      expected_value: 'Note: Official poverty+ estimates include unrelated individuals under age 15 in
-        poverty universe.'
-      label: Official+ poverty universe definition
-      row: 494
-    - column: C
-      expected_value: 'Source: U.S. Census Bureau, Current Population Survey, 2015 to 2023 Annual Social
-        and Economic'
-      label: CPS ASEC source and survey years
-      row: 495
-    table_record_kind: total
-    filters:
-      census.sehsd_hipm.poverty_measure: spm
-      statistic: standard_error
-    constraints:
-    - variable: census.sehsd_hipm.poverty_measure
-      operator: ==
-      value: spm
-      label: Poverty measure
-    - variable: statistic
-      operator: ==
-      value: standard_error
-      label: Statistic
   - value_id: official_plus_rate
     label: Official+ poverty rate
     ordinal: 4
@@ -4304,6 +4596,201 @@ record_sets:
     - variable: statistic
       operator: ==
       value: estimate
+      label: Statistic
+  measures:
+  - measure_id: poverty_rate
+    label: Poverty rate
+    ordinal: 0
+    column: E
+    source_column_id: numeric_value
+    expected_column_header_row: 1
+    expected_column_header: numeric_value
+    concept: census_sehsd.poverty_rate
+    source_concept: census_sehsd.poverty_rate
+    concept_relation: source_label
+    concept_authority: census
+    concept_evidence_url: https://www2.census.gov/library/working-papers/2024/demo/sehsd-wp2024-05.pdf
+    concept_evidence_notes: 'SEHSD-WP-2024-05 (March 2024), Appendix Table 1: Poverty Rates by Measures,
+      2014-2022. These are U.S. Census Bureau working paper research estimates from the Current Population
+      Survey Annual Social and Economic Supplement (CPS ASEC). The Bureau publishes its official poverty
+      statistics separately. Official+ includes unrelated individuals under age 15 in the poverty universe.
+      The parenthesized standard errors use survey replicate weights.'
+    unit: percent
+    aggregation: rate
+    expected_cell_type: number
+- record_set_id: census_sehsd.wp2024_05.poverty_rates.y2020_standard_error
+  record_set_spec_id: census_sehsd.wp2024_05.poverty_rates_standard_error.v1
+  source_record_id_prefix: census_sehsd.wp2024_05.poverty_rates.y2020_standard_error
+  sheet_name: document_numbers
+  period_type: calendar_year
+  period: 2020
+  period_coverage:
+    start_date: '2020-01-01'
+    end_date: '2020-12-31'
+    basis: survey_reference
+    source_period_label: '2020'
+    notes: 'SEHSD-WP-2024-05 (March 2024), Appendix Table 1: Poverty Rates by Measures, 2014-2022. These
+      are U.S. Census Bureau working paper research estimates from the Current Population Survey Annual
+      Social and Economic Supplement (CPS ASEC). The Bureau publishes its official poverty statistics
+      separately. Official+ includes unrelated individuals under age 15 in the poverty universe. The parenthesized
+      standard errors use survey replicate weights.'
+  geography_id: 0100000US
+  geography_level: country
+  geography_name: United States
+  geography_vintage: current
+  entity: person
+  entity_role: poverty_universe
+  domain: poverty
+  provenance_class: survey_aggregate
+  survey_instrument: Current Population Survey Annual Social and Economic Supplement
+  assertion: observation
+  groupby_dimension: census.sehsd_hipm.table_column
+  shared_filters: {}
+  shared_constraints: []
+  rows:
+  - value_id: hipm_standard_error
+    label: HIPM poverty rate standard error
+    ordinal: 1
+    row_number: 473
+    source_row_id: '2020'
+    source_column_id: hipm_standard_error
+    expected_row_header_column: C
+    expected_row_header: 2020 11.4 (0.2) 9.2 (0.1) 11.5 (0.2)
+    guard_cells:
+    - column: A
+      expected_value: 14
+      label: PDF page number
+    - column: B
+      expected_value: 15
+      label: PDF extracted line number
+    - column: D
+      expected_value: '0.2'
+      label: printed number text
+    - column: C
+      expected_value: March 2024
+      label: working paper publication and revision date
+      row: 4
+    - column: C
+      expected_value: SEHSD-WP-2024-05
+      label: Census working paper number
+      row: 5
+    - column: C
+      expected_value: 'Appendix Table 1: Poverty Rates by Measures, 2014-2022'
+      label: appendix table title and reference-year range
+      row: 412
+    - column: F
+      expected_value: '14 Appendix A: Supplemental Tables Appendix Table 1: Poverty Rates by Measures,
+        2014-2022 HIPM SPM Official + Percent se Percent se Percent se'
+      label: HIPM, SPM and Official+ headings and units
+      row: 412
+    - column: F
+      expected_value: 2020 11.4 (0.2) 9.2 (0.1) 11.5 (0.2) 2021 9.5 (0.2) 7.8 (0.1) 11.6 (0.2) 2022 14.0
+        (0.2) 12.4 (0.2) 11.5 (0.2) Standard errors (se) in parentheses; generated using survey replicate
+        weights. 12017 reflects implementation of revised CPS ASEC processing system.
+      label: survey replicate-weight uncertainty note
+      row: 485
+    - column: C
+      expected_value: 12017 reflects implementation of revised CPS ASEC processing system.
+      label: 2017 CPS ASEC processing footnote
+      row: 492
+    - column: C
+      expected_value: 22019 reflects implementation of revised SPM methodology.
+      label: 2019 SPM methodology footnote
+      row: 493
+    - column: C
+      expected_value: 'Note: Official poverty+ estimates include unrelated individuals under age 15 in
+        poverty universe.'
+      label: Official+ poverty universe definition
+      row: 494
+    - column: C
+      expected_value: 'Source: U.S. Census Bureau, Current Population Survey, 2015 to 2023 Annual Social
+        and Economic'
+      label: CPS ASEC source and survey years
+      row: 495
+    table_record_kind: total
+    filters:
+      census.sehsd_hipm.poverty_measure: hipm
+      statistic: standard_error
+    constraints:
+    - variable: census.sehsd_hipm.poverty_measure
+      operator: ==
+      value: hipm
+      label: Poverty measure
+    - variable: statistic
+      operator: ==
+      value: standard_error
+      label: Statistic
+  - value_id: spm_standard_error
+    label: SPM poverty rate standard error
+    ordinal: 3
+    row_number: 475
+    source_row_id: '2020'
+    source_column_id: spm_standard_error
+    expected_row_header_column: C
+    expected_row_header: 2020 11.4 (0.2) 9.2 (0.1) 11.5 (0.2)
+    guard_cells:
+    - column: A
+      expected_value: 14
+      label: PDF page number
+    - column: B
+      expected_value: 15
+      label: PDF extracted line number
+    - column: D
+      expected_value: '0.1'
+      label: printed number text
+    - column: C
+      expected_value: March 2024
+      label: working paper publication and revision date
+      row: 4
+    - column: C
+      expected_value: SEHSD-WP-2024-05
+      label: Census working paper number
+      row: 5
+    - column: C
+      expected_value: 'Appendix Table 1: Poverty Rates by Measures, 2014-2022'
+      label: appendix table title and reference-year range
+      row: 412
+    - column: F
+      expected_value: '14 Appendix A: Supplemental Tables Appendix Table 1: Poverty Rates by Measures,
+        2014-2022 HIPM SPM Official + Percent se Percent se Percent se'
+      label: HIPM, SPM and Official+ headings and units
+      row: 412
+    - column: F
+      expected_value: 2020 11.4 (0.2) 9.2 (0.1) 11.5 (0.2) 2021 9.5 (0.2) 7.8 (0.1) 11.6 (0.2) 2022 14.0
+        (0.2) 12.4 (0.2) 11.5 (0.2) Standard errors (se) in parentheses; generated using survey replicate
+        weights. 12017 reflects implementation of revised CPS ASEC processing system.
+      label: survey replicate-weight uncertainty note
+      row: 485
+    - column: C
+      expected_value: 12017 reflects implementation of revised CPS ASEC processing system.
+      label: 2017 CPS ASEC processing footnote
+      row: 492
+    - column: C
+      expected_value: 22019 reflects implementation of revised SPM methodology.
+      label: 2019 SPM methodology footnote
+      row: 493
+    - column: C
+      expected_value: 'Note: Official poverty+ estimates include unrelated individuals under age 15 in
+        poverty universe.'
+      label: Official+ poverty universe definition
+      row: 494
+    - column: C
+      expected_value: 'Source: U.S. Census Bureau, Current Population Survey, 2015 to 2023 Annual Social
+        and Economic'
+      label: CPS ASEC source and survey years
+      row: 495
+    table_record_kind: total
+    filters:
+      census.sehsd_hipm.poverty_measure: spm
+      statistic: standard_error
+    constraints:
+    - variable: census.sehsd_hipm.poverty_measure
+      operator: ==
+      value: spm
+      label: Poverty measure
+    - variable: statistic
+      operator: ==
+      value: standard_error
       label: Statistic
   - value_id: official_plus_standard_error
     label: Official+ poverty rate standard error
@@ -4378,15 +4865,15 @@ record_sets:
       value: standard_error
       label: Statistic
   measures:
-  - measure_id: poverty_rate
-    label: Poverty rate
+  - measure_id: poverty_rate_standard_error
+    label: Poverty rate standard error
     ordinal: 0
     column: E
     source_column_id: numeric_value
     expected_column_header_row: 1
     expected_column_header: numeric_value
-    concept: census_sehsd.poverty_rate
-    source_concept: census_sehsd.poverty_rate
+    concept: census_sehsd.poverty_rate_standard_error
+    source_concept: census_sehsd.poverty_rate_standard_error
     concept_relation: source_label
     concept_authority: census
     concept_evidence_url: https://www2.census.gov/library/working-papers/2024/demo/sehsd-wp2024-05.pdf
@@ -4394,7 +4881,8 @@ record_sets:
       2014-2022. These are U.S. Census Bureau working paper research estimates from the Current Population
       Survey Annual Social and Economic Supplement (CPS ASEC). The Bureau publishes its official poverty
       statistics separately. Official+ includes unrelated individuals under age 15 in the poverty universe.
-      The parenthesized standard errors use survey replicate weights.'
+      The parenthesized standard errors use survey replicate weights. The publisher''s standard errors
+      must not be added across rows.'
     unit: percent
     aggregation: rate
     expected_cell_type: number
@@ -4500,78 +4988,6 @@ record_sets:
       operator: ==
       value: estimate
       label: Statistic
-  - value_id: hipm_standard_error
-    label: HIPM poverty rate standard error
-    ordinal: 1
-    row_number: 480
-    source_row_id: '2021'
-    source_column_id: hipm_standard_error
-    expected_row_header_column: C
-    expected_row_header: 2021 9.5 (0.2) 7.8 (0.1) 11.6 (0.2)
-    guard_cells:
-    - column: A
-      expected_value: 14
-      label: PDF page number
-    - column: B
-      expected_value: 16
-      label: PDF extracted line number
-    - column: D
-      expected_value: '0.2'
-      label: printed number text
-    - column: C
-      expected_value: March 2024
-      label: working paper publication and revision date
-      row: 4
-    - column: C
-      expected_value: SEHSD-WP-2024-05
-      label: Census working paper number
-      row: 5
-    - column: C
-      expected_value: 'Appendix Table 1: Poverty Rates by Measures, 2014-2022'
-      label: appendix table title and reference-year range
-      row: 412
-    - column: F
-      expected_value: '14 Appendix A: Supplemental Tables Appendix Table 1: Poverty Rates by Measures,
-        2014-2022 HIPM SPM Official + Percent se Percent se Percent se'
-      label: HIPM, SPM and Official+ headings and units
-      row: 412
-    - column: F
-      expected_value: 2020 11.4 (0.2) 9.2 (0.1) 11.5 (0.2) 2021 9.5 (0.2) 7.8 (0.1) 11.6 (0.2) 2022 14.0
-        (0.2) 12.4 (0.2) 11.5 (0.2) Standard errors (se) in parentheses; generated using survey replicate
-        weights. 12017 reflects implementation of revised CPS ASEC processing system.
-      label: survey replicate-weight uncertainty note
-      row: 485
-    - column: C
-      expected_value: 12017 reflects implementation of revised CPS ASEC processing system.
-      label: 2017 CPS ASEC processing footnote
-      row: 492
-    - column: C
-      expected_value: 22019 reflects implementation of revised SPM methodology.
-      label: 2019 SPM methodology footnote
-      row: 493
-    - column: C
-      expected_value: 'Note: Official poverty+ estimates include unrelated individuals under age 15 in
-        poverty universe.'
-      label: Official+ poverty universe definition
-      row: 494
-    - column: C
-      expected_value: 'Source: U.S. Census Bureau, Current Population Survey, 2015 to 2023 Annual Social
-        and Economic'
-      label: CPS ASEC source and survey years
-      row: 495
-    table_record_kind: total
-    filters:
-      census.sehsd_hipm.poverty_measure: hipm
-      statistic: standard_error
-    constraints:
-    - variable: census.sehsd_hipm.poverty_measure
-      operator: ==
-      value: hipm
-      label: Poverty measure
-    - variable: statistic
-      operator: ==
-      value: standard_error
-      label: Statistic
   - value_id: spm_rate
     label: SPM poverty rate
     ordinal: 2
@@ -4644,78 +5060,6 @@ record_sets:
       operator: ==
       value: estimate
       label: Statistic
-  - value_id: spm_standard_error
-    label: SPM poverty rate standard error
-    ordinal: 3
-    row_number: 482
-    source_row_id: '2021'
-    source_column_id: spm_standard_error
-    expected_row_header_column: C
-    expected_row_header: 2021 9.5 (0.2) 7.8 (0.1) 11.6 (0.2)
-    guard_cells:
-    - column: A
-      expected_value: 14
-      label: PDF page number
-    - column: B
-      expected_value: 16
-      label: PDF extracted line number
-    - column: D
-      expected_value: '0.1'
-      label: printed number text
-    - column: C
-      expected_value: March 2024
-      label: working paper publication and revision date
-      row: 4
-    - column: C
-      expected_value: SEHSD-WP-2024-05
-      label: Census working paper number
-      row: 5
-    - column: C
-      expected_value: 'Appendix Table 1: Poverty Rates by Measures, 2014-2022'
-      label: appendix table title and reference-year range
-      row: 412
-    - column: F
-      expected_value: '14 Appendix A: Supplemental Tables Appendix Table 1: Poverty Rates by Measures,
-        2014-2022 HIPM SPM Official + Percent se Percent se Percent se'
-      label: HIPM, SPM and Official+ headings and units
-      row: 412
-    - column: F
-      expected_value: 2020 11.4 (0.2) 9.2 (0.1) 11.5 (0.2) 2021 9.5 (0.2) 7.8 (0.1) 11.6 (0.2) 2022 14.0
-        (0.2) 12.4 (0.2) 11.5 (0.2) Standard errors (se) in parentheses; generated using survey replicate
-        weights. 12017 reflects implementation of revised CPS ASEC processing system.
-      label: survey replicate-weight uncertainty note
-      row: 485
-    - column: C
-      expected_value: 12017 reflects implementation of revised CPS ASEC processing system.
-      label: 2017 CPS ASEC processing footnote
-      row: 492
-    - column: C
-      expected_value: 22019 reflects implementation of revised SPM methodology.
-      label: 2019 SPM methodology footnote
-      row: 493
-    - column: C
-      expected_value: 'Note: Official poverty+ estimates include unrelated individuals under age 15 in
-        poverty universe.'
-      label: Official+ poverty universe definition
-      row: 494
-    - column: C
-      expected_value: 'Source: U.S. Census Bureau, Current Population Survey, 2015 to 2023 Annual Social
-        and Economic'
-      label: CPS ASEC source and survey years
-      row: 495
-    table_record_kind: total
-    filters:
-      census.sehsd_hipm.poverty_measure: spm
-      statistic: standard_error
-    constraints:
-    - variable: census.sehsd_hipm.poverty_measure
-      operator: ==
-      value: spm
-      label: Poverty measure
-    - variable: statistic
-      operator: ==
-      value: standard_error
-      label: Statistic
   - value_id: official_plus_rate
     label: Official+ poverty rate
     ordinal: 4
@@ -4787,6 +5131,201 @@ record_sets:
     - variable: statistic
       operator: ==
       value: estimate
+      label: Statistic
+  measures:
+  - measure_id: poverty_rate
+    label: Poverty rate
+    ordinal: 0
+    column: E
+    source_column_id: numeric_value
+    expected_column_header_row: 1
+    expected_column_header: numeric_value
+    concept: census_sehsd.poverty_rate
+    source_concept: census_sehsd.poverty_rate
+    concept_relation: source_label
+    concept_authority: census
+    concept_evidence_url: https://www2.census.gov/library/working-papers/2024/demo/sehsd-wp2024-05.pdf
+    concept_evidence_notes: 'SEHSD-WP-2024-05 (March 2024), Appendix Table 1: Poverty Rates by Measures,
+      2014-2022. These are U.S. Census Bureau working paper research estimates from the Current Population
+      Survey Annual Social and Economic Supplement (CPS ASEC). The Bureau publishes its official poverty
+      statistics separately. Official+ includes unrelated individuals under age 15 in the poverty universe.
+      The parenthesized standard errors use survey replicate weights.'
+    unit: percent
+    aggregation: rate
+    expected_cell_type: number
+- record_set_id: census_sehsd.wp2024_05.poverty_rates.y2021_standard_error
+  record_set_spec_id: census_sehsd.wp2024_05.poverty_rates_standard_error.v1
+  source_record_id_prefix: census_sehsd.wp2024_05.poverty_rates.y2021_standard_error
+  sheet_name: document_numbers
+  period_type: calendar_year
+  period: 2021
+  period_coverage:
+    start_date: '2021-01-01'
+    end_date: '2021-12-31'
+    basis: survey_reference
+    source_period_label: '2021'
+    notes: 'SEHSD-WP-2024-05 (March 2024), Appendix Table 1: Poverty Rates by Measures, 2014-2022. These
+      are U.S. Census Bureau working paper research estimates from the Current Population Survey Annual
+      Social and Economic Supplement (CPS ASEC). The Bureau publishes its official poverty statistics
+      separately. Official+ includes unrelated individuals under age 15 in the poverty universe. The parenthesized
+      standard errors use survey replicate weights.'
+  geography_id: 0100000US
+  geography_level: country
+  geography_name: United States
+  geography_vintage: current
+  entity: person
+  entity_role: poverty_universe
+  domain: poverty
+  provenance_class: survey_aggregate
+  survey_instrument: Current Population Survey Annual Social and Economic Supplement
+  assertion: observation
+  groupby_dimension: census.sehsd_hipm.table_column
+  shared_filters: {}
+  shared_constraints: []
+  rows:
+  - value_id: hipm_standard_error
+    label: HIPM poverty rate standard error
+    ordinal: 1
+    row_number: 480
+    source_row_id: '2021'
+    source_column_id: hipm_standard_error
+    expected_row_header_column: C
+    expected_row_header: 2021 9.5 (0.2) 7.8 (0.1) 11.6 (0.2)
+    guard_cells:
+    - column: A
+      expected_value: 14
+      label: PDF page number
+    - column: B
+      expected_value: 16
+      label: PDF extracted line number
+    - column: D
+      expected_value: '0.2'
+      label: printed number text
+    - column: C
+      expected_value: March 2024
+      label: working paper publication and revision date
+      row: 4
+    - column: C
+      expected_value: SEHSD-WP-2024-05
+      label: Census working paper number
+      row: 5
+    - column: C
+      expected_value: 'Appendix Table 1: Poverty Rates by Measures, 2014-2022'
+      label: appendix table title and reference-year range
+      row: 412
+    - column: F
+      expected_value: '14 Appendix A: Supplemental Tables Appendix Table 1: Poverty Rates by Measures,
+        2014-2022 HIPM SPM Official + Percent se Percent se Percent se'
+      label: HIPM, SPM and Official+ headings and units
+      row: 412
+    - column: F
+      expected_value: 2020 11.4 (0.2) 9.2 (0.1) 11.5 (0.2) 2021 9.5 (0.2) 7.8 (0.1) 11.6 (0.2) 2022 14.0
+        (0.2) 12.4 (0.2) 11.5 (0.2) Standard errors (se) in parentheses; generated using survey replicate
+        weights. 12017 reflects implementation of revised CPS ASEC processing system.
+      label: survey replicate-weight uncertainty note
+      row: 485
+    - column: C
+      expected_value: 12017 reflects implementation of revised CPS ASEC processing system.
+      label: 2017 CPS ASEC processing footnote
+      row: 492
+    - column: C
+      expected_value: 22019 reflects implementation of revised SPM methodology.
+      label: 2019 SPM methodology footnote
+      row: 493
+    - column: C
+      expected_value: 'Note: Official poverty+ estimates include unrelated individuals under age 15 in
+        poverty universe.'
+      label: Official+ poverty universe definition
+      row: 494
+    - column: C
+      expected_value: 'Source: U.S. Census Bureau, Current Population Survey, 2015 to 2023 Annual Social
+        and Economic'
+      label: CPS ASEC source and survey years
+      row: 495
+    table_record_kind: total
+    filters:
+      census.sehsd_hipm.poverty_measure: hipm
+      statistic: standard_error
+    constraints:
+    - variable: census.sehsd_hipm.poverty_measure
+      operator: ==
+      value: hipm
+      label: Poverty measure
+    - variable: statistic
+      operator: ==
+      value: standard_error
+      label: Statistic
+  - value_id: spm_standard_error
+    label: SPM poverty rate standard error
+    ordinal: 3
+    row_number: 482
+    source_row_id: '2021'
+    source_column_id: spm_standard_error
+    expected_row_header_column: C
+    expected_row_header: 2021 9.5 (0.2) 7.8 (0.1) 11.6 (0.2)
+    guard_cells:
+    - column: A
+      expected_value: 14
+      label: PDF page number
+    - column: B
+      expected_value: 16
+      label: PDF extracted line number
+    - column: D
+      expected_value: '0.1'
+      label: printed number text
+    - column: C
+      expected_value: March 2024
+      label: working paper publication and revision date
+      row: 4
+    - column: C
+      expected_value: SEHSD-WP-2024-05
+      label: Census working paper number
+      row: 5
+    - column: C
+      expected_value: 'Appendix Table 1: Poverty Rates by Measures, 2014-2022'
+      label: appendix table title and reference-year range
+      row: 412
+    - column: F
+      expected_value: '14 Appendix A: Supplemental Tables Appendix Table 1: Poverty Rates by Measures,
+        2014-2022 HIPM SPM Official + Percent se Percent se Percent se'
+      label: HIPM, SPM and Official+ headings and units
+      row: 412
+    - column: F
+      expected_value: 2020 11.4 (0.2) 9.2 (0.1) 11.5 (0.2) 2021 9.5 (0.2) 7.8 (0.1) 11.6 (0.2) 2022 14.0
+        (0.2) 12.4 (0.2) 11.5 (0.2) Standard errors (se) in parentheses; generated using survey replicate
+        weights. 12017 reflects implementation of revised CPS ASEC processing system.
+      label: survey replicate-weight uncertainty note
+      row: 485
+    - column: C
+      expected_value: 12017 reflects implementation of revised CPS ASEC processing system.
+      label: 2017 CPS ASEC processing footnote
+      row: 492
+    - column: C
+      expected_value: 22019 reflects implementation of revised SPM methodology.
+      label: 2019 SPM methodology footnote
+      row: 493
+    - column: C
+      expected_value: 'Note: Official poverty+ estimates include unrelated individuals under age 15 in
+        poverty universe.'
+      label: Official+ poverty universe definition
+      row: 494
+    - column: C
+      expected_value: 'Source: U.S. Census Bureau, Current Population Survey, 2015 to 2023 Annual Social
+        and Economic'
+      label: CPS ASEC source and survey years
+      row: 495
+    table_record_kind: total
+    filters:
+      census.sehsd_hipm.poverty_measure: spm
+      statistic: standard_error
+    constraints:
+    - variable: census.sehsd_hipm.poverty_measure
+      operator: ==
+      value: spm
+      label: Poverty measure
+    - variable: statistic
+      operator: ==
+      value: standard_error
       label: Statistic
   - value_id: official_plus_standard_error
     label: Official+ poverty rate standard error
@@ -4861,15 +5400,15 @@ record_sets:
       value: standard_error
       label: Statistic
   measures:
-  - measure_id: poverty_rate
-    label: Poverty rate
+  - measure_id: poverty_rate_standard_error
+    label: Poverty rate standard error
     ordinal: 0
     column: E
     source_column_id: numeric_value
     expected_column_header_row: 1
     expected_column_header: numeric_value
-    concept: census_sehsd.poverty_rate
-    source_concept: census_sehsd.poverty_rate
+    concept: census_sehsd.poverty_rate_standard_error
+    source_concept: census_sehsd.poverty_rate_standard_error
     concept_relation: source_label
     concept_authority: census
     concept_evidence_url: https://www2.census.gov/library/working-papers/2024/demo/sehsd-wp2024-05.pdf
@@ -4877,7 +5416,8 @@ record_sets:
       2014-2022. These are U.S. Census Bureau working paper research estimates from the Current Population
       Survey Annual Social and Economic Supplement (CPS ASEC). The Bureau publishes its official poverty
       statistics separately. Official+ includes unrelated individuals under age 15 in the poverty universe.
-      The parenthesized standard errors use survey replicate weights.'
+      The parenthesized standard errors use survey replicate weights. The publisher''s standard errors
+      must not be added across rows.'
     unit: percent
     aggregation: rate
     expected_cell_type: number
@@ -4983,78 +5523,6 @@ record_sets:
       operator: ==
       value: estimate
       label: Statistic
-  - value_id: hipm_standard_error
-    label: HIPM poverty rate standard error
-    ordinal: 1
-    row_number: 487
-    source_row_id: '2022'
-    source_column_id: hipm_standard_error
-    expected_row_header_column: C
-    expected_row_header: 2022 14.0 (0.2) 12.4 (0.2) 11.5 (0.2)
-    guard_cells:
-    - column: A
-      expected_value: 14
-      label: PDF page number
-    - column: B
-      expected_value: 17
-      label: PDF extracted line number
-    - column: D
-      expected_value: '0.2'
-      label: printed number text
-    - column: C
-      expected_value: March 2024
-      label: working paper publication and revision date
-      row: 4
-    - column: C
-      expected_value: SEHSD-WP-2024-05
-      label: Census working paper number
-      row: 5
-    - column: C
-      expected_value: 'Appendix Table 1: Poverty Rates by Measures, 2014-2022'
-      label: appendix table title and reference-year range
-      row: 412
-    - column: F
-      expected_value: '14 Appendix A: Supplemental Tables Appendix Table 1: Poverty Rates by Measures,
-        2014-2022 HIPM SPM Official + Percent se Percent se Percent se'
-      label: HIPM, SPM and Official+ headings and units
-      row: 412
-    - column: F
-      expected_value: 2020 11.4 (0.2) 9.2 (0.1) 11.5 (0.2) 2021 9.5 (0.2) 7.8 (0.1) 11.6 (0.2) 2022 14.0
-        (0.2) 12.4 (0.2) 11.5 (0.2) Standard errors (se) in parentheses; generated using survey replicate
-        weights. 12017 reflects implementation of revised CPS ASEC processing system.
-      label: survey replicate-weight uncertainty note
-      row: 485
-    - column: C
-      expected_value: 12017 reflects implementation of revised CPS ASEC processing system.
-      label: 2017 CPS ASEC processing footnote
-      row: 492
-    - column: C
-      expected_value: 22019 reflects implementation of revised SPM methodology.
-      label: 2019 SPM methodology footnote
-      row: 493
-    - column: C
-      expected_value: 'Note: Official poverty+ estimates include unrelated individuals under age 15 in
-        poverty universe.'
-      label: Official+ poverty universe definition
-      row: 494
-    - column: C
-      expected_value: 'Source: U.S. Census Bureau, Current Population Survey, 2015 to 2023 Annual Social
-        and Economic'
-      label: CPS ASEC source and survey years
-      row: 495
-    table_record_kind: total
-    filters:
-      census.sehsd_hipm.poverty_measure: hipm
-      statistic: standard_error
-    constraints:
-    - variable: census.sehsd_hipm.poverty_measure
-      operator: ==
-      value: hipm
-      label: Poverty measure
-    - variable: statistic
-      operator: ==
-      value: standard_error
-      label: Statistic
   - value_id: spm_rate
     label: SPM poverty rate
     ordinal: 2
@@ -5127,78 +5595,6 @@ record_sets:
       operator: ==
       value: estimate
       label: Statistic
-  - value_id: spm_standard_error
-    label: SPM poverty rate standard error
-    ordinal: 3
-    row_number: 489
-    source_row_id: '2022'
-    source_column_id: spm_standard_error
-    expected_row_header_column: C
-    expected_row_header: 2022 14.0 (0.2) 12.4 (0.2) 11.5 (0.2)
-    guard_cells:
-    - column: A
-      expected_value: 14
-      label: PDF page number
-    - column: B
-      expected_value: 17
-      label: PDF extracted line number
-    - column: D
-      expected_value: '0.2'
-      label: printed number text
-    - column: C
-      expected_value: March 2024
-      label: working paper publication and revision date
-      row: 4
-    - column: C
-      expected_value: SEHSD-WP-2024-05
-      label: Census working paper number
-      row: 5
-    - column: C
-      expected_value: 'Appendix Table 1: Poverty Rates by Measures, 2014-2022'
-      label: appendix table title and reference-year range
-      row: 412
-    - column: F
-      expected_value: '14 Appendix A: Supplemental Tables Appendix Table 1: Poverty Rates by Measures,
-        2014-2022 HIPM SPM Official + Percent se Percent se Percent se'
-      label: HIPM, SPM and Official+ headings and units
-      row: 412
-    - column: F
-      expected_value: 2020 11.4 (0.2) 9.2 (0.1) 11.5 (0.2) 2021 9.5 (0.2) 7.8 (0.1) 11.6 (0.2) 2022 14.0
-        (0.2) 12.4 (0.2) 11.5 (0.2) Standard errors (se) in parentheses; generated using survey replicate
-        weights. 12017 reflects implementation of revised CPS ASEC processing system.
-      label: survey replicate-weight uncertainty note
-      row: 485
-    - column: C
-      expected_value: 12017 reflects implementation of revised CPS ASEC processing system.
-      label: 2017 CPS ASEC processing footnote
-      row: 492
-    - column: C
-      expected_value: 22019 reflects implementation of revised SPM methodology.
-      label: 2019 SPM methodology footnote
-      row: 493
-    - column: C
-      expected_value: 'Note: Official poverty+ estimates include unrelated individuals under age 15 in
-        poverty universe.'
-      label: Official+ poverty universe definition
-      row: 494
-    - column: C
-      expected_value: 'Source: U.S. Census Bureau, Current Population Survey, 2015 to 2023 Annual Social
-        and Economic'
-      label: CPS ASEC source and survey years
-      row: 495
-    table_record_kind: total
-    filters:
-      census.sehsd_hipm.poverty_measure: spm
-      statistic: standard_error
-    constraints:
-    - variable: census.sehsd_hipm.poverty_measure
-      operator: ==
-      value: spm
-      label: Poverty measure
-    - variable: statistic
-      operator: ==
-      value: standard_error
-      label: Statistic
   - value_id: official_plus_rate
     label: Official+ poverty rate
     ordinal: 4
@@ -5270,6 +5666,201 @@ record_sets:
     - variable: statistic
       operator: ==
       value: estimate
+      label: Statistic
+  measures:
+  - measure_id: poverty_rate
+    label: Poverty rate
+    ordinal: 0
+    column: E
+    source_column_id: numeric_value
+    expected_column_header_row: 1
+    expected_column_header: numeric_value
+    concept: census_sehsd.poverty_rate
+    source_concept: census_sehsd.poverty_rate
+    concept_relation: source_label
+    concept_authority: census
+    concept_evidence_url: https://www2.census.gov/library/working-papers/2024/demo/sehsd-wp2024-05.pdf
+    concept_evidence_notes: 'SEHSD-WP-2024-05 (March 2024), Appendix Table 1: Poverty Rates by Measures,
+      2014-2022. These are U.S. Census Bureau working paper research estimates from the Current Population
+      Survey Annual Social and Economic Supplement (CPS ASEC). The Bureau publishes its official poverty
+      statistics separately. Official+ includes unrelated individuals under age 15 in the poverty universe.
+      The parenthesized standard errors use survey replicate weights.'
+    unit: percent
+    aggregation: rate
+    expected_cell_type: number
+- record_set_id: census_sehsd.wp2024_05.poverty_rates.y2022_standard_error
+  record_set_spec_id: census_sehsd.wp2024_05.poverty_rates_standard_error.v1
+  source_record_id_prefix: census_sehsd.wp2024_05.poverty_rates.y2022_standard_error
+  sheet_name: document_numbers
+  period_type: calendar_year
+  period: 2022
+  period_coverage:
+    start_date: '2022-01-01'
+    end_date: '2022-12-31'
+    basis: survey_reference
+    source_period_label: '2022'
+    notes: 'SEHSD-WP-2024-05 (March 2024), Appendix Table 1: Poverty Rates by Measures, 2014-2022. These
+      are U.S. Census Bureau working paper research estimates from the Current Population Survey Annual
+      Social and Economic Supplement (CPS ASEC). The Bureau publishes its official poverty statistics
+      separately. Official+ includes unrelated individuals under age 15 in the poverty universe. The parenthesized
+      standard errors use survey replicate weights.'
+  geography_id: 0100000US
+  geography_level: country
+  geography_name: United States
+  geography_vintage: current
+  entity: person
+  entity_role: poverty_universe
+  domain: poverty
+  provenance_class: survey_aggregate
+  survey_instrument: Current Population Survey Annual Social and Economic Supplement
+  assertion: observation
+  groupby_dimension: census.sehsd_hipm.table_column
+  shared_filters: {}
+  shared_constraints: []
+  rows:
+  - value_id: hipm_standard_error
+    label: HIPM poverty rate standard error
+    ordinal: 1
+    row_number: 487
+    source_row_id: '2022'
+    source_column_id: hipm_standard_error
+    expected_row_header_column: C
+    expected_row_header: 2022 14.0 (0.2) 12.4 (0.2) 11.5 (0.2)
+    guard_cells:
+    - column: A
+      expected_value: 14
+      label: PDF page number
+    - column: B
+      expected_value: 17
+      label: PDF extracted line number
+    - column: D
+      expected_value: '0.2'
+      label: printed number text
+    - column: C
+      expected_value: March 2024
+      label: working paper publication and revision date
+      row: 4
+    - column: C
+      expected_value: SEHSD-WP-2024-05
+      label: Census working paper number
+      row: 5
+    - column: C
+      expected_value: 'Appendix Table 1: Poverty Rates by Measures, 2014-2022'
+      label: appendix table title and reference-year range
+      row: 412
+    - column: F
+      expected_value: '14 Appendix A: Supplemental Tables Appendix Table 1: Poverty Rates by Measures,
+        2014-2022 HIPM SPM Official + Percent se Percent se Percent se'
+      label: HIPM, SPM and Official+ headings and units
+      row: 412
+    - column: F
+      expected_value: 2020 11.4 (0.2) 9.2 (0.1) 11.5 (0.2) 2021 9.5 (0.2) 7.8 (0.1) 11.6 (0.2) 2022 14.0
+        (0.2) 12.4 (0.2) 11.5 (0.2) Standard errors (se) in parentheses; generated using survey replicate
+        weights. 12017 reflects implementation of revised CPS ASEC processing system.
+      label: survey replicate-weight uncertainty note
+      row: 485
+    - column: C
+      expected_value: 12017 reflects implementation of revised CPS ASEC processing system.
+      label: 2017 CPS ASEC processing footnote
+      row: 492
+    - column: C
+      expected_value: 22019 reflects implementation of revised SPM methodology.
+      label: 2019 SPM methodology footnote
+      row: 493
+    - column: C
+      expected_value: 'Note: Official poverty+ estimates include unrelated individuals under age 15 in
+        poverty universe.'
+      label: Official+ poverty universe definition
+      row: 494
+    - column: C
+      expected_value: 'Source: U.S. Census Bureau, Current Population Survey, 2015 to 2023 Annual Social
+        and Economic'
+      label: CPS ASEC source and survey years
+      row: 495
+    table_record_kind: total
+    filters:
+      census.sehsd_hipm.poverty_measure: hipm
+      statistic: standard_error
+    constraints:
+    - variable: census.sehsd_hipm.poverty_measure
+      operator: ==
+      value: hipm
+      label: Poverty measure
+    - variable: statistic
+      operator: ==
+      value: standard_error
+      label: Statistic
+  - value_id: spm_standard_error
+    label: SPM poverty rate standard error
+    ordinal: 3
+    row_number: 489
+    source_row_id: '2022'
+    source_column_id: spm_standard_error
+    expected_row_header_column: C
+    expected_row_header: 2022 14.0 (0.2) 12.4 (0.2) 11.5 (0.2)
+    guard_cells:
+    - column: A
+      expected_value: 14
+      label: PDF page number
+    - column: B
+      expected_value: 17
+      label: PDF extracted line number
+    - column: D
+      expected_value: '0.2'
+      label: printed number text
+    - column: C
+      expected_value: March 2024
+      label: working paper publication and revision date
+      row: 4
+    - column: C
+      expected_value: SEHSD-WP-2024-05
+      label: Census working paper number
+      row: 5
+    - column: C
+      expected_value: 'Appendix Table 1: Poverty Rates by Measures, 2014-2022'
+      label: appendix table title and reference-year range
+      row: 412
+    - column: F
+      expected_value: '14 Appendix A: Supplemental Tables Appendix Table 1: Poverty Rates by Measures,
+        2014-2022 HIPM SPM Official + Percent se Percent se Percent se'
+      label: HIPM, SPM and Official+ headings and units
+      row: 412
+    - column: F
+      expected_value: 2020 11.4 (0.2) 9.2 (0.1) 11.5 (0.2) 2021 9.5 (0.2) 7.8 (0.1) 11.6 (0.2) 2022 14.0
+        (0.2) 12.4 (0.2) 11.5 (0.2) Standard errors (se) in parentheses; generated using survey replicate
+        weights. 12017 reflects implementation of revised CPS ASEC processing system.
+      label: survey replicate-weight uncertainty note
+      row: 485
+    - column: C
+      expected_value: 12017 reflects implementation of revised CPS ASEC processing system.
+      label: 2017 CPS ASEC processing footnote
+      row: 492
+    - column: C
+      expected_value: 22019 reflects implementation of revised SPM methodology.
+      label: 2019 SPM methodology footnote
+      row: 493
+    - column: C
+      expected_value: 'Note: Official poverty+ estimates include unrelated individuals under age 15 in
+        poverty universe.'
+      label: Official+ poverty universe definition
+      row: 494
+    - column: C
+      expected_value: 'Source: U.S. Census Bureau, Current Population Survey, 2015 to 2023 Annual Social
+        and Economic'
+      label: CPS ASEC source and survey years
+      row: 495
+    table_record_kind: total
+    filters:
+      census.sehsd_hipm.poverty_measure: spm
+      statistic: standard_error
+    constraints:
+    - variable: census.sehsd_hipm.poverty_measure
+      operator: ==
+      value: spm
+      label: Poverty measure
+    - variable: statistic
+      operator: ==
+      value: standard_error
       label: Statistic
   - value_id: official_plus_standard_error
     label: Official+ poverty rate standard error
@@ -5344,15 +5935,15 @@ record_sets:
       value: standard_error
       label: Statistic
   measures:
-  - measure_id: poverty_rate
-    label: Poverty rate
+  - measure_id: poverty_rate_standard_error
+    label: Poverty rate standard error
     ordinal: 0
     column: E
     source_column_id: numeric_value
     expected_column_header_row: 1
     expected_column_header: numeric_value
-    concept: census_sehsd.poverty_rate
-    source_concept: census_sehsd.poverty_rate
+    concept: census_sehsd.poverty_rate_standard_error
+    source_concept: census_sehsd.poverty_rate_standard_error
     concept_relation: source_label
     concept_authority: census
     concept_evidence_url: https://www2.census.gov/library/working-papers/2024/demo/sehsd-wp2024-05.pdf
@@ -5360,7 +5951,8 @@ record_sets:
       2014-2022. These are U.S. Census Bureau working paper research estimates from the Current Population
       Survey Annual Social and Economic Supplement (CPS ASEC). The Bureau publishes its official poverty
       statistics separately. Official+ includes unrelated individuals under age 15 in the poverty universe.
-      The parenthesized standard errors use survey replicate weights.'
+      The parenthesized standard errors use survey replicate weights. The publisher''s standard errors
+      must not be added across rows.'
     unit: percent
     aggregation: rate
     expected_cell_type: number
