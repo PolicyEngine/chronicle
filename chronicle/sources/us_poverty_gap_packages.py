@@ -1103,10 +1103,12 @@ HUD_RECORD_SETS = (
 
 
 HUD_US_SCOPE_NOTE = (
-    "HUD's U.S. total covers the 50 states, D.C., Guam, the Northern Mariana "
-    "Islands, Puerto Rico, the U.S. Virgin Islands and the rows HUD's state "
-    'file codes XX and names "XX Missing": the all-program rows of the state '
-    "file add up to its units, households and people."
+    "The dictionary groups D.C. and the outlying areas with the states "
+    "(summary level 3) and does not say whether the U.S. total includes them. "
+    "HUD's state file has all-program rows for the 50 states, D.C., Guam, the "
+    "Northern Mariana Islands, Puerto Rico, the U.S. Virgin Islands and state "
+    'code XX ("XX Missing"); they add up to this file\'s units, households and '
+    "people."
 )
 HUD_STATE_SCOPE_NOTE = (
     "HUD's state file has a row per program for the 50 states, D.C., Guam, the "
