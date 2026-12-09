@@ -1180,3 +1180,81 @@ record_sets:
         unit: usd
         aggregation: sum
         value_scale: 1000
+      # Tax-exempt interest and total pensions and annuities: Table 1.4 marks
+      # both "Not included in total income" (footnote [1] to TY2021, [2] from
+      # TY2022). Total pensions and annuities is the gross amount; the taxable
+      # part is taxable_pension_income above.
+      - measure_id: tax_exempt_interest_returns
+        label: Returns with tax-exempt interest
+        ordinal: 45
+        column: V
+        column_by_year:
+          2020: J
+          2021: J
+          2022: V
+          2023: V
+        expected_column_header_row: 8
+        expected_column_header_by_year:
+          2020: 9
+          2021: 9
+          2022: 21
+          2023: 21
+        concept: irs_soi.returns_with_tax_exempt_interest
+        unit: count
+        aggregation: sum
+      - measure_id: tax_exempt_interest_amount
+        label: Tax-exempt interest
+        ordinal: 46
+        column: W
+        column_by_year:
+          2020: K
+          2021: K
+          2022: W
+          2023: W
+        expected_column_header_row: 8
+        expected_column_header_by_year:
+          2020: 10
+          2021: 10
+          2022: 22
+          2023: 22
+        concept: irs_soi.tax_exempt_interest
+        unit: usd
+        aggregation: sum
+        value_scale: 1000
+      - measure_id: total_pensions_and_annuities_returns
+        label: Returns with total pensions and annuities
+        ordinal: 47
+        column: AV
+        column_by_year:
+          2020: AJ
+          2021: AJ
+          2022: AV
+          2023: AV
+        expected_column_header_row: 8
+        expected_column_header_by_year:
+          2020: 35
+          2021: 35
+          2022: 47
+          2023: 47
+        concept: irs_soi.returns_with_total_pensions_and_annuities
+        unit: count
+        aggregation: sum
+      - measure_id: total_pensions_and_annuities_amount
+        label: Total pensions and annuities
+        ordinal: 48
+        column: AW
+        column_by_year:
+          2020: AK
+          2021: AK
+          2022: AW
+          2023: AW
+        expected_column_header_row: 8
+        expected_column_header_by_year:
+          2020: 36
+          2021: 36
+          2022: 48
+          2023: 48
+        concept: irs_soi.total_pensions_and_annuities
+        unit: usd
+        aggregation: sum
+        value_scale: 1000
