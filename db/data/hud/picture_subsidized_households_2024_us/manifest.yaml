@@ -12,9 +12,9 @@ notes: 'HUD''s Picture of Subsidized Households for 2024, U.S. summary level, un
   has a header row of variable names and one row per program at summary level 1 (U.S.
   total): Summary of All HUD Programs, Public Housing, Housing Choice Vouchers, Mod
   Rehab, Project Based Section 8, S236/BMIR, 202/PRAC and 811/PRAC. Its Quarter column
-  holds 2024-12-31. The dictionary defines each variable and the missing-value codes:
-  -1 missing, -4 suppressed (fewer than 11 reported families) and -5 non-reporting
-  (reporting rate under 50 percent). Both files were fetched on 2026-12-09 with a
+  holds 2024-12-31. The dictionary defines the measure variables and the codes for
+  cells with no data: "NA" not applicable, -1 missing, -4 suppressed (fewer than 11
+  reported families) and -5 non-reporting (reporting rate under 50 percent). Both files were fetched on 2026-12-09 with a
   plain HTTPS GET from www.huduser.gov.'
 files:
   2024:
@@ -37,8 +37,8 @@ files:
     size_bytes: 29585
     fetched_at: '2026-12-09T03:02:36+00:00'
     notes: '"Data Dictionary for Picture of Subsidized Households: 2024" (Last-Modified
-      Tue, 27 May 2025 17:07:50 GMT). It defines the variables the package reads and
-      the missing-value codes on its last page. Not a fact artifact.'
+      Tue, 27 May 2025 17:07:50 GMT). It defines the measure variables and, on its
+      last page, the codes for cells with no data. Not a fact artifact.'
     storage:
       r2:
         provider: r2

@@ -974,6 +974,8 @@ HUD_PSH_EXTRACT_DATE = datetime(2024, 12, 31)
 # Program labels as HUD's 2024 U.S. and state files print them (the
 # dictionary spells code 4 "Moderate Rehabilitation"). A row whose label
 # does not match its code stops the generator.
+# HUD's sub_program value for a row that covers its whole program.
+HUD_PSH_WHOLE_PROGRAM = "NA"
 HUD_PSH_2024_PROGRAM_LABELS = {
     1: "Summary of All HUD Programs",
     2: "Public Housing",
@@ -1121,8 +1123,10 @@ HUD_US_SCOPE_NOTE = (
     "HUD's state file has all-program rows for the 50 states, D.C., Guam, the "
     "Northern Mariana Islands, Puerto Rico, the U.S. Virgin Islands and state "
     'code XX ("XX Missing"); they add up to this file\'s all-program units, '
-    "households and people. Program rows need not add up: the state rows' "
-    "units differ from this file's by up to 2 in some programs."
+    "households and people. Program rows need not add up: in some programs the "
+    "state rows' units differ from this file's by up to 2, and their households "
+    "and people fall short where the state file withholds a cell as suppressed "
+    "(-4) or non-reporting (-5)."
 )
 HUD_STATE_SCOPE_NOTE = (
     "HUD's state file has rows for the programs each of the 50 states, D.C., "
@@ -1304,12 +1308,20 @@ def _hud_program_code(worksheet: Any, header: dict[str, str], row_number: int):
         return None
     if worksheet[f"{header['Quarter']}{row_number}"].value != HUD_PSH_EXTRACT_DATE:
         raise ValueError(f"Picture row {row_number} is not the December 2024 extract")
-    if code not in HUD_PSH_2024_PROGRAM_CODES:
+    if isinstance(code, bool) or code not in HUD_PSH_2024_PROGRAM_CODES:
         raise ValueError(f"Unexpected Picture program code {code!r}")
     label = worksheet[f"{header['program_label']}{row_number}"].value
     if label != HUD_PSH_2024_PROGRAM_LABELS[code]:
         raise ValueError(
             f"Picture row {row_number} labels program code {code} {label!r}"
+        )
+    # The dictionary defines sub-programs only for project-level rows; every
+    # U.S. and state row covers its whole program, so it holds "NA".
+    sub_program = worksheet[f"{header['sub_program']}{row_number}"].value
+    if sub_program != HUD_PSH_WHOLE_PROGRAM:
+        raise ValueError(
+            f"Picture row {row_number} gives sub-program {sub_program!r}, "
+            "not a whole program"
         )
     return code
 
@@ -1397,6 +1409,18 @@ def _hud_row_guards(
             "label": "program code",
         },
         {
+            "column": header["program_label"],
+            "row": row_number,
+            "expected_value": HUD_PSH_2024_PROGRAM_LABELS[code],
+            "label": "program label",
+        },
+        {
+            "column": header["sub_program"],
+            "row": row_number,
+            "expected_value": HUD_PSH_WHOLE_PROGRAM,
+            "label": "sub-program",
+        },
+        {
             "column": header["Quarter"],
             "row": row_number,
             "expected_value": HUD_PSH_EXTRACT_DATE.isoformat(),
@@ -1453,7 +1477,8 @@ def build_hud_picture_subsidized_households_package(
     )
     worksheet = workbook[HUD_PSH_SHEET]
     header = _hud_header(
-        worksheet, ("gsl", "sumlevel", "program_label", "program", "Quarter")
+        worksheet,
+        ("gsl", "sumlevel", "program_label", "program", "sub_program", "Quarter"),
     )
 
     record_sets = []
@@ -1464,7 +1489,8 @@ def build_hud_picture_subsidized_households_package(
             continue
         if worksheet[f"{header['gsl']}{row_number}"].value != "U.S. Total":
             raise ValueError(f"Picture row {row_number} is not a U.S. total row")
-        if worksheet[f"{header['sumlevel']}{row_number}"].value != 1:
+        sumlevel = worksheet[f"{header['sumlevel']}{row_number}"].value
+        if isinstance(sumlevel, bool) or sumlevel != 1:
             raise ValueError(f"Picture row {row_number} is not summary level 1")
         # _hud_program_code has rejected any code outside the 2024 file's.
         if code in seen_programs:
@@ -1613,6 +1639,7 @@ def build_hud_picture_subsidized_households_state_package(
             "sumlevel",
             "program_label",
             "program",
+            "sub_program",
             "Quarter",
             "name",
             "code",
@@ -1630,7 +1657,8 @@ def build_hud_picture_subsidized_households_state_package(
             continue
         if worksheet[f"{header['gsl']}{row_number}"].value != "state":
             raise ValueError(f"Picture row {row_number} is not a state row")
-        if worksheet[f"{header['sumlevel']}{row_number}"].value != 3:
+        sumlevel = worksheet[f"{header['sumlevel']}{row_number}"].value
+        if isinstance(sumlevel, bool) or sumlevel != 3:
             raise ValueError(f"Picture row {row_number} is not summary level 3")
         fips = worksheet[f"{header['code']}{row_number}"].value
         if fips not in geographies:
@@ -1667,12 +1695,6 @@ def build_hud_picture_subsidized_households_state_package(
                     "row": row_number,
                     "expected_value": postal,
                     "label": "postal code",
-                },
-                {
-                    "column": header["program_label"],
-                    "row": row_number,
-                    "expected_value": HUD_PSH_2024_PROGRAM_LABELS[code],
-                    "label": "program label",
                 },
             ],
             **_hud_program_filter(HUD_PROGRAM_VALUE_IDS[code]),
@@ -1757,10 +1779,18 @@ def build_hud_picture_subsidized_households_state_package(
             HUD_PROGRAM_DIMENSION: "HUD program",
         },
         "dimension_value_labels": {
+            # The register labels the states and D.C. by their geography
+            # names; the other rows take theirs here, so no label keeps HUD's
+            # postal-code prefix.
+            "geography": {
+                value_id: geography["geography_name"]
+                for fips, (value_id, geography, _, _) in sorted(geographies.items())
+                if fips in HUD_OUTLYING_AREAS or fips == HUD_STATE_MISSING_CODE
+            },
             HUD_PROGRAM_DIMENSION: {
                 HUD_PROGRAM_VALUE_IDS[code]: label
                 for code, label in sorted(HUD_PSH_2024_PROGRAM_LABELS.items())
-            }
+            },
         },
         "artifact": _hud_artifact(
             entry,

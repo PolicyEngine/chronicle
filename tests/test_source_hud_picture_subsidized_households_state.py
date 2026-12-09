@@ -244,6 +244,10 @@ def test_package_labels_every_dimension_and_value_with_the_us_package():
     for rows in (facts, facts + us_facts):
         issues = dimension_label_issues(consumer_fact_rows(rows))
         assert not issues, [issue.to_dict() for issue in issues]
+    # Each row's value label is its geography's name, without HUD's postal
+    # prefix ("VI U.S. Virgin Islands"), which stays the package's wording.
+    for row in consumer_fact_rows(facts):
+        assert row["layout"]["groupby_value_label"] == row["geography"]["name"]
 
 
 def test_every_fact_equals_its_cell_unscaled():
@@ -285,20 +289,37 @@ def test_all_program_rows_add_up_to_hud_us_file():
 
 
 def test_program_rows_need_not_add_up_to_hud_us_file():
-    """The notes say program rows' units differ from the U.S. file by up to 2."""
+    """The U.S. note says program rows' units differ from the U.S. file by up
+    to 2, and their households and people fall short where the state file
+    withholds a cell as suppressed or non-reporting."""
     facts = _facts()
-    gaps = {}
+    rows = workbook_rows()
+    unit_gaps = {}
     for program, us_row in us_rows().items():
         if program == "all_hud_programs":
             continue
-        states = sum(
-            fact.value
-            for (_, fact_program, measure_id), fact in facts.items()
-            if fact_program == program and measure_id == "subsidized_units_available"
-        )
-        gaps[program] = states - us_row["total_units"]
-    assert any(gaps.values())
-    assert max(abs(gap) for gap in gaps.values()) == 2
+        for measure_id in SUM_MEASURES:
+            variable = MEASURES[measure_id][0]
+            states = sum(
+                fact.value
+                for (_, fact_program, fact_measure), fact in facts.items()
+                if fact_program == program and fact_measure == measure_id
+            )
+            withheld = [
+                row[variable]
+                for (_, row_program), row in rows.items()
+                if row_program == program and row[variable] in MISSING_VALUE_CODES
+            ]
+            if measure_id == "subsidized_units_available":
+                assert not withheld
+                unit_gaps[program] = states - us_row[variable]
+            elif withheld:
+                assert set(withheld) <= {-4, -5}, (program, measure_id)
+                assert states < us_row[variable], (program, measure_id)
+            else:
+                assert states == us_row[variable], (program, measure_id)
+    assert any(unit_gaps.values())
+    assert max(abs(gap) for gap in unit_gaps.values()) == 2
     for fact in package_build()[2]:
         assert "program rows need not" in fact.period_coverage.notes
 
@@ -475,6 +496,21 @@ def test_generator_rejects_a_row_for_a_program_the_state_lacks(tmp_path):
             {"program_label": "Housing Choice Vouchers"},
             "labels program code 2 'Housing Choice Vouchers'",
         ),
+        (
+            ("06", "all_hud_programs"),
+            {"program": True},
+            "Unexpected Picture program code True",
+        ),
+        (
+            ("06", "project_based_section_8"),
+            {"sub_program": "LMSA"},
+            "gives sub-program 'LMSA', not a whole program",
+        ),
+        (
+            ("06", "public_housing"),
+            {"sub_program": None},
+            "gives sub-program None, not a whole program",
+        ),
     ],
 )
 def test_generator_rejects_a_contradictory_name_postal_code_or_program_label(
@@ -534,6 +570,7 @@ def test_selectors_guard_each_row_name_level_program_date_and_state_codes():
             "sumlevel",
             "program",
             "program_label",
+            "sub_program",
             "Quarter",
             "code",
             "State",

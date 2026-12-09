@@ -44,8 +44,9 @@ record_sets:
       states (summary level 3) and does not say whether the U.S. total includes them. HUD''s state file
       has all-program rows for the 50 states, D.C., Guam, the Northern Mariana Islands, Puerto Rico, the
       U.S. Virgin Islands and state code XX ("XX Missing"); they add up to this file''s all-program units,
-      households and people. Program rows need not add up: the state rows'' units differ from this file''s
-      by up to 2 in some programs.'
+      households and people. Program rows need not add up: in some programs the state rows'' units differ
+      from this file''s by up to 2, and their households and people fall short where the state file withholds
+      a cell as suppressed (-4) or non-reporting (-5).'
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -74,6 +75,14 @@ record_sets:
       row: 2
       expected_value: 1
       label: program code
+    - column: E
+      row: 2
+      expected_value: Summary of All HUD Programs
+      label: program label
+    - column: G
+      row: 2
+      expected_value: NA
+      label: sub-program
     - column: BV
       row: 2
       expected_value: '2024-12-31T00:00:00'
@@ -147,8 +156,9 @@ record_sets:
       outlying areas with the states (summary level 3) and does not say whether the U.S. total includes
       them. HUD''s state file has all-program rows for the 50 states, D.C., Guam, the Northern Mariana
       Islands, Puerto Rico, the U.S. Virgin Islands and state code XX ("XX Missing"); they add up to this
-      file''s all-program units, households and people. Program rows need not add up: the state rows''
-      units differ from this file''s by up to 2 in some programs.'
+      file''s all-program units, households and people. Program rows need not add up: in some programs
+      the state rows'' units differ from this file''s by up to 2, and their households and people fall
+      short where the state file withholds a cell as suppressed (-4) or non-reporting (-5).'
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -177,6 +187,14 @@ record_sets:
       row: 2
       expected_value: 1
       label: program code
+    - column: E
+      row: 2
+      expected_value: Summary of All HUD Programs
+      label: program label
+    - column: G
+      row: 2
+      expected_value: NA
+      label: sub-program
     - column: BV
       row: 2
       expected_value: '2024-12-31T00:00:00'
@@ -249,8 +267,9 @@ record_sets:
       level 3) and does not say whether the U.S. total includes them. HUD''s state file has all-program
       rows for the 50 states, D.C., Guam, the Northern Mariana Islands, Puerto Rico, the U.S. Virgin Islands
       and state code XX ("XX Missing"); they add up to this file''s all-program units, households and
-      people. Program rows need not add up: the state rows'' units differ from this file''s by up to 2
-      in some programs.'
+      people. Program rows need not add up: in some programs the state rows'' units differ from this file''s
+      by up to 2, and their households and people fall short where the state file withholds a cell as
+      suppressed (-4) or non-reporting (-5).'
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -279,6 +298,14 @@ record_sets:
       row: 2
       expected_value: 1
       label: program code
+    - column: E
+      row: 2
+      expected_value: Summary of All HUD Programs
+      label: program label
+    - column: G
+      row: 2
+      expected_value: NA
+      label: sub-program
     - column: BV
       row: 2
       expected_value: '2024-12-31T00:00:00'
@@ -327,8 +354,9 @@ record_sets:
       states (summary level 3) and does not say whether the U.S. total includes them. HUD''s state file
       has all-program rows for the 50 states, D.C., Guam, the Northern Mariana Islands, Puerto Rico, the
       U.S. Virgin Islands and state code XX ("XX Missing"); they add up to this file''s all-program units,
-      households and people. Program rows need not add up: the state rows'' units differ from this file''s
-      by up to 2 in some programs.'
+      households and people. Program rows need not add up: in some programs the state rows'' units differ
+      from this file''s by up to 2, and their households and people fall short where the state file withholds
+      a cell as suppressed (-4) or non-reporting (-5).'
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -357,6 +385,14 @@ record_sets:
       row: 3
       expected_value: 2
       label: program code
+    - column: E
+      row: 3
+      expected_value: Public Housing
+      label: program label
+    - column: G
+      row: 3
+      expected_value: NA
+      label: sub-program
     - column: BV
       row: 3
       expected_value: '2024-12-31T00:00:00'
@@ -430,8 +466,9 @@ record_sets:
       outlying areas with the states (summary level 3) and does not say whether the U.S. total includes
       them. HUD''s state file has all-program rows for the 50 states, D.C., Guam, the Northern Mariana
       Islands, Puerto Rico, the U.S. Virgin Islands and state code XX ("XX Missing"); they add up to this
-      file''s all-program units, households and people. Program rows need not add up: the state rows''
-      units differ from this file''s by up to 2 in some programs.'
+      file''s all-program units, households and people. Program rows need not add up: in some programs
+      the state rows'' units differ from this file''s by up to 2, and their households and people fall
+      short where the state file withholds a cell as suppressed (-4) or non-reporting (-5).'
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -460,6 +497,14 @@ record_sets:
       row: 3
       expected_value: 2
       label: program code
+    - column: E
+      row: 3
+      expected_value: Public Housing
+      label: program label
+    - column: G
+      row: 3
+      expected_value: NA
+      label: sub-program
     - column: BV
       row: 3
       expected_value: '2024-12-31T00:00:00'
@@ -532,8 +577,9 @@ record_sets:
       level 3) and does not say whether the U.S. total includes them. HUD''s state file has all-program
       rows for the 50 states, D.C., Guam, the Northern Mariana Islands, Puerto Rico, the U.S. Virgin Islands
       and state code XX ("XX Missing"); they add up to this file''s all-program units, households and
-      people. Program rows need not add up: the state rows'' units differ from this file''s by up to 2
-      in some programs.'
+      people. Program rows need not add up: in some programs the state rows'' units differ from this file''s
+      by up to 2, and their households and people fall short where the state file withholds a cell as
+      suppressed (-4) or non-reporting (-5).'
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -562,6 +608,14 @@ record_sets:
       row: 3
       expected_value: 2
       label: program code
+    - column: E
+      row: 3
+      expected_value: Public Housing
+      label: program label
+    - column: G
+      row: 3
+      expected_value: NA
+      label: sub-program
     - column: BV
       row: 3
       expected_value: '2024-12-31T00:00:00'
@@ -610,8 +664,9 @@ record_sets:
       states (summary level 3) and does not say whether the U.S. total includes them. HUD''s state file
       has all-program rows for the 50 states, D.C., Guam, the Northern Mariana Islands, Puerto Rico, the
       U.S. Virgin Islands and state code XX ("XX Missing"); they add up to this file''s all-program units,
-      households and people. Program rows need not add up: the state rows'' units differ from this file''s
-      by up to 2 in some programs.'
+      households and people. Program rows need not add up: in some programs the state rows'' units differ
+      from this file''s by up to 2, and their households and people fall short where the state file withholds
+      a cell as suppressed (-4) or non-reporting (-5).'
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -640,6 +695,14 @@ record_sets:
       row: 4
       expected_value: 3
       label: program code
+    - column: E
+      row: 4
+      expected_value: Housing Choice Vouchers
+      label: program label
+    - column: G
+      row: 4
+      expected_value: NA
+      label: sub-program
     - column: BV
       row: 4
       expected_value: '2024-12-31T00:00:00'
@@ -713,8 +776,9 @@ record_sets:
       outlying areas with the states (summary level 3) and does not say whether the U.S. total includes
       them. HUD''s state file has all-program rows for the 50 states, D.C., Guam, the Northern Mariana
       Islands, Puerto Rico, the U.S. Virgin Islands and state code XX ("XX Missing"); they add up to this
-      file''s all-program units, households and people. Program rows need not add up: the state rows''
-      units differ from this file''s by up to 2 in some programs.'
+      file''s all-program units, households and people. Program rows need not add up: in some programs
+      the state rows'' units differ from this file''s by up to 2, and their households and people fall
+      short where the state file withholds a cell as suppressed (-4) or non-reporting (-5).'
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -743,6 +807,14 @@ record_sets:
       row: 4
       expected_value: 3
       label: program code
+    - column: E
+      row: 4
+      expected_value: Housing Choice Vouchers
+      label: program label
+    - column: G
+      row: 4
+      expected_value: NA
+      label: sub-program
     - column: BV
       row: 4
       expected_value: '2024-12-31T00:00:00'
@@ -815,8 +887,9 @@ record_sets:
       level 3) and does not say whether the U.S. total includes them. HUD''s state file has all-program
       rows for the 50 states, D.C., Guam, the Northern Mariana Islands, Puerto Rico, the U.S. Virgin Islands
       and state code XX ("XX Missing"); they add up to this file''s all-program units, households and
-      people. Program rows need not add up: the state rows'' units differ from this file''s by up to 2
-      in some programs.'
+      people. Program rows need not add up: in some programs the state rows'' units differ from this file''s
+      by up to 2, and their households and people fall short where the state file withholds a cell as
+      suppressed (-4) or non-reporting (-5).'
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -845,6 +918,14 @@ record_sets:
       row: 4
       expected_value: 3
       label: program code
+    - column: E
+      row: 4
+      expected_value: Housing Choice Vouchers
+      label: program label
+    - column: G
+      row: 4
+      expected_value: NA
+      label: sub-program
     - column: BV
       row: 4
       expected_value: '2024-12-31T00:00:00'
@@ -893,8 +974,9 @@ record_sets:
       states (summary level 3) and does not say whether the U.S. total includes them. HUD''s state file
       has all-program rows for the 50 states, D.C., Guam, the Northern Mariana Islands, Puerto Rico, the
       U.S. Virgin Islands and state code XX ("XX Missing"); they add up to this file''s all-program units,
-      households and people. Program rows need not add up: the state rows'' units differ from this file''s
-      by up to 2 in some programs.'
+      households and people. Program rows need not add up: in some programs the state rows'' units differ
+      from this file''s by up to 2, and their households and people fall short where the state file withholds
+      a cell as suppressed (-4) or non-reporting (-5).'
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -923,6 +1005,14 @@ record_sets:
       row: 5
       expected_value: 4
       label: program code
+    - column: E
+      row: 5
+      expected_value: Mod Rehab
+      label: program label
+    - column: G
+      row: 5
+      expected_value: NA
+      label: sub-program
     - column: BV
       row: 5
       expected_value: '2024-12-31T00:00:00'
@@ -996,8 +1086,9 @@ record_sets:
       outlying areas with the states (summary level 3) and does not say whether the U.S. total includes
       them. HUD''s state file has all-program rows for the 50 states, D.C., Guam, the Northern Mariana
       Islands, Puerto Rico, the U.S. Virgin Islands and state code XX ("XX Missing"); they add up to this
-      file''s all-program units, households and people. Program rows need not add up: the state rows''
-      units differ from this file''s by up to 2 in some programs.'
+      file''s all-program units, households and people. Program rows need not add up: in some programs
+      the state rows'' units differ from this file''s by up to 2, and their households and people fall
+      short where the state file withholds a cell as suppressed (-4) or non-reporting (-5).'
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -1026,6 +1117,14 @@ record_sets:
       row: 5
       expected_value: 4
       label: program code
+    - column: E
+      row: 5
+      expected_value: Mod Rehab
+      label: program label
+    - column: G
+      row: 5
+      expected_value: NA
+      label: sub-program
     - column: BV
       row: 5
       expected_value: '2024-12-31T00:00:00'
@@ -1098,8 +1197,9 @@ record_sets:
       level 3) and does not say whether the U.S. total includes them. HUD''s state file has all-program
       rows for the 50 states, D.C., Guam, the Northern Mariana Islands, Puerto Rico, the U.S. Virgin Islands
       and state code XX ("XX Missing"); they add up to this file''s all-program units, households and
-      people. Program rows need not add up: the state rows'' units differ from this file''s by up to 2
-      in some programs.'
+      people. Program rows need not add up: in some programs the state rows'' units differ from this file''s
+      by up to 2, and their households and people fall short where the state file withholds a cell as
+      suppressed (-4) or non-reporting (-5).'
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -1128,6 +1228,14 @@ record_sets:
       row: 5
       expected_value: 4
       label: program code
+    - column: E
+      row: 5
+      expected_value: Mod Rehab
+      label: program label
+    - column: G
+      row: 5
+      expected_value: NA
+      label: sub-program
     - column: BV
       row: 5
       expected_value: '2024-12-31T00:00:00'
@@ -1176,8 +1284,9 @@ record_sets:
       states (summary level 3) and does not say whether the U.S. total includes them. HUD''s state file
       has all-program rows for the 50 states, D.C., Guam, the Northern Mariana Islands, Puerto Rico, the
       U.S. Virgin Islands and state code XX ("XX Missing"); they add up to this file''s all-program units,
-      households and people. Program rows need not add up: the state rows'' units differ from this file''s
-      by up to 2 in some programs.'
+      households and people. Program rows need not add up: in some programs the state rows'' units differ
+      from this file''s by up to 2, and their households and people fall short where the state file withholds
+      a cell as suppressed (-4) or non-reporting (-5).'
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -1206,6 +1315,14 @@ record_sets:
       row: 6
       expected_value: 5
       label: program code
+    - column: E
+      row: 6
+      expected_value: Project Based Section 8
+      label: program label
+    - column: G
+      row: 6
+      expected_value: NA
+      label: sub-program
     - column: BV
       row: 6
       expected_value: '2024-12-31T00:00:00'
@@ -1279,8 +1396,9 @@ record_sets:
       outlying areas with the states (summary level 3) and does not say whether the U.S. total includes
       them. HUD''s state file has all-program rows for the 50 states, D.C., Guam, the Northern Mariana
       Islands, Puerto Rico, the U.S. Virgin Islands and state code XX ("XX Missing"); they add up to this
-      file''s all-program units, households and people. Program rows need not add up: the state rows''
-      units differ from this file''s by up to 2 in some programs.'
+      file''s all-program units, households and people. Program rows need not add up: in some programs
+      the state rows'' units differ from this file''s by up to 2, and their households and people fall
+      short where the state file withholds a cell as suppressed (-4) or non-reporting (-5).'
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -1309,6 +1427,14 @@ record_sets:
       row: 6
       expected_value: 5
       label: program code
+    - column: E
+      row: 6
+      expected_value: Project Based Section 8
+      label: program label
+    - column: G
+      row: 6
+      expected_value: NA
+      label: sub-program
     - column: BV
       row: 6
       expected_value: '2024-12-31T00:00:00'
@@ -1381,8 +1507,9 @@ record_sets:
       level 3) and does not say whether the U.S. total includes them. HUD''s state file has all-program
       rows for the 50 states, D.C., Guam, the Northern Mariana Islands, Puerto Rico, the U.S. Virgin Islands
       and state code XX ("XX Missing"); they add up to this file''s all-program units, households and
-      people. Program rows need not add up: the state rows'' units differ from this file''s by up to 2
-      in some programs.'
+      people. Program rows need not add up: in some programs the state rows'' units differ from this file''s
+      by up to 2, and their households and people fall short where the state file withholds a cell as
+      suppressed (-4) or non-reporting (-5).'
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -1411,6 +1538,14 @@ record_sets:
       row: 6
       expected_value: 5
       label: program code
+    - column: E
+      row: 6
+      expected_value: Project Based Section 8
+      label: program label
+    - column: G
+      row: 6
+      expected_value: NA
+      label: sub-program
     - column: BV
       row: 6
       expected_value: '2024-12-31T00:00:00'
@@ -1459,8 +1594,9 @@ record_sets:
       states (summary level 3) and does not say whether the U.S. total includes them. HUD''s state file
       has all-program rows for the 50 states, D.C., Guam, the Northern Mariana Islands, Puerto Rico, the
       U.S. Virgin Islands and state code XX ("XX Missing"); they add up to this file''s all-program units,
-      households and people. Program rows need not add up: the state rows'' units differ from this file''s
-      by up to 2 in some programs.'
+      households and people. Program rows need not add up: in some programs the state rows'' units differ
+      from this file''s by up to 2, and their households and people fall short where the state file withholds
+      a cell as suppressed (-4) or non-reporting (-5).'
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -1489,6 +1625,14 @@ record_sets:
       row: 7
       expected_value: 7
       label: program code
+    - column: E
+      row: 7
+      expected_value: S236/BMIR
+      label: program label
+    - column: G
+      row: 7
+      expected_value: NA
+      label: sub-program
     - column: BV
       row: 7
       expected_value: '2024-12-31T00:00:00'
@@ -1534,8 +1678,9 @@ record_sets:
       outlying areas with the states (summary level 3) and does not say whether the U.S. total includes
       them. HUD''s state file has all-program rows for the 50 states, D.C., Guam, the Northern Mariana
       Islands, Puerto Rico, the U.S. Virgin Islands and state code XX ("XX Missing"); they add up to this
-      file''s all-program units, households and people. Program rows need not add up: the state rows''
-      units differ from this file''s by up to 2 in some programs.'
+      file''s all-program units, households and people. Program rows need not add up: in some programs
+      the state rows'' units differ from this file''s by up to 2, and their households and people fall
+      short where the state file withholds a cell as suppressed (-4) or non-reporting (-5).'
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -1564,6 +1709,14 @@ record_sets:
       row: 7
       expected_value: 7
       label: program code
+    - column: E
+      row: 7
+      expected_value: S236/BMIR
+      label: program label
+    - column: G
+      row: 7
+      expected_value: NA
+      label: sub-program
     - column: BV
       row: 7
       expected_value: '2024-12-31T00:00:00'
@@ -1636,8 +1789,9 @@ record_sets:
       level 3) and does not say whether the U.S. total includes them. HUD''s state file has all-program
       rows for the 50 states, D.C., Guam, the Northern Mariana Islands, Puerto Rico, the U.S. Virgin Islands
       and state code XX ("XX Missing"); they add up to this file''s all-program units, households and
-      people. Program rows need not add up: the state rows'' units differ from this file''s by up to 2
-      in some programs.'
+      people. Program rows need not add up: in some programs the state rows'' units differ from this file''s
+      by up to 2, and their households and people fall short where the state file withholds a cell as
+      suppressed (-4) or non-reporting (-5).'
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -1666,6 +1820,14 @@ record_sets:
       row: 7
       expected_value: 7
       label: program code
+    - column: E
+      row: 7
+      expected_value: S236/BMIR
+      label: program label
+    - column: G
+      row: 7
+      expected_value: NA
+      label: sub-program
     - column: BV
       row: 7
       expected_value: '2024-12-31T00:00:00'
@@ -1714,8 +1876,9 @@ record_sets:
       states (summary level 3) and does not say whether the U.S. total includes them. HUD''s state file
       has all-program rows for the 50 states, D.C., Guam, the Northern Mariana Islands, Puerto Rico, the
       U.S. Virgin Islands and state code XX ("XX Missing"); they add up to this file''s all-program units,
-      households and people. Program rows need not add up: the state rows'' units differ from this file''s
-      by up to 2 in some programs.'
+      households and people. Program rows need not add up: in some programs the state rows'' units differ
+      from this file''s by up to 2, and their households and people fall short where the state file withholds
+      a cell as suppressed (-4) or non-reporting (-5).'
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -1744,6 +1907,14 @@ record_sets:
       row: 8
       expected_value: 8
       label: program code
+    - column: E
+      row: 8
+      expected_value: 202/PRAC
+      label: program label
+    - column: G
+      row: 8
+      expected_value: NA
+      label: sub-program
     - column: BV
       row: 8
       expected_value: '2024-12-31T00:00:00'
@@ -1817,8 +1988,9 @@ record_sets:
       outlying areas with the states (summary level 3) and does not say whether the U.S. total includes
       them. HUD''s state file has all-program rows for the 50 states, D.C., Guam, the Northern Mariana
       Islands, Puerto Rico, the U.S. Virgin Islands and state code XX ("XX Missing"); they add up to this
-      file''s all-program units, households and people. Program rows need not add up: the state rows''
-      units differ from this file''s by up to 2 in some programs.'
+      file''s all-program units, households and people. Program rows need not add up: in some programs
+      the state rows'' units differ from this file''s by up to 2, and their households and people fall
+      short where the state file withholds a cell as suppressed (-4) or non-reporting (-5).'
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -1847,6 +2019,14 @@ record_sets:
       row: 8
       expected_value: 8
       label: program code
+    - column: E
+      row: 8
+      expected_value: 202/PRAC
+      label: program label
+    - column: G
+      row: 8
+      expected_value: NA
+      label: sub-program
     - column: BV
       row: 8
       expected_value: '2024-12-31T00:00:00'
@@ -1919,8 +2099,9 @@ record_sets:
       level 3) and does not say whether the U.S. total includes them. HUD''s state file has all-program
       rows for the 50 states, D.C., Guam, the Northern Mariana Islands, Puerto Rico, the U.S. Virgin Islands
       and state code XX ("XX Missing"); they add up to this file''s all-program units, households and
-      people. Program rows need not add up: the state rows'' units differ from this file''s by up to 2
-      in some programs.'
+      people. Program rows need not add up: in some programs the state rows'' units differ from this file''s
+      by up to 2, and their households and people fall short where the state file withholds a cell as
+      suppressed (-4) or non-reporting (-5).'
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -1949,6 +2130,14 @@ record_sets:
       row: 8
       expected_value: 8
       label: program code
+    - column: E
+      row: 8
+      expected_value: 202/PRAC
+      label: program label
+    - column: G
+      row: 8
+      expected_value: NA
+      label: sub-program
     - column: BV
       row: 8
       expected_value: '2024-12-31T00:00:00'
@@ -1997,8 +2186,9 @@ record_sets:
       states (summary level 3) and does not say whether the U.S. total includes them. HUD''s state file
       has all-program rows for the 50 states, D.C., Guam, the Northern Mariana Islands, Puerto Rico, the
       U.S. Virgin Islands and state code XX ("XX Missing"); they add up to this file''s all-program units,
-      households and people. Program rows need not add up: the state rows'' units differ from this file''s
-      by up to 2 in some programs.'
+      households and people. Program rows need not add up: in some programs the state rows'' units differ
+      from this file''s by up to 2, and their households and people fall short where the state file withholds
+      a cell as suppressed (-4) or non-reporting (-5).'
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -2027,6 +2217,14 @@ record_sets:
       row: 9
       expected_value: 9
       label: program code
+    - column: E
+      row: 9
+      expected_value: 811/PRAC
+      label: program label
+    - column: G
+      row: 9
+      expected_value: NA
+      label: sub-program
     - column: BV
       row: 9
       expected_value: '2024-12-31T00:00:00'
@@ -2100,8 +2298,9 @@ record_sets:
       outlying areas with the states (summary level 3) and does not say whether the U.S. total includes
       them. HUD''s state file has all-program rows for the 50 states, D.C., Guam, the Northern Mariana
       Islands, Puerto Rico, the U.S. Virgin Islands and state code XX ("XX Missing"); they add up to this
-      file''s all-program units, households and people. Program rows need not add up: the state rows''
-      units differ from this file''s by up to 2 in some programs.'
+      file''s all-program units, households and people. Program rows need not add up: in some programs
+      the state rows'' units differ from this file''s by up to 2, and their households and people fall
+      short where the state file withholds a cell as suppressed (-4) or non-reporting (-5).'
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -2130,6 +2329,14 @@ record_sets:
       row: 9
       expected_value: 9
       label: program code
+    - column: E
+      row: 9
+      expected_value: 811/PRAC
+      label: program label
+    - column: G
+      row: 9
+      expected_value: NA
+      label: sub-program
     - column: BV
       row: 9
       expected_value: '2024-12-31T00:00:00'
@@ -2202,8 +2409,9 @@ record_sets:
       level 3) and does not say whether the U.S. total includes them. HUD''s state file has all-program
       rows for the 50 states, D.C., Guam, the Northern Mariana Islands, Puerto Rico, the U.S. Virgin Islands
       and state code XX ("XX Missing"); they add up to this file''s all-program units, households and
-      people. Program rows need not add up: the state rows'' units differ from this file''s by up to 2
-      in some programs.'
+      people. Program rows need not add up: in some programs the state rows'' units differ from this file''s
+      by up to 2, and their households and people fall short where the state file withholds a cell as
+      suppressed (-4) or non-reporting (-5).'
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -2232,6 +2440,14 @@ record_sets:
       row: 9
       expected_value: 9
       label: program code
+    - column: E
+      row: 9
+      expected_value: 811/PRAC
+      label: program label
+    - column: G
+      row: 9
+      expected_value: NA
+      label: sub-program
     - column: BV
       row: 9
       expected_value: '2024-12-31T00:00:00'

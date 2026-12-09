@@ -336,6 +336,27 @@ def test_generator_names_a_program_the_2024_file_should_not_hold(tmp_path):
         build_hud_picture_subsidized_households_package(tmp_path)
 
 
+@pytest.mark.parametrize(
+    ("value_id", "variable", "value", "message"),
+    [
+        ("all_hud_programs", "program", True, "Unexpected Picture program code True"),
+        ("all_hud_programs", "sumlevel", True, "not summary level 1"),
+        (
+            "project_based_section_8",
+            "sub_program",
+            "LMSA",
+            "gives sub-program 'LMSA', not a whole program",
+        ),
+    ],
+)
+def test_generator_rejects_a_boolean_code_or_a_sub_program_row(
+    tmp_path, value_id, variable, value, message
+):
+    _set_cell(_copy_resources(tmp_path), value_id, variable, value)
+    with pytest.raises(ValueError, match=message):
+        build_hud_picture_subsidized_households_package(tmp_path)
+
+
 def test_generator_rejects_a_repeated_column_heading(tmp_path):
     path = _copy_resources(tmp_path)
     workbook = openpyxl.load_workbook(path)
@@ -378,7 +399,14 @@ def test_selectors_guard_each_row_label_level_program_date_and_variable_name():
     columns = header_columns()
     expected = {f"{columns[variable]}1" for variable, _, _ in MEASURES.values()}
     for row in workbook_rows().values():
-        for variable in ("gsl", "sumlevel", "program", "program_label", "Quarter"):
+        for variable in (
+            "gsl",
+            "sumlevel",
+            "program",
+            "program_label",
+            "sub_program",
+            "Quarter",
+        ):
             expected.add(f"{columns[variable]}{row['row']}")
     assert _guarded_addresses() == sorted(expected)
 
