@@ -239,6 +239,25 @@ def test_all_program_rows_add_up_to_hud_us_file():
         assert total == us_rows()["all_hud_programs"][variable], measure_id
 
 
+def test_program_rows_need_not_add_up_to_hud_us_file():
+    """The notes say program rows' units differ from the U.S. file by up to 2."""
+    facts = _facts()
+    gaps = {}
+    for program, us_row in us_rows().items():
+        if program == "all_hud_programs":
+            continue
+        states = sum(
+            fact.value
+            for (_, fact_program, measure_id), fact in facts.items()
+            if fact_program == program and measure_id == "subsidized_units_available"
+        )
+        gaps[program] = states - us_row["total_units"]
+    assert any(gaps.values())
+    assert max(abs(gap) for gap in gaps.values()) == 2
+    for fact in package_build()[2]:
+        assert "program rows need not" in fact.period_coverage.notes
+
+
 def test_facts_carry_december_2024_and_the_program_constraint():
     for (code, program, measure_id), fact in _facts().items():
         assert fact.period.type == "month"

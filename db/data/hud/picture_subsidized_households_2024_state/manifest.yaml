@@ -9,11 +9,13 @@ vintage: 2024, based on 2020 Census geographies
 notes: 'HUD''s Picture of Subsidized Households for 2024, state summary level, unchanged:
   the "State" file of the "2024 - Based on Census 2020 geographies" release on the
   HUD User page. The workbook''s one sheet, "State_Extract31DEC2024", has a header
-  row of variable names and one row per program at summary level 3 for each of the
+  row of variable names and, at summary level 3, rows for the programs each of the
   50 states, DC, Guam, the Northern Mariana Islands, Puerto Rico, the U.S. Virgin
-  Islands and state code XX, "XX Missing", which the data dictionary does not define. Its Quarter
-  column holds 2024-12-31. The variables and missing-value codes are those of the
-  2024 data dictionary stored with the U.S. package (hud-picture-subsidized-households-2024-us).
+  Islands and state code XX ("XX Missing", which the data dictionary does not define)
+  has. Its Quarter
+  column holds 2024-12-31. The variables the package reads and the missing-value codes
+  are defined in the 2024 data dictionary stored with the U.S. package
+  (hud-picture-subsidized-households-2024-us).
   Fetched on 2026-12-09 with a plain HTTPS GET from www.huduser.gov.'
 files:
   2024:

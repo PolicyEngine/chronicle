@@ -43,8 +43,9 @@ record_sets:
       vouchers and Moderate Rehabilitation. The dictionary groups D.C. and the outlying areas with the
       states (summary level 3) and does not say whether the U.S. total includes them. HUD''s state file
       has all-program rows for the 50 states, D.C., Guam, the Northern Mariana Islands, Puerto Rico, the
-      U.S. Virgin Islands and state code XX ("XX Missing"); they add up to this file''s units, households
-      and people.'
+      U.S. Virgin Islands and state code XX ("XX Missing"); they add up to this file''s all-program units,
+      households and people. Program rows need not add up: the state rows'' units differ from this file''s
+      by up to 2 in some programs.'
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -140,13 +141,14 @@ record_sets:
     end_date: '2024-12-31'
     basis: calendar
     source_period_label: 'Picture of Subsidized Households: 2024 (extract of 31 December 2024)'
-    notes: Households reported as of December 2024 on forms HUD-50058 and HUD-50059 with effective dates
-      spanning the prior 18 months. The rent contribution is the household's gross payment toward rent
-      and utilities; HUD's average excludes zero and missing values. The dictionary groups D.C. and the
+    notes: 'Households reported as of December 2024 on forms HUD-50058 and HUD-50059 with effective dates
+      spanning the prior 18 months. The rent contribution is the household''s gross payment toward rent
+      and utilities; HUD''s average excludes zero and missing values. The dictionary groups D.C. and the
       outlying areas with the states (summary level 3) and does not say whether the U.S. total includes
-      them. HUD's state file has all-program rows for the 50 states, D.C., Guam, the Northern Mariana
+      them. HUD''s state file has all-program rows for the 50 states, D.C., Guam, the Northern Mariana
       Islands, Puerto Rico, the U.S. Virgin Islands and state code XX ("XX Missing"); they add up to this
-      file's units, households and people.
+      file''s all-program units, households and people. Program rows need not add up: the state rows''
+      units differ from this file''s by up to 2 in some programs.'
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -242,11 +244,13 @@ record_sets:
     end_date: '2024-12-31'
     basis: calendar
     source_period_label: 'Picture of Subsidized Households: 2024 (extract of 31 December 2024)'
-    notes: People in the households reported as of December 2024, whose forms have effective dates spanning
+    notes: 'People in the households reported as of December 2024, whose forms have effective dates spanning
       the prior 18 months. The dictionary groups D.C. and the outlying areas with the states (summary
-      level 3) and does not say whether the U.S. total includes them. HUD's state file has all-program
+      level 3) and does not say whether the U.S. total includes them. HUD''s state file has all-program
       rows for the 50 states, D.C., Guam, the Northern Mariana Islands, Puerto Rico, the U.S. Virgin Islands
-      and state code XX ("XX Missing"); they add up to this file's units, households and people.
+      and state code XX ("XX Missing"); they add up to this file''s all-program units, households and
+      people. Program rows need not add up: the state rows'' units differ from this file''s by up to 2
+      in some programs.'
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -322,8 +326,9 @@ record_sets:
       vouchers and Moderate Rehabilitation. The dictionary groups D.C. and the outlying areas with the
       states (summary level 3) and does not say whether the U.S. total includes them. HUD''s state file
       has all-program rows for the 50 states, D.C., Guam, the Northern Mariana Islands, Puerto Rico, the
-      U.S. Virgin Islands and state code XX ("XX Missing"); they add up to this file''s units, households
-      and people.'
+      U.S. Virgin Islands and state code XX ("XX Missing"); they add up to this file''s all-program units,
+      households and people. Program rows need not add up: the state rows'' units differ from this file''s
+      by up to 2 in some programs.'
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -419,13 +424,14 @@ record_sets:
     end_date: '2024-12-31'
     basis: calendar
     source_period_label: 'Picture of Subsidized Households: 2024 (extract of 31 December 2024)'
-    notes: Households reported as of December 2024 on forms HUD-50058 and HUD-50059 with effective dates
-      spanning the prior 18 months. The rent contribution is the household's gross payment toward rent
-      and utilities; HUD's average excludes zero and missing values. The dictionary groups D.C. and the
+    notes: 'Households reported as of December 2024 on forms HUD-50058 and HUD-50059 with effective dates
+      spanning the prior 18 months. The rent contribution is the household''s gross payment toward rent
+      and utilities; HUD''s average excludes zero and missing values. The dictionary groups D.C. and the
       outlying areas with the states (summary level 3) and does not say whether the U.S. total includes
-      them. HUD's state file has all-program rows for the 50 states, D.C., Guam, the Northern Mariana
+      them. HUD''s state file has all-program rows for the 50 states, D.C., Guam, the Northern Mariana
       Islands, Puerto Rico, the U.S. Virgin Islands and state code XX ("XX Missing"); they add up to this
-      file's units, households and people.
+      file''s all-program units, households and people. Program rows need not add up: the state rows''
+      units differ from this file''s by up to 2 in some programs.'
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -521,11 +527,13 @@ record_sets:
     end_date: '2024-12-31'
     basis: calendar
     source_period_label: 'Picture of Subsidized Households: 2024 (extract of 31 December 2024)'
-    notes: People in the households reported as of December 2024, whose forms have effective dates spanning
+    notes: 'People in the households reported as of December 2024, whose forms have effective dates spanning
       the prior 18 months. The dictionary groups D.C. and the outlying areas with the states (summary
-      level 3) and does not say whether the U.S. total includes them. HUD's state file has all-program
+      level 3) and does not say whether the U.S. total includes them. HUD''s state file has all-program
       rows for the 50 states, D.C., Guam, the Northern Mariana Islands, Puerto Rico, the U.S. Virgin Islands
-      and state code XX ("XX Missing"); they add up to this file's units, households and people.
+      and state code XX ("XX Missing"); they add up to this file''s all-program units, households and
+      people. Program rows need not add up: the state rows'' units differ from this file''s by up to 2
+      in some programs.'
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -601,8 +609,9 @@ record_sets:
       vouchers and Moderate Rehabilitation. The dictionary groups D.C. and the outlying areas with the
       states (summary level 3) and does not say whether the U.S. total includes them. HUD''s state file
       has all-program rows for the 50 states, D.C., Guam, the Northern Mariana Islands, Puerto Rico, the
-      U.S. Virgin Islands and state code XX ("XX Missing"); they add up to this file''s units, households
-      and people.'
+      U.S. Virgin Islands and state code XX ("XX Missing"); they add up to this file''s all-program units,
+      households and people. Program rows need not add up: the state rows'' units differ from this file''s
+      by up to 2 in some programs.'
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -698,13 +707,14 @@ record_sets:
     end_date: '2024-12-31'
     basis: calendar
     source_period_label: 'Picture of Subsidized Households: 2024 (extract of 31 December 2024)'
-    notes: Households reported as of December 2024 on forms HUD-50058 and HUD-50059 with effective dates
-      spanning the prior 18 months. The rent contribution is the household's gross payment toward rent
-      and utilities; HUD's average excludes zero and missing values. The dictionary groups D.C. and the
+    notes: 'Households reported as of December 2024 on forms HUD-50058 and HUD-50059 with effective dates
+      spanning the prior 18 months. The rent contribution is the household''s gross payment toward rent
+      and utilities; HUD''s average excludes zero and missing values. The dictionary groups D.C. and the
       outlying areas with the states (summary level 3) and does not say whether the U.S. total includes
-      them. HUD's state file has all-program rows for the 50 states, D.C., Guam, the Northern Mariana
+      them. HUD''s state file has all-program rows for the 50 states, D.C., Guam, the Northern Mariana
       Islands, Puerto Rico, the U.S. Virgin Islands and state code XX ("XX Missing"); they add up to this
-      file's units, households and people.
+      file''s all-program units, households and people. Program rows need not add up: the state rows''
+      units differ from this file''s by up to 2 in some programs.'
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -800,11 +810,13 @@ record_sets:
     end_date: '2024-12-31'
     basis: calendar
     source_period_label: 'Picture of Subsidized Households: 2024 (extract of 31 December 2024)'
-    notes: People in the households reported as of December 2024, whose forms have effective dates spanning
+    notes: 'People in the households reported as of December 2024, whose forms have effective dates spanning
       the prior 18 months. The dictionary groups D.C. and the outlying areas with the states (summary
-      level 3) and does not say whether the U.S. total includes them. HUD's state file has all-program
+      level 3) and does not say whether the U.S. total includes them. HUD''s state file has all-program
       rows for the 50 states, D.C., Guam, the Northern Mariana Islands, Puerto Rico, the U.S. Virgin Islands
-      and state code XX ("XX Missing"); they add up to this file's units, households and people.
+      and state code XX ("XX Missing"); they add up to this file''s all-program units, households and
+      people. Program rows need not add up: the state rows'' units differ from this file''s by up to 2
+      in some programs.'
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -880,8 +892,9 @@ record_sets:
       vouchers and Moderate Rehabilitation. The dictionary groups D.C. and the outlying areas with the
       states (summary level 3) and does not say whether the U.S. total includes them. HUD''s state file
       has all-program rows for the 50 states, D.C., Guam, the Northern Mariana Islands, Puerto Rico, the
-      U.S. Virgin Islands and state code XX ("XX Missing"); they add up to this file''s units, households
-      and people.'
+      U.S. Virgin Islands and state code XX ("XX Missing"); they add up to this file''s all-program units,
+      households and people. Program rows need not add up: the state rows'' units differ from this file''s
+      by up to 2 in some programs.'
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -977,13 +990,14 @@ record_sets:
     end_date: '2024-12-31'
     basis: calendar
     source_period_label: 'Picture of Subsidized Households: 2024 (extract of 31 December 2024)'
-    notes: Households reported as of December 2024 on forms HUD-50058 and HUD-50059 with effective dates
-      spanning the prior 18 months. The rent contribution is the household's gross payment toward rent
-      and utilities; HUD's average excludes zero and missing values. The dictionary groups D.C. and the
+    notes: 'Households reported as of December 2024 on forms HUD-50058 and HUD-50059 with effective dates
+      spanning the prior 18 months. The rent contribution is the household''s gross payment toward rent
+      and utilities; HUD''s average excludes zero and missing values. The dictionary groups D.C. and the
       outlying areas with the states (summary level 3) and does not say whether the U.S. total includes
-      them. HUD's state file has all-program rows for the 50 states, D.C., Guam, the Northern Mariana
+      them. HUD''s state file has all-program rows for the 50 states, D.C., Guam, the Northern Mariana
       Islands, Puerto Rico, the U.S. Virgin Islands and state code XX ("XX Missing"); they add up to this
-      file's units, households and people.
+      file''s all-program units, households and people. Program rows need not add up: the state rows''
+      units differ from this file''s by up to 2 in some programs.'
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -1079,11 +1093,13 @@ record_sets:
     end_date: '2024-12-31'
     basis: calendar
     source_period_label: 'Picture of Subsidized Households: 2024 (extract of 31 December 2024)'
-    notes: People in the households reported as of December 2024, whose forms have effective dates spanning
+    notes: 'People in the households reported as of December 2024, whose forms have effective dates spanning
       the prior 18 months. The dictionary groups D.C. and the outlying areas with the states (summary
-      level 3) and does not say whether the U.S. total includes them. HUD's state file has all-program
+      level 3) and does not say whether the U.S. total includes them. HUD''s state file has all-program
       rows for the 50 states, D.C., Guam, the Northern Mariana Islands, Puerto Rico, the U.S. Virgin Islands
-      and state code XX ("XX Missing"); they add up to this file's units, households and people.
+      and state code XX ("XX Missing"); they add up to this file''s all-program units, households and
+      people. Program rows need not add up: the state rows'' units differ from this file''s by up to 2
+      in some programs.'
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -1159,8 +1175,9 @@ record_sets:
       vouchers and Moderate Rehabilitation. The dictionary groups D.C. and the outlying areas with the
       states (summary level 3) and does not say whether the U.S. total includes them. HUD''s state file
       has all-program rows for the 50 states, D.C., Guam, the Northern Mariana Islands, Puerto Rico, the
-      U.S. Virgin Islands and state code XX ("XX Missing"); they add up to this file''s units, households
-      and people.'
+      U.S. Virgin Islands and state code XX ("XX Missing"); they add up to this file''s all-program units,
+      households and people. Program rows need not add up: the state rows'' units differ from this file''s
+      by up to 2 in some programs.'
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -1256,13 +1273,14 @@ record_sets:
     end_date: '2024-12-31'
     basis: calendar
     source_period_label: 'Picture of Subsidized Households: 2024 (extract of 31 December 2024)'
-    notes: Households reported as of December 2024 on forms HUD-50058 and HUD-50059 with effective dates
-      spanning the prior 18 months. The rent contribution is the household's gross payment toward rent
-      and utilities; HUD's average excludes zero and missing values. The dictionary groups D.C. and the
+    notes: 'Households reported as of December 2024 on forms HUD-50058 and HUD-50059 with effective dates
+      spanning the prior 18 months. The rent contribution is the household''s gross payment toward rent
+      and utilities; HUD''s average excludes zero and missing values. The dictionary groups D.C. and the
       outlying areas with the states (summary level 3) and does not say whether the U.S. total includes
-      them. HUD's state file has all-program rows for the 50 states, D.C., Guam, the Northern Mariana
+      them. HUD''s state file has all-program rows for the 50 states, D.C., Guam, the Northern Mariana
       Islands, Puerto Rico, the U.S. Virgin Islands and state code XX ("XX Missing"); they add up to this
-      file's units, households and people.
+      file''s all-program units, households and people. Program rows need not add up: the state rows''
+      units differ from this file''s by up to 2 in some programs.'
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -1358,11 +1376,13 @@ record_sets:
     end_date: '2024-12-31'
     basis: calendar
     source_period_label: 'Picture of Subsidized Households: 2024 (extract of 31 December 2024)'
-    notes: People in the households reported as of December 2024, whose forms have effective dates spanning
+    notes: 'People in the households reported as of December 2024, whose forms have effective dates spanning
       the prior 18 months. The dictionary groups D.C. and the outlying areas with the states (summary
-      level 3) and does not say whether the U.S. total includes them. HUD's state file has all-program
+      level 3) and does not say whether the U.S. total includes them. HUD''s state file has all-program
       rows for the 50 states, D.C., Guam, the Northern Mariana Islands, Puerto Rico, the U.S. Virgin Islands
-      and state code XX ("XX Missing"); they add up to this file's units, households and people.
+      and state code XX ("XX Missing"); they add up to this file''s all-program units, households and
+      people. Program rows need not add up: the state rows'' units differ from this file''s by up to 2
+      in some programs.'
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -1438,8 +1458,9 @@ record_sets:
       vouchers and Moderate Rehabilitation. The dictionary groups D.C. and the outlying areas with the
       states (summary level 3) and does not say whether the U.S. total includes them. HUD''s state file
       has all-program rows for the 50 states, D.C., Guam, the Northern Mariana Islands, Puerto Rico, the
-      U.S. Virgin Islands and state code XX ("XX Missing"); they add up to this file''s units, households
-      and people.'
+      U.S. Virgin Islands and state code XX ("XX Missing"); they add up to this file''s all-program units,
+      households and people. Program rows need not add up: the state rows'' units differ from this file''s
+      by up to 2 in some programs.'
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -1507,13 +1528,14 @@ record_sets:
     end_date: '2024-12-31'
     basis: calendar
     source_period_label: 'Picture of Subsidized Households: 2024 (extract of 31 December 2024)'
-    notes: Households reported as of December 2024 on forms HUD-50058 and HUD-50059 with effective dates
-      spanning the prior 18 months. The rent contribution is the household's gross payment toward rent
-      and utilities; HUD's average excludes zero and missing values. The dictionary groups D.C. and the
+    notes: 'Households reported as of December 2024 on forms HUD-50058 and HUD-50059 with effective dates
+      spanning the prior 18 months. The rent contribution is the household''s gross payment toward rent
+      and utilities; HUD''s average excludes zero and missing values. The dictionary groups D.C. and the
       outlying areas with the states (summary level 3) and does not say whether the U.S. total includes
-      them. HUD's state file has all-program rows for the 50 states, D.C., Guam, the Northern Mariana
+      them. HUD''s state file has all-program rows for the 50 states, D.C., Guam, the Northern Mariana
       Islands, Puerto Rico, the U.S. Virgin Islands and state code XX ("XX Missing"); they add up to this
-      file's units, households and people.
+      file''s all-program units, households and people. Program rows need not add up: the state rows''
+      units differ from this file''s by up to 2 in some programs.'
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -1609,11 +1631,13 @@ record_sets:
     end_date: '2024-12-31'
     basis: calendar
     source_period_label: 'Picture of Subsidized Households: 2024 (extract of 31 December 2024)'
-    notes: People in the households reported as of December 2024, whose forms have effective dates spanning
+    notes: 'People in the households reported as of December 2024, whose forms have effective dates spanning
       the prior 18 months. The dictionary groups D.C. and the outlying areas with the states (summary
-      level 3) and does not say whether the U.S. total includes them. HUD's state file has all-program
+      level 3) and does not say whether the U.S. total includes them. HUD''s state file has all-program
       rows for the 50 states, D.C., Guam, the Northern Mariana Islands, Puerto Rico, the U.S. Virgin Islands
-      and state code XX ("XX Missing"); they add up to this file's units, households and people.
+      and state code XX ("XX Missing"); they add up to this file''s all-program units, households and
+      people. Program rows need not add up: the state rows'' units differ from this file''s by up to 2
+      in some programs.'
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -1689,8 +1713,9 @@ record_sets:
       vouchers and Moderate Rehabilitation. The dictionary groups D.C. and the outlying areas with the
       states (summary level 3) and does not say whether the U.S. total includes them. HUD''s state file
       has all-program rows for the 50 states, D.C., Guam, the Northern Mariana Islands, Puerto Rico, the
-      U.S. Virgin Islands and state code XX ("XX Missing"); they add up to this file''s units, households
-      and people.'
+      U.S. Virgin Islands and state code XX ("XX Missing"); they add up to this file''s all-program units,
+      households and people. Program rows need not add up: the state rows'' units differ from this file''s
+      by up to 2 in some programs.'
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -1786,13 +1811,14 @@ record_sets:
     end_date: '2024-12-31'
     basis: calendar
     source_period_label: 'Picture of Subsidized Households: 2024 (extract of 31 December 2024)'
-    notes: Households reported as of December 2024 on forms HUD-50058 and HUD-50059 with effective dates
-      spanning the prior 18 months. The rent contribution is the household's gross payment toward rent
-      and utilities; HUD's average excludes zero and missing values. The dictionary groups D.C. and the
+    notes: 'Households reported as of December 2024 on forms HUD-50058 and HUD-50059 with effective dates
+      spanning the prior 18 months. The rent contribution is the household''s gross payment toward rent
+      and utilities; HUD''s average excludes zero and missing values. The dictionary groups D.C. and the
       outlying areas with the states (summary level 3) and does not say whether the U.S. total includes
-      them. HUD's state file has all-program rows for the 50 states, D.C., Guam, the Northern Mariana
+      them. HUD''s state file has all-program rows for the 50 states, D.C., Guam, the Northern Mariana
       Islands, Puerto Rico, the U.S. Virgin Islands and state code XX ("XX Missing"); they add up to this
-      file's units, households and people.
+      file''s all-program units, households and people. Program rows need not add up: the state rows''
+      units differ from this file''s by up to 2 in some programs.'
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -1888,11 +1914,13 @@ record_sets:
     end_date: '2024-12-31'
     basis: calendar
     source_period_label: 'Picture of Subsidized Households: 2024 (extract of 31 December 2024)'
-    notes: People in the households reported as of December 2024, whose forms have effective dates spanning
+    notes: 'People in the households reported as of December 2024, whose forms have effective dates spanning
       the prior 18 months. The dictionary groups D.C. and the outlying areas with the states (summary
-      level 3) and does not say whether the U.S. total includes them. HUD's state file has all-program
+      level 3) and does not say whether the U.S. total includes them. HUD''s state file has all-program
       rows for the 50 states, D.C., Guam, the Northern Mariana Islands, Puerto Rico, the U.S. Virgin Islands
-      and state code XX ("XX Missing"); they add up to this file's units, households and people.
+      and state code XX ("XX Missing"); they add up to this file''s all-program units, households and
+      people. Program rows need not add up: the state rows'' units differ from this file''s by up to 2
+      in some programs.'
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -1968,8 +1996,9 @@ record_sets:
       vouchers and Moderate Rehabilitation. The dictionary groups D.C. and the outlying areas with the
       states (summary level 3) and does not say whether the U.S. total includes them. HUD''s state file
       has all-program rows for the 50 states, D.C., Guam, the Northern Mariana Islands, Puerto Rico, the
-      U.S. Virgin Islands and state code XX ("XX Missing"); they add up to this file''s units, households
-      and people.'
+      U.S. Virgin Islands and state code XX ("XX Missing"); they add up to this file''s all-program units,
+      households and people. Program rows need not add up: the state rows'' units differ from this file''s
+      by up to 2 in some programs.'
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -2065,13 +2094,14 @@ record_sets:
     end_date: '2024-12-31'
     basis: calendar
     source_period_label: 'Picture of Subsidized Households: 2024 (extract of 31 December 2024)'
-    notes: Households reported as of December 2024 on forms HUD-50058 and HUD-50059 with effective dates
-      spanning the prior 18 months. The rent contribution is the household's gross payment toward rent
-      and utilities; HUD's average excludes zero and missing values. The dictionary groups D.C. and the
+    notes: 'Households reported as of December 2024 on forms HUD-50058 and HUD-50059 with effective dates
+      spanning the prior 18 months. The rent contribution is the household''s gross payment toward rent
+      and utilities; HUD''s average excludes zero and missing values. The dictionary groups D.C. and the
       outlying areas with the states (summary level 3) and does not say whether the U.S. total includes
-      them. HUD's state file has all-program rows for the 50 states, D.C., Guam, the Northern Mariana
+      them. HUD''s state file has all-program rows for the 50 states, D.C., Guam, the Northern Mariana
       Islands, Puerto Rico, the U.S. Virgin Islands and state code XX ("XX Missing"); they add up to this
-      file's units, households and people.
+      file''s all-program units, households and people. Program rows need not add up: the state rows''
+      units differ from this file''s by up to 2 in some programs.'
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -2167,11 +2197,13 @@ record_sets:
     end_date: '2024-12-31'
     basis: calendar
     source_period_label: 'Picture of Subsidized Households: 2024 (extract of 31 December 2024)'
-    notes: People in the households reported as of December 2024, whose forms have effective dates spanning
+    notes: 'People in the households reported as of December 2024, whose forms have effective dates spanning
       the prior 18 months. The dictionary groups D.C. and the outlying areas with the states (summary
-      level 3) and does not say whether the U.S. total includes them. HUD's state file has all-program
+      level 3) and does not say whether the U.S. total includes them. HUD''s state file has all-program
       rows for the 50 states, D.C., Guam, the Northern Mariana Islands, Puerto Rico, the U.S. Virgin Islands
-      and state code XX ("XX Missing"); they add up to this file's units, households and people.
+      and state code XX ("XX Missing"); they add up to this file''s all-program units, households and
+      people. Program rows need not add up: the state rows'' units differ from this file''s by up to 2
+      in some programs.'
   geography_id: 0100000US
   geography_level: country
   geography_name: United States

@@ -1107,15 +1107,17 @@ HUD_US_SCOPE_NOTE = (
     "(summary level 3) and does not say whether the U.S. total includes them. "
     "HUD's state file has all-program rows for the 50 states, D.C., Guam, the "
     "Northern Mariana Islands, Puerto Rico, the U.S. Virgin Islands and state "
-    'code XX ("XX Missing"); they add up to this file\'s units, households and '
-    "people."
+    'code XX ("XX Missing"); they add up to this file\'s all-program units, '
+    "households and people. Program rows need not add up: the state rows' "
+    "units differ from this file's by up to 2 in some programs."
 )
 HUD_STATE_SCOPE_NOTE = (
-    "HUD's state file has a row per program for the 50 states, D.C., Guam, the "
-    "Northern Mariana Islands, Puerto Rico and the U.S. Virgin Islands, and for "
-    'state code XX, which HUD names "XX Missing" and its data dictionary does '
-    "not define; XX sits at a statistical scope. Their all-program rows add up "
-    "to the U.S. file's units, households and people."
+    "HUD's state file has rows for the programs each of the 50 states, D.C., "
+    "Guam, the Northern Mariana Islands, Puerto Rico and the U.S. Virgin Islands "
+    'has, and for state code XX, which HUD names "XX Missing" and its data '
+    "dictionary does not define; XX sits at a statistical scope. Their "
+    "all-program rows add up to the U.S. file's all-program units, households "
+    "and people; program rows need not."
 )
 
 HUD_PSH_STATE_PACKAGE_ID = "hud-picture-subsidized-households-2024-state"
@@ -1579,9 +1581,9 @@ def build_hud_picture_subsidized_households_state_package(
         "schema_version": schema_id("source_package"),
         "package_id": HUD_PSH_STATE_PACKAGE_ID,
         "label": (
-            "HUD Picture of Subsidized Households 2024, states and outlying areas "
-            "by program: units, occupancy, households, people and average "
-            "spending, rent and income"
+            "HUD Picture of Subsidized Households 2024, states, outlying areas "
+            "and HUD's XX rows by program: units, occupancy, households, people "
+            "and average spending, rent and income"
         ),
         "fixture": False,
         "generated_by": GENERATED_BY,
