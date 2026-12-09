@@ -13579,6 +13579,32 @@
       "section_236_bmir": "S236/BMIR",
       "section_811_prac": "811/PRAC"
     },
+    "us_poverty_thresholds.family_size": {
+      "eight_people": "Eight people",
+      "five_people": "Five people",
+      "four_people": "Four people",
+      "nine_people_or_more": "Nine people or more",
+      "one_person": "One person (unrelated individual)",
+      "seven_people": "Seven people",
+      "six_people": "Six people",
+      "three_people": "Three people",
+      "two_people": "Two people"
+    },
+    "us_poverty_thresholds.householder_age": {
+      "65_and_over": "65 years and over",
+      "under_65": "Under 65 years"
+    },
+    "us_poverty_thresholds.related_children_under_18": {
+      "eight_or_more": "Eight or more",
+      "five": "Five",
+      "four": "Four",
+      "none": "None",
+      "one": "One",
+      "seven": "Seven",
+      "six": "Six",
+      "three": "Three",
+      "two": "Two"
+    },
     "usda_fns.national_scope": {
       "united_states": "United States"
     },

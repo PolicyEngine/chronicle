@@ -24,6 +24,7 @@ from openpyxl import load_workbook
 import yaml
 
 from chronicle.epoch import schema_id
+from chronicle.sources import census_poverty_threshold_packages
 from chronicle.sources.cells import decode_delimited_text
 from chronicle.sources.census_sehsd_hipm_packages import (
     HIPM_PACKAGE_PATHS,
@@ -618,6 +619,16 @@ PACKAGE_BUILDERS: dict[str, tuple[Path, Callable[[Path], dict[str, Any]]]] = {
         partial(build_irs_soi_county_package, year=2023),
     ),
     PEP_PACKAGE_ID: (PEP_PACKAGE_PATH, build_census_pep_county_package),
+    **{
+        f"{census_poverty_threshold_packages.PACKAGE_PREFIX}-{year}": (
+            Path(f"packages/census/poverty_thresholds_{year}/source_package.yaml"),
+            partial(
+                census_poverty_threshold_packages.build_census_poverty_thresholds_package,
+                year=year,
+            ),
+        )
+        for year in census_poverty_threshold_packages.YEARS
+    },
     SNAP_PACKAGE_ID: (SNAP_PACKAGE_PATH, build_usda_snap_monthly_package),
     WIC_PACKAGE_ID: (WIC_PACKAGE_PATH, build_usda_fns_wic_package),
     SCHOOL_FOOD_PACKAGE_ID: (
