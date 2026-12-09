@@ -13,8 +13,8 @@ notes: 'HUD''s Picture of Subsidized Households for 2024, state summary level, u
   50 states, DC, Guam, the Northern Mariana Islands, Puerto Rico, the U.S. Virgin
   Islands and state code XX ("XX Missing", which the data dictionary does not define)
   has. Its Quarter
-  column holds 2024-12-31. The variables the package reads and the missing-value codes
-  are defined in the 2024 data dictionary stored with the U.S. package
+  column holds 2024-12-31. The measure variables and the missing-value codes are
+  defined in the 2024 data dictionary stored with the U.S. package
   (hud-picture-subsidized-households-2024-us).
   Fetched on 2026-12-09 with a plain HTTPS GET from www.huduser.gov.'
 files:
