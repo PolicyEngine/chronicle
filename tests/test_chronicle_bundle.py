@@ -670,13 +670,13 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         # chronicle#468 adds 134 June 2026 MSD NZS & VP Territorial Authority
         # facts; chronicle#469 adds 1 national UCB/OB caregiver count and 30
         # Q2 2026 hardship assistance grants & dollars facts (+165 total).
-        # The US poverty gap packages add 888: FNS WIC 245 and school food
+        # The US poverty gap packages add 895: FNS WIC 245 and school food
         # program costs 388 (national, October fiscal years 1977 to 2025), SSA
         # Supplement Table 5.J1 208 (All areas, the states and DC, calendar
-        # 2024) and HUD's Picture of Subsidized Households 47 (U.S. by program,
+        # 2024) and HUD's Picture of Subsidized Households 54 (U.S. by program,
         # December 2024). Measured against their SSA and SNAP siblings at bundle
         # year 2023: no new geography key, duplicate key or warning.
-        "fact_count": 2417622,
+        "fact_count": 2417629,
         # The same change adds 82,064 geography keys: 46,363 Scottish 2022
         # output areas (UV404), 35,673 LSOA-level keys from the DESNZ LSOA
         # workbooks (Scotland's data zones already exist), the 26 Northern
@@ -889,7 +889,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
             assert row["aggregate_fact_key"].startswith("ledger.aggregate_fact.v2:")
             assert row["semantic_fact_key"].startswith("ledger.semantic_fact.v2:")
     # The same count as the summary's and the coverage's fact_count pins.
-    assert row_count == 2417622
+    assert row_count == 2417629
     assert provenance_classes <= {
         "administrative",
         "census",
@@ -943,7 +943,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         "jct-tax-expenditures-2024",
         "jct-tax-expenditures-2025",
     ]
-    assert coverage["fact_count"] == 2417622
+    assert coverage["fact_count"] == 2417629
     assert coverage["counts"]["by_source"] == {
         "bea": 446,
         "bfp_economic_outlook": 5,
@@ -968,7 +968,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         "hhs_acf_liheap": 3,
         "hhs_acf_tanf": 168,
         "hmrc": 40025,
-        "hud": 47,
+        "hud": 54,
         "ici": 12,
         "ird": 4362,
         "irs_soi": 146826,
@@ -3130,13 +3130,13 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     # FNS WIC gives five measures and school food program costs eight in each
     # October fiscal year from 1977 to 2025, less the bonus commodity cells that
     # print "--" (FY1977) or nothing (FY2016, FY2018 and FY2025). SSA Table
-    # 5.J1 adds 208 calendar 2024 facts and HUD's Picture 47 for December 2024.
+    # 5.J1 adds 208 calendar 2024 facts and HUD's Picture 54 for December 2024.
     for year in range(1977, 2026):
         key = f"fiscal_year:{year}"
         count = 12 if year in (1977, 2016, 2018, 2025) else 13
         expected_period_counts[key] = expected_period_counts.get(key, 0) + count
     expected_period_counts["calendar_year:2024"] += 208
-    expected_period_counts["month:2024-12"] += 47
+    expected_period_counts["month:2024-12"] += 54
     assert coverage["counts"]["by_period"] == expected_period_counts
     # country:NZ: 330 WFF (#209) + 5 national population (#211) + 27 Treasury
     # (#321) + 3,522 IRD I1 (#318) + 510 IRD I2 (#210) + 103 MSD (#319)
@@ -3209,9 +3209,9 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     # Historic Table 2's US rows add 44: Schedule A line 14, two measures at
     # 11 AGI classes, for TY2022 and TY2023.
     # IRS SOI Table 1.4 adds 160: eight all-returns measures at 20 AGI rows.
-    # The US poverty gap packages add 684: FNS WIC 245 and school food 388,
-    # SSA Table 5.J1's All-areas row 4 and HUD's Picture 47.
-    assert coverage["counts"]["by_geography"]["country:0100000US"] == 11728
+    # The US poverty gap packages add 691: FNS WIC 245 and school food 388,
+    # SSA Table 5.J1's All-areas row 4 and HUD's Picture 54.
+    assert coverage["counts"]["by_geography"]["country:0100000US"] == 11735
     # 255, less Vintage 2024's state total (chronicle#397), + 16 Census Vintage
     # 2025 age groups (15 groups and the total), + 6 from SSA's Supplement
     # Tables 7.B3 (four California cells) and 7.B7 (two), + 8 Historic Table 2
@@ -3376,10 +3376,10 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     # chronicle#446 adds 487 households (ONS's Family Spending by income decile).
     # The US poverty gap packages: people +314 (WIC participation and food cost
     # per person 98, SSA Table 5.J1 208, HUD's people 8), government +535 (WIC
-    # costs 147, school food costs 388), households +24 and dwellings +15 (HUD).
+    # costs 147, school food costs 388), households +24 and dwellings +22 (HUD).
     assert coverage["counts"]["by_entity"] == {
         "benefit_unit": 33645,
-        "dwelling": 709119,
+        "dwelling": 709126,
         "family": 1755,
         "firm": 1927,
         "government": 14746,

@@ -1,7 +1,7 @@
 schema_version: ledger.source_package.v1
 package_id: hud-picture-subsidized-households-2024-us
-label: 'HUD Picture of Subsidized Households 2024, U.S. totals by program: units, households, people and
-  average spending, rent and income'
+label: 'HUD Picture of Subsidized Households 2024, U.S. totals by program: units, occupancy, households,
+  people and average spending, rent and income'
 fixture: false
 generated_by: uv run python -m chronicle.sources.admin_packages
 dimension_labels:
@@ -36,7 +36,8 @@ record_sets:
     basis: calendar
     source_period_label: 'Picture of Subsidized Households: 2024 (extract of 31 December 2024)'
     notes: Units under contract for federal subsidy and available for occupancy at the Picture's December
-      2024 extract; federal spending per unit-month averages over occupied units.
+      2024 extract. HUD divides federal spending by occupied units, so spending per occupied unit-month
+      times units available times the occupied share gives monthly spending.
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -88,15 +89,29 @@ record_sets:
     unit: count
     aggregation: sum
     expected_cell_type: number
-  - measure_id: average_hud_expenditure_per_unit_month
-    label: Average HUD expenditure per unit per month
+  - measure_id: occupied_share_of_units_available
+    label: Occupied units as a percent of units available
     ordinal: 1
+    column: K
+    source_column_id: pct_occupied
+    expected_column_header_row: 1
+    expected_column_header: pct_occupied
+    concept: hud.occupied_share_of_subsidized_units_available
+    source_concept: hud.occupied_share_of_subsidized_units_available
+    concept_relation: source_label
+    concept_authority: ledger-us
+    unit: percent
+    aggregation: share
+    expected_cell_type: number
+  - measure_id: average_hud_expenditure_per_occupied_unit_month
+    label: Average HUD expenditure per occupied unit per month
+    ordinal: 2
     column: S
     source_column_id: spending_per_month
     expected_column_header_row: 1
     expected_column_header: spending_per_month
-    concept: hud.average_federal_spending_per_unit_month
-    source_concept: hud.average_federal_spending_per_unit_month
+    concept: hud.average_federal_spending_per_occupied_unit_month
+    source_concept: hud.average_federal_spending_per_occupied_unit_month
     concept_relation: source_label
     concept_authority: ledger-us
     unit: usd_per_month
@@ -273,7 +288,8 @@ record_sets:
     basis: calendar
     source_period_label: 'Picture of Subsidized Households: 2024 (extract of 31 December 2024)'
     notes: Units under contract for federal subsidy and available for occupancy at the Picture's December
-      2024 extract; federal spending per unit-month averages over occupied units.
+      2024 extract. HUD divides federal spending by occupied units, so spending per occupied unit-month
+      times units available times the occupied share gives monthly spending.
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -325,15 +341,29 @@ record_sets:
     unit: count
     aggregation: sum
     expected_cell_type: number
-  - measure_id: average_hud_expenditure_per_unit_month
-    label: Average HUD expenditure per unit per month
+  - measure_id: occupied_share_of_units_available
+    label: Occupied units as a percent of units available
     ordinal: 1
+    column: K
+    source_column_id: pct_occupied
+    expected_column_header_row: 1
+    expected_column_header: pct_occupied
+    concept: hud.occupied_share_of_subsidized_units_available
+    source_concept: hud.occupied_share_of_subsidized_units_available
+    concept_relation: source_label
+    concept_authority: ledger-us
+    unit: percent
+    aggregation: share
+    expected_cell_type: number
+  - measure_id: average_hud_expenditure_per_occupied_unit_month
+    label: Average HUD expenditure per occupied unit per month
+    ordinal: 2
     column: S
     source_column_id: spending_per_month
     expected_column_header_row: 1
     expected_column_header: spending_per_month
-    concept: hud.average_federal_spending_per_unit_month
-    source_concept: hud.average_federal_spending_per_unit_month
+    concept: hud.average_federal_spending_per_occupied_unit_month
+    source_concept: hud.average_federal_spending_per_occupied_unit_month
     concept_relation: source_label
     concept_authority: ledger-us
     unit: usd_per_month
@@ -510,7 +540,8 @@ record_sets:
     basis: calendar
     source_period_label: 'Picture of Subsidized Households: 2024 (extract of 31 December 2024)'
     notes: Units under contract for federal subsidy and available for occupancy at the Picture's December
-      2024 extract; federal spending per unit-month averages over occupied units.
+      2024 extract. HUD divides federal spending by occupied units, so spending per occupied unit-month
+      times units available times the occupied share gives monthly spending.
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -562,15 +593,29 @@ record_sets:
     unit: count
     aggregation: sum
     expected_cell_type: number
-  - measure_id: average_hud_expenditure_per_unit_month
-    label: Average HUD expenditure per unit per month
+  - measure_id: occupied_share_of_units_available
+    label: Occupied units as a percent of units available
     ordinal: 1
+    column: K
+    source_column_id: pct_occupied
+    expected_column_header_row: 1
+    expected_column_header: pct_occupied
+    concept: hud.occupied_share_of_subsidized_units_available
+    source_concept: hud.occupied_share_of_subsidized_units_available
+    concept_relation: source_label
+    concept_authority: ledger-us
+    unit: percent
+    aggregation: share
+    expected_cell_type: number
+  - measure_id: average_hud_expenditure_per_occupied_unit_month
+    label: Average HUD expenditure per occupied unit per month
+    ordinal: 2
     column: S
     source_column_id: spending_per_month
     expected_column_header_row: 1
     expected_column_header: spending_per_month
-    concept: hud.average_federal_spending_per_unit_month
-    source_concept: hud.average_federal_spending_per_unit_month
+    concept: hud.average_federal_spending_per_occupied_unit_month
+    source_concept: hud.average_federal_spending_per_occupied_unit_month
     concept_relation: source_label
     concept_authority: ledger-us
     unit: usd_per_month
@@ -747,7 +792,8 @@ record_sets:
     basis: calendar
     source_period_label: 'Picture of Subsidized Households: 2024 (extract of 31 December 2024)'
     notes: Units under contract for federal subsidy and available for occupancy at the Picture's December
-      2024 extract; federal spending per unit-month averages over occupied units.
+      2024 extract. HUD divides federal spending by occupied units, so spending per occupied unit-month
+      times units available times the occupied share gives monthly spending.
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -799,15 +845,29 @@ record_sets:
     unit: count
     aggregation: sum
     expected_cell_type: number
-  - measure_id: average_hud_expenditure_per_unit_month
-    label: Average HUD expenditure per unit per month
+  - measure_id: occupied_share_of_units_available
+    label: Occupied units as a percent of units available
     ordinal: 1
+    column: K
+    source_column_id: pct_occupied
+    expected_column_header_row: 1
+    expected_column_header: pct_occupied
+    concept: hud.occupied_share_of_subsidized_units_available
+    source_concept: hud.occupied_share_of_subsidized_units_available
+    concept_relation: source_label
+    concept_authority: ledger-us
+    unit: percent
+    aggregation: share
+    expected_cell_type: number
+  - measure_id: average_hud_expenditure_per_occupied_unit_month
+    label: Average HUD expenditure per occupied unit per month
+    ordinal: 2
     column: S
     source_column_id: spending_per_month
     expected_column_header_row: 1
     expected_column_header: spending_per_month
-    concept: hud.average_federal_spending_per_unit_month
-    source_concept: hud.average_federal_spending_per_unit_month
+    concept: hud.average_federal_spending_per_occupied_unit_month
+    source_concept: hud.average_federal_spending_per_occupied_unit_month
     concept_relation: source_label
     concept_authority: ledger-us
     unit: usd_per_month
@@ -984,7 +1044,8 @@ record_sets:
     basis: calendar
     source_period_label: 'Picture of Subsidized Households: 2024 (extract of 31 December 2024)'
     notes: Units under contract for federal subsidy and available for occupancy at the Picture's December
-      2024 extract; federal spending per unit-month averages over occupied units.
+      2024 extract. HUD divides federal spending by occupied units, so spending per occupied unit-month
+      times units available times the occupied share gives monthly spending.
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -1036,15 +1097,29 @@ record_sets:
     unit: count
     aggregation: sum
     expected_cell_type: number
-  - measure_id: average_hud_expenditure_per_unit_month
-    label: Average HUD expenditure per unit per month
+  - measure_id: occupied_share_of_units_available
+    label: Occupied units as a percent of units available
     ordinal: 1
+    column: K
+    source_column_id: pct_occupied
+    expected_column_header_row: 1
+    expected_column_header: pct_occupied
+    concept: hud.occupied_share_of_subsidized_units_available
+    source_concept: hud.occupied_share_of_subsidized_units_available
+    concept_relation: source_label
+    concept_authority: ledger-us
+    unit: percent
+    aggregation: share
+    expected_cell_type: number
+  - measure_id: average_hud_expenditure_per_occupied_unit_month
+    label: Average HUD expenditure per occupied unit per month
+    ordinal: 2
     column: S
     source_column_id: spending_per_month
     expected_column_header_row: 1
     expected_column_header: spending_per_month
-    concept: hud.average_federal_spending_per_unit_month
-    source_concept: hud.average_federal_spending_per_unit_month
+    concept: hud.average_federal_spending_per_occupied_unit_month
+    source_concept: hud.average_federal_spending_per_occupied_unit_month
     concept_relation: source_label
     concept_authority: ledger-us
     unit: usd_per_month
@@ -1221,7 +1296,8 @@ record_sets:
     basis: calendar
     source_period_label: 'Picture of Subsidized Households: 2024 (extract of 31 December 2024)'
     notes: Units under contract for federal subsidy and available for occupancy at the Picture's December
-      2024 extract; federal spending per unit-month averages over occupied units.
+      2024 extract. HUD divides federal spending by occupied units, so spending per occupied unit-month
+      times units available times the occupied share gives monthly spending.
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -1444,7 +1520,8 @@ record_sets:
     basis: calendar
     source_period_label: 'Picture of Subsidized Households: 2024 (extract of 31 December 2024)'
     notes: Units under contract for federal subsidy and available for occupancy at the Picture's December
-      2024 extract; federal spending per unit-month averages over occupied units.
+      2024 extract. HUD divides federal spending by occupied units, so spending per occupied unit-month
+      times units available times the occupied share gives monthly spending.
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -1496,15 +1573,29 @@ record_sets:
     unit: count
     aggregation: sum
     expected_cell_type: number
-  - measure_id: average_hud_expenditure_per_unit_month
-    label: Average HUD expenditure per unit per month
+  - measure_id: occupied_share_of_units_available
+    label: Occupied units as a percent of units available
     ordinal: 1
+    column: K
+    source_column_id: pct_occupied
+    expected_column_header_row: 1
+    expected_column_header: pct_occupied
+    concept: hud.occupied_share_of_subsidized_units_available
+    source_concept: hud.occupied_share_of_subsidized_units_available
+    concept_relation: source_label
+    concept_authority: ledger-us
+    unit: percent
+    aggregation: share
+    expected_cell_type: number
+  - measure_id: average_hud_expenditure_per_occupied_unit_month
+    label: Average HUD expenditure per occupied unit per month
+    ordinal: 2
     column: S
     source_column_id: spending_per_month
     expected_column_header_row: 1
     expected_column_header: spending_per_month
-    concept: hud.average_federal_spending_per_unit_month
-    source_concept: hud.average_federal_spending_per_unit_month
+    concept: hud.average_federal_spending_per_occupied_unit_month
+    source_concept: hud.average_federal_spending_per_occupied_unit_month
     concept_relation: source_label
     concept_authority: ledger-us
     unit: usd_per_month
@@ -1681,7 +1772,8 @@ record_sets:
     basis: calendar
     source_period_label: 'Picture of Subsidized Households: 2024 (extract of 31 December 2024)'
     notes: Units under contract for federal subsidy and available for occupancy at the Picture's December
-      2024 extract; federal spending per unit-month averages over occupied units.
+      2024 extract. HUD divides federal spending by occupied units, so spending per occupied unit-month
+      times units available times the occupied share gives monthly spending.
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -1733,15 +1825,29 @@ record_sets:
     unit: count
     aggregation: sum
     expected_cell_type: number
-  - measure_id: average_hud_expenditure_per_unit_month
-    label: Average HUD expenditure per unit per month
+  - measure_id: occupied_share_of_units_available
+    label: Occupied units as a percent of units available
     ordinal: 1
+    column: K
+    source_column_id: pct_occupied
+    expected_column_header_row: 1
+    expected_column_header: pct_occupied
+    concept: hud.occupied_share_of_subsidized_units_available
+    source_concept: hud.occupied_share_of_subsidized_units_available
+    concept_relation: source_label
+    concept_authority: ledger-us
+    unit: percent
+    aggregation: share
+    expected_cell_type: number
+  - measure_id: average_hud_expenditure_per_occupied_unit_month
+    label: Average HUD expenditure per occupied unit per month
+    ordinal: 2
     column: S
     source_column_id: spending_per_month
     expected_column_header_row: 1
     expected_column_header: spending_per_month
-    concept: hud.average_federal_spending_per_unit_month
-    source_concept: hud.average_federal_spending_per_unit_month
+    concept: hud.average_federal_spending_per_occupied_unit_month
+    source_concept: hud.average_federal_spending_per_occupied_unit_month
     concept_relation: source_label
     concept_authority: ledger-us
     unit: usd_per_month

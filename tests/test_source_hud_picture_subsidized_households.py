@@ -51,7 +51,8 @@ PROGRAMS = {
 # Measure id -> (Picture variable, unit, aggregation).
 MEASURES = {
     "subsidized_units_available": ("total_units", "count", "sum"),
-    "average_hud_expenditure_per_unit_month": (
+    "occupied_share_of_units_available": ("pct_occupied", "percent", "share"),
+    "average_hud_expenditure_per_occupied_unit_month": (
         "spending_per_month",
         "usd_per_month",
         "mean",
@@ -156,8 +157,12 @@ def test_facts_cover_every_reported_cell_once_and_no_missing_code():
                 assert value >= 0, (value_id, variable)
                 expected.add((value_id, measure_id))
     assert set(_facts()) == expected
-    # S236/BMIR reports -1 for spending: no fact, rather than a negative one.
-    assert ("section_236_bmir", "average_hud_expenditure_per_unit_month") in missing
+    # S236/BMIR reports -1 for its occupied share and spending: no fact, rather
+    # than a negative one.
+    assert {
+        ("section_236_bmir", "occupied_share_of_units_available"),
+        ("section_236_bmir", "average_hud_expenditure_per_occupied_unit_month"),
+    } <= missing
     assert all(fact.value >= 0 for fact in _facts().values())
 
 
@@ -180,6 +185,35 @@ def test_program_rows_add_up_to_the_summary_row():
         - facts["all_hud_programs", "subsidized_units_available"].value
         == 1
     )
+
+
+def test_summary_spending_averages_programs_over_occupied_units():
+    """HUD divides spending by occupied units, so occupied units weight it."""
+    facts = _facts()
+    occupied = {}
+    for value_id in workbook_rows():
+        if value_id == "all_hud_programs":
+            continue
+        share = facts.get((value_id, "occupied_share_of_units_available"))
+        spending = facts.get(
+            (value_id, "average_hud_expenditure_per_occupied_unit_month")
+        )
+        if share is None or spending is None:
+            continue
+        units = facts[value_id, "subsidized_units_available"].value
+        occupied[value_id] = (units * share.value / 100, units, spending.value)
+    by_occupied = sum(o * s for o, _, s in occupied.values()) / sum(
+        o for o, _, _ in occupied.values()
+    )
+    by_units = sum(u * s for _, u, s in occupied.values()) / sum(
+        u for _, u, _ in occupied.values()
+    )
+    summary = facts[
+        "all_hud_programs", "average_hud_expenditure_per_occupied_unit_month"
+    ].value
+    # Whole-percent occupied shares leave about a dollar of rounding.
+    assert abs(by_occupied - summary) <= 1
+    assert abs(by_occupied - summary) < abs(by_units - summary)
 
 
 def test_mod_rehab_reports_more_households_than_units_as_published():

@@ -833,8 +833,9 @@ HUD_RECORD_SETS = (
         entity_role="subsidized_unit",
         notes=(
             "Units under contract for federal subsidy and available for occupancy "
-            "at the Picture's December 2024 extract; federal spending per "
-            "unit-month averages over occupied units."
+            "at the Picture's December 2024 extract. HUD divides federal spending "
+            "by occupied units, so spending per occupied unit-month times units "
+            "available times the occupied share gives monthly spending."
         ),
         measures=(
             HudMeasure(
@@ -846,10 +847,18 @@ HUD_RECORD_SETS = (
                 "sum",
             ),
             HudMeasure(
+                "pct_occupied",
+                "occupied_share_of_units_available",
+                "Occupied units as a percent of units available",
+                "hud.occupied_share_of_subsidized_units_available",
+                "percent",
+                "share",
+            ),
+            HudMeasure(
                 "spending_per_month",
-                "average_hud_expenditure_per_unit_month",
-                "Average HUD expenditure per unit per month",
-                "hud.average_federal_spending_per_unit_month",
+                "average_hud_expenditure_per_occupied_unit_month",
+                "Average HUD expenditure per occupied unit per month",
+                "hud.average_federal_spending_per_occupied_unit_month",
                 "usd_per_month",
                 "mean",
             ),
@@ -1062,7 +1071,8 @@ def build_hud_picture_subsidized_households_package(
         "package_id": HUD_PSH_PACKAGE_ID,
         "label": (
             "HUD Picture of Subsidized Households 2024, U.S. totals by program: "
-            "units, households, people and average spending, rent and income"
+            "units, occupancy, households, people and average spending, rent and "
+            "income"
         ),
         "fixture": False,
         "generated_by": GENERATED_BY,

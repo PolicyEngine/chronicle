@@ -133,11 +133,7 @@ US_POVERTY_NONFILER_TARGET_COVERAGE: tuple[TargetSourceCoverage, ...] = (
             "ssa-oasdi-table-5j1-2024",
             "ssa-ssi-table-7b1-2024",
         ),
-        notes=(
-            "SSA gives program-specific checks on the broader NIPA transfer lines. "
-            "Supplement Table 5.J1 gives OASDI benefits paid in 2024 for All "
-            "areas, the states and DC."
-        ),
+        notes=("SSA gives program-specific checks on the broader NIPA transfer lines."),
     ),
     TargetSourceCoverage(
         family_id="snap_admin",
@@ -264,17 +260,9 @@ US_POVERTY_NONFILER_TARGET_COVERAGE: tuple[TargetSourceCoverage, ...] = (
         source_scope="HUD administrative program data",
         package_aliases=("hud-picture-subsidized-households-2024-us",),
         missing_source_packages=(
-            "HUD assisted-housing outlays by account (Budget Appendix or OMB "
-            "Public Budget Database)",
-            "HUD Picture of Subsidized Households state and local tables",
+            "HUD assisted-housing expenditure or unit-count tables",
         ),
-        notes=(
-            "Needed for SPM capped housing subsidy resources. The Picture of "
-            "Subsidized Households package gives U.S. units, households, people "
-            "and average spending, rent and income by program for December 2024. "
-            "The role stays source_gap until the gap-list owner decides whether "
-            "these become targets."
-        ),
+        notes="Needed for SPM capped housing subsidy resources.",
     ),
     TargetSourceCoverage(
         family_id="usda_wic",
@@ -282,13 +270,7 @@ US_POVERTY_NONFILER_TARGET_COVERAGE: tuple[TargetSourceCoverage, ...] = (
         role="source_gap",
         source_scope="USDA FNS administrative totals",
         package_aliases=("usda-fns-wic-program-participation-costs",),
-        missing_source_packages=("USDA FNS WIC state-level participation and costs",),
-        notes=(
-            "Needed for SPM WIC resources. The FNS package gives national average "
-            "monthly participation and food, NSA and total costs by fiscal year. "
-            "The role stays source_gap until the gap-list owner decides whether "
-            "these become targets."
-        ),
+        notes="Needed for SPM WIC resources.",
     ),
     TargetSourceCoverage(
         family_id="usda_school_meals",
@@ -296,16 +278,7 @@ US_POVERTY_NONFILER_TARGET_COVERAGE: tuple[TargetSourceCoverage, ...] = (
         role="source_gap",
         source_scope="USDA FNS administrative totals",
         package_aliases=("usda-fns-school-food-program-costs",),
-        missing_source_packages=(
-            "USDA FNS NSLP and SBP participation and meals served",
-            "USDA FNS school meal state-level costs",
-        ),
-        notes=(
-            "Needed for SPM school meal resources. The FNS package gives national "
-            "NSLP, SBP and special milk cash payments and commodity costs by "
-            "fiscal year. The role stays source_gap until the gap-list owner "
-            "decides whether these become targets."
-        ),
+        notes="Needed for SPM school meal resources.",
     ),
     TargetSourceCoverage(
         family_id="ocse_child_support",
