@@ -559,4 +559,43 @@ environment. Verification machinery is consumed from the `receipt`
 package with this repository's trust pins committed in
 `scripts/receipt_pins.py`; see `releases/README.md` (immutable
 post-genesis, like everything under `releases/`) for the schema, offline
-verification procedure, and security limits.
+verification procedure, and security limits. The gate surface,
+`APPEND_GATE_SPEC.gate_surface` in `scripts/receipt_pins.py`, lists the
+files in the base checkout that decide the gate's verdict:
+
+- the gate's scripts, the trust pins, the anchors, and the append workflow;
+- the files that build its interpreter and environment: `pyproject.toml`,
+  `uv.lock`, `uv.toml`, `.python-version`, `.python-versions`, `.venv`,
+  `hatch.toml`, `hatch_build.py`, `sitecustomize.py` (in `scripts/` and at
+  the root) and `scripts/__pycache__`;
+- every `.gitattributes` git applies to these files when it checks them
+  out: at the root and in `releases/`, which decide the anchor bytes, and
+  in `scripts/`, `.github/` and `.github/workflows/`. Receipt already refuses
+  `filter`, `ident` and `working-tree-encoding` on the gate's scripts and the
+  workflow, and line endings do not change how Python reads a script, so
+  these three cannot change a verdict today; listing them keeps that from
+  depending on the receipt version.
+
+The gate refuses a pull request that changes any of them together with the
+ledger, and names them when a pull request changes only them. The rest of
+`scripts/` is off the surface, and so is any new module that could shadow one
+of the gate's imports, there or at the root. None can reach the gate. The
+append workflow builds the gate's environment without installing this
+project, so the root is not on its import path. It starts the gate with
+`python -I` and no `PYTHONPATH`, so `scripts/` is not on it either, and the
+gate loads `receipt_pins.py` by path. The trusted pull request job runs the
+default branch's copy of the workflow, which needs the same steps. A base
+whose gate still imports its pins by name gets the project installed, so a
+module that gate looks up at the root, such as a root `receipt_pins.py` or a
+`scripts/__init__.py`, can still reach it.
+
+Both pull request jobs also check the base gate out with an empty attribute
+tree, so it runs from its committed bytes on a runner whose git sets no
+`core.autocrlf` or `core.attributesFile`, as GitHub's ubuntu runners do. A
+`.gitattributes` anywhere in the base, on the surface or off it, cannot
+rewrite those bytes or stop the checkout. A stopped checkout would fail the
+job on every later pull request, including the one that removes the file, and
+two pull requests that each pass alone can merge into such a base. The
+attributes still apply where the gate is checked out with them: on the push
+path, in a local run, and in the trusted job until the default branch carries
+this workflow. That is why they stay on the surface.
