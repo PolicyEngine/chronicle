@@ -1,0 +1,67 @@
+source_id: jct
+package_id: jct-tax-expenditures-2026
+id: jct-tax-expenditures-2026
+title: JCT Estimates of Federal Tax Expenditures for Fiscal Years 2026-2030
+publisher: Joint Committee on Taxation
+description: 'Selected individual income tax expenditure estimates from JCX-56-26 (released
+  2026-12-08), the edition after JCX-45-25: fiscal year 2026 revenue-loss estimates from
+  Table 1, the fiscal year 2026 outlay effects of refundable credits from footnote 2 of
+  Table 1, and the 2026 distribution by income class of Table 3.
+
+  '
+source_page: https://www.jct.gov/publications/2026/jcx-56-26/
+source_url: https://www.jct.gov/publications/2026/jcx-56-26/
+retrieved_at: '2026-12-10T00:00:00Z'
+license: public-domain
+files:
+  2026:
+    filename: jct_tax_expenditures_2026.csv
+    source_url: https://www.jct.gov/publications/2026/jcx-56-26/
+    sha256: 8dfe6d142a179f21e77c23d387884d8c1e802296c01067ee91d68b1c44762139
+    size_bytes: 24683
+    source_table: Estimates of Federal Tax Expenditures for Fiscal Years 2026-2030
+    year: 2026
+    storage:
+      r2:
+        provider: r2
+        bucket: ledger-raw
+        key: raw/jct/jct-tax-expenditures-2026/2026/8dfe6d142a179f21e77c23d387884d8c1e802296c01067ee91d68b1c44762139/jct_tax_expenditures_2026.csv
+        uri: r2://ledger-raw/raw/jct/jct-tax-expenditures-2026/2026/8dfe6d142a179f21e77c23d387884d8c1e802296c01067ee91d68b1c44762139/jct_tax_expenditures_2026.csv
+notes:
+- 'Rows 2 to 26 of the CSV are Table 1 lines: the Individuals block only (the Corporations
+  block is not read). JCX-56-26 gives Table 1 by federal fiscal year, in billions of dollars,
+  so the package types those values fiscal_year 2026 and the CSV holds dollars. Each of
+  these rows is one JCT line: jct_line_label is the line as Table 1 prints it, without its
+  footnote marks, and jct_table_1_printed_page is the printed page of the PDF that holds it.
+  The labels of two lines join a group heading and the line ("Net exclusion of pension
+  contributions and earnings:" and "Individual retirement arrangements:"). JCT prints the
+  charitable deduction on three lines; the CSV keeps the three lines apart and holds no sum.
+  Table 1 reflects legislation enacted by September 30, 2026 (footnote 1).
+
+  '
+- 'individual_outlay_effect_2026 is the fiscal year 2026 Individuals entry of footnote 2 of
+  Table 1 ("Estimate includes refundability associated with the following outlay effects"),
+  in dollars, for the five lines the CSV reads that the footnote lists; jct_footnote_2_printed_page
+  is its printed page (34).
+
+  '
+- 'Rows 27 to 156 are Table 3 (printed pages 38 to 42): ten items, each with JCT''s twelve
+  expanded-income classes and its total, in the order JCT prints them. returns_thousands
+  and amount_millions_usd keep JCT''s units (returns in thousands, money amounts in millions
+  of dollars) without the dollar signs and thousands separators, and keep JCT''s markers as
+  printed: "---", "[4]" (positive tax expenditure of less than $500,000) and "[6]" (less
+  than 500 returns). jct_table_3_item_label is the column heading without footnote marks,
+  and the expanded-income bounds restate the class label; the classes run from the lower
+  bound up to, not including, the upper bound. Table 3 excludes individuals who are dependents
+  of other taxpayers and taxpayers with negative income (footnote 1).
+
+  '
+- 'The CSV is a manual extract of the publisher PDF (x-56-26.pdf), which the maintainer
+  downloaded in a browser on 2026-12-10 because jct.gov blocks automated requests. The PDF
+  is registered raw-only in ../tax_expenditures_2026_raw_only/manifest.yaml, and
+  tests/test_chronicle_480_jct_tax_expenditures.py reads its text and checks each CSV value
+  against its table line. The publication page is given as the source URL; the PDF link
+  on that page carries an attachment id that was not recorded. storage.r2 is a
+  content-addressed locator; no upload or archival completion is asserted.
+
+  '

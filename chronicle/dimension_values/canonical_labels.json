@@ -47,7 +47,8 @@
       "ed-fsa-portfolio-summary-fy2026-q3": 2026,
       "jct-obbba-revenue-estimates-2025": 2026,
       "jct-tax-expenditures-2024": 2024,
-      "jct-tax-expenditures-2025": 2025
+      "jct-tax-expenditures-2025": 2025,
+      "jct-tax-expenditures-2026": 2026
     },
     "chosen_labels": [
       "age=85_plus",
@@ -11895,6 +11896,9 @@
     },
     "jct.tax_expenditure": {
       "cdcc_and_employer_child_care_exclusion": "CDCC and employer child care exclusion",
+      "charitable_deduction_education": "Charitable contribution deduction, education",
+      "charitable_deduction_health": "Charitable contribution deduction, health",
+      "charitable_deduction_other_than_education_and_health": "Charitable contribution deduction, other than education and health",
       "deductible_mortgage_interest": "Deductible mortgage interest",
       "health_savings_account_deduction": "Health savings account deduction",
       "medical_expense_deduction": "Medical expense deduction",
@@ -13307,6 +13311,9 @@
     },
     "tax_expenditure": {
       "cdcc_and_employer_child_care_exclusion": "CDCC and employer child care exclusion",
+      "charitable_deduction_education": "Charitable contribution deduction, education",
+      "charitable_deduction_health": "Charitable contribution deduction, health",
+      "charitable_deduction_other_than_education_and_health": "Charitable contribution deduction, other than education and health",
       "deductible_mortgage_interest": "Deductible mortgage interest",
       "health_savings_account_deduction": "Health savings account deduction",
       "medical_expense_deduction": "Medical expense deduction",

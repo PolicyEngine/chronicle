@@ -1,0 +1,156 @@
+tax_expenditure,label,jct_line_label,individual_revenue_loss_2026,definition_note,jct_table_1_printed_page,individual_outlay_effect_2026,jct_footnote_2_printed_page,distribution_item,expanded_income_class,jct_expanded_income_lower_bound,jct_expanded_income_upper_bound,jct_table_3_item_label,jct_table_3_income_class_label,returns_thousands,amount_millions_usd,jct_table_3_printed_page
+salt_deduction,State and local tax deduction,Deduction of nonbusiness State and local government taxes,59100000000,Individual income tax revenue loss FY2026 for the itemized deduction of nonbusiness State and local government taxes.,33,,,,,,,,,,,
+medical_expense_deduction,Medical expense deduction,Deduction for medical expenses and long-term care expenses,15700000000,Individual income tax revenue loss FY2026; the JCT line covers medical expenses and long-term care expenses.,31,,,,,,,,,,,
+charitable_deduction_other_than_education_and_health,"Charitable contribution deduction, other than education and health","Deduction for charitable contributions, other than for education and health",46200000000,"Individual income tax revenue loss FY2026; the corporate column is not read. JCT footnote 12: in addition to the general charitable deduction, the estimate accounts for the higher percentage limitation for public charities and for other special rules of the charitable deduction.",30,,,,,,,,,,,
+charitable_deduction_education,"Charitable contribution deduction, education",Deduction for charitable contributions to educational institutions,9800000000,Individual income tax revenue loss FY2026; the corporate column is not read.,29,,,,,,,,,,,
+charitable_deduction_health,"Charitable contribution deduction, health",Deduction for charitable contributions to health organizations,17600000000,Individual income tax revenue loss FY2026; the corporate column is not read.,31,,,,,,,,,,,
+deductible_mortgage_interest,Deductible mortgage interest,Deduction for mortgage interest on owner-occupied residences,52900000000,Individual income tax revenue loss FY2026 for deductible mortgage interest on owner-occupied residences.,25,,,,,,,,,,,
+qualified_business_income_deduction,Qualified business income deduction,Deduction for qualified business income,79200000000,Individual income tax revenue loss FY2026 for the qualified business income deduction.,26,,,,,,,,,,,
+self_employed_health_insurance_deduction,Self-employed health insurance deduction,Deduction for health insurance premiums and long-term care insurance premiums by the self-employed,11500000000,Individual income tax revenue loss FY2026; the JCT line includes long-term care insurance premiums deducted by the self-employed.,31,,,,,,,,,,,
+health_savings_account_deduction,Health savings account deduction,Health savings accounts,13900000000,"Individual income tax revenue loss FY2026; JCT footnote 14: includes employer contributions made through cafeteria plans to health savings accounts, which also appear in other line items.",31,,,,,,,,,,,
+student_loan_interest_deduction,Student loan interest deduction,Deduction for interest on student loans,2500000000,Individual income tax revenue loss FY2026.,29,,,,,,,,,,,
+self_employed_pension_contribution_deduction,Self-employed pension (Keogh) net exclusion,"Net exclusion of pension contributions and earnings: Plans covering partners and sole proprietors (sometimes referred to as ""Keogh plans"")",15900000000,"Individual income tax revenue loss FY2026; JCT measures the net exclusion of the contributions and earnings of plans covering partners and sole proprietors, which is broader than the above-the-line contribution deduction.",32,,,,,,,,,,,
+traditional_ira_deduction,Traditional IRA net exclusion,Individual retirement arrangements: Traditional IRAs,18700000000,"Individual income tax revenue loss FY2026; JCT measures the net exclusion of the contributions and earnings of traditional IRAs, which is broader than the contribution deduction.",32,,,,,,,,,,,
+cdcc_and_employer_child_care_exclusion,CDCC and employer child care exclusion,Credit for child and dependent care and exclusion of employer-provided child care,6500000000,Individual income tax revenue loss FY2026; one JCT line for the credit and the exclusion of employer-provided child care. JCT footnote 11: includes employer-provided child care purchased through dependent care flexible spending accounts. JCT footnote 2: the estimate includes the credit's refundability; individual_outlay_effect_2026 is the outlay effect the footnote gives for the line (printed page 34).,30,900000000,34,,,,,,,,,
+tips_deduction,Deduction for tips,Deduction for tips,8500000000,"Individual income tax revenue loss FY2026 for the deduction for tips. Table 1 prints the credit for employer-paid FICA taxes on tips as a separate line, which is not read.",25,,,,,,,,,,,
+overtime_pay_deduction,Deduction for overtime pay,Deduction for overtime pay,27200000000,Individual income tax revenue loss FY2026 for the deduction for overtime pay.,25,,,,,,,,,,,
+personal_vehicle_loan_interest_deduction,Deduction for interest on personal vehicle loans,Deduction for interest on personal vehicle loans,3800000000,Individual income tax revenue loss FY2026 for the deduction for interest on personal vehicle loans.,27,,,,,,,,,,,
+enhanced_senior_deduction,Enhanced deduction for seniors,Enhanced deduction for seniors,22300000000,Individual income tax revenue loss FY2026 for the enhanced deduction for seniors. The additional standard deduction for the blind and the elderly is a separate line (additional_standard_deduction_blind_elderly).,31,,,,,,,,,,,
+child_tax_credit,Credit for children and other dependents,Credit for children and other dependents,128300000000,"Individual income tax revenue loss FY2026; the JCT line is the credit for children and other dependents, so it includes the credit for other dependents. JCT footnote 2: the estimate includes the credit's refundability; individual_outlay_effect_2026 is the outlay effect the footnote gives for the line (printed page 34).",30,46600000000,34,,,,,,,,,
+earned_income_credit,Earned income credit,Earned income credit,67200000000,Individual income tax revenue loss FY2026. JCT footnote 2: the estimate includes the credit's refundability; individual_outlay_effect_2026 is the outlay effect the footnote gives for the line (printed page 34).,31,56500000000,34,,,,,,,,,
+premium_tax_credit,Subsidies for insurance purchased through health benefit exchanges,Subsidies for insurance purchased through health benefit exchanges,105400000000,Individual income tax revenue loss FY2026 for subsidies for insurance purchased through health benefit exchanges. JCT footnote 2: the estimate includes the credit's refundability; individual_outlay_effect_2026 is the outlay effect the footnote gives for the line (printed page 34).,30,88500000000,34,,,,,,,,,
+social_security_benefits_exclusion,Exclusion of untaxed Social Security and railroad retirement benefits,Exclusion of untaxed Social Security and railroad retirement benefits,46700000000,Individual income tax revenue loss FY2026; the JCT line covers untaxed Social Security and railroad retirement benefits together.,32,,,,,,,,,,,
+additional_standard_deduction_blind_elderly,Additional standard deduction for the blind and the elderly,Additional standard deduction for the blind and the elderly,7700000000,Individual income tax revenue loss FY2026 for the additional standard deduction for the blind and the elderly.,31,,,,,,,,,,,
+tuition_credits,Credits for tuition for post-secondary education,Credits for tuition for post-secondary education,13100000000,Individual income tax revenue loss FY2026; JCT prints one line for the post-secondary tuition credits. JCT footnote 2: the estimate includes the credit's refundability; individual_outlay_effect_2026 is the outlay effect the footnote gives for the line (printed page 34).,28,4600000000,34,,,,,,,,,
+savers_credit,Credit for certain individuals for elective deferrals and IRA contributions,Credit for certain individuals for elective deferrals and IRA contributions,1400000000,Individual income tax revenue loss FY2026 for the credit for certain individuals for elective deferrals and IRA contributions (the saver's credit).,31,,,,,,,,,,,
+dividends_and_capital_gains_reduced_rates,Reduced rates of tax on dividends and long-term capital gains,Reduced rates of tax on dividends and long-term capital gains,252200000000,Individual income tax revenue loss FY2026 for the reduced rates of tax on dividends and long-term capital gains.,25,,,,,,,,,,,
+,,,,,,,,untaxed_social_security_and_railroad_retirement_benefits,less_than_15000,,15000,Untaxed Social Security and Railroad Retirement Benefits,"Less than $15,000",---,---,38
+,,,,,,,,untaxed_social_security_and_railroad_retirement_benefits,15000_to_30000,15000,30000,Untaxed Social Security and Railroad Retirement Benefits,"$15,000 - $30,000",457,275,38
+,,,,,,,,untaxed_social_security_and_railroad_retirement_benefits,30000_to_40000,30000,40000,Untaxed Social Security and Railroad Retirement Benefits,"$30,000 - $40,000",1628,781,38
+,,,,,,,,untaxed_social_security_and_railroad_retirement_benefits,40000_to_50000,40000,50000,Untaxed Social Security and Railroad Retirement Benefits,"$40,000 - $50,000",3658,2439,38
+,,,,,,,,untaxed_social_security_and_railroad_retirement_benefits,50000_to_60000,50000,60000,Untaxed Social Security and Railroad Retirement Benefits,"$50,000 - $60,000",3300,4151,38
+,,,,,,,,untaxed_social_security_and_railroad_retirement_benefits,60000_to_80000,60000,80000,Untaxed Social Security and Railroad Retirement Benefits,"$60,000 - $80,000",5842,7264,38
+,,,,,,,,untaxed_social_security_and_railroad_retirement_benefits,80000_to_100000,80000,100000,Untaxed Social Security and Railroad Retirement Benefits,"$80,000 - $100,000",5129,5633,38
+,,,,,,,,untaxed_social_security_and_railroad_retirement_benefits,100000_to_150000,100000,150000,Untaxed Social Security and Railroad Retirement Benefits,"$100,000 - $150,000",8547,10577,38
+,,,,,,,,untaxed_social_security_and_railroad_retirement_benefits,150000_to_200000,150000,200000,Untaxed Social Security and Railroad Retirement Benefits,"$150,000 - $200,000",4365,5301,38
+,,,,,,,,untaxed_social_security_and_railroad_retirement_benefits,200000_to_500000,200000,500000,Untaxed Social Security and Railroad Retirement Benefits,"$200,000 - $500,000",5120,8933,38
+,,,,,,,,untaxed_social_security_and_railroad_retirement_benefits,500000_to_1000000,500000,1000000,Untaxed Social Security and Railroad Retirement Benefits,"$500,000 - $1,000,000",605,1597,38
+,,,,,,,,untaxed_social_security_and_railroad_retirement_benefits,1000000_or_more,1000000,,Untaxed Social Security and Railroad Retirement Benefits,"$1,000,000 or more",236,694,38
+,,,,,,,,untaxed_social_security_and_railroad_retirement_benefits,all,,,Untaxed Social Security and Railroad Retirement Benefits,Total,38887,47645,38
+,,,,,,,,charitable_contributions_deduction,less_than_15000,,15000,Charitable Contributions Deduction,"Less than $15,000",2,[4],38
+,,,,,,,,charitable_contributions_deduction,15000_to_30000,15000,30000,Charitable Contributions Deduction,"$15,000 - $30,000",2093,88,38
+,,,,,,,,charitable_contributions_deduction,30000_to_40000,30000,40000,Charitable Contributions Deduction,"$30,000 - $40,000",2391,139,38
+,,,,,,,,charitable_contributions_deduction,40000_to_50000,40000,50000,Charitable Contributions Deduction,"$40,000 - $50,000",3126,222,38
+,,,,,,,,charitable_contributions_deduction,50000_to_60000,50000,60000,Charitable Contributions Deduction,"$50,000 - $60,000",3916,301,38
+,,,,,,,,charitable_contributions_deduction,60000_to_80000,60000,80000,Charitable Contributions Deduction,"$60,000 - $80,000",8466,863,38
+,,,,,,,,charitable_contributions_deduction,80000_to_100000,80000,100000,Charitable Contributions Deduction,"$80,000 - $100,000",7340,1133,38
+,,,,,,,,charitable_contributions_deduction,100000_to_150000,100000,150000,Charitable Contributions Deduction,"$100,000 - $150,000",15070,3717,38
+,,,,,,,,charitable_contributions_deduction,150000_to_200000,150000,200000,Charitable Contributions Deduction,"$150,000 - $200,000",9520,4031,38
+,,,,,,,,charitable_contributions_deduction,200000_to_500000,200000,500000,Charitable Contributions Deduction,"$200,000 - $500,000",13566,15032,38
+,,,,,,,,charitable_contributions_deduction,500000_to_1000000,500000,1000000,Charitable Contributions Deduction,"$500,000 - $1,000,000",1830,8701,38
+,,,,,,,,charitable_contributions_deduction,1000000_or_more,1000000,,Charitable Contributions Deduction,"$1,000,000 or more",861,42801,38
+,,,,,,,,charitable_contributions_deduction,all,,,Charitable Contributions Deduction,Total,68181,77028,38
+,,,,,,,,state_and_local_government_taxes,less_than_15000,,15000,State and Local Government Taxes,"Less than $15,000",2,[4],39
+,,,,,,,,state_and_local_government_taxes,15000_to_30000,15000,30000,State and Local Government Taxes,"$15,000 - $30,000",51,16,39
+,,,,,,,,state_and_local_government_taxes,30000_to_40000,30000,40000,State and Local Government Taxes,"$30,000 - $40,000",115,41,39
+,,,,,,,,state_and_local_government_taxes,40000_to_50000,40000,50000,State and Local Government Taxes,"$40,000 - $50,000",148,70,39
+,,,,,,,,state_and_local_government_taxes,50000_to_60000,50000,60000,State and Local Government Taxes,"$50,000 - $60,000",208,116,39
+,,,,,,,,state_and_local_government_taxes,60000_to_80000,60000,80000,State and Local Government Taxes,"$60,000 - $80,000",742,436,39
+,,,,,,,,state_and_local_government_taxes,80000_to_100000,80000,100000,State and Local Government Taxes,"$80,000 - $100,000",1048,881,39
+,,,,,,,,state_and_local_government_taxes,100000_to_150000,100000,150000,State and Local Government Taxes,"$100,000 - $150,000",3464,4630,39
+,,,,,,,,state_and_local_government_taxes,150000_to_200000,150000,200000,State and Local Government Taxes,"$150,000 - $200,000",3108,5673,39
+,,,,,,,,state_and_local_government_taxes,200000_to_500000,200000,500000,State and Local Government Taxes,"$200,000 - $500,000",9982,35269,39
+,,,,,,,,state_and_local_government_taxes,500000_to_1000000,500000,1000000,State and Local Government Taxes,"$500,000 - $1,000,000",2073,10170,39
+,,,,,,,,state_and_local_government_taxes,1000000_or_more,1000000,,State and Local Government Taxes,"$1,000,000 or more",862,1334,39
+,,,,,,,,state_and_local_government_taxes,all,,,State and Local Government Taxes,Total,21803,58636,39
+,,,,,,,,medical_expenses_deduction,less_than_15000,,15000,Medical Expenses Deduction,"Less than $15,000",---,---,39
+,,,,,,,,medical_expenses_deduction,15000_to_30000,15000,30000,Medical Expenses Deduction,"$15,000 - $30,000",23,7,39
+,,,,,,,,medical_expenses_deduction,30000_to_40000,30000,40000,Medical Expenses Deduction,"$30,000 - $40,000",60,39,39
+,,,,,,,,medical_expenses_deduction,40000_to_50000,40000,50000,Medical Expenses Deduction,"$40,000 - $50,000",74,62,39
+,,,,,,,,medical_expenses_deduction,50000_to_60000,50000,60000,Medical Expenses Deduction,"$50,000 - $60,000",128,126,39
+,,,,,,,,medical_expenses_deduction,60000_to_80000,60000,80000,Medical Expenses Deduction,"$60,000 - $80,000",508,616,39
+,,,,,,,,medical_expenses_deduction,80000_to_100000,80000,100000,Medical Expenses Deduction,"$80,000 - $100,000",560,891,39
+,,,,,,,,medical_expenses_deduction,100000_to_150000,100000,150000,Medical Expenses Deduction,"$100,000 - $150,000",1294,3121,39
+,,,,,,,,medical_expenses_deduction,150000_to_200000,150000,200000,Medical Expenses Deduction,"$150,000 - $200,000",856,2783,39
+,,,,,,,,medical_expenses_deduction,200000_to_500000,200000,500000,Medical Expenses Deduction,"$200,000 - $500,000",1261,6952,39
+,,,,,,,,medical_expenses_deduction,500000_to_1000000,500000,1000000,Medical Expenses Deduction,"$500,000 - $1,000,000",62,931,39
+,,,,,,,,medical_expenses_deduction,1000000_or_more,1000000,,Medical Expenses Deduction,"$1,000,000 or more",14,546,39
+,,,,,,,,medical_expenses_deduction,all,,,Medical Expenses Deduction,Total,4840,16074,39
+,,,,,,,,mortgage_interest_deduction,less_than_15000,,15000,Mortgage Interest Deduction,"Less than $15,000",[6],[4],40
+,,,,,,,,mortgage_interest_deduction,15000_to_30000,15000,30000,Mortgage Interest Deduction,"$15,000 - $30,000",48,16,40
+,,,,,,,,mortgage_interest_deduction,30000_to_40000,30000,40000,Mortgage Interest Deduction,"$30,000 - $40,000",76,43,40
+,,,,,,,,mortgage_interest_deduction,40000_to_50000,40000,50000,Mortgage Interest Deduction,"$40,000 - $50,000",98,67,40
+,,,,,,,,mortgage_interest_deduction,50000_to_60000,50000,60000,Mortgage Interest Deduction,"$50,000 - $60,000",159,130,40
+,,,,,,,,mortgage_interest_deduction,60000_to_80000,60000,80000,Mortgage Interest Deduction,"$60,000 - $80,000",517,366,40
+,,,,,,,,mortgage_interest_deduction,80000_to_100000,80000,100000,Mortgage Interest Deduction,"$80,000 - $100,000",806,831,40
+,,,,,,,,mortgage_interest_deduction,100000_to_150000,100000,150000,Mortgage Interest Deduction,"$100,000 - $150,000",2809,4307,40
+,,,,,,,,mortgage_interest_deduction,150000_to_200000,150000,200000,Mortgage Interest Deduction,"$150,000 - $200,000",2488,5075,40
+,,,,,,,,mortgage_interest_deduction,200000_to_500000,200000,500000,Mortgage Interest Deduction,"$200,000 - $500,000",8407,27784,40
+,,,,,,,,mortgage_interest_deduction,500000_to_1000000,500000,1000000,Mortgage Interest Deduction,"$500,000 - $1,000,000",1655,9423,40
+,,,,,,,,mortgage_interest_deduction,1000000_or_more,1000000,,Mortgage Interest Deduction,"$1,000,000 or more",709,4949,40
+,,,,,,,,mortgage_interest_deduction,all,,,Mortgage Interest Deduction,Total,17772,52991,40
+,,,,,,,,student_loan_interest_deduction,less_than_15000,,15000,Student Loan Interest Deduction,"Less than $15,000",47,3,40
+,,,,,,,,student_loan_interest_deduction,15000_to_30000,15000,30000,Student Loan Interest Deduction,"$15,000 - $30,000",610,68,40
+,,,,,,,,student_loan_interest_deduction,30000_to_40000,30000,40000,Student Loan Interest Deduction,"$30,000 - $40,000",942,127,40
+,,,,,,,,student_loan_interest_deduction,40000_to_50000,40000,50000,Student Loan Interest Deduction,"$40,000 - $50,000",1151,181,40
+,,,,,,,,student_loan_interest_deduction,50000_to_60000,50000,60000,Student Loan Interest Deduction,"$50,000 - $60,000",1301,221,40
+,,,,,,,,student_loan_interest_deduction,60000_to_80000,60000,80000,Student Loan Interest Deduction,"$60,000 - $80,000",2464,569,40
+,,,,,,,,student_loan_interest_deduction,80000_to_100000,80000,100000,Student Loan Interest Deduction,"$80,000 - $100,000",2008,461,40
+,,,,,,,,student_loan_interest_deduction,100000_to_150000,100000,150000,Student Loan Interest Deduction,"$100,000 - $150,000",2244,436,40
+,,,,,,,,student_loan_interest_deduction,150000_to_200000,150000,200000,Student Loan Interest Deduction,"$150,000 - $200,000",1705,522,40
+,,,,,,,,student_loan_interest_deduction,200000_to_500000,200000,500000,Student Loan Interest Deduction,"$200,000 - $500,000",275,16,40
+,,,,,,,,student_loan_interest_deduction,500000_to_1000000,500000,1000000,Student Loan Interest Deduction,"$500,000 - $1,000,000",---,---,40
+,,,,,,,,student_loan_interest_deduction,1000000_or_more,1000000,,Student Loan Interest Deduction,"$1,000,000 or more",---,---,40
+,,,,,,,,student_loan_interest_deduction,all,,,Student Loan Interest Deduction,Total,12746,2602,40
+,,,,,,,,dependent_care_credit,less_than_15000,,15000,Dependent Care Credit,"Less than $15,000",3,[4],41
+,,,,,,,,dependent_care_credit,15000_to_30000,15000,30000,Dependent Care Credit,"$15,000 - $30,000",16,4,41
+,,,,,,,,dependent_care_credit,30000_to_40000,30000,40000,Dependent Care Credit,"$30,000 - $40,000",84,38,41
+,,,,,,,,dependent_care_credit,40000_to_50000,40000,50000,Dependent Care Credit,"$40,000 - $50,000",180,120,41
+,,,,,,,,dependent_care_credit,50000_to_60000,50000,60000,Dependent Care Credit,"$50,000 - $60,000",261,219,41
+,,,,,,,,dependent_care_credit,60000_to_80000,60000,80000,Dependent Care Credit,"$60,000 - $80,000",463,452,41
+,,,,,,,,dependent_care_credit,80000_to_100000,80000,100000,Dependent Care Credit,"$80,000 - $100,000",453,460,41
+,,,,,,,,dependent_care_credit,100000_to_150000,100000,150000,Dependent Care Credit,"$100,000 - $150,000",964,985,41
+,,,,,,,,dependent_care_credit,150000_to_200000,150000,200000,Dependent Care Credit,"$150,000 - $200,000",1005,1197,41
+,,,,,,,,dependent_care_credit,200000_to_500000,200000,500000,Dependent Care Credit,"$200,000 - $500,000",2294,2732,41
+,,,,,,,,dependent_care_credit,500000_to_1000000,500000,1000000,Dependent Care Credit,"$500,000 - $1,000,000",353,574,41
+,,,,,,,,dependent_care_credit,1000000_or_more,1000000,,Dependent Care Credit,"$1,000,000 or more",107,170,41
+,,,,,,,,dependent_care_credit,all,,,Dependent Care Credit,Total,6183,6950,41
+,,,,,,,,earned_income_credit,less_than_15000,,15000,Earned Income Credit,"Less than $15,000",5611,7680,41
+,,,,,,,,earned_income_credit,15000_to_30000,15000,30000,Earned Income Credit,"$15,000 - $30,000",7113,27137,41
+,,,,,,,,earned_income_credit,30000_to_40000,30000,40000,Earned Income Credit,"$30,000 - $40,000",3112,13150,41
+,,,,,,,,earned_income_credit,40000_to_50000,40000,50000,Earned Income Credit,"$40,000 - $50,000",2761,8698,41
+,,,,,,,,earned_income_credit,50000_to_60000,50000,60000,Earned Income Credit,"$50,000 - $60,000",2344,5582,41
+,,,,,,,,earned_income_credit,60000_to_80000,60000,80000,Earned Income Credit,"$60,000 - $80,000",2126,3711,41
+,,,,,,,,earned_income_credit,80000_to_100000,80000,100000,Earned Income Credit,"$80,000 - $100,000",501,882,41
+,,,,,,,,earned_income_credit,100000_to_150000,100000,150000,Earned Income Credit,"$100,000 - $150,000",84,112,41
+,,,,,,,,earned_income_credit,150000_to_200000,150000,200000,Earned Income Credit,"$150,000 - $200,000",1,1,41
+,,,,,,,,earned_income_credit,200000_to_500000,200000,500000,Earned Income Credit,"$200,000 - $500,000",---,---,41
+,,,,,,,,earned_income_credit,500000_to_1000000,500000,1000000,Earned Income Credit,"$500,000 - $1,000,000",---,---,41
+,,,,,,,,earned_income_credit,1000000_or_more,1000000,,Earned Income Credit,"$1,000,000 or more",---,---,41
+,,,,,,,,earned_income_credit,all,,,Earned Income Credit,Total,23653,66953,41
+,,,,,,,,child_tax_credit,less_than_15000,,15000,Child Tax Credit,"Less than $15,000",1476,1693,42
+,,,,,,,,child_tax_credit,15000_to_30000,15000,30000,Child Tax Credit,"$15,000 - $30,000",4404,9485,42
+,,,,,,,,child_tax_credit,30000_to_40000,30000,40000,Child Tax Credit,"$30,000 - $40,000",2994,7452,42
+,,,,,,,,child_tax_credit,40000_to_50000,40000,50000,Child Tax Credit,"$40,000 - $50,000",2939,7577,42
+,,,,,,,,child_tax_credit,50000_to_60000,50000,60000,Child Tax Credit,"$50,000 - $60,000",2822,7860,42
+,,,,,,,,child_tax_credit,60000_to_80000,60000,80000,Child Tax Credit,"$60,000 - $80,000",5061,13997,42
+,,,,,,,,child_tax_credit,80000_to_100000,80000,100000,Child Tax Credit,"$80,000 - $100,000",3855,10971,42
+,,,,,,,,child_tax_credit,100000_to_150000,100000,150000,Child Tax Credit,"$100,000 - $150,000",7715,23015,42
+,,,,,,,,child_tax_credit,150000_to_200000,150000,200000,Child Tax Credit,"$150,000 - $200,000",5171,16579,42
+,,,,,,,,child_tax_credit,200000_to_500000,200000,500000,Child Tax Credit,"$200,000 - $500,000",8744,28687,42
+,,,,,,,,child_tax_credit,500000_to_1000000,500000,1000000,Child Tax Credit,"$500,000 - $1,000,000",141,243,42
+,,,,,,,,child_tax_credit,1000000_or_more,1000000,,Child Tax Credit,"$1,000,000 or more",---,---,42
+,,,,,,,,child_tax_credit,all,,,Child Tax Credit,Total,45322,127559,42
+,,,,,,,,education_credits,less_than_15000,,15000,Education Credits,"Less than $15,000",969,876,42
+,,,,,,,,education_credits,15000_to_30000,15000,30000,Education Credits,"$15,000 - $30,000",1601,1588,42
+,,,,,,,,education_credits,30000_to_40000,30000,40000,Education Credits,"$30,000 - $40,000",1054,1437,42
+,,,,,,,,education_credits,40000_to_50000,40000,50000,Education Credits,"$40,000 - $50,000",938,1444,42
+,,,,,,,,education_credits,50000_to_60000,50000,60000,Education Credits,"$50,000 - $60,000",709,1174,42
+,,,,,,,,education_credits,60000_to_80000,60000,80000,Education Credits,"$60,000 - $80,000",1247,2179,42
+,,,,,,,,education_credits,80000_to_100000,80000,100000,Education Credits,"$80,000 - $100,000",721,1091,42
+,,,,,,,,education_credits,100000_to_150000,100000,150000,Education Credits,"$100,000 - $150,000",1187,2358,42
+,,,,,,,,education_credits,150000_to_200000,150000,200000,Education Credits,"$150,000 - $200,000",583,777,42
+,,,,,,,,education_credits,200000_to_500000,200000,500000,Education Credits,"$200,000 - $500,000",---,---,42
+,,,,,,,,education_credits,500000_to_1000000,500000,1000000,Education Credits,"$500,000 - $1,000,000",---,---,42
+,,,,,,,,education_credits,1000000_or_more,1000000,,Education Credits,"$1,000,000 or more",---,---,42
+,,,,,,,,education_credits,all,,,Education Credits,Total,9009,12924,42
