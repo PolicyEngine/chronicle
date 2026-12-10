@@ -58,9 +58,9 @@ notes:
   portion. Footnote 2 gives the income concept used to place tax returns into classes
   (adjusted gross income plus listed items), which the bound columns call
   jct_classification_income. The bounds restate the class label as the package reads
-  it: JCT prints each class as a range ("$15,000 - $30,000") without saying which end it
-  includes, and the package takes the lower bound as included and the upper bound as
-  excluded. Table 3 excludes individuals who are dependents of other taxpayers and taxpayers
+  it: JCT prints the classes between "Less than $15,000" and "$1,000,000 or more" as
+  ranges ("$15,000 - $30,000") without saying which end a range includes, and the package
+  takes the lower bound as included and the upper bound as excluded. Table 3 excludes individuals who are dependents of other taxpayers and taxpayers
   with negative income (footnote 1).
 
   '
