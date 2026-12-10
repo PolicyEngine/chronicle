@@ -9,7 +9,7 @@ Expenditures for Fiscal Years 2026-2030" (JCX-56-26, December 8, 2026):
   declarations, and 12 more;
 - the fiscal year 2026 Individuals entries of footnote 2 of Table 1, the outlay
   effects of the refundable credits on five of those lines;
-- every cell of Table 3, the distribution of ten items by expanded-income class
+- every cell of Table 3, the distribution of ten items by income class
   at 2026 rates and income levels (returns in thousands, amounts in millions of
   dollars), with one fact for each cell that holds a number.
 
@@ -42,8 +42,8 @@ PACKAGES_ROOT = REPO_ROOT / "packages"
 PACKAGE = "jct-tax-expenditures-2026"
 PREDECESSOR = "jct-tax-expenditures-2025"
 CSV_PATH = DATA / "tax_expenditures_2026" / "jct_tax_expenditures_2026.csv"
-CSV_SHA256 = "8dfe6d142a179f21e77c23d387884d8c1e802296c01067ee91d68b1c44762139"
-CSV_SIZE = 24_683
+CSV_SHA256 = "a6e945418f145c9c00df56cfe25d16dcbb54aa1f6d3d0e292eba82572526ffeb"
+CSV_SIZE = 24_856
 RAW_ONLY = DATA / "tax_expenditures_2026_raw_only"
 PDF = RAW_ONLY / "x-56-26.pdf"
 PDF_SHA256 = "0875d7d7690c56e3c57e02f5ede1d020ab9387ea562b88fa978413d315bec626"
@@ -341,7 +341,7 @@ def table_1_csv(csv_rows):
 @pytest.fixture(scope="module")
 def table_3_csv(csv_rows):
     return {
-        (row["distribution_item"], row["expanded_income_class"]): row
+        (row["distribution_item"], row["income_class"]): row
         for row in csv_rows
         if row["distribution_item"]
     }
@@ -546,7 +546,7 @@ def test_every_table_3_cell_is_its_printed_entry(pdf_text, csv_rows, table_3_csv
         for income_class in INCOME_CLASSES
     ]
     assert [
-        (row["distribution_item"], row["expanded_income_class"])
+        (row["distribution_item"], row["income_class"])
         for row in csv_rows[len(TABLE_1_ROWS) :]
     ] == expected_keys
     for page, (printed, _, items) in TABLE_3_PAGES.items():
@@ -569,10 +569,10 @@ def test_every_table_3_cell_is_its_printed_entry(pdf_text, csv_rows, table_3_csv
                     assert row[column] == stored, (item, income_class, column)
                 assert row["jct_table_3_item_label"] == heading
                 assert row["jct_table_3_income_class_label"] == label
-                assert row["jct_expanded_income_lower_bound"] == (
+                assert row["jct_classification_income_lower_bound"] == (
                     "" if lower is None else str(lower)
                 )
-                assert row["jct_expanded_income_upper_bound"] == (
+                assert row["jct_classification_income_upper_bound"] == (
                     "" if upper is None else str(upper)
                 )
                 assert int(row["jct_table_3_printed_page"]) == printed
@@ -647,14 +647,14 @@ def test_facts_are_the_published_values(built, table_3_csv):
         _, lower, upper = INCOME_CLASSES[income_class]
         assert fact.filters == {
             "distribution_item": item,
-            "expanded_income_class": income_class,
+            "income_class": income_class,
         }
         assert fact.measure.concept == f"jct.individual_tax_expenditure_{measure}"
         assert fact.measure.unit == TABLE_3_MEASURES[measure][1]
         bounds = {
             (c.operator, c.value)
             for c in fact.constraints
-            if c.variable == "jct_expanded_income"
+            if c.variable == "jct_classification_income"
         }
         assert bounds == {
             *([(">=", lower)] if lower is not None else []),
@@ -820,7 +820,7 @@ def test_table_3_record_sets_declare_a_row_for_each_printed_number(table_3_csv):
             record_set["period_type"],
             record_set["period"],
         ) == ("model_output", "source_projection", "tax_year", 2026)
-        assert record_set["groupby_dimension"] == "jct.expanded_income_class"
+        assert record_set["groupby_dimension"] == "jct.income_class"
         assert record_set["shared_filters"] == {"distribution_item": item}
         printed = [
             income_class
@@ -841,14 +841,14 @@ def test_table_3_record_sets_declare_a_row_for_each_printed_number(table_3_csv):
                     "label": "Table 3 item",
                 }
             ]
-            assert row["filters"] == {"expanded_income_class": income_class}
+            assert row["filters"] == {"income_class": income_class}
             assert row["table_record_kind"] == (
                 "total" if income_class == "all" else "detail"
             )
             bounds = [
                 (c["operator"], c["value"])
                 for c in row.get("constraints", [])
-                if c["variable"] == "jct_expanded_income"
+                if c["variable"] == "jct_classification_income"
             ]
             assert bounds == [
                 *([(">=", lower)] if lower is not None else []),
@@ -861,3 +861,64 @@ def test_table_3_record_sets_declare_a_row_for_each_printed_number(table_3_csv):
         )
         assert declared["unit"] == unit
         assert Decimal(declared["value_scale"]) == scale
+
+
+# Table 3's footnotes, as printed (PDF pages 44 and 45), and the items they
+# qualify.
+TABLE_3_FOOTNOTES = {
+    "[1]": (
+        44,
+        "Excludes individuals who are dependents of other taxpayers and "
+        "taxpayers with negative income.",
+        TABLE_3_ITEMS,
+    ),
+    "[3]": (
+        44,
+        "Includes both the above-the-line deduction and the itemized deduction "
+        "for charitable contributions.",
+        ["charitable_contributions_deduction"],
+    ),
+    "[5]": (
+        45,
+        "Includes itemized deductions for medical expenses only.",
+        ["medical_expenses_deduction"],
+    ),
+    "[7]": (
+        45,
+        "Includes the refundable portion.",
+        ["earned_income_credit", "child_tax_credit", "education_credits"],
+    ),
+}
+
+
+def test_table_3_facts_carry_its_universe_and_item_footnotes(pdf_text, built):
+    """Footnote 1 (the universe) and the item footnotes 3, 5 and 7 reach every
+    Table 3 fact through its measure's evidence notes; no constraint encodes
+    them."""
+    _, facts = built
+    notes = {}
+    for fact in facts:
+        if fact.source_record_id.startswith("jct.tax_expenditure_distribution."):
+            item = fact.filters["distribution_item"]
+            notes.setdefault(item, set()).add(fact.measure.concept_evidence_notes)
+
+    assert set(notes) == set(TABLE_3_ITEMS)
+    for mark, (page, text, items) in TABLE_3_FOOTNOTES.items():
+        assert _contains(pdf_text[page], f"{mark} {text}"), mark
+        for item in TABLE_3_ITEMS:
+            (note,) = notes[item]
+            if mark == "[1]":
+                assert f"Footnote 1: {text[0].lower()}{text[1:]}" in note, item
+            else:
+                carried = f"Footnote {mark[1]} on the item: "
+                carried += f"{text[0].lower()}{text[1:]}"
+                assert (carried in note) == (item in items), (mark, item)
+    # Footnote 2 of Table 1: each outlay effect is a part of its line's
+    # revenue loss, and the outlay measure says so.
+    outlay_notes = {
+        fact.measure.concept_evidence_notes
+        for fact in facts
+        if fact.source_record_id.endswith(".outlay_effect")
+    }
+    (outlay_note,) = outlay_notes
+    assert "part of the same line's revenue loss" in outlay_note

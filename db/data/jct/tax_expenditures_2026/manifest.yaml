@@ -17,16 +17,16 @@ files:
   2026:
     filename: jct_tax_expenditures_2026.csv
     source_url: https://www.jct.gov/publications/2026/jcx-56-26/
-    sha256: 8dfe6d142a179f21e77c23d387884d8c1e802296c01067ee91d68b1c44762139
-    size_bytes: 24683
+    sha256: a6e945418f145c9c00df56cfe25d16dcbb54aa1f6d3d0e292eba82572526ffeb
+    size_bytes: 24856
     source_table: Estimates of Federal Tax Expenditures for Fiscal Years 2026-2030
     year: 2026
     storage:
       r2:
         provider: r2
         bucket: ledger-raw
-        key: raw/jct/jct-tax-expenditures-2026/2026/8dfe6d142a179f21e77c23d387884d8c1e802296c01067ee91d68b1c44762139/jct_tax_expenditures_2026.csv
-        uri: r2://ledger-raw/raw/jct/jct-tax-expenditures-2026/2026/8dfe6d142a179f21e77c23d387884d8c1e802296c01067ee91d68b1c44762139/jct_tax_expenditures_2026.csv
+        key: raw/jct/jct-tax-expenditures-2026/2026/a6e945418f145c9c00df56cfe25d16dcbb54aa1f6d3d0e292eba82572526ffeb/jct_tax_expenditures_2026.csv
+        uri: r2://ledger-raw/raw/jct/jct-tax-expenditures-2026/2026/a6e945418f145c9c00df56cfe25d16dcbb54aa1f6d3d0e292eba82572526ffeb/jct_tax_expenditures_2026.csv
 notes:
 - 'Rows 2 to 26 of the CSV are Table 1 lines: the Individuals block only (the Corporations
   block is not read). JCX-56-26 gives Table 1 by federal fiscal year, in billions of dollars,
@@ -46,14 +46,22 @@ notes:
 
   '
 - 'Rows 27 to 156 are Table 3 (printed pages 38 to 42): ten items, each with JCT''s twelve
-  expanded-income classes and its total, in the order JCT prints them. returns_thousands
-  and amount_millions_usd keep JCT''s units (returns in thousands, money amounts in millions
-  of dollars) without the dollar signs and thousands separators, and keep JCT''s markers as
-  printed: "---", "[4]" (positive tax expenditure of less than $500,000) and "[6]" (less
-  than 500 returns). jct_table_3_item_label is the column heading without footnote marks,
-  and the expanded-income bounds restate the class label; the classes run from the lower
-  bound up to, not including, the upper bound. Table 3 excludes individuals who are dependents
-  of other taxpayers and taxpayers with negative income (footnote 1).
+  income classes and its total, in the order JCT prints them. returns_thousands and
+  amount_millions_usd keep JCT''s units (returns in thousands, money amounts in millions
+  of dollars) without the dollar signs and thousands separators, and keep JCT''s markers
+  as printed: "---", "[4]" (positive tax expenditure of less than $500,000) and "[6]"
+  (less than 500 returns). jct_table_3_item_label is the column heading without footnote
+  marks. The headings carry three footnotes: [3] the charitable contributions deduction
+  includes both the above-the-line deduction and the itemized deduction; [5] the medical
+  expenses deduction includes itemized deductions for medical expenses only; [7] the
+  earned income credit, the child tax credit and the education credits include the refundable
+  portion. Footnote 2 gives the income concept used to place tax returns into classes
+  (adjusted gross income plus listed items), which the bound columns call
+  jct_classification_income. The bounds restate the class label as the package reads
+  it: JCT prints each class as a range ("$15,000 - $30,000") without saying which end it
+  includes, and the package takes the lower bound as included and the upper bound as
+  excluded. Table 3 excludes individuals who are dependents of other taxpayers and taxpayers
+  with negative income (footnote 1).
 
   '
 - 'The CSV is a manual extract of the publisher PDF (x-56-26.pdf), which the maintainer
