@@ -1,0 +1,1 @@
+Register CBO's January 2026 Social Security area population (`cbo-ss-area-population-2026-01`) and SSA's 2024 Trustees Report population table (`ssa-trustees-population-tr2024`) raw-only, each pinned by sha256, so Microcosm's US static aging can check the bytes it reads.
