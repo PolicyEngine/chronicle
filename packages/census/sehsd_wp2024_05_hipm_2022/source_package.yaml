@@ -63,7 +63,7 @@ record_sets:
   entity_role: poverty_universe
   domain: poverty
   provenance_class: survey_aggregate
-  survey_instrument: Current Population Survey Annual Social and Economic Supplement
+  survey_instrument: CPS ASEC
   assertion: observation
   groupby_dimension: census.sehsd_hipm.table_column
   shared_filters: {}
@@ -330,7 +330,7 @@ record_sets:
   entity_role: poverty_universe
   domain: poverty
   provenance_class: survey_aggregate
-  survey_instrument: Current Population Survey Annual Social and Economic Supplement
+  survey_instrument: CPS ASEC
   assertion: observation
   groupby_dimension: census.sehsd_hipm.table_column
   shared_filters: {}
@@ -598,7 +598,7 @@ record_sets:
   entity_role: poverty_universe
   domain: poverty
   provenance_class: survey_aggregate
-  survey_instrument: Current Population Survey Annual Social and Economic Supplement
+  survey_instrument: CPS ASEC
   assertion: observation
   groupby_dimension: census.sehsd_hipm.table_column
   shared_filters: {}
@@ -865,7 +865,7 @@ record_sets:
   entity_role: poverty_universe
   domain: poverty
   provenance_class: survey_aggregate
-  survey_instrument: Current Population Survey Annual Social and Economic Supplement
+  survey_instrument: CPS ASEC
   assertion: observation
   groupby_dimension: census.sehsd_hipm.table_column
   shared_filters: {}
@@ -1133,7 +1133,7 @@ record_sets:
   entity_role: poverty_universe
   domain: poverty
   provenance_class: survey_aggregate
-  survey_instrument: Current Population Survey Annual Social and Economic Supplement
+  survey_instrument: CPS ASEC
   assertion: observation
   groupby_dimension: census.sehsd_hipm.table_column
   shared_filters: {}
@@ -1400,7 +1400,7 @@ record_sets:
   entity_role: poverty_universe
   domain: poverty
   provenance_class: survey_aggregate
-  survey_instrument: Current Population Survey Annual Social and Economic Supplement
+  survey_instrument: CPS ASEC
   assertion: observation
   groupby_dimension: census.sehsd_hipm.table_column
   shared_filters: {}
@@ -1669,7 +1669,7 @@ record_sets:
   entity_role: poverty_universe
   domain: poverty
   provenance_class: survey_aggregate
-  survey_instrument: Current Population Survey Annual Social and Economic Supplement
+  survey_instrument: CPS ASEC
   assertion: observation
   groupby_dimension: census.sehsd_hipm.table_column
   shared_filters:
@@ -1942,7 +1942,7 @@ record_sets:
   entity_role: poverty_universe
   domain: poverty
   provenance_class: survey_aggregate
-  survey_instrument: Current Population Survey Annual Social and Economic Supplement
+  survey_instrument: CPS ASEC
   assertion: observation
   groupby_dimension: census.sehsd_hipm.table_column
   shared_filters:
@@ -2215,7 +2215,7 @@ record_sets:
   entity_role: poverty_universe
   domain: poverty
   provenance_class: survey_aggregate
-  survey_instrument: Current Population Survey Annual Social and Economic Supplement
+  survey_instrument: CPS ASEC
   assertion: observation
   groupby_dimension: census.sehsd_hipm.table_column
   shared_filters: {}
@@ -2482,7 +2482,7 @@ record_sets:
   entity_role: poverty_universe
   domain: poverty
   provenance_class: survey_aggregate
-  survey_instrument: Current Population Survey Annual Social and Economic Supplement
+  survey_instrument: CPS ASEC
   assertion: observation
   groupby_dimension: census.sehsd_hipm.table_column
   shared_filters: {}
@@ -2750,7 +2750,7 @@ record_sets:
   entity_role: poverty_universe
   domain: poverty
   provenance_class: survey_aggregate
-  survey_instrument: Current Population Survey Annual Social and Economic Supplement
+  survey_instrument: CPS ASEC
   assertion: observation
   groupby_dimension: census.sehsd_hipm.table_column
   shared_filters: {}
@@ -3017,7 +3017,7 @@ record_sets:
   entity_role: poverty_universe
   domain: poverty
   provenance_class: survey_aggregate
-  survey_instrument: Current Population Survey Annual Social and Economic Supplement
+  survey_instrument: CPS ASEC
   assertion: observation
   groupby_dimension: census.sehsd_hipm.table_column
   shared_filters: {}
@@ -3288,7 +3288,7 @@ record_sets:
   entity_role: poverty_universe
   domain: poverty
   provenance_class: survey_aggregate
-  survey_instrument: Current Population Survey Annual Social and Economic Supplement
+  survey_instrument: CPS ASEC
   assertion: observation
   groupby_dimension: census.sehsd_hipm.table_column
   shared_filters:
@@ -3563,7 +3563,7 @@ record_sets:
   entity_role: poverty_universe
   domain: poverty
   provenance_class: survey_aggregate
-  survey_instrument: Current Population Survey Annual Social and Economic Supplement
+  survey_instrument: CPS ASEC
   assertion: observation
   groupby_dimension: census.sehsd_hipm.table_column
   shared_filters:
@@ -3838,7 +3838,7 @@ record_sets:
   entity_role: poverty_universe
   domain: poverty
   provenance_class: survey_aggregate
-  survey_instrument: Current Population Survey Annual Social and Economic Supplement
+  survey_instrument: CPS ASEC
   assertion: observation
   groupby_dimension: census.sehsd_hipm.table_column
   shared_filters: {}
@@ -4107,7 +4107,7 @@ record_sets:
   entity_role: poverty_universe
   domain: poverty
   provenance_class: survey_aggregate
-  survey_instrument: Current Population Survey Annual Social and Economic Supplement
+  survey_instrument: CPS ASEC
   assertion: observation
   groupby_dimension: census.sehsd_hipm.table_column
   shared_filters: {}
@@ -4375,7 +4375,7 @@ record_sets:
   entity_role: poverty_universe
   domain: poverty
   provenance_class: survey_aggregate
-  survey_instrument: Current Population Survey Annual Social and Economic Supplement
+  survey_instrument: CPS ASEC
   assertion: observation
   groupby_dimension: census.sehsd_hipm.table_column
   shared_filters: {}
@@ -4642,7 +4642,7 @@ record_sets:
   entity_role: poverty_universe
   domain: poverty
   provenance_class: survey_aggregate
-  survey_instrument: Current Population Survey Annual Social and Economic Supplement
+  survey_instrument: CPS ASEC
   assertion: observation
   groupby_dimension: census.sehsd_hipm.table_column
   shared_filters: {}
@@ -4910,7 +4910,7 @@ record_sets:
   entity_role: poverty_universe
   domain: poverty
   provenance_class: survey_aggregate
-  survey_instrument: Current Population Survey Annual Social and Economic Supplement
+  survey_instrument: CPS ASEC
   assertion: observation
   groupby_dimension: census.sehsd_hipm.table_column
   shared_filters: {}
@@ -5177,7 +5177,7 @@ record_sets:
   entity_role: poverty_universe
   domain: poverty
   provenance_class: survey_aggregate
-  survey_instrument: Current Population Survey Annual Social and Economic Supplement
+  survey_instrument: CPS ASEC
   assertion: observation
   groupby_dimension: census.sehsd_hipm.table_column
   shared_filters: {}
@@ -5445,7 +5445,7 @@ record_sets:
   entity_role: poverty_universe
   domain: poverty
   provenance_class: survey_aggregate
-  survey_instrument: Current Population Survey Annual Social and Economic Supplement
+  survey_instrument: CPS ASEC
   assertion: observation
   groupby_dimension: census.sehsd_hipm.table_column
   shared_filters: {}
@@ -5712,7 +5712,7 @@ record_sets:
   entity_role: poverty_universe
   domain: poverty
   provenance_class: survey_aggregate
-  survey_instrument: Current Population Survey Annual Social and Economic Supplement
+  survey_instrument: CPS ASEC
   assertion: observation
   groupby_dimension: census.sehsd_hipm.table_column
   shared_filters: {}

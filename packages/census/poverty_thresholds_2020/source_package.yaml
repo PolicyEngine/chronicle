@@ -60,7 +60,7 @@ record_sets:
   entity_role: poverty_threshold_family_unit
   domain: poverty_thresholds
   provenance_class: survey_aggregate
-  survey_instrument: Current Population Survey Annual Social and Economic Supplement (CPS ASEC)
+  survey_instrument: CPS ASEC
   period_coverage:
     start_date: '2020-01-01'
     end_date: '2020-12-31'
@@ -498,7 +498,7 @@ record_sets:
   entity_role: poverty_threshold_family_unit
   domain: poverty_thresholds
   provenance_class: survey_aggregate
-  survey_instrument: Current Population Survey Annual Social and Economic Supplement (CPS ASEC)
+  survey_instrument: CPS ASEC
   period_coverage:
     start_date: '2020-01-01'
     end_date: '2020-12-31'
@@ -640,7 +640,7 @@ record_sets:
   entity_role: poverty_threshold_family_unit
   domain: poverty_thresholds
   provenance_class: survey_aggregate
-  survey_instrument: Current Population Survey Annual Social and Economic Supplement (CPS ASEC)
+  survey_instrument: CPS ASEC
   period_coverage:
     start_date: '2020-01-01'
     end_date: '2020-12-31'
