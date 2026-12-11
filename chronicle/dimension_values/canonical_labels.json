@@ -47,7 +47,8 @@
       "ed-fsa-portfolio-summary-fy2026-q3": 2026,
       "jct-obbba-revenue-estimates-2025": 2026,
       "jct-tax-expenditures-2024": 2024,
-      "jct-tax-expenditures-2025": 2025
+      "jct-tax-expenditures-2025": 2025,
+      "ny-dtf-pit-summary-dataset-2": 2024
     },
     "chosen_labels": [
       "age=85_plus",
