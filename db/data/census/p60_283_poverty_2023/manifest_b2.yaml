@@ -1,0 +1,38 @@
+source_id: census_cps_asec
+package_id: census-p60-283-table-b2-spm
+dataset: census_p60_283_b2
+publisher: U.S. Census Bureau
+source_page: https://www.census.gov/library/publications/2024/demo/p60-283.html
+table: 'Table B-2. Number and Percentage of People in Poverty Using the Supplemental
+  Poverty Measure by Age, Race, and Hispanic Origin: 2009 to 2023'
+vintage: 'Poverty in the United States: 2023 (P60-283)'
+notes: 'Sheet "TableB-2", titled "Table B-2. Number and Percentage of People in Poverty
+  Using the Supplemental Poverty Measure by Age, Race, and Hispanic Origin: 2009 to
+  2023" in A2. A3 states the units and timing: Population in thousands.  Margins of
+  error in thousands or percentage points as appropriate. Population as of March of
+  the following year. The table shows 2009 through 2023 by race, Hispanic origin,
+  and age. This package reads the 2023 row of the ALL RACES block. A236: 2 A margin
+  of error (MOE) is a measure of an estimate''s variability. The larger the MOE in
+  relation to the size of the estimate, the less reliable the estimate. This number,
+  when added to and subtracted from the estimate, forms the 90 percent confidence
+  interval. MOEs shown in this table are based on standard errors calculated using
+  replicate weights. A237: 3 Implementation of 2020 Census-based population controls.
+  A238: 4 Estimates reflect the implementation of revised Supplemental Poverty Measure
+  methodology. More information is provided in the SPM technical documentation available
+  at <https://www2.census.gov/programs-surveys/supplemental-poverty-measure/datasets/spm/spm_techdoc.pdf>.
+  Publisher Last-Modified was Tue, 10 Sep 2024 13:36:45 GMT.'
+files:
+  2023:
+    filename: tableB-2.xlsx
+    source_url: https://www2.census.gov/programs-surveys/demo/tables/p60/283/tableB-2.xlsx
+    sha256: c5938c06302e547583d35fc8d1480b6b726b288501c46b99d5965f517b4a245e
+    size_bytes: 41756
+    fetched_at: '2026-12-09T13:54:53+00:00'
+    source_urls:
+    - https://www2.census.gov/programs-surveys/demo/tables/p60/283/tableB-2.xlsx
+    storage:
+      r2:
+        provider: r2
+        bucket: ledger-raw
+        key: raw/census_cps_asec/census-p60-283-table-b2-spm/2023/c5938c06302e547583d35fc8d1480b6b726b288501c46b99d5965f517b4a245e/tableB-2.xlsx
+        uri: r2://ledger-raw/raw/census_cps_asec/census-p60-283-table-b2-spm/2023/c5938c06302e547583d35fc8d1480b6b726b288501c46b99d5965f517b4a245e/tableB-2.xlsx

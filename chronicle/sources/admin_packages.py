@@ -24,7 +24,13 @@ from openpyxl import load_workbook
 import yaml
 
 from chronicle.epoch import schema_id
+from chronicle.sources import census_poverty_threshold_packages
 from chronicle.sources.cells import decode_delimited_text
+from chronicle.sources.census_p60_packages import CENSUS_P60_BUILDERS
+from chronicle.sources.census_sehsd_hipm_packages import (
+    HIPM_PACKAGE_PATHS,
+    build_census_sehsd_hipm_package,
+)
 from chronicle.sources.us_poverty_gap_packages import (
     HUD_PSH_PACKAGE_ID,
     HUD_PSH_PACKAGE_PATH,
@@ -41,6 +47,12 @@ from chronicle.sources.us_poverty_gap_packages import (
     build_ssa_oasdi_table_5j1_package,
     build_usda_fns_school_food_package,
     build_usda_fns_wic_package,
+)
+from chronicle.sources.usda_fns_school_meal_packages import (
+    NSLP,
+    SBP,
+    build_fns_national_monthly_package,
+    build_fns_state_cash_payments_package,
 )
 from chronicle.yaml_io import safe_load as safe_load_yaml
 
@@ -614,11 +626,38 @@ PACKAGE_BUILDERS: dict[str, tuple[Path, Callable[[Path], dict[str, Any]]]] = {
         partial(build_irs_soi_county_package, year=2023),
     ),
     PEP_PACKAGE_ID: (PEP_PACKAGE_PATH, build_census_pep_county_package),
+    **CENSUS_P60_BUILDERS,
+    **{
+        f"{census_poverty_threshold_packages.PACKAGE_PREFIX}-{year}": (
+            Path(f"packages/census/poverty_thresholds_{year}/source_package.yaml"),
+            partial(
+                census_poverty_threshold_packages.build_census_poverty_thresholds_package,
+                year=year,
+            ),
+        )
+        for year in census_poverty_threshold_packages.YEARS
+    },
     SNAP_PACKAGE_ID: (SNAP_PACKAGE_PATH, build_usda_snap_monthly_package),
     WIC_PACKAGE_ID: (WIC_PACKAGE_PATH, build_usda_fns_wic_package),
     SCHOOL_FOOD_PACKAGE_ID: (
         SCHOOL_FOOD_PACKAGE_PATH,
         build_usda_fns_school_food_package,
+    ),
+    "usda-fns-nslp-national-monthly": (
+        Path("packages/usda_fns/nslp_national_monthly/source_package.yaml"),
+        partial(build_fns_national_monthly_package, program=NSLP),
+    ),
+    "usda-fns-nslp-state-cash-payments": (
+        Path("packages/usda_fns/nslp_state_cash_payments/source_package.yaml"),
+        partial(build_fns_state_cash_payments_package, program=NSLP),
+    ),
+    "usda-fns-sbp-national-monthly": (
+        Path("packages/usda_fns/sbp_national_monthly/source_package.yaml"),
+        partial(build_fns_national_monthly_package, program=SBP),
+    ),
+    "usda-fns-sbp-state-cash-payments": (
+        Path("packages/usda_fns/sbp_state_cash_payments/source_package.yaml"),
+        partial(build_fns_state_cash_payments_package, program=SBP),
     ),
     SSA_5J1_PACKAGE_ID: (SSA_5J1_PACKAGE_PATH, build_ssa_oasdi_table_5j1_package),
     HUD_PSH_PACKAGE_ID: (
@@ -629,6 +668,13 @@ PACKAGE_BUILDERS: dict[str, tuple[Path, Callable[[Path], dict[str, Any]]]] = {
         HUD_PSH_STATE_PACKAGE_PATH,
         build_hud_picture_subsidized_households_state_package,
     ),
+    **{
+        package_id: (
+            path,
+            partial(build_census_sehsd_hipm_package, package_id=package_id),
+        )
+        for package_id, path in HIPM_PACKAGE_PATHS.items()
+    },
 }
 
 
