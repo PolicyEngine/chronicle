@@ -1092,6 +1092,7 @@ SOURCE_PACKAGE_ALIASES = {
     "jct-obbba-revenue-estimates-2025": Path("jct/obbba_revenue_estimates_2025"),
     "jct-tax-expenditures-2024": Path("jct/tax_expenditures_2024"),
     "jct-tax-expenditures-2025": Path("jct/tax_expenditures_2025"),
+    "ny-dtf-pit-summary-dataset-2": Path("ny_dtf/pit_summary_dataset_2"),
     "slc-student-loan-borrower-forecasts-england-2025": Path(
         "slc/student_loan_borrower_forecasts_england_2025"
     ),
