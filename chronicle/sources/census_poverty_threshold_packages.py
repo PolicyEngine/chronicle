@@ -400,7 +400,7 @@ def _record_set(
     weighted_metadata = {}
     if weighted_asec_year is not None:
         weighted_metadata = {
-            "survey_instrument": f"{CPS_ASEC} (CPS ASEC)",
+            "survey_instrument": "CPS ASEC",
             "period_coverage": {
                 "start_date": f"{year}-01-01",
                 "end_date": f"{year}-12-31",
