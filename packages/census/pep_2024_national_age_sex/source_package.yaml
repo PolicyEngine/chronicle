@@ -875,6 +875,28 @@ record_sets:
           end: 100
       label: single-year age sequence
     table_record_kind: detail
+  - value_id: age_0
+    label: Age 0
+    ordinal: 19
+    row_number: 3
+    expected_row_header_column: B
+    expected_row_header: 0
+    constraints:
+    - variable: age
+      operator: '>='
+      value: 0
+      unit: years
+      label: Age lower bound
+    - variable: age
+      operator: <
+      value: 1
+      unit: years
+      label: Age upper bound
+    guard_cells:
+    - column: A
+      expected_value: 0
+      label: all sexes
+    table_record_kind: detail
   measures:
   - measure_id: population
     label: Resident population
