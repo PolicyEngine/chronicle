@@ -1,0 +1,373 @@
+schema_version: ledger.source_package.v1
+package_id: census-p60-290-table-4-spm
+label: 'Census P60-290 Table 4. Number and Percentage of People in Poverty Using the Supplemental Poverty
+  Measure: 2024 and 2025'
+fixture: false
+generated_by: uv run python -m chronicle.sources.admin_packages
+dimension_labels:
+  age_band: Age band
+  statistic: Statistic
+dimension_value_labels:
+  age_band:
+    all: All ages
+    under_18: Age under 18
+    18_to_64: Age 18 to 64
+    65_and_over: Age 65 and over
+  statistic:
+    estimate: Estimate
+    margin_of_error: Margin of error
+artifact:
+  source_name: census_cps_asec
+  source_table: 'P60-290 Table 4. Number and Percentage of People in Poverty Using the Supplemental Poverty
+    Measure: 2024 and 2025'
+  resource_package: db
+  resource_directory: data/census/p60_290_poverty_2025
+  manifest: manifest_4.yaml
+  vintage: p60_290
+  extracted_at: '2026-12-09'
+  extraction_method: Full xlsx_used_range parse of sheet 'Table 4'; guarded cell selection for the 2025
+    CPS ASEC income year.
+  parser: xlsx_used_range
+  artifact_year: 2025
+  sheet_name: Table 4
+  sheets:
+  - Table 4
+record_sets:
+- record_set_id: census_cps_asec.p60_290.table_4.people
+  record_set_spec_id: census_cps_asec.p60_290.table_4.people.v1
+  source_record_id_prefix: census_cps_asec.p60_290.table_4.people
+  sheet_name: Table 4
+  provenance_class: survey_aggregate
+  survey_instrument: CPS ASEC
+  period_type: calendar_year
+  period: 2025
+  period_coverage:
+    basis: calendar
+    start_date: '2025-01-01'
+    end_date: '2025-12-31'
+    source_period_label: '2025'
+    notes: CPS ASEC income year. The population is as of March of the following year (2026). Supplemental
+      Poverty Measure estimates and 90% margins of error.
+  geography_id: 0100000US
+  geography_level: country
+  geography_name: United States
+  geography_vintage: current
+  entity: person
+  domain: poverty
+  groupby_dimension: age_band
+  shared_filters: {}
+  shared_constraints: []
+  rows:
+  - value_id: all
+    label: All ages
+    ordinal: 0
+    row_number: 6
+    expected_row_header: '............All people'
+    guard_cells:
+    - column: A
+      row: 2
+      expected_value: 'Table 4.
+
+        Number and Percentage of People in Poverty Using the Supplemental Poverty Measure: 2024 and 2025'
+    - column: A
+      row: 3
+      expected_value: (Numbers in thousands. Margin of error in thousands or percentage points as appropriate.
+        People as of March of the following year. Information on confidentiality protection, sampling
+        error, nonsampling error, and definitions is available at <https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar26.pdf>)
+    - column: A
+      row: 4
+      expected_value: Characteristic
+    - column: B
+      row: 4
+      expected_value: SPM 20241
+    - column: F
+      row: 4
+      expected_value: SPM 2025
+    - column: A
+      row: 10
+      expected_value: Age
+    - column: A
+      row: 67
+      expected_value: '* An asterisk preceding an estimate indicates change is statistically different
+        from zero at the 90 percent confidence level.'
+    - column: A
+      row: 68
+      expected_value: Z Rounds to zero.
+    - column: A
+      row: 69
+      expected_value: 1 Estimates for 2024 may not match those published last year due to the implementation
+        of Vintage 2025 population controls.
+    - column: A
+      row: 70
+      expected_value: 2 A margin of error (MOE) is a measure of an estimate's variability. The larger
+        the MOE in relation to the size of the estimate, the less reliable the estimate. This number,
+        when added to and subtracted from the estimate, forms the 90 percent confidence interval. MOEs
+        shown in this table are based on standard errors calculated using replicate weights.
+    filters:
+      age_band: all
+    constraints:
+    - variable: age_band
+      operator: ==
+      value: all
+      label: Age band
+    table_record_kind: total
+  - value_id: under_18
+    label: Age under 18
+    ordinal: 1
+    row_number: 11
+    expected_row_header: Under 18 years
+    guard_cells:
+    - column: A
+      row: 2
+      expected_value: 'Table 4.
+
+        Number and Percentage of People in Poverty Using the Supplemental Poverty Measure: 2024 and 2025'
+    - column: A
+      row: 3
+      expected_value: (Numbers in thousands. Margin of error in thousands or percentage points as appropriate.
+        People as of March of the following year. Information on confidentiality protection, sampling
+        error, nonsampling error, and definitions is available at <https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar26.pdf>)
+    - column: A
+      row: 4
+      expected_value: Characteristic
+    - column: B
+      row: 4
+      expected_value: SPM 20241
+    - column: F
+      row: 4
+      expected_value: SPM 2025
+    - column: A
+      row: 10
+      expected_value: Age
+    - column: A
+      row: 67
+      expected_value: '* An asterisk preceding an estimate indicates change is statistically different
+        from zero at the 90 percent confidence level.'
+    - column: A
+      row: 68
+      expected_value: Z Rounds to zero.
+    - column: A
+      row: 69
+      expected_value: 1 Estimates for 2024 may not match those published last year due to the implementation
+        of Vintage 2025 population controls.
+    - column: A
+      row: 70
+      expected_value: 2 A margin of error (MOE) is a measure of an estimate's variability. The larger
+        the MOE in relation to the size of the estimate, the less reliable the estimate. This number,
+        when added to and subtracted from the estimate, forms the 90 percent confidence interval. MOEs
+        shown in this table are based on standard errors calculated using replicate weights.
+    filters:
+      age_band: under_18
+    constraints:
+    - variable: age_band
+      operator: ==
+      value: under_18
+      label: Age band
+    table_record_kind: detail
+  - value_id: 18_to_64
+    label: Age 18 to 64
+    ordinal: 2
+    row_number: 12
+    expected_row_header: 18 to 64 years
+    guard_cells:
+    - column: A
+      row: 2
+      expected_value: 'Table 4.
+
+        Number and Percentage of People in Poverty Using the Supplemental Poverty Measure: 2024 and 2025'
+    - column: A
+      row: 3
+      expected_value: (Numbers in thousands. Margin of error in thousands or percentage points as appropriate.
+        People as of March of the following year. Information on confidentiality protection, sampling
+        error, nonsampling error, and definitions is available at <https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar26.pdf>)
+    - column: A
+      row: 4
+      expected_value: Characteristic
+    - column: B
+      row: 4
+      expected_value: SPM 20241
+    - column: F
+      row: 4
+      expected_value: SPM 2025
+    - column: A
+      row: 10
+      expected_value: Age
+    - column: A
+      row: 67
+      expected_value: '* An asterisk preceding an estimate indicates change is statistically different
+        from zero at the 90 percent confidence level.'
+    - column: A
+      row: 68
+      expected_value: Z Rounds to zero.
+    - column: A
+      row: 69
+      expected_value: 1 Estimates for 2024 may not match those published last year due to the implementation
+        of Vintage 2025 population controls.
+    - column: A
+      row: 70
+      expected_value: 2 A margin of error (MOE) is a measure of an estimate's variability. The larger
+        the MOE in relation to the size of the estimate, the less reliable the estimate. This number,
+        when added to and subtracted from the estimate, forms the 90 percent confidence interval. MOEs
+        shown in this table are based on standard errors calculated using replicate weights.
+    filters:
+      age_band: 18_to_64
+    constraints:
+    - variable: age_band
+      operator: ==
+      value: 18_to_64
+      label: Age band
+    table_record_kind: detail
+  - value_id: 65_and_over
+    label: Age 65 and over
+    ordinal: 3
+    row_number: 13
+    expected_row_header: 65 years and older
+    guard_cells:
+    - column: A
+      row: 2
+      expected_value: 'Table 4.
+
+        Number and Percentage of People in Poverty Using the Supplemental Poverty Measure: 2024 and 2025'
+    - column: A
+      row: 3
+      expected_value: (Numbers in thousands. Margin of error in thousands or percentage points as appropriate.
+        People as of March of the following year. Information on confidentiality protection, sampling
+        error, nonsampling error, and definitions is available at <https://www2.census.gov/programs-surveys/cps/techdocs/cpsmar26.pdf>)
+    - column: A
+      row: 4
+      expected_value: Characteristic
+    - column: B
+      row: 4
+      expected_value: SPM 20241
+    - column: F
+      row: 4
+      expected_value: SPM 2025
+    - column: A
+      row: 10
+      expected_value: Age
+    - column: A
+      row: 67
+      expected_value: '* An asterisk preceding an estimate indicates change is statistically different
+        from zero at the 90 percent confidence level.'
+    - column: A
+      row: 68
+      expected_value: Z Rounds to zero.
+    - column: A
+      row: 69
+      expected_value: 1 Estimates for 2024 may not match those published last year due to the implementation
+        of Vintage 2025 population controls.
+    - column: A
+      row: 70
+      expected_value: 2 A margin of error (MOE) is a measure of an estimate's variability. The larger
+        the MOE in relation to the size of the estimate, the less reliable the estimate. This number,
+        when added to and subtracted from the estimate, forms the 90 percent confidence interval. MOEs
+        shown in this table are based on standard errors calculated using replicate weights.
+    filters:
+      age_band: 65_and_over
+    constraints:
+    - variable: age_band
+      operator: ==
+      value: 65_and_over
+      label: Age band
+    table_record_kind: detail
+  measures:
+  - measure_id: people_below_poverty
+    label: People below poverty
+    ordinal: 0
+    column: F
+    source_column_id: F
+    expected_column_header_row: 5
+    expected_column_header: Number
+    concept: census_cps_spm.people_below_poverty
+    source_concept: census_cps_spm.people_below_poverty
+    concept_relation: source_label
+    concept_authority: census
+    unit: count
+    aggregation: sum
+    value_scale: 1000
+    expected_cell_type: number
+    filters:
+      statistic: estimate
+    source_column_dimensions:
+      statistic: estimate
+    constraints:
+    - variable: statistic
+      operator: ==
+      value: estimate
+      label: Statistic
+  - measure_id: people_below_poverty_margin_of_error
+    label: People below poverty (margin of error)
+    ordinal: 1
+    column: G
+    source_column_id: G
+    expected_column_header_row: 5
+    expected_column_header: Margin of error2 (±)
+    concept: census_cps_spm.people_below_poverty_margin_of_error
+    source_concept: census_cps_spm.people_below_poverty_margin_of_error
+    concept_relation: source_label
+    concept_authority: census
+    concept_evidence_notes: Census publishes this margin of error at the 90 percent confidence level.
+      Margins of error must not be added across rows.
+    unit: count
+    aggregation: sum
+    value_scale: 1000
+    expected_cell_type: number
+    filters:
+      statistic: margin_of_error
+    source_column_dimensions:
+      statistic: margin_of_error
+    constraints:
+    - variable: statistic
+      operator: ==
+      value: margin_of_error
+      label: Statistic
+  - measure_id: poverty_rate
+    label: Percent below poverty
+    ordinal: 2
+    column: H
+    source_column_id: H
+    expected_column_header_row: 5
+    expected_column_header: Percent
+    concept: census_cps_spm.poverty_rate
+    source_concept: census_cps_spm.poverty_rate
+    concept_relation: source_label
+    concept_authority: census
+    unit: percent
+    aggregation: share
+    value_scale: 1
+    expected_cell_type: number
+    filters:
+      statistic: estimate
+    source_column_dimensions:
+      statistic: estimate
+    constraints:
+    - variable: statistic
+      operator: ==
+      value: estimate
+      label: Statistic
+  - measure_id: poverty_rate_margin_of_error
+    label: Percent below poverty (margin of error)
+    ordinal: 3
+    column: I
+    source_column_id: I
+    expected_column_header_row: 5
+    expected_column_header: Margin of error2 (±)
+    concept: census_cps_spm.poverty_rate_margin_of_error
+    source_concept: census_cps_spm.poverty_rate_margin_of_error
+    concept_relation: source_label
+    concept_authority: census
+    concept_evidence_notes: Census publishes this margin of error at the 90 percent confidence level.
+      Margins of error must not be added across rows.
+    unit: percent
+    aggregation: share
+    value_scale: 1
+    expected_cell_type: number
+    filters:
+      statistic: margin_of_error
+    source_column_dimensions:
+      statistic: margin_of_error
+    constraints:
+    - variable: statistic
+      operator: ==
+      value: margin_of_error
+      label: Statistic

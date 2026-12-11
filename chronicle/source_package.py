@@ -1040,6 +1040,18 @@ SOURCE_PACKAGE_ALIASES = {
     "census-b01001-female-age-2023": Path("census/b01001_female_15_44_2023"),
     "census-b01001-female-age-2024": Path("census/b01001_female_15_44_2024"),
     "census-b01001-female-age-2025": Path("census/b01001_female_15_44_2025"),
+    "census-p60-280-table-a1-opm": Path("census/p60_280_a1"),
+    "census-p60-280-table-b2-spm": Path("census/p60_280_b2"),
+    "census-p60-280-table-b7-spm-elements": Path("census/p60_280_b7"),
+    "census-p60-283-table-a1-opm": Path("census/p60_283_a1"),
+    "census-p60-283-table-b2-spm": Path("census/p60_283_b2"),
+    "census-p60-283-table-b7-spm-elements": Path("census/p60_283_b7"),
+    "census-p60-287-table-a1-opm": Path("census/p60_287_a1"),
+    "census-p60-287-table-b2-spm": Path("census/p60_287_b2"),
+    "census-p60-287-table-b7-spm-elements": Path("census/p60_287_b7"),
+    "census-p60-290-table-1-opm": Path("census/p60_290_1"),
+    "census-p60-290-table-4-spm": Path("census/p60_290_4"),
+    "census-p60-290-table-6-spm-elements": Path("census/p60_290_6"),
     "census-pep-county-population-2024": Path("census/pep_county_2024"),
     "census-pep-2024-national-age-sex": Path("census/pep_2024_national_age_sex"),
     "census-pep-2025-national-age-sex": Path("census/pep_2025_national_age_sex"),
@@ -1047,6 +1059,13 @@ SOURCE_PACKAGE_ALIASES = {
     "census-pep-2025-state-age-sex": Path("census/pep_2025_state_age_sex"),
     "census-pep-2025-state-age-bands": Path("census/pep_2025_state_age_bands"),
     "census-population-projections-2023": Path("census/population_projections_2023"),
+    **{
+        f"census-poverty-thresholds-{year}": Path(f"census/poverty_thresholds_{year}")
+        for year in range(2018, 2026)
+    },
+    "census-sehsd-wp2024-05-hipm-2022": Path("census/sehsd_wp2024_05_hipm_2022"),
+    "census-sehsd-wp-2024-24-hipm-2023": Path("census/sehsd_wp_2024_24_hipm_2023"),
+    "census-sehsd-wp2025-14-hipm-2024": Path("census/sehsd_wp2025_14_hipm_2024"),
     "census-stc-individual-income-tax": Path("census/stc_individual_income_tax"),
     "cms-medicaid-chip-monthly-enrollment-december-2024": Path(
         "cms_medicaid/chip_monthly_enrollment_december_2024"
@@ -1085,6 +1104,7 @@ SOURCE_PACKAGE_ALIASES = {
     "jct-obbba-revenue-estimates-2025": Path("jct/obbba_revenue_estimates_2025"),
     "jct-tax-expenditures-2024": Path("jct/tax_expenditures_2024"),
     "jct-tax-expenditures-2025": Path("jct/tax_expenditures_2025"),
+    "ny-dtf-pit-summary-dataset-2": Path("ny_dtf/pit_summary_dataset_2"),
     "slc-student-loan-borrower-forecasts-england-2025": Path(
         "slc/student_loan_borrower_forecasts_england_2025"
     ),
