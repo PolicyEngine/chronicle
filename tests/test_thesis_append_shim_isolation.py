@@ -537,7 +537,10 @@ def test_no_inherited_git_variable_reaches_any_child(tmp_path):
     ]
     assert by_shim, [record["caller"] for record in git_calls]
     assert by_gate, [record["caller"] for record in git_calls]
-    assert any("cat-file" in record["argv"] for record in by_gate)
+    object_reads = [record for record in by_gate if "cat-file" in record["argv"]]
+    assert object_reads
+    for record in object_reads:
+        assert f"--git-dir={(clone / '.git').resolve()}" in record["argv"]
     assert all("worktree" not in record["argv"] for record in git_calls)
     shim_globals = {record["git"]["GIT_CONFIG_GLOBAL"] for record in by_shim}
     assert all(
