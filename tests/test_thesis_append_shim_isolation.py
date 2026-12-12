@@ -545,11 +545,19 @@ def test_no_inherited_git_variable_reaches_any_child(tmp_path):
     )
 
     for record in git_calls:
-        assert set(record["git"]) == {
+        expected = {
             "GIT_NO_REPLACE_OBJECTS",
             "GIT_CONFIG_NOSYSTEM",
             "GIT_CONFIG_GLOBAL",
-        }, record
+        }
+        # After discovery, Receipt 0.7 pins the selected common directory
+        # on object reads. This fixture is a regular, single-worktree clone.
+        if any(arg.startswith("--git-dir=") for arg in record["argv"]):
+            common = str((clone / ".git").resolve())
+            assert f"--git-dir={common}" in record["argv"]
+            assert record["git"]["GIT_COMMON_DIR"] == common
+            expected.add("GIT_COMMON_DIR")
+        assert set(record["git"]) == expected, record
         assert record["git"]["GIT_NO_REPLACE_OBJECTS"] == "1"
         assert record["git"]["GIT_CONFIG_NOSYSTEM"] == "1"
         assert not record["git"]["GIT_CONFIG_GLOBAL"].startswith("hostile-")
