@@ -68,13 +68,13 @@ def _released_receipt_wheel():
     import receipt.append_gate
 
     distribution = metadata.distribution("receipt")
-    assert distribution.version == "0.6.2"
+    assert distribution.version == "0.7.0"
     assert distribution.read_text("WHEEL") is not None
     direct_url = distribution.read_text("direct_url.json")
     if direct_url is not None:
         source = json.loads(direct_url)
         assert "archive_info" in source
-        assert source["url"].endswith("receipt-0.6.2-py3-none-any.whl")
+        assert source["url"].endswith("receipt-0.7.0-py3-none-any.whl")
     installed = pathlib.Path(distribution.locate_file("")).resolve()
     assert (
         pathlib.Path(receipt.append_gate.__file__).resolve().is_relative_to(installed)
@@ -537,7 +537,10 @@ def test_no_inherited_git_variable_reaches_any_child(tmp_path):
     ]
     assert by_shim, [record["caller"] for record in git_calls]
     assert by_gate, [record["caller"] for record in git_calls]
-    assert any("cat-file" in record["argv"] for record in by_gate)
+    object_reads = [record for record in by_gate if "cat-file" in record["argv"]]
+    assert object_reads
+    for record in object_reads:
+        assert f"--git-dir={(clone / '.git').resolve()}" in record["argv"]
     assert all("worktree" not in record["argv"] for record in git_calls)
     shim_globals = {record["git"]["GIT_CONFIG_GLOBAL"] for record in by_shim}
     assert all(
@@ -545,11 +548,19 @@ def test_no_inherited_git_variable_reaches_any_child(tmp_path):
     )
 
     for record in git_calls:
-        assert set(record["git"]) == {
+        expected = {
             "GIT_NO_REPLACE_OBJECTS",
             "GIT_CONFIG_NOSYSTEM",
             "GIT_CONFIG_GLOBAL",
-        }, record
+        }
+        # After discovery, Receipt 0.7 pins the selected common directory
+        # on object reads. This fixture is a regular, single-worktree clone.
+        if any(arg.startswith("--git-dir=") for arg in record["argv"]):
+            common = str((clone / ".git").resolve())
+            assert f"--git-dir={common}" in record["argv"]
+            assert record["git"]["GIT_COMMON_DIR"] == common
+            expected.add("GIT_COMMON_DIR")
+        assert set(record["git"]) == expected, record
         assert record["git"]["GIT_NO_REPLACE_OBJECTS"] == "1"
         assert record["git"]["GIT_CONFIG_NOSYSTEM"] == "1"
         assert not record["git"]["GIT_CONFIG_GLOBAL"].startswith("hostile-")
