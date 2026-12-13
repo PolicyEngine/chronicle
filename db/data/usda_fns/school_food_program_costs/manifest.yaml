@@ -1,0 +1,40 @@
+source_id: usda_fns
+package_id: usda-fns-school-food-program-costs
+dataset: usda_fns_school_food_program_costs
+publisher: USDA Food and Nutrition Service
+source_page: https://www.fna.usda.gov/pd/child-nutrition-tables
+table: Federal Cost of School Food Programs
+vintage: Data as of November 13, 2026
+notes: 'USDA''s annual national table of the federal cost of the school food programs,
+  unchanged: the workbook the "Child Nutrition Tables" page links as "Federal Cost
+  of School Food Programs". One sheet, "NSLP SBP SMP Annual Sum FY69-25", gives fiscal
+  years 1969 to 2025 in millions of dollars: cash payments for the National School
+  Lunch Program (column B), the School Breakfast Program (C) and the Special Milk
+  Program (D) and their total (E); commodity costs, entitlement (F), bonus (G) and
+  total (H); and the total federal cost (I). Cell A2 reads "Data as of November 13,
+  2026" and cell A66 says that all data are subject to revision. Footnote 1 says the
+  costs leave out the federal share of state administrative expenses, and footnote
+  3 that breakfast cash excludes start-up costs. The sheet prints "--" for the bonus
+  commodity cost before fiscal year 1978 and leaves that cell blank for 2016, 2018
+  and 2025. From fiscal year 1989 the cells hold unrounded values. www.fns.usda.gov
+  answers with a 301 redirect to www.fna.usda.gov, whose page title reads "Food and
+  Nutrition Administration"; the files keep their /resource-files/ paths. The file
+  was fetched on 2026-12-09 with a plain HTTPS GET (Last-Modified Fri, 13 Nov 2026
+  15:47:31 GMT); its sha256 equals the one the Poverty Explorer''s benchmark script
+  (PolicyEngine/povcalc#3) pins.'
+files:
+  2025:
+    filename: cncost-11.xlsx
+    source_url: https://www.fna.usda.gov/sites/default/files/resource-files/cncost-11.xlsx
+    sha256: cad9ed982521ecd98e1c9959c49ad22535d80589acb29e72d6830e2c2386da67
+    size_bytes: 17727
+    fetched_at: '2026-12-09T03:00:43+00:00'
+    source_urls:
+    - https://www.fns.usda.gov/sites/default/files/resource-files/cncost-11.xlsx
+    - https://www.fna.usda.gov/sites/default/files/resource-files/cncost-11.xlsx
+    storage:
+      r2:
+        provider: r2
+        bucket: ledger-raw
+        key: raw/usda_fns/usda-fns-school-food-program-costs/2025/cad9ed982521ecd98e1c9959c49ad22535d80589acb29e72d6830e2c2386da67/cncost-11.xlsx
+        uri: r2://ledger-raw/raw/usda_fns/usda-fns-school-food-program-costs/2025/cad9ed982521ecd98e1c9959c49ad22535d80589acb29e72d6830e2c2386da67/cncost-11.xlsx

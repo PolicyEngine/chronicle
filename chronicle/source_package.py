@@ -91,9 +91,7 @@ from chronicle.yaml_io import safe_load as safe_load_yaml
 SOURCE_PACKAGE_RESOURCE_PACKAGE = "packages"
 SOURCE_PACKAGE_SCHEMA_VERSION = schema_id("source_package")
 SOURCE_PACKAGE_ALIASES = {
-    "stats-nz-census-2023-weekly-rent": Path(
-        "stats_nz/census_2023_weekly_rent"
-    ),
+    "stats-nz-census-2023-weekly-rent": Path("stats_nz/census_2023_weekly_rent"),
     "stats-nz-census-2023-weekly-rent-rc-01": Path(
         "stats_nz/census_2023_weekly_rent/rc_01"
     ),
@@ -798,9 +796,7 @@ SOURCE_PACKAGE_ALIASES = {
     "ird-taxable-income-distribution-2025": Path(
         "ird/taxable_income_distribution_2025"
     ),
-    "ird-wage-salary-distribution-2026": Path(
-        "ird/wage_salary_distribution_2026"
-    ),
+    "ird-wage-salary-distribution-2026": Path("ird/wage_salary_distribution_2026"),
     "ird-working-for-families-statistics-sept-2025": Path(
         "ird/working_for_families_statistics_sept_2025"
     ),
@@ -1006,7 +1002,15 @@ SOURCE_PACKAGE_ALIASES = {
     "census-acs-s1501-state-attainment-2024": Path("census/acs_s1501_state_2024"),
     **{
         f"census-acs5-{table}-county-2024": Path(f"census/acs5_{table}_county_2024")
-        for table in ("b01003", "b11001", "b19001", "b19013", "b19025", "b19051", "b19061")
+        for table in (
+            "b01003",
+            "b11001",
+            "b19001",
+            "b19013",
+            "b19025",
+            "b19051",
+            "b19061",
+        )
     },
     **{
         f"census-acs1-{table}-{geography}-2024": Path(
@@ -1036,6 +1040,18 @@ SOURCE_PACKAGE_ALIASES = {
     "census-b01001-female-age-2023": Path("census/b01001_female_15_44_2023"),
     "census-b01001-female-age-2024": Path("census/b01001_female_15_44_2024"),
     "census-b01001-female-age-2025": Path("census/b01001_female_15_44_2025"),
+    "census-p60-280-table-a1-opm": Path("census/p60_280_a1"),
+    "census-p60-280-table-b2-spm": Path("census/p60_280_b2"),
+    "census-p60-280-table-b7-spm-elements": Path("census/p60_280_b7"),
+    "census-p60-283-table-a1-opm": Path("census/p60_283_a1"),
+    "census-p60-283-table-b2-spm": Path("census/p60_283_b2"),
+    "census-p60-283-table-b7-spm-elements": Path("census/p60_283_b7"),
+    "census-p60-287-table-a1-opm": Path("census/p60_287_a1"),
+    "census-p60-287-table-b2-spm": Path("census/p60_287_b2"),
+    "census-p60-287-table-b7-spm-elements": Path("census/p60_287_b7"),
+    "census-p60-290-table-1-opm": Path("census/p60_290_1"),
+    "census-p60-290-table-4-spm": Path("census/p60_290_4"),
+    "census-p60-290-table-6-spm-elements": Path("census/p60_290_6"),
     "census-pep-county-population-2024": Path("census/pep_county_2024"),
     "census-pep-2024-national-age-sex": Path("census/pep_2024_national_age_sex"),
     "census-pep-2025-national-age-sex": Path("census/pep_2025_national_age_sex"),
@@ -1043,6 +1059,13 @@ SOURCE_PACKAGE_ALIASES = {
     "census-pep-2025-state-age-sex": Path("census/pep_2025_state_age_sex"),
     "census-pep-2025-state-age-bands": Path("census/pep_2025_state_age_bands"),
     "census-population-projections-2023": Path("census/population_projections_2023"),
+    **{
+        f"census-poverty-thresholds-{year}": Path(f"census/poverty_thresholds_{year}")
+        for year in range(2018, 2026)
+    },
+    "census-sehsd-wp2024-05-hipm-2022": Path("census/sehsd_wp2024_05_hipm_2022"),
+    "census-sehsd-wp-2024-24-hipm-2023": Path("census/sehsd_wp_2024_24_hipm_2023"),
+    "census-sehsd-wp2025-14-hipm-2024": Path("census/sehsd_wp2025_14_hipm_2024"),
     "census-stc-individual-income-tax": Path("census/stc_individual_income_tax"),
     "cms-medicaid-chip-monthly-enrollment-december-2024": Path(
         "cms_medicaid/chip_monthly_enrollment_december_2024"
@@ -1081,6 +1104,7 @@ SOURCE_PACKAGE_ALIASES = {
     "jct-obbba-revenue-estimates-2025": Path("jct/obbba_revenue_estimates_2025"),
     "jct-tax-expenditures-2024": Path("jct/tax_expenditures_2024"),
     "jct-tax-expenditures-2025": Path("jct/tax_expenditures_2025"),
+    "ny-dtf-pit-summary-dataset-2": Path("ny_dtf/pit_summary_dataset_2"),
     "slc-student-loan-borrower-forecasts-england-2025": Path(
         "slc/student_loan_borrower_forecasts_england_2025"
     ),
@@ -1156,9 +1180,16 @@ SOURCE_PACKAGE_ALIASES = {
     ),
     "soi-ira-roth-contributions-2022": Path("irs_soi/ira_roth_contributions_2022"),
     "soi-ira-roth-contributions-2023": Path("irs_soi/ira_roth_contributions_2023"),
+    "hud-picture-subsidized-households-2024-state": Path(
+        "hud/picture_subsidized_households_2024_state"
+    ),
+    "hud-picture-subsidized-households-2024-us": Path(
+        "hud/picture_subsidized_households_2024_us"
+    ),
     "ssa-annual-statistical-supplement-2025": Path(
         "ssa/annual_statistical_supplement_2025"
     ),
+    "ssa-oasdi-table-5j1-2024": Path("ssa/oasdi_table_5j1_2024"),
     "ssa-ssi-monthly-statistics-2024-12": Path("ssa/ssi_monthly_statistics_2024_12"),
     "ssa-ssi-monthly-statistics-2025-12": Path("ssa/ssi_monthly_statistics_2025_12"),
     "ssa-ssi-table-7b1-2024": Path("ssa/ssi_table_7b1_2024"),
@@ -1403,6 +1434,14 @@ SOURCE_PACKAGE_ALIASES = {
     "ons-uk-business-firm-targets-2025": Path("ons/uk_business_firm_targets_2025"),
     "ons-uk-business-firm-sector-targets-2025": Path(
         "ons/uk_business_firm_sector_targets_2025"
+    ),
+    "usda-fns-nslp-national-monthly": Path("usda_fns/nslp_national_monthly"),
+    "usda-fns-nslp-state-cash-payments": Path("usda_fns/nslp_state_cash_payments"),
+    "usda-fns-sbp-national-monthly": Path("usda_fns/sbp_national_monthly"),
+    "usda-fns-sbp-state-cash-payments": Path("usda_fns/sbp_state_cash_payments"),
+    "usda-fns-school-food-program-costs": Path("usda_fns/school_food_program_costs"),
+    "usda-fns-wic-program-participation-costs": Path(
+        "usda_fns/wic_program_participation_costs"
     ),
     "usda-snap-fy69-to-current": Path("usda_snap/fy69_to_current"),
     "usda-snap-fy69-to-current-fy2025": Path("usda_snap/fy69_to_current_fy2025"),

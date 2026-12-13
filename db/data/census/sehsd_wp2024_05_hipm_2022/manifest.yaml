@@ -1,0 +1,33 @@
+source_id: census_sehsd
+package_id: census-sehsd-wp2024-05-hipm-2022
+dataset: census_sehsd_wp2024_05_hipm_2022
+publisher: U.S. Census Bureau
+source_page: https://www2.census.gov/library/working-papers/2024/demo/sehsd-wp2024-05.pdf
+table: 'Appendix Table 1: Poverty Rates by Measures, 2014-2022'
+vintage: SEHSD-WP-2024-05 (March 2024)
+notes: 'John Creamer''s U.S. Census Bureau working paper "Health Inclusive Poverty
+  Measure in the United States: 2022" is preserved unchanged. The cover identifies
+  it as SEHSD-WP-2024-05 (March 2024). Appendix Table 1 on printed page 14 gives national
+  poverty rates in percent for the Health Inclusive Poverty Measure (HIPM), Supplemental
+  Poverty Measure (SPM), and Official+. Parenthesized standard errors (se) use survey
+  replicate weights. Footnote 1 marks the 2017 version reflecting the revised CPS
+  ASEC processing system. Footnote 2 marks the 2019 version reflecting the revised
+  SPM methodology. The table note says Official+ includes unrelated individuals under
+  age 15 in the poverty universe. The working paper presents research estimates. The
+  Bureau publishes its official poverty statistics separately. The PDF was fetched
+  on 2026-12-09 (Last-Modified Fri, 01 Nov 2024 15:49:20 GMT).'
+files:
+  2022:
+    filename: sehsd-wp2024-05.pdf
+    source_url: https://www2.census.gov/library/working-papers/2024/demo/sehsd-wp2024-05.pdf
+    sha256: 6aae35f894c9b1a5ceec83e780e1ba1b4a4bd2a40a7f8f9000c2b3813a3104f8
+    size_bytes: 1131606
+    fetched_at: '2026-12-09T13:55:29+00:00'
+    source_urls:
+    - https://www2.census.gov/library/working-papers/2024/demo/sehsd-wp2024-05.pdf
+    storage:
+      r2:
+        provider: r2
+        bucket: ledger-raw
+        key: raw/census_sehsd/census-sehsd-wp2024-05-hipm-2022/2022/6aae35f894c9b1a5ceec83e780e1ba1b4a4bd2a40a7f8f9000c2b3813a3104f8/sehsd-wp2024-05.pdf
+        uri: r2://ledger-raw/raw/census_sehsd/census-sehsd-wp2024-05-hipm-2022/2022/6aae35f894c9b1a5ceec83e780e1ba1b4a4bd2a40a7f8f9000c2b3813a3104f8/sehsd-wp2024-05.pdf

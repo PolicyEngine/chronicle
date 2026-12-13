@@ -1,0 +1,3510 @@
+schema_version: ledger.source_package.v1
+package_id: census-poverty-thresholds-2021
+label: U.S. Census Bureau official annual poverty thresholds, 2021
+fixture: false
+generated_by: uv run python -m chronicle.sources.admin_packages
+dimension_labels:
+  us_poverty_thresholds.family_size: Size of family unit
+  us_poverty_thresholds.householder_age: Age of unrelated individual or householder
+  us_poverty_thresholds.related_children_under_18: Related children under 18 years
+dimension_value_labels:
+  us_poverty_thresholds.family_size:
+    one_person: One person (unrelated individual)
+    two_people: Two people
+    three_people: Three people
+    four_people: Four people
+    five_people: Five people
+    six_people: Six people
+    seven_people: Seven people
+    eight_people: Eight people
+    nine_people_or_more: Nine people or more
+  us_poverty_thresholds.householder_age:
+    under_65: Under 65 years
+    65_and_over: 65 years and over
+  us_poverty_thresholds.related_children_under_18:
+    none: None
+    one: One
+    two: Two
+    three: Three
+    four: Four
+    five: Five
+    six: Six
+    seven: Seven
+    eight_or_more: Eight or more
+artifact:
+  source_name: census
+  source_table: Poverty Thresholds for 2021 by Size of Family and Number of Related Children Under 18
+    Years
+  resource_package: db
+  resource_directory: data/census/poverty_thresholds
+  manifest: manifest.yaml
+  vintage: 2021_poverty_thresholds
+  extracted_at: '2026-12-09'
+  extraction_method: xlsx_used_range parse of Sheet1 in thresh21.xlsx. Each selector reads one published
+    annual dollar threshold. Blank combinations in the related-children matrix give no facts.
+  parser: xlsx_used_range
+  artifact_year: 2021
+  sheet_name: Sheet1
+record_sets:
+- record_set_id: census.poverty_thresholds.2021.weighted_average
+  record_set_spec_id: census.poverty_thresholds.weighted_average.v1
+  source_record_id_prefix: census.poverty_thresholds.2021.weighted_average
+  sheet_name: Sheet1
+  period_type: calendar_year
+  period: 2021
+  geography_id: 0100000US
+  geography_level: country
+  geography_name: United States
+  geography_vintage: current
+  entity: family
+  entity_role: poverty_threshold_family_unit
+  domain: poverty_thresholds
+  provenance_class: survey_aggregate
+  survey_instrument: CPS ASEC
+  period_coverage:
+    start_date: '2021-01-01'
+    end_date: '2021-12-31'
+    basis: calendar
+    source_period_label: 2021 poverty thresholds; weighted averages from the 2022 CPS ASEC
+  groupby_dimension: us_poverty_thresholds.family_size
+  shared_filters: {}
+  shared_constraints: []
+  rows:
+  - value_id: one_person
+    label: One person (unrelated individual)
+    ordinal: 0
+    row_number: 8
+    source_row_id: one_person
+    expected_row_header_column: A
+    expected_row_header: 'One person (unrelated individual):'
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: Table with row headings in column A and column headings in rows 5 to 6.
+      label: accessibility line
+    - column: A
+      row: 2
+      expected_value: Poverty Thresholds for 2021 by Size of Family and Number of Related Children Under
+        18 Years
+      label: table title
+    - column: A
+      row: 3
+      expected_value: (In dollars)
+      label: unit banner
+    - column: A
+      row: 5
+      expected_value: Size of family unit
+      label: family size heading
+    - column: C
+      row: 5
+      expected_value: Related children under 18 years
+      label: child count heading
+    - column: A
+      row: 23
+      expected_value: 'Source: U.S. Census Bureau, 2022.'
+      label: publisher source line
+    - column: A
+      row: 24
+      expected_value: 'Note: The source of the weighted average thresholds is the 2022 Current Population
+        Survey Annual Social and Economic Supplement (CPS ASEC).'
+      label: weighted average source note
+    filters:
+      us_poverty_thresholds.family_size: one_person
+    constraints:
+    - variable: us_poverty_thresholds.family_size
+      operator: ==
+      value: one_person
+  - value_id: two_people
+    label: Two people
+    ordinal: 3
+    row_number: 12
+    source_row_id: two_people
+    expected_row_header_column: A
+    expected_row_header: 'Two people:'
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: Table with row headings in column A and column headings in rows 5 to 6.
+      label: accessibility line
+    - column: A
+      row: 2
+      expected_value: Poverty Thresholds for 2021 by Size of Family and Number of Related Children Under
+        18 Years
+      label: table title
+    - column: A
+      row: 3
+      expected_value: (In dollars)
+      label: unit banner
+    - column: A
+      row: 5
+      expected_value: Size of family unit
+      label: family size heading
+    - column: C
+      row: 5
+      expected_value: Related children under 18 years
+      label: child count heading
+    - column: A
+      row: 23
+      expected_value: 'Source: U.S. Census Bureau, 2022.'
+      label: publisher source line
+    - column: A
+      row: 24
+      expected_value: 'Note: The source of the weighted average thresholds is the 2022 Current Population
+        Survey Annual Social and Economic Supplement (CPS ASEC).'
+      label: weighted average source note
+    filters:
+      us_poverty_thresholds.family_size: two_people
+    constraints:
+    - variable: us_poverty_thresholds.family_size
+      operator: ==
+      value: two_people
+  - value_id: three_people
+    label: Three people
+    ordinal: 6
+    row_number: 16
+    source_row_id: three_people
+    expected_row_header_column: A
+    expected_row_header: Three people
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: Table with row headings in column A and column headings in rows 5 to 6.
+      label: accessibility line
+    - column: A
+      row: 2
+      expected_value: Poverty Thresholds for 2021 by Size of Family and Number of Related Children Under
+        18 Years
+      label: table title
+    - column: A
+      row: 3
+      expected_value: (In dollars)
+      label: unit banner
+    - column: A
+      row: 5
+      expected_value: Size of family unit
+      label: family size heading
+    - column: C
+      row: 5
+      expected_value: Related children under 18 years
+      label: child count heading
+    - column: A
+      row: 23
+      expected_value: 'Source: U.S. Census Bureau, 2022.'
+      label: publisher source line
+    - column: A
+      row: 24
+      expected_value: 'Note: The source of the weighted average thresholds is the 2022 Current Population
+        Survey Annual Social and Economic Supplement (CPS ASEC).'
+      label: weighted average source note
+    filters:
+      us_poverty_thresholds.family_size: three_people
+    constraints:
+    - variable: us_poverty_thresholds.family_size
+      operator: ==
+      value: three_people
+  - value_id: four_people
+    label: Four people
+    ordinal: 7
+    row_number: 17
+    source_row_id: four_people
+    expected_row_header_column: A
+    expected_row_header: Four people
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: Table with row headings in column A and column headings in rows 5 to 6.
+      label: accessibility line
+    - column: A
+      row: 2
+      expected_value: Poverty Thresholds for 2021 by Size of Family and Number of Related Children Under
+        18 Years
+      label: table title
+    - column: A
+      row: 3
+      expected_value: (In dollars)
+      label: unit banner
+    - column: A
+      row: 5
+      expected_value: Size of family unit
+      label: family size heading
+    - column: C
+      row: 5
+      expected_value: Related children under 18 years
+      label: child count heading
+    - column: A
+      row: 23
+      expected_value: 'Source: U.S. Census Bureau, 2022.'
+      label: publisher source line
+    - column: A
+      row: 24
+      expected_value: 'Note: The source of the weighted average thresholds is the 2022 Current Population
+        Survey Annual Social and Economic Supplement (CPS ASEC).'
+      label: weighted average source note
+    filters:
+      us_poverty_thresholds.family_size: four_people
+    constraints:
+    - variable: us_poverty_thresholds.family_size
+      operator: ==
+      value: four_people
+  - value_id: five_people
+    label: Five people
+    ordinal: 8
+    row_number: 18
+    source_row_id: five_people
+    expected_row_header_column: A
+    expected_row_header: Five people
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: Table with row headings in column A and column headings in rows 5 to 6.
+      label: accessibility line
+    - column: A
+      row: 2
+      expected_value: Poverty Thresholds for 2021 by Size of Family and Number of Related Children Under
+        18 Years
+      label: table title
+    - column: A
+      row: 3
+      expected_value: (In dollars)
+      label: unit banner
+    - column: A
+      row: 5
+      expected_value: Size of family unit
+      label: family size heading
+    - column: C
+      row: 5
+      expected_value: Related children under 18 years
+      label: child count heading
+    - column: A
+      row: 23
+      expected_value: 'Source: U.S. Census Bureau, 2022.'
+      label: publisher source line
+    - column: A
+      row: 24
+      expected_value: 'Note: The source of the weighted average thresholds is the 2022 Current Population
+        Survey Annual Social and Economic Supplement (CPS ASEC).'
+      label: weighted average source note
+    filters:
+      us_poverty_thresholds.family_size: five_people
+    constraints:
+    - variable: us_poverty_thresholds.family_size
+      operator: ==
+      value: five_people
+  - value_id: six_people
+    label: Six people
+    ordinal: 9
+    row_number: 19
+    source_row_id: six_people
+    expected_row_header_column: A
+    expected_row_header: Six people
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: Table with row headings in column A and column headings in rows 5 to 6.
+      label: accessibility line
+    - column: A
+      row: 2
+      expected_value: Poverty Thresholds for 2021 by Size of Family and Number of Related Children Under
+        18 Years
+      label: table title
+    - column: A
+      row: 3
+      expected_value: (In dollars)
+      label: unit banner
+    - column: A
+      row: 5
+      expected_value: Size of family unit
+      label: family size heading
+    - column: C
+      row: 5
+      expected_value: Related children under 18 years
+      label: child count heading
+    - column: A
+      row: 23
+      expected_value: 'Source: U.S. Census Bureau, 2022.'
+      label: publisher source line
+    - column: A
+      row: 24
+      expected_value: 'Note: The source of the weighted average thresholds is the 2022 Current Population
+        Survey Annual Social and Economic Supplement (CPS ASEC).'
+      label: weighted average source note
+    filters:
+      us_poverty_thresholds.family_size: six_people
+    constraints:
+    - variable: us_poverty_thresholds.family_size
+      operator: ==
+      value: six_people
+  - value_id: seven_people
+    label: Seven people
+    ordinal: 10
+    row_number: 20
+    source_row_id: seven_people
+    expected_row_header_column: A
+    expected_row_header: Seven people
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: Table with row headings in column A and column headings in rows 5 to 6.
+      label: accessibility line
+    - column: A
+      row: 2
+      expected_value: Poverty Thresholds for 2021 by Size of Family and Number of Related Children Under
+        18 Years
+      label: table title
+    - column: A
+      row: 3
+      expected_value: (In dollars)
+      label: unit banner
+    - column: A
+      row: 5
+      expected_value: Size of family unit
+      label: family size heading
+    - column: C
+      row: 5
+      expected_value: Related children under 18 years
+      label: child count heading
+    - column: A
+      row: 23
+      expected_value: 'Source: U.S. Census Bureau, 2022.'
+      label: publisher source line
+    - column: A
+      row: 24
+      expected_value: 'Note: The source of the weighted average thresholds is the 2022 Current Population
+        Survey Annual Social and Economic Supplement (CPS ASEC).'
+      label: weighted average source note
+    filters:
+      us_poverty_thresholds.family_size: seven_people
+    constraints:
+    - variable: us_poverty_thresholds.family_size
+      operator: ==
+      value: seven_people
+  - value_id: eight_people
+    label: Eight people
+    ordinal: 11
+    row_number: 21
+    source_row_id: eight_people
+    expected_row_header_column: A
+    expected_row_header: Eight people
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: Table with row headings in column A and column headings in rows 5 to 6.
+      label: accessibility line
+    - column: A
+      row: 2
+      expected_value: Poverty Thresholds for 2021 by Size of Family and Number of Related Children Under
+        18 Years
+      label: table title
+    - column: A
+      row: 3
+      expected_value: (In dollars)
+      label: unit banner
+    - column: A
+      row: 5
+      expected_value: Size of family unit
+      label: family size heading
+    - column: C
+      row: 5
+      expected_value: Related children under 18 years
+      label: child count heading
+    - column: A
+      row: 23
+      expected_value: 'Source: U.S. Census Bureau, 2022.'
+      label: publisher source line
+    - column: A
+      row: 24
+      expected_value: 'Note: The source of the weighted average thresholds is the 2022 Current Population
+        Survey Annual Social and Economic Supplement (CPS ASEC).'
+      label: weighted average source note
+    filters:
+      us_poverty_thresholds.family_size: eight_people
+    constraints:
+    - variable: us_poverty_thresholds.family_size
+      operator: ==
+      value: eight_people
+  - value_id: nine_people_or_more
+    label: Nine people or more
+    ordinal: 12
+    row_number: 22
+    source_row_id: nine_people_or_more
+    expected_row_header_column: A
+    expected_row_header: Nine people or more
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: Table with row headings in column A and column headings in rows 5 to 6.
+      label: accessibility line
+    - column: A
+      row: 2
+      expected_value: Poverty Thresholds for 2021 by Size of Family and Number of Related Children Under
+        18 Years
+      label: table title
+    - column: A
+      row: 3
+      expected_value: (In dollars)
+      label: unit banner
+    - column: A
+      row: 5
+      expected_value: Size of family unit
+      label: family size heading
+    - column: C
+      row: 5
+      expected_value: Related children under 18 years
+      label: child count heading
+    - column: A
+      row: 23
+      expected_value: 'Source: U.S. Census Bureau, 2022.'
+      label: publisher source line
+    - column: A
+      row: 24
+      expected_value: 'Note: The source of the weighted average thresholds is the 2022 Current Population
+        Survey Annual Social and Economic Supplement (CPS ASEC).'
+      label: weighted average source note
+    filters:
+      us_poverty_thresholds.family_size: nine_people_or_more
+    constraints:
+    - variable: us_poverty_thresholds.family_size
+      operator: ==
+      value: nine_people_or_more
+  measures:
+  - measure_id: weighted_average_annual_threshold
+    label: Weighted average annual poverty threshold
+    ordinal: 0
+    column: B
+    expected_column_header_row: 5
+    expected_column_header: 'Weighted
+
+      average
+
+      thresholds'
+    concept: census.poverty_thresholds.weighted_average_annual_threshold
+    source_concept: census.poverty_thresholds.weighted_average_annual_threshold
+    concept_relation: source_label
+    concept_authority: ledger-us
+    unit: usd
+    aggregation: mean
+    expected_cell_type: number
+- record_set_id: census.poverty_thresholds.2021.weighted_average.under_65
+  record_set_spec_id: census.poverty_thresholds.weighted_average.v1
+  source_record_id_prefix: census.poverty_thresholds.2021.weighted_average.under_65
+  sheet_name: Sheet1
+  period_type: calendar_year
+  period: 2021
+  geography_id: 0100000US
+  geography_level: country
+  geography_name: United States
+  geography_vintage: current
+  entity: family
+  entity_role: poverty_threshold_family_unit
+  domain: poverty_thresholds
+  provenance_class: survey_aggregate
+  survey_instrument: CPS ASEC
+  period_coverage:
+    start_date: '2021-01-01'
+    end_date: '2021-12-31'
+    basis: calendar
+    source_period_label: 2021 poverty thresholds; weighted averages from the 2022 CPS ASEC
+  groupby_dimension: us_poverty_thresholds.family_size
+  shared_filters:
+    us_poverty_thresholds.householder_age: under_65
+  shared_constraints:
+  - variable: us_poverty_thresholds.householder_age
+    operator: ==
+    value: under_65
+  rows:
+  - value_id: one_person
+    label: One person (unrelated individual)
+    ordinal: 1
+    row_number: 9
+    source_row_id: one_person.under_65
+    expected_row_header_column: A
+    expected_row_header: Under 65 years......
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: Table with row headings in column A and column headings in rows 5 to 6.
+      label: accessibility line
+    - column: A
+      row: 2
+      expected_value: Poverty Thresholds for 2021 by Size of Family and Number of Related Children Under
+        18 Years
+      label: table title
+    - column: A
+      row: 3
+      expected_value: (In dollars)
+      label: unit banner
+    - column: A
+      row: 5
+      expected_value: Size of family unit
+      label: family size heading
+    - column: C
+      row: 5
+      expected_value: Related children under 18 years
+      label: child count heading
+    - column: A
+      row: 23
+      expected_value: 'Source: U.S. Census Bureau, 2022.'
+      label: publisher source line
+    - column: A
+      row: 24
+      expected_value: 'Note: The source of the weighted average thresholds is the 2022 Current Population
+        Survey Annual Social and Economic Supplement (CPS ASEC).'
+      label: weighted average source note
+    - column: A
+      row: 8
+      expected_value: 'One person (unrelated individual):'
+      label: enclosing family size heading
+    filters:
+      us_poverty_thresholds.family_size: one_person
+    constraints:
+    - variable: us_poverty_thresholds.family_size
+      operator: ==
+      value: one_person
+  - value_id: two_people
+    label: Two people
+    ordinal: 4
+    row_number: 13
+    source_row_id: two_people.under_65
+    expected_row_header_column: A
+    expected_row_header: Householder under 65 years
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: Table with row headings in column A and column headings in rows 5 to 6.
+      label: accessibility line
+    - column: A
+      row: 2
+      expected_value: Poverty Thresholds for 2021 by Size of Family and Number of Related Children Under
+        18 Years
+      label: table title
+    - column: A
+      row: 3
+      expected_value: (In dollars)
+      label: unit banner
+    - column: A
+      row: 5
+      expected_value: Size of family unit
+      label: family size heading
+    - column: C
+      row: 5
+      expected_value: Related children under 18 years
+      label: child count heading
+    - column: A
+      row: 23
+      expected_value: 'Source: U.S. Census Bureau, 2022.'
+      label: publisher source line
+    - column: A
+      row: 24
+      expected_value: 'Note: The source of the weighted average thresholds is the 2022 Current Population
+        Survey Annual Social and Economic Supplement (CPS ASEC).'
+      label: weighted average source note
+    - column: A
+      row: 12
+      expected_value: 'Two people:'
+      label: enclosing family size heading
+    filters:
+      us_poverty_thresholds.family_size: two_people
+    constraints:
+    - variable: us_poverty_thresholds.family_size
+      operator: ==
+      value: two_people
+  measures:
+  - measure_id: weighted_average_annual_threshold
+    label: Weighted average annual poverty threshold
+    ordinal: 0
+    column: B
+    expected_column_header_row: 5
+    expected_column_header: 'Weighted
+
+      average
+
+      thresholds'
+    concept: census.poverty_thresholds.weighted_average_annual_threshold
+    source_concept: census.poverty_thresholds.weighted_average_annual_threshold
+    concept_relation: source_label
+    concept_authority: ledger-us
+    unit: usd
+    aggregation: mean
+    expected_cell_type: number
+- record_set_id: census.poverty_thresholds.2021.weighted_average.65_and_over
+  record_set_spec_id: census.poverty_thresholds.weighted_average.v1
+  source_record_id_prefix: census.poverty_thresholds.2021.weighted_average.65_and_over
+  sheet_name: Sheet1
+  period_type: calendar_year
+  period: 2021
+  geography_id: 0100000US
+  geography_level: country
+  geography_name: United States
+  geography_vintage: current
+  entity: family
+  entity_role: poverty_threshold_family_unit
+  domain: poverty_thresholds
+  provenance_class: survey_aggregate
+  survey_instrument: CPS ASEC
+  period_coverage:
+    start_date: '2021-01-01'
+    end_date: '2021-12-31'
+    basis: calendar
+    source_period_label: 2021 poverty thresholds; weighted averages from the 2022 CPS ASEC
+  groupby_dimension: us_poverty_thresholds.family_size
+  shared_filters:
+    us_poverty_thresholds.householder_age: 65_and_over
+  shared_constraints:
+  - variable: us_poverty_thresholds.householder_age
+    operator: ==
+    value: 65_and_over
+  rows:
+  - value_id: one_person
+    label: One person (unrelated individual)
+    ordinal: 2
+    row_number: 10
+    source_row_id: one_person.65_and_over
+    expected_row_header_column: A
+    expected_row_header: 65 years and over......
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: Table with row headings in column A and column headings in rows 5 to 6.
+      label: accessibility line
+    - column: A
+      row: 2
+      expected_value: Poverty Thresholds for 2021 by Size of Family and Number of Related Children Under
+        18 Years
+      label: table title
+    - column: A
+      row: 3
+      expected_value: (In dollars)
+      label: unit banner
+    - column: A
+      row: 5
+      expected_value: Size of family unit
+      label: family size heading
+    - column: C
+      row: 5
+      expected_value: Related children under 18 years
+      label: child count heading
+    - column: A
+      row: 23
+      expected_value: 'Source: U.S. Census Bureau, 2022.'
+      label: publisher source line
+    - column: A
+      row: 24
+      expected_value: 'Note: The source of the weighted average thresholds is the 2022 Current Population
+        Survey Annual Social and Economic Supplement (CPS ASEC).'
+      label: weighted average source note
+    - column: A
+      row: 8
+      expected_value: 'One person (unrelated individual):'
+      label: enclosing family size heading
+    filters:
+      us_poverty_thresholds.family_size: one_person
+    constraints:
+    - variable: us_poverty_thresholds.family_size
+      operator: ==
+      value: one_person
+  - value_id: two_people
+    label: Two people
+    ordinal: 5
+    row_number: 14
+    source_row_id: two_people.65_and_over
+    expected_row_header_column: A
+    expected_row_header: Householder 65 years and over......
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: Table with row headings in column A and column headings in rows 5 to 6.
+      label: accessibility line
+    - column: A
+      row: 2
+      expected_value: Poverty Thresholds for 2021 by Size of Family and Number of Related Children Under
+        18 Years
+      label: table title
+    - column: A
+      row: 3
+      expected_value: (In dollars)
+      label: unit banner
+    - column: A
+      row: 5
+      expected_value: Size of family unit
+      label: family size heading
+    - column: C
+      row: 5
+      expected_value: Related children under 18 years
+      label: child count heading
+    - column: A
+      row: 23
+      expected_value: 'Source: U.S. Census Bureau, 2022.'
+      label: publisher source line
+    - column: A
+      row: 24
+      expected_value: 'Note: The source of the weighted average thresholds is the 2022 Current Population
+        Survey Annual Social and Economic Supplement (CPS ASEC).'
+      label: weighted average source note
+    - column: A
+      row: 12
+      expected_value: 'Two people:'
+      label: enclosing family size heading
+    filters:
+      us_poverty_thresholds.family_size: two_people
+    constraints:
+    - variable: us_poverty_thresholds.family_size
+      operator: ==
+      value: two_people
+  measures:
+  - measure_id: weighted_average_annual_threshold
+    label: Weighted average annual poverty threshold
+    ordinal: 0
+    column: B
+    expected_column_header_row: 5
+    expected_column_header: 'Weighted
+
+      average
+
+      thresholds'
+    concept: census.poverty_thresholds.weighted_average_annual_threshold
+    source_concept: census.poverty_thresholds.weighted_average_annual_threshold
+    concept_relation: source_label
+    concept_authority: ledger-us
+    unit: usd
+    aggregation: mean
+    expected_cell_type: number
+- record_set_id: census.poverty_thresholds.2021.by_related_children.one_person.under_65
+  record_set_spec_id: census.poverty_thresholds.by_related_children.v1
+  source_record_id_prefix: census.poverty_thresholds.2021.by_related_children.one_person.under_65
+  sheet_name: Sheet1
+  period_type: calendar_year
+  period: 2021
+  geography_id: 0100000US
+  geography_level: country
+  geography_name: United States
+  geography_vintage: current
+  entity: family
+  entity_role: poverty_threshold_family_unit
+  domain: poverty_thresholds
+  provenance_class: administrative
+  groupby_dimension: us_poverty_thresholds.related_children_under_18
+  shared_filters:
+    us_poverty_thresholds.family_size: one_person
+    us_poverty_thresholds.householder_age: under_65
+  shared_constraints:
+  - variable: us_poverty_thresholds.family_size
+    operator: ==
+    value: one_person
+  - variable: us_poverty_thresholds.householder_age
+    operator: ==
+    value: under_65
+  rows:
+  - value_id: none
+    label: None
+    ordinal: 0
+    row_number: 9
+    source_row_id: one_person.under_65
+    expected_row_header_column: A
+    expected_row_header: Under 65 years......
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: Table with row headings in column A and column headings in rows 5 to 6.
+      label: accessibility line
+    - column: A
+      row: 2
+      expected_value: Poverty Thresholds for 2021 by Size of Family and Number of Related Children Under
+        18 Years
+      label: table title
+    - column: A
+      row: 3
+      expected_value: (In dollars)
+      label: unit banner
+    - column: A
+      row: 5
+      expected_value: Size of family unit
+      label: family size heading
+    - column: C
+      row: 5
+      expected_value: Related children under 18 years
+      label: child count heading
+    - column: A
+      row: 23
+      expected_value: 'Source: U.S. Census Bureau, 2022.'
+      label: publisher source line
+    - column: A
+      row: 24
+      expected_value: 'Note: The source of the weighted average thresholds is the 2022 Current Population
+        Survey Annual Social and Economic Supplement (CPS ASEC).'
+      label: weighted average source note
+    - column: A
+      row: 8
+      expected_value: 'One person (unrelated individual):'
+      label: enclosing family size heading
+    filters:
+      us_poverty_thresholds.related_children_under_18: none
+    constraints:
+    - variable: us_poverty_thresholds.related_children_under_18
+      operator: ==
+      value: none
+    column: C
+    source_column_id: none
+    expected_column_header_row: 6
+    expected_column_header: ' None'
+  measures:
+  - measure_id: annual_threshold
+    label: Annual poverty threshold
+    ordinal: 0
+    column: C
+    expected_column_header_row: 6
+    expected_column_header: ' None'
+    concept: census.poverty_thresholds.annual_threshold
+    source_concept: census.poverty_thresholds.annual_threshold
+    concept_relation: source_label
+    concept_authority: ledger-us
+    unit: usd
+    aggregation: mean
+    expected_cell_type: number
+- record_set_id: census.poverty_thresholds.2021.by_related_children.one_person.65_and_over
+  record_set_spec_id: census.poverty_thresholds.by_related_children.v1
+  source_record_id_prefix: census.poverty_thresholds.2021.by_related_children.one_person.65_and_over
+  sheet_name: Sheet1
+  period_type: calendar_year
+  period: 2021
+  geography_id: 0100000US
+  geography_level: country
+  geography_name: United States
+  geography_vintage: current
+  entity: family
+  entity_role: poverty_threshold_family_unit
+  domain: poverty_thresholds
+  provenance_class: administrative
+  groupby_dimension: us_poverty_thresholds.related_children_under_18
+  shared_filters:
+    us_poverty_thresholds.family_size: one_person
+    us_poverty_thresholds.householder_age: 65_and_over
+  shared_constraints:
+  - variable: us_poverty_thresholds.family_size
+    operator: ==
+    value: one_person
+  - variable: us_poverty_thresholds.householder_age
+    operator: ==
+    value: 65_and_over
+  rows:
+  - value_id: none
+    label: None
+    ordinal: 0
+    row_number: 10
+    source_row_id: one_person.65_and_over
+    expected_row_header_column: A
+    expected_row_header: 65 years and over......
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: Table with row headings in column A and column headings in rows 5 to 6.
+      label: accessibility line
+    - column: A
+      row: 2
+      expected_value: Poverty Thresholds for 2021 by Size of Family and Number of Related Children Under
+        18 Years
+      label: table title
+    - column: A
+      row: 3
+      expected_value: (In dollars)
+      label: unit banner
+    - column: A
+      row: 5
+      expected_value: Size of family unit
+      label: family size heading
+    - column: C
+      row: 5
+      expected_value: Related children under 18 years
+      label: child count heading
+    - column: A
+      row: 23
+      expected_value: 'Source: U.S. Census Bureau, 2022.'
+      label: publisher source line
+    - column: A
+      row: 24
+      expected_value: 'Note: The source of the weighted average thresholds is the 2022 Current Population
+        Survey Annual Social and Economic Supplement (CPS ASEC).'
+      label: weighted average source note
+    - column: A
+      row: 8
+      expected_value: 'One person (unrelated individual):'
+      label: enclosing family size heading
+    filters:
+      us_poverty_thresholds.related_children_under_18: none
+    constraints:
+    - variable: us_poverty_thresholds.related_children_under_18
+      operator: ==
+      value: none
+    column: C
+    source_column_id: none
+    expected_column_header_row: 6
+    expected_column_header: ' None'
+  measures:
+  - measure_id: annual_threshold
+    label: Annual poverty threshold
+    ordinal: 0
+    column: C
+    expected_column_header_row: 6
+    expected_column_header: ' None'
+    concept: census.poverty_thresholds.annual_threshold
+    source_concept: census.poverty_thresholds.annual_threshold
+    concept_relation: source_label
+    concept_authority: ledger-us
+    unit: usd
+    aggregation: mean
+    expected_cell_type: number
+- record_set_id: census.poverty_thresholds.2021.by_related_children.two_people.under_65
+  record_set_spec_id: census.poverty_thresholds.by_related_children.v1
+  source_record_id_prefix: census.poverty_thresholds.2021.by_related_children.two_people.under_65
+  sheet_name: Sheet1
+  period_type: calendar_year
+  period: 2021
+  geography_id: 0100000US
+  geography_level: country
+  geography_name: United States
+  geography_vintage: current
+  entity: family
+  entity_role: poverty_threshold_family_unit
+  domain: poverty_thresholds
+  provenance_class: administrative
+  groupby_dimension: us_poverty_thresholds.related_children_under_18
+  shared_filters:
+    us_poverty_thresholds.family_size: two_people
+    us_poverty_thresholds.householder_age: under_65
+  shared_constraints:
+  - variable: us_poverty_thresholds.family_size
+    operator: ==
+    value: two_people
+  - variable: us_poverty_thresholds.householder_age
+    operator: ==
+    value: under_65
+  rows:
+  - value_id: none
+    label: None
+    ordinal: 0
+    row_number: 13
+    source_row_id: two_people.under_65
+    expected_row_header_column: A
+    expected_row_header: Householder under 65 years
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: Table with row headings in column A and column headings in rows 5 to 6.
+      label: accessibility line
+    - column: A
+      row: 2
+      expected_value: Poverty Thresholds for 2021 by Size of Family and Number of Related Children Under
+        18 Years
+      label: table title
+    - column: A
+      row: 3
+      expected_value: (In dollars)
+      label: unit banner
+    - column: A
+      row: 5
+      expected_value: Size of family unit
+      label: family size heading
+    - column: C
+      row: 5
+      expected_value: Related children under 18 years
+      label: child count heading
+    - column: A
+      row: 23
+      expected_value: 'Source: U.S. Census Bureau, 2022.'
+      label: publisher source line
+    - column: A
+      row: 24
+      expected_value: 'Note: The source of the weighted average thresholds is the 2022 Current Population
+        Survey Annual Social and Economic Supplement (CPS ASEC).'
+      label: weighted average source note
+    - column: A
+      row: 12
+      expected_value: 'Two people:'
+      label: enclosing family size heading
+    filters:
+      us_poverty_thresholds.related_children_under_18: none
+    constraints:
+    - variable: us_poverty_thresholds.related_children_under_18
+      operator: ==
+      value: none
+    column: C
+    source_column_id: none
+    expected_column_header_row: 6
+    expected_column_header: ' None'
+  - value_id: one
+    label: One
+    ordinal: 1
+    row_number: 13
+    source_row_id: two_people.under_65
+    expected_row_header_column: A
+    expected_row_header: Householder under 65 years
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: Table with row headings in column A and column headings in rows 5 to 6.
+      label: accessibility line
+    - column: A
+      row: 2
+      expected_value: Poverty Thresholds for 2021 by Size of Family and Number of Related Children Under
+        18 Years
+      label: table title
+    - column: A
+      row: 3
+      expected_value: (In dollars)
+      label: unit banner
+    - column: A
+      row: 5
+      expected_value: Size of family unit
+      label: family size heading
+    - column: C
+      row: 5
+      expected_value: Related children under 18 years
+      label: child count heading
+    - column: A
+      row: 23
+      expected_value: 'Source: U.S. Census Bureau, 2022.'
+      label: publisher source line
+    - column: A
+      row: 24
+      expected_value: 'Note: The source of the weighted average thresholds is the 2022 Current Population
+        Survey Annual Social and Economic Supplement (CPS ASEC).'
+      label: weighted average source note
+    - column: A
+      row: 12
+      expected_value: 'Two people:'
+      label: enclosing family size heading
+    filters:
+      us_poverty_thresholds.related_children_under_18: one
+    constraints:
+    - variable: us_poverty_thresholds.related_children_under_18
+      operator: ==
+      value: one
+    column: D
+    source_column_id: one
+    expected_column_header_row: 6
+    expected_column_header: One
+  measures:
+  - measure_id: annual_threshold
+    label: Annual poverty threshold
+    ordinal: 0
+    column: C
+    expected_column_header_row: 6
+    expected_column_header: ' None'
+    concept: census.poverty_thresholds.annual_threshold
+    source_concept: census.poverty_thresholds.annual_threshold
+    concept_relation: source_label
+    concept_authority: ledger-us
+    unit: usd
+    aggregation: mean
+    expected_cell_type: number
+- record_set_id: census.poverty_thresholds.2021.by_related_children.two_people.65_and_over
+  record_set_spec_id: census.poverty_thresholds.by_related_children.v1
+  source_record_id_prefix: census.poverty_thresholds.2021.by_related_children.two_people.65_and_over
+  sheet_name: Sheet1
+  period_type: calendar_year
+  period: 2021
+  geography_id: 0100000US
+  geography_level: country
+  geography_name: United States
+  geography_vintage: current
+  entity: family
+  entity_role: poverty_threshold_family_unit
+  domain: poverty_thresholds
+  provenance_class: administrative
+  groupby_dimension: us_poverty_thresholds.related_children_under_18
+  shared_filters:
+    us_poverty_thresholds.family_size: two_people
+    us_poverty_thresholds.householder_age: 65_and_over
+  shared_constraints:
+  - variable: us_poverty_thresholds.family_size
+    operator: ==
+    value: two_people
+  - variable: us_poverty_thresholds.householder_age
+    operator: ==
+    value: 65_and_over
+  rows:
+  - value_id: none
+    label: None
+    ordinal: 0
+    row_number: 14
+    source_row_id: two_people.65_and_over
+    expected_row_header_column: A
+    expected_row_header: Householder 65 years and over......
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: Table with row headings in column A and column headings in rows 5 to 6.
+      label: accessibility line
+    - column: A
+      row: 2
+      expected_value: Poverty Thresholds for 2021 by Size of Family and Number of Related Children Under
+        18 Years
+      label: table title
+    - column: A
+      row: 3
+      expected_value: (In dollars)
+      label: unit banner
+    - column: A
+      row: 5
+      expected_value: Size of family unit
+      label: family size heading
+    - column: C
+      row: 5
+      expected_value: Related children under 18 years
+      label: child count heading
+    - column: A
+      row: 23
+      expected_value: 'Source: U.S. Census Bureau, 2022.'
+      label: publisher source line
+    - column: A
+      row: 24
+      expected_value: 'Note: The source of the weighted average thresholds is the 2022 Current Population
+        Survey Annual Social and Economic Supplement (CPS ASEC).'
+      label: weighted average source note
+    - column: A
+      row: 12
+      expected_value: 'Two people:'
+      label: enclosing family size heading
+    filters:
+      us_poverty_thresholds.related_children_under_18: none
+    constraints:
+    - variable: us_poverty_thresholds.related_children_under_18
+      operator: ==
+      value: none
+    column: C
+    source_column_id: none
+    expected_column_header_row: 6
+    expected_column_header: ' None'
+  - value_id: one
+    label: One
+    ordinal: 1
+    row_number: 14
+    source_row_id: two_people.65_and_over
+    expected_row_header_column: A
+    expected_row_header: Householder 65 years and over......
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: Table with row headings in column A and column headings in rows 5 to 6.
+      label: accessibility line
+    - column: A
+      row: 2
+      expected_value: Poverty Thresholds for 2021 by Size of Family and Number of Related Children Under
+        18 Years
+      label: table title
+    - column: A
+      row: 3
+      expected_value: (In dollars)
+      label: unit banner
+    - column: A
+      row: 5
+      expected_value: Size of family unit
+      label: family size heading
+    - column: C
+      row: 5
+      expected_value: Related children under 18 years
+      label: child count heading
+    - column: A
+      row: 23
+      expected_value: 'Source: U.S. Census Bureau, 2022.'
+      label: publisher source line
+    - column: A
+      row: 24
+      expected_value: 'Note: The source of the weighted average thresholds is the 2022 Current Population
+        Survey Annual Social and Economic Supplement (CPS ASEC).'
+      label: weighted average source note
+    - column: A
+      row: 12
+      expected_value: 'Two people:'
+      label: enclosing family size heading
+    filters:
+      us_poverty_thresholds.related_children_under_18: one
+    constraints:
+    - variable: us_poverty_thresholds.related_children_under_18
+      operator: ==
+      value: one
+    column: D
+    source_column_id: one
+    expected_column_header_row: 6
+    expected_column_header: One
+  measures:
+  - measure_id: annual_threshold
+    label: Annual poverty threshold
+    ordinal: 0
+    column: C
+    expected_column_header_row: 6
+    expected_column_header: ' None'
+    concept: census.poverty_thresholds.annual_threshold
+    source_concept: census.poverty_thresholds.annual_threshold
+    concept_relation: source_label
+    concept_authority: ledger-us
+    unit: usd
+    aggregation: mean
+    expected_cell_type: number
+- record_set_id: census.poverty_thresholds.2021.by_related_children.three_people
+  record_set_spec_id: census.poverty_thresholds.by_related_children.v1
+  source_record_id_prefix: census.poverty_thresholds.2021.by_related_children.three_people
+  sheet_name: Sheet1
+  period_type: calendar_year
+  period: 2021
+  geography_id: 0100000US
+  geography_level: country
+  geography_name: United States
+  geography_vintage: current
+  entity: family
+  entity_role: poverty_threshold_family_unit
+  domain: poverty_thresholds
+  provenance_class: administrative
+  groupby_dimension: us_poverty_thresholds.related_children_under_18
+  shared_filters:
+    us_poverty_thresholds.family_size: three_people
+  shared_constraints:
+  - variable: us_poverty_thresholds.family_size
+    operator: ==
+    value: three_people
+  rows:
+  - value_id: none
+    label: None
+    ordinal: 0
+    row_number: 16
+    source_row_id: three_people
+    expected_row_header_column: A
+    expected_row_header: Three people
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: Table with row headings in column A and column headings in rows 5 to 6.
+      label: accessibility line
+    - column: A
+      row: 2
+      expected_value: Poverty Thresholds for 2021 by Size of Family and Number of Related Children Under
+        18 Years
+      label: table title
+    - column: A
+      row: 3
+      expected_value: (In dollars)
+      label: unit banner
+    - column: A
+      row: 5
+      expected_value: Size of family unit
+      label: family size heading
+    - column: C
+      row: 5
+      expected_value: Related children under 18 years
+      label: child count heading
+    - column: A
+      row: 23
+      expected_value: 'Source: U.S. Census Bureau, 2022.'
+      label: publisher source line
+    - column: A
+      row: 24
+      expected_value: 'Note: The source of the weighted average thresholds is the 2022 Current Population
+        Survey Annual Social and Economic Supplement (CPS ASEC).'
+      label: weighted average source note
+    filters:
+      us_poverty_thresholds.related_children_under_18: none
+    constraints:
+    - variable: us_poverty_thresholds.related_children_under_18
+      operator: ==
+      value: none
+    column: C
+    source_column_id: none
+    expected_column_header_row: 6
+    expected_column_header: ' None'
+  - value_id: one
+    label: One
+    ordinal: 1
+    row_number: 16
+    source_row_id: three_people
+    expected_row_header_column: A
+    expected_row_header: Three people
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: Table with row headings in column A and column headings in rows 5 to 6.
+      label: accessibility line
+    - column: A
+      row: 2
+      expected_value: Poverty Thresholds for 2021 by Size of Family and Number of Related Children Under
+        18 Years
+      label: table title
+    - column: A
+      row: 3
+      expected_value: (In dollars)
+      label: unit banner
+    - column: A
+      row: 5
+      expected_value: Size of family unit
+      label: family size heading
+    - column: C
+      row: 5
+      expected_value: Related children under 18 years
+      label: child count heading
+    - column: A
+      row: 23
+      expected_value: 'Source: U.S. Census Bureau, 2022.'
+      label: publisher source line
+    - column: A
+      row: 24
+      expected_value: 'Note: The source of the weighted average thresholds is the 2022 Current Population
+        Survey Annual Social and Economic Supplement (CPS ASEC).'
+      label: weighted average source note
+    filters:
+      us_poverty_thresholds.related_children_under_18: one
+    constraints:
+    - variable: us_poverty_thresholds.related_children_under_18
+      operator: ==
+      value: one
+    column: D
+    source_column_id: one
+    expected_column_header_row: 6
+    expected_column_header: One
+  - value_id: two
+    label: Two
+    ordinal: 2
+    row_number: 16
+    source_row_id: three_people
+    expected_row_header_column: A
+    expected_row_header: Three people
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: Table with row headings in column A and column headings in rows 5 to 6.
+      label: accessibility line
+    - column: A
+      row: 2
+      expected_value: Poverty Thresholds for 2021 by Size of Family and Number of Related Children Under
+        18 Years
+      label: table title
+    - column: A
+      row: 3
+      expected_value: (In dollars)
+      label: unit banner
+    - column: A
+      row: 5
+      expected_value: Size of family unit
+      label: family size heading
+    - column: C
+      row: 5
+      expected_value: Related children under 18 years
+      label: child count heading
+    - column: A
+      row: 23
+      expected_value: 'Source: U.S. Census Bureau, 2022.'
+      label: publisher source line
+    - column: A
+      row: 24
+      expected_value: 'Note: The source of the weighted average thresholds is the 2022 Current Population
+        Survey Annual Social and Economic Supplement (CPS ASEC).'
+      label: weighted average source note
+    filters:
+      us_poverty_thresholds.related_children_under_18: two
+    constraints:
+    - variable: us_poverty_thresholds.related_children_under_18
+      operator: ==
+      value: two
+    column: E
+    source_column_id: two
+    expected_column_header_row: 6
+    expected_column_header: Two
+  measures:
+  - measure_id: annual_threshold
+    label: Annual poverty threshold
+    ordinal: 0
+    column: C
+    expected_column_header_row: 6
+    expected_column_header: ' None'
+    concept: census.poverty_thresholds.annual_threshold
+    source_concept: census.poverty_thresholds.annual_threshold
+    concept_relation: source_label
+    concept_authority: ledger-us
+    unit: usd
+    aggregation: mean
+    expected_cell_type: number
+- record_set_id: census.poverty_thresholds.2021.by_related_children.four_people
+  record_set_spec_id: census.poverty_thresholds.by_related_children.v1
+  source_record_id_prefix: census.poverty_thresholds.2021.by_related_children.four_people
+  sheet_name: Sheet1
+  period_type: calendar_year
+  period: 2021
+  geography_id: 0100000US
+  geography_level: country
+  geography_name: United States
+  geography_vintage: current
+  entity: family
+  entity_role: poverty_threshold_family_unit
+  domain: poverty_thresholds
+  provenance_class: administrative
+  groupby_dimension: us_poverty_thresholds.related_children_under_18
+  shared_filters:
+    us_poverty_thresholds.family_size: four_people
+  shared_constraints:
+  - variable: us_poverty_thresholds.family_size
+    operator: ==
+    value: four_people
+  rows:
+  - value_id: none
+    label: None
+    ordinal: 0
+    row_number: 17
+    source_row_id: four_people
+    expected_row_header_column: A
+    expected_row_header: Four people
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: Table with row headings in column A and column headings in rows 5 to 6.
+      label: accessibility line
+    - column: A
+      row: 2
+      expected_value: Poverty Thresholds for 2021 by Size of Family and Number of Related Children Under
+        18 Years
+      label: table title
+    - column: A
+      row: 3
+      expected_value: (In dollars)
+      label: unit banner
+    - column: A
+      row: 5
+      expected_value: Size of family unit
+      label: family size heading
+    - column: C
+      row: 5
+      expected_value: Related children under 18 years
+      label: child count heading
+    - column: A
+      row: 23
+      expected_value: 'Source: U.S. Census Bureau, 2022.'
+      label: publisher source line
+    - column: A
+      row: 24
+      expected_value: 'Note: The source of the weighted average thresholds is the 2022 Current Population
+        Survey Annual Social and Economic Supplement (CPS ASEC).'
+      label: weighted average source note
+    filters:
+      us_poverty_thresholds.related_children_under_18: none
+    constraints:
+    - variable: us_poverty_thresholds.related_children_under_18
+      operator: ==
+      value: none
+    column: C
+    source_column_id: none
+    expected_column_header_row: 6
+    expected_column_header: ' None'
+  - value_id: one
+    label: One
+    ordinal: 1
+    row_number: 17
+    source_row_id: four_people
+    expected_row_header_column: A
+    expected_row_header: Four people
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: Table with row headings in column A and column headings in rows 5 to 6.
+      label: accessibility line
+    - column: A
+      row: 2
+      expected_value: Poverty Thresholds for 2021 by Size of Family and Number of Related Children Under
+        18 Years
+      label: table title
+    - column: A
+      row: 3
+      expected_value: (In dollars)
+      label: unit banner
+    - column: A
+      row: 5
+      expected_value: Size of family unit
+      label: family size heading
+    - column: C
+      row: 5
+      expected_value: Related children under 18 years
+      label: child count heading
+    - column: A
+      row: 23
+      expected_value: 'Source: U.S. Census Bureau, 2022.'
+      label: publisher source line
+    - column: A
+      row: 24
+      expected_value: 'Note: The source of the weighted average thresholds is the 2022 Current Population
+        Survey Annual Social and Economic Supplement (CPS ASEC).'
+      label: weighted average source note
+    filters:
+      us_poverty_thresholds.related_children_under_18: one
+    constraints:
+    - variable: us_poverty_thresholds.related_children_under_18
+      operator: ==
+      value: one
+    column: D
+    source_column_id: one
+    expected_column_header_row: 6
+    expected_column_header: One
+  - value_id: two
+    label: Two
+    ordinal: 2
+    row_number: 17
+    source_row_id: four_people
+    expected_row_header_column: A
+    expected_row_header: Four people
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: Table with row headings in column A and column headings in rows 5 to 6.
+      label: accessibility line
+    - column: A
+      row: 2
+      expected_value: Poverty Thresholds for 2021 by Size of Family and Number of Related Children Under
+        18 Years
+      label: table title
+    - column: A
+      row: 3
+      expected_value: (In dollars)
+      label: unit banner
+    - column: A
+      row: 5
+      expected_value: Size of family unit
+      label: family size heading
+    - column: C
+      row: 5
+      expected_value: Related children under 18 years
+      label: child count heading
+    - column: A
+      row: 23
+      expected_value: 'Source: U.S. Census Bureau, 2022.'
+      label: publisher source line
+    - column: A
+      row: 24
+      expected_value: 'Note: The source of the weighted average thresholds is the 2022 Current Population
+        Survey Annual Social and Economic Supplement (CPS ASEC).'
+      label: weighted average source note
+    filters:
+      us_poverty_thresholds.related_children_under_18: two
+    constraints:
+    - variable: us_poverty_thresholds.related_children_under_18
+      operator: ==
+      value: two
+    column: E
+    source_column_id: two
+    expected_column_header_row: 6
+    expected_column_header: Two
+  - value_id: three
+    label: Three
+    ordinal: 3
+    row_number: 17
+    source_row_id: four_people
+    expected_row_header_column: A
+    expected_row_header: Four people
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: Table with row headings in column A and column headings in rows 5 to 6.
+      label: accessibility line
+    - column: A
+      row: 2
+      expected_value: Poverty Thresholds for 2021 by Size of Family and Number of Related Children Under
+        18 Years
+      label: table title
+    - column: A
+      row: 3
+      expected_value: (In dollars)
+      label: unit banner
+    - column: A
+      row: 5
+      expected_value: Size of family unit
+      label: family size heading
+    - column: C
+      row: 5
+      expected_value: Related children under 18 years
+      label: child count heading
+    - column: A
+      row: 23
+      expected_value: 'Source: U.S. Census Bureau, 2022.'
+      label: publisher source line
+    - column: A
+      row: 24
+      expected_value: 'Note: The source of the weighted average thresholds is the 2022 Current Population
+        Survey Annual Social and Economic Supplement (CPS ASEC).'
+      label: weighted average source note
+    filters:
+      us_poverty_thresholds.related_children_under_18: three
+    constraints:
+    - variable: us_poverty_thresholds.related_children_under_18
+      operator: ==
+      value: three
+    column: F
+    source_column_id: three
+    expected_column_header_row: 6
+    expected_column_header: Three
+  measures:
+  - measure_id: annual_threshold
+    label: Annual poverty threshold
+    ordinal: 0
+    column: C
+    expected_column_header_row: 6
+    expected_column_header: ' None'
+    concept: census.poverty_thresholds.annual_threshold
+    source_concept: census.poverty_thresholds.annual_threshold
+    concept_relation: source_label
+    concept_authority: ledger-us
+    unit: usd
+    aggregation: mean
+    expected_cell_type: number
+- record_set_id: census.poverty_thresholds.2021.by_related_children.five_people
+  record_set_spec_id: census.poverty_thresholds.by_related_children.v1
+  source_record_id_prefix: census.poverty_thresholds.2021.by_related_children.five_people
+  sheet_name: Sheet1
+  period_type: calendar_year
+  period: 2021
+  geography_id: 0100000US
+  geography_level: country
+  geography_name: United States
+  geography_vintage: current
+  entity: family
+  entity_role: poverty_threshold_family_unit
+  domain: poverty_thresholds
+  provenance_class: administrative
+  groupby_dimension: us_poverty_thresholds.related_children_under_18
+  shared_filters:
+    us_poverty_thresholds.family_size: five_people
+  shared_constraints:
+  - variable: us_poverty_thresholds.family_size
+    operator: ==
+    value: five_people
+  rows:
+  - value_id: none
+    label: None
+    ordinal: 0
+    row_number: 18
+    source_row_id: five_people
+    expected_row_header_column: A
+    expected_row_header: Five people
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: Table with row headings in column A and column headings in rows 5 to 6.
+      label: accessibility line
+    - column: A
+      row: 2
+      expected_value: Poverty Thresholds for 2021 by Size of Family and Number of Related Children Under
+        18 Years
+      label: table title
+    - column: A
+      row: 3
+      expected_value: (In dollars)
+      label: unit banner
+    - column: A
+      row: 5
+      expected_value: Size of family unit
+      label: family size heading
+    - column: C
+      row: 5
+      expected_value: Related children under 18 years
+      label: child count heading
+    - column: A
+      row: 23
+      expected_value: 'Source: U.S. Census Bureau, 2022.'
+      label: publisher source line
+    - column: A
+      row: 24
+      expected_value: 'Note: The source of the weighted average thresholds is the 2022 Current Population
+        Survey Annual Social and Economic Supplement (CPS ASEC).'
+      label: weighted average source note
+    filters:
+      us_poverty_thresholds.related_children_under_18: none
+    constraints:
+    - variable: us_poverty_thresholds.related_children_under_18
+      operator: ==
+      value: none
+    column: C
+    source_column_id: none
+    expected_column_header_row: 6
+    expected_column_header: ' None'
+  - value_id: one
+    label: One
+    ordinal: 1
+    row_number: 18
+    source_row_id: five_people
+    expected_row_header_column: A
+    expected_row_header: Five people
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: Table with row headings in column A and column headings in rows 5 to 6.
+      label: accessibility line
+    - column: A
+      row: 2
+      expected_value: Poverty Thresholds for 2021 by Size of Family and Number of Related Children Under
+        18 Years
+      label: table title
+    - column: A
+      row: 3
+      expected_value: (In dollars)
+      label: unit banner
+    - column: A
+      row: 5
+      expected_value: Size of family unit
+      label: family size heading
+    - column: C
+      row: 5
+      expected_value: Related children under 18 years
+      label: child count heading
+    - column: A
+      row: 23
+      expected_value: 'Source: U.S. Census Bureau, 2022.'
+      label: publisher source line
+    - column: A
+      row: 24
+      expected_value: 'Note: The source of the weighted average thresholds is the 2022 Current Population
+        Survey Annual Social and Economic Supplement (CPS ASEC).'
+      label: weighted average source note
+    filters:
+      us_poverty_thresholds.related_children_under_18: one
+    constraints:
+    - variable: us_poverty_thresholds.related_children_under_18
+      operator: ==
+      value: one
+    column: D
+    source_column_id: one
+    expected_column_header_row: 6
+    expected_column_header: One
+  - value_id: two
+    label: Two
+    ordinal: 2
+    row_number: 18
+    source_row_id: five_people
+    expected_row_header_column: A
+    expected_row_header: Five people
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: Table with row headings in column A and column headings in rows 5 to 6.
+      label: accessibility line
+    - column: A
+      row: 2
+      expected_value: Poverty Thresholds for 2021 by Size of Family and Number of Related Children Under
+        18 Years
+      label: table title
+    - column: A
+      row: 3
+      expected_value: (In dollars)
+      label: unit banner
+    - column: A
+      row: 5
+      expected_value: Size of family unit
+      label: family size heading
+    - column: C
+      row: 5
+      expected_value: Related children under 18 years
+      label: child count heading
+    - column: A
+      row: 23
+      expected_value: 'Source: U.S. Census Bureau, 2022.'
+      label: publisher source line
+    - column: A
+      row: 24
+      expected_value: 'Note: The source of the weighted average thresholds is the 2022 Current Population
+        Survey Annual Social and Economic Supplement (CPS ASEC).'
+      label: weighted average source note
+    filters:
+      us_poverty_thresholds.related_children_under_18: two
+    constraints:
+    - variable: us_poverty_thresholds.related_children_under_18
+      operator: ==
+      value: two
+    column: E
+    source_column_id: two
+    expected_column_header_row: 6
+    expected_column_header: Two
+  - value_id: three
+    label: Three
+    ordinal: 3
+    row_number: 18
+    source_row_id: five_people
+    expected_row_header_column: A
+    expected_row_header: Five people
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: Table with row headings in column A and column headings in rows 5 to 6.
+      label: accessibility line
+    - column: A
+      row: 2
+      expected_value: Poverty Thresholds for 2021 by Size of Family and Number of Related Children Under
+        18 Years
+      label: table title
+    - column: A
+      row: 3
+      expected_value: (In dollars)
+      label: unit banner
+    - column: A
+      row: 5
+      expected_value: Size of family unit
+      label: family size heading
+    - column: C
+      row: 5
+      expected_value: Related children under 18 years
+      label: child count heading
+    - column: A
+      row: 23
+      expected_value: 'Source: U.S. Census Bureau, 2022.'
+      label: publisher source line
+    - column: A
+      row: 24
+      expected_value: 'Note: The source of the weighted average thresholds is the 2022 Current Population
+        Survey Annual Social and Economic Supplement (CPS ASEC).'
+      label: weighted average source note
+    filters:
+      us_poverty_thresholds.related_children_under_18: three
+    constraints:
+    - variable: us_poverty_thresholds.related_children_under_18
+      operator: ==
+      value: three
+    column: F
+    source_column_id: three
+    expected_column_header_row: 6
+    expected_column_header: Three
+  - value_id: four
+    label: Four
+    ordinal: 4
+    row_number: 18
+    source_row_id: five_people
+    expected_row_header_column: A
+    expected_row_header: Five people
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: Table with row headings in column A and column headings in rows 5 to 6.
+      label: accessibility line
+    - column: A
+      row: 2
+      expected_value: Poverty Thresholds for 2021 by Size of Family and Number of Related Children Under
+        18 Years
+      label: table title
+    - column: A
+      row: 3
+      expected_value: (In dollars)
+      label: unit banner
+    - column: A
+      row: 5
+      expected_value: Size of family unit
+      label: family size heading
+    - column: C
+      row: 5
+      expected_value: Related children under 18 years
+      label: child count heading
+    - column: A
+      row: 23
+      expected_value: 'Source: U.S. Census Bureau, 2022.'
+      label: publisher source line
+    - column: A
+      row: 24
+      expected_value: 'Note: The source of the weighted average thresholds is the 2022 Current Population
+        Survey Annual Social and Economic Supplement (CPS ASEC).'
+      label: weighted average source note
+    filters:
+      us_poverty_thresholds.related_children_under_18: four
+    constraints:
+    - variable: us_poverty_thresholds.related_children_under_18
+      operator: ==
+      value: four
+    column: G
+    source_column_id: four
+    expected_column_header_row: 6
+    expected_column_header: Four
+  measures:
+  - measure_id: annual_threshold
+    label: Annual poverty threshold
+    ordinal: 0
+    column: C
+    expected_column_header_row: 6
+    expected_column_header: ' None'
+    concept: census.poverty_thresholds.annual_threshold
+    source_concept: census.poverty_thresholds.annual_threshold
+    concept_relation: source_label
+    concept_authority: ledger-us
+    unit: usd
+    aggregation: mean
+    expected_cell_type: number
+- record_set_id: census.poverty_thresholds.2021.by_related_children.six_people
+  record_set_spec_id: census.poverty_thresholds.by_related_children.v1
+  source_record_id_prefix: census.poverty_thresholds.2021.by_related_children.six_people
+  sheet_name: Sheet1
+  period_type: calendar_year
+  period: 2021
+  geography_id: 0100000US
+  geography_level: country
+  geography_name: United States
+  geography_vintage: current
+  entity: family
+  entity_role: poverty_threshold_family_unit
+  domain: poverty_thresholds
+  provenance_class: administrative
+  groupby_dimension: us_poverty_thresholds.related_children_under_18
+  shared_filters:
+    us_poverty_thresholds.family_size: six_people
+  shared_constraints:
+  - variable: us_poverty_thresholds.family_size
+    operator: ==
+    value: six_people
+  rows:
+  - value_id: none
+    label: None
+    ordinal: 0
+    row_number: 19
+    source_row_id: six_people
+    expected_row_header_column: A
+    expected_row_header: Six people
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: Table with row headings in column A and column headings in rows 5 to 6.
+      label: accessibility line
+    - column: A
+      row: 2
+      expected_value: Poverty Thresholds for 2021 by Size of Family and Number of Related Children Under
+        18 Years
+      label: table title
+    - column: A
+      row: 3
+      expected_value: (In dollars)
+      label: unit banner
+    - column: A
+      row: 5
+      expected_value: Size of family unit
+      label: family size heading
+    - column: C
+      row: 5
+      expected_value: Related children under 18 years
+      label: child count heading
+    - column: A
+      row: 23
+      expected_value: 'Source: U.S. Census Bureau, 2022.'
+      label: publisher source line
+    - column: A
+      row: 24
+      expected_value: 'Note: The source of the weighted average thresholds is the 2022 Current Population
+        Survey Annual Social and Economic Supplement (CPS ASEC).'
+      label: weighted average source note
+    filters:
+      us_poverty_thresholds.related_children_under_18: none
+    constraints:
+    - variable: us_poverty_thresholds.related_children_under_18
+      operator: ==
+      value: none
+    column: C
+    source_column_id: none
+    expected_column_header_row: 6
+    expected_column_header: ' None'
+  - value_id: one
+    label: One
+    ordinal: 1
+    row_number: 19
+    source_row_id: six_people
+    expected_row_header_column: A
+    expected_row_header: Six people
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: Table with row headings in column A and column headings in rows 5 to 6.
+      label: accessibility line
+    - column: A
+      row: 2
+      expected_value: Poverty Thresholds for 2021 by Size of Family and Number of Related Children Under
+        18 Years
+      label: table title
+    - column: A
+      row: 3
+      expected_value: (In dollars)
+      label: unit banner
+    - column: A
+      row: 5
+      expected_value: Size of family unit
+      label: family size heading
+    - column: C
+      row: 5
+      expected_value: Related children under 18 years
+      label: child count heading
+    - column: A
+      row: 23
+      expected_value: 'Source: U.S. Census Bureau, 2022.'
+      label: publisher source line
+    - column: A
+      row: 24
+      expected_value: 'Note: The source of the weighted average thresholds is the 2022 Current Population
+        Survey Annual Social and Economic Supplement (CPS ASEC).'
+      label: weighted average source note
+    filters:
+      us_poverty_thresholds.related_children_under_18: one
+    constraints:
+    - variable: us_poverty_thresholds.related_children_under_18
+      operator: ==
+      value: one
+    column: D
+    source_column_id: one
+    expected_column_header_row: 6
+    expected_column_header: One
+  - value_id: two
+    label: Two
+    ordinal: 2
+    row_number: 19
+    source_row_id: six_people
+    expected_row_header_column: A
+    expected_row_header: Six people
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: Table with row headings in column A and column headings in rows 5 to 6.
+      label: accessibility line
+    - column: A
+      row: 2
+      expected_value: Poverty Thresholds for 2021 by Size of Family and Number of Related Children Under
+        18 Years
+      label: table title
+    - column: A
+      row: 3
+      expected_value: (In dollars)
+      label: unit banner
+    - column: A
+      row: 5
+      expected_value: Size of family unit
+      label: family size heading
+    - column: C
+      row: 5
+      expected_value: Related children under 18 years
+      label: child count heading
+    - column: A
+      row: 23
+      expected_value: 'Source: U.S. Census Bureau, 2022.'
+      label: publisher source line
+    - column: A
+      row: 24
+      expected_value: 'Note: The source of the weighted average thresholds is the 2022 Current Population
+        Survey Annual Social and Economic Supplement (CPS ASEC).'
+      label: weighted average source note
+    filters:
+      us_poverty_thresholds.related_children_under_18: two
+    constraints:
+    - variable: us_poverty_thresholds.related_children_under_18
+      operator: ==
+      value: two
+    column: E
+    source_column_id: two
+    expected_column_header_row: 6
+    expected_column_header: Two
+  - value_id: three
+    label: Three
+    ordinal: 3
+    row_number: 19
+    source_row_id: six_people
+    expected_row_header_column: A
+    expected_row_header: Six people
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: Table with row headings in column A and column headings in rows 5 to 6.
+      label: accessibility line
+    - column: A
+      row: 2
+      expected_value: Poverty Thresholds for 2021 by Size of Family and Number of Related Children Under
+        18 Years
+      label: table title
+    - column: A
+      row: 3
+      expected_value: (In dollars)
+      label: unit banner
+    - column: A
+      row: 5
+      expected_value: Size of family unit
+      label: family size heading
+    - column: C
+      row: 5
+      expected_value: Related children under 18 years
+      label: child count heading
+    - column: A
+      row: 23
+      expected_value: 'Source: U.S. Census Bureau, 2022.'
+      label: publisher source line
+    - column: A
+      row: 24
+      expected_value: 'Note: The source of the weighted average thresholds is the 2022 Current Population
+        Survey Annual Social and Economic Supplement (CPS ASEC).'
+      label: weighted average source note
+    filters:
+      us_poverty_thresholds.related_children_under_18: three
+    constraints:
+    - variable: us_poverty_thresholds.related_children_under_18
+      operator: ==
+      value: three
+    column: F
+    source_column_id: three
+    expected_column_header_row: 6
+    expected_column_header: Three
+  - value_id: four
+    label: Four
+    ordinal: 4
+    row_number: 19
+    source_row_id: six_people
+    expected_row_header_column: A
+    expected_row_header: Six people
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: Table with row headings in column A and column headings in rows 5 to 6.
+      label: accessibility line
+    - column: A
+      row: 2
+      expected_value: Poverty Thresholds for 2021 by Size of Family and Number of Related Children Under
+        18 Years
+      label: table title
+    - column: A
+      row: 3
+      expected_value: (In dollars)
+      label: unit banner
+    - column: A
+      row: 5
+      expected_value: Size of family unit
+      label: family size heading
+    - column: C
+      row: 5
+      expected_value: Related children under 18 years
+      label: child count heading
+    - column: A
+      row: 23
+      expected_value: 'Source: U.S. Census Bureau, 2022.'
+      label: publisher source line
+    - column: A
+      row: 24
+      expected_value: 'Note: The source of the weighted average thresholds is the 2022 Current Population
+        Survey Annual Social and Economic Supplement (CPS ASEC).'
+      label: weighted average source note
+    filters:
+      us_poverty_thresholds.related_children_under_18: four
+    constraints:
+    - variable: us_poverty_thresholds.related_children_under_18
+      operator: ==
+      value: four
+    column: G
+    source_column_id: four
+    expected_column_header_row: 6
+    expected_column_header: Four
+  - value_id: five
+    label: Five
+    ordinal: 5
+    row_number: 19
+    source_row_id: six_people
+    expected_row_header_column: A
+    expected_row_header: Six people
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: Table with row headings in column A and column headings in rows 5 to 6.
+      label: accessibility line
+    - column: A
+      row: 2
+      expected_value: Poverty Thresholds for 2021 by Size of Family and Number of Related Children Under
+        18 Years
+      label: table title
+    - column: A
+      row: 3
+      expected_value: (In dollars)
+      label: unit banner
+    - column: A
+      row: 5
+      expected_value: Size of family unit
+      label: family size heading
+    - column: C
+      row: 5
+      expected_value: Related children under 18 years
+      label: child count heading
+    - column: A
+      row: 23
+      expected_value: 'Source: U.S. Census Bureau, 2022.'
+      label: publisher source line
+    - column: A
+      row: 24
+      expected_value: 'Note: The source of the weighted average thresholds is the 2022 Current Population
+        Survey Annual Social and Economic Supplement (CPS ASEC).'
+      label: weighted average source note
+    filters:
+      us_poverty_thresholds.related_children_under_18: five
+    constraints:
+    - variable: us_poverty_thresholds.related_children_under_18
+      operator: ==
+      value: five
+    column: H
+    source_column_id: five
+    expected_column_header_row: 6
+    expected_column_header: Five
+  measures:
+  - measure_id: annual_threshold
+    label: Annual poverty threshold
+    ordinal: 0
+    column: C
+    expected_column_header_row: 6
+    expected_column_header: ' None'
+    concept: census.poverty_thresholds.annual_threshold
+    source_concept: census.poverty_thresholds.annual_threshold
+    concept_relation: source_label
+    concept_authority: ledger-us
+    unit: usd
+    aggregation: mean
+    expected_cell_type: number
+- record_set_id: census.poverty_thresholds.2021.by_related_children.seven_people
+  record_set_spec_id: census.poverty_thresholds.by_related_children.v1
+  source_record_id_prefix: census.poverty_thresholds.2021.by_related_children.seven_people
+  sheet_name: Sheet1
+  period_type: calendar_year
+  period: 2021
+  geography_id: 0100000US
+  geography_level: country
+  geography_name: United States
+  geography_vintage: current
+  entity: family
+  entity_role: poverty_threshold_family_unit
+  domain: poverty_thresholds
+  provenance_class: administrative
+  groupby_dimension: us_poverty_thresholds.related_children_under_18
+  shared_filters:
+    us_poverty_thresholds.family_size: seven_people
+  shared_constraints:
+  - variable: us_poverty_thresholds.family_size
+    operator: ==
+    value: seven_people
+  rows:
+  - value_id: none
+    label: None
+    ordinal: 0
+    row_number: 20
+    source_row_id: seven_people
+    expected_row_header_column: A
+    expected_row_header: Seven people
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: Table with row headings in column A and column headings in rows 5 to 6.
+      label: accessibility line
+    - column: A
+      row: 2
+      expected_value: Poverty Thresholds for 2021 by Size of Family and Number of Related Children Under
+        18 Years
+      label: table title
+    - column: A
+      row: 3
+      expected_value: (In dollars)
+      label: unit banner
+    - column: A
+      row: 5
+      expected_value: Size of family unit
+      label: family size heading
+    - column: C
+      row: 5
+      expected_value: Related children under 18 years
+      label: child count heading
+    - column: A
+      row: 23
+      expected_value: 'Source: U.S. Census Bureau, 2022.'
+      label: publisher source line
+    - column: A
+      row: 24
+      expected_value: 'Note: The source of the weighted average thresholds is the 2022 Current Population
+        Survey Annual Social and Economic Supplement (CPS ASEC).'
+      label: weighted average source note
+    filters:
+      us_poverty_thresholds.related_children_under_18: none
+    constraints:
+    - variable: us_poverty_thresholds.related_children_under_18
+      operator: ==
+      value: none
+    column: C
+    source_column_id: none
+    expected_column_header_row: 6
+    expected_column_header: ' None'
+  - value_id: one
+    label: One
+    ordinal: 1
+    row_number: 20
+    source_row_id: seven_people
+    expected_row_header_column: A
+    expected_row_header: Seven people
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: Table with row headings in column A and column headings in rows 5 to 6.
+      label: accessibility line
+    - column: A
+      row: 2
+      expected_value: Poverty Thresholds for 2021 by Size of Family and Number of Related Children Under
+        18 Years
+      label: table title
+    - column: A
+      row: 3
+      expected_value: (In dollars)
+      label: unit banner
+    - column: A
+      row: 5
+      expected_value: Size of family unit
+      label: family size heading
+    - column: C
+      row: 5
+      expected_value: Related children under 18 years
+      label: child count heading
+    - column: A
+      row: 23
+      expected_value: 'Source: U.S. Census Bureau, 2022.'
+      label: publisher source line
+    - column: A
+      row: 24
+      expected_value: 'Note: The source of the weighted average thresholds is the 2022 Current Population
+        Survey Annual Social and Economic Supplement (CPS ASEC).'
+      label: weighted average source note
+    filters:
+      us_poverty_thresholds.related_children_under_18: one
+    constraints:
+    - variable: us_poverty_thresholds.related_children_under_18
+      operator: ==
+      value: one
+    column: D
+    source_column_id: one
+    expected_column_header_row: 6
+    expected_column_header: One
+  - value_id: two
+    label: Two
+    ordinal: 2
+    row_number: 20
+    source_row_id: seven_people
+    expected_row_header_column: A
+    expected_row_header: Seven people
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: Table with row headings in column A and column headings in rows 5 to 6.
+      label: accessibility line
+    - column: A
+      row: 2
+      expected_value: Poverty Thresholds for 2021 by Size of Family and Number of Related Children Under
+        18 Years
+      label: table title
+    - column: A
+      row: 3
+      expected_value: (In dollars)
+      label: unit banner
+    - column: A
+      row: 5
+      expected_value: Size of family unit
+      label: family size heading
+    - column: C
+      row: 5
+      expected_value: Related children under 18 years
+      label: child count heading
+    - column: A
+      row: 23
+      expected_value: 'Source: U.S. Census Bureau, 2022.'
+      label: publisher source line
+    - column: A
+      row: 24
+      expected_value: 'Note: The source of the weighted average thresholds is the 2022 Current Population
+        Survey Annual Social and Economic Supplement (CPS ASEC).'
+      label: weighted average source note
+    filters:
+      us_poverty_thresholds.related_children_under_18: two
+    constraints:
+    - variable: us_poverty_thresholds.related_children_under_18
+      operator: ==
+      value: two
+    column: E
+    source_column_id: two
+    expected_column_header_row: 6
+    expected_column_header: Two
+  - value_id: three
+    label: Three
+    ordinal: 3
+    row_number: 20
+    source_row_id: seven_people
+    expected_row_header_column: A
+    expected_row_header: Seven people
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: Table with row headings in column A and column headings in rows 5 to 6.
+      label: accessibility line
+    - column: A
+      row: 2
+      expected_value: Poverty Thresholds for 2021 by Size of Family and Number of Related Children Under
+        18 Years
+      label: table title
+    - column: A
+      row: 3
+      expected_value: (In dollars)
+      label: unit banner
+    - column: A
+      row: 5
+      expected_value: Size of family unit
+      label: family size heading
+    - column: C
+      row: 5
+      expected_value: Related children under 18 years
+      label: child count heading
+    - column: A
+      row: 23
+      expected_value: 'Source: U.S. Census Bureau, 2022.'
+      label: publisher source line
+    - column: A
+      row: 24
+      expected_value: 'Note: The source of the weighted average thresholds is the 2022 Current Population
+        Survey Annual Social and Economic Supplement (CPS ASEC).'
+      label: weighted average source note
+    filters:
+      us_poverty_thresholds.related_children_under_18: three
+    constraints:
+    - variable: us_poverty_thresholds.related_children_under_18
+      operator: ==
+      value: three
+    column: F
+    source_column_id: three
+    expected_column_header_row: 6
+    expected_column_header: Three
+  - value_id: four
+    label: Four
+    ordinal: 4
+    row_number: 20
+    source_row_id: seven_people
+    expected_row_header_column: A
+    expected_row_header: Seven people
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: Table with row headings in column A and column headings in rows 5 to 6.
+      label: accessibility line
+    - column: A
+      row: 2
+      expected_value: Poverty Thresholds for 2021 by Size of Family and Number of Related Children Under
+        18 Years
+      label: table title
+    - column: A
+      row: 3
+      expected_value: (In dollars)
+      label: unit banner
+    - column: A
+      row: 5
+      expected_value: Size of family unit
+      label: family size heading
+    - column: C
+      row: 5
+      expected_value: Related children under 18 years
+      label: child count heading
+    - column: A
+      row: 23
+      expected_value: 'Source: U.S. Census Bureau, 2022.'
+      label: publisher source line
+    - column: A
+      row: 24
+      expected_value: 'Note: The source of the weighted average thresholds is the 2022 Current Population
+        Survey Annual Social and Economic Supplement (CPS ASEC).'
+      label: weighted average source note
+    filters:
+      us_poverty_thresholds.related_children_under_18: four
+    constraints:
+    - variable: us_poverty_thresholds.related_children_under_18
+      operator: ==
+      value: four
+    column: G
+    source_column_id: four
+    expected_column_header_row: 6
+    expected_column_header: Four
+  - value_id: five
+    label: Five
+    ordinal: 5
+    row_number: 20
+    source_row_id: seven_people
+    expected_row_header_column: A
+    expected_row_header: Seven people
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: Table with row headings in column A and column headings in rows 5 to 6.
+      label: accessibility line
+    - column: A
+      row: 2
+      expected_value: Poverty Thresholds for 2021 by Size of Family and Number of Related Children Under
+        18 Years
+      label: table title
+    - column: A
+      row: 3
+      expected_value: (In dollars)
+      label: unit banner
+    - column: A
+      row: 5
+      expected_value: Size of family unit
+      label: family size heading
+    - column: C
+      row: 5
+      expected_value: Related children under 18 years
+      label: child count heading
+    - column: A
+      row: 23
+      expected_value: 'Source: U.S. Census Bureau, 2022.'
+      label: publisher source line
+    - column: A
+      row: 24
+      expected_value: 'Note: The source of the weighted average thresholds is the 2022 Current Population
+        Survey Annual Social and Economic Supplement (CPS ASEC).'
+      label: weighted average source note
+    filters:
+      us_poverty_thresholds.related_children_under_18: five
+    constraints:
+    - variable: us_poverty_thresholds.related_children_under_18
+      operator: ==
+      value: five
+    column: H
+    source_column_id: five
+    expected_column_header_row: 6
+    expected_column_header: Five
+  - value_id: six
+    label: Six
+    ordinal: 6
+    row_number: 20
+    source_row_id: seven_people
+    expected_row_header_column: A
+    expected_row_header: Seven people
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: Table with row headings in column A and column headings in rows 5 to 6.
+      label: accessibility line
+    - column: A
+      row: 2
+      expected_value: Poverty Thresholds for 2021 by Size of Family and Number of Related Children Under
+        18 Years
+      label: table title
+    - column: A
+      row: 3
+      expected_value: (In dollars)
+      label: unit banner
+    - column: A
+      row: 5
+      expected_value: Size of family unit
+      label: family size heading
+    - column: C
+      row: 5
+      expected_value: Related children under 18 years
+      label: child count heading
+    - column: A
+      row: 23
+      expected_value: 'Source: U.S. Census Bureau, 2022.'
+      label: publisher source line
+    - column: A
+      row: 24
+      expected_value: 'Note: The source of the weighted average thresholds is the 2022 Current Population
+        Survey Annual Social and Economic Supplement (CPS ASEC).'
+      label: weighted average source note
+    filters:
+      us_poverty_thresholds.related_children_under_18: six
+    constraints:
+    - variable: us_poverty_thresholds.related_children_under_18
+      operator: ==
+      value: six
+    column: I
+    source_column_id: six
+    expected_column_header_row: 6
+    expected_column_header: Six
+  measures:
+  - measure_id: annual_threshold
+    label: Annual poverty threshold
+    ordinal: 0
+    column: C
+    expected_column_header_row: 6
+    expected_column_header: ' None'
+    concept: census.poverty_thresholds.annual_threshold
+    source_concept: census.poverty_thresholds.annual_threshold
+    concept_relation: source_label
+    concept_authority: ledger-us
+    unit: usd
+    aggregation: mean
+    expected_cell_type: number
+- record_set_id: census.poverty_thresholds.2021.by_related_children.eight_people
+  record_set_spec_id: census.poverty_thresholds.by_related_children.v1
+  source_record_id_prefix: census.poverty_thresholds.2021.by_related_children.eight_people
+  sheet_name: Sheet1
+  period_type: calendar_year
+  period: 2021
+  geography_id: 0100000US
+  geography_level: country
+  geography_name: United States
+  geography_vintage: current
+  entity: family
+  entity_role: poverty_threshold_family_unit
+  domain: poverty_thresholds
+  provenance_class: administrative
+  groupby_dimension: us_poverty_thresholds.related_children_under_18
+  shared_filters:
+    us_poverty_thresholds.family_size: eight_people
+  shared_constraints:
+  - variable: us_poverty_thresholds.family_size
+    operator: ==
+    value: eight_people
+  rows:
+  - value_id: none
+    label: None
+    ordinal: 0
+    row_number: 21
+    source_row_id: eight_people
+    expected_row_header_column: A
+    expected_row_header: Eight people
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: Table with row headings in column A and column headings in rows 5 to 6.
+      label: accessibility line
+    - column: A
+      row: 2
+      expected_value: Poverty Thresholds for 2021 by Size of Family and Number of Related Children Under
+        18 Years
+      label: table title
+    - column: A
+      row: 3
+      expected_value: (In dollars)
+      label: unit banner
+    - column: A
+      row: 5
+      expected_value: Size of family unit
+      label: family size heading
+    - column: C
+      row: 5
+      expected_value: Related children under 18 years
+      label: child count heading
+    - column: A
+      row: 23
+      expected_value: 'Source: U.S. Census Bureau, 2022.'
+      label: publisher source line
+    - column: A
+      row: 24
+      expected_value: 'Note: The source of the weighted average thresholds is the 2022 Current Population
+        Survey Annual Social and Economic Supplement (CPS ASEC).'
+      label: weighted average source note
+    filters:
+      us_poverty_thresholds.related_children_under_18: none
+    constraints:
+    - variable: us_poverty_thresholds.related_children_under_18
+      operator: ==
+      value: none
+    column: C
+    source_column_id: none
+    expected_column_header_row: 6
+    expected_column_header: ' None'
+  - value_id: one
+    label: One
+    ordinal: 1
+    row_number: 21
+    source_row_id: eight_people
+    expected_row_header_column: A
+    expected_row_header: Eight people
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: Table with row headings in column A and column headings in rows 5 to 6.
+      label: accessibility line
+    - column: A
+      row: 2
+      expected_value: Poverty Thresholds for 2021 by Size of Family and Number of Related Children Under
+        18 Years
+      label: table title
+    - column: A
+      row: 3
+      expected_value: (In dollars)
+      label: unit banner
+    - column: A
+      row: 5
+      expected_value: Size of family unit
+      label: family size heading
+    - column: C
+      row: 5
+      expected_value: Related children under 18 years
+      label: child count heading
+    - column: A
+      row: 23
+      expected_value: 'Source: U.S. Census Bureau, 2022.'
+      label: publisher source line
+    - column: A
+      row: 24
+      expected_value: 'Note: The source of the weighted average thresholds is the 2022 Current Population
+        Survey Annual Social and Economic Supplement (CPS ASEC).'
+      label: weighted average source note
+    filters:
+      us_poverty_thresholds.related_children_under_18: one
+    constraints:
+    - variable: us_poverty_thresholds.related_children_under_18
+      operator: ==
+      value: one
+    column: D
+    source_column_id: one
+    expected_column_header_row: 6
+    expected_column_header: One
+  - value_id: two
+    label: Two
+    ordinal: 2
+    row_number: 21
+    source_row_id: eight_people
+    expected_row_header_column: A
+    expected_row_header: Eight people
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: Table with row headings in column A and column headings in rows 5 to 6.
+      label: accessibility line
+    - column: A
+      row: 2
+      expected_value: Poverty Thresholds for 2021 by Size of Family and Number of Related Children Under
+        18 Years
+      label: table title
+    - column: A
+      row: 3
+      expected_value: (In dollars)
+      label: unit banner
+    - column: A
+      row: 5
+      expected_value: Size of family unit
+      label: family size heading
+    - column: C
+      row: 5
+      expected_value: Related children under 18 years
+      label: child count heading
+    - column: A
+      row: 23
+      expected_value: 'Source: U.S. Census Bureau, 2022.'
+      label: publisher source line
+    - column: A
+      row: 24
+      expected_value: 'Note: The source of the weighted average thresholds is the 2022 Current Population
+        Survey Annual Social and Economic Supplement (CPS ASEC).'
+      label: weighted average source note
+    filters:
+      us_poverty_thresholds.related_children_under_18: two
+    constraints:
+    - variable: us_poverty_thresholds.related_children_under_18
+      operator: ==
+      value: two
+    column: E
+    source_column_id: two
+    expected_column_header_row: 6
+    expected_column_header: Two
+  - value_id: three
+    label: Three
+    ordinal: 3
+    row_number: 21
+    source_row_id: eight_people
+    expected_row_header_column: A
+    expected_row_header: Eight people
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: Table with row headings in column A and column headings in rows 5 to 6.
+      label: accessibility line
+    - column: A
+      row: 2
+      expected_value: Poverty Thresholds for 2021 by Size of Family and Number of Related Children Under
+        18 Years
+      label: table title
+    - column: A
+      row: 3
+      expected_value: (In dollars)
+      label: unit banner
+    - column: A
+      row: 5
+      expected_value: Size of family unit
+      label: family size heading
+    - column: C
+      row: 5
+      expected_value: Related children under 18 years
+      label: child count heading
+    - column: A
+      row: 23
+      expected_value: 'Source: U.S. Census Bureau, 2022.'
+      label: publisher source line
+    - column: A
+      row: 24
+      expected_value: 'Note: The source of the weighted average thresholds is the 2022 Current Population
+        Survey Annual Social and Economic Supplement (CPS ASEC).'
+      label: weighted average source note
+    filters:
+      us_poverty_thresholds.related_children_under_18: three
+    constraints:
+    - variable: us_poverty_thresholds.related_children_under_18
+      operator: ==
+      value: three
+    column: F
+    source_column_id: three
+    expected_column_header_row: 6
+    expected_column_header: Three
+  - value_id: four
+    label: Four
+    ordinal: 4
+    row_number: 21
+    source_row_id: eight_people
+    expected_row_header_column: A
+    expected_row_header: Eight people
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: Table with row headings in column A and column headings in rows 5 to 6.
+      label: accessibility line
+    - column: A
+      row: 2
+      expected_value: Poverty Thresholds for 2021 by Size of Family and Number of Related Children Under
+        18 Years
+      label: table title
+    - column: A
+      row: 3
+      expected_value: (In dollars)
+      label: unit banner
+    - column: A
+      row: 5
+      expected_value: Size of family unit
+      label: family size heading
+    - column: C
+      row: 5
+      expected_value: Related children under 18 years
+      label: child count heading
+    - column: A
+      row: 23
+      expected_value: 'Source: U.S. Census Bureau, 2022.'
+      label: publisher source line
+    - column: A
+      row: 24
+      expected_value: 'Note: The source of the weighted average thresholds is the 2022 Current Population
+        Survey Annual Social and Economic Supplement (CPS ASEC).'
+      label: weighted average source note
+    filters:
+      us_poverty_thresholds.related_children_under_18: four
+    constraints:
+    - variable: us_poverty_thresholds.related_children_under_18
+      operator: ==
+      value: four
+    column: G
+    source_column_id: four
+    expected_column_header_row: 6
+    expected_column_header: Four
+  - value_id: five
+    label: Five
+    ordinal: 5
+    row_number: 21
+    source_row_id: eight_people
+    expected_row_header_column: A
+    expected_row_header: Eight people
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: Table with row headings in column A and column headings in rows 5 to 6.
+      label: accessibility line
+    - column: A
+      row: 2
+      expected_value: Poverty Thresholds for 2021 by Size of Family and Number of Related Children Under
+        18 Years
+      label: table title
+    - column: A
+      row: 3
+      expected_value: (In dollars)
+      label: unit banner
+    - column: A
+      row: 5
+      expected_value: Size of family unit
+      label: family size heading
+    - column: C
+      row: 5
+      expected_value: Related children under 18 years
+      label: child count heading
+    - column: A
+      row: 23
+      expected_value: 'Source: U.S. Census Bureau, 2022.'
+      label: publisher source line
+    - column: A
+      row: 24
+      expected_value: 'Note: The source of the weighted average thresholds is the 2022 Current Population
+        Survey Annual Social and Economic Supplement (CPS ASEC).'
+      label: weighted average source note
+    filters:
+      us_poverty_thresholds.related_children_under_18: five
+    constraints:
+    - variable: us_poverty_thresholds.related_children_under_18
+      operator: ==
+      value: five
+    column: H
+    source_column_id: five
+    expected_column_header_row: 6
+    expected_column_header: Five
+  - value_id: six
+    label: Six
+    ordinal: 6
+    row_number: 21
+    source_row_id: eight_people
+    expected_row_header_column: A
+    expected_row_header: Eight people
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: Table with row headings in column A and column headings in rows 5 to 6.
+      label: accessibility line
+    - column: A
+      row: 2
+      expected_value: Poverty Thresholds for 2021 by Size of Family and Number of Related Children Under
+        18 Years
+      label: table title
+    - column: A
+      row: 3
+      expected_value: (In dollars)
+      label: unit banner
+    - column: A
+      row: 5
+      expected_value: Size of family unit
+      label: family size heading
+    - column: C
+      row: 5
+      expected_value: Related children under 18 years
+      label: child count heading
+    - column: A
+      row: 23
+      expected_value: 'Source: U.S. Census Bureau, 2022.'
+      label: publisher source line
+    - column: A
+      row: 24
+      expected_value: 'Note: The source of the weighted average thresholds is the 2022 Current Population
+        Survey Annual Social and Economic Supplement (CPS ASEC).'
+      label: weighted average source note
+    filters:
+      us_poverty_thresholds.related_children_under_18: six
+    constraints:
+    - variable: us_poverty_thresholds.related_children_under_18
+      operator: ==
+      value: six
+    column: I
+    source_column_id: six
+    expected_column_header_row: 6
+    expected_column_header: Six
+  - value_id: seven
+    label: Seven
+    ordinal: 7
+    row_number: 21
+    source_row_id: eight_people
+    expected_row_header_column: A
+    expected_row_header: Eight people
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: Table with row headings in column A and column headings in rows 5 to 6.
+      label: accessibility line
+    - column: A
+      row: 2
+      expected_value: Poverty Thresholds for 2021 by Size of Family and Number of Related Children Under
+        18 Years
+      label: table title
+    - column: A
+      row: 3
+      expected_value: (In dollars)
+      label: unit banner
+    - column: A
+      row: 5
+      expected_value: Size of family unit
+      label: family size heading
+    - column: C
+      row: 5
+      expected_value: Related children under 18 years
+      label: child count heading
+    - column: A
+      row: 23
+      expected_value: 'Source: U.S. Census Bureau, 2022.'
+      label: publisher source line
+    - column: A
+      row: 24
+      expected_value: 'Note: The source of the weighted average thresholds is the 2022 Current Population
+        Survey Annual Social and Economic Supplement (CPS ASEC).'
+      label: weighted average source note
+    filters:
+      us_poverty_thresholds.related_children_under_18: seven
+    constraints:
+    - variable: us_poverty_thresholds.related_children_under_18
+      operator: ==
+      value: seven
+    column: J
+    source_column_id: seven
+    expected_column_header_row: 6
+    expected_column_header: Seven
+  measures:
+  - measure_id: annual_threshold
+    label: Annual poverty threshold
+    ordinal: 0
+    column: C
+    expected_column_header_row: 6
+    expected_column_header: ' None'
+    concept: census.poverty_thresholds.annual_threshold
+    source_concept: census.poverty_thresholds.annual_threshold
+    concept_relation: source_label
+    concept_authority: ledger-us
+    unit: usd
+    aggregation: mean
+    expected_cell_type: number
+- record_set_id: census.poverty_thresholds.2021.by_related_children.nine_people_or_more
+  record_set_spec_id: census.poverty_thresholds.by_related_children.v1
+  source_record_id_prefix: census.poverty_thresholds.2021.by_related_children.nine_people_or_more
+  sheet_name: Sheet1
+  period_type: calendar_year
+  period: 2021
+  geography_id: 0100000US
+  geography_level: country
+  geography_name: United States
+  geography_vintage: current
+  entity: family
+  entity_role: poverty_threshold_family_unit
+  domain: poverty_thresholds
+  provenance_class: administrative
+  groupby_dimension: us_poverty_thresholds.related_children_under_18
+  shared_filters:
+    us_poverty_thresholds.family_size: nine_people_or_more
+  shared_constraints:
+  - variable: us_poverty_thresholds.family_size
+    operator: ==
+    value: nine_people_or_more
+  rows:
+  - value_id: none
+    label: None
+    ordinal: 0
+    row_number: 22
+    source_row_id: nine_people_or_more
+    expected_row_header_column: A
+    expected_row_header: Nine people or more
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: Table with row headings in column A and column headings in rows 5 to 6.
+      label: accessibility line
+    - column: A
+      row: 2
+      expected_value: Poverty Thresholds for 2021 by Size of Family and Number of Related Children Under
+        18 Years
+      label: table title
+    - column: A
+      row: 3
+      expected_value: (In dollars)
+      label: unit banner
+    - column: A
+      row: 5
+      expected_value: Size of family unit
+      label: family size heading
+    - column: C
+      row: 5
+      expected_value: Related children under 18 years
+      label: child count heading
+    - column: A
+      row: 23
+      expected_value: 'Source: U.S. Census Bureau, 2022.'
+      label: publisher source line
+    - column: A
+      row: 24
+      expected_value: 'Note: The source of the weighted average thresholds is the 2022 Current Population
+        Survey Annual Social and Economic Supplement (CPS ASEC).'
+      label: weighted average source note
+    filters:
+      us_poverty_thresholds.related_children_under_18: none
+    constraints:
+    - variable: us_poverty_thresholds.related_children_under_18
+      operator: ==
+      value: none
+    column: C
+    source_column_id: none
+    expected_column_header_row: 6
+    expected_column_header: ' None'
+  - value_id: one
+    label: One
+    ordinal: 1
+    row_number: 22
+    source_row_id: nine_people_or_more
+    expected_row_header_column: A
+    expected_row_header: Nine people or more
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: Table with row headings in column A and column headings in rows 5 to 6.
+      label: accessibility line
+    - column: A
+      row: 2
+      expected_value: Poverty Thresholds for 2021 by Size of Family and Number of Related Children Under
+        18 Years
+      label: table title
+    - column: A
+      row: 3
+      expected_value: (In dollars)
+      label: unit banner
+    - column: A
+      row: 5
+      expected_value: Size of family unit
+      label: family size heading
+    - column: C
+      row: 5
+      expected_value: Related children under 18 years
+      label: child count heading
+    - column: A
+      row: 23
+      expected_value: 'Source: U.S. Census Bureau, 2022.'
+      label: publisher source line
+    - column: A
+      row: 24
+      expected_value: 'Note: The source of the weighted average thresholds is the 2022 Current Population
+        Survey Annual Social and Economic Supplement (CPS ASEC).'
+      label: weighted average source note
+    filters:
+      us_poverty_thresholds.related_children_under_18: one
+    constraints:
+    - variable: us_poverty_thresholds.related_children_under_18
+      operator: ==
+      value: one
+    column: D
+    source_column_id: one
+    expected_column_header_row: 6
+    expected_column_header: One
+  - value_id: two
+    label: Two
+    ordinal: 2
+    row_number: 22
+    source_row_id: nine_people_or_more
+    expected_row_header_column: A
+    expected_row_header: Nine people or more
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: Table with row headings in column A and column headings in rows 5 to 6.
+      label: accessibility line
+    - column: A
+      row: 2
+      expected_value: Poverty Thresholds for 2021 by Size of Family and Number of Related Children Under
+        18 Years
+      label: table title
+    - column: A
+      row: 3
+      expected_value: (In dollars)
+      label: unit banner
+    - column: A
+      row: 5
+      expected_value: Size of family unit
+      label: family size heading
+    - column: C
+      row: 5
+      expected_value: Related children under 18 years
+      label: child count heading
+    - column: A
+      row: 23
+      expected_value: 'Source: U.S. Census Bureau, 2022.'
+      label: publisher source line
+    - column: A
+      row: 24
+      expected_value: 'Note: The source of the weighted average thresholds is the 2022 Current Population
+        Survey Annual Social and Economic Supplement (CPS ASEC).'
+      label: weighted average source note
+    filters:
+      us_poverty_thresholds.related_children_under_18: two
+    constraints:
+    - variable: us_poverty_thresholds.related_children_under_18
+      operator: ==
+      value: two
+    column: E
+    source_column_id: two
+    expected_column_header_row: 6
+    expected_column_header: Two
+  - value_id: three
+    label: Three
+    ordinal: 3
+    row_number: 22
+    source_row_id: nine_people_or_more
+    expected_row_header_column: A
+    expected_row_header: Nine people or more
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: Table with row headings in column A and column headings in rows 5 to 6.
+      label: accessibility line
+    - column: A
+      row: 2
+      expected_value: Poverty Thresholds for 2021 by Size of Family and Number of Related Children Under
+        18 Years
+      label: table title
+    - column: A
+      row: 3
+      expected_value: (In dollars)
+      label: unit banner
+    - column: A
+      row: 5
+      expected_value: Size of family unit
+      label: family size heading
+    - column: C
+      row: 5
+      expected_value: Related children under 18 years
+      label: child count heading
+    - column: A
+      row: 23
+      expected_value: 'Source: U.S. Census Bureau, 2022.'
+      label: publisher source line
+    - column: A
+      row: 24
+      expected_value: 'Note: The source of the weighted average thresholds is the 2022 Current Population
+        Survey Annual Social and Economic Supplement (CPS ASEC).'
+      label: weighted average source note
+    filters:
+      us_poverty_thresholds.related_children_under_18: three
+    constraints:
+    - variable: us_poverty_thresholds.related_children_under_18
+      operator: ==
+      value: three
+    column: F
+    source_column_id: three
+    expected_column_header_row: 6
+    expected_column_header: Three
+  - value_id: four
+    label: Four
+    ordinal: 4
+    row_number: 22
+    source_row_id: nine_people_or_more
+    expected_row_header_column: A
+    expected_row_header: Nine people or more
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: Table with row headings in column A and column headings in rows 5 to 6.
+      label: accessibility line
+    - column: A
+      row: 2
+      expected_value: Poverty Thresholds for 2021 by Size of Family and Number of Related Children Under
+        18 Years
+      label: table title
+    - column: A
+      row: 3
+      expected_value: (In dollars)
+      label: unit banner
+    - column: A
+      row: 5
+      expected_value: Size of family unit
+      label: family size heading
+    - column: C
+      row: 5
+      expected_value: Related children under 18 years
+      label: child count heading
+    - column: A
+      row: 23
+      expected_value: 'Source: U.S. Census Bureau, 2022.'
+      label: publisher source line
+    - column: A
+      row: 24
+      expected_value: 'Note: The source of the weighted average thresholds is the 2022 Current Population
+        Survey Annual Social and Economic Supplement (CPS ASEC).'
+      label: weighted average source note
+    filters:
+      us_poverty_thresholds.related_children_under_18: four
+    constraints:
+    - variable: us_poverty_thresholds.related_children_under_18
+      operator: ==
+      value: four
+    column: G
+    source_column_id: four
+    expected_column_header_row: 6
+    expected_column_header: Four
+  - value_id: five
+    label: Five
+    ordinal: 5
+    row_number: 22
+    source_row_id: nine_people_or_more
+    expected_row_header_column: A
+    expected_row_header: Nine people or more
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: Table with row headings in column A and column headings in rows 5 to 6.
+      label: accessibility line
+    - column: A
+      row: 2
+      expected_value: Poverty Thresholds for 2021 by Size of Family and Number of Related Children Under
+        18 Years
+      label: table title
+    - column: A
+      row: 3
+      expected_value: (In dollars)
+      label: unit banner
+    - column: A
+      row: 5
+      expected_value: Size of family unit
+      label: family size heading
+    - column: C
+      row: 5
+      expected_value: Related children under 18 years
+      label: child count heading
+    - column: A
+      row: 23
+      expected_value: 'Source: U.S. Census Bureau, 2022.'
+      label: publisher source line
+    - column: A
+      row: 24
+      expected_value: 'Note: The source of the weighted average thresholds is the 2022 Current Population
+        Survey Annual Social and Economic Supplement (CPS ASEC).'
+      label: weighted average source note
+    filters:
+      us_poverty_thresholds.related_children_under_18: five
+    constraints:
+    - variable: us_poverty_thresholds.related_children_under_18
+      operator: ==
+      value: five
+    column: H
+    source_column_id: five
+    expected_column_header_row: 6
+    expected_column_header: Five
+  - value_id: six
+    label: Six
+    ordinal: 6
+    row_number: 22
+    source_row_id: nine_people_or_more
+    expected_row_header_column: A
+    expected_row_header: Nine people or more
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: Table with row headings in column A and column headings in rows 5 to 6.
+      label: accessibility line
+    - column: A
+      row: 2
+      expected_value: Poverty Thresholds for 2021 by Size of Family and Number of Related Children Under
+        18 Years
+      label: table title
+    - column: A
+      row: 3
+      expected_value: (In dollars)
+      label: unit banner
+    - column: A
+      row: 5
+      expected_value: Size of family unit
+      label: family size heading
+    - column: C
+      row: 5
+      expected_value: Related children under 18 years
+      label: child count heading
+    - column: A
+      row: 23
+      expected_value: 'Source: U.S. Census Bureau, 2022.'
+      label: publisher source line
+    - column: A
+      row: 24
+      expected_value: 'Note: The source of the weighted average thresholds is the 2022 Current Population
+        Survey Annual Social and Economic Supplement (CPS ASEC).'
+      label: weighted average source note
+    filters:
+      us_poverty_thresholds.related_children_under_18: six
+    constraints:
+    - variable: us_poverty_thresholds.related_children_under_18
+      operator: ==
+      value: six
+    column: I
+    source_column_id: six
+    expected_column_header_row: 6
+    expected_column_header: Six
+  - value_id: seven
+    label: Seven
+    ordinal: 7
+    row_number: 22
+    source_row_id: nine_people_or_more
+    expected_row_header_column: A
+    expected_row_header: Nine people or more
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: Table with row headings in column A and column headings in rows 5 to 6.
+      label: accessibility line
+    - column: A
+      row: 2
+      expected_value: Poverty Thresholds for 2021 by Size of Family and Number of Related Children Under
+        18 Years
+      label: table title
+    - column: A
+      row: 3
+      expected_value: (In dollars)
+      label: unit banner
+    - column: A
+      row: 5
+      expected_value: Size of family unit
+      label: family size heading
+    - column: C
+      row: 5
+      expected_value: Related children under 18 years
+      label: child count heading
+    - column: A
+      row: 23
+      expected_value: 'Source: U.S. Census Bureau, 2022.'
+      label: publisher source line
+    - column: A
+      row: 24
+      expected_value: 'Note: The source of the weighted average thresholds is the 2022 Current Population
+        Survey Annual Social and Economic Supplement (CPS ASEC).'
+      label: weighted average source note
+    filters:
+      us_poverty_thresholds.related_children_under_18: seven
+    constraints:
+    - variable: us_poverty_thresholds.related_children_under_18
+      operator: ==
+      value: seven
+    column: J
+    source_column_id: seven
+    expected_column_header_row: 6
+    expected_column_header: Seven
+  - value_id: eight_or_more
+    label: Eight or more
+    ordinal: 8
+    row_number: 22
+    source_row_id: nine_people_or_more
+    expected_row_header_column: A
+    expected_row_header: Nine people or more
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: Table with row headings in column A and column headings in rows 5 to 6.
+      label: accessibility line
+    - column: A
+      row: 2
+      expected_value: Poverty Thresholds for 2021 by Size of Family and Number of Related Children Under
+        18 Years
+      label: table title
+    - column: A
+      row: 3
+      expected_value: (In dollars)
+      label: unit banner
+    - column: A
+      row: 5
+      expected_value: Size of family unit
+      label: family size heading
+    - column: C
+      row: 5
+      expected_value: Related children under 18 years
+      label: child count heading
+    - column: A
+      row: 23
+      expected_value: 'Source: U.S. Census Bureau, 2022.'
+      label: publisher source line
+    - column: A
+      row: 24
+      expected_value: 'Note: The source of the weighted average thresholds is the 2022 Current Population
+        Survey Annual Social and Economic Supplement (CPS ASEC).'
+      label: weighted average source note
+    filters:
+      us_poverty_thresholds.related_children_under_18: eight_or_more
+    constraints:
+    - variable: us_poverty_thresholds.related_children_under_18
+      operator: ==
+      value: eight_or_more
+    column: K
+    source_column_id: eight_or_more
+    expected_column_header_row: 6
+    expected_column_header: Eight or more
+  measures:
+  - measure_id: annual_threshold
+    label: Annual poverty threshold
+    ordinal: 0
+    column: C
+    expected_column_header_row: 6
+    expected_column_header: ' None'
+    concept: census.poverty_thresholds.annual_threshold
+    source_concept: census.poverty_thresholds.annual_threshold
+    concept_relation: source_label
+    concept_authority: ledger-us
+    unit: usd
+    aggregation: mean
+    expected_cell_type: number

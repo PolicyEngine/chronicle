@@ -33,3 +33,5 @@ db/data/stats_nz/national_population_estimates_2025/national-population-estimate
 db/data/mbie/tenancy_bond_rents_tla_2026/detailed-monthly-tla-tenancy-september.csv binary
 db/data/irs_soi/county_2023/23incyallnoagi.csv binary
 db/data/irs_soi/congressional_district_2023/23incd.csv binary
+db/data/cbo/ss_area_population_2026_01_raw_only/ss_area_population_2026-01.csv binary
+db/data/ssa/trustees_population_tr2024_raw_only/SSPopJul_TR2024.csv binary

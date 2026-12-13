@@ -127,9 +127,11 @@ def test_build_soi_table_1_4_wage_facts_from_packaged_source():
     }
 
     assert validate_facts(facts).valid
-    # 45 measures at 20 AGI rows (tests/test_chronicle_soi_table_1_4_ht2_lines.py
-    # checks the eight measures that Historic Table 2's US row also publishes).
-    assert len(facts) == 900
+    # 49 measures at 20 AGI rows (tests/test_chronicle_soi_table_1_4_ht2_lines.py
+    # checks the eight measures that Historic Table 2's US row also publishes;
+    # tests/test_chronicle_soi_table_1_4_exempt_interest_pensions.py the four
+    # tax-exempt interest and total pensions and annuities measures).
+    assert len(facts) == 980
     assert (
         facts_by_concept_and_range[("irs_soi.returns_with_total_wages", "all")].value
         == 128_591_050

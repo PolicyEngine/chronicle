@@ -1,0 +1,36 @@
+source_id: usda_fns
+package_id: usda-fns-wic-program-participation-costs
+dataset: usda_fns_wic_program_participation_costs
+publisher: USDA Food and Nutrition Service
+source_page: https://www.fna.usda.gov/pd/wic-program
+table: WIC Program Participation and Costs
+vintage: Data as of November 13, 2026
+notes: 'USDA''s annual national summary of the Special Supplemental Nutrition Program
+  for Women, Infants, and Children (WIC), unchanged: the workbook the "WIC Data Tables"
+  page links as "WIC Program Participation and Costs". One sheet, "Annual Participation
+  and costs", gives fiscal years 1974 to 2025: average monthly participation in thousands
+  (column B), food costs, nutrition services and administrative (NSA) costs and total
+  costs in millions of dollars (C to E), and the average monthly food cost per person
+  in dollars (F). Cell A2 reads "(Data as of November 13, 2026)" and cell A59 says
+  that fiscal year 2025 data are preliminary and all data are subject to revision.
+  www.fns.usda.gov answers with a 301 redirect to www.fna.usda.gov, whose page title
+  reads "Food and Nutrition Administration"; the files keep their /resource-files/
+  paths. The file was fetched on 2026-12-09 with a plain HTTPS GET (Last-Modified
+  Thu, 12 Nov 2026 18:36:56 GMT); its sha256 equals the one the Poverty Explorer''s
+  benchmark script (PolicyEngine/povcalc#3) pins.'
+files:
+  2025:
+    filename: wisummary-11.xlsx
+    source_url: https://www.fna.usda.gov/sites/default/files/resource-files/wisummary-11.xlsx
+    sha256: e18388a810f5dccc1313e5877703e222fe328e5107a9601ed20a97e70e15340f
+    size_bytes: 14347
+    fetched_at: '2026-12-09T03:00:42+00:00'
+    source_urls:
+    - https://www.fns.usda.gov/sites/default/files/resource-files/wisummary-11.xlsx
+    - https://www.fna.usda.gov/sites/default/files/resource-files/wisummary-11.xlsx
+    storage:
+      r2:
+        provider: r2
+        bucket: ledger-raw
+        key: raw/usda_fns/usda-fns-wic-program-participation-costs/2025/e18388a810f5dccc1313e5877703e222fe328e5107a9601ed20a97e70e15340f/wisummary-11.xlsx
+        uri: r2://ledger-raw/raw/usda_fns/usda-fns-wic-program-participation-costs/2025/e18388a810f5dccc1313e5877703e222fe328e5107a9601ed20a97e70e15340f/wisummary-11.xlsx
