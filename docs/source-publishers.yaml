@@ -125,6 +125,9 @@ folders:
   hmrc:
     publisher: HM Revenue & Customs
     status: government
+  hud:
+    publisher: U.S. Department of Housing and Urban Development
+    status: government
   ici:
     publisher: Investment Company Institute
     status: non_government
@@ -190,6 +193,9 @@ folders:
     notes: >-
       Some census 2022 tables are fetched from UK Data Service mirrors, a
       third-party host.
+  ny_dtf:
+    publisher: New York State Department of Taxation and Finance
+    status: government
   obr:
     publisher: Office for Budget Responsibility
     status: government
@@ -286,6 +292,9 @@ folders:
       Raw-only: House Price Per Square Metre in England and Wales, 1995-2023,
       deposited in UK Data Service ReShare; it joins HM Land Registry Price
       Paid Data to EPC floor areas.
+  usda_fns:
+    publisher: USDA Food and Nutrition Service
+    status: government
   usda_snap:
     publisher: USDA Food and Nutrition Service
     status: government
