@@ -228,6 +228,16 @@ US_POVERTY_NONFILER_TARGET_COVERAGE: tuple[TargetSourceCoverage, ...] = (
         label="Census CPS ASEC SPM poverty, resources, and thresholds",
         role="validation_only",
         source_scope="CPS-derived official poverty measurement",
+        package_aliases=(
+            "census-p60-280-table-b2-spm",
+            "census-p60-280-table-b7-spm-elements",
+            "census-p60-283-table-b2-spm",
+            "census-p60-283-table-b7-spm-elements",
+            "census-p60-287-table-b2-spm",
+            "census-p60-287-table-b7-spm-elements",
+            "census-p60-290-table-4-spm",
+            "census-p60-290-table-6-spm-elements",
+        ),
         notes=(
             "Use to diagnose the SPM result. Do not hard-target it while fixing "
             "CPS/Microcosm poverty-resource construction."
