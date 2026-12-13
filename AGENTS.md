@@ -37,9 +37,10 @@ questions awaiting a ruling, each with a proposed treatment. Until a ruling:
   Student Loans Company). If one is added, its status is `edge_case`, even
   when the publisher is also a department, and the guard then fails. A
   folder for an intergovernmental organisation such as the OECD also waits.
-- A new package in an existing folder of any status that falls in a row of
-  the amendment's table follows the proposed treatment of every row of that
-  table that applies to it, and its pull request names those rows.
+- A new package that falls in a row of the amendment's table, in an existing
+  folder of any status or in a new folder marked `government`, follows the
+  proposed treatment of every row of that table that applies to it, and its
+  pull request names those rows.
 
 Do not put Microcosm work in Chronicle:
 
