@@ -25,9 +25,9 @@ This repository provides:
 - **Sources**: Source file references, retrieval metadata, manifests, checksums,
   and provenance.
 - **Facts**: Source-backed claims represented with typed values, units,
-  geography, period, source table, and lineage. Publisher projections (CBO
-  baselines, BFP outlooks, SSA trustees tables, TPC/JCT scores) are facts
-  typed `assertion: source_projection`; measured outcomes are the default
+  geography, period, source table, and lineage. Projections in admitted
+  records (CBO baselines, BFP outlooks, SSA trustees tables) are facts typed
+  `assertion: source_projection`; measured outcomes are the default
   `assertion: observation`. Every fact also carries a required, closed
   `provenance_class` measurement basis; survey aggregates additionally name
   their `survey_instrument`.
@@ -48,14 +48,34 @@ The load-bearing rule:
 > Chronicle may re-express a published value, but may not select it for a
 > consumer or transform it in ways that change its meaning.
 
-The store is facts-only, and the line is who asserted the value. Everything a
-publisher asserted — including the publisher's own projections — is a fact.
+The store is facts-only, and the line is who asserted the value. A value in a
+record Chronicle admits is a fact, including a publisher's own projections;
+the next paragraph says which records are admitted and which questions are
+open.
 Everything PolicyEngine computes (aged, uprated, forecast, or reconciled
 levels) is a downstream build artifact and never enters the store; Microcosm
 owns aging as a named, versioned model over Chronicle growth-factor facts. A
 fact's `period` is the period its value refers to. Consumers must enforce any
 contract that aligns it to another period (see
 [`docs/adr-chronicle-facts-only.md`](docs/adr-chronicle-facts-only.md)).
+
+Chronicle admits only government-produced records. A fact's publisher must be
+part of a national or subnational government (whether a supranational one
+counts is an open question): a legislature or one of its offices, a ministry
+or department and its agencies, a statistics office, or a public body set up
+to publish official figures. Records that trade associations, charities,
+think tanks, universities, firms, and non-government aggregators publish
+under their own name are not admitted as Chronicle facts; a government
+record that such a body hosts is an open question.
+Comparisons of PolicyEngine estimates against outside scores live in the
+separate [scorecard](https://github.com/PolicyEngine/policyengine-scorecard).
+[`docs/source-publishers.yaml`](docs/source-publishers.yaml) names the
+publisher of every source folder. The ADR's 2026-10-21 amendment lists the
+questions awaiting a ruling, with their proposed treatment: edge-case
+publishers, a government's estimates of the effect of a tax provision or a
+policy change, commissioned work, and government records on third-party
+hosts. Six existing non-government folders (`centax`, `ici`,
+`isc`, `kff`, `tpa`, `ucl`) stay until their migration is ruled on.
 
 | Layer | Owns | Examples |
 |-------|------|----------|
