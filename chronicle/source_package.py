@@ -1051,6 +1051,9 @@ SOURCE_PACKAGE_ALIASES = {
         f"census-poverty-thresholds-{year}": Path(f"census/poverty_thresholds_{year}")
         for year in range(2018, 2026)
     },
+    "census-sehsd-wp2024-05-hipm-2022": Path("census/sehsd_wp2024_05_hipm_2022"),
+    "census-sehsd-wp-2024-24-hipm-2023": Path("census/sehsd_wp_2024_24_hipm_2023"),
+    "census-sehsd-wp2025-14-hipm-2024": Path("census/sehsd_wp2025_14_hipm_2024"),
     "census-stc-individual-income-tax": Path("census/stc_individual_income_tax"),
     "cms-medicaid-chip-monthly-enrollment-december-2024": Path(
         "cms_medicaid/chip_monthly_enrollment_december_2024"

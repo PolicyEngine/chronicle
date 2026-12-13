@@ -1,0 +1,34 @@
+source_id: census_sehsd
+package_id: census-sehsd-wp-2024-24-hipm-2023
+dataset: census_sehsd_wp_2024_24_hipm_2023
+publisher: U.S. Census Bureau
+source_page: https://www2.census.gov/library/working-papers/2024/demo/sehsd-wp2024-24.pdf
+table: 'Appendix Table 3: Poverty Rates by Measure, 2014-2023'
+vintage: SEHSD-WP-2024-24 (September 10, 2024, revised November 1, 2024)
+notes: 'John Creamer''s U.S. Census Bureau working paper "Health Inclusive Poverty
+  Measure in the United States: 2023" is preserved unchanged. The cover identifies
+  it as SEHSD-WP-2024-24 (September 10, 2024, revised November 1, 2024). Appendix
+  Table 3 on printed page 15 gives national poverty rates in percent for the Health
+  Inclusive Poverty Measure (HIPM), Supplemental Poverty Measure (SPM), and Official+.
+  Parenthesized margins of error (MOE) use survey replicate weights. Footnote 1 marks
+  the 2017 version reflecting the revised CPS ASEC processing system. Footnote 2 marks
+  the 2019 version reflecting the revised SPM methodology. The table note says Official+
+  includes unrelated individuals under age 15 in the poverty universe. The working
+  paper presents research estimates. The Bureau publishes its official poverty statistics
+  separately. The PDF was fetched on 2026-12-09 (Last-Modified Fri, 01 Nov 2024 18:18:07
+  GMT).'
+files:
+  2023:
+    filename: sehsd-wp2024-24.pdf
+    source_url: https://www2.census.gov/library/working-papers/2024/demo/sehsd-wp2024-24.pdf
+    sha256: fa66ae45f48c38c93773de12ff0c67d920b846993c9baba71a4c123b6bd6c76c
+    size_bytes: 1316770
+    fetched_at: '2026-12-09T13:55:20+00:00'
+    source_urls:
+    - https://www2.census.gov/library/working-papers/2024/demo/sehsd-wp2024-24.pdf
+    storage:
+      r2:
+        provider: r2
+        bucket: ledger-raw
+        key: raw/census_sehsd/census-sehsd-wp-2024-24-hipm-2023/2023/fa66ae45f48c38c93773de12ff0c67d920b846993c9baba71a4c123b6bd6c76c/sehsd-wp2024-24.pdf
+        uri: r2://ledger-raw/raw/census_sehsd/census-sehsd-wp-2024-24-hipm-2023/2023/fa66ae45f48c38c93773de12ff0c67d920b846993c9baba71a4c123b6bd6c76c/sehsd-wp2024-24.pdf
