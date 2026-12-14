@@ -16,11 +16,11 @@ files:
     source_url: https://www.ons.gov.uk/businessindustryandtrade/business/activitysizeandlocation/datasets/ukbusinessactivitysizeandlocation
     sha256: 5e51666eb97e6170051154aa09181fc785558712fa66816d2590aef998a09b6b
     size_bytes: 1050564
-    fetched_at: '2025-09-24'
+    fetched_at: '2026-06-21'
 registration_kind: source_facts
 provenance_notes: Not fetched for this registration. The bytes are the 2025 edition's workbook
-  as PolicyEngine/firm-microsim-paper tracks it (data/raw/ons/ukbusinessworkbook2025new.xlsx
-  at commit aa1ce07), and the sha256 matches the pin in Microcosm's UK firm fixtures (firm_attributes_2025
-  and firm_2024_25). ONS lists the file on the dataset page only, which now serves a later
-  edition, so source_url is that page and the committed bytes cannot be re-fetched from it.
-  fetched_at is the edition's publication date; no download time was recorded.
+  as PolicyEngine/firm-microsim-paper tracks it (data/raw/ons/ukbusinessworkbook2025new.xlsx,
+  added in commit 68e9b96 on 21 June 2026 and unchanged since), and the sha256 matches the
+  pin in Microcosm's UK firm fixtures (firm_attributes_2025 and firm_2024_25). Neither records
+  the file's own link, so source_url is the dataset page. No download time was recorded; fetched_at
+  is the date of that first commit.

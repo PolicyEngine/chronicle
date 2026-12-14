@@ -12,8 +12,7 @@
 # publication_status: provisional. The '% annual change' rows and the '% of all jobs
 # (2015)' column are parsed but not ported.
 #
-# This is weekly pay, 2003 to 2015, the only ONS table of pay by employer size band; it is
-# not annual pay.
+# This is weekly pay, 2003 to 2015, by employer size band; it is not annual pay.
 schema_version: ledger.source_package.v1
 package_id: ons-ashe-pay-by-employer-size-2003-2015
 label: 'ONS ASHE 2003 to 2015: median and mean gross weekly pay by employer size band, UK (ad hoc 004960)'
@@ -30,22 +29,22 @@ dimension_value_labels:
     '500_999': 500-999
     1000_plus: 1,000 and above
   ashe_series_column:
-    '2003': '2003'
-    2004_exc: 2004 exc.
-    '2004': '2004'
-    '2005': '2005'
-    '2006': '2006'
-    2006_star: 2006*
-    '2007': '2007'
-    '2008': '2008'
-    '2009': '2009'
-    '2010': '2010'
-    2011_soc00: 2011 soc00
-    2011_soc10: 2011 soc10
-    '2012': '2012'
-    '2013': '2013'
-    '2014': '2014'
-    2015p: 2015p
+    cy2003: '2003'
+    cy2004_exc: 2004 exc.
+    cy2004: '2004'
+    cy2005: '2005'
+    cy2006: '2006'
+    cy2006_star: 2006*
+    cy2007: '2007'
+    cy2008: '2008'
+    cy2009: '2009'
+    cy2010: '2010'
+    cy2011_soc00: 2011 soc00
+    cy2011_soc10: 2011 soc10
+    cy2012: '2012'
+    cy2013: '2013'
+    cy2014: '2014'
+    cy2015p: 2015p
 artifact:
   source_name: ons
   source_table: 'ASHE 2003 to 2015: estimates of weekly gross earnings by employer size band, UK (ad hoc
@@ -59,12 +58,12 @@ artifact:
   parser: xls_used_range
   artifact_year: 2015
 record_sets:
-- record_set_id: ons.ashe_adhoc_004960.full_time.median.2003
+- record_set_id: ons.ashe_adhoc_004960.full_time.median.cy2003
   provenance_class: survey_aggregate
   survey_instrument: Annual Survey of Hours and Earnings
   assertion: observation
-  record_set_spec_id: ons.ashe_adhoc_004960.full_time.median.2003.v1
-  source_record_id_prefix: ons.ashe_adhoc_004960.full_time.median.2003
+  record_set_spec_id: ons.ashe_adhoc_004960.full_time.median.cy2003.v1
+  source_record_id_prefix: ons.ashe_adhoc_004960.full_time.median.cy2003
   sheet_name: Table A - Full-time
   period_type: calendar_year
   period: 2003
@@ -83,7 +82,7 @@ record_sets:
   shared_filters:
     working_pattern: full_time
     statistic: median
-    ashe_series_column: '2003'
+    ashe_series_column: cy2003
   shared_constraints:
   - variable: working_pattern
     operator: ==
@@ -95,7 +94,7 @@ record_sets:
     label: Statistic
   - variable: ashe_series_column
     operator: ==
-    value: '2003'
+    value: cy2003
     label: ASHE series column
   rows:
   - value_id: all
@@ -228,18 +227,18 @@ record_sets:
     concept_evidence_url: https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/adhocs/004960annualsurveyofhoursandearningsashe2003to2015estimatesofweeklygrossearningsbyemployersizebanduk
     concept_evidence_notes: ASHE ad hoc 004960, sheet 'Table A - Full-time', block 'Median gross weekly
       earnings (£)', column '2003'. Full-time employees on adult rates whose pay was unaffected by absence;
-      size is the number of employees in the enterprise on the IDBR, and employers with an unknown number
-      of employees are excluded; rounded to one decimal place. ASHE covers employee jobs, not the self-employed.
-      Full-time is more than 30 paid hours a week (25 or more for teaching professions).
+      size is the number of employees in the enterprise on the IDBR; rounded to one decimal place. ASHE
+      covers employee jobs, not the self-employed. Full-time is more than 30 paid hours a week (25 or
+      more for teaching professions).
     unit: gbp
     aggregation: median
     expected_cell_type: number
-- record_set_id: ons.ashe_adhoc_004960.full_time.median.2004_exc
+- record_set_id: ons.ashe_adhoc_004960.full_time.median.cy2004_exc
   provenance_class: survey_aggregate
   survey_instrument: Annual Survey of Hours and Earnings
   assertion: observation
-  record_set_spec_id: ons.ashe_adhoc_004960.full_time.median.2004_exc.v1
-  source_record_id_prefix: ons.ashe_adhoc_004960.full_time.median.2004_exc
+  record_set_spec_id: ons.ashe_adhoc_004960.full_time.median.cy2004_exc.v1
+  source_record_id_prefix: ons.ashe_adhoc_004960.full_time.median.cy2004_exc
   sheet_name: Table A - Full-time
   period_type: calendar_year
   period: 2004
@@ -259,7 +258,7 @@ record_sets:
   shared_filters:
     working_pattern: full_time
     statistic: median
-    ashe_series_column: 2004_exc
+    ashe_series_column: cy2004_exc
   shared_constraints:
   - variable: working_pattern
     operator: ==
@@ -271,7 +270,7 @@ record_sets:
     label: Statistic
   - variable: ashe_series_column
     operator: ==
-    value: 2004_exc
+    value: cy2004_exc
     label: ASHE series column
   rows:
   - value_id: all
@@ -404,18 +403,18 @@ record_sets:
     concept_evidence_url: https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/adhocs/004960annualsurveyofhoursandearningsashe2003to2015estimatesofweeklygrossearningsbyemployersizebanduk
     concept_evidence_notes: ASHE ad hoc 004960, sheet 'Table A - Full-time', block 'Median gross weekly
       earnings (£)', column '2004 exc.'. Full-time employees on adult rates whose pay was unaffected by
-      absence; size is the number of employees in the enterprise on the IDBR, and employers with an unknown
-      number of employees are excluded; rounded to one decimal place. ASHE covers employee jobs, not the
-      self-employed. Full-time is more than 30 paid hours a week (25 or more for teaching professions).
+      absence; size is the number of employees in the enterprise on the IDBR; rounded to one decimal place.
+      ASHE covers employee jobs, not the self-employed. Full-time is more than 30 paid hours a week (25
+      or more for teaching professions).
     unit: gbp
     aggregation: median
     expected_cell_type: number
-- record_set_id: ons.ashe_adhoc_004960.full_time.median.2004
+- record_set_id: ons.ashe_adhoc_004960.full_time.median.cy2004
   provenance_class: survey_aggregate
   survey_instrument: Annual Survey of Hours and Earnings
   assertion: observation
-  record_set_spec_id: ons.ashe_adhoc_004960.full_time.median.2004.v1
-  source_record_id_prefix: ons.ashe_adhoc_004960.full_time.median.2004
+  record_set_spec_id: ons.ashe_adhoc_004960.full_time.median.cy2004.v1
+  source_record_id_prefix: ons.ashe_adhoc_004960.full_time.median.cy2004
   sheet_name: Table A - Full-time
   period_type: calendar_year
   period: 2004
@@ -435,7 +434,7 @@ record_sets:
   shared_filters:
     working_pattern: full_time
     statistic: median
-    ashe_series_column: '2004'
+    ashe_series_column: cy2004
   shared_constraints:
   - variable: working_pattern
     operator: ==
@@ -447,7 +446,7 @@ record_sets:
     label: Statistic
   - variable: ashe_series_column
     operator: ==
-    value: '2004'
+    value: cy2004
     label: ASHE series column
   rows:
   - value_id: all
@@ -580,18 +579,18 @@ record_sets:
     concept_evidence_url: https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/adhocs/004960annualsurveyofhoursandearningsashe2003to2015estimatesofweeklygrossearningsbyemployersizebanduk
     concept_evidence_notes: ASHE ad hoc 004960, sheet 'Table A - Full-time', block 'Median gross weekly
       earnings (£)', column '2004'. Full-time employees on adult rates whose pay was unaffected by absence;
-      size is the number of employees in the enterprise on the IDBR, and employers with an unknown number
-      of employees are excluded; rounded to one decimal place. ASHE covers employee jobs, not the self-employed.
-      Full-time is more than 30 paid hours a week (25 or more for teaching professions).
+      size is the number of employees in the enterprise on the IDBR; rounded to one decimal place. ASHE
+      covers employee jobs, not the self-employed. Full-time is more than 30 paid hours a week (25 or
+      more for teaching professions).
     unit: gbp
     aggregation: median
     expected_cell_type: number
-- record_set_id: ons.ashe_adhoc_004960.full_time.median.2005
+- record_set_id: ons.ashe_adhoc_004960.full_time.median.cy2005
   provenance_class: survey_aggregate
   survey_instrument: Annual Survey of Hours and Earnings
   assertion: observation
-  record_set_spec_id: ons.ashe_adhoc_004960.full_time.median.2005.v1
-  source_record_id_prefix: ons.ashe_adhoc_004960.full_time.median.2005
+  record_set_spec_id: ons.ashe_adhoc_004960.full_time.median.cy2005.v1
+  source_record_id_prefix: ons.ashe_adhoc_004960.full_time.median.cy2005
   sheet_name: Table A - Full-time
   period_type: calendar_year
   period: 2005
@@ -610,7 +609,7 @@ record_sets:
   shared_filters:
     working_pattern: full_time
     statistic: median
-    ashe_series_column: '2005'
+    ashe_series_column: cy2005
   shared_constraints:
   - variable: working_pattern
     operator: ==
@@ -622,7 +621,7 @@ record_sets:
     label: Statistic
   - variable: ashe_series_column
     operator: ==
-    value: '2005'
+    value: cy2005
     label: ASHE series column
   rows:
   - value_id: all
@@ -755,26 +754,25 @@ record_sets:
     concept_evidence_url: https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/adhocs/004960annualsurveyofhoursandearningsashe2003to2015estimatesofweeklygrossearningsbyemployersizebanduk
     concept_evidence_notes: ASHE ad hoc 004960, sheet 'Table A - Full-time', block 'Median gross weekly
       earnings (£)', column '2005'. Full-time employees on adult rates whose pay was unaffected by absence;
-      size is the number of employees in the enterprise on the IDBR, and employers with an unknown number
-      of employees are excluded; rounded to one decimal place. ASHE covers employee jobs, not the self-employed.
-      Full-time is more than 30 paid hours a week (25 or more for teaching professions).
+      size is the number of employees in the enterprise on the IDBR; rounded to one decimal place. ASHE
+      covers employee jobs, not the self-employed. Full-time is more than 30 paid hours a week (25 or
+      more for teaching professions).
     unit: gbp
     aggregation: median
     expected_cell_type: number
-- record_set_id: ons.ashe_adhoc_004960.full_time.median.2006
+- record_set_id: ons.ashe_adhoc_004960.full_time.median.cy2006
   provenance_class: survey_aggregate
   survey_instrument: Annual Survey of Hours and Earnings
   assertion: observation
-  record_set_spec_id: ons.ashe_adhoc_004960.full_time.median.2006.v1
-  source_record_id_prefix: ons.ashe_adhoc_004960.full_time.median.2006
+  record_set_spec_id: ons.ashe_adhoc_004960.full_time.median.cy2006.v1
+  source_record_id_prefix: ons.ashe_adhoc_004960.full_time.median.cy2006
   sheet_name: Table A - Full-time
   period_type: calendar_year
   period: 2006
   period_coverage:
     basis: survey_reference
     source_period_label: April 2006
-    notes: 'Pay period that included a specified date in April of the year (Notes sheet); column ''2006'':
-      2006 on the methodology of 2004 to 2006 (the 2006* column uses 2007 methodology).'
+    notes: Pay period that included a specified date in April of the year (Notes sheet); column '2006'.
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -786,7 +784,7 @@ record_sets:
   shared_filters:
     working_pattern: full_time
     statistic: median
-    ashe_series_column: '2006'
+    ashe_series_column: cy2006
   shared_constraints:
   - variable: working_pattern
     operator: ==
@@ -798,7 +796,7 @@ record_sets:
     label: Statistic
   - variable: ashe_series_column
     operator: ==
-    value: '2006'
+    value: cy2006
     label: ASHE series column
   rows:
   - value_id: all
@@ -931,18 +929,18 @@ record_sets:
     concept_evidence_url: https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/adhocs/004960annualsurveyofhoursandearningsashe2003to2015estimatesofweeklygrossearningsbyemployersizebanduk
     concept_evidence_notes: ASHE ad hoc 004960, sheet 'Table A - Full-time', block 'Median gross weekly
       earnings (£)', column '2006'. Full-time employees on adult rates whose pay was unaffected by absence;
-      size is the number of employees in the enterprise on the IDBR, and employers with an unknown number
-      of employees are excluded; rounded to one decimal place. ASHE covers employee jobs, not the self-employed.
-      Full-time is more than 30 paid hours a week (25 or more for teaching professions).
+      size is the number of employees in the enterprise on the IDBR; rounded to one decimal place. ASHE
+      covers employee jobs, not the self-employed. Full-time is more than 30 paid hours a week (25 or
+      more for teaching professions).
     unit: gbp
     aggregation: median
     expected_cell_type: number
-- record_set_id: ons.ashe_adhoc_004960.full_time.median.2006_star
+- record_set_id: ons.ashe_adhoc_004960.full_time.median.cy2006_star
   provenance_class: survey_aggregate
   survey_instrument: Annual Survey of Hours and Earnings
   assertion: observation
-  record_set_spec_id: ons.ashe_adhoc_004960.full_time.median.2006_star.v1
-  source_record_id_prefix: ons.ashe_adhoc_004960.full_time.median.2006_star
+  record_set_spec_id: ons.ashe_adhoc_004960.full_time.median.cy2006_star.v1
+  source_record_id_prefix: ons.ashe_adhoc_004960.full_time.median.cy2006_star
   sheet_name: Table A - Full-time
   period_type: calendar_year
   period: 2006
@@ -962,7 +960,7 @@ record_sets:
   shared_filters:
     working_pattern: full_time
     statistic: median
-    ashe_series_column: 2006_star
+    ashe_series_column: cy2006_star
   shared_constraints:
   - variable: working_pattern
     operator: ==
@@ -974,7 +972,7 @@ record_sets:
     label: Statistic
   - variable: ashe_series_column
     operator: ==
-    value: 2006_star
+    value: cy2006_star
     label: ASHE series column
   rows:
   - value_id: all
@@ -1107,18 +1105,18 @@ record_sets:
     concept_evidence_url: https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/adhocs/004960annualsurveyofhoursandearningsashe2003to2015estimatesofweeklygrossearningsbyemployersizebanduk
     concept_evidence_notes: ASHE ad hoc 004960, sheet 'Table A - Full-time', block 'Median gross weekly
       earnings (£)', column '2006*'. Full-time employees on adult rates whose pay was unaffected by absence;
-      size is the number of employees in the enterprise on the IDBR, and employers with an unknown number
-      of employees are excluded; rounded to one decimal place. ASHE covers employee jobs, not the self-employed.
-      Full-time is more than 30 paid hours a week (25 or more for teaching professions).
+      size is the number of employees in the enterprise on the IDBR; rounded to one decimal place. ASHE
+      covers employee jobs, not the self-employed. Full-time is more than 30 paid hours a week (25 or
+      more for teaching professions).
     unit: gbp
     aggregation: median
     expected_cell_type: number
-- record_set_id: ons.ashe_adhoc_004960.full_time.median.2007
+- record_set_id: ons.ashe_adhoc_004960.full_time.median.cy2007
   provenance_class: survey_aggregate
   survey_instrument: Annual Survey of Hours and Earnings
   assertion: observation
-  record_set_spec_id: ons.ashe_adhoc_004960.full_time.median.2007.v1
-  source_record_id_prefix: ons.ashe_adhoc_004960.full_time.median.2007
+  record_set_spec_id: ons.ashe_adhoc_004960.full_time.median.cy2007.v1
+  source_record_id_prefix: ons.ashe_adhoc_004960.full_time.median.cy2007
   sheet_name: Table A - Full-time
   period_type: calendar_year
   period: 2007
@@ -1137,7 +1135,7 @@ record_sets:
   shared_filters:
     working_pattern: full_time
     statistic: median
-    ashe_series_column: '2007'
+    ashe_series_column: cy2007
   shared_constraints:
   - variable: working_pattern
     operator: ==
@@ -1149,7 +1147,7 @@ record_sets:
     label: Statistic
   - variable: ashe_series_column
     operator: ==
-    value: '2007'
+    value: cy2007
     label: ASHE series column
   rows:
   - value_id: all
@@ -1282,18 +1280,18 @@ record_sets:
     concept_evidence_url: https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/adhocs/004960annualsurveyofhoursandearningsashe2003to2015estimatesofweeklygrossearningsbyemployersizebanduk
     concept_evidence_notes: ASHE ad hoc 004960, sheet 'Table A - Full-time', block 'Median gross weekly
       earnings (£)', column '2007'. Full-time employees on adult rates whose pay was unaffected by absence;
-      size is the number of employees in the enterprise on the IDBR, and employers with an unknown number
-      of employees are excluded; rounded to one decimal place. ASHE covers employee jobs, not the self-employed.
-      Full-time is more than 30 paid hours a week (25 or more for teaching professions).
+      size is the number of employees in the enterprise on the IDBR; rounded to one decimal place. ASHE
+      covers employee jobs, not the self-employed. Full-time is more than 30 paid hours a week (25 or
+      more for teaching professions).
     unit: gbp
     aggregation: median
     expected_cell_type: number
-- record_set_id: ons.ashe_adhoc_004960.full_time.median.2008
+- record_set_id: ons.ashe_adhoc_004960.full_time.median.cy2008
   provenance_class: survey_aggregate
   survey_instrument: Annual Survey of Hours and Earnings
   assertion: observation
-  record_set_spec_id: ons.ashe_adhoc_004960.full_time.median.2008.v1
-  source_record_id_prefix: ons.ashe_adhoc_004960.full_time.median.2008
+  record_set_spec_id: ons.ashe_adhoc_004960.full_time.median.cy2008.v1
+  source_record_id_prefix: ons.ashe_adhoc_004960.full_time.median.cy2008
   sheet_name: Table A - Full-time
   period_type: calendar_year
   period: 2008
@@ -1312,7 +1310,7 @@ record_sets:
   shared_filters:
     working_pattern: full_time
     statistic: median
-    ashe_series_column: '2008'
+    ashe_series_column: cy2008
   shared_constraints:
   - variable: working_pattern
     operator: ==
@@ -1324,7 +1322,7 @@ record_sets:
     label: Statistic
   - variable: ashe_series_column
     operator: ==
-    value: '2008'
+    value: cy2008
     label: ASHE series column
   rows:
   - value_id: all
@@ -1457,18 +1455,18 @@ record_sets:
     concept_evidence_url: https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/adhocs/004960annualsurveyofhoursandearningsashe2003to2015estimatesofweeklygrossearningsbyemployersizebanduk
     concept_evidence_notes: ASHE ad hoc 004960, sheet 'Table A - Full-time', block 'Median gross weekly
       earnings (£)', column '2008'. Full-time employees on adult rates whose pay was unaffected by absence;
-      size is the number of employees in the enterprise on the IDBR, and employers with an unknown number
-      of employees are excluded; rounded to one decimal place. ASHE covers employee jobs, not the self-employed.
-      Full-time is more than 30 paid hours a week (25 or more for teaching professions).
+      size is the number of employees in the enterprise on the IDBR; rounded to one decimal place. ASHE
+      covers employee jobs, not the self-employed. Full-time is more than 30 paid hours a week (25 or
+      more for teaching professions).
     unit: gbp
     aggregation: median
     expected_cell_type: number
-- record_set_id: ons.ashe_adhoc_004960.full_time.median.2009
+- record_set_id: ons.ashe_adhoc_004960.full_time.median.cy2009
   provenance_class: survey_aggregate
   survey_instrument: Annual Survey of Hours and Earnings
   assertion: observation
-  record_set_spec_id: ons.ashe_adhoc_004960.full_time.median.2009.v1
-  source_record_id_prefix: ons.ashe_adhoc_004960.full_time.median.2009
+  record_set_spec_id: ons.ashe_adhoc_004960.full_time.median.cy2009.v1
+  source_record_id_prefix: ons.ashe_adhoc_004960.full_time.median.cy2009
   sheet_name: Table A - Full-time
   period_type: calendar_year
   period: 2009
@@ -1487,7 +1485,7 @@ record_sets:
   shared_filters:
     working_pattern: full_time
     statistic: median
-    ashe_series_column: '2009'
+    ashe_series_column: cy2009
   shared_constraints:
   - variable: working_pattern
     operator: ==
@@ -1499,7 +1497,7 @@ record_sets:
     label: Statistic
   - variable: ashe_series_column
     operator: ==
-    value: '2009'
+    value: cy2009
     label: ASHE series column
   rows:
   - value_id: all
@@ -1632,18 +1630,18 @@ record_sets:
     concept_evidence_url: https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/adhocs/004960annualsurveyofhoursandearningsashe2003to2015estimatesofweeklygrossearningsbyemployersizebanduk
     concept_evidence_notes: ASHE ad hoc 004960, sheet 'Table A - Full-time', block 'Median gross weekly
       earnings (£)', column '2009'. Full-time employees on adult rates whose pay was unaffected by absence;
-      size is the number of employees in the enterprise on the IDBR, and employers with an unknown number
-      of employees are excluded; rounded to one decimal place. ASHE covers employee jobs, not the self-employed.
-      Full-time is more than 30 paid hours a week (25 or more for teaching professions).
+      size is the number of employees in the enterprise on the IDBR; rounded to one decimal place. ASHE
+      covers employee jobs, not the self-employed. Full-time is more than 30 paid hours a week (25 or
+      more for teaching professions).
     unit: gbp
     aggregation: median
     expected_cell_type: number
-- record_set_id: ons.ashe_adhoc_004960.full_time.median.2010
+- record_set_id: ons.ashe_adhoc_004960.full_time.median.cy2010
   provenance_class: survey_aggregate
   survey_instrument: Annual Survey of Hours and Earnings
   assertion: observation
-  record_set_spec_id: ons.ashe_adhoc_004960.full_time.median.2010.v1
-  source_record_id_prefix: ons.ashe_adhoc_004960.full_time.median.2010
+  record_set_spec_id: ons.ashe_adhoc_004960.full_time.median.cy2010.v1
+  source_record_id_prefix: ons.ashe_adhoc_004960.full_time.median.cy2010
   sheet_name: Table A - Full-time
   period_type: calendar_year
   period: 2010
@@ -1662,7 +1660,7 @@ record_sets:
   shared_filters:
     working_pattern: full_time
     statistic: median
-    ashe_series_column: '2010'
+    ashe_series_column: cy2010
   shared_constraints:
   - variable: working_pattern
     operator: ==
@@ -1674,7 +1672,7 @@ record_sets:
     label: Statistic
   - variable: ashe_series_column
     operator: ==
-    value: '2010'
+    value: cy2010
     label: ASHE series column
   rows:
   - value_id: all
@@ -1807,18 +1805,18 @@ record_sets:
     concept_evidence_url: https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/adhocs/004960annualsurveyofhoursandearningsashe2003to2015estimatesofweeklygrossearningsbyemployersizebanduk
     concept_evidence_notes: ASHE ad hoc 004960, sheet 'Table A - Full-time', block 'Median gross weekly
       earnings (£)', column '2010'. Full-time employees on adult rates whose pay was unaffected by absence;
-      size is the number of employees in the enterprise on the IDBR, and employers with an unknown number
-      of employees are excluded; rounded to one decimal place. ASHE covers employee jobs, not the self-employed.
-      Full-time is more than 30 paid hours a week (25 or more for teaching professions).
+      size is the number of employees in the enterprise on the IDBR; rounded to one decimal place. ASHE
+      covers employee jobs, not the self-employed. Full-time is more than 30 paid hours a week (25 or
+      more for teaching professions).
     unit: gbp
     aggregation: median
     expected_cell_type: number
-- record_set_id: ons.ashe_adhoc_004960.full_time.median.2011_soc00
+- record_set_id: ons.ashe_adhoc_004960.full_time.median.cy2011_soc00
   provenance_class: survey_aggregate
   survey_instrument: Annual Survey of Hours and Earnings
   assertion: observation
-  record_set_spec_id: ons.ashe_adhoc_004960.full_time.median.2011_soc00.v1
-  source_record_id_prefix: ons.ashe_adhoc_004960.full_time.median.2011_soc00
+  record_set_spec_id: ons.ashe_adhoc_004960.full_time.median.cy2011_soc00.v1
+  source_record_id_prefix: ons.ashe_adhoc_004960.full_time.median.cy2011_soc00
   sheet_name: Table A - Full-time
   period_type: calendar_year
   period: 2011
@@ -1838,7 +1836,7 @@ record_sets:
   shared_filters:
     working_pattern: full_time
     statistic: median
-    ashe_series_column: 2011_soc00
+    ashe_series_column: cy2011_soc00
     publication_status: provisional
   shared_constraints:
   - variable: working_pattern
@@ -1851,7 +1849,7 @@ record_sets:
     label: Statistic
   - variable: ashe_series_column
     operator: ==
-    value: 2011_soc00
+    value: cy2011_soc00
     label: ASHE series column
   - variable: publication_status
     operator: ==
@@ -1988,18 +1986,18 @@ record_sets:
     concept_evidence_url: https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/adhocs/004960annualsurveyofhoursandearningsashe2003to2015estimatesofweeklygrossearningsbyemployersizebanduk
     concept_evidence_notes: ASHE ad hoc 004960, sheet 'Table A - Full-time', block 'Median gross weekly
       earnings (£)', column '2011 soc00'. Full-time employees on adult rates whose pay was unaffected
-      by absence; size is the number of employees in the enterprise on the IDBR, and employers with an
-      unknown number of employees are excluded; rounded to one decimal place. ASHE covers employee jobs,
-      not the self-employed. Full-time is more than 30 paid hours a week (25 or more for teaching professions).
+      by absence; size is the number of employees in the enterprise on the IDBR; rounded to one decimal
+      place. ASHE covers employee jobs, not the self-employed. Full-time is more than 30 paid hours a
+      week (25 or more for teaching professions).
     unit: gbp
     aggregation: median
     expected_cell_type: number
-- record_set_id: ons.ashe_adhoc_004960.full_time.median.2011_soc10
+- record_set_id: ons.ashe_adhoc_004960.full_time.median.cy2011_soc10
   provenance_class: survey_aggregate
   survey_instrument: Annual Survey of Hours and Earnings
   assertion: observation
-  record_set_spec_id: ons.ashe_adhoc_004960.full_time.median.2011_soc10.v1
-  source_record_id_prefix: ons.ashe_adhoc_004960.full_time.median.2011_soc10
+  record_set_spec_id: ons.ashe_adhoc_004960.full_time.median.cy2011_soc10.v1
+  source_record_id_prefix: ons.ashe_adhoc_004960.full_time.median.cy2011_soc10
   sheet_name: Table A - Full-time
   period_type: calendar_year
   period: 2011
@@ -2019,7 +2017,7 @@ record_sets:
   shared_filters:
     working_pattern: full_time
     statistic: median
-    ashe_series_column: 2011_soc10
+    ashe_series_column: cy2011_soc10
   shared_constraints:
   - variable: working_pattern
     operator: ==
@@ -2031,7 +2029,7 @@ record_sets:
     label: Statistic
   - variable: ashe_series_column
     operator: ==
-    value: 2011_soc10
+    value: cy2011_soc10
     label: ASHE series column
   rows:
   - value_id: all
@@ -2164,18 +2162,18 @@ record_sets:
     concept_evidence_url: https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/adhocs/004960annualsurveyofhoursandearningsashe2003to2015estimatesofweeklygrossearningsbyemployersizebanduk
     concept_evidence_notes: ASHE ad hoc 004960, sheet 'Table A - Full-time', block 'Median gross weekly
       earnings (£)', column '2011 soc10'. Full-time employees on adult rates whose pay was unaffected
-      by absence; size is the number of employees in the enterprise on the IDBR, and employers with an
-      unknown number of employees are excluded; rounded to one decimal place. ASHE covers employee jobs,
-      not the self-employed. Full-time is more than 30 paid hours a week (25 or more for teaching professions).
+      by absence; size is the number of employees in the enterprise on the IDBR; rounded to one decimal
+      place. ASHE covers employee jobs, not the self-employed. Full-time is more than 30 paid hours a
+      week (25 or more for teaching professions).
     unit: gbp
     aggregation: median
     expected_cell_type: number
-- record_set_id: ons.ashe_adhoc_004960.full_time.median.2012
+- record_set_id: ons.ashe_adhoc_004960.full_time.median.cy2012
   provenance_class: survey_aggregate
   survey_instrument: Annual Survey of Hours and Earnings
   assertion: observation
-  record_set_spec_id: ons.ashe_adhoc_004960.full_time.median.2012.v1
-  source_record_id_prefix: ons.ashe_adhoc_004960.full_time.median.2012
+  record_set_spec_id: ons.ashe_adhoc_004960.full_time.median.cy2012.v1
+  source_record_id_prefix: ons.ashe_adhoc_004960.full_time.median.cy2012
   sheet_name: Table A - Full-time
   period_type: calendar_year
   period: 2012
@@ -2194,7 +2192,7 @@ record_sets:
   shared_filters:
     working_pattern: full_time
     statistic: median
-    ashe_series_column: '2012'
+    ashe_series_column: cy2012
   shared_constraints:
   - variable: working_pattern
     operator: ==
@@ -2206,7 +2204,7 @@ record_sets:
     label: Statistic
   - variable: ashe_series_column
     operator: ==
-    value: '2012'
+    value: cy2012
     label: ASHE series column
   rows:
   - value_id: all
@@ -2339,18 +2337,18 @@ record_sets:
     concept_evidence_url: https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/adhocs/004960annualsurveyofhoursandearningsashe2003to2015estimatesofweeklygrossearningsbyemployersizebanduk
     concept_evidence_notes: ASHE ad hoc 004960, sheet 'Table A - Full-time', block 'Median gross weekly
       earnings (£)', column '2012'. Full-time employees on adult rates whose pay was unaffected by absence;
-      size is the number of employees in the enterprise on the IDBR, and employers with an unknown number
-      of employees are excluded; rounded to one decimal place. ASHE covers employee jobs, not the self-employed.
-      Full-time is more than 30 paid hours a week (25 or more for teaching professions).
+      size is the number of employees in the enterprise on the IDBR; rounded to one decimal place. ASHE
+      covers employee jobs, not the self-employed. Full-time is more than 30 paid hours a week (25 or
+      more for teaching professions).
     unit: gbp
     aggregation: median
     expected_cell_type: number
-- record_set_id: ons.ashe_adhoc_004960.full_time.median.2013
+- record_set_id: ons.ashe_adhoc_004960.full_time.median.cy2013
   provenance_class: survey_aggregate
   survey_instrument: Annual Survey of Hours and Earnings
   assertion: observation
-  record_set_spec_id: ons.ashe_adhoc_004960.full_time.median.2013.v1
-  source_record_id_prefix: ons.ashe_adhoc_004960.full_time.median.2013
+  record_set_spec_id: ons.ashe_adhoc_004960.full_time.median.cy2013.v1
+  source_record_id_prefix: ons.ashe_adhoc_004960.full_time.median.cy2013
   sheet_name: Table A - Full-time
   period_type: calendar_year
   period: 2013
@@ -2369,7 +2367,7 @@ record_sets:
   shared_filters:
     working_pattern: full_time
     statistic: median
-    ashe_series_column: '2013'
+    ashe_series_column: cy2013
   shared_constraints:
   - variable: working_pattern
     operator: ==
@@ -2381,7 +2379,7 @@ record_sets:
     label: Statistic
   - variable: ashe_series_column
     operator: ==
-    value: '2013'
+    value: cy2013
     label: ASHE series column
   rows:
   - value_id: all
@@ -2514,18 +2512,18 @@ record_sets:
     concept_evidence_url: https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/adhocs/004960annualsurveyofhoursandearningsashe2003to2015estimatesofweeklygrossearningsbyemployersizebanduk
     concept_evidence_notes: ASHE ad hoc 004960, sheet 'Table A - Full-time', block 'Median gross weekly
       earnings (£)', column '2013'. Full-time employees on adult rates whose pay was unaffected by absence;
-      size is the number of employees in the enterprise on the IDBR, and employers with an unknown number
-      of employees are excluded; rounded to one decimal place. ASHE covers employee jobs, not the self-employed.
-      Full-time is more than 30 paid hours a week (25 or more for teaching professions).
+      size is the number of employees in the enterprise on the IDBR; rounded to one decimal place. ASHE
+      covers employee jobs, not the self-employed. Full-time is more than 30 paid hours a week (25 or
+      more for teaching professions).
     unit: gbp
     aggregation: median
     expected_cell_type: number
-- record_set_id: ons.ashe_adhoc_004960.full_time.median.2014
+- record_set_id: ons.ashe_adhoc_004960.full_time.median.cy2014
   provenance_class: survey_aggregate
   survey_instrument: Annual Survey of Hours and Earnings
   assertion: observation
-  record_set_spec_id: ons.ashe_adhoc_004960.full_time.median.2014.v1
-  source_record_id_prefix: ons.ashe_adhoc_004960.full_time.median.2014
+  record_set_spec_id: ons.ashe_adhoc_004960.full_time.median.cy2014.v1
+  source_record_id_prefix: ons.ashe_adhoc_004960.full_time.median.cy2014
   sheet_name: Table A - Full-time
   period_type: calendar_year
   period: 2014
@@ -2544,7 +2542,7 @@ record_sets:
   shared_filters:
     working_pattern: full_time
     statistic: median
-    ashe_series_column: '2014'
+    ashe_series_column: cy2014
   shared_constraints:
   - variable: working_pattern
     operator: ==
@@ -2556,7 +2554,7 @@ record_sets:
     label: Statistic
   - variable: ashe_series_column
     operator: ==
-    value: '2014'
+    value: cy2014
     label: ASHE series column
   rows:
   - value_id: all
@@ -2689,18 +2687,18 @@ record_sets:
     concept_evidence_url: https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/adhocs/004960annualsurveyofhoursandearningsashe2003to2015estimatesofweeklygrossearningsbyemployersizebanduk
     concept_evidence_notes: ASHE ad hoc 004960, sheet 'Table A - Full-time', block 'Median gross weekly
       earnings (£)', column '2014'. Full-time employees on adult rates whose pay was unaffected by absence;
-      size is the number of employees in the enterprise on the IDBR, and employers with an unknown number
-      of employees are excluded; rounded to one decimal place. ASHE covers employee jobs, not the self-employed.
-      Full-time is more than 30 paid hours a week (25 or more for teaching professions).
+      size is the number of employees in the enterprise on the IDBR; rounded to one decimal place. ASHE
+      covers employee jobs, not the self-employed. Full-time is more than 30 paid hours a week (25 or
+      more for teaching professions).
     unit: gbp
     aggregation: median
     expected_cell_type: number
-- record_set_id: ons.ashe_adhoc_004960.full_time.median.2015p
+- record_set_id: ons.ashe_adhoc_004960.full_time.median.cy2015p
   provenance_class: survey_aggregate
   survey_instrument: Annual Survey of Hours and Earnings
   assertion: observation
-  record_set_spec_id: ons.ashe_adhoc_004960.full_time.median.2015p.v1
-  source_record_id_prefix: ons.ashe_adhoc_004960.full_time.median.2015p
+  record_set_spec_id: ons.ashe_adhoc_004960.full_time.median.cy2015p.v1
+  source_record_id_prefix: ons.ashe_adhoc_004960.full_time.median.cy2015p
   sheet_name: Table A - Full-time
   period_type: calendar_year
   period: 2015
@@ -2708,7 +2706,7 @@ record_sets:
     basis: survey_reference
     source_period_label: April 2015p
     notes: 'Pay period that included a specified date in April of the year (Notes sheet); column ''2015p'':
-      2015 provisional results.'
+      provisional: the Notes sheet says the latest year''s data are provisional.'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -2720,7 +2718,7 @@ record_sets:
   shared_filters:
     working_pattern: full_time
     statistic: median
-    ashe_series_column: 2015p
+    ashe_series_column: cy2015p
     publication_status: provisional
   shared_constraints:
   - variable: working_pattern
@@ -2733,7 +2731,7 @@ record_sets:
     label: Statistic
   - variable: ashe_series_column
     operator: ==
-    value: 2015p
+    value: cy2015p
     label: ASHE series column
   - variable: publication_status
     operator: ==
@@ -2870,18 +2868,18 @@ record_sets:
     concept_evidence_url: https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/adhocs/004960annualsurveyofhoursandearningsashe2003to2015estimatesofweeklygrossearningsbyemployersizebanduk
     concept_evidence_notes: ASHE ad hoc 004960, sheet 'Table A - Full-time', block 'Median gross weekly
       earnings (£)', column '2015p'. Full-time employees on adult rates whose pay was unaffected by absence;
-      size is the number of employees in the enterprise on the IDBR, and employers with an unknown number
-      of employees are excluded; rounded to one decimal place. ASHE covers employee jobs, not the self-employed.
-      Full-time is more than 30 paid hours a week (25 or more for teaching professions).
+      size is the number of employees in the enterprise on the IDBR; rounded to one decimal place. ASHE
+      covers employee jobs, not the self-employed. Full-time is more than 30 paid hours a week (25 or
+      more for teaching professions).
     unit: gbp
     aggregation: median
     expected_cell_type: number
-- record_set_id: ons.ashe_adhoc_004960.full_time.mean.2003
+- record_set_id: ons.ashe_adhoc_004960.full_time.mean.cy2003
   provenance_class: survey_aggregate
   survey_instrument: Annual Survey of Hours and Earnings
   assertion: observation
-  record_set_spec_id: ons.ashe_adhoc_004960.full_time.mean.2003.v1
-  source_record_id_prefix: ons.ashe_adhoc_004960.full_time.mean.2003
+  record_set_spec_id: ons.ashe_adhoc_004960.full_time.mean.cy2003.v1
+  source_record_id_prefix: ons.ashe_adhoc_004960.full_time.mean.cy2003
   sheet_name: Table A - Full-time
   period_type: calendar_year
   period: 2003
@@ -2900,7 +2898,7 @@ record_sets:
   shared_filters:
     working_pattern: full_time
     statistic: mean
-    ashe_series_column: '2003'
+    ashe_series_column: cy2003
   shared_constraints:
   - variable: working_pattern
     operator: ==
@@ -2912,7 +2910,7 @@ record_sets:
     label: Statistic
   - variable: ashe_series_column
     operator: ==
-    value: '2003'
+    value: cy2003
     label: ASHE series column
   rows:
   - value_id: all
@@ -3045,18 +3043,18 @@ record_sets:
     concept_evidence_url: https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/adhocs/004960annualsurveyofhoursandearningsashe2003to2015estimatesofweeklygrossearningsbyemployersizebanduk
     concept_evidence_notes: ASHE ad hoc 004960, sheet 'Table A - Full-time', block 'Mean gross weekly
       earnings (£)', column '2003'. Full-time employees on adult rates whose pay was unaffected by absence;
-      size is the number of employees in the enterprise on the IDBR, and employers with an unknown number
-      of employees are excluded; rounded to one decimal place. ASHE covers employee jobs, not the self-employed.
-      Full-time is more than 30 paid hours a week (25 or more for teaching professions).
+      size is the number of employees in the enterprise on the IDBR; rounded to one decimal place. ASHE
+      covers employee jobs, not the self-employed. Full-time is more than 30 paid hours a week (25 or
+      more for teaching professions).
     unit: gbp
     aggregation: mean
     expected_cell_type: number
-- record_set_id: ons.ashe_adhoc_004960.full_time.mean.2004_exc
+- record_set_id: ons.ashe_adhoc_004960.full_time.mean.cy2004_exc
   provenance_class: survey_aggregate
   survey_instrument: Annual Survey of Hours and Earnings
   assertion: observation
-  record_set_spec_id: ons.ashe_adhoc_004960.full_time.mean.2004_exc.v1
-  source_record_id_prefix: ons.ashe_adhoc_004960.full_time.mean.2004_exc
+  record_set_spec_id: ons.ashe_adhoc_004960.full_time.mean.cy2004_exc.v1
+  source_record_id_prefix: ons.ashe_adhoc_004960.full_time.mean.cy2004_exc
   sheet_name: Table A - Full-time
   period_type: calendar_year
   period: 2004
@@ -3076,7 +3074,7 @@ record_sets:
   shared_filters:
     working_pattern: full_time
     statistic: mean
-    ashe_series_column: 2004_exc
+    ashe_series_column: cy2004_exc
   shared_constraints:
   - variable: working_pattern
     operator: ==
@@ -3088,7 +3086,7 @@ record_sets:
     label: Statistic
   - variable: ashe_series_column
     operator: ==
-    value: 2004_exc
+    value: cy2004_exc
     label: ASHE series column
   rows:
   - value_id: all
@@ -3221,18 +3219,18 @@ record_sets:
     concept_evidence_url: https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/adhocs/004960annualsurveyofhoursandearningsashe2003to2015estimatesofweeklygrossearningsbyemployersizebanduk
     concept_evidence_notes: ASHE ad hoc 004960, sheet 'Table A - Full-time', block 'Mean gross weekly
       earnings (£)', column '2004 exc.'. Full-time employees on adult rates whose pay was unaffected by
-      absence; size is the number of employees in the enterprise on the IDBR, and employers with an unknown
-      number of employees are excluded; rounded to one decimal place. ASHE covers employee jobs, not the
-      self-employed. Full-time is more than 30 paid hours a week (25 or more for teaching professions).
+      absence; size is the number of employees in the enterprise on the IDBR; rounded to one decimal place.
+      ASHE covers employee jobs, not the self-employed. Full-time is more than 30 paid hours a week (25
+      or more for teaching professions).
     unit: gbp
     aggregation: mean
     expected_cell_type: number
-- record_set_id: ons.ashe_adhoc_004960.full_time.mean.2004
+- record_set_id: ons.ashe_adhoc_004960.full_time.mean.cy2004
   provenance_class: survey_aggregate
   survey_instrument: Annual Survey of Hours and Earnings
   assertion: observation
-  record_set_spec_id: ons.ashe_adhoc_004960.full_time.mean.2004.v1
-  source_record_id_prefix: ons.ashe_adhoc_004960.full_time.mean.2004
+  record_set_spec_id: ons.ashe_adhoc_004960.full_time.mean.cy2004.v1
+  source_record_id_prefix: ons.ashe_adhoc_004960.full_time.mean.cy2004
   sheet_name: Table A - Full-time
   period_type: calendar_year
   period: 2004
@@ -3252,7 +3250,7 @@ record_sets:
   shared_filters:
     working_pattern: full_time
     statistic: mean
-    ashe_series_column: '2004'
+    ashe_series_column: cy2004
   shared_constraints:
   - variable: working_pattern
     operator: ==
@@ -3264,7 +3262,7 @@ record_sets:
     label: Statistic
   - variable: ashe_series_column
     operator: ==
-    value: '2004'
+    value: cy2004
     label: ASHE series column
   rows:
   - value_id: all
@@ -3397,18 +3395,18 @@ record_sets:
     concept_evidence_url: https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/adhocs/004960annualsurveyofhoursandearningsashe2003to2015estimatesofweeklygrossearningsbyemployersizebanduk
     concept_evidence_notes: ASHE ad hoc 004960, sheet 'Table A - Full-time', block 'Mean gross weekly
       earnings (£)', column '2004'. Full-time employees on adult rates whose pay was unaffected by absence;
-      size is the number of employees in the enterprise on the IDBR, and employers with an unknown number
-      of employees are excluded; rounded to one decimal place. ASHE covers employee jobs, not the self-employed.
-      Full-time is more than 30 paid hours a week (25 or more for teaching professions).
+      size is the number of employees in the enterprise on the IDBR; rounded to one decimal place. ASHE
+      covers employee jobs, not the self-employed. Full-time is more than 30 paid hours a week (25 or
+      more for teaching professions).
     unit: gbp
     aggregation: mean
     expected_cell_type: number
-- record_set_id: ons.ashe_adhoc_004960.full_time.mean.2005
+- record_set_id: ons.ashe_adhoc_004960.full_time.mean.cy2005
   provenance_class: survey_aggregate
   survey_instrument: Annual Survey of Hours and Earnings
   assertion: observation
-  record_set_spec_id: ons.ashe_adhoc_004960.full_time.mean.2005.v1
-  source_record_id_prefix: ons.ashe_adhoc_004960.full_time.mean.2005
+  record_set_spec_id: ons.ashe_adhoc_004960.full_time.mean.cy2005.v1
+  source_record_id_prefix: ons.ashe_adhoc_004960.full_time.mean.cy2005
   sheet_name: Table A - Full-time
   period_type: calendar_year
   period: 2005
@@ -3427,7 +3425,7 @@ record_sets:
   shared_filters:
     working_pattern: full_time
     statistic: mean
-    ashe_series_column: '2005'
+    ashe_series_column: cy2005
   shared_constraints:
   - variable: working_pattern
     operator: ==
@@ -3439,7 +3437,7 @@ record_sets:
     label: Statistic
   - variable: ashe_series_column
     operator: ==
-    value: '2005'
+    value: cy2005
     label: ASHE series column
   rows:
   - value_id: all
@@ -3572,26 +3570,25 @@ record_sets:
     concept_evidence_url: https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/adhocs/004960annualsurveyofhoursandearningsashe2003to2015estimatesofweeklygrossearningsbyemployersizebanduk
     concept_evidence_notes: ASHE ad hoc 004960, sheet 'Table A - Full-time', block 'Mean gross weekly
       earnings (£)', column '2005'. Full-time employees on adult rates whose pay was unaffected by absence;
-      size is the number of employees in the enterprise on the IDBR, and employers with an unknown number
-      of employees are excluded; rounded to one decimal place. ASHE covers employee jobs, not the self-employed.
-      Full-time is more than 30 paid hours a week (25 or more for teaching professions).
+      size is the number of employees in the enterprise on the IDBR; rounded to one decimal place. ASHE
+      covers employee jobs, not the self-employed. Full-time is more than 30 paid hours a week (25 or
+      more for teaching professions).
     unit: gbp
     aggregation: mean
     expected_cell_type: number
-- record_set_id: ons.ashe_adhoc_004960.full_time.mean.2006
+- record_set_id: ons.ashe_adhoc_004960.full_time.mean.cy2006
   provenance_class: survey_aggregate
   survey_instrument: Annual Survey of Hours and Earnings
   assertion: observation
-  record_set_spec_id: ons.ashe_adhoc_004960.full_time.mean.2006.v1
-  source_record_id_prefix: ons.ashe_adhoc_004960.full_time.mean.2006
+  record_set_spec_id: ons.ashe_adhoc_004960.full_time.mean.cy2006.v1
+  source_record_id_prefix: ons.ashe_adhoc_004960.full_time.mean.cy2006
   sheet_name: Table A - Full-time
   period_type: calendar_year
   period: 2006
   period_coverage:
     basis: survey_reference
     source_period_label: April 2006
-    notes: 'Pay period that included a specified date in April of the year (Notes sheet); column ''2006'':
-      2006 on the methodology of 2004 to 2006 (the 2006* column uses 2007 methodology).'
+    notes: Pay period that included a specified date in April of the year (Notes sheet); column '2006'.
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -3603,7 +3600,7 @@ record_sets:
   shared_filters:
     working_pattern: full_time
     statistic: mean
-    ashe_series_column: '2006'
+    ashe_series_column: cy2006
   shared_constraints:
   - variable: working_pattern
     operator: ==
@@ -3615,7 +3612,7 @@ record_sets:
     label: Statistic
   - variable: ashe_series_column
     operator: ==
-    value: '2006'
+    value: cy2006
     label: ASHE series column
   rows:
   - value_id: all
@@ -3748,18 +3745,18 @@ record_sets:
     concept_evidence_url: https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/adhocs/004960annualsurveyofhoursandearningsashe2003to2015estimatesofweeklygrossearningsbyemployersizebanduk
     concept_evidence_notes: ASHE ad hoc 004960, sheet 'Table A - Full-time', block 'Mean gross weekly
       earnings (£)', column '2006'. Full-time employees on adult rates whose pay was unaffected by absence;
-      size is the number of employees in the enterprise on the IDBR, and employers with an unknown number
-      of employees are excluded; rounded to one decimal place. ASHE covers employee jobs, not the self-employed.
-      Full-time is more than 30 paid hours a week (25 or more for teaching professions).
+      size is the number of employees in the enterprise on the IDBR; rounded to one decimal place. ASHE
+      covers employee jobs, not the self-employed. Full-time is more than 30 paid hours a week (25 or
+      more for teaching professions).
     unit: gbp
     aggregation: mean
     expected_cell_type: number
-- record_set_id: ons.ashe_adhoc_004960.full_time.mean.2006_star
+- record_set_id: ons.ashe_adhoc_004960.full_time.mean.cy2006_star
   provenance_class: survey_aggregate
   survey_instrument: Annual Survey of Hours and Earnings
   assertion: observation
-  record_set_spec_id: ons.ashe_adhoc_004960.full_time.mean.2006_star.v1
-  source_record_id_prefix: ons.ashe_adhoc_004960.full_time.mean.2006_star
+  record_set_spec_id: ons.ashe_adhoc_004960.full_time.mean.cy2006_star.v1
+  source_record_id_prefix: ons.ashe_adhoc_004960.full_time.mean.cy2006_star
   sheet_name: Table A - Full-time
   period_type: calendar_year
   period: 2006
@@ -3779,7 +3776,7 @@ record_sets:
   shared_filters:
     working_pattern: full_time
     statistic: mean
-    ashe_series_column: 2006_star
+    ashe_series_column: cy2006_star
   shared_constraints:
   - variable: working_pattern
     operator: ==
@@ -3791,7 +3788,7 @@ record_sets:
     label: Statistic
   - variable: ashe_series_column
     operator: ==
-    value: 2006_star
+    value: cy2006_star
     label: ASHE series column
   rows:
   - value_id: all
@@ -3924,18 +3921,18 @@ record_sets:
     concept_evidence_url: https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/adhocs/004960annualsurveyofhoursandearningsashe2003to2015estimatesofweeklygrossearningsbyemployersizebanduk
     concept_evidence_notes: ASHE ad hoc 004960, sheet 'Table A - Full-time', block 'Mean gross weekly
       earnings (£)', column '2006*'. Full-time employees on adult rates whose pay was unaffected by absence;
-      size is the number of employees in the enterprise on the IDBR, and employers with an unknown number
-      of employees are excluded; rounded to one decimal place. ASHE covers employee jobs, not the self-employed.
-      Full-time is more than 30 paid hours a week (25 or more for teaching professions).
+      size is the number of employees in the enterprise on the IDBR; rounded to one decimal place. ASHE
+      covers employee jobs, not the self-employed. Full-time is more than 30 paid hours a week (25 or
+      more for teaching professions).
     unit: gbp
     aggregation: mean
     expected_cell_type: number
-- record_set_id: ons.ashe_adhoc_004960.full_time.mean.2007
+- record_set_id: ons.ashe_adhoc_004960.full_time.mean.cy2007
   provenance_class: survey_aggregate
   survey_instrument: Annual Survey of Hours and Earnings
   assertion: observation
-  record_set_spec_id: ons.ashe_adhoc_004960.full_time.mean.2007.v1
-  source_record_id_prefix: ons.ashe_adhoc_004960.full_time.mean.2007
+  record_set_spec_id: ons.ashe_adhoc_004960.full_time.mean.cy2007.v1
+  source_record_id_prefix: ons.ashe_adhoc_004960.full_time.mean.cy2007
   sheet_name: Table A - Full-time
   period_type: calendar_year
   period: 2007
@@ -3954,7 +3951,7 @@ record_sets:
   shared_filters:
     working_pattern: full_time
     statistic: mean
-    ashe_series_column: '2007'
+    ashe_series_column: cy2007
   shared_constraints:
   - variable: working_pattern
     operator: ==
@@ -3966,7 +3963,7 @@ record_sets:
     label: Statistic
   - variable: ashe_series_column
     operator: ==
-    value: '2007'
+    value: cy2007
     label: ASHE series column
   rows:
   - value_id: all
@@ -4099,18 +4096,18 @@ record_sets:
     concept_evidence_url: https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/adhocs/004960annualsurveyofhoursandearningsashe2003to2015estimatesofweeklygrossearningsbyemployersizebanduk
     concept_evidence_notes: ASHE ad hoc 004960, sheet 'Table A - Full-time', block 'Mean gross weekly
       earnings (£)', column '2007'. Full-time employees on adult rates whose pay was unaffected by absence;
-      size is the number of employees in the enterprise on the IDBR, and employers with an unknown number
-      of employees are excluded; rounded to one decimal place. ASHE covers employee jobs, not the self-employed.
-      Full-time is more than 30 paid hours a week (25 or more for teaching professions).
+      size is the number of employees in the enterprise on the IDBR; rounded to one decimal place. ASHE
+      covers employee jobs, not the self-employed. Full-time is more than 30 paid hours a week (25 or
+      more for teaching professions).
     unit: gbp
     aggregation: mean
     expected_cell_type: number
-- record_set_id: ons.ashe_adhoc_004960.full_time.mean.2008
+- record_set_id: ons.ashe_adhoc_004960.full_time.mean.cy2008
   provenance_class: survey_aggregate
   survey_instrument: Annual Survey of Hours and Earnings
   assertion: observation
-  record_set_spec_id: ons.ashe_adhoc_004960.full_time.mean.2008.v1
-  source_record_id_prefix: ons.ashe_adhoc_004960.full_time.mean.2008
+  record_set_spec_id: ons.ashe_adhoc_004960.full_time.mean.cy2008.v1
+  source_record_id_prefix: ons.ashe_adhoc_004960.full_time.mean.cy2008
   sheet_name: Table A - Full-time
   period_type: calendar_year
   period: 2008
@@ -4129,7 +4126,7 @@ record_sets:
   shared_filters:
     working_pattern: full_time
     statistic: mean
-    ashe_series_column: '2008'
+    ashe_series_column: cy2008
   shared_constraints:
   - variable: working_pattern
     operator: ==
@@ -4141,7 +4138,7 @@ record_sets:
     label: Statistic
   - variable: ashe_series_column
     operator: ==
-    value: '2008'
+    value: cy2008
     label: ASHE series column
   rows:
   - value_id: all
@@ -4274,18 +4271,18 @@ record_sets:
     concept_evidence_url: https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/adhocs/004960annualsurveyofhoursandearningsashe2003to2015estimatesofweeklygrossearningsbyemployersizebanduk
     concept_evidence_notes: ASHE ad hoc 004960, sheet 'Table A - Full-time', block 'Mean gross weekly
       earnings (£)', column '2008'. Full-time employees on adult rates whose pay was unaffected by absence;
-      size is the number of employees in the enterprise on the IDBR, and employers with an unknown number
-      of employees are excluded; rounded to one decimal place. ASHE covers employee jobs, not the self-employed.
-      Full-time is more than 30 paid hours a week (25 or more for teaching professions).
+      size is the number of employees in the enterprise on the IDBR; rounded to one decimal place. ASHE
+      covers employee jobs, not the self-employed. Full-time is more than 30 paid hours a week (25 or
+      more for teaching professions).
     unit: gbp
     aggregation: mean
     expected_cell_type: number
-- record_set_id: ons.ashe_adhoc_004960.full_time.mean.2009
+- record_set_id: ons.ashe_adhoc_004960.full_time.mean.cy2009
   provenance_class: survey_aggregate
   survey_instrument: Annual Survey of Hours and Earnings
   assertion: observation
-  record_set_spec_id: ons.ashe_adhoc_004960.full_time.mean.2009.v1
-  source_record_id_prefix: ons.ashe_adhoc_004960.full_time.mean.2009
+  record_set_spec_id: ons.ashe_adhoc_004960.full_time.mean.cy2009.v1
+  source_record_id_prefix: ons.ashe_adhoc_004960.full_time.mean.cy2009
   sheet_name: Table A - Full-time
   period_type: calendar_year
   period: 2009
@@ -4304,7 +4301,7 @@ record_sets:
   shared_filters:
     working_pattern: full_time
     statistic: mean
-    ashe_series_column: '2009'
+    ashe_series_column: cy2009
   shared_constraints:
   - variable: working_pattern
     operator: ==
@@ -4316,7 +4313,7 @@ record_sets:
     label: Statistic
   - variable: ashe_series_column
     operator: ==
-    value: '2009'
+    value: cy2009
     label: ASHE series column
   rows:
   - value_id: all
@@ -4449,18 +4446,18 @@ record_sets:
     concept_evidence_url: https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/adhocs/004960annualsurveyofhoursandearningsashe2003to2015estimatesofweeklygrossearningsbyemployersizebanduk
     concept_evidence_notes: ASHE ad hoc 004960, sheet 'Table A - Full-time', block 'Mean gross weekly
       earnings (£)', column '2009'. Full-time employees on adult rates whose pay was unaffected by absence;
-      size is the number of employees in the enterprise on the IDBR, and employers with an unknown number
-      of employees are excluded; rounded to one decimal place. ASHE covers employee jobs, not the self-employed.
-      Full-time is more than 30 paid hours a week (25 or more for teaching professions).
+      size is the number of employees in the enterprise on the IDBR; rounded to one decimal place. ASHE
+      covers employee jobs, not the self-employed. Full-time is more than 30 paid hours a week (25 or
+      more for teaching professions).
     unit: gbp
     aggregation: mean
     expected_cell_type: number
-- record_set_id: ons.ashe_adhoc_004960.full_time.mean.2010
+- record_set_id: ons.ashe_adhoc_004960.full_time.mean.cy2010
   provenance_class: survey_aggregate
   survey_instrument: Annual Survey of Hours and Earnings
   assertion: observation
-  record_set_spec_id: ons.ashe_adhoc_004960.full_time.mean.2010.v1
-  source_record_id_prefix: ons.ashe_adhoc_004960.full_time.mean.2010
+  record_set_spec_id: ons.ashe_adhoc_004960.full_time.mean.cy2010.v1
+  source_record_id_prefix: ons.ashe_adhoc_004960.full_time.mean.cy2010
   sheet_name: Table A - Full-time
   period_type: calendar_year
   period: 2010
@@ -4479,7 +4476,7 @@ record_sets:
   shared_filters:
     working_pattern: full_time
     statistic: mean
-    ashe_series_column: '2010'
+    ashe_series_column: cy2010
   shared_constraints:
   - variable: working_pattern
     operator: ==
@@ -4491,7 +4488,7 @@ record_sets:
     label: Statistic
   - variable: ashe_series_column
     operator: ==
-    value: '2010'
+    value: cy2010
     label: ASHE series column
   rows:
   - value_id: all
@@ -4624,18 +4621,18 @@ record_sets:
     concept_evidence_url: https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/adhocs/004960annualsurveyofhoursandearningsashe2003to2015estimatesofweeklygrossearningsbyemployersizebanduk
     concept_evidence_notes: ASHE ad hoc 004960, sheet 'Table A - Full-time', block 'Mean gross weekly
       earnings (£)', column '2010'. Full-time employees on adult rates whose pay was unaffected by absence;
-      size is the number of employees in the enterprise on the IDBR, and employers with an unknown number
-      of employees are excluded; rounded to one decimal place. ASHE covers employee jobs, not the self-employed.
-      Full-time is more than 30 paid hours a week (25 or more for teaching professions).
+      size is the number of employees in the enterprise on the IDBR; rounded to one decimal place. ASHE
+      covers employee jobs, not the self-employed. Full-time is more than 30 paid hours a week (25 or
+      more for teaching professions).
     unit: gbp
     aggregation: mean
     expected_cell_type: number
-- record_set_id: ons.ashe_adhoc_004960.full_time.mean.2011_soc00
+- record_set_id: ons.ashe_adhoc_004960.full_time.mean.cy2011_soc00
   provenance_class: survey_aggregate
   survey_instrument: Annual Survey of Hours and Earnings
   assertion: observation
-  record_set_spec_id: ons.ashe_adhoc_004960.full_time.mean.2011_soc00.v1
-  source_record_id_prefix: ons.ashe_adhoc_004960.full_time.mean.2011_soc00
+  record_set_spec_id: ons.ashe_adhoc_004960.full_time.mean.cy2011_soc00.v1
+  source_record_id_prefix: ons.ashe_adhoc_004960.full_time.mean.cy2011_soc00
   sheet_name: Table A - Full-time
   period_type: calendar_year
   period: 2011
@@ -4655,7 +4652,7 @@ record_sets:
   shared_filters:
     working_pattern: full_time
     statistic: mean
-    ashe_series_column: 2011_soc00
+    ashe_series_column: cy2011_soc00
     publication_status: provisional
   shared_constraints:
   - variable: working_pattern
@@ -4668,7 +4665,7 @@ record_sets:
     label: Statistic
   - variable: ashe_series_column
     operator: ==
-    value: 2011_soc00
+    value: cy2011_soc00
     label: ASHE series column
   - variable: publication_status
     operator: ==
@@ -4805,18 +4802,18 @@ record_sets:
     concept_evidence_url: https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/adhocs/004960annualsurveyofhoursandearningsashe2003to2015estimatesofweeklygrossearningsbyemployersizebanduk
     concept_evidence_notes: ASHE ad hoc 004960, sheet 'Table A - Full-time', block 'Mean gross weekly
       earnings (£)', column '2011 soc00'. Full-time employees on adult rates whose pay was unaffected
-      by absence; size is the number of employees in the enterprise on the IDBR, and employers with an
-      unknown number of employees are excluded; rounded to one decimal place. ASHE covers employee jobs,
-      not the self-employed. Full-time is more than 30 paid hours a week (25 or more for teaching professions).
+      by absence; size is the number of employees in the enterprise on the IDBR; rounded to one decimal
+      place. ASHE covers employee jobs, not the self-employed. Full-time is more than 30 paid hours a
+      week (25 or more for teaching professions).
     unit: gbp
     aggregation: mean
     expected_cell_type: number
-- record_set_id: ons.ashe_adhoc_004960.full_time.mean.2011_soc10
+- record_set_id: ons.ashe_adhoc_004960.full_time.mean.cy2011_soc10
   provenance_class: survey_aggregate
   survey_instrument: Annual Survey of Hours and Earnings
   assertion: observation
-  record_set_spec_id: ons.ashe_adhoc_004960.full_time.mean.2011_soc10.v1
-  source_record_id_prefix: ons.ashe_adhoc_004960.full_time.mean.2011_soc10
+  record_set_spec_id: ons.ashe_adhoc_004960.full_time.mean.cy2011_soc10.v1
+  source_record_id_prefix: ons.ashe_adhoc_004960.full_time.mean.cy2011_soc10
   sheet_name: Table A - Full-time
   period_type: calendar_year
   period: 2011
@@ -4836,7 +4833,7 @@ record_sets:
   shared_filters:
     working_pattern: full_time
     statistic: mean
-    ashe_series_column: 2011_soc10
+    ashe_series_column: cy2011_soc10
   shared_constraints:
   - variable: working_pattern
     operator: ==
@@ -4848,7 +4845,7 @@ record_sets:
     label: Statistic
   - variable: ashe_series_column
     operator: ==
-    value: 2011_soc10
+    value: cy2011_soc10
     label: ASHE series column
   rows:
   - value_id: all
@@ -4981,18 +4978,18 @@ record_sets:
     concept_evidence_url: https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/adhocs/004960annualsurveyofhoursandearningsashe2003to2015estimatesofweeklygrossearningsbyemployersizebanduk
     concept_evidence_notes: ASHE ad hoc 004960, sheet 'Table A - Full-time', block 'Mean gross weekly
       earnings (£)', column '2011 soc10'. Full-time employees on adult rates whose pay was unaffected
-      by absence; size is the number of employees in the enterprise on the IDBR, and employers with an
-      unknown number of employees are excluded; rounded to one decimal place. ASHE covers employee jobs,
-      not the self-employed. Full-time is more than 30 paid hours a week (25 or more for teaching professions).
+      by absence; size is the number of employees in the enterprise on the IDBR; rounded to one decimal
+      place. ASHE covers employee jobs, not the self-employed. Full-time is more than 30 paid hours a
+      week (25 or more for teaching professions).
     unit: gbp
     aggregation: mean
     expected_cell_type: number
-- record_set_id: ons.ashe_adhoc_004960.full_time.mean.2012
+- record_set_id: ons.ashe_adhoc_004960.full_time.mean.cy2012
   provenance_class: survey_aggregate
   survey_instrument: Annual Survey of Hours and Earnings
   assertion: observation
-  record_set_spec_id: ons.ashe_adhoc_004960.full_time.mean.2012.v1
-  source_record_id_prefix: ons.ashe_adhoc_004960.full_time.mean.2012
+  record_set_spec_id: ons.ashe_adhoc_004960.full_time.mean.cy2012.v1
+  source_record_id_prefix: ons.ashe_adhoc_004960.full_time.mean.cy2012
   sheet_name: Table A - Full-time
   period_type: calendar_year
   period: 2012
@@ -5011,7 +5008,7 @@ record_sets:
   shared_filters:
     working_pattern: full_time
     statistic: mean
-    ashe_series_column: '2012'
+    ashe_series_column: cy2012
   shared_constraints:
   - variable: working_pattern
     operator: ==
@@ -5023,7 +5020,7 @@ record_sets:
     label: Statistic
   - variable: ashe_series_column
     operator: ==
-    value: '2012'
+    value: cy2012
     label: ASHE series column
   rows:
   - value_id: all
@@ -5156,18 +5153,18 @@ record_sets:
     concept_evidence_url: https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/adhocs/004960annualsurveyofhoursandearningsashe2003to2015estimatesofweeklygrossearningsbyemployersizebanduk
     concept_evidence_notes: ASHE ad hoc 004960, sheet 'Table A - Full-time', block 'Mean gross weekly
       earnings (£)', column '2012'. Full-time employees on adult rates whose pay was unaffected by absence;
-      size is the number of employees in the enterprise on the IDBR, and employers with an unknown number
-      of employees are excluded; rounded to one decimal place. ASHE covers employee jobs, not the self-employed.
-      Full-time is more than 30 paid hours a week (25 or more for teaching professions).
+      size is the number of employees in the enterprise on the IDBR; rounded to one decimal place. ASHE
+      covers employee jobs, not the self-employed. Full-time is more than 30 paid hours a week (25 or
+      more for teaching professions).
     unit: gbp
     aggregation: mean
     expected_cell_type: number
-- record_set_id: ons.ashe_adhoc_004960.full_time.mean.2013
+- record_set_id: ons.ashe_adhoc_004960.full_time.mean.cy2013
   provenance_class: survey_aggregate
   survey_instrument: Annual Survey of Hours and Earnings
   assertion: observation
-  record_set_spec_id: ons.ashe_adhoc_004960.full_time.mean.2013.v1
-  source_record_id_prefix: ons.ashe_adhoc_004960.full_time.mean.2013
+  record_set_spec_id: ons.ashe_adhoc_004960.full_time.mean.cy2013.v1
+  source_record_id_prefix: ons.ashe_adhoc_004960.full_time.mean.cy2013
   sheet_name: Table A - Full-time
   period_type: calendar_year
   period: 2013
@@ -5186,7 +5183,7 @@ record_sets:
   shared_filters:
     working_pattern: full_time
     statistic: mean
-    ashe_series_column: '2013'
+    ashe_series_column: cy2013
   shared_constraints:
   - variable: working_pattern
     operator: ==
@@ -5198,7 +5195,7 @@ record_sets:
     label: Statistic
   - variable: ashe_series_column
     operator: ==
-    value: '2013'
+    value: cy2013
     label: ASHE series column
   rows:
   - value_id: all
@@ -5331,18 +5328,18 @@ record_sets:
     concept_evidence_url: https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/adhocs/004960annualsurveyofhoursandearningsashe2003to2015estimatesofweeklygrossearningsbyemployersizebanduk
     concept_evidence_notes: ASHE ad hoc 004960, sheet 'Table A - Full-time', block 'Mean gross weekly
       earnings (£)', column '2013'. Full-time employees on adult rates whose pay was unaffected by absence;
-      size is the number of employees in the enterprise on the IDBR, and employers with an unknown number
-      of employees are excluded; rounded to one decimal place. ASHE covers employee jobs, not the self-employed.
-      Full-time is more than 30 paid hours a week (25 or more for teaching professions).
+      size is the number of employees in the enterprise on the IDBR; rounded to one decimal place. ASHE
+      covers employee jobs, not the self-employed. Full-time is more than 30 paid hours a week (25 or
+      more for teaching professions).
     unit: gbp
     aggregation: mean
     expected_cell_type: number
-- record_set_id: ons.ashe_adhoc_004960.full_time.mean.2014
+- record_set_id: ons.ashe_adhoc_004960.full_time.mean.cy2014
   provenance_class: survey_aggregate
   survey_instrument: Annual Survey of Hours and Earnings
   assertion: observation
-  record_set_spec_id: ons.ashe_adhoc_004960.full_time.mean.2014.v1
-  source_record_id_prefix: ons.ashe_adhoc_004960.full_time.mean.2014
+  record_set_spec_id: ons.ashe_adhoc_004960.full_time.mean.cy2014.v1
+  source_record_id_prefix: ons.ashe_adhoc_004960.full_time.mean.cy2014
   sheet_name: Table A - Full-time
   period_type: calendar_year
   period: 2014
@@ -5361,7 +5358,7 @@ record_sets:
   shared_filters:
     working_pattern: full_time
     statistic: mean
-    ashe_series_column: '2014'
+    ashe_series_column: cy2014
   shared_constraints:
   - variable: working_pattern
     operator: ==
@@ -5373,7 +5370,7 @@ record_sets:
     label: Statistic
   - variable: ashe_series_column
     operator: ==
-    value: '2014'
+    value: cy2014
     label: ASHE series column
   rows:
   - value_id: all
@@ -5506,18 +5503,18 @@ record_sets:
     concept_evidence_url: https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/adhocs/004960annualsurveyofhoursandearningsashe2003to2015estimatesofweeklygrossearningsbyemployersizebanduk
     concept_evidence_notes: ASHE ad hoc 004960, sheet 'Table A - Full-time', block 'Mean gross weekly
       earnings (£)', column '2014'. Full-time employees on adult rates whose pay was unaffected by absence;
-      size is the number of employees in the enterprise on the IDBR, and employers with an unknown number
-      of employees are excluded; rounded to one decimal place. ASHE covers employee jobs, not the self-employed.
-      Full-time is more than 30 paid hours a week (25 or more for teaching professions).
+      size is the number of employees in the enterprise on the IDBR; rounded to one decimal place. ASHE
+      covers employee jobs, not the self-employed. Full-time is more than 30 paid hours a week (25 or
+      more for teaching professions).
     unit: gbp
     aggregation: mean
     expected_cell_type: number
-- record_set_id: ons.ashe_adhoc_004960.full_time.mean.2015p
+- record_set_id: ons.ashe_adhoc_004960.full_time.mean.cy2015p
   provenance_class: survey_aggregate
   survey_instrument: Annual Survey of Hours and Earnings
   assertion: observation
-  record_set_spec_id: ons.ashe_adhoc_004960.full_time.mean.2015p.v1
-  source_record_id_prefix: ons.ashe_adhoc_004960.full_time.mean.2015p
+  record_set_spec_id: ons.ashe_adhoc_004960.full_time.mean.cy2015p.v1
+  source_record_id_prefix: ons.ashe_adhoc_004960.full_time.mean.cy2015p
   sheet_name: Table A - Full-time
   period_type: calendar_year
   period: 2015
@@ -5525,7 +5522,7 @@ record_sets:
     basis: survey_reference
     source_period_label: April 2015p
     notes: 'Pay period that included a specified date in April of the year (Notes sheet); column ''2015p'':
-      2015 provisional results.'
+      provisional: the Notes sheet says the latest year''s data are provisional.'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -5537,7 +5534,7 @@ record_sets:
   shared_filters:
     working_pattern: full_time
     statistic: mean
-    ashe_series_column: 2015p
+    ashe_series_column: cy2015p
     publication_status: provisional
   shared_constraints:
   - variable: working_pattern
@@ -5550,7 +5547,7 @@ record_sets:
     label: Statistic
   - variable: ashe_series_column
     operator: ==
-    value: 2015p
+    value: cy2015p
     label: ASHE series column
   - variable: publication_status
     operator: ==
@@ -5687,18 +5684,18 @@ record_sets:
     concept_evidence_url: https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/adhocs/004960annualsurveyofhoursandearningsashe2003to2015estimatesofweeklygrossearningsbyemployersizebanduk
     concept_evidence_notes: ASHE ad hoc 004960, sheet 'Table A - Full-time', block 'Mean gross weekly
       earnings (£)', column '2015p'. Full-time employees on adult rates whose pay was unaffected by absence;
-      size is the number of employees in the enterprise on the IDBR, and employers with an unknown number
-      of employees are excluded; rounded to one decimal place. ASHE covers employee jobs, not the self-employed.
-      Full-time is more than 30 paid hours a week (25 or more for teaching professions).
+      size is the number of employees in the enterprise on the IDBR; rounded to one decimal place. ASHE
+      covers employee jobs, not the self-employed. Full-time is more than 30 paid hours a week (25 or
+      more for teaching professions).
     unit: gbp
     aggregation: mean
     expected_cell_type: number
-- record_set_id: ons.ashe_adhoc_004960.all.median.2003
+- record_set_id: ons.ashe_adhoc_004960.all.median.cy2003
   provenance_class: survey_aggregate
   survey_instrument: Annual Survey of Hours and Earnings
   assertion: observation
-  record_set_spec_id: ons.ashe_adhoc_004960.all.median.2003.v1
-  source_record_id_prefix: ons.ashe_adhoc_004960.all.median.2003
+  record_set_spec_id: ons.ashe_adhoc_004960.all.median.cy2003.v1
+  source_record_id_prefix: ons.ashe_adhoc_004960.all.median.cy2003
   sheet_name: Table B - All
   period_type: calendar_year
   period: 2003
@@ -5717,7 +5714,7 @@ record_sets:
   shared_filters:
     working_pattern: all
     statistic: median
-    ashe_series_column: '2003'
+    ashe_series_column: cy2003
   shared_constraints:
   - variable: working_pattern
     operator: ==
@@ -5729,7 +5726,7 @@ record_sets:
     label: Statistic
   - variable: ashe_series_column
     operator: ==
-    value: '2003'
+    value: cy2003
     label: ASHE series column
   rows:
   - value_id: all
@@ -5861,17 +5858,17 @@ record_sets:
     concept_evidence_url: https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/adhocs/004960annualsurveyofhoursandearningsashe2003to2015estimatesofweeklygrossearningsbyemployersizebanduk
     concept_evidence_notes: ASHE ad hoc 004960, sheet 'Table B - All', block 'Median gross weekly earnings
       (£)', column '2003'. All employees on adult rates whose pay was unaffected by absence; size is the
-      number of employees in the enterprise on the IDBR, and employers with an unknown number of employees
-      are excluded; rounded to one decimal place. ASHE covers employee jobs, not the self-employed.
+      number of employees in the enterprise on the IDBR; rounded to one decimal place. ASHE covers employee
+      jobs, not the self-employed.
     unit: gbp
     aggregation: median
     expected_cell_type: number
-- record_set_id: ons.ashe_adhoc_004960.all.median.2004_exc
+- record_set_id: ons.ashe_adhoc_004960.all.median.cy2004_exc
   provenance_class: survey_aggregate
   survey_instrument: Annual Survey of Hours and Earnings
   assertion: observation
-  record_set_spec_id: ons.ashe_adhoc_004960.all.median.2004_exc.v1
-  source_record_id_prefix: ons.ashe_adhoc_004960.all.median.2004_exc
+  record_set_spec_id: ons.ashe_adhoc_004960.all.median.cy2004_exc.v1
+  source_record_id_prefix: ons.ashe_adhoc_004960.all.median.cy2004_exc
   sheet_name: Table B - All
   period_type: calendar_year
   period: 2004
@@ -5891,7 +5888,7 @@ record_sets:
   shared_filters:
     working_pattern: all
     statistic: median
-    ashe_series_column: 2004_exc
+    ashe_series_column: cy2004_exc
   shared_constraints:
   - variable: working_pattern
     operator: ==
@@ -5903,7 +5900,7 @@ record_sets:
     label: Statistic
   - variable: ashe_series_column
     operator: ==
-    value: 2004_exc
+    value: cy2004_exc
     label: ASHE series column
   rows:
   - value_id: all
@@ -6035,17 +6032,17 @@ record_sets:
     concept_evidence_url: https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/adhocs/004960annualsurveyofhoursandearningsashe2003to2015estimatesofweeklygrossearningsbyemployersizebanduk
     concept_evidence_notes: ASHE ad hoc 004960, sheet 'Table B - All', block 'Median gross weekly earnings
       (£)', column '2004 exc.'. All employees on adult rates whose pay was unaffected by absence; size
-      is the number of employees in the enterprise on the IDBR, and employers with an unknown number of
-      employees are excluded; rounded to one decimal place. ASHE covers employee jobs, not the self-employed.
+      is the number of employees in the enterprise on the IDBR; rounded to one decimal place. ASHE covers
+      employee jobs, not the self-employed.
     unit: gbp
     aggregation: median
     expected_cell_type: number
-- record_set_id: ons.ashe_adhoc_004960.all.median.2004
+- record_set_id: ons.ashe_adhoc_004960.all.median.cy2004
   provenance_class: survey_aggregate
   survey_instrument: Annual Survey of Hours and Earnings
   assertion: observation
-  record_set_spec_id: ons.ashe_adhoc_004960.all.median.2004.v1
-  source_record_id_prefix: ons.ashe_adhoc_004960.all.median.2004
+  record_set_spec_id: ons.ashe_adhoc_004960.all.median.cy2004.v1
+  source_record_id_prefix: ons.ashe_adhoc_004960.all.median.cy2004
   sheet_name: Table B - All
   period_type: calendar_year
   period: 2004
@@ -6065,7 +6062,7 @@ record_sets:
   shared_filters:
     working_pattern: all
     statistic: median
-    ashe_series_column: '2004'
+    ashe_series_column: cy2004
   shared_constraints:
   - variable: working_pattern
     operator: ==
@@ -6077,7 +6074,7 @@ record_sets:
     label: Statistic
   - variable: ashe_series_column
     operator: ==
-    value: '2004'
+    value: cy2004
     label: ASHE series column
   rows:
   - value_id: all
@@ -6209,17 +6206,17 @@ record_sets:
     concept_evidence_url: https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/adhocs/004960annualsurveyofhoursandearningsashe2003to2015estimatesofweeklygrossearningsbyemployersizebanduk
     concept_evidence_notes: ASHE ad hoc 004960, sheet 'Table B - All', block 'Median gross weekly earnings
       (£)', column '2004'. All employees on adult rates whose pay was unaffected by absence; size is the
-      number of employees in the enterprise on the IDBR, and employers with an unknown number of employees
-      are excluded; rounded to one decimal place. ASHE covers employee jobs, not the self-employed.
+      number of employees in the enterprise on the IDBR; rounded to one decimal place. ASHE covers employee
+      jobs, not the self-employed.
     unit: gbp
     aggregation: median
     expected_cell_type: number
-- record_set_id: ons.ashe_adhoc_004960.all.median.2005
+- record_set_id: ons.ashe_adhoc_004960.all.median.cy2005
   provenance_class: survey_aggregate
   survey_instrument: Annual Survey of Hours and Earnings
   assertion: observation
-  record_set_spec_id: ons.ashe_adhoc_004960.all.median.2005.v1
-  source_record_id_prefix: ons.ashe_adhoc_004960.all.median.2005
+  record_set_spec_id: ons.ashe_adhoc_004960.all.median.cy2005.v1
+  source_record_id_prefix: ons.ashe_adhoc_004960.all.median.cy2005
   sheet_name: Table B - All
   period_type: calendar_year
   period: 2005
@@ -6238,7 +6235,7 @@ record_sets:
   shared_filters:
     working_pattern: all
     statistic: median
-    ashe_series_column: '2005'
+    ashe_series_column: cy2005
   shared_constraints:
   - variable: working_pattern
     operator: ==
@@ -6250,7 +6247,7 @@ record_sets:
     label: Statistic
   - variable: ashe_series_column
     operator: ==
-    value: '2005'
+    value: cy2005
     label: ASHE series column
   rows:
   - value_id: all
@@ -6382,25 +6379,24 @@ record_sets:
     concept_evidence_url: https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/adhocs/004960annualsurveyofhoursandearningsashe2003to2015estimatesofweeklygrossearningsbyemployersizebanduk
     concept_evidence_notes: ASHE ad hoc 004960, sheet 'Table B - All', block 'Median gross weekly earnings
       (£)', column '2005'. All employees on adult rates whose pay was unaffected by absence; size is the
-      number of employees in the enterprise on the IDBR, and employers with an unknown number of employees
-      are excluded; rounded to one decimal place. ASHE covers employee jobs, not the self-employed.
+      number of employees in the enterprise on the IDBR; rounded to one decimal place. ASHE covers employee
+      jobs, not the self-employed.
     unit: gbp
     aggregation: median
     expected_cell_type: number
-- record_set_id: ons.ashe_adhoc_004960.all.median.2006
+- record_set_id: ons.ashe_adhoc_004960.all.median.cy2006
   provenance_class: survey_aggregate
   survey_instrument: Annual Survey of Hours and Earnings
   assertion: observation
-  record_set_spec_id: ons.ashe_adhoc_004960.all.median.2006.v1
-  source_record_id_prefix: ons.ashe_adhoc_004960.all.median.2006
+  record_set_spec_id: ons.ashe_adhoc_004960.all.median.cy2006.v1
+  source_record_id_prefix: ons.ashe_adhoc_004960.all.median.cy2006
   sheet_name: Table B - All
   period_type: calendar_year
   period: 2006
   period_coverage:
     basis: survey_reference
     source_period_label: April 2006
-    notes: 'Pay period that included a specified date in April of the year (Notes sheet); column ''2006'':
-      2006 on the methodology of 2004 to 2006 (the 2006* column uses 2007 methodology).'
+    notes: Pay period that included a specified date in April of the year (Notes sheet); column '2006'.
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -6412,7 +6408,7 @@ record_sets:
   shared_filters:
     working_pattern: all
     statistic: median
-    ashe_series_column: '2006'
+    ashe_series_column: cy2006
   shared_constraints:
   - variable: working_pattern
     operator: ==
@@ -6424,7 +6420,7 @@ record_sets:
     label: Statistic
   - variable: ashe_series_column
     operator: ==
-    value: '2006'
+    value: cy2006
     label: ASHE series column
   rows:
   - value_id: all
@@ -6556,17 +6552,17 @@ record_sets:
     concept_evidence_url: https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/adhocs/004960annualsurveyofhoursandearningsashe2003to2015estimatesofweeklygrossearningsbyemployersizebanduk
     concept_evidence_notes: ASHE ad hoc 004960, sheet 'Table B - All', block 'Median gross weekly earnings
       (£)', column '2006'. All employees on adult rates whose pay was unaffected by absence; size is the
-      number of employees in the enterprise on the IDBR, and employers with an unknown number of employees
-      are excluded; rounded to one decimal place. ASHE covers employee jobs, not the self-employed.
+      number of employees in the enterprise on the IDBR; rounded to one decimal place. ASHE covers employee
+      jobs, not the self-employed.
     unit: gbp
     aggregation: median
     expected_cell_type: number
-- record_set_id: ons.ashe_adhoc_004960.all.median.2006_star
+- record_set_id: ons.ashe_adhoc_004960.all.median.cy2006_star
   provenance_class: survey_aggregate
   survey_instrument: Annual Survey of Hours and Earnings
   assertion: observation
-  record_set_spec_id: ons.ashe_adhoc_004960.all.median.2006_star.v1
-  source_record_id_prefix: ons.ashe_adhoc_004960.all.median.2006_star
+  record_set_spec_id: ons.ashe_adhoc_004960.all.median.cy2006_star.v1
+  source_record_id_prefix: ons.ashe_adhoc_004960.all.median.cy2006_star
   sheet_name: Table B - All
   period_type: calendar_year
   period: 2006
@@ -6586,7 +6582,7 @@ record_sets:
   shared_filters:
     working_pattern: all
     statistic: median
-    ashe_series_column: 2006_star
+    ashe_series_column: cy2006_star
   shared_constraints:
   - variable: working_pattern
     operator: ==
@@ -6598,7 +6594,7 @@ record_sets:
     label: Statistic
   - variable: ashe_series_column
     operator: ==
-    value: 2006_star
+    value: cy2006_star
     label: ASHE series column
   rows:
   - value_id: all
@@ -6730,17 +6726,17 @@ record_sets:
     concept_evidence_url: https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/adhocs/004960annualsurveyofhoursandearningsashe2003to2015estimatesofweeklygrossearningsbyemployersizebanduk
     concept_evidence_notes: ASHE ad hoc 004960, sheet 'Table B - All', block 'Median gross weekly earnings
       (£)', column '2006*'. All employees on adult rates whose pay was unaffected by absence; size is
-      the number of employees in the enterprise on the IDBR, and employers with an unknown number of employees
-      are excluded; rounded to one decimal place. ASHE covers employee jobs, not the self-employed.
+      the number of employees in the enterprise on the IDBR; rounded to one decimal place. ASHE covers
+      employee jobs, not the self-employed.
     unit: gbp
     aggregation: median
     expected_cell_type: number
-- record_set_id: ons.ashe_adhoc_004960.all.median.2007
+- record_set_id: ons.ashe_adhoc_004960.all.median.cy2007
   provenance_class: survey_aggregate
   survey_instrument: Annual Survey of Hours and Earnings
   assertion: observation
-  record_set_spec_id: ons.ashe_adhoc_004960.all.median.2007.v1
-  source_record_id_prefix: ons.ashe_adhoc_004960.all.median.2007
+  record_set_spec_id: ons.ashe_adhoc_004960.all.median.cy2007.v1
+  source_record_id_prefix: ons.ashe_adhoc_004960.all.median.cy2007
   sheet_name: Table B - All
   period_type: calendar_year
   period: 2007
@@ -6759,7 +6755,7 @@ record_sets:
   shared_filters:
     working_pattern: all
     statistic: median
-    ashe_series_column: '2007'
+    ashe_series_column: cy2007
   shared_constraints:
   - variable: working_pattern
     operator: ==
@@ -6771,7 +6767,7 @@ record_sets:
     label: Statistic
   - variable: ashe_series_column
     operator: ==
-    value: '2007'
+    value: cy2007
     label: ASHE series column
   rows:
   - value_id: all
@@ -6903,17 +6899,17 @@ record_sets:
     concept_evidence_url: https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/adhocs/004960annualsurveyofhoursandearningsashe2003to2015estimatesofweeklygrossearningsbyemployersizebanduk
     concept_evidence_notes: ASHE ad hoc 004960, sheet 'Table B - All', block 'Median gross weekly earnings
       (£)', column '2007'. All employees on adult rates whose pay was unaffected by absence; size is the
-      number of employees in the enterprise on the IDBR, and employers with an unknown number of employees
-      are excluded; rounded to one decimal place. ASHE covers employee jobs, not the self-employed.
+      number of employees in the enterprise on the IDBR; rounded to one decimal place. ASHE covers employee
+      jobs, not the self-employed.
     unit: gbp
     aggregation: median
     expected_cell_type: number
-- record_set_id: ons.ashe_adhoc_004960.all.median.2008
+- record_set_id: ons.ashe_adhoc_004960.all.median.cy2008
   provenance_class: survey_aggregate
   survey_instrument: Annual Survey of Hours and Earnings
   assertion: observation
-  record_set_spec_id: ons.ashe_adhoc_004960.all.median.2008.v1
-  source_record_id_prefix: ons.ashe_adhoc_004960.all.median.2008
+  record_set_spec_id: ons.ashe_adhoc_004960.all.median.cy2008.v1
+  source_record_id_prefix: ons.ashe_adhoc_004960.all.median.cy2008
   sheet_name: Table B - All
   period_type: calendar_year
   period: 2008
@@ -6932,7 +6928,7 @@ record_sets:
   shared_filters:
     working_pattern: all
     statistic: median
-    ashe_series_column: '2008'
+    ashe_series_column: cy2008
   shared_constraints:
   - variable: working_pattern
     operator: ==
@@ -6944,7 +6940,7 @@ record_sets:
     label: Statistic
   - variable: ashe_series_column
     operator: ==
-    value: '2008'
+    value: cy2008
     label: ASHE series column
   rows:
   - value_id: all
@@ -7076,17 +7072,17 @@ record_sets:
     concept_evidence_url: https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/adhocs/004960annualsurveyofhoursandearningsashe2003to2015estimatesofweeklygrossearningsbyemployersizebanduk
     concept_evidence_notes: ASHE ad hoc 004960, sheet 'Table B - All', block 'Median gross weekly earnings
       (£)', column '2008'. All employees on adult rates whose pay was unaffected by absence; size is the
-      number of employees in the enterprise on the IDBR, and employers with an unknown number of employees
-      are excluded; rounded to one decimal place. ASHE covers employee jobs, not the self-employed.
+      number of employees in the enterprise on the IDBR; rounded to one decimal place. ASHE covers employee
+      jobs, not the self-employed.
     unit: gbp
     aggregation: median
     expected_cell_type: number
-- record_set_id: ons.ashe_adhoc_004960.all.median.2009
+- record_set_id: ons.ashe_adhoc_004960.all.median.cy2009
   provenance_class: survey_aggregate
   survey_instrument: Annual Survey of Hours and Earnings
   assertion: observation
-  record_set_spec_id: ons.ashe_adhoc_004960.all.median.2009.v1
-  source_record_id_prefix: ons.ashe_adhoc_004960.all.median.2009
+  record_set_spec_id: ons.ashe_adhoc_004960.all.median.cy2009.v1
+  source_record_id_prefix: ons.ashe_adhoc_004960.all.median.cy2009
   sheet_name: Table B - All
   period_type: calendar_year
   period: 2009
@@ -7105,7 +7101,7 @@ record_sets:
   shared_filters:
     working_pattern: all
     statistic: median
-    ashe_series_column: '2009'
+    ashe_series_column: cy2009
   shared_constraints:
   - variable: working_pattern
     operator: ==
@@ -7117,7 +7113,7 @@ record_sets:
     label: Statistic
   - variable: ashe_series_column
     operator: ==
-    value: '2009'
+    value: cy2009
     label: ASHE series column
   rows:
   - value_id: all
@@ -7249,17 +7245,17 @@ record_sets:
     concept_evidence_url: https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/adhocs/004960annualsurveyofhoursandearningsashe2003to2015estimatesofweeklygrossearningsbyemployersizebanduk
     concept_evidence_notes: ASHE ad hoc 004960, sheet 'Table B - All', block 'Median gross weekly earnings
       (£)', column '2009'. All employees on adult rates whose pay was unaffected by absence; size is the
-      number of employees in the enterprise on the IDBR, and employers with an unknown number of employees
-      are excluded; rounded to one decimal place. ASHE covers employee jobs, not the self-employed.
+      number of employees in the enterprise on the IDBR; rounded to one decimal place. ASHE covers employee
+      jobs, not the self-employed.
     unit: gbp
     aggregation: median
     expected_cell_type: number
-- record_set_id: ons.ashe_adhoc_004960.all.median.2010
+- record_set_id: ons.ashe_adhoc_004960.all.median.cy2010
   provenance_class: survey_aggregate
   survey_instrument: Annual Survey of Hours and Earnings
   assertion: observation
-  record_set_spec_id: ons.ashe_adhoc_004960.all.median.2010.v1
-  source_record_id_prefix: ons.ashe_adhoc_004960.all.median.2010
+  record_set_spec_id: ons.ashe_adhoc_004960.all.median.cy2010.v1
+  source_record_id_prefix: ons.ashe_adhoc_004960.all.median.cy2010
   sheet_name: Table B - All
   period_type: calendar_year
   period: 2010
@@ -7278,7 +7274,7 @@ record_sets:
   shared_filters:
     working_pattern: all
     statistic: median
-    ashe_series_column: '2010'
+    ashe_series_column: cy2010
   shared_constraints:
   - variable: working_pattern
     operator: ==
@@ -7290,7 +7286,7 @@ record_sets:
     label: Statistic
   - variable: ashe_series_column
     operator: ==
-    value: '2010'
+    value: cy2010
     label: ASHE series column
   rows:
   - value_id: all
@@ -7422,17 +7418,17 @@ record_sets:
     concept_evidence_url: https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/adhocs/004960annualsurveyofhoursandearningsashe2003to2015estimatesofweeklygrossearningsbyemployersizebanduk
     concept_evidence_notes: ASHE ad hoc 004960, sheet 'Table B - All', block 'Median gross weekly earnings
       (£)', column '2010'. All employees on adult rates whose pay was unaffected by absence; size is the
-      number of employees in the enterprise on the IDBR, and employers with an unknown number of employees
-      are excluded; rounded to one decimal place. ASHE covers employee jobs, not the self-employed.
+      number of employees in the enterprise on the IDBR; rounded to one decimal place. ASHE covers employee
+      jobs, not the self-employed.
     unit: gbp
     aggregation: median
     expected_cell_type: number
-- record_set_id: ons.ashe_adhoc_004960.all.median.2011_soc00
+- record_set_id: ons.ashe_adhoc_004960.all.median.cy2011_soc00
   provenance_class: survey_aggregate
   survey_instrument: Annual Survey of Hours and Earnings
   assertion: observation
-  record_set_spec_id: ons.ashe_adhoc_004960.all.median.2011_soc00.v1
-  source_record_id_prefix: ons.ashe_adhoc_004960.all.median.2011_soc00
+  record_set_spec_id: ons.ashe_adhoc_004960.all.median.cy2011_soc00.v1
+  source_record_id_prefix: ons.ashe_adhoc_004960.all.median.cy2011_soc00
   sheet_name: Table B - All
   period_type: calendar_year
   period: 2011
@@ -7452,7 +7448,7 @@ record_sets:
   shared_filters:
     working_pattern: all
     statistic: median
-    ashe_series_column: 2011_soc00
+    ashe_series_column: cy2011_soc00
     publication_status: provisional
   shared_constraints:
   - variable: working_pattern
@@ -7465,7 +7461,7 @@ record_sets:
     label: Statistic
   - variable: ashe_series_column
     operator: ==
-    value: 2011_soc00
+    value: cy2011_soc00
     label: ASHE series column
   - variable: publication_status
     operator: ==
@@ -7601,17 +7597,17 @@ record_sets:
     concept_evidence_url: https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/adhocs/004960annualsurveyofhoursandearningsashe2003to2015estimatesofweeklygrossearningsbyemployersizebanduk
     concept_evidence_notes: ASHE ad hoc 004960, sheet 'Table B - All', block 'Median gross weekly earnings
       (£)', column '2011 soc00'. All employees on adult rates whose pay was unaffected by absence; size
-      is the number of employees in the enterprise on the IDBR, and employers with an unknown number of
-      employees are excluded; rounded to one decimal place. ASHE covers employee jobs, not the self-employed.
+      is the number of employees in the enterprise on the IDBR; rounded to one decimal place. ASHE covers
+      employee jobs, not the self-employed.
     unit: gbp
     aggregation: median
     expected_cell_type: number
-- record_set_id: ons.ashe_adhoc_004960.all.median.2011_soc10
+- record_set_id: ons.ashe_adhoc_004960.all.median.cy2011_soc10
   provenance_class: survey_aggregate
   survey_instrument: Annual Survey of Hours and Earnings
   assertion: observation
-  record_set_spec_id: ons.ashe_adhoc_004960.all.median.2011_soc10.v1
-  source_record_id_prefix: ons.ashe_adhoc_004960.all.median.2011_soc10
+  record_set_spec_id: ons.ashe_adhoc_004960.all.median.cy2011_soc10.v1
+  source_record_id_prefix: ons.ashe_adhoc_004960.all.median.cy2011_soc10
   sheet_name: Table B - All
   period_type: calendar_year
   period: 2011
@@ -7631,7 +7627,7 @@ record_sets:
   shared_filters:
     working_pattern: all
     statistic: median
-    ashe_series_column: 2011_soc10
+    ashe_series_column: cy2011_soc10
   shared_constraints:
   - variable: working_pattern
     operator: ==
@@ -7643,7 +7639,7 @@ record_sets:
     label: Statistic
   - variable: ashe_series_column
     operator: ==
-    value: 2011_soc10
+    value: cy2011_soc10
     label: ASHE series column
   rows:
   - value_id: all
@@ -7775,17 +7771,17 @@ record_sets:
     concept_evidence_url: https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/adhocs/004960annualsurveyofhoursandearningsashe2003to2015estimatesofweeklygrossearningsbyemployersizebanduk
     concept_evidence_notes: ASHE ad hoc 004960, sheet 'Table B - All', block 'Median gross weekly earnings
       (£)', column '2011 soc10'. All employees on adult rates whose pay was unaffected by absence; size
-      is the number of employees in the enterprise on the IDBR, and employers with an unknown number of
-      employees are excluded; rounded to one decimal place. ASHE covers employee jobs, not the self-employed.
+      is the number of employees in the enterprise on the IDBR; rounded to one decimal place. ASHE covers
+      employee jobs, not the self-employed.
     unit: gbp
     aggregation: median
     expected_cell_type: number
-- record_set_id: ons.ashe_adhoc_004960.all.median.2012
+- record_set_id: ons.ashe_adhoc_004960.all.median.cy2012
   provenance_class: survey_aggregate
   survey_instrument: Annual Survey of Hours and Earnings
   assertion: observation
-  record_set_spec_id: ons.ashe_adhoc_004960.all.median.2012.v1
-  source_record_id_prefix: ons.ashe_adhoc_004960.all.median.2012
+  record_set_spec_id: ons.ashe_adhoc_004960.all.median.cy2012.v1
+  source_record_id_prefix: ons.ashe_adhoc_004960.all.median.cy2012
   sheet_name: Table B - All
   period_type: calendar_year
   period: 2012
@@ -7804,7 +7800,7 @@ record_sets:
   shared_filters:
     working_pattern: all
     statistic: median
-    ashe_series_column: '2012'
+    ashe_series_column: cy2012
   shared_constraints:
   - variable: working_pattern
     operator: ==
@@ -7816,7 +7812,7 @@ record_sets:
     label: Statistic
   - variable: ashe_series_column
     operator: ==
-    value: '2012'
+    value: cy2012
     label: ASHE series column
   rows:
   - value_id: all
@@ -7948,17 +7944,17 @@ record_sets:
     concept_evidence_url: https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/adhocs/004960annualsurveyofhoursandearningsashe2003to2015estimatesofweeklygrossearningsbyemployersizebanduk
     concept_evidence_notes: ASHE ad hoc 004960, sheet 'Table B - All', block 'Median gross weekly earnings
       (£)', column '2012'. All employees on adult rates whose pay was unaffected by absence; size is the
-      number of employees in the enterprise on the IDBR, and employers with an unknown number of employees
-      are excluded; rounded to one decimal place. ASHE covers employee jobs, not the self-employed.
+      number of employees in the enterprise on the IDBR; rounded to one decimal place. ASHE covers employee
+      jobs, not the self-employed.
     unit: gbp
     aggregation: median
     expected_cell_type: number
-- record_set_id: ons.ashe_adhoc_004960.all.median.2013
+- record_set_id: ons.ashe_adhoc_004960.all.median.cy2013
   provenance_class: survey_aggregate
   survey_instrument: Annual Survey of Hours and Earnings
   assertion: observation
-  record_set_spec_id: ons.ashe_adhoc_004960.all.median.2013.v1
-  source_record_id_prefix: ons.ashe_adhoc_004960.all.median.2013
+  record_set_spec_id: ons.ashe_adhoc_004960.all.median.cy2013.v1
+  source_record_id_prefix: ons.ashe_adhoc_004960.all.median.cy2013
   sheet_name: Table B - All
   period_type: calendar_year
   period: 2013
@@ -7977,7 +7973,7 @@ record_sets:
   shared_filters:
     working_pattern: all
     statistic: median
-    ashe_series_column: '2013'
+    ashe_series_column: cy2013
   shared_constraints:
   - variable: working_pattern
     operator: ==
@@ -7989,7 +7985,7 @@ record_sets:
     label: Statistic
   - variable: ashe_series_column
     operator: ==
-    value: '2013'
+    value: cy2013
     label: ASHE series column
   rows:
   - value_id: all
@@ -8121,17 +8117,17 @@ record_sets:
     concept_evidence_url: https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/adhocs/004960annualsurveyofhoursandearningsashe2003to2015estimatesofweeklygrossearningsbyemployersizebanduk
     concept_evidence_notes: ASHE ad hoc 004960, sheet 'Table B - All', block 'Median gross weekly earnings
       (£)', column '2013'. All employees on adult rates whose pay was unaffected by absence; size is the
-      number of employees in the enterprise on the IDBR, and employers with an unknown number of employees
-      are excluded; rounded to one decimal place. ASHE covers employee jobs, not the self-employed.
+      number of employees in the enterprise on the IDBR; rounded to one decimal place. ASHE covers employee
+      jobs, not the self-employed.
     unit: gbp
     aggregation: median
     expected_cell_type: number
-- record_set_id: ons.ashe_adhoc_004960.all.median.2014
+- record_set_id: ons.ashe_adhoc_004960.all.median.cy2014
   provenance_class: survey_aggregate
   survey_instrument: Annual Survey of Hours and Earnings
   assertion: observation
-  record_set_spec_id: ons.ashe_adhoc_004960.all.median.2014.v1
-  source_record_id_prefix: ons.ashe_adhoc_004960.all.median.2014
+  record_set_spec_id: ons.ashe_adhoc_004960.all.median.cy2014.v1
+  source_record_id_prefix: ons.ashe_adhoc_004960.all.median.cy2014
   sheet_name: Table B - All
   period_type: calendar_year
   period: 2014
@@ -8150,7 +8146,7 @@ record_sets:
   shared_filters:
     working_pattern: all
     statistic: median
-    ashe_series_column: '2014'
+    ashe_series_column: cy2014
   shared_constraints:
   - variable: working_pattern
     operator: ==
@@ -8162,7 +8158,7 @@ record_sets:
     label: Statistic
   - variable: ashe_series_column
     operator: ==
-    value: '2014'
+    value: cy2014
     label: ASHE series column
   rows:
   - value_id: all
@@ -8294,17 +8290,17 @@ record_sets:
     concept_evidence_url: https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/adhocs/004960annualsurveyofhoursandearningsashe2003to2015estimatesofweeklygrossearningsbyemployersizebanduk
     concept_evidence_notes: ASHE ad hoc 004960, sheet 'Table B - All', block 'Median gross weekly earnings
       (£)', column '2014'. All employees on adult rates whose pay was unaffected by absence; size is the
-      number of employees in the enterprise on the IDBR, and employers with an unknown number of employees
-      are excluded; rounded to one decimal place. ASHE covers employee jobs, not the self-employed.
+      number of employees in the enterprise on the IDBR; rounded to one decimal place. ASHE covers employee
+      jobs, not the self-employed.
     unit: gbp
     aggregation: median
     expected_cell_type: number
-- record_set_id: ons.ashe_adhoc_004960.all.median.2015p
+- record_set_id: ons.ashe_adhoc_004960.all.median.cy2015p
   provenance_class: survey_aggregate
   survey_instrument: Annual Survey of Hours and Earnings
   assertion: observation
-  record_set_spec_id: ons.ashe_adhoc_004960.all.median.2015p.v1
-  source_record_id_prefix: ons.ashe_adhoc_004960.all.median.2015p
+  record_set_spec_id: ons.ashe_adhoc_004960.all.median.cy2015p.v1
+  source_record_id_prefix: ons.ashe_adhoc_004960.all.median.cy2015p
   sheet_name: Table B - All
   period_type: calendar_year
   period: 2015
@@ -8312,7 +8308,7 @@ record_sets:
     basis: survey_reference
     source_period_label: April 2015p
     notes: 'Pay period that included a specified date in April of the year (Notes sheet); column ''2015p'':
-      2015 provisional results.'
+      provisional: the Notes sheet says the latest year''s data are provisional.'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -8324,7 +8320,7 @@ record_sets:
   shared_filters:
     working_pattern: all
     statistic: median
-    ashe_series_column: 2015p
+    ashe_series_column: cy2015p
     publication_status: provisional
   shared_constraints:
   - variable: working_pattern
@@ -8337,7 +8333,7 @@ record_sets:
     label: Statistic
   - variable: ashe_series_column
     operator: ==
-    value: 2015p
+    value: cy2015p
     label: ASHE series column
   - variable: publication_status
     operator: ==
@@ -8473,17 +8469,17 @@ record_sets:
     concept_evidence_url: https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/adhocs/004960annualsurveyofhoursandearningsashe2003to2015estimatesofweeklygrossearningsbyemployersizebanduk
     concept_evidence_notes: ASHE ad hoc 004960, sheet 'Table B - All', block 'Median gross weekly earnings
       (£)', column '2015p'. All employees on adult rates whose pay was unaffected by absence; size is
-      the number of employees in the enterprise on the IDBR, and employers with an unknown number of employees
-      are excluded; rounded to one decimal place. ASHE covers employee jobs, not the self-employed.
+      the number of employees in the enterprise on the IDBR; rounded to one decimal place. ASHE covers
+      employee jobs, not the self-employed.
     unit: gbp
     aggregation: median
     expected_cell_type: number
-- record_set_id: ons.ashe_adhoc_004960.all.mean.2003
+- record_set_id: ons.ashe_adhoc_004960.all.mean.cy2003
   provenance_class: survey_aggregate
   survey_instrument: Annual Survey of Hours and Earnings
   assertion: observation
-  record_set_spec_id: ons.ashe_adhoc_004960.all.mean.2003.v1
-  source_record_id_prefix: ons.ashe_adhoc_004960.all.mean.2003
+  record_set_spec_id: ons.ashe_adhoc_004960.all.mean.cy2003.v1
+  source_record_id_prefix: ons.ashe_adhoc_004960.all.mean.cy2003
   sheet_name: Table B - All
   period_type: calendar_year
   period: 2003
@@ -8502,7 +8498,7 @@ record_sets:
   shared_filters:
     working_pattern: all
     statistic: mean
-    ashe_series_column: '2003'
+    ashe_series_column: cy2003
   shared_constraints:
   - variable: working_pattern
     operator: ==
@@ -8514,7 +8510,7 @@ record_sets:
     label: Statistic
   - variable: ashe_series_column
     operator: ==
-    value: '2003'
+    value: cy2003
     label: ASHE series column
   rows:
   - value_id: all
@@ -8646,17 +8642,17 @@ record_sets:
     concept_evidence_url: https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/adhocs/004960annualsurveyofhoursandearningsashe2003to2015estimatesofweeklygrossearningsbyemployersizebanduk
     concept_evidence_notes: ASHE ad hoc 004960, sheet 'Table B - All', block 'Mean gross weekly earnings
       (£)', column '2003'. All employees on adult rates whose pay was unaffected by absence; size is the
-      number of employees in the enterprise on the IDBR, and employers with an unknown number of employees
-      are excluded; rounded to one decimal place. ASHE covers employee jobs, not the self-employed.
+      number of employees in the enterprise on the IDBR; rounded to one decimal place. ASHE covers employee
+      jobs, not the self-employed.
     unit: gbp
     aggregation: mean
     expected_cell_type: number
-- record_set_id: ons.ashe_adhoc_004960.all.mean.2004_exc
+- record_set_id: ons.ashe_adhoc_004960.all.mean.cy2004_exc
   provenance_class: survey_aggregate
   survey_instrument: Annual Survey of Hours and Earnings
   assertion: observation
-  record_set_spec_id: ons.ashe_adhoc_004960.all.mean.2004_exc.v1
-  source_record_id_prefix: ons.ashe_adhoc_004960.all.mean.2004_exc
+  record_set_spec_id: ons.ashe_adhoc_004960.all.mean.cy2004_exc.v1
+  source_record_id_prefix: ons.ashe_adhoc_004960.all.mean.cy2004_exc
   sheet_name: Table B - All
   period_type: calendar_year
   period: 2004
@@ -8676,7 +8672,7 @@ record_sets:
   shared_filters:
     working_pattern: all
     statistic: mean
-    ashe_series_column: 2004_exc
+    ashe_series_column: cy2004_exc
   shared_constraints:
   - variable: working_pattern
     operator: ==
@@ -8688,7 +8684,7 @@ record_sets:
     label: Statistic
   - variable: ashe_series_column
     operator: ==
-    value: 2004_exc
+    value: cy2004_exc
     label: ASHE series column
   rows:
   - value_id: all
@@ -8820,17 +8816,17 @@ record_sets:
     concept_evidence_url: https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/adhocs/004960annualsurveyofhoursandearningsashe2003to2015estimatesofweeklygrossearningsbyemployersizebanduk
     concept_evidence_notes: ASHE ad hoc 004960, sheet 'Table B - All', block 'Mean gross weekly earnings
       (£)', column '2004 exc.'. All employees on adult rates whose pay was unaffected by absence; size
-      is the number of employees in the enterprise on the IDBR, and employers with an unknown number of
-      employees are excluded; rounded to one decimal place. ASHE covers employee jobs, not the self-employed.
+      is the number of employees in the enterprise on the IDBR; rounded to one decimal place. ASHE covers
+      employee jobs, not the self-employed.
     unit: gbp
     aggregation: mean
     expected_cell_type: number
-- record_set_id: ons.ashe_adhoc_004960.all.mean.2004
+- record_set_id: ons.ashe_adhoc_004960.all.mean.cy2004
   provenance_class: survey_aggregate
   survey_instrument: Annual Survey of Hours and Earnings
   assertion: observation
-  record_set_spec_id: ons.ashe_adhoc_004960.all.mean.2004.v1
-  source_record_id_prefix: ons.ashe_adhoc_004960.all.mean.2004
+  record_set_spec_id: ons.ashe_adhoc_004960.all.mean.cy2004.v1
+  source_record_id_prefix: ons.ashe_adhoc_004960.all.mean.cy2004
   sheet_name: Table B - All
   period_type: calendar_year
   period: 2004
@@ -8850,7 +8846,7 @@ record_sets:
   shared_filters:
     working_pattern: all
     statistic: mean
-    ashe_series_column: '2004'
+    ashe_series_column: cy2004
   shared_constraints:
   - variable: working_pattern
     operator: ==
@@ -8862,7 +8858,7 @@ record_sets:
     label: Statistic
   - variable: ashe_series_column
     operator: ==
-    value: '2004'
+    value: cy2004
     label: ASHE series column
   rows:
   - value_id: all
@@ -8994,17 +8990,17 @@ record_sets:
     concept_evidence_url: https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/adhocs/004960annualsurveyofhoursandearningsashe2003to2015estimatesofweeklygrossearningsbyemployersizebanduk
     concept_evidence_notes: ASHE ad hoc 004960, sheet 'Table B - All', block 'Mean gross weekly earnings
       (£)', column '2004'. All employees on adult rates whose pay was unaffected by absence; size is the
-      number of employees in the enterprise on the IDBR, and employers with an unknown number of employees
-      are excluded; rounded to one decimal place. ASHE covers employee jobs, not the self-employed.
+      number of employees in the enterprise on the IDBR; rounded to one decimal place. ASHE covers employee
+      jobs, not the self-employed.
     unit: gbp
     aggregation: mean
     expected_cell_type: number
-- record_set_id: ons.ashe_adhoc_004960.all.mean.2005
+- record_set_id: ons.ashe_adhoc_004960.all.mean.cy2005
   provenance_class: survey_aggregate
   survey_instrument: Annual Survey of Hours and Earnings
   assertion: observation
-  record_set_spec_id: ons.ashe_adhoc_004960.all.mean.2005.v1
-  source_record_id_prefix: ons.ashe_adhoc_004960.all.mean.2005
+  record_set_spec_id: ons.ashe_adhoc_004960.all.mean.cy2005.v1
+  source_record_id_prefix: ons.ashe_adhoc_004960.all.mean.cy2005
   sheet_name: Table B - All
   period_type: calendar_year
   period: 2005
@@ -9023,7 +9019,7 @@ record_sets:
   shared_filters:
     working_pattern: all
     statistic: mean
-    ashe_series_column: '2005'
+    ashe_series_column: cy2005
   shared_constraints:
   - variable: working_pattern
     operator: ==
@@ -9035,7 +9031,7 @@ record_sets:
     label: Statistic
   - variable: ashe_series_column
     operator: ==
-    value: '2005'
+    value: cy2005
     label: ASHE series column
   rows:
   - value_id: all
@@ -9167,25 +9163,24 @@ record_sets:
     concept_evidence_url: https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/adhocs/004960annualsurveyofhoursandearningsashe2003to2015estimatesofweeklygrossearningsbyemployersizebanduk
     concept_evidence_notes: ASHE ad hoc 004960, sheet 'Table B - All', block 'Mean gross weekly earnings
       (£)', column '2005'. All employees on adult rates whose pay was unaffected by absence; size is the
-      number of employees in the enterprise on the IDBR, and employers with an unknown number of employees
-      are excluded; rounded to one decimal place. ASHE covers employee jobs, not the self-employed.
+      number of employees in the enterprise on the IDBR; rounded to one decimal place. ASHE covers employee
+      jobs, not the self-employed.
     unit: gbp
     aggregation: mean
     expected_cell_type: number
-- record_set_id: ons.ashe_adhoc_004960.all.mean.2006
+- record_set_id: ons.ashe_adhoc_004960.all.mean.cy2006
   provenance_class: survey_aggregate
   survey_instrument: Annual Survey of Hours and Earnings
   assertion: observation
-  record_set_spec_id: ons.ashe_adhoc_004960.all.mean.2006.v1
-  source_record_id_prefix: ons.ashe_adhoc_004960.all.mean.2006
+  record_set_spec_id: ons.ashe_adhoc_004960.all.mean.cy2006.v1
+  source_record_id_prefix: ons.ashe_adhoc_004960.all.mean.cy2006
   sheet_name: Table B - All
   period_type: calendar_year
   period: 2006
   period_coverage:
     basis: survey_reference
     source_period_label: April 2006
-    notes: 'Pay period that included a specified date in April of the year (Notes sheet); column ''2006'':
-      2006 on the methodology of 2004 to 2006 (the 2006* column uses 2007 methodology).'
+    notes: Pay period that included a specified date in April of the year (Notes sheet); column '2006'.
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -9197,7 +9192,7 @@ record_sets:
   shared_filters:
     working_pattern: all
     statistic: mean
-    ashe_series_column: '2006'
+    ashe_series_column: cy2006
   shared_constraints:
   - variable: working_pattern
     operator: ==
@@ -9209,7 +9204,7 @@ record_sets:
     label: Statistic
   - variable: ashe_series_column
     operator: ==
-    value: '2006'
+    value: cy2006
     label: ASHE series column
   rows:
   - value_id: all
@@ -9341,17 +9336,17 @@ record_sets:
     concept_evidence_url: https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/adhocs/004960annualsurveyofhoursandearningsashe2003to2015estimatesofweeklygrossearningsbyemployersizebanduk
     concept_evidence_notes: ASHE ad hoc 004960, sheet 'Table B - All', block 'Mean gross weekly earnings
       (£)', column '2006'. All employees on adult rates whose pay was unaffected by absence; size is the
-      number of employees in the enterprise on the IDBR, and employers with an unknown number of employees
-      are excluded; rounded to one decimal place. ASHE covers employee jobs, not the self-employed.
+      number of employees in the enterprise on the IDBR; rounded to one decimal place. ASHE covers employee
+      jobs, not the self-employed.
     unit: gbp
     aggregation: mean
     expected_cell_type: number
-- record_set_id: ons.ashe_adhoc_004960.all.mean.2006_star
+- record_set_id: ons.ashe_adhoc_004960.all.mean.cy2006_star
   provenance_class: survey_aggregate
   survey_instrument: Annual Survey of Hours and Earnings
   assertion: observation
-  record_set_spec_id: ons.ashe_adhoc_004960.all.mean.2006_star.v1
-  source_record_id_prefix: ons.ashe_adhoc_004960.all.mean.2006_star
+  record_set_spec_id: ons.ashe_adhoc_004960.all.mean.cy2006_star.v1
+  source_record_id_prefix: ons.ashe_adhoc_004960.all.mean.cy2006_star
   sheet_name: Table B - All
   period_type: calendar_year
   period: 2006
@@ -9371,7 +9366,7 @@ record_sets:
   shared_filters:
     working_pattern: all
     statistic: mean
-    ashe_series_column: 2006_star
+    ashe_series_column: cy2006_star
   shared_constraints:
   - variable: working_pattern
     operator: ==
@@ -9383,7 +9378,7 @@ record_sets:
     label: Statistic
   - variable: ashe_series_column
     operator: ==
-    value: 2006_star
+    value: cy2006_star
     label: ASHE series column
   rows:
   - value_id: all
@@ -9515,17 +9510,17 @@ record_sets:
     concept_evidence_url: https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/adhocs/004960annualsurveyofhoursandearningsashe2003to2015estimatesofweeklygrossearningsbyemployersizebanduk
     concept_evidence_notes: ASHE ad hoc 004960, sheet 'Table B - All', block 'Mean gross weekly earnings
       (£)', column '2006*'. All employees on adult rates whose pay was unaffected by absence; size is
-      the number of employees in the enterprise on the IDBR, and employers with an unknown number of employees
-      are excluded; rounded to one decimal place. ASHE covers employee jobs, not the self-employed.
+      the number of employees in the enterprise on the IDBR; rounded to one decimal place. ASHE covers
+      employee jobs, not the self-employed.
     unit: gbp
     aggregation: mean
     expected_cell_type: number
-- record_set_id: ons.ashe_adhoc_004960.all.mean.2007
+- record_set_id: ons.ashe_adhoc_004960.all.mean.cy2007
   provenance_class: survey_aggregate
   survey_instrument: Annual Survey of Hours and Earnings
   assertion: observation
-  record_set_spec_id: ons.ashe_adhoc_004960.all.mean.2007.v1
-  source_record_id_prefix: ons.ashe_adhoc_004960.all.mean.2007
+  record_set_spec_id: ons.ashe_adhoc_004960.all.mean.cy2007.v1
+  source_record_id_prefix: ons.ashe_adhoc_004960.all.mean.cy2007
   sheet_name: Table B - All
   period_type: calendar_year
   period: 2007
@@ -9544,7 +9539,7 @@ record_sets:
   shared_filters:
     working_pattern: all
     statistic: mean
-    ashe_series_column: '2007'
+    ashe_series_column: cy2007
   shared_constraints:
   - variable: working_pattern
     operator: ==
@@ -9556,7 +9551,7 @@ record_sets:
     label: Statistic
   - variable: ashe_series_column
     operator: ==
-    value: '2007'
+    value: cy2007
     label: ASHE series column
   rows:
   - value_id: all
@@ -9688,17 +9683,17 @@ record_sets:
     concept_evidence_url: https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/adhocs/004960annualsurveyofhoursandearningsashe2003to2015estimatesofweeklygrossearningsbyemployersizebanduk
     concept_evidence_notes: ASHE ad hoc 004960, sheet 'Table B - All', block 'Mean gross weekly earnings
       (£)', column '2007'. All employees on adult rates whose pay was unaffected by absence; size is the
-      number of employees in the enterprise on the IDBR, and employers with an unknown number of employees
-      are excluded; rounded to one decimal place. ASHE covers employee jobs, not the self-employed.
+      number of employees in the enterprise on the IDBR; rounded to one decimal place. ASHE covers employee
+      jobs, not the self-employed.
     unit: gbp
     aggregation: mean
     expected_cell_type: number
-- record_set_id: ons.ashe_adhoc_004960.all.mean.2008
+- record_set_id: ons.ashe_adhoc_004960.all.mean.cy2008
   provenance_class: survey_aggregate
   survey_instrument: Annual Survey of Hours and Earnings
   assertion: observation
-  record_set_spec_id: ons.ashe_adhoc_004960.all.mean.2008.v1
-  source_record_id_prefix: ons.ashe_adhoc_004960.all.mean.2008
+  record_set_spec_id: ons.ashe_adhoc_004960.all.mean.cy2008.v1
+  source_record_id_prefix: ons.ashe_adhoc_004960.all.mean.cy2008
   sheet_name: Table B - All
   period_type: calendar_year
   period: 2008
@@ -9717,7 +9712,7 @@ record_sets:
   shared_filters:
     working_pattern: all
     statistic: mean
-    ashe_series_column: '2008'
+    ashe_series_column: cy2008
   shared_constraints:
   - variable: working_pattern
     operator: ==
@@ -9729,7 +9724,7 @@ record_sets:
     label: Statistic
   - variable: ashe_series_column
     operator: ==
-    value: '2008'
+    value: cy2008
     label: ASHE series column
   rows:
   - value_id: all
@@ -9861,17 +9856,17 @@ record_sets:
     concept_evidence_url: https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/adhocs/004960annualsurveyofhoursandearningsashe2003to2015estimatesofweeklygrossearningsbyemployersizebanduk
     concept_evidence_notes: ASHE ad hoc 004960, sheet 'Table B - All', block 'Mean gross weekly earnings
       (£)', column '2008'. All employees on adult rates whose pay was unaffected by absence; size is the
-      number of employees in the enterprise on the IDBR, and employers with an unknown number of employees
-      are excluded; rounded to one decimal place. ASHE covers employee jobs, not the self-employed.
+      number of employees in the enterprise on the IDBR; rounded to one decimal place. ASHE covers employee
+      jobs, not the self-employed.
     unit: gbp
     aggregation: mean
     expected_cell_type: number
-- record_set_id: ons.ashe_adhoc_004960.all.mean.2009
+- record_set_id: ons.ashe_adhoc_004960.all.mean.cy2009
   provenance_class: survey_aggregate
   survey_instrument: Annual Survey of Hours and Earnings
   assertion: observation
-  record_set_spec_id: ons.ashe_adhoc_004960.all.mean.2009.v1
-  source_record_id_prefix: ons.ashe_adhoc_004960.all.mean.2009
+  record_set_spec_id: ons.ashe_adhoc_004960.all.mean.cy2009.v1
+  source_record_id_prefix: ons.ashe_adhoc_004960.all.mean.cy2009
   sheet_name: Table B - All
   period_type: calendar_year
   period: 2009
@@ -9890,7 +9885,7 @@ record_sets:
   shared_filters:
     working_pattern: all
     statistic: mean
-    ashe_series_column: '2009'
+    ashe_series_column: cy2009
   shared_constraints:
   - variable: working_pattern
     operator: ==
@@ -9902,7 +9897,7 @@ record_sets:
     label: Statistic
   - variable: ashe_series_column
     operator: ==
-    value: '2009'
+    value: cy2009
     label: ASHE series column
   rows:
   - value_id: all
@@ -10034,17 +10029,17 @@ record_sets:
     concept_evidence_url: https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/adhocs/004960annualsurveyofhoursandearningsashe2003to2015estimatesofweeklygrossearningsbyemployersizebanduk
     concept_evidence_notes: ASHE ad hoc 004960, sheet 'Table B - All', block 'Mean gross weekly earnings
       (£)', column '2009'. All employees on adult rates whose pay was unaffected by absence; size is the
-      number of employees in the enterprise on the IDBR, and employers with an unknown number of employees
-      are excluded; rounded to one decimal place. ASHE covers employee jobs, not the self-employed.
+      number of employees in the enterprise on the IDBR; rounded to one decimal place. ASHE covers employee
+      jobs, not the self-employed.
     unit: gbp
     aggregation: mean
     expected_cell_type: number
-- record_set_id: ons.ashe_adhoc_004960.all.mean.2010
+- record_set_id: ons.ashe_adhoc_004960.all.mean.cy2010
   provenance_class: survey_aggregate
   survey_instrument: Annual Survey of Hours and Earnings
   assertion: observation
-  record_set_spec_id: ons.ashe_adhoc_004960.all.mean.2010.v1
-  source_record_id_prefix: ons.ashe_adhoc_004960.all.mean.2010
+  record_set_spec_id: ons.ashe_adhoc_004960.all.mean.cy2010.v1
+  source_record_id_prefix: ons.ashe_adhoc_004960.all.mean.cy2010
   sheet_name: Table B - All
   period_type: calendar_year
   period: 2010
@@ -10063,7 +10058,7 @@ record_sets:
   shared_filters:
     working_pattern: all
     statistic: mean
-    ashe_series_column: '2010'
+    ashe_series_column: cy2010
   shared_constraints:
   - variable: working_pattern
     operator: ==
@@ -10075,7 +10070,7 @@ record_sets:
     label: Statistic
   - variable: ashe_series_column
     operator: ==
-    value: '2010'
+    value: cy2010
     label: ASHE series column
   rows:
   - value_id: all
@@ -10207,17 +10202,17 @@ record_sets:
     concept_evidence_url: https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/adhocs/004960annualsurveyofhoursandearningsashe2003to2015estimatesofweeklygrossearningsbyemployersizebanduk
     concept_evidence_notes: ASHE ad hoc 004960, sheet 'Table B - All', block 'Mean gross weekly earnings
       (£)', column '2010'. All employees on adult rates whose pay was unaffected by absence; size is the
-      number of employees in the enterprise on the IDBR, and employers with an unknown number of employees
-      are excluded; rounded to one decimal place. ASHE covers employee jobs, not the self-employed.
+      number of employees in the enterprise on the IDBR; rounded to one decimal place. ASHE covers employee
+      jobs, not the self-employed.
     unit: gbp
     aggregation: mean
     expected_cell_type: number
-- record_set_id: ons.ashe_adhoc_004960.all.mean.2011_soc00
+- record_set_id: ons.ashe_adhoc_004960.all.mean.cy2011_soc00
   provenance_class: survey_aggregate
   survey_instrument: Annual Survey of Hours and Earnings
   assertion: observation
-  record_set_spec_id: ons.ashe_adhoc_004960.all.mean.2011_soc00.v1
-  source_record_id_prefix: ons.ashe_adhoc_004960.all.mean.2011_soc00
+  record_set_spec_id: ons.ashe_adhoc_004960.all.mean.cy2011_soc00.v1
+  source_record_id_prefix: ons.ashe_adhoc_004960.all.mean.cy2011_soc00
   sheet_name: Table B - All
   period_type: calendar_year
   period: 2011
@@ -10237,7 +10232,7 @@ record_sets:
   shared_filters:
     working_pattern: all
     statistic: mean
-    ashe_series_column: 2011_soc00
+    ashe_series_column: cy2011_soc00
     publication_status: provisional
   shared_constraints:
   - variable: working_pattern
@@ -10250,7 +10245,7 @@ record_sets:
     label: Statistic
   - variable: ashe_series_column
     operator: ==
-    value: 2011_soc00
+    value: cy2011_soc00
     label: ASHE series column
   - variable: publication_status
     operator: ==
@@ -10386,17 +10381,17 @@ record_sets:
     concept_evidence_url: https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/adhocs/004960annualsurveyofhoursandearningsashe2003to2015estimatesofweeklygrossearningsbyemployersizebanduk
     concept_evidence_notes: ASHE ad hoc 004960, sheet 'Table B - All', block 'Mean gross weekly earnings
       (£)', column '2011 soc00'. All employees on adult rates whose pay was unaffected by absence; size
-      is the number of employees in the enterprise on the IDBR, and employers with an unknown number of
-      employees are excluded; rounded to one decimal place. ASHE covers employee jobs, not the self-employed.
+      is the number of employees in the enterprise on the IDBR; rounded to one decimal place. ASHE covers
+      employee jobs, not the self-employed.
     unit: gbp
     aggregation: mean
     expected_cell_type: number
-- record_set_id: ons.ashe_adhoc_004960.all.mean.2011_soc10
+- record_set_id: ons.ashe_adhoc_004960.all.mean.cy2011_soc10
   provenance_class: survey_aggregate
   survey_instrument: Annual Survey of Hours and Earnings
   assertion: observation
-  record_set_spec_id: ons.ashe_adhoc_004960.all.mean.2011_soc10.v1
-  source_record_id_prefix: ons.ashe_adhoc_004960.all.mean.2011_soc10
+  record_set_spec_id: ons.ashe_adhoc_004960.all.mean.cy2011_soc10.v1
+  source_record_id_prefix: ons.ashe_adhoc_004960.all.mean.cy2011_soc10
   sheet_name: Table B - All
   period_type: calendar_year
   period: 2011
@@ -10416,7 +10411,7 @@ record_sets:
   shared_filters:
     working_pattern: all
     statistic: mean
-    ashe_series_column: 2011_soc10
+    ashe_series_column: cy2011_soc10
   shared_constraints:
   - variable: working_pattern
     operator: ==
@@ -10428,7 +10423,7 @@ record_sets:
     label: Statistic
   - variable: ashe_series_column
     operator: ==
-    value: 2011_soc10
+    value: cy2011_soc10
     label: ASHE series column
   rows:
   - value_id: all
@@ -10560,17 +10555,17 @@ record_sets:
     concept_evidence_url: https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/adhocs/004960annualsurveyofhoursandearningsashe2003to2015estimatesofweeklygrossearningsbyemployersizebanduk
     concept_evidence_notes: ASHE ad hoc 004960, sheet 'Table B - All', block 'Mean gross weekly earnings
       (£)', column '2011 soc10'. All employees on adult rates whose pay was unaffected by absence; size
-      is the number of employees in the enterprise on the IDBR, and employers with an unknown number of
-      employees are excluded; rounded to one decimal place. ASHE covers employee jobs, not the self-employed.
+      is the number of employees in the enterprise on the IDBR; rounded to one decimal place. ASHE covers
+      employee jobs, not the self-employed.
     unit: gbp
     aggregation: mean
     expected_cell_type: number
-- record_set_id: ons.ashe_adhoc_004960.all.mean.2012
+- record_set_id: ons.ashe_adhoc_004960.all.mean.cy2012
   provenance_class: survey_aggregate
   survey_instrument: Annual Survey of Hours and Earnings
   assertion: observation
-  record_set_spec_id: ons.ashe_adhoc_004960.all.mean.2012.v1
-  source_record_id_prefix: ons.ashe_adhoc_004960.all.mean.2012
+  record_set_spec_id: ons.ashe_adhoc_004960.all.mean.cy2012.v1
+  source_record_id_prefix: ons.ashe_adhoc_004960.all.mean.cy2012
   sheet_name: Table B - All
   period_type: calendar_year
   period: 2012
@@ -10589,7 +10584,7 @@ record_sets:
   shared_filters:
     working_pattern: all
     statistic: mean
-    ashe_series_column: '2012'
+    ashe_series_column: cy2012
   shared_constraints:
   - variable: working_pattern
     operator: ==
@@ -10601,7 +10596,7 @@ record_sets:
     label: Statistic
   - variable: ashe_series_column
     operator: ==
-    value: '2012'
+    value: cy2012
     label: ASHE series column
   rows:
   - value_id: all
@@ -10733,17 +10728,17 @@ record_sets:
     concept_evidence_url: https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/adhocs/004960annualsurveyofhoursandearningsashe2003to2015estimatesofweeklygrossearningsbyemployersizebanduk
     concept_evidence_notes: ASHE ad hoc 004960, sheet 'Table B - All', block 'Mean gross weekly earnings
       (£)', column '2012'. All employees on adult rates whose pay was unaffected by absence; size is the
-      number of employees in the enterprise on the IDBR, and employers with an unknown number of employees
-      are excluded; rounded to one decimal place. ASHE covers employee jobs, not the self-employed.
+      number of employees in the enterprise on the IDBR; rounded to one decimal place. ASHE covers employee
+      jobs, not the self-employed.
     unit: gbp
     aggregation: mean
     expected_cell_type: number
-- record_set_id: ons.ashe_adhoc_004960.all.mean.2013
+- record_set_id: ons.ashe_adhoc_004960.all.mean.cy2013
   provenance_class: survey_aggregate
   survey_instrument: Annual Survey of Hours and Earnings
   assertion: observation
-  record_set_spec_id: ons.ashe_adhoc_004960.all.mean.2013.v1
-  source_record_id_prefix: ons.ashe_adhoc_004960.all.mean.2013
+  record_set_spec_id: ons.ashe_adhoc_004960.all.mean.cy2013.v1
+  source_record_id_prefix: ons.ashe_adhoc_004960.all.mean.cy2013
   sheet_name: Table B - All
   period_type: calendar_year
   period: 2013
@@ -10762,7 +10757,7 @@ record_sets:
   shared_filters:
     working_pattern: all
     statistic: mean
-    ashe_series_column: '2013'
+    ashe_series_column: cy2013
   shared_constraints:
   - variable: working_pattern
     operator: ==
@@ -10774,7 +10769,7 @@ record_sets:
     label: Statistic
   - variable: ashe_series_column
     operator: ==
-    value: '2013'
+    value: cy2013
     label: ASHE series column
   rows:
   - value_id: all
@@ -10906,17 +10901,17 @@ record_sets:
     concept_evidence_url: https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/adhocs/004960annualsurveyofhoursandearningsashe2003to2015estimatesofweeklygrossearningsbyemployersizebanduk
     concept_evidence_notes: ASHE ad hoc 004960, sheet 'Table B - All', block 'Mean gross weekly earnings
       (£)', column '2013'. All employees on adult rates whose pay was unaffected by absence; size is the
-      number of employees in the enterprise on the IDBR, and employers with an unknown number of employees
-      are excluded; rounded to one decimal place. ASHE covers employee jobs, not the self-employed.
+      number of employees in the enterprise on the IDBR; rounded to one decimal place. ASHE covers employee
+      jobs, not the self-employed.
     unit: gbp
     aggregation: mean
     expected_cell_type: number
-- record_set_id: ons.ashe_adhoc_004960.all.mean.2014
+- record_set_id: ons.ashe_adhoc_004960.all.mean.cy2014
   provenance_class: survey_aggregate
   survey_instrument: Annual Survey of Hours and Earnings
   assertion: observation
-  record_set_spec_id: ons.ashe_adhoc_004960.all.mean.2014.v1
-  source_record_id_prefix: ons.ashe_adhoc_004960.all.mean.2014
+  record_set_spec_id: ons.ashe_adhoc_004960.all.mean.cy2014.v1
+  source_record_id_prefix: ons.ashe_adhoc_004960.all.mean.cy2014
   sheet_name: Table B - All
   period_type: calendar_year
   period: 2014
@@ -10935,7 +10930,7 @@ record_sets:
   shared_filters:
     working_pattern: all
     statistic: mean
-    ashe_series_column: '2014'
+    ashe_series_column: cy2014
   shared_constraints:
   - variable: working_pattern
     operator: ==
@@ -10947,7 +10942,7 @@ record_sets:
     label: Statistic
   - variable: ashe_series_column
     operator: ==
-    value: '2014'
+    value: cy2014
     label: ASHE series column
   rows:
   - value_id: all
@@ -11079,17 +11074,17 @@ record_sets:
     concept_evidence_url: https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/adhocs/004960annualsurveyofhoursandearningsashe2003to2015estimatesofweeklygrossearningsbyemployersizebanduk
     concept_evidence_notes: ASHE ad hoc 004960, sheet 'Table B - All', block 'Mean gross weekly earnings
       (£)', column '2014'. All employees on adult rates whose pay was unaffected by absence; size is the
-      number of employees in the enterprise on the IDBR, and employers with an unknown number of employees
-      are excluded; rounded to one decimal place. ASHE covers employee jobs, not the self-employed.
+      number of employees in the enterprise on the IDBR; rounded to one decimal place. ASHE covers employee
+      jobs, not the self-employed.
     unit: gbp
     aggregation: mean
     expected_cell_type: number
-- record_set_id: ons.ashe_adhoc_004960.all.mean.2015p
+- record_set_id: ons.ashe_adhoc_004960.all.mean.cy2015p
   provenance_class: survey_aggregate
   survey_instrument: Annual Survey of Hours and Earnings
   assertion: observation
-  record_set_spec_id: ons.ashe_adhoc_004960.all.mean.2015p.v1
-  source_record_id_prefix: ons.ashe_adhoc_004960.all.mean.2015p
+  record_set_spec_id: ons.ashe_adhoc_004960.all.mean.cy2015p.v1
+  source_record_id_prefix: ons.ashe_adhoc_004960.all.mean.cy2015p
   sheet_name: Table B - All
   period_type: calendar_year
   period: 2015
@@ -11097,7 +11092,7 @@ record_sets:
     basis: survey_reference
     source_period_label: April 2015p
     notes: 'Pay period that included a specified date in April of the year (Notes sheet); column ''2015p'':
-      2015 provisional results.'
+      provisional: the Notes sheet says the latest year''s data are provisional.'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -11109,7 +11104,7 @@ record_sets:
   shared_filters:
     working_pattern: all
     statistic: mean
-    ashe_series_column: 2015p
+    ashe_series_column: cy2015p
     publication_status: provisional
   shared_constraints:
   - variable: working_pattern
@@ -11122,7 +11117,7 @@ record_sets:
     label: Statistic
   - variable: ashe_series_column
     operator: ==
-    value: 2015p
+    value: cy2015p
     label: ASHE series column
   - variable: publication_status
     operator: ==
@@ -11258,8 +11253,8 @@ record_sets:
     concept_evidence_url: https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/adhocs/004960annualsurveyofhoursandearningsashe2003to2015estimatesofweeklygrossearningsbyemployersizebanduk
     concept_evidence_notes: ASHE ad hoc 004960, sheet 'Table B - All', block 'Mean gross weekly earnings
       (£)', column '2015p'. All employees on adult rates whose pay was unaffected by absence; size is
-      the number of employees in the enterprise on the IDBR, and employers with an unknown number of employees
-      are excluded; rounded to one decimal place. ASHE covers employee jobs, not the self-employed.
+      the number of employees in the enterprise on the IDBR; rounded to one decimal place. ASHE covers
+      employee jobs, not the self-employed.
     unit: gbp
     aggregation: mean
     expected_cell_type: number

@@ -11,20 +11,20 @@
 # Total row; each measure a size band column or the block's Total column. 1152 facts.
 #
 # Tables 12, 13 and 15 overlap. Each block's Total column counts the same enterprises as
-# Table 13's Total column; 24 of its 144 cells differ from Table 13's, by at most 5. Each
-# table is control rounded on its own, so "totals across tables may differ by minor
-# amounts" (note 7). Chronicle keeps every printed cell and does not reconcile them; the
+# Table 13's Total column; 24 of its 144 cells differ from Table 13's, by at most 5. Note
+# 7: "Totals across tables may differ by minor amounts due to the disclosure control
+# methods used." Chronicle keeps every printed cell and does not reconcile them; the
 # semantic keys of the overlapping cells repeat across the three packages, and a consumer
 # chooses one table for each use.
 #
 # VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business
 # Register. Counts are control rounded to base 5 (the table's Units line); values may be
 # rounded down to zero, so zeros are not necessarily true zeros, and totals across tables
-# may differ by minor amounts (note 7). Employment is mainly from the Business Register
-# Employment Survey; for the smallest units it is PAYE jobs or employment imputed from VAT
-# turnover (note 5). The curated packages ons-uk-business-firm-targets-2025 and
-# ons-uk-business-firm-sector-targets-2025 extract other tables of the same edition and
-# are left unchanged.
+# may differ by minor amounts due to the disclosure control methods used (note 7).
+# Employment is mainly from the Business Register Employment Survey; for the smallest
+# units it is PAYE jobs or employment imputed from VAT turnover (note 5). The curated
+# packages ons-uk-business-firm-targets-2025 and ons-uk-business-firm-sector-targets-2025
+# extract other tables of the same edition and are left unchanged.
 schema_version: ledger.source_package.v1
 package_id: ons-uk-business-legal-status-industry-employment-2025
 label: 'ONS UK business: activity, size and location 2025, Table 12: enterprises by legal status, broad
@@ -125,6 +125,10 @@ record_sets:
       expected_value: 'Table 12 - Number of VAT and/or PAYE based enterprises by legal status, broad industry
         group and employment sizebands [note 1] [note 2] [note 3] [note 5] [note 6] [note 7]  '
       label: table title
+    - column: A
+      row: 3
+      expected_value: 'Units: Counts (control rounded to base 5)'
+      label: units
     - column: B
       row: 4
       expected_value: 1 - Company (incl. Building Society)
@@ -380,8 +384,9 @@ record_sets:
       band ''0-4''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business
       Register. Counts are control rounded to base 5 (the table''s Units line); values may be rounded
       down to zero, so zeros are not necessarily true zeros, and totals across tables may differ by minor
-      amounts (note 7). Employment is mainly from the Business Register Employment Survey; for the smallest
-      units it is PAYE jobs or employment imputed from VAT turnover (note 5).'
+      amounts due to the disclosure control methods used (note 7). Employment is mainly from the Business
+      Register Employment Survey; for the smallest units it is PAYE jobs or employment imputed from VAT
+      turnover (note 5).'
     unit: count
     aggregation: sum
     filters:
@@ -411,8 +416,9 @@ record_sets:
       band ''5-9''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business
       Register. Counts are control rounded to base 5 (the table''s Units line); values may be rounded
       down to zero, so zeros are not necessarily true zeros, and totals across tables may differ by minor
-      amounts (note 7). Employment is mainly from the Business Register Employment Survey; for the smallest
-      units it is PAYE jobs or employment imputed from VAT turnover (note 5).'
+      amounts due to the disclosure control methods used (note 7). Employment is mainly from the Business
+      Register Employment Survey; for the smallest units it is PAYE jobs or employment imputed from VAT
+      turnover (note 5).'
     unit: count
     aggregation: sum
     filters:
@@ -442,8 +448,9 @@ record_sets:
       band ''10-19''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business
       Register. Counts are control rounded to base 5 (the table''s Units line); values may be rounded
       down to zero, so zeros are not necessarily true zeros, and totals across tables may differ by minor
-      amounts (note 7). Employment is mainly from the Business Register Employment Survey; for the smallest
-      units it is PAYE jobs or employment imputed from VAT turnover (note 5).'
+      amounts due to the disclosure control methods used (note 7). Employment is mainly from the Business
+      Register Employment Survey; for the smallest units it is PAYE jobs or employment imputed from VAT
+      turnover (note 5).'
     unit: count
     aggregation: sum
     filters:
@@ -473,8 +480,9 @@ record_sets:
       band ''20-49''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business
       Register. Counts are control rounded to base 5 (the table''s Units line); values may be rounded
       down to zero, so zeros are not necessarily true zeros, and totals across tables may differ by minor
-      amounts (note 7). Employment is mainly from the Business Register Employment Survey; for the smallest
-      units it is PAYE jobs or employment imputed from VAT turnover (note 5).'
+      amounts due to the disclosure control methods used (note 7). Employment is mainly from the Business
+      Register Employment Survey; for the smallest units it is PAYE jobs or employment imputed from VAT
+      turnover (note 5).'
     unit: count
     aggregation: sum
     filters:
@@ -504,8 +512,9 @@ record_sets:
       band ''50-99''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business
       Register. Counts are control rounded to base 5 (the table''s Units line); values may be rounded
       down to zero, so zeros are not necessarily true zeros, and totals across tables may differ by minor
-      amounts (note 7). Employment is mainly from the Business Register Employment Survey; for the smallest
-      units it is PAYE jobs or employment imputed from VAT turnover (note 5).'
+      amounts due to the disclosure control methods used (note 7). Employment is mainly from the Business
+      Register Employment Survey; for the smallest units it is PAYE jobs or employment imputed from VAT
+      turnover (note 5).'
     unit: count
     aggregation: sum
     filters:
@@ -535,8 +544,9 @@ record_sets:
       band ''100-249''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business
       Register. Counts are control rounded to base 5 (the table''s Units line); values may be rounded
       down to zero, so zeros are not necessarily true zeros, and totals across tables may differ by minor
-      amounts (note 7). Employment is mainly from the Business Register Employment Survey; for the smallest
-      units it is PAYE jobs or employment imputed from VAT turnover (note 5).'
+      amounts due to the disclosure control methods used (note 7). Employment is mainly from the Business
+      Register Employment Survey; for the smallest units it is PAYE jobs or employment imputed from VAT
+      turnover (note 5).'
     unit: count
     aggregation: sum
     filters:
@@ -566,8 +576,9 @@ record_sets:
       band ''250+''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business
       Register. Counts are control rounded to base 5 (the table''s Units line); values may be rounded
       down to zero, so zeros are not necessarily true zeros, and totals across tables may differ by minor
-      amounts (note 7). Employment is mainly from the Business Register Employment Survey; for the smallest
-      units it is PAYE jobs or employment imputed from VAT turnover (note 5).'
+      amounts due to the disclosure control methods used (note 7). Employment is mainly from the Business
+      Register Employment Survey; for the smallest units it is PAYE jobs or employment imputed from VAT
+      turnover (note 5).'
     unit: count
     aggregation: sum
     filters:
@@ -595,8 +606,9 @@ record_sets:
       band ''Total''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business
       Register. Counts are control rounded to base 5 (the table''s Units line); values may be rounded
       down to zero, so zeros are not necessarily true zeros, and totals across tables may differ by minor
-      amounts (note 7). Employment is mainly from the Business Register Employment Survey; for the smallest
-      units it is PAYE jobs or employment imputed from VAT turnover (note 5).'
+      amounts due to the disclosure control methods used (note 7). Employment is mainly from the Business
+      Register Employment Survey; for the smallest units it is PAYE jobs or employment imputed from VAT
+      turnover (note 5).'
     unit: count
     aggregation: sum
     expected_cell_type: number
@@ -650,6 +662,10 @@ record_sets:
       expected_value: 'Table 12 - Number of VAT and/or PAYE based enterprises by legal status, broad industry
         group and employment sizebands [note 1] [note 2] [note 3] [note 5] [note 6] [note 7]  '
       label: table title
+    - column: A
+      row: 3
+      expected_value: 'Units: Counts (control rounded to base 5)'
+      label: units
     - column: J
       row: 4
       expected_value: 2 - Sole Proprietor
@@ -904,9 +920,9 @@ record_sets:
       industry group and employment size band), column J: block ''2 - Sole Proprietor'', band ''0-4''.
       VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
       are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
-      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts (note
-      7). Employment is mainly from the Business Register Employment Survey; for the smallest units it
-      is PAYE jobs or employment imputed from VAT turnover (note 5).'
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Employment is mainly from the Business Register Employment
+      Survey; for the smallest units it is PAYE jobs or employment imputed from VAT turnover (note 5).'
     unit: count
     aggregation: sum
     filters:
@@ -935,9 +951,9 @@ record_sets:
       industry group and employment size band), column K: block ''2 - Sole Proprietor'', band ''5-9''.
       VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
       are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
-      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts (note
-      7). Employment is mainly from the Business Register Employment Survey; for the smallest units it
-      is PAYE jobs or employment imputed from VAT turnover (note 5).'
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Employment is mainly from the Business Register Employment
+      Survey; for the smallest units it is PAYE jobs or employment imputed from VAT turnover (note 5).'
     unit: count
     aggregation: sum
     filters:
@@ -966,9 +982,9 @@ record_sets:
       industry group and employment size band), column L: block ''2 - Sole Proprietor'', band ''10-19''.
       VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
       are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
-      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts (note
-      7). Employment is mainly from the Business Register Employment Survey; for the smallest units it
-      is PAYE jobs or employment imputed from VAT turnover (note 5).'
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Employment is mainly from the Business Register Employment
+      Survey; for the smallest units it is PAYE jobs or employment imputed from VAT turnover (note 5).'
     unit: count
     aggregation: sum
     filters:
@@ -997,9 +1013,9 @@ record_sets:
       industry group and employment size band), column M: block ''2 - Sole Proprietor'', band ''20-49''.
       VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
       are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
-      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts (note
-      7). Employment is mainly from the Business Register Employment Survey; for the smallest units it
-      is PAYE jobs or employment imputed from VAT turnover (note 5).'
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Employment is mainly from the Business Register Employment
+      Survey; for the smallest units it is PAYE jobs or employment imputed from VAT turnover (note 5).'
     unit: count
     aggregation: sum
     filters:
@@ -1028,9 +1044,9 @@ record_sets:
       industry group and employment size band), column N: block ''2 - Sole Proprietor'', band ''50-99''.
       VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
       are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
-      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts (note
-      7). Employment is mainly from the Business Register Employment Survey; for the smallest units it
-      is PAYE jobs or employment imputed from VAT turnover (note 5).'
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Employment is mainly from the Business Register Employment
+      Survey; for the smallest units it is PAYE jobs or employment imputed from VAT turnover (note 5).'
     unit: count
     aggregation: sum
     filters:
@@ -1059,9 +1075,9 @@ record_sets:
       industry group and employment size band), column O: block ''2 - Sole Proprietor'', band ''100-249''.
       VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
       are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
-      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts (note
-      7). Employment is mainly from the Business Register Employment Survey; for the smallest units it
-      is PAYE jobs or employment imputed from VAT turnover (note 5).'
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Employment is mainly from the Business Register Employment
+      Survey; for the smallest units it is PAYE jobs or employment imputed from VAT turnover (note 5).'
     unit: count
     aggregation: sum
     filters:
@@ -1090,9 +1106,9 @@ record_sets:
       industry group and employment size band), column P: block ''2 - Sole Proprietor'', band ''250+''.
       VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
       are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
-      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts (note
-      7). Employment is mainly from the Business Register Employment Survey; for the smallest units it
-      is PAYE jobs or employment imputed from VAT turnover (note 5).'
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Employment is mainly from the Business Register Employment
+      Survey; for the smallest units it is PAYE jobs or employment imputed from VAT turnover (note 5).'
     unit: count
     aggregation: sum
     filters:
@@ -1119,9 +1135,9 @@ record_sets:
       industry group and employment size band), column Q: block ''2 - Sole Proprietor'', band ''Total''.
       VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
       are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
-      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts (note
-      7). Employment is mainly from the Business Register Employment Survey; for the smallest units it
-      is PAYE jobs or employment imputed from VAT turnover (note 5).'
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Employment is mainly from the Business Register Employment
+      Survey; for the smallest units it is PAYE jobs or employment imputed from VAT turnover (note 5).'
     unit: count
     aggregation: sum
     expected_cell_type: number
@@ -1175,6 +1191,10 @@ record_sets:
       expected_value: 'Table 12 - Number of VAT and/or PAYE based enterprises by legal status, broad industry
         group and employment sizebands [note 1] [note 2] [note 3] [note 5] [note 6] [note 7]  '
       label: table title
+    - column: A
+      row: 3
+      expected_value: 'Units: Counts (control rounded to base 5)'
+      label: units
     - column: R
       row: 4
       expected_value: 3 - Partnership
@@ -1429,9 +1449,9 @@ record_sets:
       industry group and employment size band), column R: block ''3 - Partnership'', band ''0-4''. VAT
       and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
       are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
-      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts (note
-      7). Employment is mainly from the Business Register Employment Survey; for the smallest units it
-      is PAYE jobs or employment imputed from VAT turnover (note 5).'
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Employment is mainly from the Business Register Employment
+      Survey; for the smallest units it is PAYE jobs or employment imputed from VAT turnover (note 5).'
     unit: count
     aggregation: sum
     filters:
@@ -1460,9 +1480,9 @@ record_sets:
       industry group and employment size band), column S: block ''3 - Partnership'', band ''5-9''. VAT
       and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
       are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
-      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts (note
-      7). Employment is mainly from the Business Register Employment Survey; for the smallest units it
-      is PAYE jobs or employment imputed from VAT turnover (note 5).'
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Employment is mainly from the Business Register Employment
+      Survey; for the smallest units it is PAYE jobs or employment imputed from VAT turnover (note 5).'
     unit: count
     aggregation: sum
     filters:
@@ -1491,9 +1511,9 @@ record_sets:
       industry group and employment size band), column T: block ''3 - Partnership'', band ''10-19''. VAT
       and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
       are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
-      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts (note
-      7). Employment is mainly from the Business Register Employment Survey; for the smallest units it
-      is PAYE jobs or employment imputed from VAT turnover (note 5).'
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Employment is mainly from the Business Register Employment
+      Survey; for the smallest units it is PAYE jobs or employment imputed from VAT turnover (note 5).'
     unit: count
     aggregation: sum
     filters:
@@ -1522,9 +1542,9 @@ record_sets:
       industry group and employment size band), column U: block ''3 - Partnership'', band ''20-49''. VAT
       and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
       are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
-      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts (note
-      7). Employment is mainly from the Business Register Employment Survey; for the smallest units it
-      is PAYE jobs or employment imputed from VAT turnover (note 5).'
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Employment is mainly from the Business Register Employment
+      Survey; for the smallest units it is PAYE jobs or employment imputed from VAT turnover (note 5).'
     unit: count
     aggregation: sum
     filters:
@@ -1553,9 +1573,9 @@ record_sets:
       industry group and employment size band), column V: block ''3 - Partnership'', band ''50-99''. VAT
       and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
       are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
-      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts (note
-      7). Employment is mainly from the Business Register Employment Survey; for the smallest units it
-      is PAYE jobs or employment imputed from VAT turnover (note 5).'
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Employment is mainly from the Business Register Employment
+      Survey; for the smallest units it is PAYE jobs or employment imputed from VAT turnover (note 5).'
     unit: count
     aggregation: sum
     filters:
@@ -1584,9 +1604,9 @@ record_sets:
       industry group and employment size band), column W: block ''3 - Partnership'', band ''100-249''.
       VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
       are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
-      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts (note
-      7). Employment is mainly from the Business Register Employment Survey; for the smallest units it
-      is PAYE jobs or employment imputed from VAT turnover (note 5).'
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Employment is mainly from the Business Register Employment
+      Survey; for the smallest units it is PAYE jobs or employment imputed from VAT turnover (note 5).'
     unit: count
     aggregation: sum
     filters:
@@ -1615,9 +1635,9 @@ record_sets:
       industry group and employment size band), column X: block ''3 - Partnership'', band ''250+''. VAT
       and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
       are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
-      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts (note
-      7). Employment is mainly from the Business Register Employment Survey; for the smallest units it
-      is PAYE jobs or employment imputed from VAT turnover (note 5).'
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Employment is mainly from the Business Register Employment
+      Survey; for the smallest units it is PAYE jobs or employment imputed from VAT turnover (note 5).'
     unit: count
     aggregation: sum
     filters:
@@ -1644,9 +1664,9 @@ record_sets:
       industry group and employment size band), column Y: block ''3 - Partnership'', band ''Total''. VAT
       and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
       are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
-      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts (note
-      7). Employment is mainly from the Business Register Employment Survey; for the smallest units it
-      is PAYE jobs or employment imputed from VAT turnover (note 5).'
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Employment is mainly from the Business Register Employment
+      Survey; for the smallest units it is PAYE jobs or employment imputed from VAT turnover (note 5).'
     unit: count
     aggregation: sum
     expected_cell_type: number
@@ -1700,6 +1720,10 @@ record_sets:
       expected_value: 'Table 12 - Number of VAT and/or PAYE based enterprises by legal status, broad industry
         group and employment sizebands [note 1] [note 2] [note 3] [note 5] [note 6] [note 7]  '
       label: table title
+    - column: A
+      row: 3
+      expected_value: 'Units: Counts (control rounded to base 5)'
+      label: units
     - column: Z
       row: 4
       expected_value: 4 - Public Corporation/Nationalised Body
@@ -1955,8 +1979,9 @@ record_sets:
       Body'', band ''0-4''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental
       Business Register. Counts are control rounded to base 5 (the table''s Units line); values may be
       rounded down to zero, so zeros are not necessarily true zeros, and totals across tables may differ
-      by minor amounts (note 7). Employment is mainly from the Business Register Employment Survey; for
-      the smallest units it is PAYE jobs or employment imputed from VAT turnover (note 5).'
+      by minor amounts due to the disclosure control methods used (note 7). Employment is mainly from
+      the Business Register Employment Survey; for the smallest units it is PAYE jobs or employment imputed
+      from VAT turnover (note 5).'
     unit: count
     aggregation: sum
     filters:
@@ -1986,8 +2011,9 @@ record_sets:
       Body'', band ''5-9''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental
       Business Register. Counts are control rounded to base 5 (the table''s Units line); values may be
       rounded down to zero, so zeros are not necessarily true zeros, and totals across tables may differ
-      by minor amounts (note 7). Employment is mainly from the Business Register Employment Survey; for
-      the smallest units it is PAYE jobs or employment imputed from VAT turnover (note 5).'
+      by minor amounts due to the disclosure control methods used (note 7). Employment is mainly from
+      the Business Register Employment Survey; for the smallest units it is PAYE jobs or employment imputed
+      from VAT turnover (note 5).'
     unit: count
     aggregation: sum
     filters:
@@ -2017,8 +2043,9 @@ record_sets:
       Body'', band ''10-19''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental
       Business Register. Counts are control rounded to base 5 (the table''s Units line); values may be
       rounded down to zero, so zeros are not necessarily true zeros, and totals across tables may differ
-      by minor amounts (note 7). Employment is mainly from the Business Register Employment Survey; for
-      the smallest units it is PAYE jobs or employment imputed from VAT turnover (note 5).'
+      by minor amounts due to the disclosure control methods used (note 7). Employment is mainly from
+      the Business Register Employment Survey; for the smallest units it is PAYE jobs or employment imputed
+      from VAT turnover (note 5).'
     unit: count
     aggregation: sum
     filters:
@@ -2048,8 +2075,9 @@ record_sets:
       Body'', band ''20-49''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental
       Business Register. Counts are control rounded to base 5 (the table''s Units line); values may be
       rounded down to zero, so zeros are not necessarily true zeros, and totals across tables may differ
-      by minor amounts (note 7). Employment is mainly from the Business Register Employment Survey; for
-      the smallest units it is PAYE jobs or employment imputed from VAT turnover (note 5).'
+      by minor amounts due to the disclosure control methods used (note 7). Employment is mainly from
+      the Business Register Employment Survey; for the smallest units it is PAYE jobs or employment imputed
+      from VAT turnover (note 5).'
     unit: count
     aggregation: sum
     filters:
@@ -2079,8 +2107,9 @@ record_sets:
       Body'', band ''50-99''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental
       Business Register. Counts are control rounded to base 5 (the table''s Units line); values may be
       rounded down to zero, so zeros are not necessarily true zeros, and totals across tables may differ
-      by minor amounts (note 7). Employment is mainly from the Business Register Employment Survey; for
-      the smallest units it is PAYE jobs or employment imputed from VAT turnover (note 5).'
+      by minor amounts due to the disclosure control methods used (note 7). Employment is mainly from
+      the Business Register Employment Survey; for the smallest units it is PAYE jobs or employment imputed
+      from VAT turnover (note 5).'
     unit: count
     aggregation: sum
     filters:
@@ -2110,8 +2139,9 @@ record_sets:
       Body'', band ''100-249''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental
       Business Register. Counts are control rounded to base 5 (the table''s Units line); values may be
       rounded down to zero, so zeros are not necessarily true zeros, and totals across tables may differ
-      by minor amounts (note 7). Employment is mainly from the Business Register Employment Survey; for
-      the smallest units it is PAYE jobs or employment imputed from VAT turnover (note 5).'
+      by minor amounts due to the disclosure control methods used (note 7). Employment is mainly from
+      the Business Register Employment Survey; for the smallest units it is PAYE jobs or employment imputed
+      from VAT turnover (note 5).'
     unit: count
     aggregation: sum
     filters:
@@ -2141,8 +2171,9 @@ record_sets:
       Body'', band ''250+''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental
       Business Register. Counts are control rounded to base 5 (the table''s Units line); values may be
       rounded down to zero, so zeros are not necessarily true zeros, and totals across tables may differ
-      by minor amounts (note 7). Employment is mainly from the Business Register Employment Survey; for
-      the smallest units it is PAYE jobs or employment imputed from VAT turnover (note 5).'
+      by minor amounts due to the disclosure control methods used (note 7). Employment is mainly from
+      the Business Register Employment Survey; for the smallest units it is PAYE jobs or employment imputed
+      from VAT turnover (note 5).'
     unit: count
     aggregation: sum
     filters:
@@ -2170,8 +2201,9 @@ record_sets:
       Body'', band ''Total''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental
       Business Register. Counts are control rounded to base 5 (the table''s Units line); values may be
       rounded down to zero, so zeros are not necessarily true zeros, and totals across tables may differ
-      by minor amounts (note 7). Employment is mainly from the Business Register Employment Survey; for
-      the smallest units it is PAYE jobs or employment imputed from VAT turnover (note 5).'
+      by minor amounts due to the disclosure control methods used (note 7). Employment is mainly from
+      the Business Register Employment Survey; for the smallest units it is PAYE jobs or employment imputed
+      from VAT turnover (note 5).'
     unit: count
     aggregation: sum
     expected_cell_type: number
@@ -2225,6 +2257,10 @@ record_sets:
       expected_value: 'Table 12 - Number of VAT and/or PAYE based enterprises by legal status, broad industry
         group and employment sizebands [note 1] [note 2] [note 3] [note 5] [note 6] [note 7]  '
       label: table title
+    - column: A
+      row: 3
+      expected_value: 'Units: Counts (control rounded to base 5)'
+      label: units
     - column: AH
       row: 4
       expected_value: 5 - Central Government
@@ -2479,9 +2515,9 @@ record_sets:
       industry group and employment size band), column AH: block ''5 - Central Government'', band ''0-4''.
       VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
       are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
-      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts (note
-      7). Employment is mainly from the Business Register Employment Survey; for the smallest units it
-      is PAYE jobs or employment imputed from VAT turnover (note 5).'
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Employment is mainly from the Business Register Employment
+      Survey; for the smallest units it is PAYE jobs or employment imputed from VAT turnover (note 5).'
     unit: count
     aggregation: sum
     filters:
@@ -2510,9 +2546,9 @@ record_sets:
       industry group and employment size band), column AI: block ''5 - Central Government'', band ''5-9''.
       VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
       are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
-      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts (note
-      7). Employment is mainly from the Business Register Employment Survey; for the smallest units it
-      is PAYE jobs or employment imputed from VAT turnover (note 5).'
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Employment is mainly from the Business Register Employment
+      Survey; for the smallest units it is PAYE jobs or employment imputed from VAT turnover (note 5).'
     unit: count
     aggregation: sum
     filters:
@@ -2541,9 +2577,9 @@ record_sets:
       industry group and employment size band), column AJ: block ''5 - Central Government'', band ''10-19''.
       VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
       are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
-      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts (note
-      7). Employment is mainly from the Business Register Employment Survey; for the smallest units it
-      is PAYE jobs or employment imputed from VAT turnover (note 5).'
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Employment is mainly from the Business Register Employment
+      Survey; for the smallest units it is PAYE jobs or employment imputed from VAT turnover (note 5).'
     unit: count
     aggregation: sum
     filters:
@@ -2572,9 +2608,9 @@ record_sets:
       industry group and employment size band), column AK: block ''5 - Central Government'', band ''20-49''.
       VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
       are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
-      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts (note
-      7). Employment is mainly from the Business Register Employment Survey; for the smallest units it
-      is PAYE jobs or employment imputed from VAT turnover (note 5).'
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Employment is mainly from the Business Register Employment
+      Survey; for the smallest units it is PAYE jobs or employment imputed from VAT turnover (note 5).'
     unit: count
     aggregation: sum
     filters:
@@ -2603,9 +2639,9 @@ record_sets:
       industry group and employment size band), column AL: block ''5 - Central Government'', band ''50-99''.
       VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
       are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
-      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts (note
-      7). Employment is mainly from the Business Register Employment Survey; for the smallest units it
-      is PAYE jobs or employment imputed from VAT turnover (note 5).'
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Employment is mainly from the Business Register Employment
+      Survey; for the smallest units it is PAYE jobs or employment imputed from VAT turnover (note 5).'
     unit: count
     aggregation: sum
     filters:
@@ -2634,9 +2670,9 @@ record_sets:
       industry group and employment size band), column AM: block ''5 - Central Government'', band ''100-249''.
       VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
       are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
-      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts (note
-      7). Employment is mainly from the Business Register Employment Survey; for the smallest units it
-      is PAYE jobs or employment imputed from VAT turnover (note 5).'
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Employment is mainly from the Business Register Employment
+      Survey; for the smallest units it is PAYE jobs or employment imputed from VAT turnover (note 5).'
     unit: count
     aggregation: sum
     filters:
@@ -2665,9 +2701,9 @@ record_sets:
       industry group and employment size band), column AN: block ''5 - Central Government'', band ''250+''.
       VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
       are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
-      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts (note
-      7). Employment is mainly from the Business Register Employment Survey; for the smallest units it
-      is PAYE jobs or employment imputed from VAT turnover (note 5).'
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Employment is mainly from the Business Register Employment
+      Survey; for the smallest units it is PAYE jobs or employment imputed from VAT turnover (note 5).'
     unit: count
     aggregation: sum
     filters:
@@ -2694,9 +2730,9 @@ record_sets:
       industry group and employment size band), column AO: block ''5 - Central Government'', band ''Total''.
       VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
       are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
-      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts (note
-      7). Employment is mainly from the Business Register Employment Survey; for the smallest units it
-      is PAYE jobs or employment imputed from VAT turnover (note 5).'
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Employment is mainly from the Business Register Employment
+      Survey; for the smallest units it is PAYE jobs or employment imputed from VAT turnover (note 5).'
     unit: count
     aggregation: sum
     expected_cell_type: number
@@ -2750,6 +2786,10 @@ record_sets:
       expected_value: 'Table 12 - Number of VAT and/or PAYE based enterprises by legal status, broad industry
         group and employment sizebands [note 1] [note 2] [note 3] [note 5] [note 6] [note 7]  '
       label: table title
+    - column: A
+      row: 3
+      expected_value: 'Units: Counts (control rounded to base 5)'
+      label: units
     - column: AP
       row: 4
       expected_value: 6 - Local Authority
@@ -3004,9 +3044,9 @@ record_sets:
       industry group and employment size band), column AP: block ''6 - Local Authority'', band ''0-4''.
       VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
       are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
-      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts (note
-      7). Employment is mainly from the Business Register Employment Survey; for the smallest units it
-      is PAYE jobs or employment imputed from VAT turnover (note 5).'
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Employment is mainly from the Business Register Employment
+      Survey; for the smallest units it is PAYE jobs or employment imputed from VAT turnover (note 5).'
     unit: count
     aggregation: sum
     filters:
@@ -3035,9 +3075,9 @@ record_sets:
       industry group and employment size band), column AQ: block ''6 - Local Authority'', band ''5-9''.
       VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
       are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
-      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts (note
-      7). Employment is mainly from the Business Register Employment Survey; for the smallest units it
-      is PAYE jobs or employment imputed from VAT turnover (note 5).'
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Employment is mainly from the Business Register Employment
+      Survey; for the smallest units it is PAYE jobs or employment imputed from VAT turnover (note 5).'
     unit: count
     aggregation: sum
     filters:
@@ -3066,9 +3106,9 @@ record_sets:
       industry group and employment size band), column AR: block ''6 - Local Authority'', band ''10-19''.
       VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
       are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
-      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts (note
-      7). Employment is mainly from the Business Register Employment Survey; for the smallest units it
-      is PAYE jobs or employment imputed from VAT turnover (note 5).'
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Employment is mainly from the Business Register Employment
+      Survey; for the smallest units it is PAYE jobs or employment imputed from VAT turnover (note 5).'
     unit: count
     aggregation: sum
     filters:
@@ -3097,9 +3137,9 @@ record_sets:
       industry group and employment size band), column AS: block ''6 - Local Authority'', band ''20-49''.
       VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
       are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
-      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts (note
-      7). Employment is mainly from the Business Register Employment Survey; for the smallest units it
-      is PAYE jobs or employment imputed from VAT turnover (note 5).'
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Employment is mainly from the Business Register Employment
+      Survey; for the smallest units it is PAYE jobs or employment imputed from VAT turnover (note 5).'
     unit: count
     aggregation: sum
     filters:
@@ -3128,9 +3168,9 @@ record_sets:
       industry group and employment size band), column AT: block ''6 - Local Authority'', band ''50-99''.
       VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
       are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
-      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts (note
-      7). Employment is mainly from the Business Register Employment Survey; for the smallest units it
-      is PAYE jobs or employment imputed from VAT turnover (note 5).'
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Employment is mainly from the Business Register Employment
+      Survey; for the smallest units it is PAYE jobs or employment imputed from VAT turnover (note 5).'
     unit: count
     aggregation: sum
     filters:
@@ -3159,9 +3199,9 @@ record_sets:
       industry group and employment size band), column AU: block ''6 - Local Authority'', band ''100-249''.
       VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
       are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
-      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts (note
-      7). Employment is mainly from the Business Register Employment Survey; for the smallest units it
-      is PAYE jobs or employment imputed from VAT turnover (note 5).'
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Employment is mainly from the Business Register Employment
+      Survey; for the smallest units it is PAYE jobs or employment imputed from VAT turnover (note 5).'
     unit: count
     aggregation: sum
     filters:
@@ -3190,9 +3230,9 @@ record_sets:
       industry group and employment size band), column AV: block ''6 - Local Authority'', band ''250+''.
       VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
       are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
-      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts (note
-      7). Employment is mainly from the Business Register Employment Survey; for the smallest units it
-      is PAYE jobs or employment imputed from VAT turnover (note 5).'
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Employment is mainly from the Business Register Employment
+      Survey; for the smallest units it is PAYE jobs or employment imputed from VAT turnover (note 5).'
     unit: count
     aggregation: sum
     filters:
@@ -3219,9 +3259,9 @@ record_sets:
       industry group and employment size band), column AW: block ''6 - Local Authority'', band ''Total''.
       VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
       are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
-      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts (note
-      7). Employment is mainly from the Business Register Employment Survey; for the smallest units it
-      is PAYE jobs or employment imputed from VAT turnover (note 5).'
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Employment is mainly from the Business Register Employment
+      Survey; for the smallest units it is PAYE jobs or employment imputed from VAT turnover (note 5).'
     unit: count
     aggregation: sum
     expected_cell_type: number
@@ -3275,6 +3315,10 @@ record_sets:
       expected_value: 'Table 12 - Number of VAT and/or PAYE based enterprises by legal status, broad industry
         group and employment sizebands [note 1] [note 2] [note 3] [note 5] [note 6] [note 7]  '
       label: table title
+    - column: A
+      row: 3
+      expected_value: 'Units: Counts (control rounded to base 5)'
+      label: units
     - column: AX
       row: 4
       expected_value: 7 - Non-profit Body or Mutual Association
@@ -3530,8 +3574,9 @@ record_sets:
       band ''0-4''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business
       Register. Counts are control rounded to base 5 (the table''s Units line); values may be rounded
       down to zero, so zeros are not necessarily true zeros, and totals across tables may differ by minor
-      amounts (note 7). Employment is mainly from the Business Register Employment Survey; for the smallest
-      units it is PAYE jobs or employment imputed from VAT turnover (note 5).'
+      amounts due to the disclosure control methods used (note 7). Employment is mainly from the Business
+      Register Employment Survey; for the smallest units it is PAYE jobs or employment imputed from VAT
+      turnover (note 5).'
     unit: count
     aggregation: sum
     filters:
@@ -3561,8 +3606,9 @@ record_sets:
       band ''5-9''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business
       Register. Counts are control rounded to base 5 (the table''s Units line); values may be rounded
       down to zero, so zeros are not necessarily true zeros, and totals across tables may differ by minor
-      amounts (note 7). Employment is mainly from the Business Register Employment Survey; for the smallest
-      units it is PAYE jobs or employment imputed from VAT turnover (note 5).'
+      amounts due to the disclosure control methods used (note 7). Employment is mainly from the Business
+      Register Employment Survey; for the smallest units it is PAYE jobs or employment imputed from VAT
+      turnover (note 5).'
     unit: count
     aggregation: sum
     filters:
@@ -3592,8 +3638,9 @@ record_sets:
       band ''10-19''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business
       Register. Counts are control rounded to base 5 (the table''s Units line); values may be rounded
       down to zero, so zeros are not necessarily true zeros, and totals across tables may differ by minor
-      amounts (note 7). Employment is mainly from the Business Register Employment Survey; for the smallest
-      units it is PAYE jobs or employment imputed from VAT turnover (note 5).'
+      amounts due to the disclosure control methods used (note 7). Employment is mainly from the Business
+      Register Employment Survey; for the smallest units it is PAYE jobs or employment imputed from VAT
+      turnover (note 5).'
     unit: count
     aggregation: sum
     filters:
@@ -3623,8 +3670,9 @@ record_sets:
       band ''20-49''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business
       Register. Counts are control rounded to base 5 (the table''s Units line); values may be rounded
       down to zero, so zeros are not necessarily true zeros, and totals across tables may differ by minor
-      amounts (note 7). Employment is mainly from the Business Register Employment Survey; for the smallest
-      units it is PAYE jobs or employment imputed from VAT turnover (note 5).'
+      amounts due to the disclosure control methods used (note 7). Employment is mainly from the Business
+      Register Employment Survey; for the smallest units it is PAYE jobs or employment imputed from VAT
+      turnover (note 5).'
     unit: count
     aggregation: sum
     filters:
@@ -3654,8 +3702,9 @@ record_sets:
       band ''50-99''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business
       Register. Counts are control rounded to base 5 (the table''s Units line); values may be rounded
       down to zero, so zeros are not necessarily true zeros, and totals across tables may differ by minor
-      amounts (note 7). Employment is mainly from the Business Register Employment Survey; for the smallest
-      units it is PAYE jobs or employment imputed from VAT turnover (note 5).'
+      amounts due to the disclosure control methods used (note 7). Employment is mainly from the Business
+      Register Employment Survey; for the smallest units it is PAYE jobs or employment imputed from VAT
+      turnover (note 5).'
     unit: count
     aggregation: sum
     filters:
@@ -3685,8 +3734,9 @@ record_sets:
       band ''100-249''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business
       Register. Counts are control rounded to base 5 (the table''s Units line); values may be rounded
       down to zero, so zeros are not necessarily true zeros, and totals across tables may differ by minor
-      amounts (note 7). Employment is mainly from the Business Register Employment Survey; for the smallest
-      units it is PAYE jobs or employment imputed from VAT turnover (note 5).'
+      amounts due to the disclosure control methods used (note 7). Employment is mainly from the Business
+      Register Employment Survey; for the smallest units it is PAYE jobs or employment imputed from VAT
+      turnover (note 5).'
     unit: count
     aggregation: sum
     filters:
@@ -3716,8 +3766,9 @@ record_sets:
       band ''250+''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business
       Register. Counts are control rounded to base 5 (the table''s Units line); values may be rounded
       down to zero, so zeros are not necessarily true zeros, and totals across tables may differ by minor
-      amounts (note 7). Employment is mainly from the Business Register Employment Survey; for the smallest
-      units it is PAYE jobs or employment imputed from VAT turnover (note 5).'
+      amounts due to the disclosure control methods used (note 7). Employment is mainly from the Business
+      Register Employment Survey; for the smallest units it is PAYE jobs or employment imputed from VAT
+      turnover (note 5).'
     unit: count
     aggregation: sum
     filters:
@@ -3745,8 +3796,9 @@ record_sets:
       band ''Total''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business
       Register. Counts are control rounded to base 5 (the table''s Units line); values may be rounded
       down to zero, so zeros are not necessarily true zeros, and totals across tables may differ by minor
-      amounts (note 7). Employment is mainly from the Business Register Employment Survey; for the smallest
-      units it is PAYE jobs or employment imputed from VAT turnover (note 5).'
+      amounts due to the disclosure control methods used (note 7). Employment is mainly from the Business
+      Register Employment Survey; for the smallest units it is PAYE jobs or employment imputed from VAT
+      turnover (note 5).'
     unit: count
     aggregation: sum
     expected_cell_type: number
@@ -3793,6 +3845,10 @@ record_sets:
       expected_value: 'Table 12 - Number of VAT and/or PAYE based enterprises by legal status, broad industry
         group and employment sizebands [note 1] [note 2] [note 3] [note 5] [note 6] [note 7]  '
       label: table title
+    - column: A
+      row: 3
+      expected_value: 'Units: Counts (control rounded to base 5)'
+      label: units
     - column: BF
       row: 4
       expected_value: Total
@@ -4047,9 +4103,9 @@ record_sets:
       industry group and employment size band), column BF: block ''Total'', band ''0-4''. VAT and/or PAYE
       based enterprises on a snapshot of the Inter-Departmental Business Register. Counts are control
       rounded to base 5 (the table''s Units line); values may be rounded down to zero, so zeros are not
-      necessarily true zeros, and totals across tables may differ by minor amounts (note 7). Employment
-      is mainly from the Business Register Employment Survey; for the smallest units it is PAYE jobs or
-      employment imputed from VAT turnover (note 5).'
+      necessarily true zeros, and totals across tables may differ by minor amounts due to the disclosure
+      control methods used (note 7). Employment is mainly from the Business Register Employment Survey;
+      for the smallest units it is PAYE jobs or employment imputed from VAT turnover (note 5).'
     unit: count
     aggregation: sum
     filters:
@@ -4078,9 +4134,9 @@ record_sets:
       industry group and employment size band), column BG: block ''Total'', band ''5-9''. VAT and/or PAYE
       based enterprises on a snapshot of the Inter-Departmental Business Register. Counts are control
       rounded to base 5 (the table''s Units line); values may be rounded down to zero, so zeros are not
-      necessarily true zeros, and totals across tables may differ by minor amounts (note 7). Employment
-      is mainly from the Business Register Employment Survey; for the smallest units it is PAYE jobs or
-      employment imputed from VAT turnover (note 5).'
+      necessarily true zeros, and totals across tables may differ by minor amounts due to the disclosure
+      control methods used (note 7). Employment is mainly from the Business Register Employment Survey;
+      for the smallest units it is PAYE jobs or employment imputed from VAT turnover (note 5).'
     unit: count
     aggregation: sum
     filters:
@@ -4109,9 +4165,9 @@ record_sets:
       industry group and employment size band), column BH: block ''Total'', band ''10-19''. VAT and/or
       PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts are control
       rounded to base 5 (the table''s Units line); values may be rounded down to zero, so zeros are not
-      necessarily true zeros, and totals across tables may differ by minor amounts (note 7). Employment
-      is mainly from the Business Register Employment Survey; for the smallest units it is PAYE jobs or
-      employment imputed from VAT turnover (note 5).'
+      necessarily true zeros, and totals across tables may differ by minor amounts due to the disclosure
+      control methods used (note 7). Employment is mainly from the Business Register Employment Survey;
+      for the smallest units it is PAYE jobs or employment imputed from VAT turnover (note 5).'
     unit: count
     aggregation: sum
     filters:
@@ -4140,9 +4196,9 @@ record_sets:
       industry group and employment size band), column BI: block ''Total'', band ''20-49''. VAT and/or
       PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts are control
       rounded to base 5 (the table''s Units line); values may be rounded down to zero, so zeros are not
-      necessarily true zeros, and totals across tables may differ by minor amounts (note 7). Employment
-      is mainly from the Business Register Employment Survey; for the smallest units it is PAYE jobs or
-      employment imputed from VAT turnover (note 5).'
+      necessarily true zeros, and totals across tables may differ by minor amounts due to the disclosure
+      control methods used (note 7). Employment is mainly from the Business Register Employment Survey;
+      for the smallest units it is PAYE jobs or employment imputed from VAT turnover (note 5).'
     unit: count
     aggregation: sum
     filters:
@@ -4171,9 +4227,9 @@ record_sets:
       industry group and employment size band), column BJ: block ''Total'', band ''50-99''. VAT and/or
       PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts are control
       rounded to base 5 (the table''s Units line); values may be rounded down to zero, so zeros are not
-      necessarily true zeros, and totals across tables may differ by minor amounts (note 7). Employment
-      is mainly from the Business Register Employment Survey; for the smallest units it is PAYE jobs or
-      employment imputed from VAT turnover (note 5).'
+      necessarily true zeros, and totals across tables may differ by minor amounts due to the disclosure
+      control methods used (note 7). Employment is mainly from the Business Register Employment Survey;
+      for the smallest units it is PAYE jobs or employment imputed from VAT turnover (note 5).'
     unit: count
     aggregation: sum
     filters:
@@ -4202,9 +4258,9 @@ record_sets:
       industry group and employment size band), column BK: block ''Total'', band ''100-249''. VAT and/or
       PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts are control
       rounded to base 5 (the table''s Units line); values may be rounded down to zero, so zeros are not
-      necessarily true zeros, and totals across tables may differ by minor amounts (note 7). Employment
-      is mainly from the Business Register Employment Survey; for the smallest units it is PAYE jobs or
-      employment imputed from VAT turnover (note 5).'
+      necessarily true zeros, and totals across tables may differ by minor amounts due to the disclosure
+      control methods used (note 7). Employment is mainly from the Business Register Employment Survey;
+      for the smallest units it is PAYE jobs or employment imputed from VAT turnover (note 5).'
     unit: count
     aggregation: sum
     filters:
@@ -4233,9 +4289,9 @@ record_sets:
       industry group and employment size band), column BL: block ''Total'', band ''250+''. VAT and/or
       PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts are control
       rounded to base 5 (the table''s Units line); values may be rounded down to zero, so zeros are not
-      necessarily true zeros, and totals across tables may differ by minor amounts (note 7). Employment
-      is mainly from the Business Register Employment Survey; for the smallest units it is PAYE jobs or
-      employment imputed from VAT turnover (note 5).'
+      necessarily true zeros, and totals across tables may differ by minor amounts due to the disclosure
+      control methods used (note 7). Employment is mainly from the Business Register Employment Survey;
+      for the smallest units it is PAYE jobs or employment imputed from VAT turnover (note 5).'
     unit: count
     aggregation: sum
     filters:
@@ -4262,9 +4318,9 @@ record_sets:
       industry group and employment size band), column BM: block ''Total'', band ''Total''. VAT and/or
       PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts are control
       rounded to base 5 (the table''s Units line); values may be rounded down to zero, so zeros are not
-      necessarily true zeros, and totals across tables may differ by minor amounts (note 7). Employment
-      is mainly from the Business Register Employment Survey; for the smallest units it is PAYE jobs or
-      employment imputed from VAT turnover (note 5).'
+      necessarily true zeros, and totals across tables may differ by minor amounts due to the disclosure
+      control methods used (note 7). Employment is mainly from the Business Register Employment Survey;
+      for the smallest units it is PAYE jobs or employment imputed from VAT turnover (note 5).'
     unit: count
     aggregation: sum
     expected_cell_type: number

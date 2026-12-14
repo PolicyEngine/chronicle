@@ -828,9 +828,10 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         # figures.
         # chronicle#483's UK Business Tables 12, 13 and 15 share 224 keys: 136
         # Table 12 and 13 block totals, 80 Table 13 Total row and Table 15 United
-        # Kingdom cells and 8 legal-status grand totals all three print. Each
-        # table is control rounded on its own (the workbook's note 7), so 43 of
-        # the pairs differ by 5 or 10; Chronicle keeps every print.
+        # Kingdom cells and 8 legal-status grand totals all three print. The
+        # counts are control rounded, and note 7 says totals across tables may
+        # differ by minor amounts: 43 of the pairs differ by 5 or 10. Chronicle
+        # keeps every print.
         "semantic_duplicate_key_count": 2728,
         # chronicle#310's six FSA portfolio packages (FY2026 files) and the
         # ACS 2024 S1501 state package have no 2023 artifact, so the 2023

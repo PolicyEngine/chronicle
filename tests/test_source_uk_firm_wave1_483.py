@@ -108,13 +108,14 @@ def test_packages_validate_and_register(package_id):
 
 @pytest.mark.parametrize("package_id", sorted(PACKAGES))
 def test_contract_waits_only_on_the_raw_r2_link(package_id):
-    """The new workbooks are not yet in R2: a maintainer runs publish-raw."""
-    contract = validate_consumer_fact_contract(_facts(package_id)).to_dict()
+    """Until a maintainer runs publish-raw, the raw R2 link is the only gap."""
+    facts = _facts(package_id)
+    contract = validate_consumer_fact_contract(facts).to_dict()
     problems = {(error["code"], error.get("field")) for error in contract["errors"]}
-    if package_id == PSE:
-        # It reads ons-public-sector-employment-june-2026's published workbook.
+    if facts[0].source.raw_r2_uri:
         assert contract["valid"], contract
     else:
+        assert package_id != PSE  # its June 2026 workbook is already published
         assert problems == {("missing_contract_provenance", "source.raw_r2_uri")}
 
 
@@ -135,8 +136,9 @@ def test_new_manifests_pin_the_committed_bytes(directory):
     assert hashlib.sha256(content).hexdigest() == entry["sha256"]
     assert hashlib.sha256(content).hexdigest() == sha256
     assert len(content) == entry["size_bytes"] == size
-    # Not yet published to R2; the storage block is written by publish-raw.
-    assert "storage" not in entry
+    # publish-raw writes the storage block, and the generator keeps it.
+    if "storage" in entry:
+        assert entry["storage"]["r2"]["uri"].endswith(f"/{sha256}/{filename}")
 
 
 def test_pse_sibling_reads_the_june_2026_workbook():
@@ -176,7 +178,7 @@ def _shared_cells() -> dict[str, list[int]]:
 
 
 def test_uk_business_tables_keep_every_print_of_the_shared_cells():
-    """Note 7: each table is control rounded on its own, so prints may differ."""
+    """Note 7: totals across tables may differ by minor amounts."""
     shared = _shared_cells()
     assert Counter(len(found) for found in shared.values()) == {2: 216, 3: 8}
     gaps = [max(found) - min(found) for found in shared.values()]
@@ -206,6 +208,13 @@ def test_supply_use_published_values():
         and not fact.filters
     ]
     assert margins == 0
+    (wholesale,) = [
+        fact.value
+        for fact in facts
+        if fact.measure.concept == "ons.sut_distributors_trading_margins"
+        and fact.filters == {"sut_product": "cpa_g46"}
+    ]
+    assert wholesale == -202_054_000_000
 
 
 def test_public_sector_employment_by_industry_published_values():
@@ -237,20 +246,22 @@ def test_ashe_published_values_and_series_columns():
         ("all", "median"): 334.8,
         ("all", "mean"): 404.2,
     }
-    # Discontinuity years print two columns each; each keeps its own filter.
+    # Discontinuity years print two columns each; each keeps its own filter, and
+    # every id is a string.
     columns = Counter(
-        (fact.period.value, str(fact.filters["ashe_series_column"])) for fact in facts
+        (fact.period.value, fact.filters["ashe_series_column"]) for fact in facts
     )
+    assert {type(column) for _, column in columns} == {str}
     by_year = defaultdict(set)
     for year, column in columns:
         by_year[year].add(column)
-    assert by_year[2004] == {"2004", "2004_exc"}
-    assert by_year[2006] == {"2006", "2006_star"}
-    assert by_year[2011] == {"2011_soc00", "2011_soc10"}
+    assert by_year[2004] == {"cy2004", "cy2004_exc"}
+    assert by_year[2006] == {"cy2006", "cy2006_star"}
+    assert by_year[2011] == {"cy2011_soc00", "cy2011_soc10"}
     assert set(columns.values()) == {32}
     provisional = {
-        str(fact.filters["ashe_series_column"])
+        fact.filters["ashe_series_column"]
         for fact in facts
         if fact.filters.get("publication_status") == "provisional"
     }
-    assert provisional == {"2011_soc00", "2015p"}
+    assert provisional == {"cy2011_soc00", "cy2015p"}

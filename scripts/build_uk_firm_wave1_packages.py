@@ -38,7 +38,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 import yaml
-from openpyxl.utils import get_column_letter
+from openpyxl.utils import column_index_from_string, get_column_letter
 
 from chronicle.geography_names import (
     canonical_geography_level,
@@ -174,6 +174,21 @@ class Artifact:
         return content
 
     def manifest(self) -> str:
+        entry = {
+            "filename": self.filename,
+            "source_url": self.source_url,
+            "sha256": self.sha256,
+            "size_bytes": self.size_bytes,
+            "fetched_at": self.fetched_at,
+        }
+        # chronicle publish-raw adds the R2 storage block to the committed manifest;
+        # keep it while it names these bytes, so a regeneration does not strip it.
+        committed = DATA / self.directory / "manifest.yaml"
+        if committed.exists():
+            previous = yaml.safe_load(committed.read_text(encoding="utf-8"))
+            old = (previous.get("files") or {}).get(self.year) or {}
+            if old.get("sha256") == self.sha256 and "storage" in old:
+                entry["storage"] = old["storage"]
         return dump(
             {
                 "source_id": "ons",
@@ -186,15 +201,7 @@ class Artifact:
                 "attribution": self.attribution,
                 "license_evidence": f"{ONS_LICENCE_EVIDENCE} (dataset page {self.source_page})",
                 "license_verified_at": EXTRACTED_AT,
-                "files": {
-                    self.year: {
-                        "filename": self.filename,
-                        "source_url": self.source_url,
-                        "sha256": self.sha256,
-                        "size_bytes": self.size_bytes,
-                        "fetched_at": self.fetched_at,
-                    }
-                },
+                "files": {self.year: entry},
                 "registration_kind": "source_facts",
                 "provenance_notes": self.provenance_notes,
             }
@@ -220,15 +227,15 @@ UK_BUSINESS = Artifact(
         "location, 2025. Contains public sector information licensed under the Open "
         "Government Licence v3.0."
     ),
-    fetched_at="2025-09-24",
+    fetched_at="2026-06-21",
     provenance_notes=(
         "Not fetched for this registration. The bytes are the 2025 edition's workbook as "
         "PolicyEngine/firm-microsim-paper tracks it (data/raw/ons/"
-        "ukbusinessworkbook2025new.xlsx at commit aa1ce07), and the sha256 matches the "
-        "pin in Microcosm's UK firm fixtures (firm_attributes_2025 and firm_2024_25). ONS "
-        "lists the file on the dataset page only, which now serves a later edition, so "
-        "source_url is that page and the committed bytes cannot be re-fetched from it. "
-        "fetched_at is the edition's publication date; no download time was recorded."
+        "ukbusinessworkbook2025new.xlsx, added in commit 68e9b96 on 21 June 2026 and "
+        "unchanged since), and the sha256 matches the pin in Microcosm's UK firm fixtures "
+        "(firm_attributes_2025 and firm_2024_25). Neither records the file's own link, "
+        "so source_url is the dataset page. No download time was recorded; fetched_at is "
+        "the date of that first commit."
     ),
 )
 SUT = Artifact(
@@ -372,6 +379,7 @@ def table_row(
     filters: dict | None = None,
     geography: dict | None = None,
     guards: list[dict] | None = None,
+    kind: str | None = None,
 ) -> dict:
     spec = {
         "value_id": value_id,
@@ -383,7 +391,7 @@ def table_row(
     }
     if geography:
         spec.update(geography)
-    spec["table_record_kind"] = "detail" if filters else "total"
+    spec["table_record_kind"] = kind or ("detail" if filters else "total")
     if filters:
         spec["filters"] = dict(filters)
         spec["constraints"] = constraints_for(filters, labels)
@@ -588,11 +596,15 @@ UKB_TABLES = (
         ),
     ),
 )
+# Table 15's rows that print the sum of other rows: the UK, Great Britain, England and
+# Wales, and England. The nine regions, Wales, Scotland and Northern Ireland are parts.
+UKB_AGGREGATE_AREAS = {"K02000001", "K03000001", "K04000001", "E92000001"}
 UKB_COMMON_NOTE = (
     "VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business "
     "Register. Counts are control rounded to base 5 (the table's Units line); values may "
     "be rounded down to zero, so zeros are not necessarily true zeros, and totals across "
-    "tables may differ by minor amounts (note 7)."
+    "tables may differ by minor amounts due to the disclosure control methods used "
+    "(note 7)."
 )
 
 
@@ -606,6 +618,9 @@ def build_uk_business(table: UKBusinessTable, grid: dict) -> str:
     width = len(table.bands) + 1
     columns = [*table.bands.items(), ("Total", None)]
     title = grid[(sheet, 1, "A")]
+    units = grid[(sheet, 3, "A")]
+    if units != "Units: Counts (control rounded to base 5)":
+        raise SystemExit(f"{sheet}!A3 is {units!r}")
     first_row, last_row = 6, max(
         row for (name, row, column) in grid if name == sheet and column == "A"
     )
@@ -667,6 +682,7 @@ def build_uk_business(table: UKBusinessTable, grid: dict) -> str:
             guards = (
                 [
                     guard("A", 1, title, "table title"),
+                    guard("A", 3, units, "units"),
                     guard(get_column_letter(start), 4, block_header, "legal status"),
                 ]
                 if ordinal == 0
@@ -683,6 +699,9 @@ def build_uk_business(table: UKBusinessTable, grid: dict) -> str:
                         header,
                         ordinal=ordinal,
                         labels=UKB_LABELS,
+                        kind=(
+                            "total" if geography_code in UKB_AGGREGATE_AREAS else "detail"
+                        ),
                         geography={
                             "geography_id": geography_code,
                             "geography_level": canonical_geography_level(
@@ -802,9 +821,9 @@ def build_uk_business(table: UKBusinessTable, grid: dict) -> str:
         {'geography as printed (UK, Great Britain, England and Wales, England, the nine English regions, Wales, Scotland and Northern Ireland; the aggregates and their parts are all kept, so never sum across rows)' if table.by_region else 'broad industry group, or the Total row'};
         each measure a size band column or the block's Total column. {facts} facts.
 
-        Tables 12, 13 and 15 overlap. {table.overlap_note} Each table is control
-        rounded on its own, so "totals across tables may differ by minor amounts"
-        (note 7). Chronicle keeps every printed cell and does not reconcile them; the
+        Tables 12, 13 and 15 overlap. {table.overlap_note} Note 7: "Totals across tables
+        may differ by minor amounts due to the disclosure control methods used."
+        Chronicle keeps every printed cell and does not reconcile them; the
         semantic keys of the overlapping cells repeat across the three packages, and a
         consumer chooses one table for each use.
 
@@ -820,8 +839,9 @@ def ukb_shared_cells_line_up(grid: dict) -> int:
 
     Table 13's block Total column against Table 12's, row for row, and Table 15's
     United Kingdom row against Table 13's Total row, band for band, with its Total
-    column against Table 12's grand totals. Each table is control rounded on its own
-    (note 7), so a pair may differ, but only by a multiple of 5 and by at most 10; a
+    column against Table 12's grand totals. The counts are control rounded to base 5,
+    and note 7 says totals across tables may differ by minor amounts, so a pair may
+    differ, but only by a multiple of 5 and by at most 10; a
     larger gap means a misaligned row or column. Returns the number of pairs that
     differ.
     """
@@ -907,9 +927,7 @@ SUT_ACCOUNTS = (
 )
 SUT_NOTE = (
     "GBP million at current prices, as published. Gross operating surplus includes "
-    "mixed income, which the table does not split. Industry L68A is the imputed rent of "
-    "owner-occupiers. Compensation of employees includes employers' social "
-    "contributions."
+    "mixed income, which the table does not split."
 )
 
 
@@ -930,7 +948,7 @@ def build_sut(grid: dict) -> str:
     ]
     total_column = get_column_letter(
         max(
-            int(_column_index(column))
+            column_index_from_string(column)
             for (sheet, row, column) in grid
             if sheet == SUT_INT_CON and row == 5
         )
@@ -1010,7 +1028,10 @@ def build_sut(grid: dict) -> str:
                         grid[(SUT_INT_CON, row, "B")],
                         ordinal=0,
                         labels=SUT_LABELS,
-                        guards=[guard("B", 1, title, "table title")],
+                        guards=[
+                            guard("B", 1, title, "table title"),
+                            guard("J", 2, "£ million", "units"),
+                        ],
                     )
                 ],
                 measures=measures,
@@ -1019,6 +1040,9 @@ def build_sut(grid: dict) -> str:
         )
 
     supply_title = grid[(SUT_SUPPLY, 1, "B")]
+    for sheet, cell in ((SUT_SUPPLY, (1, "K")), (SUT_INT_CON, (2, "J"))):
+        if grid.get((sheet, *cell)) != "£ million":
+            raise SystemExit(f"{sheet}!{cell[1]}{cell[0]} is not '£ million'")
     margin_header = grid[(SUT_SUPPLY, 3, "I")]
     if clean(margin_header) != "Distributors' Trading Margins":
         raise SystemExit(f"{SUT_SUPPLY}!I3 is {margin_header!r}")
@@ -1045,7 +1069,12 @@ def build_sut(grid: dict) -> str:
                 ordinal=ordinal,
                 labels=SUT_LABELS,
                 filters={"sut_product": product},
-                guards=[guard("B", 1, supply_title, "table title")] if not ordinal else None,
+                guards=[
+                    guard("B", 1, supply_title, "table title"),
+                    guard("K", 1, "£ million", "units"),
+                ]
+                if not ordinal
+                else None,
             )
         )
     total_row = max(product_rows) + 1
@@ -1085,9 +1114,9 @@ def build_sut(grid: dict) -> str:
                         f"Supply and use tables, Blue Book 2026, sheet '{SUT_SUPPLY}', "
                         "column I, one combined column for wholesale, retail and motor "
                         "trade. The margins are negative on the trade products "
-                        "CPA_G45, CPA_G46 and CPA_G47 and positive on the goods and "
-                        "publishing products they are spread over, and sum to zero over "
-                        "products (the Total row). GBP million at current prices."
+                        "CPA_G45, CPA_G46 and CPA_G47 and positive on the products "
+                        "they are spread over, and the Total row prints zero. GBP "
+                        "million at current prices."
                     ),
                     unit="gbp",
                     aggregation="sum",
@@ -1141,18 +1170,11 @@ def build_sut(grid: dict) -> str:
         Distributors' trading margins: Table 1's column I for each of the
         {len(product_rows)} products and the Total row. {facts} facts.
 
-        {SUT_NOTE} The publisher's identities hold to rounding (intermediate consumption
-        + taxes less subsidies on production + compensation of employees + gross
-        operating surplus = output); Chronicle stores the printed cells and computes
-        neither the identities nor any input ratio, which are consumer work.
+        {SUT_NOTE} Chronicle stores the printed cells and computes neither the national
+        accounts identities between these rows nor any input ratio, which are consumer
+        work.
     """
     return render(header, payload)
-
-
-def _column_index(letter: str) -> int:
-    from openpyxl.utils import column_index_from_string
-
-    return column_index_from_string(letter)
 
 
 # ------------------------------------------------- 3. Public sector employment (PSE)
@@ -1191,7 +1213,6 @@ def _pse_record_set(
     edition: str,
     row: int,
     columns: tuple[tuple[str, str, str], ...],
-    evidence: str,
 ) -> dict:
     printed = grid[(sheet, row, "A")]
     month_name, year = clean(printed).replace("[r]", "").split()
@@ -1285,7 +1306,6 @@ def build_pse_june_2026_by_industry(grid: dict) -> str:
             edition=edition,
             row=rows[label],
             columns=PSE_TABLE2,
-            evidence=PSE_PAGE,
         )
         for label in ("Mar 2025", "Jun 2025", "Sep 2025", "Dec 2025")
     ]
@@ -1352,11 +1372,10 @@ ASHE_SIZE_BANDS = {
 ASHE_COLUMN_NOTES = {
     "2004 exc.": "2004 results excluding supplementary information",
     "2004": "2004 results reworked to be compatible with 2005 and 2006 results",
-    "2006": "2006 on the methodology of 2004 to 2006 (the 2006* column uses 2007 methodology)",
     "2006*": "2006 using 2007 methodology",
     "2011 soc00": "2011 provisional results on a SOC 2000 basis",
     "2011 soc10": "2011 revised results on a SOC 2010 basis",
-    "2015p": "2015 provisional results",
+    "2015p": "provisional: the Notes sheet says the latest year's data are provisional",
 }
 ASHE_TABLES = (
     ("Table A - Full-time", "full_time", "Full-time employees"),
@@ -1378,12 +1397,15 @@ def _ashe_columns(grid: dict, sheet: str) -> list[tuple[str, str, int]]:
         match = re.match(r"(\d{4})", text)
         if match and "jobs" not in text:
             columns.append((column, text, int(match.group(1))))
-    return sorted(columns, key=lambda item: _column_index(item[0]))
+    return sorted(columns, key=lambda item: column_index_from_string(item[0]))
 
 
 def _ashe_series(printed: str) -> str:
-    """The column's printed label as an id; '2006*' (2007 methodology) is '2006_star'."""
-    return slug(printed.replace("*", " star"))
+    """The column's printed label as an id: '2003' is 'cy2003', '2006*' is 'cy2006_star'.
+
+    The prefix keeps every id a string; the loader reads a digit-only id as a number.
+    """
+    return "cy" + slug(printed.replace("*", " star"))
 
 
 def build_ashe_size(grid: dict) -> str:
@@ -1476,9 +1498,8 @@ def build_ashe_size(grid: dict) -> str:
                                     f"'{block_header}', column '{printed_year}'. "
                                     f"{pattern_label} on adult rates whose pay was "
                                     "unaffected by absence; size is the number of "
-                                    "employees in the enterprise on the IDBR, and "
-                                    "employers with an unknown number of employees are "
-                                    "excluded; rounded to one decimal place. ASHE "
+                                    "employees in the enterprise on the IDBR; rounded "
+                                    "to one decimal place. ASHE "
                                     "covers employee jobs, not the self-employed."
                                     + (
                                         " Full-time is more than 30 paid hours a week "
@@ -1550,8 +1571,7 @@ def build_ashe_size(grid: dict) -> str:
         annual change' rows and the '% of all jobs (2015)' column are parsed but not
         ported.
 
-        This is weekly pay, 2003 to 2015, the only ONS table of pay by employer size
-        band; it is not annual pay.
+        This is weekly pay, 2003 to 2015, by employer size band; it is not annual pay.
     """
     return render(header, payload)
 
@@ -1573,9 +1593,16 @@ def outputs() -> dict[Path, str]:
         )
     )
     june_path = DATA / PSE_JUNE_2026_DIRECTORY / PSE_JUNE_2026_FILE
+    june_manifest = yaml.safe_load(
+        (DATA / PSE_JUNE_2026_DIRECTORY / "manifest.yaml").read_text(encoding="utf-8")
+    )
+    (june_entry,) = june_manifest["files"].values()
+    june_bytes = june_path.read_bytes()
+    if hashlib.sha256(june_bytes).hexdigest() != june_entry["sha256"]:
+        raise SystemExit(f"{june_path}: sha256 does not match its manifest")
     june_grid = grid_of(
         source_cells_from_xlsx(
-            june_path.read_bytes(), metadata(PSE_JUNE_2026_FILE), sheets=("Table 2",)
+            june_bytes, metadata(PSE_JUNE_2026_FILE), sheets=("Table 2",)
         )
     )
     ashe_grid = grid_of(

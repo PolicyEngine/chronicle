@@ -12,20 +12,20 @@
 #
 # Tables 12, 13 and 15 overlap. Each block's Total column counts the same enterprises as
 # Table 12's, and the Total row the same as Table 15's United Kingdom row. 24 of the 144
-# Total column cells differ from Table 12's, by at most 5. Each table is control rounded
-# on its own, so "totals across tables may differ by minor amounts" (note 7). Chronicle
-# keeps every printed cell and does not reconcile them; the semantic keys of the
-# overlapping cells repeat across the three packages, and a consumer chooses one table for
-# each use.
+# Total column cells differ from Table 12's, by at most 5. Note 7: "Totals across tables
+# may differ by minor amounts due to the disclosure control methods used." Chronicle keeps
+# every printed cell and does not reconcile them; the semantic keys of the overlapping
+# cells repeat across the three packages, and a consumer chooses one table for each use.
 #
 # VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business
 # Register. Counts are control rounded to base 5 (the table's Units line); values may be
 # rounded down to zero, so zeros are not necessarily true zeros, and totals across tables
-# may differ by minor amounts (note 7). Turnover bands are in GBP thousand. For most
-# traders turnover is from VAT returns for a 12-month period, for 2025 the financial year
-# 2023/2024; it generally excludes VAT and includes other taxes (note 4). The curated
-# packages ons-uk-business-firm-targets-2025 and ons-uk-business-firm-sector-targets-2025
-# extract other tables of the same edition and are left unchanged.
+# may differ by minor amounts due to the disclosure control methods used (note 7).
+# Turnover bands are in GBP thousand. For most traders turnover is from VAT returns for a
+# 12-month period, for 2025 the financial year 2023/2024; it generally excludes VAT and
+# includes other taxes (note 4). The curated packages ons-uk-business-firm-targets-2025
+# and ons-uk-business-firm-sector-targets-2025 extract other tables of the same edition
+# and are left unchanged.
 schema_version: ledger.source_package.v1
 package_id: ons-uk-business-legal-status-industry-turnover-2025
 label: 'ONS UK business: activity, size and location 2025, Table 13: enterprises by legal status, broad
@@ -126,6 +126,10 @@ record_sets:
       expected_value: 'Table 13 - Number of VAT and/or PAYE based enterprises by legal status, broad industry
         group and turnover sizebands (£000''s) [note 1] [note 2] [note 3] [note 4 ] [note 6] [note 7]  '
       label: table title
+    - column: A
+      row: 3
+      expected_value: 'Units: Counts (control rounded to base 5)'
+      label: units
     - column: B
       row: 4
       expected_value: 1 - Company (incl. Building Society)
@@ -381,9 +385,9 @@ record_sets:
       Society)'', band ''0-49''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental
       Business Register. Counts are control rounded to base 5 (the table''s Units line); values may be
       rounded down to zero, so zeros are not necessarily true zeros, and totals across tables may differ
-      by minor amounts (note 7). Turnover bands are in GBP thousand. For most traders turnover is from
-      VAT returns for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes
-      VAT and includes other taxes (note 4).'
+      by minor amounts due to the disclosure control methods used (note 7). Turnover bands are in GBP
+      thousand. For most traders turnover is from VAT returns for a 12-month period, for 2025 the financial
+      year 2023/2024; it generally excludes VAT and includes other taxes (note 4).'
     unit: count
     aggregation: sum
     filters:
@@ -413,9 +417,9 @@ record_sets:
       Society)'', band ''50-99''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental
       Business Register. Counts are control rounded to base 5 (the table''s Units line); values may be
       rounded down to zero, so zeros are not necessarily true zeros, and totals across tables may differ
-      by minor amounts (note 7). Turnover bands are in GBP thousand. For most traders turnover is from
-      VAT returns for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes
-      VAT and includes other taxes (note 4).'
+      by minor amounts due to the disclosure control methods used (note 7). Turnover bands are in GBP
+      thousand. For most traders turnover is from VAT returns for a 12-month period, for 2025 the financial
+      year 2023/2024; it generally excludes VAT and includes other taxes (note 4).'
     unit: count
     aggregation: sum
     filters:
@@ -445,9 +449,9 @@ record_sets:
       Society)'', band ''100-249''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental
       Business Register. Counts are control rounded to base 5 (the table''s Units line); values may be
       rounded down to zero, so zeros are not necessarily true zeros, and totals across tables may differ
-      by minor amounts (note 7). Turnover bands are in GBP thousand. For most traders turnover is from
-      VAT returns for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes
-      VAT and includes other taxes (note 4).'
+      by minor amounts due to the disclosure control methods used (note 7). Turnover bands are in GBP
+      thousand. For most traders turnover is from VAT returns for a 12-month period, for 2025 the financial
+      year 2023/2024; it generally excludes VAT and includes other taxes (note 4).'
     unit: count
     aggregation: sum
     filters:
@@ -477,9 +481,9 @@ record_sets:
       Society)'', band ''250-499''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental
       Business Register. Counts are control rounded to base 5 (the table''s Units line); values may be
       rounded down to zero, so zeros are not necessarily true zeros, and totals across tables may differ
-      by minor amounts (note 7). Turnover bands are in GBP thousand. For most traders turnover is from
-      VAT returns for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes
-      VAT and includes other taxes (note 4).'
+      by minor amounts due to the disclosure control methods used (note 7). Turnover bands are in GBP
+      thousand. For most traders turnover is from VAT returns for a 12-month period, for 2025 the financial
+      year 2023/2024; it generally excludes VAT and includes other taxes (note 4).'
     unit: count
     aggregation: sum
     filters:
@@ -509,9 +513,9 @@ record_sets:
       Society)'', band ''500-999''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental
       Business Register. Counts are control rounded to base 5 (the table''s Units line); values may be
       rounded down to zero, so zeros are not necessarily true zeros, and totals across tables may differ
-      by minor amounts (note 7). Turnover bands are in GBP thousand. For most traders turnover is from
-      VAT returns for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes
-      VAT and includes other taxes (note 4).'
+      by minor amounts due to the disclosure control methods used (note 7). Turnover bands are in GBP
+      thousand. For most traders turnover is from VAT returns for a 12-month period, for 2025 the financial
+      year 2023/2024; it generally excludes VAT and includes other taxes (note 4).'
     unit: count
     aggregation: sum
     filters:
@@ -541,9 +545,9 @@ record_sets:
       Society)'', band ''1000-1999''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental
       Business Register. Counts are control rounded to base 5 (the table''s Units line); values may be
       rounded down to zero, so zeros are not necessarily true zeros, and totals across tables may differ
-      by minor amounts (note 7). Turnover bands are in GBP thousand. For most traders turnover is from
-      VAT returns for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes
-      VAT and includes other taxes (note 4).'
+      by minor amounts due to the disclosure control methods used (note 7). Turnover bands are in GBP
+      thousand. For most traders turnover is from VAT returns for a 12-month period, for 2025 the financial
+      year 2023/2024; it generally excludes VAT and includes other taxes (note 4).'
     unit: count
     aggregation: sum
     filters:
@@ -573,9 +577,9 @@ record_sets:
       Society)'', band ''2000-4999''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental
       Business Register. Counts are control rounded to base 5 (the table''s Units line); values may be
       rounded down to zero, so zeros are not necessarily true zeros, and totals across tables may differ
-      by minor amounts (note 7). Turnover bands are in GBP thousand. For most traders turnover is from
-      VAT returns for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes
-      VAT and includes other taxes (note 4).'
+      by minor amounts due to the disclosure control methods used (note 7). Turnover bands are in GBP
+      thousand. For most traders turnover is from VAT returns for a 12-month period, for 2025 the financial
+      year 2023/2024; it generally excludes VAT and includes other taxes (note 4).'
     unit: count
     aggregation: sum
     filters:
@@ -605,9 +609,9 @@ record_sets:
       Society)'', band ''5000-9999''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental
       Business Register. Counts are control rounded to base 5 (the table''s Units line); values may be
       rounded down to zero, so zeros are not necessarily true zeros, and totals across tables may differ
-      by minor amounts (note 7). Turnover bands are in GBP thousand. For most traders turnover is from
-      VAT returns for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes
-      VAT and includes other taxes (note 4).'
+      by minor amounts due to the disclosure control methods used (note 7). Turnover bands are in GBP
+      thousand. For most traders turnover is from VAT returns for a 12-month period, for 2025 the financial
+      year 2023/2024; it generally excludes VAT and includes other taxes (note 4).'
     unit: count
     aggregation: sum
     filters:
@@ -637,9 +641,9 @@ record_sets:
       Society)'', band ''10000-49999''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental
       Business Register. Counts are control rounded to base 5 (the table''s Units line); values may be
       rounded down to zero, so zeros are not necessarily true zeros, and totals across tables may differ
-      by minor amounts (note 7). Turnover bands are in GBP thousand. For most traders turnover is from
-      VAT returns for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes
-      VAT and includes other taxes (note 4).'
+      by minor amounts due to the disclosure control methods used (note 7). Turnover bands are in GBP
+      thousand. For most traders turnover is from VAT returns for a 12-month period, for 2025 the financial
+      year 2023/2024; it generally excludes VAT and includes other taxes (note 4).'
     unit: count
     aggregation: sum
     filters:
@@ -669,9 +673,9 @@ record_sets:
       Society)'', band ''50000+''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental
       Business Register. Counts are control rounded to base 5 (the table''s Units line); values may be
       rounded down to zero, so zeros are not necessarily true zeros, and totals across tables may differ
-      by minor amounts (note 7). Turnover bands are in GBP thousand. For most traders turnover is from
-      VAT returns for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes
-      VAT and includes other taxes (note 4).'
+      by minor amounts due to the disclosure control methods used (note 7). Turnover bands are in GBP
+      thousand. For most traders turnover is from VAT returns for a 12-month period, for 2025 the financial
+      year 2023/2024; it generally excludes VAT and includes other taxes (note 4).'
     unit: count
     aggregation: sum
     filters:
@@ -699,9 +703,9 @@ record_sets:
       Society)'', band ''Total''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental
       Business Register. Counts are control rounded to base 5 (the table''s Units line); values may be
       rounded down to zero, so zeros are not necessarily true zeros, and totals across tables may differ
-      by minor amounts (note 7). Turnover bands are in GBP thousand. For most traders turnover is from
-      VAT returns for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes
-      VAT and includes other taxes (note 4).'
+      by minor amounts due to the disclosure control methods used (note 7). Turnover bands are in GBP
+      thousand. For most traders turnover is from VAT returns for a 12-month period, for 2025 the financial
+      year 2023/2024; it generally excludes VAT and includes other taxes (note 4).'
     unit: count
     aggregation: sum
     expected_cell_type: number
@@ -755,6 +759,10 @@ record_sets:
       expected_value: 'Table 13 - Number of VAT and/or PAYE based enterprises by legal status, broad industry
         group and turnover sizebands (£000''s) [note 1] [note 2] [note 3] [note 4 ] [note 6] [note 7]  '
       label: table title
+    - column: A
+      row: 3
+      expected_value: 'Units: Counts (control rounded to base 5)'
+      label: units
     - column: M
       row: 4
       expected_value: 2 - Sole Proprietor
@@ -1010,9 +1018,9 @@ record_sets:
       band ''0-49''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business
       Register. Counts are control rounded to base 5 (the table''s Units line); values may be rounded
       down to zero, so zeros are not necessarily true zeros, and totals across tables may differ by minor
-      amounts (note 7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns
-      for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes
-      other taxes (note 4).'
+      amounts due to the disclosure control methods used (note 7). Turnover bands are in GBP thousand.
+      For most traders turnover is from VAT returns for a 12-month period, for 2025 the financial year
+      2023/2024; it generally excludes VAT and includes other taxes (note 4).'
     unit: count
     aggregation: sum
     filters:
@@ -1042,9 +1050,9 @@ record_sets:
       band ''50-99''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business
       Register. Counts are control rounded to base 5 (the table''s Units line); values may be rounded
       down to zero, so zeros are not necessarily true zeros, and totals across tables may differ by minor
-      amounts (note 7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns
-      for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes
-      other taxes (note 4).'
+      amounts due to the disclosure control methods used (note 7). Turnover bands are in GBP thousand.
+      For most traders turnover is from VAT returns for a 12-month period, for 2025 the financial year
+      2023/2024; it generally excludes VAT and includes other taxes (note 4).'
     unit: count
     aggregation: sum
     filters:
@@ -1074,9 +1082,9 @@ record_sets:
       band ''100-249''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business
       Register. Counts are control rounded to base 5 (the table''s Units line); values may be rounded
       down to zero, so zeros are not necessarily true zeros, and totals across tables may differ by minor
-      amounts (note 7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns
-      for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes
-      other taxes (note 4).'
+      amounts due to the disclosure control methods used (note 7). Turnover bands are in GBP thousand.
+      For most traders turnover is from VAT returns for a 12-month period, for 2025 the financial year
+      2023/2024; it generally excludes VAT and includes other taxes (note 4).'
     unit: count
     aggregation: sum
     filters:
@@ -1106,9 +1114,9 @@ record_sets:
       band ''250-499''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business
       Register. Counts are control rounded to base 5 (the table''s Units line); values may be rounded
       down to zero, so zeros are not necessarily true zeros, and totals across tables may differ by minor
-      amounts (note 7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns
-      for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes
-      other taxes (note 4).'
+      amounts due to the disclosure control methods used (note 7). Turnover bands are in GBP thousand.
+      For most traders turnover is from VAT returns for a 12-month period, for 2025 the financial year
+      2023/2024; it generally excludes VAT and includes other taxes (note 4).'
     unit: count
     aggregation: sum
     filters:
@@ -1138,9 +1146,9 @@ record_sets:
       band ''500-999''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business
       Register. Counts are control rounded to base 5 (the table''s Units line); values may be rounded
       down to zero, so zeros are not necessarily true zeros, and totals across tables may differ by minor
-      amounts (note 7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns
-      for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes
-      other taxes (note 4).'
+      amounts due to the disclosure control methods used (note 7). Turnover bands are in GBP thousand.
+      For most traders turnover is from VAT returns for a 12-month period, for 2025 the financial year
+      2023/2024; it generally excludes VAT and includes other taxes (note 4).'
     unit: count
     aggregation: sum
     filters:
@@ -1170,9 +1178,9 @@ record_sets:
       band ''1000-1999''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business
       Register. Counts are control rounded to base 5 (the table''s Units line); values may be rounded
       down to zero, so zeros are not necessarily true zeros, and totals across tables may differ by minor
-      amounts (note 7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns
-      for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes
-      other taxes (note 4).'
+      amounts due to the disclosure control methods used (note 7). Turnover bands are in GBP thousand.
+      For most traders turnover is from VAT returns for a 12-month period, for 2025 the financial year
+      2023/2024; it generally excludes VAT and includes other taxes (note 4).'
     unit: count
     aggregation: sum
     filters:
@@ -1202,9 +1210,9 @@ record_sets:
       band ''2000-4999''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business
       Register. Counts are control rounded to base 5 (the table''s Units line); values may be rounded
       down to zero, so zeros are not necessarily true zeros, and totals across tables may differ by minor
-      amounts (note 7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns
-      for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes
-      other taxes (note 4).'
+      amounts due to the disclosure control methods used (note 7). Turnover bands are in GBP thousand.
+      For most traders turnover is from VAT returns for a 12-month period, for 2025 the financial year
+      2023/2024; it generally excludes VAT and includes other taxes (note 4).'
     unit: count
     aggregation: sum
     filters:
@@ -1234,9 +1242,9 @@ record_sets:
       band ''5000-9999''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business
       Register. Counts are control rounded to base 5 (the table''s Units line); values may be rounded
       down to zero, so zeros are not necessarily true zeros, and totals across tables may differ by minor
-      amounts (note 7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns
-      for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes
-      other taxes (note 4).'
+      amounts due to the disclosure control methods used (note 7). Turnover bands are in GBP thousand.
+      For most traders turnover is from VAT returns for a 12-month period, for 2025 the financial year
+      2023/2024; it generally excludes VAT and includes other taxes (note 4).'
     unit: count
     aggregation: sum
     filters:
@@ -1266,9 +1274,9 @@ record_sets:
       band ''10000-49999''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental
       Business Register. Counts are control rounded to base 5 (the table''s Units line); values may be
       rounded down to zero, so zeros are not necessarily true zeros, and totals across tables may differ
-      by minor amounts (note 7). Turnover bands are in GBP thousand. For most traders turnover is from
-      VAT returns for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes
-      VAT and includes other taxes (note 4).'
+      by minor amounts due to the disclosure control methods used (note 7). Turnover bands are in GBP
+      thousand. For most traders turnover is from VAT returns for a 12-month period, for 2025 the financial
+      year 2023/2024; it generally excludes VAT and includes other taxes (note 4).'
     unit: count
     aggregation: sum
     filters:
@@ -1298,9 +1306,9 @@ record_sets:
       band ''50000+''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business
       Register. Counts are control rounded to base 5 (the table''s Units line); values may be rounded
       down to zero, so zeros are not necessarily true zeros, and totals across tables may differ by minor
-      amounts (note 7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns
-      for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes
-      other taxes (note 4).'
+      amounts due to the disclosure control methods used (note 7). Turnover bands are in GBP thousand.
+      For most traders turnover is from VAT returns for a 12-month period, for 2025 the financial year
+      2023/2024; it generally excludes VAT and includes other taxes (note 4).'
     unit: count
     aggregation: sum
     filters:
@@ -1328,9 +1336,9 @@ record_sets:
       band ''Total''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business
       Register. Counts are control rounded to base 5 (the table''s Units line); values may be rounded
       down to zero, so zeros are not necessarily true zeros, and totals across tables may differ by minor
-      amounts (note 7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns
-      for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes
-      other taxes (note 4).'
+      amounts due to the disclosure control methods used (note 7). Turnover bands are in GBP thousand.
+      For most traders turnover is from VAT returns for a 12-month period, for 2025 the financial year
+      2023/2024; it generally excludes VAT and includes other taxes (note 4).'
     unit: count
     aggregation: sum
     expected_cell_type: number
@@ -1384,6 +1392,10 @@ record_sets:
       expected_value: 'Table 13 - Number of VAT and/or PAYE based enterprises by legal status, broad industry
         group and turnover sizebands (£000''s) [note 1] [note 2] [note 3] [note 4 ] [note 6] [note 7]  '
       label: table title
+    - column: A
+      row: 3
+      expected_value: 'Units: Counts (control rounded to base 5)'
+      label: units
     - column: X
       row: 4
       expected_value: 3 - Partnership
@@ -1638,10 +1650,10 @@ record_sets:
       industry group and turnover size band (GBP thousand)), column X: block ''3 - Partnership'', band
       ''0-49''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register.
       Counts are control rounded to base 5 (the table''s Units line); values may be rounded down to zero,
-      so zeros are not necessarily true zeros, and totals across tables may differ by minor amounts (note
-      7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns for a 12-month
-      period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes other taxes
-      (note 4).'
+      so zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due
+      to the disclosure control methods used (note 7). Turnover bands are in GBP thousand. For most traders
+      turnover is from VAT returns for a 12-month period, for 2025 the financial year 2023/2024; it generally
+      excludes VAT and includes other taxes (note 4).'
     unit: count
     aggregation: sum
     filters:
@@ -1670,10 +1682,10 @@ record_sets:
       industry group and turnover size band (GBP thousand)), column Y: block ''3 - Partnership'', band
       ''50-99''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register.
       Counts are control rounded to base 5 (the table''s Units line); values may be rounded down to zero,
-      so zeros are not necessarily true zeros, and totals across tables may differ by minor amounts (note
-      7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns for a 12-month
-      period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes other taxes
-      (note 4).'
+      so zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due
+      to the disclosure control methods used (note 7). Turnover bands are in GBP thousand. For most traders
+      turnover is from VAT returns for a 12-month period, for 2025 the financial year 2023/2024; it generally
+      excludes VAT and includes other taxes (note 4).'
     unit: count
     aggregation: sum
     filters:
@@ -1703,9 +1715,9 @@ record_sets:
       ''100-249''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business
       Register. Counts are control rounded to base 5 (the table''s Units line); values may be rounded
       down to zero, so zeros are not necessarily true zeros, and totals across tables may differ by minor
-      amounts (note 7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns
-      for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes
-      other taxes (note 4).'
+      amounts due to the disclosure control methods used (note 7). Turnover bands are in GBP thousand.
+      For most traders turnover is from VAT returns for a 12-month period, for 2025 the financial year
+      2023/2024; it generally excludes VAT and includes other taxes (note 4).'
     unit: count
     aggregation: sum
     filters:
@@ -1735,9 +1747,9 @@ record_sets:
       ''250-499''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business
       Register. Counts are control rounded to base 5 (the table''s Units line); values may be rounded
       down to zero, so zeros are not necessarily true zeros, and totals across tables may differ by minor
-      amounts (note 7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns
-      for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes
-      other taxes (note 4).'
+      amounts due to the disclosure control methods used (note 7). Turnover bands are in GBP thousand.
+      For most traders turnover is from VAT returns for a 12-month period, for 2025 the financial year
+      2023/2024; it generally excludes VAT and includes other taxes (note 4).'
     unit: count
     aggregation: sum
     filters:
@@ -1767,9 +1779,9 @@ record_sets:
       ''500-999''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business
       Register. Counts are control rounded to base 5 (the table''s Units line); values may be rounded
       down to zero, so zeros are not necessarily true zeros, and totals across tables may differ by minor
-      amounts (note 7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns
-      for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes
-      other taxes (note 4).'
+      amounts due to the disclosure control methods used (note 7). Turnover bands are in GBP thousand.
+      For most traders turnover is from VAT returns for a 12-month period, for 2025 the financial year
+      2023/2024; it generally excludes VAT and includes other taxes (note 4).'
     unit: count
     aggregation: sum
     filters:
@@ -1799,9 +1811,9 @@ record_sets:
       ''1000-1999''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business
       Register. Counts are control rounded to base 5 (the table''s Units line); values may be rounded
       down to zero, so zeros are not necessarily true zeros, and totals across tables may differ by minor
-      amounts (note 7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns
-      for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes
-      other taxes (note 4).'
+      amounts due to the disclosure control methods used (note 7). Turnover bands are in GBP thousand.
+      For most traders turnover is from VAT returns for a 12-month period, for 2025 the financial year
+      2023/2024; it generally excludes VAT and includes other taxes (note 4).'
     unit: count
     aggregation: sum
     filters:
@@ -1831,9 +1843,9 @@ record_sets:
       ''2000-4999''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business
       Register. Counts are control rounded to base 5 (the table''s Units line); values may be rounded
       down to zero, so zeros are not necessarily true zeros, and totals across tables may differ by minor
-      amounts (note 7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns
-      for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes
-      other taxes (note 4).'
+      amounts due to the disclosure control methods used (note 7). Turnover bands are in GBP thousand.
+      For most traders turnover is from VAT returns for a 12-month period, for 2025 the financial year
+      2023/2024; it generally excludes VAT and includes other taxes (note 4).'
     unit: count
     aggregation: sum
     filters:
@@ -1863,9 +1875,9 @@ record_sets:
       ''5000-9999''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business
       Register. Counts are control rounded to base 5 (the table''s Units line); values may be rounded
       down to zero, so zeros are not necessarily true zeros, and totals across tables may differ by minor
-      amounts (note 7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns
-      for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes
-      other taxes (note 4).'
+      amounts due to the disclosure control methods used (note 7). Turnover bands are in GBP thousand.
+      For most traders turnover is from VAT returns for a 12-month period, for 2025 the financial year
+      2023/2024; it generally excludes VAT and includes other taxes (note 4).'
     unit: count
     aggregation: sum
     filters:
@@ -1895,9 +1907,9 @@ record_sets:
       ''10000-49999''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business
       Register. Counts are control rounded to base 5 (the table''s Units line); values may be rounded
       down to zero, so zeros are not necessarily true zeros, and totals across tables may differ by minor
-      amounts (note 7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns
-      for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes
-      other taxes (note 4).'
+      amounts due to the disclosure control methods used (note 7). Turnover bands are in GBP thousand.
+      For most traders turnover is from VAT returns for a 12-month period, for 2025 the financial year
+      2023/2024; it generally excludes VAT and includes other taxes (note 4).'
     unit: count
     aggregation: sum
     filters:
@@ -1926,10 +1938,10 @@ record_sets:
       industry group and turnover size band (GBP thousand)), column AG: block ''3 - Partnership'', band
       ''50000+''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register.
       Counts are control rounded to base 5 (the table''s Units line); values may be rounded down to zero,
-      so zeros are not necessarily true zeros, and totals across tables may differ by minor amounts (note
-      7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns for a 12-month
-      period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes other taxes
-      (note 4).'
+      so zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due
+      to the disclosure control methods used (note 7). Turnover bands are in GBP thousand. For most traders
+      turnover is from VAT returns for a 12-month period, for 2025 the financial year 2023/2024; it generally
+      excludes VAT and includes other taxes (note 4).'
     unit: count
     aggregation: sum
     filters:
@@ -1956,10 +1968,10 @@ record_sets:
       industry group and turnover size band (GBP thousand)), column AH: block ''3 - Partnership'', band
       ''Total''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register.
       Counts are control rounded to base 5 (the table''s Units line); values may be rounded down to zero,
-      so zeros are not necessarily true zeros, and totals across tables may differ by minor amounts (note
-      7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns for a 12-month
-      period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes other taxes
-      (note 4).'
+      so zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due
+      to the disclosure control methods used (note 7). Turnover bands are in GBP thousand. For most traders
+      turnover is from VAT returns for a 12-month period, for 2025 the financial year 2023/2024; it generally
+      excludes VAT and includes other taxes (note 4).'
     unit: count
     aggregation: sum
     expected_cell_type: number
@@ -2013,6 +2025,10 @@ record_sets:
       expected_value: 'Table 13 - Number of VAT and/or PAYE based enterprises by legal status, broad industry
         group and turnover sizebands (£000''s) [note 1] [note 2] [note 3] [note 4 ] [note 6] [note 7]  '
       label: table title
+    - column: A
+      row: 3
+      expected_value: 'Units: Counts (control rounded to base 5)'
+      label: units
     - column: AI
       row: 4
       expected_value: 4 - Public Corporation/Nationalised Body
@@ -2268,9 +2284,9 @@ record_sets:
       Body'', band ''0-49''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental
       Business Register. Counts are control rounded to base 5 (the table''s Units line); values may be
       rounded down to zero, so zeros are not necessarily true zeros, and totals across tables may differ
-      by minor amounts (note 7). Turnover bands are in GBP thousand. For most traders turnover is from
-      VAT returns for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes
-      VAT and includes other taxes (note 4).'
+      by minor amounts due to the disclosure control methods used (note 7). Turnover bands are in GBP
+      thousand. For most traders turnover is from VAT returns for a 12-month period, for 2025 the financial
+      year 2023/2024; it generally excludes VAT and includes other taxes (note 4).'
     unit: count
     aggregation: sum
     filters:
@@ -2300,9 +2316,9 @@ record_sets:
       Body'', band ''50-99''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental
       Business Register. Counts are control rounded to base 5 (the table''s Units line); values may be
       rounded down to zero, so zeros are not necessarily true zeros, and totals across tables may differ
-      by minor amounts (note 7). Turnover bands are in GBP thousand. For most traders turnover is from
-      VAT returns for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes
-      VAT and includes other taxes (note 4).'
+      by minor amounts due to the disclosure control methods used (note 7). Turnover bands are in GBP
+      thousand. For most traders turnover is from VAT returns for a 12-month period, for 2025 the financial
+      year 2023/2024; it generally excludes VAT and includes other taxes (note 4).'
     unit: count
     aggregation: sum
     filters:
@@ -2332,9 +2348,9 @@ record_sets:
       Body'', band ''100-249''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental
       Business Register. Counts are control rounded to base 5 (the table''s Units line); values may be
       rounded down to zero, so zeros are not necessarily true zeros, and totals across tables may differ
-      by minor amounts (note 7). Turnover bands are in GBP thousand. For most traders turnover is from
-      VAT returns for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes
-      VAT and includes other taxes (note 4).'
+      by minor amounts due to the disclosure control methods used (note 7). Turnover bands are in GBP
+      thousand. For most traders turnover is from VAT returns for a 12-month period, for 2025 the financial
+      year 2023/2024; it generally excludes VAT and includes other taxes (note 4).'
     unit: count
     aggregation: sum
     filters:
@@ -2364,9 +2380,9 @@ record_sets:
       Body'', band ''250-499''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental
       Business Register. Counts are control rounded to base 5 (the table''s Units line); values may be
       rounded down to zero, so zeros are not necessarily true zeros, and totals across tables may differ
-      by minor amounts (note 7). Turnover bands are in GBP thousand. For most traders turnover is from
-      VAT returns for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes
-      VAT and includes other taxes (note 4).'
+      by minor amounts due to the disclosure control methods used (note 7). Turnover bands are in GBP
+      thousand. For most traders turnover is from VAT returns for a 12-month period, for 2025 the financial
+      year 2023/2024; it generally excludes VAT and includes other taxes (note 4).'
     unit: count
     aggregation: sum
     filters:
@@ -2396,9 +2412,9 @@ record_sets:
       Body'', band ''500-999''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental
       Business Register. Counts are control rounded to base 5 (the table''s Units line); values may be
       rounded down to zero, so zeros are not necessarily true zeros, and totals across tables may differ
-      by minor amounts (note 7). Turnover bands are in GBP thousand. For most traders turnover is from
-      VAT returns for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes
-      VAT and includes other taxes (note 4).'
+      by minor amounts due to the disclosure control methods used (note 7). Turnover bands are in GBP
+      thousand. For most traders turnover is from VAT returns for a 12-month period, for 2025 the financial
+      year 2023/2024; it generally excludes VAT and includes other taxes (note 4).'
     unit: count
     aggregation: sum
     filters:
@@ -2428,9 +2444,9 @@ record_sets:
       Body'', band ''1000-1999''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental
       Business Register. Counts are control rounded to base 5 (the table''s Units line); values may be
       rounded down to zero, so zeros are not necessarily true zeros, and totals across tables may differ
-      by minor amounts (note 7). Turnover bands are in GBP thousand. For most traders turnover is from
-      VAT returns for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes
-      VAT and includes other taxes (note 4).'
+      by minor amounts due to the disclosure control methods used (note 7). Turnover bands are in GBP
+      thousand. For most traders turnover is from VAT returns for a 12-month period, for 2025 the financial
+      year 2023/2024; it generally excludes VAT and includes other taxes (note 4).'
     unit: count
     aggregation: sum
     filters:
@@ -2460,9 +2476,9 @@ record_sets:
       Body'', band ''2000-4999''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental
       Business Register. Counts are control rounded to base 5 (the table''s Units line); values may be
       rounded down to zero, so zeros are not necessarily true zeros, and totals across tables may differ
-      by minor amounts (note 7). Turnover bands are in GBP thousand. For most traders turnover is from
-      VAT returns for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes
-      VAT and includes other taxes (note 4).'
+      by minor amounts due to the disclosure control methods used (note 7). Turnover bands are in GBP
+      thousand. For most traders turnover is from VAT returns for a 12-month period, for 2025 the financial
+      year 2023/2024; it generally excludes VAT and includes other taxes (note 4).'
     unit: count
     aggregation: sum
     filters:
@@ -2492,9 +2508,9 @@ record_sets:
       Body'', band ''5000-9999''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental
       Business Register. Counts are control rounded to base 5 (the table''s Units line); values may be
       rounded down to zero, so zeros are not necessarily true zeros, and totals across tables may differ
-      by minor amounts (note 7). Turnover bands are in GBP thousand. For most traders turnover is from
-      VAT returns for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes
-      VAT and includes other taxes (note 4).'
+      by minor amounts due to the disclosure control methods used (note 7). Turnover bands are in GBP
+      thousand. For most traders turnover is from VAT returns for a 12-month period, for 2025 the financial
+      year 2023/2024; it generally excludes VAT and includes other taxes (note 4).'
     unit: count
     aggregation: sum
     filters:
@@ -2524,9 +2540,9 @@ record_sets:
       Body'', band ''10000-49999''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental
       Business Register. Counts are control rounded to base 5 (the table''s Units line); values may be
       rounded down to zero, so zeros are not necessarily true zeros, and totals across tables may differ
-      by minor amounts (note 7). Turnover bands are in GBP thousand. For most traders turnover is from
-      VAT returns for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes
-      VAT and includes other taxes (note 4).'
+      by minor amounts due to the disclosure control methods used (note 7). Turnover bands are in GBP
+      thousand. For most traders turnover is from VAT returns for a 12-month period, for 2025 the financial
+      year 2023/2024; it generally excludes VAT and includes other taxes (note 4).'
     unit: count
     aggregation: sum
     filters:
@@ -2556,9 +2572,9 @@ record_sets:
       Body'', band ''50000+''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental
       Business Register. Counts are control rounded to base 5 (the table''s Units line); values may be
       rounded down to zero, so zeros are not necessarily true zeros, and totals across tables may differ
-      by minor amounts (note 7). Turnover bands are in GBP thousand. For most traders turnover is from
-      VAT returns for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes
-      VAT and includes other taxes (note 4).'
+      by minor amounts due to the disclosure control methods used (note 7). Turnover bands are in GBP
+      thousand. For most traders turnover is from VAT returns for a 12-month period, for 2025 the financial
+      year 2023/2024; it generally excludes VAT and includes other taxes (note 4).'
     unit: count
     aggregation: sum
     filters:
@@ -2586,9 +2602,9 @@ record_sets:
       Body'', band ''Total''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental
       Business Register. Counts are control rounded to base 5 (the table''s Units line); values may be
       rounded down to zero, so zeros are not necessarily true zeros, and totals across tables may differ
-      by minor amounts (note 7). Turnover bands are in GBP thousand. For most traders turnover is from
-      VAT returns for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes
-      VAT and includes other taxes (note 4).'
+      by minor amounts due to the disclosure control methods used (note 7). Turnover bands are in GBP
+      thousand. For most traders turnover is from VAT returns for a 12-month period, for 2025 the financial
+      year 2023/2024; it generally excludes VAT and includes other taxes (note 4).'
     unit: count
     aggregation: sum
     expected_cell_type: number
@@ -2642,6 +2658,10 @@ record_sets:
       expected_value: 'Table 13 - Number of VAT and/or PAYE based enterprises by legal status, broad industry
         group and turnover sizebands (£000''s) [note 1] [note 2] [note 3] [note 4 ] [note 6] [note 7]  '
       label: table title
+    - column: A
+      row: 3
+      expected_value: 'Units: Counts (control rounded to base 5)'
+      label: units
     - column: AT
       row: 4
       expected_value: 5 - Central Government
@@ -2897,9 +2917,9 @@ record_sets:
       band ''0-49''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business
       Register. Counts are control rounded to base 5 (the table''s Units line); values may be rounded
       down to zero, so zeros are not necessarily true zeros, and totals across tables may differ by minor
-      amounts (note 7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns
-      for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes
-      other taxes (note 4).'
+      amounts due to the disclosure control methods used (note 7). Turnover bands are in GBP thousand.
+      For most traders turnover is from VAT returns for a 12-month period, for 2025 the financial year
+      2023/2024; it generally excludes VAT and includes other taxes (note 4).'
     unit: count
     aggregation: sum
     filters:
@@ -2929,9 +2949,9 @@ record_sets:
       band ''50-99''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business
       Register. Counts are control rounded to base 5 (the table''s Units line); values may be rounded
       down to zero, so zeros are not necessarily true zeros, and totals across tables may differ by minor
-      amounts (note 7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns
-      for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes
-      other taxes (note 4).'
+      amounts due to the disclosure control methods used (note 7). Turnover bands are in GBP thousand.
+      For most traders turnover is from VAT returns for a 12-month period, for 2025 the financial year
+      2023/2024; it generally excludes VAT and includes other taxes (note 4).'
     unit: count
     aggregation: sum
     filters:
@@ -2961,9 +2981,9 @@ record_sets:
       band ''100-249''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business
       Register. Counts are control rounded to base 5 (the table''s Units line); values may be rounded
       down to zero, so zeros are not necessarily true zeros, and totals across tables may differ by minor
-      amounts (note 7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns
-      for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes
-      other taxes (note 4).'
+      amounts due to the disclosure control methods used (note 7). Turnover bands are in GBP thousand.
+      For most traders turnover is from VAT returns for a 12-month period, for 2025 the financial year
+      2023/2024; it generally excludes VAT and includes other taxes (note 4).'
     unit: count
     aggregation: sum
     filters:
@@ -2993,9 +3013,9 @@ record_sets:
       band ''250-499''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business
       Register. Counts are control rounded to base 5 (the table''s Units line); values may be rounded
       down to zero, so zeros are not necessarily true zeros, and totals across tables may differ by minor
-      amounts (note 7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns
-      for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes
-      other taxes (note 4).'
+      amounts due to the disclosure control methods used (note 7). Turnover bands are in GBP thousand.
+      For most traders turnover is from VAT returns for a 12-month period, for 2025 the financial year
+      2023/2024; it generally excludes VAT and includes other taxes (note 4).'
     unit: count
     aggregation: sum
     filters:
@@ -3025,9 +3045,9 @@ record_sets:
       band ''500-999''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business
       Register. Counts are control rounded to base 5 (the table''s Units line); values may be rounded
       down to zero, so zeros are not necessarily true zeros, and totals across tables may differ by minor
-      amounts (note 7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns
-      for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes
-      other taxes (note 4).'
+      amounts due to the disclosure control methods used (note 7). Turnover bands are in GBP thousand.
+      For most traders turnover is from VAT returns for a 12-month period, for 2025 the financial year
+      2023/2024; it generally excludes VAT and includes other taxes (note 4).'
     unit: count
     aggregation: sum
     filters:
@@ -3057,9 +3077,9 @@ record_sets:
       band ''1000-1999''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business
       Register. Counts are control rounded to base 5 (the table''s Units line); values may be rounded
       down to zero, so zeros are not necessarily true zeros, and totals across tables may differ by minor
-      amounts (note 7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns
-      for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes
-      other taxes (note 4).'
+      amounts due to the disclosure control methods used (note 7). Turnover bands are in GBP thousand.
+      For most traders turnover is from VAT returns for a 12-month period, for 2025 the financial year
+      2023/2024; it generally excludes VAT and includes other taxes (note 4).'
     unit: count
     aggregation: sum
     filters:
@@ -3089,9 +3109,9 @@ record_sets:
       band ''2000-4999''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business
       Register. Counts are control rounded to base 5 (the table''s Units line); values may be rounded
       down to zero, so zeros are not necessarily true zeros, and totals across tables may differ by minor
-      amounts (note 7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns
-      for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes
-      other taxes (note 4).'
+      amounts due to the disclosure control methods used (note 7). Turnover bands are in GBP thousand.
+      For most traders turnover is from VAT returns for a 12-month period, for 2025 the financial year
+      2023/2024; it generally excludes VAT and includes other taxes (note 4).'
     unit: count
     aggregation: sum
     filters:
@@ -3121,9 +3141,9 @@ record_sets:
       band ''5000-9999''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business
       Register. Counts are control rounded to base 5 (the table''s Units line); values may be rounded
       down to zero, so zeros are not necessarily true zeros, and totals across tables may differ by minor
-      amounts (note 7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns
-      for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes
-      other taxes (note 4).'
+      amounts due to the disclosure control methods used (note 7). Turnover bands are in GBP thousand.
+      For most traders turnover is from VAT returns for a 12-month period, for 2025 the financial year
+      2023/2024; it generally excludes VAT and includes other taxes (note 4).'
     unit: count
     aggregation: sum
     filters:
@@ -3153,9 +3173,9 @@ record_sets:
       band ''10000-49999''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental
       Business Register. Counts are control rounded to base 5 (the table''s Units line); values may be
       rounded down to zero, so zeros are not necessarily true zeros, and totals across tables may differ
-      by minor amounts (note 7). Turnover bands are in GBP thousand. For most traders turnover is from
-      VAT returns for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes
-      VAT and includes other taxes (note 4).'
+      by minor amounts due to the disclosure control methods used (note 7). Turnover bands are in GBP
+      thousand. For most traders turnover is from VAT returns for a 12-month period, for 2025 the financial
+      year 2023/2024; it generally excludes VAT and includes other taxes (note 4).'
     unit: count
     aggregation: sum
     filters:
@@ -3185,9 +3205,9 @@ record_sets:
       band ''50000+''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business
       Register. Counts are control rounded to base 5 (the table''s Units line); values may be rounded
       down to zero, so zeros are not necessarily true zeros, and totals across tables may differ by minor
-      amounts (note 7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns
-      for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes
-      other taxes (note 4).'
+      amounts due to the disclosure control methods used (note 7). Turnover bands are in GBP thousand.
+      For most traders turnover is from VAT returns for a 12-month period, for 2025 the financial year
+      2023/2024; it generally excludes VAT and includes other taxes (note 4).'
     unit: count
     aggregation: sum
     filters:
@@ -3215,9 +3235,9 @@ record_sets:
       band ''Total''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business
       Register. Counts are control rounded to base 5 (the table''s Units line); values may be rounded
       down to zero, so zeros are not necessarily true zeros, and totals across tables may differ by minor
-      amounts (note 7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns
-      for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes
-      other taxes (note 4).'
+      amounts due to the disclosure control methods used (note 7). Turnover bands are in GBP thousand.
+      For most traders turnover is from VAT returns for a 12-month period, for 2025 the financial year
+      2023/2024; it generally excludes VAT and includes other taxes (note 4).'
     unit: count
     aggregation: sum
     expected_cell_type: number
@@ -3271,6 +3291,10 @@ record_sets:
       expected_value: 'Table 13 - Number of VAT and/or PAYE based enterprises by legal status, broad industry
         group and turnover sizebands (£000''s) [note 1] [note 2] [note 3] [note 4 ] [note 6] [note 7]  '
       label: table title
+    - column: A
+      row: 3
+      expected_value: 'Units: Counts (control rounded to base 5)'
+      label: units
     - column: BE
       row: 4
       expected_value: 6 - Local Authority
@@ -3526,9 +3550,9 @@ record_sets:
       band ''0-49''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business
       Register. Counts are control rounded to base 5 (the table''s Units line); values may be rounded
       down to zero, so zeros are not necessarily true zeros, and totals across tables may differ by minor
-      amounts (note 7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns
-      for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes
-      other taxes (note 4).'
+      amounts due to the disclosure control methods used (note 7). Turnover bands are in GBP thousand.
+      For most traders turnover is from VAT returns for a 12-month period, for 2025 the financial year
+      2023/2024; it generally excludes VAT and includes other taxes (note 4).'
     unit: count
     aggregation: sum
     filters:
@@ -3558,9 +3582,9 @@ record_sets:
       band ''50-99''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business
       Register. Counts are control rounded to base 5 (the table''s Units line); values may be rounded
       down to zero, so zeros are not necessarily true zeros, and totals across tables may differ by minor
-      amounts (note 7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns
-      for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes
-      other taxes (note 4).'
+      amounts due to the disclosure control methods used (note 7). Turnover bands are in GBP thousand.
+      For most traders turnover is from VAT returns for a 12-month period, for 2025 the financial year
+      2023/2024; it generally excludes VAT and includes other taxes (note 4).'
     unit: count
     aggregation: sum
     filters:
@@ -3590,9 +3614,9 @@ record_sets:
       band ''100-249''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business
       Register. Counts are control rounded to base 5 (the table''s Units line); values may be rounded
       down to zero, so zeros are not necessarily true zeros, and totals across tables may differ by minor
-      amounts (note 7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns
-      for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes
-      other taxes (note 4).'
+      amounts due to the disclosure control methods used (note 7). Turnover bands are in GBP thousand.
+      For most traders turnover is from VAT returns for a 12-month period, for 2025 the financial year
+      2023/2024; it generally excludes VAT and includes other taxes (note 4).'
     unit: count
     aggregation: sum
     filters:
@@ -3622,9 +3646,9 @@ record_sets:
       band ''250-499''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business
       Register. Counts are control rounded to base 5 (the table''s Units line); values may be rounded
       down to zero, so zeros are not necessarily true zeros, and totals across tables may differ by minor
-      amounts (note 7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns
-      for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes
-      other taxes (note 4).'
+      amounts due to the disclosure control methods used (note 7). Turnover bands are in GBP thousand.
+      For most traders turnover is from VAT returns for a 12-month period, for 2025 the financial year
+      2023/2024; it generally excludes VAT and includes other taxes (note 4).'
     unit: count
     aggregation: sum
     filters:
@@ -3654,9 +3678,9 @@ record_sets:
       band ''500-999''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business
       Register. Counts are control rounded to base 5 (the table''s Units line); values may be rounded
       down to zero, so zeros are not necessarily true zeros, and totals across tables may differ by minor
-      amounts (note 7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns
-      for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes
-      other taxes (note 4).'
+      amounts due to the disclosure control methods used (note 7). Turnover bands are in GBP thousand.
+      For most traders turnover is from VAT returns for a 12-month period, for 2025 the financial year
+      2023/2024; it generally excludes VAT and includes other taxes (note 4).'
     unit: count
     aggregation: sum
     filters:
@@ -3686,9 +3710,9 @@ record_sets:
       band ''1000-1999''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business
       Register. Counts are control rounded to base 5 (the table''s Units line); values may be rounded
       down to zero, so zeros are not necessarily true zeros, and totals across tables may differ by minor
-      amounts (note 7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns
-      for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes
-      other taxes (note 4).'
+      amounts due to the disclosure control methods used (note 7). Turnover bands are in GBP thousand.
+      For most traders turnover is from VAT returns for a 12-month period, for 2025 the financial year
+      2023/2024; it generally excludes VAT and includes other taxes (note 4).'
     unit: count
     aggregation: sum
     filters:
@@ -3718,9 +3742,9 @@ record_sets:
       band ''2000-4999''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business
       Register. Counts are control rounded to base 5 (the table''s Units line); values may be rounded
       down to zero, so zeros are not necessarily true zeros, and totals across tables may differ by minor
-      amounts (note 7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns
-      for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes
-      other taxes (note 4).'
+      amounts due to the disclosure control methods used (note 7). Turnover bands are in GBP thousand.
+      For most traders turnover is from VAT returns for a 12-month period, for 2025 the financial year
+      2023/2024; it generally excludes VAT and includes other taxes (note 4).'
     unit: count
     aggregation: sum
     filters:
@@ -3750,9 +3774,9 @@ record_sets:
       band ''5000-9999''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business
       Register. Counts are control rounded to base 5 (the table''s Units line); values may be rounded
       down to zero, so zeros are not necessarily true zeros, and totals across tables may differ by minor
-      amounts (note 7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns
-      for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes
-      other taxes (note 4).'
+      amounts due to the disclosure control methods used (note 7). Turnover bands are in GBP thousand.
+      For most traders turnover is from VAT returns for a 12-month period, for 2025 the financial year
+      2023/2024; it generally excludes VAT and includes other taxes (note 4).'
     unit: count
     aggregation: sum
     filters:
@@ -3782,9 +3806,9 @@ record_sets:
       band ''10000-49999''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental
       Business Register. Counts are control rounded to base 5 (the table''s Units line); values may be
       rounded down to zero, so zeros are not necessarily true zeros, and totals across tables may differ
-      by minor amounts (note 7). Turnover bands are in GBP thousand. For most traders turnover is from
-      VAT returns for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes
-      VAT and includes other taxes (note 4).'
+      by minor amounts due to the disclosure control methods used (note 7). Turnover bands are in GBP
+      thousand. For most traders turnover is from VAT returns for a 12-month period, for 2025 the financial
+      year 2023/2024; it generally excludes VAT and includes other taxes (note 4).'
     unit: count
     aggregation: sum
     filters:
@@ -3814,9 +3838,9 @@ record_sets:
       band ''50000+''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business
       Register. Counts are control rounded to base 5 (the table''s Units line); values may be rounded
       down to zero, so zeros are not necessarily true zeros, and totals across tables may differ by minor
-      amounts (note 7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns
-      for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes
-      other taxes (note 4).'
+      amounts due to the disclosure control methods used (note 7). Turnover bands are in GBP thousand.
+      For most traders turnover is from VAT returns for a 12-month period, for 2025 the financial year
+      2023/2024; it generally excludes VAT and includes other taxes (note 4).'
     unit: count
     aggregation: sum
     filters:
@@ -3844,9 +3868,9 @@ record_sets:
       band ''Total''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business
       Register. Counts are control rounded to base 5 (the table''s Units line); values may be rounded
       down to zero, so zeros are not necessarily true zeros, and totals across tables may differ by minor
-      amounts (note 7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns
-      for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes
-      other taxes (note 4).'
+      amounts due to the disclosure control methods used (note 7). Turnover bands are in GBP thousand.
+      For most traders turnover is from VAT returns for a 12-month period, for 2025 the financial year
+      2023/2024; it generally excludes VAT and includes other taxes (note 4).'
     unit: count
     aggregation: sum
     expected_cell_type: number
@@ -3900,6 +3924,10 @@ record_sets:
       expected_value: 'Table 13 - Number of VAT and/or PAYE based enterprises by legal status, broad industry
         group and turnover sizebands (£000''s) [note 1] [note 2] [note 3] [note 4 ] [note 6] [note 7]  '
       label: table title
+    - column: A
+      row: 3
+      expected_value: 'Units: Counts (control rounded to base 5)'
+      label: units
     - column: BP
       row: 4
       expected_value: 7 - Non-profit Body or Mutual Association
@@ -4155,9 +4183,9 @@ record_sets:
       Mutual Association'', band ''0-49''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental
       Business Register. Counts are control rounded to base 5 (the table''s Units line); values may be
       rounded down to zero, so zeros are not necessarily true zeros, and totals across tables may differ
-      by minor amounts (note 7). Turnover bands are in GBP thousand. For most traders turnover is from
-      VAT returns for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes
-      VAT and includes other taxes (note 4).'
+      by minor amounts due to the disclosure control methods used (note 7). Turnover bands are in GBP
+      thousand. For most traders turnover is from VAT returns for a 12-month period, for 2025 the financial
+      year 2023/2024; it generally excludes VAT and includes other taxes (note 4).'
     unit: count
     aggregation: sum
     filters:
@@ -4187,9 +4215,9 @@ record_sets:
       Mutual Association'', band ''50-99''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental
       Business Register. Counts are control rounded to base 5 (the table''s Units line); values may be
       rounded down to zero, so zeros are not necessarily true zeros, and totals across tables may differ
-      by minor amounts (note 7). Turnover bands are in GBP thousand. For most traders turnover is from
-      VAT returns for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes
-      VAT and includes other taxes (note 4).'
+      by minor amounts due to the disclosure control methods used (note 7). Turnover bands are in GBP
+      thousand. For most traders turnover is from VAT returns for a 12-month period, for 2025 the financial
+      year 2023/2024; it generally excludes VAT and includes other taxes (note 4).'
     unit: count
     aggregation: sum
     filters:
@@ -4219,9 +4247,9 @@ record_sets:
       Mutual Association'', band ''100-249''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental
       Business Register. Counts are control rounded to base 5 (the table''s Units line); values may be
       rounded down to zero, so zeros are not necessarily true zeros, and totals across tables may differ
-      by minor amounts (note 7). Turnover bands are in GBP thousand. For most traders turnover is from
-      VAT returns for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes
-      VAT and includes other taxes (note 4).'
+      by minor amounts due to the disclosure control methods used (note 7). Turnover bands are in GBP
+      thousand. For most traders turnover is from VAT returns for a 12-month period, for 2025 the financial
+      year 2023/2024; it generally excludes VAT and includes other taxes (note 4).'
     unit: count
     aggregation: sum
     filters:
@@ -4251,9 +4279,9 @@ record_sets:
       Mutual Association'', band ''250-499''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental
       Business Register. Counts are control rounded to base 5 (the table''s Units line); values may be
       rounded down to zero, so zeros are not necessarily true zeros, and totals across tables may differ
-      by minor amounts (note 7). Turnover bands are in GBP thousand. For most traders turnover is from
-      VAT returns for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes
-      VAT and includes other taxes (note 4).'
+      by minor amounts due to the disclosure control methods used (note 7). Turnover bands are in GBP
+      thousand. For most traders turnover is from VAT returns for a 12-month period, for 2025 the financial
+      year 2023/2024; it generally excludes VAT and includes other taxes (note 4).'
     unit: count
     aggregation: sum
     filters:
@@ -4283,9 +4311,9 @@ record_sets:
       Mutual Association'', band ''500-999''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental
       Business Register. Counts are control rounded to base 5 (the table''s Units line); values may be
       rounded down to zero, so zeros are not necessarily true zeros, and totals across tables may differ
-      by minor amounts (note 7). Turnover bands are in GBP thousand. For most traders turnover is from
-      VAT returns for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes
-      VAT and includes other taxes (note 4).'
+      by minor amounts due to the disclosure control methods used (note 7). Turnover bands are in GBP
+      thousand. For most traders turnover is from VAT returns for a 12-month period, for 2025 the financial
+      year 2023/2024; it generally excludes VAT and includes other taxes (note 4).'
     unit: count
     aggregation: sum
     filters:
@@ -4315,9 +4343,9 @@ record_sets:
       Mutual Association'', band ''1000-1999''. VAT and/or PAYE based enterprises on a snapshot of the
       Inter-Departmental Business Register. Counts are control rounded to base 5 (the table''s Units line);
       values may be rounded down to zero, so zeros are not necessarily true zeros, and totals across tables
-      may differ by minor amounts (note 7). Turnover bands are in GBP thousand. For most traders turnover
-      is from VAT returns for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes
-      VAT and includes other taxes (note 4).'
+      may differ by minor amounts due to the disclosure control methods used (note 7). Turnover bands
+      are in GBP thousand. For most traders turnover is from VAT returns for a 12-month period, for 2025
+      the financial year 2023/2024; it generally excludes VAT and includes other taxes (note 4).'
     unit: count
     aggregation: sum
     filters:
@@ -4347,9 +4375,9 @@ record_sets:
       Mutual Association'', band ''2000-4999''. VAT and/or PAYE based enterprises on a snapshot of the
       Inter-Departmental Business Register. Counts are control rounded to base 5 (the table''s Units line);
       values may be rounded down to zero, so zeros are not necessarily true zeros, and totals across tables
-      may differ by minor amounts (note 7). Turnover bands are in GBP thousand. For most traders turnover
-      is from VAT returns for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes
-      VAT and includes other taxes (note 4).'
+      may differ by minor amounts due to the disclosure control methods used (note 7). Turnover bands
+      are in GBP thousand. For most traders turnover is from VAT returns for a 12-month period, for 2025
+      the financial year 2023/2024; it generally excludes VAT and includes other taxes (note 4).'
     unit: count
     aggregation: sum
     filters:
@@ -4379,9 +4407,9 @@ record_sets:
       Mutual Association'', band ''5000-9999''. VAT and/or PAYE based enterprises on a snapshot of the
       Inter-Departmental Business Register. Counts are control rounded to base 5 (the table''s Units line);
       values may be rounded down to zero, so zeros are not necessarily true zeros, and totals across tables
-      may differ by minor amounts (note 7). Turnover bands are in GBP thousand. For most traders turnover
-      is from VAT returns for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes
-      VAT and includes other taxes (note 4).'
+      may differ by minor amounts due to the disclosure control methods used (note 7). Turnover bands
+      are in GBP thousand. For most traders turnover is from VAT returns for a 12-month period, for 2025
+      the financial year 2023/2024; it generally excludes VAT and includes other taxes (note 4).'
     unit: count
     aggregation: sum
     filters:
@@ -4411,9 +4439,9 @@ record_sets:
       Mutual Association'', band ''10000-49999''. VAT and/or PAYE based enterprises on a snapshot of the
       Inter-Departmental Business Register. Counts are control rounded to base 5 (the table''s Units line);
       values may be rounded down to zero, so zeros are not necessarily true zeros, and totals across tables
-      may differ by minor amounts (note 7). Turnover bands are in GBP thousand. For most traders turnover
-      is from VAT returns for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes
-      VAT and includes other taxes (note 4).'
+      may differ by minor amounts due to the disclosure control methods used (note 7). Turnover bands
+      are in GBP thousand. For most traders turnover is from VAT returns for a 12-month period, for 2025
+      the financial year 2023/2024; it generally excludes VAT and includes other taxes (note 4).'
     unit: count
     aggregation: sum
     filters:
@@ -4443,9 +4471,9 @@ record_sets:
       Mutual Association'', band ''50000+''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental
       Business Register. Counts are control rounded to base 5 (the table''s Units line); values may be
       rounded down to zero, so zeros are not necessarily true zeros, and totals across tables may differ
-      by minor amounts (note 7). Turnover bands are in GBP thousand. For most traders turnover is from
-      VAT returns for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes
-      VAT and includes other taxes (note 4).'
+      by minor amounts due to the disclosure control methods used (note 7). Turnover bands are in GBP
+      thousand. For most traders turnover is from VAT returns for a 12-month period, for 2025 the financial
+      year 2023/2024; it generally excludes VAT and includes other taxes (note 4).'
     unit: count
     aggregation: sum
     filters:
@@ -4473,9 +4501,9 @@ record_sets:
       Mutual Association'', band ''Total''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental
       Business Register. Counts are control rounded to base 5 (the table''s Units line); values may be
       rounded down to zero, so zeros are not necessarily true zeros, and totals across tables may differ
-      by minor amounts (note 7). Turnover bands are in GBP thousand. For most traders turnover is from
-      VAT returns for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes
-      VAT and includes other taxes (note 4).'
+      by minor amounts due to the disclosure control methods used (note 7). Turnover bands are in GBP
+      thousand. For most traders turnover is from VAT returns for a 12-month period, for 2025 the financial
+      year 2023/2024; it generally excludes VAT and includes other taxes (note 4).'
     unit: count
     aggregation: sum
     expected_cell_type: number
@@ -4522,6 +4550,10 @@ record_sets:
       expected_value: 'Table 13 - Number of VAT and/or PAYE based enterprises by legal status, broad industry
         group and turnover sizebands (£000''s) [note 1] [note 2] [note 3] [note 4 ] [note 6] [note 7]  '
       label: table title
+    - column: A
+      row: 3
+      expected_value: 'Units: Counts (control rounded to base 5)'
+      label: units
     - column: CA
       row: 4
       expected_value: Total
@@ -4776,10 +4808,10 @@ record_sets:
       industry group and turnover size band (GBP thousand)), column CA: block ''Total'', band ''0-49''.
       VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
       are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
-      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts (note
-      7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns for a 12-month
-      period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes other taxes
-      (note 4).'
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Turnover bands are in GBP thousand. For most traders
+      turnover is from VAT returns for a 12-month period, for 2025 the financial year 2023/2024; it generally
+      excludes VAT and includes other taxes (note 4).'
     unit: count
     aggregation: sum
     filters:
@@ -4808,10 +4840,10 @@ record_sets:
       industry group and turnover size band (GBP thousand)), column CB: block ''Total'', band ''50-99''.
       VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
       are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
-      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts (note
-      7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns for a 12-month
-      period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes other taxes
-      (note 4).'
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Turnover bands are in GBP thousand. For most traders
+      turnover is from VAT returns for a 12-month period, for 2025 the financial year 2023/2024; it generally
+      excludes VAT and includes other taxes (note 4).'
     unit: count
     aggregation: sum
     filters:
@@ -4840,10 +4872,10 @@ record_sets:
       industry group and turnover size band (GBP thousand)), column CC: block ''Total'', band ''100-249''.
       VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
       are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
-      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts (note
-      7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns for a 12-month
-      period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes other taxes
-      (note 4).'
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Turnover bands are in GBP thousand. For most traders
+      turnover is from VAT returns for a 12-month period, for 2025 the financial year 2023/2024; it generally
+      excludes VAT and includes other taxes (note 4).'
     unit: count
     aggregation: sum
     filters:
@@ -4872,10 +4904,10 @@ record_sets:
       industry group and turnover size band (GBP thousand)), column CD: block ''Total'', band ''250-499''.
       VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
       are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
-      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts (note
-      7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns for a 12-month
-      period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes other taxes
-      (note 4).'
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Turnover bands are in GBP thousand. For most traders
+      turnover is from VAT returns for a 12-month period, for 2025 the financial year 2023/2024; it generally
+      excludes VAT and includes other taxes (note 4).'
     unit: count
     aggregation: sum
     filters:
@@ -4904,10 +4936,10 @@ record_sets:
       industry group and turnover size band (GBP thousand)), column CE: block ''Total'', band ''500-999''.
       VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
       are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
-      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts (note
-      7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns for a 12-month
-      period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes other taxes
-      (note 4).'
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Turnover bands are in GBP thousand. For most traders
+      turnover is from VAT returns for a 12-month period, for 2025 the financial year 2023/2024; it generally
+      excludes VAT and includes other taxes (note 4).'
     unit: count
     aggregation: sum
     filters:
@@ -4936,10 +4968,10 @@ record_sets:
       industry group and turnover size band (GBP thousand)), column CF: block ''Total'', band ''1000-1999''.
       VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
       are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
-      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts (note
-      7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns for a 12-month
-      period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes other taxes
-      (note 4).'
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Turnover bands are in GBP thousand. For most traders
+      turnover is from VAT returns for a 12-month period, for 2025 the financial year 2023/2024; it generally
+      excludes VAT and includes other taxes (note 4).'
     unit: count
     aggregation: sum
     filters:
@@ -4968,10 +5000,10 @@ record_sets:
       industry group and turnover size band (GBP thousand)), column CG: block ''Total'', band ''2000-4999''.
       VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
       are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
-      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts (note
-      7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns for a 12-month
-      period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes other taxes
-      (note 4).'
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Turnover bands are in GBP thousand. For most traders
+      turnover is from VAT returns for a 12-month period, for 2025 the financial year 2023/2024; it generally
+      excludes VAT and includes other taxes (note 4).'
     unit: count
     aggregation: sum
     filters:
@@ -5000,10 +5032,10 @@ record_sets:
       industry group and turnover size band (GBP thousand)), column CH: block ''Total'', band ''5000-9999''.
       VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
       are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
-      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts (note
-      7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns for a 12-month
-      period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes other taxes
-      (note 4).'
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Turnover bands are in GBP thousand. For most traders
+      turnover is from VAT returns for a 12-month period, for 2025 the financial year 2023/2024; it generally
+      excludes VAT and includes other taxes (note 4).'
     unit: count
     aggregation: sum
     filters:
@@ -5032,10 +5064,10 @@ record_sets:
       industry group and turnover size band (GBP thousand)), column CI: block ''Total'', band ''10000-49999''.
       VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
       are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
-      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts (note
-      7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns for a 12-month
-      period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes other taxes
-      (note 4).'
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Turnover bands are in GBP thousand. For most traders
+      turnover is from VAT returns for a 12-month period, for 2025 the financial year 2023/2024; it generally
+      excludes VAT and includes other taxes (note 4).'
     unit: count
     aggregation: sum
     filters:
@@ -5064,10 +5096,10 @@ record_sets:
       industry group and turnover size band (GBP thousand)), column CJ: block ''Total'', band ''50000+''.
       VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
       are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
-      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts (note
-      7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns for a 12-month
-      period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes other taxes
-      (note 4).'
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Turnover bands are in GBP thousand. For most traders
+      turnover is from VAT returns for a 12-month period, for 2025 the financial year 2023/2024; it generally
+      excludes VAT and includes other taxes (note 4).'
     unit: count
     aggregation: sum
     filters:
@@ -5094,10 +5126,10 @@ record_sets:
       industry group and turnover size band (GBP thousand)), column CK: block ''Total'', band ''Total''.
       VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
       are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
-      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts (note
-      7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns for a 12-month
-      period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes other taxes
-      (note 4).'
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Turnover bands are in GBP thousand. For most traders
+      turnover is from VAT returns for a 12-month period, for 2025 the financial year 2023/2024; it generally
+      excludes VAT and includes other taxes (note 4).'
     unit: count
     aggregation: sum
     expected_cell_type: number

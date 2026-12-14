@@ -715,7 +715,8 @@ field contracts, overlaps and the files still to fetch are in
   `ons-uk-business-legal-status-industry-turnover-2025`,
   `ons-uk-business-legal-status-region-turnover-2025`; 4,144 facts). Enterprises by legal
   status crossed with broad industry group or region and employment or turnover size band.
-  The tables' shared totals are kept as each prints them (note 7).
+  The tables' shared totals are kept as each prints them; note 7 says totals across tables may
+  differ by minor amounts.
 - **Supply and use tables, Blue Book 2026, 2024** (`ons-supply-use-industry-accounts-margins-2024`,
   728 facts). Table 2's industry account rows and Table 1's distributors' trading margins.
 - **Public sector employment by industry** (`ons-public-sector-employment-by-industry-june-2026`,

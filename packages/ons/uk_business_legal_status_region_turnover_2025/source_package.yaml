@@ -14,20 +14,21 @@
 #
 # Tables 12, 13 and 15 overlap. The United Kingdom row counts the same enterprises as
 # Table 13's Total row, and its Total column as Table 12's grand totals. 19 of its 88
-# cells differ from those tables' cells, by at most 10. Each table is control rounded on
-# its own, so "totals across tables may differ by minor amounts" (note 7). Chronicle keeps
+# cells differ from those tables' cells, by at most 10. Note 7: "Totals across tables may
+# differ by minor amounts due to the disclosure control methods used." Chronicle keeps
 # every printed cell and does not reconcile them; the semantic keys of the overlapping
 # cells repeat across the three packages, and a consumer chooses one table for each use.
 #
 # VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business
 # Register. Counts are control rounded to base 5 (the table's Units line); values may be
 # rounded down to zero, so zeros are not necessarily true zeros, and totals across tables
-# may differ by minor amounts (note 7). Turnover bands are in GBP thousand. For most
-# traders turnover is from VAT returns for a 12-month period, for 2025 the financial year
-# 2023/2024; it generally excludes VAT and includes other taxes (note 4). An enterprise is
-# placed at its main operating site or head office (note 3). The curated packages
-# ons-uk-business-firm-targets-2025 and ons-uk-business-firm-sector-targets-2025 extract
-# other tables of the same edition and are left unchanged.
+# may differ by minor amounts due to the disclosure control methods used (note 7).
+# Turnover bands are in GBP thousand. For most traders turnover is from VAT returns for a
+# 12-month period, for 2025 the financial year 2023/2024; it generally excludes VAT and
+# includes other taxes (note 4). An enterprise is placed at its main operating site or
+# head office (note 3). The curated packages ons-uk-business-firm-targets-2025 and
+# ons-uk-business-firm-sector-targets-2025 extract other tables of the same edition and
+# are left unchanged.
 schema_version: ledger.source_package.v1
 package_id: ons-uk-business-legal-status-region-turnover-2025
 label: 'ONS UK business: activity, size and location 2025, Table 15: enterprises by legal status, region
@@ -107,6 +108,10 @@ record_sets:
       expected_value: 'Table 15 - Number of VAT and/or PAYE based enterprises by legal status, region
         and turnover sizebands (£000''s) [note 1] [note 2] [note 3] [note 4] [note 6] [note 7]  '
       label: table title
+    - column: A
+      row: 3
+      expected_value: 'Units: Counts (control rounded to base 5)'
+      label: units
     - column: B
       row: 4
       expected_value: 1 - Company (incl. Building Society)
@@ -154,7 +159,7 @@ record_sets:
     geography_level: region
     geography_name: North East
     geography_vintage: current
-    table_record_kind: total
+    table_record_kind: detail
   - value_id: e12000002
     label: North West
     ordinal: 5
@@ -165,7 +170,7 @@ record_sets:
     geography_level: region
     geography_name: North West
     geography_vintage: current
-    table_record_kind: total
+    table_record_kind: detail
   - value_id: e12000003
     label: Yorkshire and The Humber
     ordinal: 6
@@ -176,7 +181,7 @@ record_sets:
     geography_level: region
     geography_name: Yorkshire and The Humber
     geography_vintage: current
-    table_record_kind: total
+    table_record_kind: detail
   - value_id: e12000004
     label: East Midlands
     ordinal: 7
@@ -187,7 +192,7 @@ record_sets:
     geography_level: region
     geography_name: East Midlands
     geography_vintage: current
-    table_record_kind: total
+    table_record_kind: detail
   - value_id: e12000005
     label: West Midlands
     ordinal: 8
@@ -198,7 +203,7 @@ record_sets:
     geography_level: region
     geography_name: West Midlands
     geography_vintage: current
-    table_record_kind: total
+    table_record_kind: detail
   - value_id: e12000006
     label: East of England
     ordinal: 9
@@ -209,7 +214,7 @@ record_sets:
     geography_level: region
     geography_name: East of England
     geography_vintage: current
-    table_record_kind: total
+    table_record_kind: detail
   - value_id: e12000007
     label: London
     ordinal: 10
@@ -220,7 +225,7 @@ record_sets:
     geography_level: region
     geography_name: London
     geography_vintage: current
-    table_record_kind: total
+    table_record_kind: detail
   - value_id: e12000008
     label: South East
     ordinal: 11
@@ -231,7 +236,7 @@ record_sets:
     geography_level: region
     geography_name: South East
     geography_vintage: current
-    table_record_kind: total
+    table_record_kind: detail
   - value_id: e12000009
     label: South West
     ordinal: 12
@@ -242,7 +247,7 @@ record_sets:
     geography_level: region
     geography_name: South West
     geography_vintage: current
-    table_record_kind: total
+    table_record_kind: detail
   - value_id: w92000004
     label: Wales
     ordinal: 13
@@ -253,7 +258,7 @@ record_sets:
     geography_level: country
     geography_name: Wales
     geography_vintage: current
-    table_record_kind: total
+    table_record_kind: detail
   - value_id: s92000003
     label: Scotland
     ordinal: 14
@@ -264,7 +269,7 @@ record_sets:
     geography_level: country
     geography_name: Scotland
     geography_vintage: current
-    table_record_kind: total
+    table_record_kind: detail
   - value_id: n92000002
     label: Northern Ireland
     ordinal: 15
@@ -275,7 +280,7 @@ record_sets:
     geography_level: country
     geography_name: Northern Ireland
     geography_vintage: current
-    table_record_kind: total
+    table_record_kind: detail
   measures:
   - measure_id: band_0_49k
     label: Enterprises, Company (incl. Building Society), turnover GBP 0-49 thousand
@@ -296,9 +301,10 @@ record_sets:
       band ''0-49''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business
       Register. Counts are control rounded to base 5 (the table''s Units line); values may be rounded
       down to zero, so zeros are not necessarily true zeros, and totals across tables may differ by minor
-      amounts (note 7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns
-      for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes
-      other taxes (note 4). An enterprise is placed at its main operating site or head office (note 3).'
+      amounts due to the disclosure control methods used (note 7). Turnover bands are in GBP thousand.
+      For most traders turnover is from VAT returns for a 12-month period, for 2025 the financial year
+      2023/2024; it generally excludes VAT and includes other taxes (note 4). An enterprise is placed
+      at its main operating site or head office (note 3).'
     unit: count
     aggregation: sum
     filters:
@@ -328,9 +334,10 @@ record_sets:
       band ''50-99''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business
       Register. Counts are control rounded to base 5 (the table''s Units line); values may be rounded
       down to zero, so zeros are not necessarily true zeros, and totals across tables may differ by minor
-      amounts (note 7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns
-      for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes
-      other taxes (note 4). An enterprise is placed at its main operating site or head office (note 3).'
+      amounts due to the disclosure control methods used (note 7). Turnover bands are in GBP thousand.
+      For most traders turnover is from VAT returns for a 12-month period, for 2025 the financial year
+      2023/2024; it generally excludes VAT and includes other taxes (note 4). An enterprise is placed
+      at its main operating site or head office (note 3).'
     unit: count
     aggregation: sum
     filters:
@@ -360,9 +367,10 @@ record_sets:
       band ''100-249''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business
       Register. Counts are control rounded to base 5 (the table''s Units line); values may be rounded
       down to zero, so zeros are not necessarily true zeros, and totals across tables may differ by minor
-      amounts (note 7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns
-      for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes
-      other taxes (note 4). An enterprise is placed at its main operating site or head office (note 3).'
+      amounts due to the disclosure control methods used (note 7). Turnover bands are in GBP thousand.
+      For most traders turnover is from VAT returns for a 12-month period, for 2025 the financial year
+      2023/2024; it generally excludes VAT and includes other taxes (note 4). An enterprise is placed
+      at its main operating site or head office (note 3).'
     unit: count
     aggregation: sum
     filters:
@@ -392,9 +400,10 @@ record_sets:
       band ''250-499''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business
       Register. Counts are control rounded to base 5 (the table''s Units line); values may be rounded
       down to zero, so zeros are not necessarily true zeros, and totals across tables may differ by minor
-      amounts (note 7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns
-      for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes
-      other taxes (note 4). An enterprise is placed at its main operating site or head office (note 3).'
+      amounts due to the disclosure control methods used (note 7). Turnover bands are in GBP thousand.
+      For most traders turnover is from VAT returns for a 12-month period, for 2025 the financial year
+      2023/2024; it generally excludes VAT and includes other taxes (note 4). An enterprise is placed
+      at its main operating site or head office (note 3).'
     unit: count
     aggregation: sum
     filters:
@@ -424,9 +433,10 @@ record_sets:
       band ''500-999''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business
       Register. Counts are control rounded to base 5 (the table''s Units line); values may be rounded
       down to zero, so zeros are not necessarily true zeros, and totals across tables may differ by minor
-      amounts (note 7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns
-      for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes
-      other taxes (note 4). An enterprise is placed at its main operating site or head office (note 3).'
+      amounts due to the disclosure control methods used (note 7). Turnover bands are in GBP thousand.
+      For most traders turnover is from VAT returns for a 12-month period, for 2025 the financial year
+      2023/2024; it generally excludes VAT and includes other taxes (note 4). An enterprise is placed
+      at its main operating site or head office (note 3).'
     unit: count
     aggregation: sum
     filters:
@@ -456,9 +466,10 @@ record_sets:
       band ''1000-1999''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business
       Register. Counts are control rounded to base 5 (the table''s Units line); values may be rounded
       down to zero, so zeros are not necessarily true zeros, and totals across tables may differ by minor
-      amounts (note 7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns
-      for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes
-      other taxes (note 4). An enterprise is placed at its main operating site or head office (note 3).'
+      amounts due to the disclosure control methods used (note 7). Turnover bands are in GBP thousand.
+      For most traders turnover is from VAT returns for a 12-month period, for 2025 the financial year
+      2023/2024; it generally excludes VAT and includes other taxes (note 4). An enterprise is placed
+      at its main operating site or head office (note 3).'
     unit: count
     aggregation: sum
     filters:
@@ -488,9 +499,10 @@ record_sets:
       band ''2000-4999''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business
       Register. Counts are control rounded to base 5 (the table''s Units line); values may be rounded
       down to zero, so zeros are not necessarily true zeros, and totals across tables may differ by minor
-      amounts (note 7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns
-      for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes
-      other taxes (note 4). An enterprise is placed at its main operating site or head office (note 3).'
+      amounts due to the disclosure control methods used (note 7). Turnover bands are in GBP thousand.
+      For most traders turnover is from VAT returns for a 12-month period, for 2025 the financial year
+      2023/2024; it generally excludes VAT and includes other taxes (note 4). An enterprise is placed
+      at its main operating site or head office (note 3).'
     unit: count
     aggregation: sum
     filters:
@@ -520,9 +532,10 @@ record_sets:
       band ''5000-9999''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business
       Register. Counts are control rounded to base 5 (the table''s Units line); values may be rounded
       down to zero, so zeros are not necessarily true zeros, and totals across tables may differ by minor
-      amounts (note 7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns
-      for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes
-      other taxes (note 4). An enterprise is placed at its main operating site or head office (note 3).'
+      amounts due to the disclosure control methods used (note 7). Turnover bands are in GBP thousand.
+      For most traders turnover is from VAT returns for a 12-month period, for 2025 the financial year
+      2023/2024; it generally excludes VAT and includes other taxes (note 4). An enterprise is placed
+      at its main operating site or head office (note 3).'
     unit: count
     aggregation: sum
     filters:
@@ -552,10 +565,10 @@ record_sets:
       band ''10000-49999''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental
       Business Register. Counts are control rounded to base 5 (the table''s Units line); values may be
       rounded down to zero, so zeros are not necessarily true zeros, and totals across tables may differ
-      by minor amounts (note 7). Turnover bands are in GBP thousand. For most traders turnover is from
-      VAT returns for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes
-      VAT and includes other taxes (note 4). An enterprise is placed at its main operating site or head
-      office (note 3).'
+      by minor amounts due to the disclosure control methods used (note 7). Turnover bands are in GBP
+      thousand. For most traders turnover is from VAT returns for a 12-month period, for 2025 the financial
+      year 2023/2024; it generally excludes VAT and includes other taxes (note 4). An enterprise is placed
+      at its main operating site or head office (note 3).'
     unit: count
     aggregation: sum
     filters:
@@ -585,9 +598,10 @@ record_sets:
       band ''50000+''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business
       Register. Counts are control rounded to base 5 (the table''s Units line); values may be rounded
       down to zero, so zeros are not necessarily true zeros, and totals across tables may differ by minor
-      amounts (note 7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns
-      for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes
-      other taxes (note 4). An enterprise is placed at its main operating site or head office (note 3).'
+      amounts due to the disclosure control methods used (note 7). Turnover bands are in GBP thousand.
+      For most traders turnover is from VAT returns for a 12-month period, for 2025 the financial year
+      2023/2024; it generally excludes VAT and includes other taxes (note 4). An enterprise is placed
+      at its main operating site or head office (note 3).'
     unit: count
     aggregation: sum
     filters:
@@ -615,9 +629,10 @@ record_sets:
       band ''Total''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business
       Register. Counts are control rounded to base 5 (the table''s Units line); values may be rounded
       down to zero, so zeros are not necessarily true zeros, and totals across tables may differ by minor
-      amounts (note 7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns
-      for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes
-      other taxes (note 4). An enterprise is placed at its main operating site or head office (note 3).'
+      amounts due to the disclosure control methods used (note 7). Turnover bands are in GBP thousand.
+      For most traders turnover is from VAT returns for a 12-month period, for 2025 the financial year
+      2023/2024; it generally excludes VAT and includes other taxes (note 4). An enterprise is placed
+      at its main operating site or head office (note 3).'
     unit: count
     aggregation: sum
     expected_cell_type: number
@@ -668,6 +683,10 @@ record_sets:
       expected_value: 'Table 15 - Number of VAT and/or PAYE based enterprises by legal status, region
         and turnover sizebands (£000''s) [note 1] [note 2] [note 3] [note 4] [note 6] [note 7]  '
       label: table title
+    - column: A
+      row: 3
+      expected_value: 'Units: Counts (control rounded to base 5)'
+      label: units
     - column: M
       row: 4
       expected_value: 2 - Sole Proprietor
@@ -715,7 +734,7 @@ record_sets:
     geography_level: region
     geography_name: North East
     geography_vintage: current
-    table_record_kind: total
+    table_record_kind: detail
   - value_id: e12000002
     label: North West
     ordinal: 5
@@ -726,7 +745,7 @@ record_sets:
     geography_level: region
     geography_name: North West
     geography_vintage: current
-    table_record_kind: total
+    table_record_kind: detail
   - value_id: e12000003
     label: Yorkshire and The Humber
     ordinal: 6
@@ -737,7 +756,7 @@ record_sets:
     geography_level: region
     geography_name: Yorkshire and The Humber
     geography_vintage: current
-    table_record_kind: total
+    table_record_kind: detail
   - value_id: e12000004
     label: East Midlands
     ordinal: 7
@@ -748,7 +767,7 @@ record_sets:
     geography_level: region
     geography_name: East Midlands
     geography_vintage: current
-    table_record_kind: total
+    table_record_kind: detail
   - value_id: e12000005
     label: West Midlands
     ordinal: 8
@@ -759,7 +778,7 @@ record_sets:
     geography_level: region
     geography_name: West Midlands
     geography_vintage: current
-    table_record_kind: total
+    table_record_kind: detail
   - value_id: e12000006
     label: East of England
     ordinal: 9
@@ -770,7 +789,7 @@ record_sets:
     geography_level: region
     geography_name: East of England
     geography_vintage: current
-    table_record_kind: total
+    table_record_kind: detail
   - value_id: e12000007
     label: London
     ordinal: 10
@@ -781,7 +800,7 @@ record_sets:
     geography_level: region
     geography_name: London
     geography_vintage: current
-    table_record_kind: total
+    table_record_kind: detail
   - value_id: e12000008
     label: South East
     ordinal: 11
@@ -792,7 +811,7 @@ record_sets:
     geography_level: region
     geography_name: South East
     geography_vintage: current
-    table_record_kind: total
+    table_record_kind: detail
   - value_id: e12000009
     label: South West
     ordinal: 12
@@ -803,7 +822,7 @@ record_sets:
     geography_level: region
     geography_name: South West
     geography_vintage: current
-    table_record_kind: total
+    table_record_kind: detail
   - value_id: w92000004
     label: Wales
     ordinal: 13
@@ -814,7 +833,7 @@ record_sets:
     geography_level: country
     geography_name: Wales
     geography_vintage: current
-    table_record_kind: total
+    table_record_kind: detail
   - value_id: s92000003
     label: Scotland
     ordinal: 14
@@ -825,7 +844,7 @@ record_sets:
     geography_level: country
     geography_name: Scotland
     geography_vintage: current
-    table_record_kind: total
+    table_record_kind: detail
   - value_id: n92000002
     label: Northern Ireland
     ordinal: 15
@@ -836,7 +855,7 @@ record_sets:
     geography_level: country
     geography_name: Northern Ireland
     geography_vintage: current
-    table_record_kind: total
+    table_record_kind: detail
   measures:
   - measure_id: band_0_49k
     label: Enterprises, Sole Proprietor, turnover GBP 0-49 thousand
@@ -856,10 +875,11 @@ record_sets:
       and turnover size band (GBP thousand)), column M: block ''2 - Sole Proprietor'', band ''0-49''.
       VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
       are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
-      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts (note
-      7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns for a 12-month
-      period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes other taxes
-      (note 4). An enterprise is placed at its main operating site or head office (note 3).'
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Turnover bands are in GBP thousand. For most traders
+      turnover is from VAT returns for a 12-month period, for 2025 the financial year 2023/2024; it generally
+      excludes VAT and includes other taxes (note 4). An enterprise is placed at its main operating site
+      or head office (note 3).'
     unit: count
     aggregation: sum
     filters:
@@ -888,10 +908,11 @@ record_sets:
       and turnover size band (GBP thousand)), column N: block ''2 - Sole Proprietor'', band ''50-99''.
       VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
       are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
-      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts (note
-      7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns for a 12-month
-      period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes other taxes
-      (note 4). An enterprise is placed at its main operating site or head office (note 3).'
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Turnover bands are in GBP thousand. For most traders
+      turnover is from VAT returns for a 12-month period, for 2025 the financial year 2023/2024; it generally
+      excludes VAT and includes other taxes (note 4). An enterprise is placed at its main operating site
+      or head office (note 3).'
     unit: count
     aggregation: sum
     filters:
@@ -920,10 +941,11 @@ record_sets:
       and turnover size band (GBP thousand)), column O: block ''2 - Sole Proprietor'', band ''100-249''.
       VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
       are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
-      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts (note
-      7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns for a 12-month
-      period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes other taxes
-      (note 4). An enterprise is placed at its main operating site or head office (note 3).'
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Turnover bands are in GBP thousand. For most traders
+      turnover is from VAT returns for a 12-month period, for 2025 the financial year 2023/2024; it generally
+      excludes VAT and includes other taxes (note 4). An enterprise is placed at its main operating site
+      or head office (note 3).'
     unit: count
     aggregation: sum
     filters:
@@ -952,10 +974,11 @@ record_sets:
       and turnover size band (GBP thousand)), column P: block ''2 - Sole Proprietor'', band ''250-499''.
       VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
       are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
-      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts (note
-      7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns for a 12-month
-      period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes other taxes
-      (note 4). An enterprise is placed at its main operating site or head office (note 3).'
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Turnover bands are in GBP thousand. For most traders
+      turnover is from VAT returns for a 12-month period, for 2025 the financial year 2023/2024; it generally
+      excludes VAT and includes other taxes (note 4). An enterprise is placed at its main operating site
+      or head office (note 3).'
     unit: count
     aggregation: sum
     filters:
@@ -984,10 +1007,11 @@ record_sets:
       and turnover size band (GBP thousand)), column Q: block ''2 - Sole Proprietor'', band ''500-999''.
       VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
       are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
-      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts (note
-      7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns for a 12-month
-      period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes other taxes
-      (note 4). An enterprise is placed at its main operating site or head office (note 3).'
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Turnover bands are in GBP thousand. For most traders
+      turnover is from VAT returns for a 12-month period, for 2025 the financial year 2023/2024; it generally
+      excludes VAT and includes other taxes (note 4). An enterprise is placed at its main operating site
+      or head office (note 3).'
     unit: count
     aggregation: sum
     filters:
@@ -1016,10 +1040,11 @@ record_sets:
       and turnover size band (GBP thousand)), column R: block ''2 - Sole Proprietor'', band ''1000-1999''.
       VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
       are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
-      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts (note
-      7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns for a 12-month
-      period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes other taxes
-      (note 4). An enterprise is placed at its main operating site or head office (note 3).'
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Turnover bands are in GBP thousand. For most traders
+      turnover is from VAT returns for a 12-month period, for 2025 the financial year 2023/2024; it generally
+      excludes VAT and includes other taxes (note 4). An enterprise is placed at its main operating site
+      or head office (note 3).'
     unit: count
     aggregation: sum
     filters:
@@ -1048,10 +1073,11 @@ record_sets:
       and turnover size band (GBP thousand)), column S: block ''2 - Sole Proprietor'', band ''2000-4999''.
       VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
       are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
-      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts (note
-      7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns for a 12-month
-      period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes other taxes
-      (note 4). An enterprise is placed at its main operating site or head office (note 3).'
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Turnover bands are in GBP thousand. For most traders
+      turnover is from VAT returns for a 12-month period, for 2025 the financial year 2023/2024; it generally
+      excludes VAT and includes other taxes (note 4). An enterprise is placed at its main operating site
+      or head office (note 3).'
     unit: count
     aggregation: sum
     filters:
@@ -1080,10 +1106,11 @@ record_sets:
       and turnover size band (GBP thousand)), column T: block ''2 - Sole Proprietor'', band ''5000-9999''.
       VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
       are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
-      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts (note
-      7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns for a 12-month
-      period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes other taxes
-      (note 4). An enterprise is placed at its main operating site or head office (note 3).'
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Turnover bands are in GBP thousand. For most traders
+      turnover is from VAT returns for a 12-month period, for 2025 the financial year 2023/2024; it generally
+      excludes VAT and includes other taxes (note 4). An enterprise is placed at its main operating site
+      or head office (note 3).'
     unit: count
     aggregation: sum
     filters:
@@ -1112,10 +1139,11 @@ record_sets:
       and turnover size band (GBP thousand)), column U: block ''2 - Sole Proprietor'', band ''10000-49999''.
       VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
       are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
-      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts (note
-      7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns for a 12-month
-      period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes other taxes
-      (note 4). An enterprise is placed at its main operating site or head office (note 3).'
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Turnover bands are in GBP thousand. For most traders
+      turnover is from VAT returns for a 12-month period, for 2025 the financial year 2023/2024; it generally
+      excludes VAT and includes other taxes (note 4). An enterprise is placed at its main operating site
+      or head office (note 3).'
     unit: count
     aggregation: sum
     filters:
@@ -1144,10 +1172,11 @@ record_sets:
       and turnover size band (GBP thousand)), column V: block ''2 - Sole Proprietor'', band ''50000+''.
       VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
       are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
-      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts (note
-      7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns for a 12-month
-      period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes other taxes
-      (note 4). An enterprise is placed at its main operating site or head office (note 3).'
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Turnover bands are in GBP thousand. For most traders
+      turnover is from VAT returns for a 12-month period, for 2025 the financial year 2023/2024; it generally
+      excludes VAT and includes other taxes (note 4). An enterprise is placed at its main operating site
+      or head office (note 3).'
     unit: count
     aggregation: sum
     filters:
@@ -1174,10 +1203,11 @@ record_sets:
       and turnover size band (GBP thousand)), column W: block ''2 - Sole Proprietor'', band ''Total''.
       VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
       are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
-      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts (note
-      7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns for a 12-month
-      period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes other taxes
-      (note 4). An enterprise is placed at its main operating site or head office (note 3).'
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Turnover bands are in GBP thousand. For most traders
+      turnover is from VAT returns for a 12-month period, for 2025 the financial year 2023/2024; it generally
+      excludes VAT and includes other taxes (note 4). An enterprise is placed at its main operating site
+      or head office (note 3).'
     unit: count
     aggregation: sum
     expected_cell_type: number
@@ -1228,6 +1258,10 @@ record_sets:
       expected_value: 'Table 15 - Number of VAT and/or PAYE based enterprises by legal status, region
         and turnover sizebands (£000''s) [note 1] [note 2] [note 3] [note 4] [note 6] [note 7]  '
       label: table title
+    - column: A
+      row: 3
+      expected_value: 'Units: Counts (control rounded to base 5)'
+      label: units
     - column: X
       row: 4
       expected_value: 3 - Partnership
@@ -1275,7 +1309,7 @@ record_sets:
     geography_level: region
     geography_name: North East
     geography_vintage: current
-    table_record_kind: total
+    table_record_kind: detail
   - value_id: e12000002
     label: North West
     ordinal: 5
@@ -1286,7 +1320,7 @@ record_sets:
     geography_level: region
     geography_name: North West
     geography_vintage: current
-    table_record_kind: total
+    table_record_kind: detail
   - value_id: e12000003
     label: Yorkshire and The Humber
     ordinal: 6
@@ -1297,7 +1331,7 @@ record_sets:
     geography_level: region
     geography_name: Yorkshire and The Humber
     geography_vintage: current
-    table_record_kind: total
+    table_record_kind: detail
   - value_id: e12000004
     label: East Midlands
     ordinal: 7
@@ -1308,7 +1342,7 @@ record_sets:
     geography_level: region
     geography_name: East Midlands
     geography_vintage: current
-    table_record_kind: total
+    table_record_kind: detail
   - value_id: e12000005
     label: West Midlands
     ordinal: 8
@@ -1319,7 +1353,7 @@ record_sets:
     geography_level: region
     geography_name: West Midlands
     geography_vintage: current
-    table_record_kind: total
+    table_record_kind: detail
   - value_id: e12000006
     label: East of England
     ordinal: 9
@@ -1330,7 +1364,7 @@ record_sets:
     geography_level: region
     geography_name: East of England
     geography_vintage: current
-    table_record_kind: total
+    table_record_kind: detail
   - value_id: e12000007
     label: London
     ordinal: 10
@@ -1341,7 +1375,7 @@ record_sets:
     geography_level: region
     geography_name: London
     geography_vintage: current
-    table_record_kind: total
+    table_record_kind: detail
   - value_id: e12000008
     label: South East
     ordinal: 11
@@ -1352,7 +1386,7 @@ record_sets:
     geography_level: region
     geography_name: South East
     geography_vintage: current
-    table_record_kind: total
+    table_record_kind: detail
   - value_id: e12000009
     label: South West
     ordinal: 12
@@ -1363,7 +1397,7 @@ record_sets:
     geography_level: region
     geography_name: South West
     geography_vintage: current
-    table_record_kind: total
+    table_record_kind: detail
   - value_id: w92000004
     label: Wales
     ordinal: 13
@@ -1374,7 +1408,7 @@ record_sets:
     geography_level: country
     geography_name: Wales
     geography_vintage: current
-    table_record_kind: total
+    table_record_kind: detail
   - value_id: s92000003
     label: Scotland
     ordinal: 14
@@ -1385,7 +1419,7 @@ record_sets:
     geography_level: country
     geography_name: Scotland
     geography_vintage: current
-    table_record_kind: total
+    table_record_kind: detail
   - value_id: n92000002
     label: Northern Ireland
     ordinal: 15
@@ -1396,7 +1430,7 @@ record_sets:
     geography_level: country
     geography_name: Northern Ireland
     geography_vintage: current
-    table_record_kind: total
+    table_record_kind: detail
   measures:
   - measure_id: band_0_49k
     label: Enterprises, Partnership, turnover GBP 0-49 thousand
@@ -1416,10 +1450,11 @@ record_sets:
       and turnover size band (GBP thousand)), column X: block ''3 - Partnership'', band ''0-49''. VAT
       and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
       are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
-      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts (note
-      7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns for a 12-month
-      period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes other taxes
-      (note 4). An enterprise is placed at its main operating site or head office (note 3).'
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Turnover bands are in GBP thousand. For most traders
+      turnover is from VAT returns for a 12-month period, for 2025 the financial year 2023/2024; it generally
+      excludes VAT and includes other taxes (note 4). An enterprise is placed at its main operating site
+      or head office (note 3).'
     unit: count
     aggregation: sum
     filters:
@@ -1448,10 +1483,11 @@ record_sets:
       and turnover size band (GBP thousand)), column Y: block ''3 - Partnership'', band ''50-99''. VAT
       and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
       are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
-      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts (note
-      7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns for a 12-month
-      period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes other taxes
-      (note 4). An enterprise is placed at its main operating site or head office (note 3).'
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Turnover bands are in GBP thousand. For most traders
+      turnover is from VAT returns for a 12-month period, for 2025 the financial year 2023/2024; it generally
+      excludes VAT and includes other taxes (note 4). An enterprise is placed at its main operating site
+      or head office (note 3).'
     unit: count
     aggregation: sum
     filters:
@@ -1480,10 +1516,11 @@ record_sets:
       and turnover size band (GBP thousand)), column Z: block ''3 - Partnership'', band ''100-249''. VAT
       and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
       are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
-      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts (note
-      7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns for a 12-month
-      period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes other taxes
-      (note 4). An enterprise is placed at its main operating site or head office (note 3).'
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Turnover bands are in GBP thousand. For most traders
+      turnover is from VAT returns for a 12-month period, for 2025 the financial year 2023/2024; it generally
+      excludes VAT and includes other taxes (note 4). An enterprise is placed at its main operating site
+      or head office (note 3).'
     unit: count
     aggregation: sum
     filters:
@@ -1512,10 +1549,11 @@ record_sets:
       and turnover size band (GBP thousand)), column AA: block ''3 - Partnership'', band ''250-499''.
       VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
       are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
-      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts (note
-      7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns for a 12-month
-      period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes other taxes
-      (note 4). An enterprise is placed at its main operating site or head office (note 3).'
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Turnover bands are in GBP thousand. For most traders
+      turnover is from VAT returns for a 12-month period, for 2025 the financial year 2023/2024; it generally
+      excludes VAT and includes other taxes (note 4). An enterprise is placed at its main operating site
+      or head office (note 3).'
     unit: count
     aggregation: sum
     filters:
@@ -1544,10 +1582,11 @@ record_sets:
       and turnover size band (GBP thousand)), column AB: block ''3 - Partnership'', band ''500-999''.
       VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
       are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
-      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts (note
-      7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns for a 12-month
-      period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes other taxes
-      (note 4). An enterprise is placed at its main operating site or head office (note 3).'
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Turnover bands are in GBP thousand. For most traders
+      turnover is from VAT returns for a 12-month period, for 2025 the financial year 2023/2024; it generally
+      excludes VAT and includes other taxes (note 4). An enterprise is placed at its main operating site
+      or head office (note 3).'
     unit: count
     aggregation: sum
     filters:
@@ -1576,10 +1615,11 @@ record_sets:
       and turnover size band (GBP thousand)), column AC: block ''3 - Partnership'', band ''1000-1999''.
       VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
       are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
-      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts (note
-      7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns for a 12-month
-      period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes other taxes
-      (note 4). An enterprise is placed at its main operating site or head office (note 3).'
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Turnover bands are in GBP thousand. For most traders
+      turnover is from VAT returns for a 12-month period, for 2025 the financial year 2023/2024; it generally
+      excludes VAT and includes other taxes (note 4). An enterprise is placed at its main operating site
+      or head office (note 3).'
     unit: count
     aggregation: sum
     filters:
@@ -1608,10 +1648,11 @@ record_sets:
       and turnover size band (GBP thousand)), column AD: block ''3 - Partnership'', band ''2000-4999''.
       VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
       are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
-      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts (note
-      7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns for a 12-month
-      period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes other taxes
-      (note 4). An enterprise is placed at its main operating site or head office (note 3).'
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Turnover bands are in GBP thousand. For most traders
+      turnover is from VAT returns for a 12-month period, for 2025 the financial year 2023/2024; it generally
+      excludes VAT and includes other taxes (note 4). An enterprise is placed at its main operating site
+      or head office (note 3).'
     unit: count
     aggregation: sum
     filters:
@@ -1640,10 +1681,11 @@ record_sets:
       and turnover size band (GBP thousand)), column AE: block ''3 - Partnership'', band ''5000-9999''.
       VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
       are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
-      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts (note
-      7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns for a 12-month
-      period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes other taxes
-      (note 4). An enterprise is placed at its main operating site or head office (note 3).'
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Turnover bands are in GBP thousand. For most traders
+      turnover is from VAT returns for a 12-month period, for 2025 the financial year 2023/2024; it generally
+      excludes VAT and includes other taxes (note 4). An enterprise is placed at its main operating site
+      or head office (note 3).'
     unit: count
     aggregation: sum
     filters:
@@ -1672,10 +1714,11 @@ record_sets:
       and turnover size band (GBP thousand)), column AF: block ''3 - Partnership'', band ''10000-49999''.
       VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
       are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
-      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts (note
-      7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns for a 12-month
-      period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes other taxes
-      (note 4). An enterprise is placed at its main operating site or head office (note 3).'
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Turnover bands are in GBP thousand. For most traders
+      turnover is from VAT returns for a 12-month period, for 2025 the financial year 2023/2024; it generally
+      excludes VAT and includes other taxes (note 4). An enterprise is placed at its main operating site
+      or head office (note 3).'
     unit: count
     aggregation: sum
     filters:
@@ -1704,10 +1747,11 @@ record_sets:
       and turnover size band (GBP thousand)), column AG: block ''3 - Partnership'', band ''50000+''. VAT
       and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
       are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
-      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts (note
-      7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns for a 12-month
-      period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes other taxes
-      (note 4). An enterprise is placed at its main operating site or head office (note 3).'
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Turnover bands are in GBP thousand. For most traders
+      turnover is from VAT returns for a 12-month period, for 2025 the financial year 2023/2024; it generally
+      excludes VAT and includes other taxes (note 4). An enterprise is placed at its main operating site
+      or head office (note 3).'
     unit: count
     aggregation: sum
     filters:
@@ -1734,10 +1778,11 @@ record_sets:
       and turnover size band (GBP thousand)), column AH: block ''3 - Partnership'', band ''Total''. VAT
       and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
       are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
-      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts (note
-      7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns for a 12-month
-      period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes other taxes
-      (note 4). An enterprise is placed at its main operating site or head office (note 3).'
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Turnover bands are in GBP thousand. For most traders
+      turnover is from VAT returns for a 12-month period, for 2025 the financial year 2023/2024; it generally
+      excludes VAT and includes other taxes (note 4). An enterprise is placed at its main operating site
+      or head office (note 3).'
     unit: count
     aggregation: sum
     expected_cell_type: number
@@ -1788,6 +1833,10 @@ record_sets:
       expected_value: 'Table 15 - Number of VAT and/or PAYE based enterprises by legal status, region
         and turnover sizebands (£000''s) [note 1] [note 2] [note 3] [note 4] [note 6] [note 7]  '
       label: table title
+    - column: A
+      row: 3
+      expected_value: 'Units: Counts (control rounded to base 5)'
+      label: units
     - column: AI
       row: 4
       expected_value: 4 - Public Corporation/Nationalised Body
@@ -1835,7 +1884,7 @@ record_sets:
     geography_level: region
     geography_name: North East
     geography_vintage: current
-    table_record_kind: total
+    table_record_kind: detail
   - value_id: e12000002
     label: North West
     ordinal: 5
@@ -1846,7 +1895,7 @@ record_sets:
     geography_level: region
     geography_name: North West
     geography_vintage: current
-    table_record_kind: total
+    table_record_kind: detail
   - value_id: e12000003
     label: Yorkshire and The Humber
     ordinal: 6
@@ -1857,7 +1906,7 @@ record_sets:
     geography_level: region
     geography_name: Yorkshire and The Humber
     geography_vintage: current
-    table_record_kind: total
+    table_record_kind: detail
   - value_id: e12000004
     label: East Midlands
     ordinal: 7
@@ -1868,7 +1917,7 @@ record_sets:
     geography_level: region
     geography_name: East Midlands
     geography_vintage: current
-    table_record_kind: total
+    table_record_kind: detail
   - value_id: e12000005
     label: West Midlands
     ordinal: 8
@@ -1879,7 +1928,7 @@ record_sets:
     geography_level: region
     geography_name: West Midlands
     geography_vintage: current
-    table_record_kind: total
+    table_record_kind: detail
   - value_id: e12000006
     label: East of England
     ordinal: 9
@@ -1890,7 +1939,7 @@ record_sets:
     geography_level: region
     geography_name: East of England
     geography_vintage: current
-    table_record_kind: total
+    table_record_kind: detail
   - value_id: e12000007
     label: London
     ordinal: 10
@@ -1901,7 +1950,7 @@ record_sets:
     geography_level: region
     geography_name: London
     geography_vintage: current
-    table_record_kind: total
+    table_record_kind: detail
   - value_id: e12000008
     label: South East
     ordinal: 11
@@ -1912,7 +1961,7 @@ record_sets:
     geography_level: region
     geography_name: South East
     geography_vintage: current
-    table_record_kind: total
+    table_record_kind: detail
   - value_id: e12000009
     label: South West
     ordinal: 12
@@ -1923,7 +1972,7 @@ record_sets:
     geography_level: region
     geography_name: South West
     geography_vintage: current
-    table_record_kind: total
+    table_record_kind: detail
   - value_id: w92000004
     label: Wales
     ordinal: 13
@@ -1934,7 +1983,7 @@ record_sets:
     geography_level: country
     geography_name: Wales
     geography_vintage: current
-    table_record_kind: total
+    table_record_kind: detail
   - value_id: s92000003
     label: Scotland
     ordinal: 14
@@ -1945,7 +1994,7 @@ record_sets:
     geography_level: country
     geography_name: Scotland
     geography_vintage: current
-    table_record_kind: total
+    table_record_kind: detail
   - value_id: n92000002
     label: Northern Ireland
     ordinal: 15
@@ -1956,7 +2005,7 @@ record_sets:
     geography_level: country
     geography_name: Northern Ireland
     geography_vintage: current
-    table_record_kind: total
+    table_record_kind: detail
   measures:
   - measure_id: band_0_49k
     label: Enterprises, Public Corporation/Nationalised Body, turnover GBP 0-49 thousand
@@ -1977,9 +2026,10 @@ record_sets:
       band ''0-49''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business
       Register. Counts are control rounded to base 5 (the table''s Units line); values may be rounded
       down to zero, so zeros are not necessarily true zeros, and totals across tables may differ by minor
-      amounts (note 7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns
-      for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes
-      other taxes (note 4). An enterprise is placed at its main operating site or head office (note 3).'
+      amounts due to the disclosure control methods used (note 7). Turnover bands are in GBP thousand.
+      For most traders turnover is from VAT returns for a 12-month period, for 2025 the financial year
+      2023/2024; it generally excludes VAT and includes other taxes (note 4). An enterprise is placed
+      at its main operating site or head office (note 3).'
     unit: count
     aggregation: sum
     filters:
@@ -2009,9 +2059,10 @@ record_sets:
       band ''50-99''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business
       Register. Counts are control rounded to base 5 (the table''s Units line); values may be rounded
       down to zero, so zeros are not necessarily true zeros, and totals across tables may differ by minor
-      amounts (note 7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns
-      for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes
-      other taxes (note 4). An enterprise is placed at its main operating site or head office (note 3).'
+      amounts due to the disclosure control methods used (note 7). Turnover bands are in GBP thousand.
+      For most traders turnover is from VAT returns for a 12-month period, for 2025 the financial year
+      2023/2024; it generally excludes VAT and includes other taxes (note 4). An enterprise is placed
+      at its main operating site or head office (note 3).'
     unit: count
     aggregation: sum
     filters:
@@ -2041,9 +2092,10 @@ record_sets:
       band ''100-249''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business
       Register. Counts are control rounded to base 5 (the table''s Units line); values may be rounded
       down to zero, so zeros are not necessarily true zeros, and totals across tables may differ by minor
-      amounts (note 7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns
-      for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes
-      other taxes (note 4). An enterprise is placed at its main operating site or head office (note 3).'
+      amounts due to the disclosure control methods used (note 7). Turnover bands are in GBP thousand.
+      For most traders turnover is from VAT returns for a 12-month period, for 2025 the financial year
+      2023/2024; it generally excludes VAT and includes other taxes (note 4). An enterprise is placed
+      at its main operating site or head office (note 3).'
     unit: count
     aggregation: sum
     filters:
@@ -2073,9 +2125,10 @@ record_sets:
       band ''250-499''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business
       Register. Counts are control rounded to base 5 (the table''s Units line); values may be rounded
       down to zero, so zeros are not necessarily true zeros, and totals across tables may differ by minor
-      amounts (note 7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns
-      for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes
-      other taxes (note 4). An enterprise is placed at its main operating site or head office (note 3).'
+      amounts due to the disclosure control methods used (note 7). Turnover bands are in GBP thousand.
+      For most traders turnover is from VAT returns for a 12-month period, for 2025 the financial year
+      2023/2024; it generally excludes VAT and includes other taxes (note 4). An enterprise is placed
+      at its main operating site or head office (note 3).'
     unit: count
     aggregation: sum
     filters:
@@ -2105,9 +2158,10 @@ record_sets:
       band ''500-999''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business
       Register. Counts are control rounded to base 5 (the table''s Units line); values may be rounded
       down to zero, so zeros are not necessarily true zeros, and totals across tables may differ by minor
-      amounts (note 7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns
-      for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes
-      other taxes (note 4). An enterprise is placed at its main operating site or head office (note 3).'
+      amounts due to the disclosure control methods used (note 7). Turnover bands are in GBP thousand.
+      For most traders turnover is from VAT returns for a 12-month period, for 2025 the financial year
+      2023/2024; it generally excludes VAT and includes other taxes (note 4). An enterprise is placed
+      at its main operating site or head office (note 3).'
     unit: count
     aggregation: sum
     filters:
@@ -2137,9 +2191,10 @@ record_sets:
       band ''1000-1999''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business
       Register. Counts are control rounded to base 5 (the table''s Units line); values may be rounded
       down to zero, so zeros are not necessarily true zeros, and totals across tables may differ by minor
-      amounts (note 7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns
-      for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes
-      other taxes (note 4). An enterprise is placed at its main operating site or head office (note 3).'
+      amounts due to the disclosure control methods used (note 7). Turnover bands are in GBP thousand.
+      For most traders turnover is from VAT returns for a 12-month period, for 2025 the financial year
+      2023/2024; it generally excludes VAT and includes other taxes (note 4). An enterprise is placed
+      at its main operating site or head office (note 3).'
     unit: count
     aggregation: sum
     filters:
@@ -2169,9 +2224,10 @@ record_sets:
       band ''2000-4999''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business
       Register. Counts are control rounded to base 5 (the table''s Units line); values may be rounded
       down to zero, so zeros are not necessarily true zeros, and totals across tables may differ by minor
-      amounts (note 7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns
-      for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes
-      other taxes (note 4). An enterprise is placed at its main operating site or head office (note 3).'
+      amounts due to the disclosure control methods used (note 7). Turnover bands are in GBP thousand.
+      For most traders turnover is from VAT returns for a 12-month period, for 2025 the financial year
+      2023/2024; it generally excludes VAT and includes other taxes (note 4). An enterprise is placed
+      at its main operating site or head office (note 3).'
     unit: count
     aggregation: sum
     filters:
@@ -2201,9 +2257,10 @@ record_sets:
       band ''5000-9999''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business
       Register. Counts are control rounded to base 5 (the table''s Units line); values may be rounded
       down to zero, so zeros are not necessarily true zeros, and totals across tables may differ by minor
-      amounts (note 7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns
-      for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes
-      other taxes (note 4). An enterprise is placed at its main operating site or head office (note 3).'
+      amounts due to the disclosure control methods used (note 7). Turnover bands are in GBP thousand.
+      For most traders turnover is from VAT returns for a 12-month period, for 2025 the financial year
+      2023/2024; it generally excludes VAT and includes other taxes (note 4). An enterprise is placed
+      at its main operating site or head office (note 3).'
     unit: count
     aggregation: sum
     filters:
@@ -2233,10 +2290,10 @@ record_sets:
       band ''10000-49999''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental
       Business Register. Counts are control rounded to base 5 (the table''s Units line); values may be
       rounded down to zero, so zeros are not necessarily true zeros, and totals across tables may differ
-      by minor amounts (note 7). Turnover bands are in GBP thousand. For most traders turnover is from
-      VAT returns for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes
-      VAT and includes other taxes (note 4). An enterprise is placed at its main operating site or head
-      office (note 3).'
+      by minor amounts due to the disclosure control methods used (note 7). Turnover bands are in GBP
+      thousand. For most traders turnover is from VAT returns for a 12-month period, for 2025 the financial
+      year 2023/2024; it generally excludes VAT and includes other taxes (note 4). An enterprise is placed
+      at its main operating site or head office (note 3).'
     unit: count
     aggregation: sum
     filters:
@@ -2266,9 +2323,10 @@ record_sets:
       band ''50000+''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business
       Register. Counts are control rounded to base 5 (the table''s Units line); values may be rounded
       down to zero, so zeros are not necessarily true zeros, and totals across tables may differ by minor
-      amounts (note 7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns
-      for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes
-      other taxes (note 4). An enterprise is placed at its main operating site or head office (note 3).'
+      amounts due to the disclosure control methods used (note 7). Turnover bands are in GBP thousand.
+      For most traders turnover is from VAT returns for a 12-month period, for 2025 the financial year
+      2023/2024; it generally excludes VAT and includes other taxes (note 4). An enterprise is placed
+      at its main operating site or head office (note 3).'
     unit: count
     aggregation: sum
     filters:
@@ -2296,9 +2354,10 @@ record_sets:
       band ''Total''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business
       Register. Counts are control rounded to base 5 (the table''s Units line); values may be rounded
       down to zero, so zeros are not necessarily true zeros, and totals across tables may differ by minor
-      amounts (note 7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns
-      for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes
-      other taxes (note 4). An enterprise is placed at its main operating site or head office (note 3).'
+      amounts due to the disclosure control methods used (note 7). Turnover bands are in GBP thousand.
+      For most traders turnover is from VAT returns for a 12-month period, for 2025 the financial year
+      2023/2024; it generally excludes VAT and includes other taxes (note 4). An enterprise is placed
+      at its main operating site or head office (note 3).'
     unit: count
     aggregation: sum
     expected_cell_type: number
@@ -2349,6 +2408,10 @@ record_sets:
       expected_value: 'Table 15 - Number of VAT and/or PAYE based enterprises by legal status, region
         and turnover sizebands (£000''s) [note 1] [note 2] [note 3] [note 4] [note 6] [note 7]  '
       label: table title
+    - column: A
+      row: 3
+      expected_value: 'Units: Counts (control rounded to base 5)'
+      label: units
     - column: AT
       row: 4
       expected_value: 5 - Central Government
@@ -2396,7 +2459,7 @@ record_sets:
     geography_level: region
     geography_name: North East
     geography_vintage: current
-    table_record_kind: total
+    table_record_kind: detail
   - value_id: e12000002
     label: North West
     ordinal: 5
@@ -2407,7 +2470,7 @@ record_sets:
     geography_level: region
     geography_name: North West
     geography_vintage: current
-    table_record_kind: total
+    table_record_kind: detail
   - value_id: e12000003
     label: Yorkshire and The Humber
     ordinal: 6
@@ -2418,7 +2481,7 @@ record_sets:
     geography_level: region
     geography_name: Yorkshire and The Humber
     geography_vintage: current
-    table_record_kind: total
+    table_record_kind: detail
   - value_id: e12000004
     label: East Midlands
     ordinal: 7
@@ -2429,7 +2492,7 @@ record_sets:
     geography_level: region
     geography_name: East Midlands
     geography_vintage: current
-    table_record_kind: total
+    table_record_kind: detail
   - value_id: e12000005
     label: West Midlands
     ordinal: 8
@@ -2440,7 +2503,7 @@ record_sets:
     geography_level: region
     geography_name: West Midlands
     geography_vintage: current
-    table_record_kind: total
+    table_record_kind: detail
   - value_id: e12000006
     label: East of England
     ordinal: 9
@@ -2451,7 +2514,7 @@ record_sets:
     geography_level: region
     geography_name: East of England
     geography_vintage: current
-    table_record_kind: total
+    table_record_kind: detail
   - value_id: e12000007
     label: London
     ordinal: 10
@@ -2462,7 +2525,7 @@ record_sets:
     geography_level: region
     geography_name: London
     geography_vintage: current
-    table_record_kind: total
+    table_record_kind: detail
   - value_id: e12000008
     label: South East
     ordinal: 11
@@ -2473,7 +2536,7 @@ record_sets:
     geography_level: region
     geography_name: South East
     geography_vintage: current
-    table_record_kind: total
+    table_record_kind: detail
   - value_id: e12000009
     label: South West
     ordinal: 12
@@ -2484,7 +2547,7 @@ record_sets:
     geography_level: region
     geography_name: South West
     geography_vintage: current
-    table_record_kind: total
+    table_record_kind: detail
   - value_id: w92000004
     label: Wales
     ordinal: 13
@@ -2495,7 +2558,7 @@ record_sets:
     geography_level: country
     geography_name: Wales
     geography_vintage: current
-    table_record_kind: total
+    table_record_kind: detail
   - value_id: s92000003
     label: Scotland
     ordinal: 14
@@ -2506,7 +2569,7 @@ record_sets:
     geography_level: country
     geography_name: Scotland
     geography_vintage: current
-    table_record_kind: total
+    table_record_kind: detail
   - value_id: n92000002
     label: Northern Ireland
     ordinal: 15
@@ -2517,7 +2580,7 @@ record_sets:
     geography_level: country
     geography_name: Northern Ireland
     geography_vintage: current
-    table_record_kind: total
+    table_record_kind: detail
   measures:
   - measure_id: band_0_49k
     label: Enterprises, Central Government, turnover GBP 0-49 thousand
@@ -2537,10 +2600,11 @@ record_sets:
       and turnover size band (GBP thousand)), column AT: block ''5 - Central Government'', band ''0-49''.
       VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
       are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
-      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts (note
-      7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns for a 12-month
-      period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes other taxes
-      (note 4). An enterprise is placed at its main operating site or head office (note 3).'
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Turnover bands are in GBP thousand. For most traders
+      turnover is from VAT returns for a 12-month period, for 2025 the financial year 2023/2024; it generally
+      excludes VAT and includes other taxes (note 4). An enterprise is placed at its main operating site
+      or head office (note 3).'
     unit: count
     aggregation: sum
     filters:
@@ -2569,10 +2633,11 @@ record_sets:
       and turnover size band (GBP thousand)), column AU: block ''5 - Central Government'', band ''50-99''.
       VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
       are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
-      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts (note
-      7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns for a 12-month
-      period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes other taxes
-      (note 4). An enterprise is placed at its main operating site or head office (note 3).'
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Turnover bands are in GBP thousand. For most traders
+      turnover is from VAT returns for a 12-month period, for 2025 the financial year 2023/2024; it generally
+      excludes VAT and includes other taxes (note 4). An enterprise is placed at its main operating site
+      or head office (note 3).'
     unit: count
     aggregation: sum
     filters:
@@ -2601,10 +2666,11 @@ record_sets:
       and turnover size band (GBP thousand)), column AV: block ''5 - Central Government'', band ''100-249''.
       VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
       are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
-      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts (note
-      7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns for a 12-month
-      period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes other taxes
-      (note 4). An enterprise is placed at its main operating site or head office (note 3).'
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Turnover bands are in GBP thousand. For most traders
+      turnover is from VAT returns for a 12-month period, for 2025 the financial year 2023/2024; it generally
+      excludes VAT and includes other taxes (note 4). An enterprise is placed at its main operating site
+      or head office (note 3).'
     unit: count
     aggregation: sum
     filters:
@@ -2633,10 +2699,11 @@ record_sets:
       and turnover size band (GBP thousand)), column AW: block ''5 - Central Government'', band ''250-499''.
       VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
       are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
-      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts (note
-      7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns for a 12-month
-      period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes other taxes
-      (note 4). An enterprise is placed at its main operating site or head office (note 3).'
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Turnover bands are in GBP thousand. For most traders
+      turnover is from VAT returns for a 12-month period, for 2025 the financial year 2023/2024; it generally
+      excludes VAT and includes other taxes (note 4). An enterprise is placed at its main operating site
+      or head office (note 3).'
     unit: count
     aggregation: sum
     filters:
@@ -2665,10 +2732,11 @@ record_sets:
       and turnover size band (GBP thousand)), column AX: block ''5 - Central Government'', band ''500-999''.
       VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
       are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
-      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts (note
-      7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns for a 12-month
-      period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes other taxes
-      (note 4). An enterprise is placed at its main operating site or head office (note 3).'
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Turnover bands are in GBP thousand. For most traders
+      turnover is from VAT returns for a 12-month period, for 2025 the financial year 2023/2024; it generally
+      excludes VAT and includes other taxes (note 4). An enterprise is placed at its main operating site
+      or head office (note 3).'
     unit: count
     aggregation: sum
     filters:
@@ -2697,10 +2765,11 @@ record_sets:
       and turnover size band (GBP thousand)), column AY: block ''5 - Central Government'', band ''1000-1999''.
       VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
       are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
-      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts (note
-      7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns for a 12-month
-      period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes other taxes
-      (note 4). An enterprise is placed at its main operating site or head office (note 3).'
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Turnover bands are in GBP thousand. For most traders
+      turnover is from VAT returns for a 12-month period, for 2025 the financial year 2023/2024; it generally
+      excludes VAT and includes other taxes (note 4). An enterprise is placed at its main operating site
+      or head office (note 3).'
     unit: count
     aggregation: sum
     filters:
@@ -2729,10 +2798,11 @@ record_sets:
       and turnover size band (GBP thousand)), column AZ: block ''5 - Central Government'', band ''2000-4999''.
       VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
       are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
-      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts (note
-      7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns for a 12-month
-      period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes other taxes
-      (note 4). An enterprise is placed at its main operating site or head office (note 3).'
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Turnover bands are in GBP thousand. For most traders
+      turnover is from VAT returns for a 12-month period, for 2025 the financial year 2023/2024; it generally
+      excludes VAT and includes other taxes (note 4). An enterprise is placed at its main operating site
+      or head office (note 3).'
     unit: count
     aggregation: sum
     filters:
@@ -2761,10 +2831,11 @@ record_sets:
       and turnover size band (GBP thousand)), column BA: block ''5 - Central Government'', band ''5000-9999''.
       VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
       are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
-      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts (note
-      7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns for a 12-month
-      period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes other taxes
-      (note 4). An enterprise is placed at its main operating site or head office (note 3).'
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Turnover bands are in GBP thousand. For most traders
+      turnover is from VAT returns for a 12-month period, for 2025 the financial year 2023/2024; it generally
+      excludes VAT and includes other taxes (note 4). An enterprise is placed at its main operating site
+      or head office (note 3).'
     unit: count
     aggregation: sum
     filters:
@@ -2793,10 +2864,11 @@ record_sets:
       and turnover size band (GBP thousand)), column BB: block ''5 - Central Government'', band ''10000-49999''.
       VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
       are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
-      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts (note
-      7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns for a 12-month
-      period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes other taxes
-      (note 4). An enterprise is placed at its main operating site or head office (note 3).'
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Turnover bands are in GBP thousand. For most traders
+      turnover is from VAT returns for a 12-month period, for 2025 the financial year 2023/2024; it generally
+      excludes VAT and includes other taxes (note 4). An enterprise is placed at its main operating site
+      or head office (note 3).'
     unit: count
     aggregation: sum
     filters:
@@ -2825,10 +2897,11 @@ record_sets:
       and turnover size band (GBP thousand)), column BC: block ''5 - Central Government'', band ''50000+''.
       VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
       are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
-      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts (note
-      7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns for a 12-month
-      period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes other taxes
-      (note 4). An enterprise is placed at its main operating site or head office (note 3).'
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Turnover bands are in GBP thousand. For most traders
+      turnover is from VAT returns for a 12-month period, for 2025 the financial year 2023/2024; it generally
+      excludes VAT and includes other taxes (note 4). An enterprise is placed at its main operating site
+      or head office (note 3).'
     unit: count
     aggregation: sum
     filters:
@@ -2855,10 +2928,11 @@ record_sets:
       and turnover size band (GBP thousand)), column BD: block ''5 - Central Government'', band ''Total''.
       VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
       are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
-      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts (note
-      7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns for a 12-month
-      period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes other taxes
-      (note 4). An enterprise is placed at its main operating site or head office (note 3).'
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Turnover bands are in GBP thousand. For most traders
+      turnover is from VAT returns for a 12-month period, for 2025 the financial year 2023/2024; it generally
+      excludes VAT and includes other taxes (note 4). An enterprise is placed at its main operating site
+      or head office (note 3).'
     unit: count
     aggregation: sum
     expected_cell_type: number
@@ -2909,6 +2983,10 @@ record_sets:
       expected_value: 'Table 15 - Number of VAT and/or PAYE based enterprises by legal status, region
         and turnover sizebands (£000''s) [note 1] [note 2] [note 3] [note 4] [note 6] [note 7]  '
       label: table title
+    - column: A
+      row: 3
+      expected_value: 'Units: Counts (control rounded to base 5)'
+      label: units
     - column: BE
       row: 4
       expected_value: 6 - Local Authority
@@ -2956,7 +3034,7 @@ record_sets:
     geography_level: region
     geography_name: North East
     geography_vintage: current
-    table_record_kind: total
+    table_record_kind: detail
   - value_id: e12000002
     label: North West
     ordinal: 5
@@ -2967,7 +3045,7 @@ record_sets:
     geography_level: region
     geography_name: North West
     geography_vintage: current
-    table_record_kind: total
+    table_record_kind: detail
   - value_id: e12000003
     label: Yorkshire and The Humber
     ordinal: 6
@@ -2978,7 +3056,7 @@ record_sets:
     geography_level: region
     geography_name: Yorkshire and The Humber
     geography_vintage: current
-    table_record_kind: total
+    table_record_kind: detail
   - value_id: e12000004
     label: East Midlands
     ordinal: 7
@@ -2989,7 +3067,7 @@ record_sets:
     geography_level: region
     geography_name: East Midlands
     geography_vintage: current
-    table_record_kind: total
+    table_record_kind: detail
   - value_id: e12000005
     label: West Midlands
     ordinal: 8
@@ -3000,7 +3078,7 @@ record_sets:
     geography_level: region
     geography_name: West Midlands
     geography_vintage: current
-    table_record_kind: total
+    table_record_kind: detail
   - value_id: e12000006
     label: East of England
     ordinal: 9
@@ -3011,7 +3089,7 @@ record_sets:
     geography_level: region
     geography_name: East of England
     geography_vintage: current
-    table_record_kind: total
+    table_record_kind: detail
   - value_id: e12000007
     label: London
     ordinal: 10
@@ -3022,7 +3100,7 @@ record_sets:
     geography_level: region
     geography_name: London
     geography_vintage: current
-    table_record_kind: total
+    table_record_kind: detail
   - value_id: e12000008
     label: South East
     ordinal: 11
@@ -3033,7 +3111,7 @@ record_sets:
     geography_level: region
     geography_name: South East
     geography_vintage: current
-    table_record_kind: total
+    table_record_kind: detail
   - value_id: e12000009
     label: South West
     ordinal: 12
@@ -3044,7 +3122,7 @@ record_sets:
     geography_level: region
     geography_name: South West
     geography_vintage: current
-    table_record_kind: total
+    table_record_kind: detail
   - value_id: w92000004
     label: Wales
     ordinal: 13
@@ -3055,7 +3133,7 @@ record_sets:
     geography_level: country
     geography_name: Wales
     geography_vintage: current
-    table_record_kind: total
+    table_record_kind: detail
   - value_id: s92000003
     label: Scotland
     ordinal: 14
@@ -3066,7 +3144,7 @@ record_sets:
     geography_level: country
     geography_name: Scotland
     geography_vintage: current
-    table_record_kind: total
+    table_record_kind: detail
   - value_id: n92000002
     label: Northern Ireland
     ordinal: 15
@@ -3077,7 +3155,7 @@ record_sets:
     geography_level: country
     geography_name: Northern Ireland
     geography_vintage: current
-    table_record_kind: total
+    table_record_kind: detail
   measures:
   - measure_id: band_0_49k
     label: Enterprises, Local Authority, turnover GBP 0-49 thousand
@@ -3097,10 +3175,11 @@ record_sets:
       and turnover size band (GBP thousand)), column BE: block ''6 - Local Authority'', band ''0-49''.
       VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
       are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
-      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts (note
-      7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns for a 12-month
-      period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes other taxes
-      (note 4). An enterprise is placed at its main operating site or head office (note 3).'
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Turnover bands are in GBP thousand. For most traders
+      turnover is from VAT returns for a 12-month period, for 2025 the financial year 2023/2024; it generally
+      excludes VAT and includes other taxes (note 4). An enterprise is placed at its main operating site
+      or head office (note 3).'
     unit: count
     aggregation: sum
     filters:
@@ -3129,10 +3208,11 @@ record_sets:
       and turnover size band (GBP thousand)), column BF: block ''6 - Local Authority'', band ''50-99''.
       VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
       are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
-      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts (note
-      7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns for a 12-month
-      period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes other taxes
-      (note 4). An enterprise is placed at its main operating site or head office (note 3).'
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Turnover bands are in GBP thousand. For most traders
+      turnover is from VAT returns for a 12-month period, for 2025 the financial year 2023/2024; it generally
+      excludes VAT and includes other taxes (note 4). An enterprise is placed at its main operating site
+      or head office (note 3).'
     unit: count
     aggregation: sum
     filters:
@@ -3161,10 +3241,11 @@ record_sets:
       and turnover size band (GBP thousand)), column BG: block ''6 - Local Authority'', band ''100-249''.
       VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
       are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
-      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts (note
-      7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns for a 12-month
-      period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes other taxes
-      (note 4). An enterprise is placed at its main operating site or head office (note 3).'
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Turnover bands are in GBP thousand. For most traders
+      turnover is from VAT returns for a 12-month period, for 2025 the financial year 2023/2024; it generally
+      excludes VAT and includes other taxes (note 4). An enterprise is placed at its main operating site
+      or head office (note 3).'
     unit: count
     aggregation: sum
     filters:
@@ -3193,10 +3274,11 @@ record_sets:
       and turnover size band (GBP thousand)), column BH: block ''6 - Local Authority'', band ''250-499''.
       VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
       are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
-      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts (note
-      7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns for a 12-month
-      period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes other taxes
-      (note 4). An enterprise is placed at its main operating site or head office (note 3).'
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Turnover bands are in GBP thousand. For most traders
+      turnover is from VAT returns for a 12-month period, for 2025 the financial year 2023/2024; it generally
+      excludes VAT and includes other taxes (note 4). An enterprise is placed at its main operating site
+      or head office (note 3).'
     unit: count
     aggregation: sum
     filters:
@@ -3225,10 +3307,11 @@ record_sets:
       and turnover size band (GBP thousand)), column BI: block ''6 - Local Authority'', band ''500-999''.
       VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
       are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
-      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts (note
-      7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns for a 12-month
-      period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes other taxes
-      (note 4). An enterprise is placed at its main operating site or head office (note 3).'
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Turnover bands are in GBP thousand. For most traders
+      turnover is from VAT returns for a 12-month period, for 2025 the financial year 2023/2024; it generally
+      excludes VAT and includes other taxes (note 4). An enterprise is placed at its main operating site
+      or head office (note 3).'
     unit: count
     aggregation: sum
     filters:
@@ -3257,10 +3340,11 @@ record_sets:
       and turnover size band (GBP thousand)), column BJ: block ''6 - Local Authority'', band ''1000-1999''.
       VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
       are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
-      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts (note
-      7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns for a 12-month
-      period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes other taxes
-      (note 4). An enterprise is placed at its main operating site or head office (note 3).'
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Turnover bands are in GBP thousand. For most traders
+      turnover is from VAT returns for a 12-month period, for 2025 the financial year 2023/2024; it generally
+      excludes VAT and includes other taxes (note 4). An enterprise is placed at its main operating site
+      or head office (note 3).'
     unit: count
     aggregation: sum
     filters:
@@ -3289,10 +3373,11 @@ record_sets:
       and turnover size band (GBP thousand)), column BK: block ''6 - Local Authority'', band ''2000-4999''.
       VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
       are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
-      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts (note
-      7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns for a 12-month
-      period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes other taxes
-      (note 4). An enterprise is placed at its main operating site or head office (note 3).'
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Turnover bands are in GBP thousand. For most traders
+      turnover is from VAT returns for a 12-month period, for 2025 the financial year 2023/2024; it generally
+      excludes VAT and includes other taxes (note 4). An enterprise is placed at its main operating site
+      or head office (note 3).'
     unit: count
     aggregation: sum
     filters:
@@ -3321,10 +3406,11 @@ record_sets:
       and turnover size band (GBP thousand)), column BL: block ''6 - Local Authority'', band ''5000-9999''.
       VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
       are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
-      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts (note
-      7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns for a 12-month
-      period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes other taxes
-      (note 4). An enterprise is placed at its main operating site or head office (note 3).'
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Turnover bands are in GBP thousand. For most traders
+      turnover is from VAT returns for a 12-month period, for 2025 the financial year 2023/2024; it generally
+      excludes VAT and includes other taxes (note 4). An enterprise is placed at its main operating site
+      or head office (note 3).'
     unit: count
     aggregation: sum
     filters:
@@ -3353,10 +3439,11 @@ record_sets:
       and turnover size band (GBP thousand)), column BM: block ''6 - Local Authority'', band ''10000-49999''.
       VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
       are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
-      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts (note
-      7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns for a 12-month
-      period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes other taxes
-      (note 4). An enterprise is placed at its main operating site or head office (note 3).'
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Turnover bands are in GBP thousand. For most traders
+      turnover is from VAT returns for a 12-month period, for 2025 the financial year 2023/2024; it generally
+      excludes VAT and includes other taxes (note 4). An enterprise is placed at its main operating site
+      or head office (note 3).'
     unit: count
     aggregation: sum
     filters:
@@ -3385,10 +3472,11 @@ record_sets:
       and turnover size band (GBP thousand)), column BN: block ''6 - Local Authority'', band ''50000+''.
       VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
       are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
-      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts (note
-      7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns for a 12-month
-      period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes other taxes
-      (note 4). An enterprise is placed at its main operating site or head office (note 3).'
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Turnover bands are in GBP thousand. For most traders
+      turnover is from VAT returns for a 12-month period, for 2025 the financial year 2023/2024; it generally
+      excludes VAT and includes other taxes (note 4). An enterprise is placed at its main operating site
+      or head office (note 3).'
     unit: count
     aggregation: sum
     filters:
@@ -3415,10 +3503,11 @@ record_sets:
       and turnover size band (GBP thousand)), column BO: block ''6 - Local Authority'', band ''Total''.
       VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
       are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
-      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts (note
-      7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns for a 12-month
-      period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes other taxes
-      (note 4). An enterprise is placed at its main operating site or head office (note 3).'
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Turnover bands are in GBP thousand. For most traders
+      turnover is from VAT returns for a 12-month period, for 2025 the financial year 2023/2024; it generally
+      excludes VAT and includes other taxes (note 4). An enterprise is placed at its main operating site
+      or head office (note 3).'
     unit: count
     aggregation: sum
     expected_cell_type: number
@@ -3469,6 +3558,10 @@ record_sets:
       expected_value: 'Table 15 - Number of VAT and/or PAYE based enterprises by legal status, region
         and turnover sizebands (£000''s) [note 1] [note 2] [note 3] [note 4] [note 6] [note 7]  '
       label: table title
+    - column: A
+      row: 3
+      expected_value: 'Units: Counts (control rounded to base 5)'
+      label: units
     - column: BP
       row: 4
       expected_value: 7 - Non-profit Body or Mutual Association
@@ -3516,7 +3609,7 @@ record_sets:
     geography_level: region
     geography_name: North East
     geography_vintage: current
-    table_record_kind: total
+    table_record_kind: detail
   - value_id: e12000002
     label: North West
     ordinal: 5
@@ -3527,7 +3620,7 @@ record_sets:
     geography_level: region
     geography_name: North West
     geography_vintage: current
-    table_record_kind: total
+    table_record_kind: detail
   - value_id: e12000003
     label: Yorkshire and The Humber
     ordinal: 6
@@ -3538,7 +3631,7 @@ record_sets:
     geography_level: region
     geography_name: Yorkshire and The Humber
     geography_vintage: current
-    table_record_kind: total
+    table_record_kind: detail
   - value_id: e12000004
     label: East Midlands
     ordinal: 7
@@ -3549,7 +3642,7 @@ record_sets:
     geography_level: region
     geography_name: East Midlands
     geography_vintage: current
-    table_record_kind: total
+    table_record_kind: detail
   - value_id: e12000005
     label: West Midlands
     ordinal: 8
@@ -3560,7 +3653,7 @@ record_sets:
     geography_level: region
     geography_name: West Midlands
     geography_vintage: current
-    table_record_kind: total
+    table_record_kind: detail
   - value_id: e12000006
     label: East of England
     ordinal: 9
@@ -3571,7 +3664,7 @@ record_sets:
     geography_level: region
     geography_name: East of England
     geography_vintage: current
-    table_record_kind: total
+    table_record_kind: detail
   - value_id: e12000007
     label: London
     ordinal: 10
@@ -3582,7 +3675,7 @@ record_sets:
     geography_level: region
     geography_name: London
     geography_vintage: current
-    table_record_kind: total
+    table_record_kind: detail
   - value_id: e12000008
     label: South East
     ordinal: 11
@@ -3593,7 +3686,7 @@ record_sets:
     geography_level: region
     geography_name: South East
     geography_vintage: current
-    table_record_kind: total
+    table_record_kind: detail
   - value_id: e12000009
     label: South West
     ordinal: 12
@@ -3604,7 +3697,7 @@ record_sets:
     geography_level: region
     geography_name: South West
     geography_vintage: current
-    table_record_kind: total
+    table_record_kind: detail
   - value_id: w92000004
     label: Wales
     ordinal: 13
@@ -3615,7 +3708,7 @@ record_sets:
     geography_level: country
     geography_name: Wales
     geography_vintage: current
-    table_record_kind: total
+    table_record_kind: detail
   - value_id: s92000003
     label: Scotland
     ordinal: 14
@@ -3626,7 +3719,7 @@ record_sets:
     geography_level: country
     geography_name: Scotland
     geography_vintage: current
-    table_record_kind: total
+    table_record_kind: detail
   - value_id: n92000002
     label: Northern Ireland
     ordinal: 15
@@ -3637,7 +3730,7 @@ record_sets:
     geography_level: country
     geography_name: Northern Ireland
     geography_vintage: current
-    table_record_kind: total
+    table_record_kind: detail
   measures:
   - measure_id: band_0_49k
     label: Enterprises, Non-profit Body or Mutual Association, turnover GBP 0-49 thousand
@@ -3658,9 +3751,10 @@ record_sets:
       band ''0-49''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business
       Register. Counts are control rounded to base 5 (the table''s Units line); values may be rounded
       down to zero, so zeros are not necessarily true zeros, and totals across tables may differ by minor
-      amounts (note 7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns
-      for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes
-      other taxes (note 4). An enterprise is placed at its main operating site or head office (note 3).'
+      amounts due to the disclosure control methods used (note 7). Turnover bands are in GBP thousand.
+      For most traders turnover is from VAT returns for a 12-month period, for 2025 the financial year
+      2023/2024; it generally excludes VAT and includes other taxes (note 4). An enterprise is placed
+      at its main operating site or head office (note 3).'
     unit: count
     aggregation: sum
     filters:
@@ -3690,9 +3784,10 @@ record_sets:
       band ''50-99''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business
       Register. Counts are control rounded to base 5 (the table''s Units line); values may be rounded
       down to zero, so zeros are not necessarily true zeros, and totals across tables may differ by minor
-      amounts (note 7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns
-      for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes
-      other taxes (note 4). An enterprise is placed at its main operating site or head office (note 3).'
+      amounts due to the disclosure control methods used (note 7). Turnover bands are in GBP thousand.
+      For most traders turnover is from VAT returns for a 12-month period, for 2025 the financial year
+      2023/2024; it generally excludes VAT and includes other taxes (note 4). An enterprise is placed
+      at its main operating site or head office (note 3).'
     unit: count
     aggregation: sum
     filters:
@@ -3722,9 +3817,10 @@ record_sets:
       band ''100-249''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business
       Register. Counts are control rounded to base 5 (the table''s Units line); values may be rounded
       down to zero, so zeros are not necessarily true zeros, and totals across tables may differ by minor
-      amounts (note 7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns
-      for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes
-      other taxes (note 4). An enterprise is placed at its main operating site or head office (note 3).'
+      amounts due to the disclosure control methods used (note 7). Turnover bands are in GBP thousand.
+      For most traders turnover is from VAT returns for a 12-month period, for 2025 the financial year
+      2023/2024; it generally excludes VAT and includes other taxes (note 4). An enterprise is placed
+      at its main operating site or head office (note 3).'
     unit: count
     aggregation: sum
     filters:
@@ -3754,9 +3850,10 @@ record_sets:
       band ''250-499''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business
       Register. Counts are control rounded to base 5 (the table''s Units line); values may be rounded
       down to zero, so zeros are not necessarily true zeros, and totals across tables may differ by minor
-      amounts (note 7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns
-      for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes
-      other taxes (note 4). An enterprise is placed at its main operating site or head office (note 3).'
+      amounts due to the disclosure control methods used (note 7). Turnover bands are in GBP thousand.
+      For most traders turnover is from VAT returns for a 12-month period, for 2025 the financial year
+      2023/2024; it generally excludes VAT and includes other taxes (note 4). An enterprise is placed
+      at its main operating site or head office (note 3).'
     unit: count
     aggregation: sum
     filters:
@@ -3786,9 +3883,10 @@ record_sets:
       band ''500-999''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business
       Register. Counts are control rounded to base 5 (the table''s Units line); values may be rounded
       down to zero, so zeros are not necessarily true zeros, and totals across tables may differ by minor
-      amounts (note 7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns
-      for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes
-      other taxes (note 4). An enterprise is placed at its main operating site or head office (note 3).'
+      amounts due to the disclosure control methods used (note 7). Turnover bands are in GBP thousand.
+      For most traders turnover is from VAT returns for a 12-month period, for 2025 the financial year
+      2023/2024; it generally excludes VAT and includes other taxes (note 4). An enterprise is placed
+      at its main operating site or head office (note 3).'
     unit: count
     aggregation: sum
     filters:
@@ -3818,9 +3916,10 @@ record_sets:
       band ''1000-1999''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business
       Register. Counts are control rounded to base 5 (the table''s Units line); values may be rounded
       down to zero, so zeros are not necessarily true zeros, and totals across tables may differ by minor
-      amounts (note 7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns
-      for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes
-      other taxes (note 4). An enterprise is placed at its main operating site or head office (note 3).'
+      amounts due to the disclosure control methods used (note 7). Turnover bands are in GBP thousand.
+      For most traders turnover is from VAT returns for a 12-month period, for 2025 the financial year
+      2023/2024; it generally excludes VAT and includes other taxes (note 4). An enterprise is placed
+      at its main operating site or head office (note 3).'
     unit: count
     aggregation: sum
     filters:
@@ -3850,9 +3949,10 @@ record_sets:
       band ''2000-4999''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business
       Register. Counts are control rounded to base 5 (the table''s Units line); values may be rounded
       down to zero, so zeros are not necessarily true zeros, and totals across tables may differ by minor
-      amounts (note 7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns
-      for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes
-      other taxes (note 4). An enterprise is placed at its main operating site or head office (note 3).'
+      amounts due to the disclosure control methods used (note 7). Turnover bands are in GBP thousand.
+      For most traders turnover is from VAT returns for a 12-month period, for 2025 the financial year
+      2023/2024; it generally excludes VAT and includes other taxes (note 4). An enterprise is placed
+      at its main operating site or head office (note 3).'
     unit: count
     aggregation: sum
     filters:
@@ -3882,9 +3982,10 @@ record_sets:
       band ''5000-9999''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business
       Register. Counts are control rounded to base 5 (the table''s Units line); values may be rounded
       down to zero, so zeros are not necessarily true zeros, and totals across tables may differ by minor
-      amounts (note 7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns
-      for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes
-      other taxes (note 4). An enterprise is placed at its main operating site or head office (note 3).'
+      amounts due to the disclosure control methods used (note 7). Turnover bands are in GBP thousand.
+      For most traders turnover is from VAT returns for a 12-month period, for 2025 the financial year
+      2023/2024; it generally excludes VAT and includes other taxes (note 4). An enterprise is placed
+      at its main operating site or head office (note 3).'
     unit: count
     aggregation: sum
     filters:
@@ -3914,10 +4015,10 @@ record_sets:
       band ''10000-49999''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental
       Business Register. Counts are control rounded to base 5 (the table''s Units line); values may be
       rounded down to zero, so zeros are not necessarily true zeros, and totals across tables may differ
-      by minor amounts (note 7). Turnover bands are in GBP thousand. For most traders turnover is from
-      VAT returns for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes
-      VAT and includes other taxes (note 4). An enterprise is placed at its main operating site or head
-      office (note 3).'
+      by minor amounts due to the disclosure control methods used (note 7). Turnover bands are in GBP
+      thousand. For most traders turnover is from VAT returns for a 12-month period, for 2025 the financial
+      year 2023/2024; it generally excludes VAT and includes other taxes (note 4). An enterprise is placed
+      at its main operating site or head office (note 3).'
     unit: count
     aggregation: sum
     filters:
@@ -3947,9 +4048,10 @@ record_sets:
       band ''50000+''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business
       Register. Counts are control rounded to base 5 (the table''s Units line); values may be rounded
       down to zero, so zeros are not necessarily true zeros, and totals across tables may differ by minor
-      amounts (note 7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns
-      for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes
-      other taxes (note 4). An enterprise is placed at its main operating site or head office (note 3).'
+      amounts due to the disclosure control methods used (note 7). Turnover bands are in GBP thousand.
+      For most traders turnover is from VAT returns for a 12-month period, for 2025 the financial year
+      2023/2024; it generally excludes VAT and includes other taxes (note 4). An enterprise is placed
+      at its main operating site or head office (note 3).'
     unit: count
     aggregation: sum
     filters:
@@ -3977,9 +4079,10 @@ record_sets:
       band ''Total''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business
       Register. Counts are control rounded to base 5 (the table''s Units line); values may be rounded
       down to zero, so zeros are not necessarily true zeros, and totals across tables may differ by minor
-      amounts (note 7). Turnover bands are in GBP thousand. For most traders turnover is from VAT returns
-      for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes VAT and includes
-      other taxes (note 4). An enterprise is placed at its main operating site or head office (note 3).'
+      amounts due to the disclosure control methods used (note 7). Turnover bands are in GBP thousand.
+      For most traders turnover is from VAT returns for a 12-month period, for 2025 the financial year
+      2023/2024; it generally excludes VAT and includes other taxes (note 4). An enterprise is placed
+      at its main operating site or head office (note 3).'
     unit: count
     aggregation: sum
     expected_cell_type: number
@@ -4023,6 +4126,10 @@ record_sets:
       expected_value: 'Table 15 - Number of VAT and/or PAYE based enterprises by legal status, region
         and turnover sizebands (£000''s) [note 1] [note 2] [note 3] [note 4] [note 6] [note 7]  '
       label: table title
+    - column: A
+      row: 3
+      expected_value: 'Units: Counts (control rounded to base 5)'
+      label: units
     - column: CA
       row: 4
       expected_value: Total
@@ -4070,7 +4177,7 @@ record_sets:
     geography_level: region
     geography_name: North East
     geography_vintage: current
-    table_record_kind: total
+    table_record_kind: detail
   - value_id: e12000002
     label: North West
     ordinal: 5
@@ -4081,7 +4188,7 @@ record_sets:
     geography_level: region
     geography_name: North West
     geography_vintage: current
-    table_record_kind: total
+    table_record_kind: detail
   - value_id: e12000003
     label: Yorkshire and The Humber
     ordinal: 6
@@ -4092,7 +4199,7 @@ record_sets:
     geography_level: region
     geography_name: Yorkshire and The Humber
     geography_vintage: current
-    table_record_kind: total
+    table_record_kind: detail
   - value_id: e12000004
     label: East Midlands
     ordinal: 7
@@ -4103,7 +4210,7 @@ record_sets:
     geography_level: region
     geography_name: East Midlands
     geography_vintage: current
-    table_record_kind: total
+    table_record_kind: detail
   - value_id: e12000005
     label: West Midlands
     ordinal: 8
@@ -4114,7 +4221,7 @@ record_sets:
     geography_level: region
     geography_name: West Midlands
     geography_vintage: current
-    table_record_kind: total
+    table_record_kind: detail
   - value_id: e12000006
     label: East of England
     ordinal: 9
@@ -4125,7 +4232,7 @@ record_sets:
     geography_level: region
     geography_name: East of England
     geography_vintage: current
-    table_record_kind: total
+    table_record_kind: detail
   - value_id: e12000007
     label: London
     ordinal: 10
@@ -4136,7 +4243,7 @@ record_sets:
     geography_level: region
     geography_name: London
     geography_vintage: current
-    table_record_kind: total
+    table_record_kind: detail
   - value_id: e12000008
     label: South East
     ordinal: 11
@@ -4147,7 +4254,7 @@ record_sets:
     geography_level: region
     geography_name: South East
     geography_vintage: current
-    table_record_kind: total
+    table_record_kind: detail
   - value_id: e12000009
     label: South West
     ordinal: 12
@@ -4158,7 +4265,7 @@ record_sets:
     geography_level: region
     geography_name: South West
     geography_vintage: current
-    table_record_kind: total
+    table_record_kind: detail
   - value_id: w92000004
     label: Wales
     ordinal: 13
@@ -4169,7 +4276,7 @@ record_sets:
     geography_level: country
     geography_name: Wales
     geography_vintage: current
-    table_record_kind: total
+    table_record_kind: detail
   - value_id: s92000003
     label: Scotland
     ordinal: 14
@@ -4180,7 +4287,7 @@ record_sets:
     geography_level: country
     geography_name: Scotland
     geography_vintage: current
-    table_record_kind: total
+    table_record_kind: detail
   - value_id: n92000002
     label: Northern Ireland
     ordinal: 15
@@ -4191,7 +4298,7 @@ record_sets:
     geography_level: country
     geography_name: Northern Ireland
     geography_vintage: current
-    table_record_kind: total
+    table_record_kind: detail
   measures:
   - measure_id: band_0_49k
     label: Enterprises, all legal statuses, turnover GBP 0-49 thousand
@@ -4211,10 +4318,11 @@ record_sets:
       and turnover size band (GBP thousand)), column CA: block ''Total'', band ''0-49''. VAT and/or PAYE
       based enterprises on a snapshot of the Inter-Departmental Business Register. Counts are control
       rounded to base 5 (the table''s Units line); values may be rounded down to zero, so zeros are not
-      necessarily true zeros, and totals across tables may differ by minor amounts (note 7). Turnover
-      bands are in GBP thousand. For most traders turnover is from VAT returns for a 12-month period,
-      for 2025 the financial year 2023/2024; it generally excludes VAT and includes other taxes (note
-      4). An enterprise is placed at its main operating site or head office (note 3).'
+      necessarily true zeros, and totals across tables may differ by minor amounts due to the disclosure
+      control methods used (note 7). Turnover bands are in GBP thousand. For most traders turnover is
+      from VAT returns for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes
+      VAT and includes other taxes (note 4). An enterprise is placed at its main operating site or head
+      office (note 3).'
     unit: count
     aggregation: sum
     filters:
@@ -4243,10 +4351,11 @@ record_sets:
       and turnover size band (GBP thousand)), column CB: block ''Total'', band ''50-99''. VAT and/or PAYE
       based enterprises on a snapshot of the Inter-Departmental Business Register. Counts are control
       rounded to base 5 (the table''s Units line); values may be rounded down to zero, so zeros are not
-      necessarily true zeros, and totals across tables may differ by minor amounts (note 7). Turnover
-      bands are in GBP thousand. For most traders turnover is from VAT returns for a 12-month period,
-      for 2025 the financial year 2023/2024; it generally excludes VAT and includes other taxes (note
-      4). An enterprise is placed at its main operating site or head office (note 3).'
+      necessarily true zeros, and totals across tables may differ by minor amounts due to the disclosure
+      control methods used (note 7). Turnover bands are in GBP thousand. For most traders turnover is
+      from VAT returns for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes
+      VAT and includes other taxes (note 4). An enterprise is placed at its main operating site or head
+      office (note 3).'
     unit: count
     aggregation: sum
     filters:
@@ -4275,10 +4384,11 @@ record_sets:
       and turnover size band (GBP thousand)), column CC: block ''Total'', band ''100-249''. VAT and/or
       PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts are control
       rounded to base 5 (the table''s Units line); values may be rounded down to zero, so zeros are not
-      necessarily true zeros, and totals across tables may differ by minor amounts (note 7). Turnover
-      bands are in GBP thousand. For most traders turnover is from VAT returns for a 12-month period,
-      for 2025 the financial year 2023/2024; it generally excludes VAT and includes other taxes (note
-      4). An enterprise is placed at its main operating site or head office (note 3).'
+      necessarily true zeros, and totals across tables may differ by minor amounts due to the disclosure
+      control methods used (note 7). Turnover bands are in GBP thousand. For most traders turnover is
+      from VAT returns for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes
+      VAT and includes other taxes (note 4). An enterprise is placed at its main operating site or head
+      office (note 3).'
     unit: count
     aggregation: sum
     filters:
@@ -4307,10 +4417,11 @@ record_sets:
       and turnover size band (GBP thousand)), column CD: block ''Total'', band ''250-499''. VAT and/or
       PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts are control
       rounded to base 5 (the table''s Units line); values may be rounded down to zero, so zeros are not
-      necessarily true zeros, and totals across tables may differ by minor amounts (note 7). Turnover
-      bands are in GBP thousand. For most traders turnover is from VAT returns for a 12-month period,
-      for 2025 the financial year 2023/2024; it generally excludes VAT and includes other taxes (note
-      4). An enterprise is placed at its main operating site or head office (note 3).'
+      necessarily true zeros, and totals across tables may differ by minor amounts due to the disclosure
+      control methods used (note 7). Turnover bands are in GBP thousand. For most traders turnover is
+      from VAT returns for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes
+      VAT and includes other taxes (note 4). An enterprise is placed at its main operating site or head
+      office (note 3).'
     unit: count
     aggregation: sum
     filters:
@@ -4339,10 +4450,11 @@ record_sets:
       and turnover size band (GBP thousand)), column CE: block ''Total'', band ''500-999''. VAT and/or
       PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts are control
       rounded to base 5 (the table''s Units line); values may be rounded down to zero, so zeros are not
-      necessarily true zeros, and totals across tables may differ by minor amounts (note 7). Turnover
-      bands are in GBP thousand. For most traders turnover is from VAT returns for a 12-month period,
-      for 2025 the financial year 2023/2024; it generally excludes VAT and includes other taxes (note
-      4). An enterprise is placed at its main operating site or head office (note 3).'
+      necessarily true zeros, and totals across tables may differ by minor amounts due to the disclosure
+      control methods used (note 7). Turnover bands are in GBP thousand. For most traders turnover is
+      from VAT returns for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes
+      VAT and includes other taxes (note 4). An enterprise is placed at its main operating site or head
+      office (note 3).'
     unit: count
     aggregation: sum
     filters:
@@ -4371,10 +4483,11 @@ record_sets:
       and turnover size band (GBP thousand)), column CF: block ''Total'', band ''1000-1999''. VAT and/or
       PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts are control
       rounded to base 5 (the table''s Units line); values may be rounded down to zero, so zeros are not
-      necessarily true zeros, and totals across tables may differ by minor amounts (note 7). Turnover
-      bands are in GBP thousand. For most traders turnover is from VAT returns for a 12-month period,
-      for 2025 the financial year 2023/2024; it generally excludes VAT and includes other taxes (note
-      4). An enterprise is placed at its main operating site or head office (note 3).'
+      necessarily true zeros, and totals across tables may differ by minor amounts due to the disclosure
+      control methods used (note 7). Turnover bands are in GBP thousand. For most traders turnover is
+      from VAT returns for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes
+      VAT and includes other taxes (note 4). An enterprise is placed at its main operating site or head
+      office (note 3).'
     unit: count
     aggregation: sum
     filters:
@@ -4403,10 +4516,11 @@ record_sets:
       and turnover size band (GBP thousand)), column CG: block ''Total'', band ''2000-4999''. VAT and/or
       PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts are control
       rounded to base 5 (the table''s Units line); values may be rounded down to zero, so zeros are not
-      necessarily true zeros, and totals across tables may differ by minor amounts (note 7). Turnover
-      bands are in GBP thousand. For most traders turnover is from VAT returns for a 12-month period,
-      for 2025 the financial year 2023/2024; it generally excludes VAT and includes other taxes (note
-      4). An enterprise is placed at its main operating site or head office (note 3).'
+      necessarily true zeros, and totals across tables may differ by minor amounts due to the disclosure
+      control methods used (note 7). Turnover bands are in GBP thousand. For most traders turnover is
+      from VAT returns for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes
+      VAT and includes other taxes (note 4). An enterprise is placed at its main operating site or head
+      office (note 3).'
     unit: count
     aggregation: sum
     filters:
@@ -4435,10 +4549,11 @@ record_sets:
       and turnover size band (GBP thousand)), column CH: block ''Total'', band ''5000-9999''. VAT and/or
       PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts are control
       rounded to base 5 (the table''s Units line); values may be rounded down to zero, so zeros are not
-      necessarily true zeros, and totals across tables may differ by minor amounts (note 7). Turnover
-      bands are in GBP thousand. For most traders turnover is from VAT returns for a 12-month period,
-      for 2025 the financial year 2023/2024; it generally excludes VAT and includes other taxes (note
-      4). An enterprise is placed at its main operating site or head office (note 3).'
+      necessarily true zeros, and totals across tables may differ by minor amounts due to the disclosure
+      control methods used (note 7). Turnover bands are in GBP thousand. For most traders turnover is
+      from VAT returns for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes
+      VAT and includes other taxes (note 4). An enterprise is placed at its main operating site or head
+      office (note 3).'
     unit: count
     aggregation: sum
     filters:
@@ -4467,10 +4582,11 @@ record_sets:
       and turnover size band (GBP thousand)), column CI: block ''Total'', band ''10000-49999''. VAT and/or
       PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts are control
       rounded to base 5 (the table''s Units line); values may be rounded down to zero, so zeros are not
-      necessarily true zeros, and totals across tables may differ by minor amounts (note 7). Turnover
-      bands are in GBP thousand. For most traders turnover is from VAT returns for a 12-month period,
-      for 2025 the financial year 2023/2024; it generally excludes VAT and includes other taxes (note
-      4). An enterprise is placed at its main operating site or head office (note 3).'
+      necessarily true zeros, and totals across tables may differ by minor amounts due to the disclosure
+      control methods used (note 7). Turnover bands are in GBP thousand. For most traders turnover is
+      from VAT returns for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes
+      VAT and includes other taxes (note 4). An enterprise is placed at its main operating site or head
+      office (note 3).'
     unit: count
     aggregation: sum
     filters:
@@ -4499,10 +4615,11 @@ record_sets:
       and turnover size band (GBP thousand)), column CJ: block ''Total'', band ''50000+''. VAT and/or
       PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts are control
       rounded to base 5 (the table''s Units line); values may be rounded down to zero, so zeros are not
-      necessarily true zeros, and totals across tables may differ by minor amounts (note 7). Turnover
-      bands are in GBP thousand. For most traders turnover is from VAT returns for a 12-month period,
-      for 2025 the financial year 2023/2024; it generally excludes VAT and includes other taxes (note
-      4). An enterprise is placed at its main operating site or head office (note 3).'
+      necessarily true zeros, and totals across tables may differ by minor amounts due to the disclosure
+      control methods used (note 7). Turnover bands are in GBP thousand. For most traders turnover is
+      from VAT returns for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes
+      VAT and includes other taxes (note 4). An enterprise is placed at its main operating site or head
+      office (note 3).'
     unit: count
     aggregation: sum
     filters:
@@ -4529,10 +4646,11 @@ record_sets:
       and turnover size band (GBP thousand)), column CK: block ''Total'', band ''Total''. VAT and/or PAYE
       based enterprises on a snapshot of the Inter-Departmental Business Register. Counts are control
       rounded to base 5 (the table''s Units line); values may be rounded down to zero, so zeros are not
-      necessarily true zeros, and totals across tables may differ by minor amounts (note 7). Turnover
-      bands are in GBP thousand. For most traders turnover is from VAT returns for a 12-month period,
-      for 2025 the financial year 2023/2024; it generally excludes VAT and includes other taxes (note
-      4). An enterprise is placed at its main operating site or head office (note 3).'
+      necessarily true zeros, and totals across tables may differ by minor amounts due to the disclosure
+      control methods used (note 7). Turnover bands are in GBP thousand. For most traders turnover is
+      from VAT returns for a 12-month period, for 2025 the financial year 2023/2024; it generally excludes
+      VAT and includes other taxes (note 4). An enterprise is placed at its main operating site or head
+      office (note 3).'
     unit: count
     aggregation: sum
     expected_cell_type: number
