@@ -1435,6 +1435,25 @@ SOURCE_PACKAGE_ALIASES = {
     "ons-uk-business-firm-sector-targets-2025": Path(
         "ons/uk_business_firm_sector_targets_2025"
     ),
+    # PolicyEngine/chronicle#483, UK firm sources wave 1.
+    "ons-uk-business-legal-status-industry-employment-2025": Path(
+        "ons/uk_business_legal_status_industry_employment_2025"
+    ),
+    "ons-uk-business-legal-status-industry-turnover-2025": Path(
+        "ons/uk_business_legal_status_industry_turnover_2025"
+    ),
+    "ons-uk-business-legal-status-region-turnover-2025": Path(
+        "ons/uk_business_legal_status_region_turnover_2025"
+    ),
+    "ons-supply-use-industry-accounts-margins-2024": Path(
+        "ons/supply_use_industry_accounts_margins_2024"
+    ),
+    "ons-public-sector-employment-by-industry-june-2026": Path(
+        "ons/public_sector_employment_by_industry_june_2026"
+    ),
+    "ons-ashe-pay-by-employer-size-2003-2015": Path(
+        "ons/ashe_pay_by_employer_size_2003_2015"
+    ),
     "usda-fns-nslp-national-monthly": Path("usda_fns/nslp_national_monthly"),
     "usda-fns-nslp-state-cash-payments": Path("usda_fns/nslp_state_cash_payments"),
     "usda-fns-sbp-national-monthly": Path("usda_fns/sbp_national_monthly"),

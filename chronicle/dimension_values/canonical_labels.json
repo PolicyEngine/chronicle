@@ -12812,6 +12812,9 @@
       "cy2024": "2024",
       "cy2025": "2025"
     },
+    "ons.pse_industry": {
+      "03_2025": "Mar 2025"
+    },
     "own_children": {
       "all": "All families",
       "no_own_children_under_18": "No own children of the householder under 18 years",
@@ -13429,6 +13432,26 @@
       "Savings Credit only": "Savings Credit only",
       "all": "Total"
     },
+    "uk.firm.broad_industry_group": {
+      "01_03": "Agriculture, forestry & fishing",
+      "05_39": "Production",
+      "41_43": "Construction",
+      "45": "Motor trades",
+      "46": "Wholesale",
+      "47": "Retail",
+      "49_53": "Transport & Storage (inc. postal)",
+      "55_56": "Accommodation & food services",
+      "58_63": "Information & communication",
+      "64_66": "Finance & insurance",
+      "68": "Property",
+      "69_75": "Professional, scientific & technical",
+      "77_82": "Business administration & support services",
+      "84": "Public administration & defence",
+      "85": "Education",
+      "86_88": "Health",
+      "90_99": "Arts, entertainment, recreation & other services",
+      "all_industries": "All broad industry groups"
+    },
     "uk.firm.employment_band": {
       "0_4": "0_4",
       "100_249": "100_249",
@@ -13437,6 +13460,15 @@
       "250_plus": "250_plus",
       "50_99": "50_99",
       "5_9": "5_9"
+    },
+    "uk.firm.legal_status": {
+      "central_government": "Central Government",
+      "company": "Company (incl. Building Society)",
+      "local_authority": "Local Authority",
+      "non_profit": "Non-profit Body or Mutual Association",
+      "partnership": "Partnership",
+      "public_corporation": "Public Corporation/Nationalised Body",
+      "sole_proprietor": "Sole Proprietor"
     },
     "uk.firm.sic_code": {
       "00001": "1",
@@ -13530,9 +13562,14 @@
     },
     "uk.firm.turnover_band": {
       "0_49k": "0_49k",
+      "10000_49999k": "10000_49999k",
+      "1000_1999k": "1000_1999k",
       "1000_4999k": "1000_4999k",
       "100_249k": "100_249k",
+      "2000_4999k": "2000_4999k",
       "250_499k": "250_499k",
+      "50000k_plus": "50000k_plus",
+      "5000_9999k": "5000_9999k",
       "5000k_plus": "5000k_plus",
       "500_999k": "500_999k",
       "50_99k": "50_99k"

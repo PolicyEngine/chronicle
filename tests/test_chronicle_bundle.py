@@ -699,7 +699,15 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         # 1,291 facts in four packages and tables: 1,189 government (meals,
         # percents and dollars) and 102 person (participation); 8 new
         # duplicate keys (see below).
-        "fact_count": 2423125,
+        # PolicyEngine/chronicle#483's UK firm sources add 5,416 ONS facts in six
+        # packages and source tables: UK Business 2025 Tables 12, 13 and 15
+        # (4,144 firm facts), the BB26 supply and use tables' 2024 industry
+        # accounts and margins (728 firm facts), public sector employment Table 2
+        # from the June 2026 edition (32 person facts) and ASHE ad hoc 004960's
+        # weekly pay by employer size band, 2003 to 2015 (512 person facts). Its
+        # geography, period and entity keys already exist; 224 duplicate keys
+        # (see below).
+        "fact_count": 2428541,
         # The same change adds 82,064 geography keys: 46,363 Scottish 2022
         # output areas (UV404), 35,673 LSOA-level keys from the DESNZ LSOA
         # workbooks (Scotland's data zones already exist), the 26 Northern
@@ -818,7 +826,12 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         # FNS's national FY2022-FY2025 NSLP and SBP cash payments share 8
         # keys with the state tables' TOTAL rows, which print the same
         # figures.
-        "semantic_duplicate_key_count": 2504,
+        # chronicle#483's UK Business Tables 12, 13 and 15 share 224 keys: 136
+        # Table 12 and 13 block totals, 80 Table 13 Total row and Table 15 United
+        # Kingdom cells and 8 legal-status grand totals all three print. Each
+        # table is control rounded on its own (the workbook's note 7), so 43 of
+        # the pairs differ by 5 or 10; Chronicle keeps every print.
+        "semantic_duplicate_key_count": 2728,
         # chronicle#310's six FSA portfolio packages (FY2026 files) and the
         # ACS 2024 S1501 state package have no 2023 artifact, so the 2023
         # bundle skips them (10 -> 17); no fact or key count moves.
@@ -890,7 +903,8 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         # of P60-280, -283, -287 and -290.
         # FNS's NSLP and SBP national monthly and state cash payment tables
         # add four.
-        "source_package_count": 570,
+        # chronicle#483 adds six UK firm source packages.
+        "source_package_count": 576,
         # 1 semantic-duplicate warning, plus the publisher wording Chronicle
         # keeps as published: values two packages word differently, groupby
         # rows that drift inside one package (chronicle#265, #266), and the
@@ -943,14 +957,14 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
             assert row["aggregate_fact_key"].startswith("ledger.aggregate_fact.v2:")
             assert row["semantic_fact_key"].startswith("ledger.semantic_fact.v2:")
     # The same count as the summary's and the coverage's fact_count pins.
-    assert row_count == 2423125
+    assert row_count == 2428541
     assert provenance_classes <= {
         "administrative",
         "census",
         "model_output",
         "survey_aggregate",
     }
-    assert source_packages["source_package_count"] == 570
+    assert source_packages["source_package_count"] == 576
     # chronicle#449 adds jct-tax-expenditures-2025 (JCX-45-25, fiscal year
     # 2025), which has no artifact for 2023, like its predecessor. NY DTF's PIT
     # Summary Dataset 2 package has only a tax year 2024 artifact.
@@ -999,7 +1013,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         "jct-tax-expenditures-2025",
         "ny-dtf-pit-summary-dataset-2",
     ]
-    assert coverage["fact_count"] == 2423125
+    assert coverage["fact_count"] == 2428541
     assert coverage["counts"]["by_source"] == {
         "bea": 446,
         "bfp_economic_outlook": 5,
@@ -1045,7 +1059,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         "obr": 4539,
         "ofgem": 3640,
         "onem_rva_unemployment": 1,
-        "ons": 504527,
+        "ons": 509943,
         "onss_contributions": 1,
         "opgroeien_groeipakket": 11,
         "orr": 99,
@@ -1101,7 +1115,8 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     # Census SEHSD's HIPM working papers add three, one per paper.
     # Census's P60 reports add twelve, one per package.
     # FNS's NSLP and SBP tables add four, one per package.
-    assert len(table_counts) == 499
+    # chronicle#483 adds six, one per package.
+    assert len(table_counts) == 505
     assert (
         table_counts[
             "hmrc:Benefits in kind statistics: July 2026, Tables 1 to 4: company car "
@@ -3231,6 +3246,18 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     for index in range(47):
         year, month = divmod(2022 * 12 + 9 + index, 12)
         expected_period_counts[f"month:{year}-{month + 1:02d}"] += 14
+    # chronicle#483: ASHE ad hoc 004960 prints 32 cells a year from 2003 to 2015,
+    # and 32 more in 2004, 2006 and 2011, whose discontinuity columns it prints
+    # twice; the supply and use tables add 728 in 2024 and UK Business 2025's
+    # Tables 12, 13 and 15 4,144 in 2025; public sector employment Table 2 adds
+    # eight industries at each quarter end of 2025.
+    for year in range(2003, 2016):
+        count = 64 if year in (2004, 2006, 2011) else 32
+        expected_period_counts[f"calendar_year:{year}"] += count
+    expected_period_counts["calendar_year:2024"] += 728
+    expected_period_counts["calendar_year:2025"] += 4144
+    for month in ("03", "06", "09", "12"):
+        expected_period_counts[f"month:2025-{month}"] += 8
     assert coverage["counts"]["by_period"] == expected_period_counts
     # country:NZ: 330 WFF (#209) + 5 national population (#211) + 27 Treasury
     # (#321) + 3,522 IRD I1 (#318) + 510 IRD I2 (#210) + 103 MSD (#319)
@@ -3378,7 +3405,10 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     # chronicle#442 adds 25: the final report's NEET rate projections (22) and
     # Table 2's welfare savings, fiscal offsets and net total (3).
     # chronicle#446 adds its 487 facts, all for the United Kingdom.
-    assert coverage["counts"]["by_geography"]["country:K02000001"] == 110450
+    # chronicle#483 adds 4,096: UK Business 2025 Tables 12 and 13 (2,736) and
+    # Table 15's United Kingdom row (88), the supply and use tables (728), ASHE
+    # ad hoc 004960 (512) and public sector employment Table 2 (32).
+    assert coverage["counts"]["by_geography"]["country:K02000001"] == 114546
     # chronicle#343 adds the 63 OBR surcharge-costing facts for England, and
     # chronicle#358 ONS's 606 single-year residence-type rows for England. GSGB
     # 2025's England participation rows add 40. ISA Tables 9.9 and 9.12's
@@ -3390,7 +3420,8 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     # 4,238 and the PIP cases packages England's 7,095 (chronicle#420). The final
     # report's Table 2 adds its England-only health and education costs (2,
     # chronicle#442).
-    assert coverage["counts"]["by_geography"]["country:E92000001"] == 23520
+    # UK Business 2025 Table 15's England row adds 88 (chronicle#483).
+    assert coverage["counts"]["by_geography"]["country:E92000001"] == 23608
     # Great Britain gains HBAI's FYE 1995-2002 rows (32), Move to UC (80), the
     # table 4.9 lines DWP counts over Great Britain (56) and BUS04 (2): +170.
     # chronicle#381's 1,435 Gambling Commission facts, the National Lottery's
@@ -3401,14 +3432,16 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     # add 4,238 (chronicle#420), and its QEP payment-method tables 99. The final
     # report's Table 2 adds the Opportunity and Support Guarantees and youth hiring
     # incentives (2, chronicle#442).
-    assert coverage["counts"]["by_geography"]["country:K03000001"] == 27897
+    # UK Business 2025 Table 15's Great Britain row adds 88 (chronicle#483).
+    assert coverage["counts"]["by_geography"]["country:K03000001"] == 27985
     # England and Wales gains table 4.9's AA, CA, DLA/PIP and WFP lines (28),
     # and the October 2026 EFO's table 5.9 the same four lines (28, chronicle#393).
     # chronicle#397 drops the March lines' 24 facts after 2024-25. chronicle#408
     # adds 1,033: VOA's council tax stock (766) and EPC D3 (267). chronicle#420's
     # Pathways to Work package adds 1,240 (England, Wales and abroad), and its QEP
     # payment-method tables 99. chronicle#442's Table 28 adds 88.
-    assert coverage["counts"]["by_geography"]["country:K04000001"] == 3640
+    # UK Business 2025 Table 15's England and Wales row adds 88 (chronicle#483).
+    assert coverage["counts"]["by_geography"]["country:K04000001"] == 3728
     assert coverage["counts"]["by_geography"]["statistical_scope:ofgem:london"] == 216
     # PolicyEngine/microcosm#1415 adds HMRC's overseas and unknown scope, and
     # PolicyEngine/uk-autumn-budget-dashboard-2026#316 its unknown recipient region.
@@ -3507,12 +3540,14 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         "benefit_unit": 33645,
         "dwelling": 710247,
         "family": 2243,
-        "firm": 1927,
+        # chronicle#483 adds 4,872 firm facts (UK Business 4,144, supply and use
+        # 728) and 544 person facts (ASHE 512, public sector employment 32).
+        "firm": 6799,
         "government": 15935,
         "household": 747082,
         "institutional_sector": 10118,
         "pension_plan": 2,
-        "person": 737592,
+        "person": 738136,
         "return": 16087,
         "social_protection_scheme": 36,
         # chronicle#447 adds 30,222 district-file tax units: 7,200 (item 2.2),
@@ -3531,7 +3566,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     }
     assert not coverage["duplicates"]["aggregate_fact_keys"]
     # The same count as the summary's semantic_duplicate_key_count pin.
-    assert len(coverage["duplicates"]["semantic_fact_keys"]) == 2504
+    assert len(coverage["duplicates"]["semantic_fact_keys"]) == 2728
     assert Counter(warning["code"] for warning in summary["warnings"]) == {
         "conflicting_geography_name_across_packages": 91,
         "duplicate_semantic_fact_key": 1,

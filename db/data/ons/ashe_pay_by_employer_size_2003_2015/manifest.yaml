@@ -1,0 +1,25 @@
+source_id: ons
+package_id: ons-ashe-pay-by-employer-size-2003-2015
+dataset: ons_ons-ashe-pay-by-employer-size-2003-2015
+source_page: https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/adhocs/004960annualsurveyofhoursandearningsashe2003to2015estimatesofweeklygrossearningsbyemployersizebanduk
+table: 'ASHE 2003 to 2015: estimates of weekly gross earnings by employer size band, UK (user
+  requested data 004960, released 27 November 2015)'
+license: Open Government Licence v3.0
+license_url: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+attribution: 'Source: Office for National Statistics, Annual Survey of Hours and Earnings,
+  user requested data 004960. Contains public sector information licensed under the Open Government
+  Licence v3.0.'
+license_evidence: 'ONS pages state: ''All content is available under the Open Government Licence
+  v3.0, except where otherwise stated.'' (dataset page https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/adhocs/004960annualsurveyofhoursandearningsashe2003to2015estimatesofweeklygrossearningsbyemployersizebanduk)'
+license_verified_at: '2026-12-14'
+files:
+  2015:
+    filename: earningsbyemployersizeband20032015_tcm77-425890.xls
+    source_url: https://www.ons.gov.uk/file?uri=/employmentandlabourmarket/peopleinwork/earningsandworkinghours/adhocs/004960annualsurveyofhoursandearningsashe2003to2015estimatesofweeklygrossearningsbyemployersizebanduk/earningsbyemployersizeband20032015_tcm77-425890.xls
+    sha256: 45f2b05e7623971bbd264f5336123248ee6bbdd13fc3bbd784702d7f54247541
+    size_bytes: 78336
+    fetched_at: '2026-12-09T10:21:26+00:00'
+registration_kind: source_facts
+provenance_notes: Not fetched for this registration. The bytes were downloaded from source_url
+  on 9 December 2026 (HTTP 200, no redirect) for Microcosm's UK firm build (the firm_pay_by_size_2015
+  fixture), and the sha256 and size match that download's record.

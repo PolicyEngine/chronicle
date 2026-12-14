@@ -705,6 +705,27 @@ One package adds 487 facts; field contracts and caveats are in
 - Not ported: the detailed items, the groups' income boundaries, the percentage and quintile
   tables, workbook 2 and earlier editions.
 
+## Beyond parity — UK firm sources, wave 1 (chronicle#483)
+
+Published sources that Microcosm's UK firm build reads. Six packages add 5,416 ONS facts;
+field contracts, overlaps and the files still to fetch are in
+[`docs/data-sources/uk-firm-sources-wave1-483.md`](data-sources/uk-firm-sources-wave1-483.md).
+
+- **UK Business 2025, Tables 12, 13 and 15** (`ons-uk-business-legal-status-industry-employment-2025`,
+  `ons-uk-business-legal-status-industry-turnover-2025`,
+  `ons-uk-business-legal-status-region-turnover-2025`; 4,144 facts). Enterprises by legal
+  status crossed with broad industry group or region and employment or turnover size band.
+  The tables' shared totals are kept as each prints them (note 7).
+- **Supply and use tables, Blue Book 2026, 2024** (`ons-supply-use-industry-accounts-margins-2024`,
+  728 facts). Table 2's industry account rows and Table 1's distributors' trading margins.
+- **Public sector employment by industry** (`ons-public-sector-employment-by-industry-june-2026`,
+  32 facts). Table 2 of the June 2026 edition that `ons-public-sector-employment-june-2026` pins.
+- **ASHE weekly pay by employer size band, 2003 to 2015**
+  (`ons-ashe-pay-by-employer-size-2003-2015`, 512 facts).
+- Not yet ported: BPE 2025, HMRC's Corporation Tax and R&D tax credit statistics 2026,
+  Employment Allowance take-up 2024-25, ASHE Table 4 2025 and VOA's 2026 stock of properties,
+  whose files are still to fetch; and the supply and use tables' product uses.
+
 ## Consumer contracts
 
 The UK national, local-geography, and firms selection contracts now live in

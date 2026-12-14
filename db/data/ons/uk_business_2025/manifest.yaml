@@ -1,0 +1,26 @@
+source_id: ons
+package_id: ons-uk-business-2025
+dataset: ons_ons-uk-business-2025
+source_page: https://www.ons.gov.uk/businessindustryandtrade/business/activitysizeandlocation/datasets/ukbusinessactivitysizeandlocation
+table: 'UK business: activity, size and location, 2025 (published 24 September 2025)'
+license: Open Government Licence v3.0
+license_url: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+attribution: 'Source: Office for National Statistics, UK business: activity, size and location,
+  2025. Contains public sector information licensed under the Open Government Licence v3.0.'
+license_evidence: 'ONS pages state: ''All content is available under the Open Government Licence
+  v3.0, except where otherwise stated.'' (dataset page https://www.ons.gov.uk/businessindustryandtrade/business/activitysizeandlocation/datasets/ukbusinessactivitysizeandlocation)'
+license_verified_at: '2026-12-14'
+files:
+  2025:
+    filename: ukbusinessworkbook2025new.xlsx
+    source_url: https://www.ons.gov.uk/businessindustryandtrade/business/activitysizeandlocation/datasets/ukbusinessactivitysizeandlocation
+    sha256: 5e51666eb97e6170051154aa09181fc785558712fa66816d2590aef998a09b6b
+    size_bytes: 1050564
+    fetched_at: '2025-09-24'
+registration_kind: source_facts
+provenance_notes: Not fetched for this registration. The bytes are the 2025 edition's workbook
+  as PolicyEngine/firm-microsim-paper tracks it (data/raw/ons/ukbusinessworkbook2025new.xlsx
+  at commit aa1ce07), and the sha256 matches the pin in Microcosm's UK firm fixtures (firm_attributes_2025
+  and firm_2024_25). ONS lists the file on the dataset page only, which now serves a later
+  edition, so source_url is that page and the committed bytes cannot be re-fetched from it.
+  fetched_at is the edition's publication date; no download time was recorded.

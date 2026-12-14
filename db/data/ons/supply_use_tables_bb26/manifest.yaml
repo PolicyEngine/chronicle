@@ -1,0 +1,26 @@
+source_id: ons
+package_id: ons-supply-use-tables-bb26
+dataset: ons_ons-supply-use-tables-bb26
+source_page: https://www.ons.gov.uk/economy/nationalaccounts/supplyandusetables/datasets/inputoutputsupplyandusetables
+table: Input-output supply and use tables, 1997 to 2024 (consistent with UK National Accounts,
+  the Blue Book 2026), released October 2026
+license: Open Government Licence v3.0
+license_url: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+attribution: 'Source: Office for National Statistics, Input-output supply and use tables,
+  1997 to 2024 (Blue Book 2026). Contains public sector information licensed under the Open
+  Government Licence v3.0.'
+license_evidence: 'ONS pages state: ''All content is available under the Open Government Licence
+  v3.0, except where otherwise stated.'' (dataset page https://www.ons.gov.uk/economy/nationalaccounts/supplyandusetables/datasets/inputoutputsupplyandusetables)'
+license_verified_at: '2026-12-14'
+files:
+  2024:
+    filename: supublicationtablesbb26.xlsx
+    source_url: https://www.ons.gov.uk/file?uri=/economy/nationalaccounts/supplyandusetables/datasets/inputoutputsupplyandusetables/current/supublicationtablesbb26.xlsx
+    sha256: 716c9e023e95cad60d3ca6affb058540887f436ad21a2f3c0f8f01eec0bbeaa8
+    size_bytes: 3160155
+    fetched_at: '2026-11-22'
+registration_kind: source_facts
+provenance_notes: Not fetched for this registration. The bytes are a local copy saved as sut_bb26.xlsx
+  and committed here under the publisher's file name; the sha256 and size match the pin in
+  Microcosm's UK firm fixtures (firm_supply_use_2024 and firm_sut_industry_2024), whose provenance
+  records the access date 22 November 2026.
