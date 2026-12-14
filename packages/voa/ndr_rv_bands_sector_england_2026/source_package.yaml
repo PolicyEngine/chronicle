@@ -6,17 +6,21 @@
 # voa-ndr-rv-bands-sector-* packages share.
 #
 # One record set: each row is a rateable value band as printed (£), or the Total row; each
-# measure is a count or a total rateable value, for all sectors or for one of retail,
-# offices, industry and other (VOA groupings of special category codes; 'Other' covers
-# codes not readily assigned to the other three). Total rateable value is '£ in thousands'
-# (the release's background information); the CSV states no unit. 190 facts.
+# measure is a count or a total rateable value, for all sectors or for one of the VOA's
+# four sector groups: retail, offices, industry and other. The CSV states no unit. Total
+# rateable value is in £ thousand: the VOA's variable names file for the release,
+# ndr_sop_variable_names.csv (not in this zip), reads 'Total rateable value (GBP
+# thousands)', and the release commentary gives 2.14 million properties and £70.9 billion
+# for Table SOP2.1's Total, which the generator checks. 190 facts.
 #
 # The unit counted is a rateable property (hereditament), not a firm: the facts carry
 # entity firm only because Chronicle has no property entity, with entity_role
 # non_domestic_rateable_property. England and Wales only: Scotland and Northern Ireland
-# keep their own valuation rolls. Tables SOP2.2 (England) and SOP2.3 (Wales) are not exact
-# parts of SOP2.1: counts and values are rounded. Table SOP2.1's Total equals the stock of
-# Table SOP1.2 and SOP3.1's 2026 column; those tables are not ported in this wave.
+# keep their own valuation rolls. Table SOP1.1 lists the central rating list's rateable
+# value separately. Tables SOP2.2 (England) and SOP2.3 (Wales) are rounded on their own,
+# so their sum need not equal SOP2.1. Table SOP2.1's Total equals Table SOP1.2's 'All
+# Properties' row (the generator checks this); SOP1.2 and SOP3 are not ported in this
+# wave.
 schema_version: ledger.source_package.v1
 package_id: voa-ndr-rv-bands-sector-england-2026
 label: 'VOA non-domestic rating stock of properties, March 2026, Table SOP2.2: properties and rateable
@@ -77,8 +81,8 @@ record_sets:
     end_date: '2026-03-31'
     basis: calendar
     source_period_label: as at 31 March 2026
-    notes: Stock on the 2023 central and local rating lists as at 31 March 2026 (release page). The 2026
-      rating list came into force on 1 April 2026.
+    notes: Stock as at 31 March 2026; the release describes it as the stock on the 2023 central and local
+      rating lists.
   geography_id: E92000001
   geography_level: country
   geography_name: England
@@ -415,7 +419,7 @@ record_sets:
     concept_authority: voa
     concept_evidence_url: https://www.gov.uk/government/statistics/non-domestic-rating-stock-of-properties-march-2026
     concept_evidence_notes: 'Table SOP2.2 (table_SOP2_2.csv), column total_rv_all: total rateable value,
-      ''£ in thousands'' (the release''s background information).'
+      in £ thousand (see the package header).'
     unit: gbp
     aggregation: sum
     value_scale: 1000
@@ -461,7 +465,7 @@ record_sets:
     concept_authority: voa
     concept_evidence_url: https://www.gov.uk/government/statistics/non-domestic-rating-stock-of-properties-march-2026
     concept_evidence_notes: 'Table SOP2.2 (table_SOP2_2.csv), column total_rv_retail: total rateable value,
-      ''£ in thousands'' (the release''s background information).'
+      in £ thousand (see the package header).'
     unit: gbp
     aggregation: sum
     value_scale: 1000
@@ -514,7 +518,7 @@ record_sets:
     concept_authority: voa
     concept_evidence_url: https://www.gov.uk/government/statistics/non-domestic-rating-stock-of-properties-march-2026
     concept_evidence_notes: 'Table SOP2.2 (table_SOP2_2.csv), column total_rv_offices: total rateable
-      value, ''£ in thousands'' (the release''s background information).'
+      value, in £ thousand (see the package header).'
     unit: gbp
     aggregation: sum
     value_scale: 1000
@@ -567,7 +571,7 @@ record_sets:
     concept_authority: voa
     concept_evidence_url: https://www.gov.uk/government/statistics/non-domestic-rating-stock-of-properties-march-2026
     concept_evidence_notes: 'Table SOP2.2 (table_SOP2_2.csv), column total_rv_industry: total rateable
-      value, ''£ in thousands'' (the release''s background information).'
+      value, in £ thousand (see the package header).'
     unit: gbp
     aggregation: sum
     value_scale: 1000
@@ -620,7 +624,7 @@ record_sets:
     concept_authority: voa
     concept_evidence_url: https://www.gov.uk/government/statistics/non-domestic-rating-stock-of-properties-march-2026
     concept_evidence_notes: 'Table SOP2.2 (table_SOP2_2.csv), column total_rv_other: total rateable value,
-      ''£ in thousands'' (the release''s background information).'
+      in £ thousand (see the package header).'
     unit: gbp
     aggregation: sum
     value_scale: 1000

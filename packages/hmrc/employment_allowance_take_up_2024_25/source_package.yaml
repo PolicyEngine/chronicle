@@ -32,7 +32,7 @@ label: 'HMRC Employment Allowance take-up, 2024 to 2025 tax year estimate: emplo
 dimension_labels:
   geography: Geography
   sic2007_section: SIC 2007 section
-  sic2007_group: SIC 2007 industry group
+  sic2007_industry: SIC 2007 industry
   hmrc_ea_sector: HMRC Employment Allowance sector group
   hmrc_ea_employer_size_band: Employment Allowance employer size band
 dimension_value_labels:
@@ -95,7 +95,7 @@ record_sets:
   entity: firm
   entity_role: employer
   domain: employment_allowance
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   rows:
   - value_id: section_a
     label: Agriculture, Forestry and Fishing
@@ -476,7 +476,7 @@ record_sets:
   entity: firm
   entity_role: employer
   domain: employment_allowance
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   rows:
   - value_id: section_a
     label: Agriculture, Forestry and Fishing
@@ -857,7 +857,7 @@ record_sets:
   entity: firm
   entity_role: employer
   domain: employment_allowance
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   rows:
   - value_id: section_a
     label: Agriculture, Forestry and Fishing

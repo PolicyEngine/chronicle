@@ -21,7 +21,7 @@ label: 'HMRC Corporation Tax statistics 2026, Tables 6A and 6B: tax liability an
   by SIC section, 2019-20 to 2024-25'
 dimension_labels:
   sic2007_section: SIC 2007 section
-  sic2007_group: SIC 2007 industry group
+  sic2007_industry: SIC 2007 industry
   hmrc_ct_liability_status: Corporation Tax liability status
   hmrc_ct_sector: HMRC Corporation Tax sector group
 dimension_value_labels:
@@ -87,7 +87,7 @@ record_sets:
   entity: firm
   entity_role: company
   domain: corporation_tax
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   rows:
   - value_id: section_a
     label: Agriculture, Forestry and Fishing
@@ -408,9 +408,10 @@ record_sets:
     concept_authority: hmrc
     concept_evidence_url: https://www.gov.uk/government/statistics/corporation-tax-statistics-2026
     concept_evidence_notes: 'The tables'' ''tax liability'' is onshore and offshore Corporation Tax: each
-      year''s Table 9A and Table 6A totals are equal (the generator checks this), and Table 6A is ''in
-      £ millions'' (sheet Tables_6A,B A3). Table 9A itself states only that ''Values of the bands are
-      in £'' (A4).'
+      year''s Table 9A and Table 6A totals equal Table 2A''s ''Total onshore and offshore Corporation
+      Tax'' row, and Table 9B''s ''Companies with > £0 tax payable'' row equals Table 2B''s (sheet Tables_2A,B,
+      rows 8 and 18; the generator checks both). Tables 2A and 6A are ''in £ millions'' (A3 of each sheet);
+      Table 9A itself states only that ''Values of the bands are in £'' (A4).'
     unit: gbp
     aggregation: sum
     value_scale: 1000000
@@ -437,7 +438,7 @@ record_sets:
   entity: firm
   entity_role: company
   domain: corporation_tax
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     hmrc_ct_liability_status: positive
   shared_constraints:
@@ -790,7 +791,7 @@ record_sets:
   entity: firm
   entity_role: company
   domain: corporation_tax
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   rows:
   - value_id: section_a
     label: Agriculture, Forestry and Fishing
@@ -1111,9 +1112,10 @@ record_sets:
     concept_authority: hmrc
     concept_evidence_url: https://www.gov.uk/government/statistics/corporation-tax-statistics-2026
     concept_evidence_notes: 'The tables'' ''tax liability'' is onshore and offshore Corporation Tax: each
-      year''s Table 9A and Table 6A totals are equal (the generator checks this), and Table 6A is ''in
-      £ millions'' (sheet Tables_6A,B A3). Table 9A itself states only that ''Values of the bands are
-      in £'' (A4).'
+      year''s Table 9A and Table 6A totals equal Table 2A''s ''Total onshore and offshore Corporation
+      Tax'' row, and Table 9B''s ''Companies with > £0 tax payable'' row equals Table 2B''s (sheet Tables_2A,B,
+      rows 8 and 18; the generator checks both). Tables 2A and 6A are ''in £ millions'' (A3 of each sheet);
+      Table 9A itself states only that ''Values of the bands are in £'' (A4).'
     unit: gbp
     aggregation: sum
     value_scale: 1000000
@@ -1140,7 +1142,7 @@ record_sets:
   entity: firm
   entity_role: company
   domain: corporation_tax
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     hmrc_ct_liability_status: positive
   shared_constraints:
@@ -1493,7 +1495,7 @@ record_sets:
   entity: firm
   entity_role: company
   domain: corporation_tax
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   rows:
   - value_id: section_a
     label: Agriculture, Forestry and Fishing
@@ -1814,9 +1816,10 @@ record_sets:
     concept_authority: hmrc
     concept_evidence_url: https://www.gov.uk/government/statistics/corporation-tax-statistics-2026
     concept_evidence_notes: 'The tables'' ''tax liability'' is onshore and offshore Corporation Tax: each
-      year''s Table 9A and Table 6A totals are equal (the generator checks this), and Table 6A is ''in
-      £ millions'' (sheet Tables_6A,B A3). Table 9A itself states only that ''Values of the bands are
-      in £'' (A4).'
+      year''s Table 9A and Table 6A totals equal Table 2A''s ''Total onshore and offshore Corporation
+      Tax'' row, and Table 9B''s ''Companies with > £0 tax payable'' row equals Table 2B''s (sheet Tables_2A,B,
+      rows 8 and 18; the generator checks both). Tables 2A and 6A are ''in £ millions'' (A3 of each sheet);
+      Table 9A itself states only that ''Values of the bands are in £'' (A4).'
     unit: gbp
     aggregation: sum
     value_scale: 1000000
@@ -1843,7 +1846,7 @@ record_sets:
   entity: firm
   entity_role: company
   domain: corporation_tax
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     hmrc_ct_liability_status: positive
   shared_constraints:
@@ -2196,7 +2199,7 @@ record_sets:
   entity: firm
   entity_role: company
   domain: corporation_tax
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   rows:
   - value_id: section_a
     label: Agriculture, Forestry and Fishing
@@ -2517,9 +2520,10 @@ record_sets:
     concept_authority: hmrc
     concept_evidence_url: https://www.gov.uk/government/statistics/corporation-tax-statistics-2026
     concept_evidence_notes: 'The tables'' ''tax liability'' is onshore and offshore Corporation Tax: each
-      year''s Table 9A and Table 6A totals are equal (the generator checks this), and Table 6A is ''in
-      £ millions'' (sheet Tables_6A,B A3). Table 9A itself states only that ''Values of the bands are
-      in £'' (A4).'
+      year''s Table 9A and Table 6A totals equal Table 2A''s ''Total onshore and offshore Corporation
+      Tax'' row, and Table 9B''s ''Companies with > £0 tax payable'' row equals Table 2B''s (sheet Tables_2A,B,
+      rows 8 and 18; the generator checks both). Tables 2A and 6A are ''in £ millions'' (A3 of each sheet);
+      Table 9A itself states only that ''Values of the bands are in £'' (A4).'
     unit: gbp
     aggregation: sum
     value_scale: 1000000
@@ -2546,7 +2550,7 @@ record_sets:
   entity: firm
   entity_role: company
   domain: corporation_tax
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     hmrc_ct_liability_status: positive
   shared_constraints:
@@ -2899,7 +2903,7 @@ record_sets:
   entity: firm
   entity_role: company
   domain: corporation_tax
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   rows:
   - value_id: section_a
     label: Agriculture, Forestry and Fishing
@@ -3220,9 +3224,10 @@ record_sets:
     concept_authority: hmrc
     concept_evidence_url: https://www.gov.uk/government/statistics/corporation-tax-statistics-2026
     concept_evidence_notes: 'The tables'' ''tax liability'' is onshore and offshore Corporation Tax: each
-      year''s Table 9A and Table 6A totals are equal (the generator checks this), and Table 6A is ''in
-      £ millions'' (sheet Tables_6A,B A3). Table 9A itself states only that ''Values of the bands are
-      in £'' (A4).'
+      year''s Table 9A and Table 6A totals equal Table 2A''s ''Total onshore and offshore Corporation
+      Tax'' row, and Table 9B''s ''Companies with > £0 tax payable'' row equals Table 2B''s (sheet Tables_2A,B,
+      rows 8 and 18; the generator checks both). Tables 2A and 6A are ''in £ millions'' (A3 of each sheet);
+      Table 9A itself states only that ''Values of the bands are in £'' (A4).'
     unit: gbp
     aggregation: sum
     value_scale: 1000000
@@ -3249,7 +3254,7 @@ record_sets:
   entity: firm
   entity_role: company
   domain: corporation_tax
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     hmrc_ct_liability_status: positive
   shared_constraints:
@@ -3602,7 +3607,7 @@ record_sets:
   entity: firm
   entity_role: company
   domain: corporation_tax
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   rows:
   - value_id: section_a
     label: Agriculture, Forestry and Fishing
@@ -3923,9 +3928,10 @@ record_sets:
     concept_authority: hmrc
     concept_evidence_url: https://www.gov.uk/government/statistics/corporation-tax-statistics-2026
     concept_evidence_notes: 'The tables'' ''tax liability'' is onshore and offshore Corporation Tax: each
-      year''s Table 9A and Table 6A totals are equal (the generator checks this), and Table 6A is ''in
-      £ millions'' (sheet Tables_6A,B A3). Table 9A itself states only that ''Values of the bands are
-      in £'' (A4).'
+      year''s Table 9A and Table 6A totals equal Table 2A''s ''Total onshore and offshore Corporation
+      Tax'' row, and Table 9B''s ''Companies with > £0 tax payable'' row equals Table 2B''s (sheet Tables_2A,B,
+      rows 8 and 18; the generator checks both). Tables 2A and 6A are ''in £ millions'' (A3 of each sheet);
+      Table 9A itself states only that ''Values of the bands are in £'' (A4).'
     unit: gbp
     aggregation: sum
     value_scale: 1000000
@@ -3952,7 +3958,7 @@ record_sets:
   entity: firm
   entity_role: company
   domain: corporation_tax
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     hmrc_ct_liability_status: positive
   shared_constraints:

@@ -12,12 +12,14 @@
 # credits and combination claims RD1 lists separately (hmrc_rd_sme_claim_type); 'SME
 # Total' and 'RDEC & Merged RDEC Total' are the scheme groups (hmrc_rd_scheme_group).
 # Cells left blank because 'the scheme was not available in that year' carry no fact (46
-# cells). Years whose status the sheet prints as provisional (2022-23 to 2024-25), and all
-# of RD6_2425, carry publication_status: provisional; each record set's period notes quote
-# the status and the sheet's provisional and uplift sentences. RD1, RD2 and RD4 are
-# Accredited Official Statistics (Notes). 'In 2024-25 the new Merged RDEC scheme was
-# introduced ... SME-level figures in 2024-25 are not comparable with previous years'
-# (Notes A4).
+# cells). Years whose status the sheet prints as provisional (2022-23 to 2024-25) carry
+# publication_status: provisional, and so does all of RD6_2425: its sheet says only that
+# 2024-25 is 'uplifted to include estimates for claims not yet received. Revisions are
+# expected' (A4), so its status is taken from RD1 and RD4, which print 2024-25 as
+# 'Provisional, Uplifted'. Each record set's period notes quote the status and the sheet's
+# provisional and uplift sentences. RD1, RD2 and RD4 are Accredited Official Statistics
+# (Notes). 'In 2024-25 the new Merged RDEC scheme was introduced ... SME-level figures in
+# 2024-25 are not comparable with previous years' (Notes A4).
 #
 # RD6_2425: rows are sections A to S of the claimant's 'primary SIC2007 coding of
 # registered company', which 'might not correspond to the industry sector of the R&D
@@ -33,8 +35,9 @@ label: 'HMRC Research and Development Tax Credits statistics, September 2026: cl
   scheme (RD1, RD4) and by sector, 2024-25 (RD6)'
 dimension_labels:
   sic2007_section: SIC 2007 section
-  sic2007_group: SIC 2007 industry group
+  sic2007_industry: SIC 2007 industry
   publication_status: Publication status
+  hmrc_rd_financial_year: Financial year
   hmrc_rd_scheme: R&D tax credit scheme
   hmrc_rd_scheme_group: R&D tax credit scheme group
   hmrc_rd_sme_claim_type: R&D SME scheme claim type
@@ -115,10 +118,10 @@ record_sets:
   entity: firm
   entity_role: company
   domain: research_and_development_tax_credits
-  groupby_dimension: hmrc_rd_scheme
+  groupby_dimension: hmrc_rd_financial_year
   rows:
-  - value_id: all
-    label: All schemes
+  - value_id: fy2016_17
+    label: 2016-17
     ordinal: 0
     row_number: 7
     expected_row_header_column: A
@@ -411,10 +414,10 @@ record_sets:
   entity: firm
   entity_role: company
   domain: research_and_development_tax_credits
-  groupby_dimension: hmrc_rd_scheme
+  groupby_dimension: hmrc_rd_financial_year
   rows:
-  - value_id: all
-    label: All schemes
+  - value_id: fy2017_18
+    label: 2017-18
     ordinal: 0
     row_number: 8
     expected_row_header_column: A
@@ -707,10 +710,10 @@ record_sets:
   entity: firm
   entity_role: company
   domain: research_and_development_tax_credits
-  groupby_dimension: hmrc_rd_scheme
+  groupby_dimension: hmrc_rd_financial_year
   rows:
-  - value_id: all
-    label: All schemes
+  - value_id: fy2018_19
+    label: 2018-19
     ordinal: 0
     row_number: 9
     expected_row_header_column: A
@@ -1003,10 +1006,10 @@ record_sets:
   entity: firm
   entity_role: company
   domain: research_and_development_tax_credits
-  groupby_dimension: hmrc_rd_scheme
+  groupby_dimension: hmrc_rd_financial_year
   rows:
-  - value_id: all
-    label: All schemes
+  - value_id: fy2019_20
+    label: 2019-20
     ordinal: 0
     row_number: 10
     expected_row_header_column: A
@@ -1299,10 +1302,10 @@ record_sets:
   entity: firm
   entity_role: company
   domain: research_and_development_tax_credits
-  groupby_dimension: hmrc_rd_scheme
+  groupby_dimension: hmrc_rd_financial_year
   rows:
-  - value_id: all
-    label: All schemes
+  - value_id: fy2020_21
+    label: 2020-21
     ordinal: 0
     row_number: 11
     expected_row_header_column: A
@@ -1595,10 +1598,10 @@ record_sets:
   entity: firm
   entity_role: company
   domain: research_and_development_tax_credits
-  groupby_dimension: hmrc_rd_scheme
+  groupby_dimension: hmrc_rd_financial_year
   rows:
-  - value_id: all
-    label: All schemes
+  - value_id: fy2021_22
+    label: 2021-22
     ordinal: 0
     row_number: 12
     expected_row_header_column: A
@@ -1891,7 +1894,7 @@ record_sets:
   entity: firm
   entity_role: company
   domain: research_and_development_tax_credits
-  groupby_dimension: hmrc_rd_scheme
+  groupby_dimension: hmrc_rd_financial_year
   shared_filters:
     publication_status: provisional
   shared_constraints:
@@ -1900,8 +1903,8 @@ record_sets:
     value: provisional
     label: Publication status
   rows:
-  - value_id: all
-    label: All schemes
+  - value_id: fy2022_23
+    label: 2022-23
     ordinal: 0
     row_number: 13
     expected_row_header_column: A
@@ -2194,7 +2197,7 @@ record_sets:
   entity: firm
   entity_role: company
   domain: research_and_development_tax_credits
-  groupby_dimension: hmrc_rd_scheme
+  groupby_dimension: hmrc_rd_financial_year
   shared_filters:
     publication_status: provisional
   shared_constraints:
@@ -2203,8 +2206,8 @@ record_sets:
     value: provisional
     label: Publication status
   rows:
-  - value_id: all
-    label: All schemes
+  - value_id: fy2023_24
+    label: 2023-24
     ordinal: 0
     row_number: 14
     expected_row_header_column: A
@@ -2523,7 +2526,7 @@ record_sets:
   entity: firm
   entity_role: company
   domain: research_and_development_tax_credits
-  groupby_dimension: hmrc_rd_scheme
+  groupby_dimension: hmrc_rd_financial_year
   shared_filters:
     publication_status: provisional
   shared_constraints:
@@ -2532,8 +2535,8 @@ record_sets:
     value: provisional
     label: Publication status
   rows:
-  - value_id: all
-    label: All schemes
+  - value_id: fy2024_25
+    label: 2024-25
     ordinal: 0
     row_number: 15
     expected_row_header_column: A
@@ -2903,10 +2906,10 @@ record_sets:
   entity: firm
   entity_role: company
   domain: research_and_development_tax_credits
-  groupby_dimension: hmrc_rd_scheme
+  groupby_dimension: hmrc_rd_financial_year
   rows:
-  - value_id: all
-    label: All schemes
+  - value_id: fy2016_17
+    label: 2016-17
     ordinal: 0
     row_number: 6
     expected_row_header_column: A
@@ -3046,10 +3049,10 @@ record_sets:
   entity: firm
   entity_role: company
   domain: research_and_development_tax_credits
-  groupby_dimension: hmrc_rd_scheme
+  groupby_dimension: hmrc_rd_financial_year
   rows:
-  - value_id: all
-    label: All schemes
+  - value_id: fy2017_18
+    label: 2017-18
     ordinal: 0
     row_number: 7
     expected_row_header_column: A
@@ -3189,10 +3192,10 @@ record_sets:
   entity: firm
   entity_role: company
   domain: research_and_development_tax_credits
-  groupby_dimension: hmrc_rd_scheme
+  groupby_dimension: hmrc_rd_financial_year
   rows:
-  - value_id: all
-    label: All schemes
+  - value_id: fy2018_19
+    label: 2018-19
     ordinal: 0
     row_number: 8
     expected_row_header_column: A
@@ -3332,10 +3335,10 @@ record_sets:
   entity: firm
   entity_role: company
   domain: research_and_development_tax_credits
-  groupby_dimension: hmrc_rd_scheme
+  groupby_dimension: hmrc_rd_financial_year
   rows:
-  - value_id: all
-    label: All schemes
+  - value_id: fy2019_20
+    label: 2019-20
     ordinal: 0
     row_number: 9
     expected_row_header_column: A
@@ -3475,10 +3478,10 @@ record_sets:
   entity: firm
   entity_role: company
   domain: research_and_development_tax_credits
-  groupby_dimension: hmrc_rd_scheme
+  groupby_dimension: hmrc_rd_financial_year
   rows:
-  - value_id: all
-    label: All schemes
+  - value_id: fy2020_21
+    label: 2020-21
     ordinal: 0
     row_number: 10
     expected_row_header_column: A
@@ -3618,10 +3621,10 @@ record_sets:
   entity: firm
   entity_role: company
   domain: research_and_development_tax_credits
-  groupby_dimension: hmrc_rd_scheme
+  groupby_dimension: hmrc_rd_financial_year
   rows:
-  - value_id: all
-    label: All schemes
+  - value_id: fy2021_22
+    label: 2021-22
     ordinal: 0
     row_number: 11
     expected_row_header_column: A
@@ -3761,7 +3764,7 @@ record_sets:
   entity: firm
   entity_role: company
   domain: research_and_development_tax_credits
-  groupby_dimension: hmrc_rd_scheme
+  groupby_dimension: hmrc_rd_financial_year
   shared_filters:
     publication_status: provisional
   shared_constraints:
@@ -3770,8 +3773,8 @@ record_sets:
     value: provisional
     label: Publication status
   rows:
-  - value_id: all
-    label: All schemes
+  - value_id: fy2022_23
+    label: 2022-23
     ordinal: 0
     row_number: 12
     expected_row_header_column: A
@@ -3911,7 +3914,7 @@ record_sets:
   entity: firm
   entity_role: company
   domain: research_and_development_tax_credits
-  groupby_dimension: hmrc_rd_scheme
+  groupby_dimension: hmrc_rd_financial_year
   shared_filters:
     publication_status: provisional
   shared_constraints:
@@ -3920,8 +3923,8 @@ record_sets:
     value: provisional
     label: Publication status
   rows:
-  - value_id: all
-    label: All schemes
+  - value_id: fy2023_24
+    label: 2023-24
     ordinal: 0
     row_number: 13
     expected_row_header_column: A
@@ -4088,7 +4091,7 @@ record_sets:
   entity: firm
   entity_role: company
   domain: research_and_development_tax_credits
-  groupby_dimension: hmrc_rd_scheme
+  groupby_dimension: hmrc_rd_financial_year
   shared_filters:
     publication_status: provisional
   shared_constraints:
@@ -4097,8 +4100,8 @@ record_sets:
     value: provisional
     label: Publication status
   rows:
-  - value_id: all
-    label: All schemes
+  - value_id: fy2024_25
+    label: 2024-25
     ordinal: 0
     row_number: 14
     expected_row_header_column: A
@@ -4318,7 +4321,7 @@ record_sets:
   entity: firm
   entity_role: company
   domain: research_and_development_tax_credits
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     publication_status: provisional
   shared_constraints:
@@ -4672,7 +4675,7 @@ record_sets:
   entity: firm
   entity_role: company
   domain: research_and_development_tax_credits
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     publication_status: provisional
   shared_constraints:
@@ -4901,7 +4904,7 @@ record_sets:
   entity: firm
   entity_role: company
   domain: research_and_development_tax_credits
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     publication_status: provisional
   shared_constraints:
@@ -5185,7 +5188,7 @@ record_sets:
   entity: firm
   entity_role: company
   domain: research_and_development_tax_credits
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     publication_status: provisional
   shared_constraints:
@@ -5330,7 +5333,7 @@ record_sets:
   entity: firm
   entity_role: company
   domain: research_and_development_tax_credits
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     publication_status: provisional
   shared_constraints:
@@ -5628,7 +5631,7 @@ record_sets:
   entity: firm
   entity_role: company
   domain: research_and_development_tax_credits
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     publication_status: provisional
   shared_constraints:
@@ -5899,7 +5902,7 @@ record_sets:
   entity: firm
   entity_role: company
   domain: research_and_development_tax_credits
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     publication_status: provisional
   shared_constraints:
@@ -6211,7 +6214,7 @@ record_sets:
   entity: firm
   entity_role: company
   domain: research_and_development_tax_credits
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     publication_status: provisional
   shared_constraints:
@@ -6412,7 +6415,7 @@ record_sets:
   entity: firm
   entity_role: company
   domain: research_and_development_tax_credits
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     publication_status: provisional
   shared_constraints:
@@ -6640,7 +6643,7 @@ record_sets:
   entity: firm
   entity_role: company
   domain: research_and_development_tax_credits
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     publication_status: provisional
   shared_constraints:
@@ -6827,7 +6830,7 @@ record_sets:
   entity: firm
   entity_role: company
   domain: research_and_development_tax_credits
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     publication_status: provisional
   shared_constraints:
@@ -7153,7 +7156,7 @@ record_sets:
   entity: firm
   entity_role: company
   domain: research_and_development_tax_credits
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     publication_status: provisional
   shared_constraints:
@@ -7326,7 +7329,7 @@ record_sets:
   entity: firm
   entity_role: company
   domain: research_and_development_tax_credits
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     publication_status: provisional
   shared_constraints:
@@ -7671,7 +7674,7 @@ record_sets:
   entity: firm
   entity_role: company
   domain: research_and_development_tax_credits
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     publication_status: provisional
   shared_constraints:
@@ -7975,7 +7978,7 @@ record_sets:
   entity: firm
   entity_role: company
   domain: research_and_development_tax_credits
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     publication_status: provisional
   shared_constraints:

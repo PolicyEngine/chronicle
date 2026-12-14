@@ -326,7 +326,9 @@ record_sets:
     concept_relation: source_label
     concept_authority: dbt
     concept_evidence_url: https://www.gov.uk/government/statistics/business-population-estimates-2025
-    concept_evidence_notes: 'Table 3, column D: ''Turnover (£ millions) [Note 1] [Note 5] [Note 10]''.'
+    concept_evidence_notes: 'Table 3, column D: ''Turnover (£ millions) [Note 1] [Note 5] [Note 10]''.
+      Totals across industries exclude SIC 2007 section K, ''where turnover is not available on a comparable
+      basis'' (notes).'
     unit: gbp
     aggregation: sum
     value_scale: 1000000
@@ -415,7 +417,9 @@ record_sets:
     concept_relation: source_label
     concept_authority: dbt
     concept_evidence_url: https://www.gov.uk/government/statistics/business-population-estimates-2025
-    concept_evidence_notes: 'Table 3, column D: ''Turnover (£ millions) [Note 1] [Note 5] [Note 10]''.'
+    concept_evidence_notes: 'Table 3, column D: ''Turnover (£ millions) [Note 1] [Note 5] [Note 10]''.
+      Totals across industries exclude SIC 2007 section K, ''where turnover is not available on a comparable
+      basis'' (notes).'
     unit: gbp
     aggregation: sum
     value_scale: 1000000
@@ -760,7 +764,9 @@ record_sets:
     concept_relation: source_label
     concept_authority: dbt
     concept_evidence_url: https://www.gov.uk/government/statistics/business-population-estimates-2025
-    concept_evidence_notes: 'Table 3, column D: ''Turnover (£ millions) [Note 1] [Note 5] [Note 10]''.'
+    concept_evidence_notes: 'Table 3, column D: ''Turnover (£ millions) [Note 1] [Note 5] [Note 10]''.
+      Totals across industries exclude SIC 2007 section K, ''where turnover is not available on a comparable
+      basis'' (notes).'
     unit: gbp
     aggregation: sum
     value_scale: 1000000
@@ -1200,7 +1206,9 @@ record_sets:
     concept_relation: source_label
     concept_authority: dbt
     concept_evidence_url: https://www.gov.uk/government/statistics/business-population-estimates-2025
-    concept_evidence_notes: 'Table 3, column D: ''Turnover (£ millions) [Note 1] [Note 5] [Note 10]''.'
+    concept_evidence_notes: 'Table 3, column D: ''Turnover (£ millions) [Note 1] [Note 5] [Note 10]''.
+      Totals across industries exclude SIC 2007 section K, ''where turnover is not available on a comparable
+      basis'' (notes).'
     unit: gbp
     aggregation: sum
     value_scale: 1000000

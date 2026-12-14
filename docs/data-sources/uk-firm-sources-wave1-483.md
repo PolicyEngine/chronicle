@@ -34,7 +34,7 @@ sources that Microcosm's UK firm build already reads. This wave registers 18 pac
 | `hmrc/corporation_tax_statistics_2026` | `corporation_tax_data_tables_2026.ods` | HMRC, [Corporation Tax statistics 2026](https://www.gov.uk/government/statistics/corporation-tax-statistics-2026), 24 September 2026 | `d1a1ea0e…` | 71,415 |
 | `hmrc/rd_tax_credits_2026` | `rd_tax_credits_main_tables_2026.ods` | HMRC, [Corporate tax: research and development tax credit](https://www.gov.uk/government/statistics/corporate-tax-research-and-development-tax-credit), updated 29 September 2026 | `efc22386…` | 24,793 |
 | `hmrc/employment_allowance_take_up_2024_25` | `Employment_Allowance_2024-2025.ods` | HMRC, [Employment Allowance take-up: 2024 to 2025 tax year estimate](https://www.gov.uk/government/statistics/employment-allowance-take-up-2024-to-2025-tax-year-estimate), 25 June 2025 | `3848abed…` | 32,709 |
-| `ons/ashe_table4_2025_revised` | `ashetable42025revised.zip` | ONS, [ASHE Table 4, industry (2-digit SIC)](https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/industry2digitsicashetable4), 2025 revised, 22 October 2026 | `df87c313…` | 2,961,773 |
+| `ons/ashe_table4_2025_revised` | `ashetable42025revised.zip` | ONS, [ASHE Table 4, industry (2-digit SIC)](https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/industry2digitsicashetable4), 2025 revised | `df87c313…` | 2,961,773 |
 | `voa/ndr_stock_of_properties_2026` | `ndr_stock_of_properties_2026.zip` | VOA, [Non-domestic rating: stock of properties, March 2026](https://www.gov.uk/government/statistics/non-domestic-rating-stock-of-properties-march-2026), 14 May 2026 | `722d59ae…` | 1,076,301 |
 
 None of the first three new files was fetched for this registration. Each is a local copy whose
@@ -69,7 +69,7 @@ published.
 | `dbt-bpe-2025-table-5` | 661 | Table 5: private sector businesses by SIC 2007 section (and the combined B, D and E) and size band |
 | `hmrc-corporation-tax-liability-bands-2026` | 180 | Tables 9A and 9B: CT liability and companies by liability band, 2019-20 to 2024-25 |
 | `hmrc-corporation-tax-sic-sections-2026` | 252 | Tables 6A and 6B: CT liability and companies with tax payable by SIC 2007 section, 2019-20 to 2024-25 |
-| `hmrc-rd-tax-credits-2026` | 342 | RD1 and RD4: claims, claimant companies, expenditure and cost by scheme, 2016-17 to 2024-25; RD6: 2024-25 by scheme and SIC 2007 section |
+| `hmrc-rd-tax-credits-2026` | 342 | RD1: claims, company tax returns with claims and claimant companies by scheme; RD4: expenditure claimed by scheme; 2016-17 to 2024-25. RD6: claims and cost by scheme, and total expenditure, by SIC 2007 section, 2024-25 |
 | `hmrc-employment-allowance-take-up-2024-25` | 99 | Employers benefitting by sector, region and size, 2022-23 to 2024-25 |
 | `ons-ashe-table4-annual-pay-gross-2025-revised` | 9,108 | Table 4.7a: jobs and gross annual pay (median, mean, percentiles) by SIC 2007 section and division, all nine sex and working-pattern sheets, tax year to 5 April 2025 |
 | `voa-ndr-rv-bands-sector-england-wales-2026` | 190 | SOP2.1: rateable properties and total rateable value by sector and rateable value band, England and Wales, 31 March 2026 |
@@ -107,9 +107,13 @@ Notes on each:
   from Tables 9A and 9B, and `ct_sic_sections.csv` from Tables 6A and 6B (the fixture's
   provenance files). Issue #483 names only 9A/9B. Both are registered, one package per sheet,
   for all six years printed. The Tables 6A/6B Total rows equal 9A's Total and 9B's '> £0' row
-  in every year, so they are read once, from 9A/9B. HMRC's row U ("Overseas; unclassified,
+  in every year, so they are read once, from 9A/9B. The tables' liability is onshore and
+  offshore Corporation Tax: 9A's Total and 9B's '> £0' row equal Table 2A/2B's 'Total onshore
+  and offshore Corporation Tax' rows, which the generator also checks. HMRC's row U ("Overseas; unclassified,
   dormant and non-trading") is not SIC section U, so it gets `hmrc_ct_sector`.
-- **R&D.** 2022-23 to 2024-25 and RD6 are `provisional`, as HMRC labels them. RD6's costs are
+- **R&D.** 2022-23 to 2024-25 are `provisional`, as RD1 and RD4 print them. RD6 2024-25 is
+  `provisional` too: its own sheet says only that 2024-25 is uplifted and revisions are
+  expected, so its status is taken from RD1 and RD4's 2024-25 rows. RD6's costs are
   estimates of the effect of a tax provision. Cells marked '<10' or 'N/A' (92) and blank cells
   (46) carry no fact.
 - **Employment Allowance.** A newer edition exists: 'Employment Allowance take-up: 2025 to 2026
@@ -121,13 +125,18 @@ Notes on each:
 - **ASHE Table 4.** It matches the Table 2 and Table 6 packages: every sheet, sections and
   divisions, jobs, median, mean and percentiles; no percentage changes. 'ALL EMPLOYEES' equals
   Table 2's All employees row and 'All Manufacturing' equals section C; both are left out, and
-  the generator checks them. 'All Industries and Services' excludes jobs that ASHE could not
-  classify to an industry, so it is `sic2007_summary_category: all_classified`. Cells marked
+  the generator checks them. 'All Industries and Services' prints 7 thousand fewer jobs than
+  all employees, so it is `sic2007_summary_category: all_classified`, not `all`. Reading the gap
+  as the jobs ONS could not classify is Chronicle's inference: the NOT CLASSIFIED row prints
+  'x' for jobs. Cells marked
   'x' or ':' and blank cells carry no fact (4,113 cells).
 - **VOA.** These count rateable properties (hereditaments), not firms. Chronicle has no
   property entity, so the facts carry `entity: firm` with `entity_role:
-  non_domestic_rateable_property`. Total rateable value is in £ thousand (the release's
-  background information).
+  non_domestic_rateable_property`. The CSVs state no unit. Total rateable value is in
+  £ thousand: the VOA's variable names file for the release (`ndr_sop_variable_names.csv`,
+  not in the zip) says so, and the release commentary's £70.9 billion matches SOP2.1's Total,
+  which the generator checks, as it checks that Total against SOP1.2's 'All Properties'.
+  Table SOP1.1 lists the central rating list's rateable value separately.
 
 ## Overlaps Chronicle keeps
 

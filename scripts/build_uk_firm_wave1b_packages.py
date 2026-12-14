@@ -25,6 +25,7 @@ these rows onto the firm model's categories are consumer work (Microcosm).
 from __future__ import annotations
 
 import argparse
+import csv
 import hashlib
 import io
 import re
@@ -298,7 +299,7 @@ LABELS = {
     "sic2007_section": "SIC 2007 section",
     "sic2007_summary_category": "SIC 2007 summary category",
     "sic2007_division": "SIC 2007 division",
-    "sic2007_group": "SIC 2007 industry group",
+    "sic2007_industry": "SIC 2007 industry",
     "publication_status": "Publication status",
     "sex": "Sex",
     "working_pattern": "Working pattern",
@@ -312,22 +313,21 @@ LABELS = {
     "hmrc_ct_liability_band": "Corporation Tax liability band",
     "hmrc_ct_liability_status": "Corporation Tax liability status",
     "hmrc_ct_sector": "HMRC Corporation Tax sector group",
+    "hmrc_rd_financial_year": "Financial year",
     "hmrc_rd_scheme": "R&D tax credit scheme",
     "hmrc_rd_scheme_group": "R&D tax credit scheme group",
     "hmrc_rd_sme_claim_type": "R&D SME scheme claim type",
     "hmrc_rd_sector": "HMRC R&D sector group",
     "hmrc_ea_sector": "HMRC Employment Allowance sector group",
     "hmrc_ea_employer_size_band": "Employment Allowance employer size band",
-    "ons_ashe_industry_classification": "ASHE industry classification",
+    "ashe_industry_classification": "ASHE industry classification",
     "voa_ndr_rateable_value_band": "Rateable value band",
     "voa_ndr_sector": "Non-domestic rating sector",
 }
 VALUE_LABELS: dict[str, dict[str, str]] = {
     "sic2007_section": dict(SIC_SECTIONS),
     "sic2007_summary_category": {
-        "all_classified": (
-            "All industries and services (jobs classified to a SIC 2007 industry)"
-        ),
+        "all_classified": "All Industries and Services, as ASHE Table 4 prints it",
         "index_of_production": (
             "All Index of Production industries (SIC 2007 sections B to E)"
         ),
@@ -397,7 +397,7 @@ VALUE_LABELS: dict[str, dict[str, str]] = {
         "50_249": "50 to 249 employees",
         "250_plus": "250 or more employees",
     },
-    "ons_ashe_industry_classification": {"not_classified": "Not classified"},
+    "ashe_industry_classification": {"not_classified": "Not classified"},
     "voa_ndr_rateable_value_band": {},  # filled from Table SOP2.1
     "voa_ndr_sector": {
         "retail": "Retail",
@@ -659,6 +659,7 @@ def fy_slug(label: str) -> str:
 
 CT9 = "Tables_9A,B"
 CT6 = "Tables_6A,B"
+CT2 = "Tables_2A,B"
 CT_COLUMNS = "BCDEFG"
 CT_COMMON = {
     "provenance_class": "administrative",
@@ -737,10 +738,12 @@ CT_PERIOD_NOTE = (
 )
 CT_LIABILITY_NOTE = (
     "The tables' 'tax liability' is onshore and offshore Corporation Tax: each year's "
-    "Table 9A and Table 6A totals are equal (the generator checks this), and Table 6A "
-    "is 'in £ millions' (sheet {six} A3). Table 9A itself states only that 'Values of "
-    "the bands are in £' (A4)."
-).format(six=CT6)
+    "Table 9A and Table 6A totals equal Table 2A's 'Total onshore and offshore "
+    "Corporation Tax' row, and Table 9B's 'Companies with > £0 tax payable' row "
+    "equals Table 2B's (sheet {two}, rows 8 and 18; the generator checks both). "
+    "Tables 2A and 6A are 'in £ millions' (A3 of each sheet); Table 9A itself states "
+    "only that 'Values of the bands are in £' (A4)."
+).format(two=CT2)
 CT_COMPANIES_NOTE = "Companies, 'rounded to the nearest 5' (A3 of the sheet)."
 
 
@@ -755,7 +758,26 @@ def ct_years(grid: dict) -> list[tuple[str, str]]:
     return years
 
 
+def require_quotes(grid: dict, quotes: dict[str, list[str]]) -> None:
+    """Fail if a sentence a header quotes is no longer on its sheet."""
+    for sheet, wanted in quotes.items():
+        text = sheet_text(grid, sheet)
+        for quote in wanted:
+            if squeeze(quote) not in text:
+                raise SystemExit(f"{sheet}: quoted text {quote!r} not found")
+
+
 def build_ct(grid: dict) -> dict[Path, str]:
+    require_quotes(
+        grid,
+        {
+            "Cover": ["All tables were updated in September 2026"],
+            CT6: [
+                "Some SIC sections have been combined to protect taxpayer "
+                "confidentiality"
+            ],
+        },
+    )
     expected = {
         (CT9, 5, "A"): "Table 9A: Total tax liability per band",
         (CT9, 19, "A"): "Total",
@@ -771,6 +793,8 @@ def build_ct(grid: dict) -> dict[Path, str]:
             "A",
         ): "Table 6B: Number of companies by SIC section with > £0 CT payable",
         (CT6, 50, "A"): "Total",
+        (CT2, 8, "A"): "Total onshore and offshore Corporation Tax",
+        (CT2, 18, "A"): "Total onshore and offshore Corporation Tax",
     }
     for key, text in expected.items():
         if grid.get(key) != text:
@@ -781,6 +805,11 @@ def build_ct(grid: dict) -> dict[Path, str]:
             raise SystemExit(f"{label}: Table 9A and 6A totals differ")
         if grid[(CT9, 35, column)] != grid[(CT6, 50, column)]:
             raise SystemExit(f"{label}: Table 9B > £0 row and 6B total differ")
+        if grid[(CT2, 5, column)] != label or [
+            grid[(CT2, 8, column)],
+            grid[(CT2, 18, column)],
+        ] != [grid[(CT9, 19, column)], grid[(CT9, 35, column)]]:
+            raise SystemExit(f"{label}: Tables 2A/2B onshore and offshore rows differ")
     bands = [(row_number, grid[(CT9, row_number, "A")]) for row_number in range(6, 19)]
     for offset, (_, text) in enumerate(bands):
         if grid[(CT9, 22 + offset, "A")] != text:
@@ -927,7 +956,7 @@ def build_ct(grid: dict) -> dict[Path, str]:
                     ),
                 ],
                 sheet_name=CT6,
-                groupby_dimension="sic2007_group",
+                groupby_dimension="sic2007_industry",
                 shared_filters=shared,
                 **period,
                 **CT_COMMON,
@@ -1224,6 +1253,24 @@ def rd_period(grid: dict, sheet: str, label: str, status: str | None) -> dict:
 
 
 def build_rd(grid: dict) -> dict[Path, str]:
+    require_quotes(
+        grid,
+        {
+            "Notes": [
+                "RD1, RD2 and RD4 are classed as Accredited Official Statistics",
+                "In 2024-25 the new Merged RDEC scheme was introduced",
+                "SME-level figures in 2024-25 are not comparable with previous years",
+            ],
+            "RD1": ["the scheme was not available in that year"],
+            "RD6_2425": [
+                "might not correspond to the industry sector of the R&D activity",
+                "uplifted to include estimates for claims not yet received. "
+                "Revisions are expected",
+                "Numbers of claims are represented by actual figures",
+                "Cost amounts are shown in £ million",
+            ],
+        },
+    )
     record_sets: list[dict] = []
     marked_total = 0
     for sheet, header_row, first, last in (("RD1", 6, 7, 15), ("RD4", 5, 6, 14)):
@@ -1279,9 +1326,11 @@ def build_rd(grid: dict) -> dict[Path, str]:
                 grid,
                 sheet,
                 [
+                    # One row per financial year, labelled as printed; the
+                    # schemes are columns, so each measure carries its own.
                     row(
-                        "all",
-                        "All schemes",
+                        fy_slug(label),
+                        str(label),
                         row_number,
                         label,
                         ordinal=0,
@@ -1294,7 +1343,7 @@ def build_rd(grid: dict) -> dict[Path, str]:
                 [guard("A", 1, title, "table title")],
                 name_missing=False,
                 sheet_name=sheet,
-                groupby_dimension="hmrc_rd_scheme",
+                groupby_dimension="hmrc_rd_financial_year",
                 shared_filters={"publication_status": "provisional"}
                 if provisional
                 else None,
@@ -1426,7 +1475,7 @@ def build_rd(grid: dict) -> dict[Path, str]:
         ],
         per_measure=True,
         sheet_name=sheet,
-        groupby_dimension="sic2007_group",
+        groupby_dimension="sic2007_industry",
         shared_filters={"publication_status": "provisional"},
         **rd_period(grid, sheet, "2024-25", None),
         **RD_COMMON,
@@ -1455,9 +1504,12 @@ def build_rd(grid: dict) -> dict[Path, str]:
             (hmrc_rd_sme_claim_type); 'SME Total' and 'RDEC & Merged RDEC Total' are
             the scheme groups (hmrc_rd_scheme_group). Cells left blank because 'the
             scheme was not available in that year' carry no fact ({blank_cells} cells).
-            Years whose status the sheet prints as provisional (2022-23 to 2024-25), and
-            all of RD6_2425, carry publication_status: provisional; each record set's
-            period notes quote the status and the sheet's provisional and uplift
+            Years whose status the sheet prints as provisional (2022-23 to 2024-25)
+            carry publication_status: provisional, and so does all of RD6_2425: its
+            sheet says only that 2024-25 is 'uplifted to include estimates for claims
+            not yet received. Revisions are expected' (A4), so its status is taken from
+            RD1 and RD4, which print 2024-25 as 'Provisional, Uplifted'. Each record
+            set's period notes quote the status and the sheet's provisional and uplift
             sentences. RD1, RD2 and RD4 are Accredited Official Statistics (Notes).
             'In 2024-25 the new Merged RDEC scheme was introduced ... SME-level figures
             in 2024-25 are not comparable with previous years' (Notes A4).
@@ -1597,7 +1649,7 @@ def build_ea(grid: dict) -> dict[Path, str]:
                 rows.append(
                     row("total", "All employers", 24, "Total", ordinal=len(rows))
                 )
-                kwargs["groupby_dimension"] = "sic2007_group"
+                kwargs["groupby_dimension"] = "sic2007_industry"
             elif sheet == EA_REGION:
                 for offset, row_number in enumerate(range(7, 19)):
                     code = grid[(sheet, row_number, "A")]
@@ -1794,7 +1846,13 @@ def bpe_measures(grid: dict, sheet: str, header_row: int, columns: dict) -> list
                 column,
                 concept=concept,
                 evidence_url=BPE.source_page,
-                notes=f"{sheet}, column {column}: '{clean(header)}'.",
+                notes=f"{sheet}, column {column}: '{clean(header)}'."
+                + (
+                    " Totals across industries exclude SIC 2007 section K, 'where "
+                    "turnover is not available on a comparable basis' (notes)."
+                    if measure_id == "turnover"
+                    else ""
+                ),
                 unit=unit,
                 aggregation="sum",
                 ordinal=ordinal,
@@ -1896,6 +1954,23 @@ BPE_TABLES = {
 
 
 def build_bpe(grid: dict) -> dict[Path, str]:
+    require_quotes(
+        grid,
+        {
+            "Contents": [
+                "Official statistics in development",
+                "The smallest size class (zero employees) contains estimates of "
+                "unregistered businesses",
+                "self-assessment data from the HMRC",
+                "Labour Force Survey",
+            ],
+            "notes for accessible tables": [
+                "DBT impute the turnover of unregistered businesses",
+                "where turnover is not available on a comparable basis",
+                "treated as being equivalent to a \u201cworking proprietor\u201d",
+            ],
+        },
+    )
     out: dict[Path, str] = {}
     sets_by_table: dict[str, list[dict]] = {}
     marked_by_table: dict[str, int] = {}
@@ -2186,8 +2261,7 @@ ASHE_COVERAGE = {
     "notes": (
         "'Annual estimates are provided for the tax year that ended on 5th April in the "
         "reference year' (Notes sheet), here 2025; employees on adult rates who have "
-        "been in the same job for more than a year (table footnote a). ASHE samples "
-        "their jobs in the pay period including 30 April 2025."
+        "been in the same job for more than a year (table footnote a)."
     ),
 }
 
@@ -2203,7 +2277,11 @@ def table2_zip() -> bytes:
     manifest = yaml.safe_load(
         (DATA / ASHE2_DIRECTORY / "manifest.yaml").read_text(encoding="utf-8")
     )
-    (entry,) = manifest["files"].values()
+    (entry,) = [
+        item
+        for item in manifest["files"].values()
+        if item["filename"] == "ashetable22025revised.zip"
+    ]
     content = (DATA / ASHE2_DIRECTORY / entry["filename"]).read_bytes()
     if hashlib.sha256(content).hexdigest() != entry["sha256"]:
         raise SystemExit(f"{ASHE2_DIRECTORY}: sha256 does not match its manifest")
@@ -2318,7 +2396,7 @@ def build_ashe4(grid: dict, table2: dict) -> dict[Path, str]:
                 manufacturing = row_number
                 continue
             elif name == "NOT CLASSIFIED":
-                filters = {"ons_ashe_industry_classification": "not_classified"}
+                filters = {"ashe_industry_classification": "not_classified"}
                 value_id, label = "not_classified", "Not classified"
             else:
                 bare = str(code).strip().lstrip("'").strip()
@@ -2378,7 +2456,7 @@ def build_ashe4(grid: dict, table2: dict) -> dict[Path, str]:
             entity="person",
             entity_role="employee_job",
             domain="employment_earnings",
-            groupby_dimension="sic2007_group",
+            groupby_dimension="sic2007_industry",
             shared_filters={
                 "sex": sex,
                 "working_pattern": pattern,
@@ -2415,11 +2493,13 @@ def build_ashe4(grid: dict, table2: dict) -> dict[Path, str]:
             (sic2007_division), the summary rows 'All Industries and Services', 'All
             Index of Production Industries' and 'All Service Industries'
             (sic2007_summary_category) and 'NOT CLASSIFIED'
-            (ons_ashe_industry_classification); groupby sic2007_group. Sections and
+            (ashe_industry_classification); groupby sic2007_industry. Sections and
             divisions are both detail rows: select one level by its filter and never sum
-            across levels. 'All Industries and Services' covers only jobs classified to
-            an industry, so it is all_classified, not all: on sheet 'All' it prints
-            24,882 thousand jobs against 24,889 thousand for all employees. The number
+            across levels. 'All Industries and Services' is all_classified, not all: on
+            sheet 'All' it prints 24,882 thousand jobs against 24,889 thousand for all
+            employees, and its sections sum to about the same. That it leaves out the
+            jobs ONS could not classify to an industry is Chronicle's reading of those
+            figures: the NOT CLASSIFIED row's jobs are printed 'x' on every sheet. The number
             of jobs (thousand; 'for indicative purposes only',
             footnote b), the median, the mean and the 10th to 90th percentiles of annual
             pay, with statistic estimate; the annual percentage changes are not ported,
@@ -2501,6 +2581,13 @@ def voa_band(text: str) -> str:
         return text[: -len(" and over")].replace(",", "") + "_and_over"
     low, high = (part.strip().replace(",", "") for part in text.split(" - "))
     return f"{low}_to_{high}"
+
+
+def members_csv_rows(content: bytes, member: str) -> list[list[str]]:
+    """The rows of one CSV member of the VOA zip, as printed."""
+    with zipfile.ZipFile(io.BytesIO(content)) as archive:
+        text = archive.read(member).decode("utf-8-sig")
+    return list(csv.reader(io.StringIO(text)))
 
 
 def build_voa(content: bytes) -> dict[Path, str]:
@@ -2587,8 +2674,7 @@ def build_voa(content: bytes) -> dict[Path, str]:
                     evidence_url=VOA.source_page,
                     notes=(
                         f"Table {table} ({member}), column total_rv_{sector}: total "
-                        "rateable value, '£ in thousands' (the release's background "
-                        "information)."
+                        "rateable value, in £ thousand (see the package header)."
                     ),
                     unit="gbp",
                     aggregation="sum",
@@ -2621,9 +2707,8 @@ def build_voa(content: bytes) -> dict[Path, str]:
                 "basis": "calendar",
                 "source_period_label": "as at 31 March 2026",
                 "notes": (
-                    "Stock on the 2023 central and local rating lists as at 31 March "
-                    "2026 (release page). The 2026 rating list came into force on 1 "
-                    "April 2026."
+                    "Stock as at 31 March 2026; the release describes it as the stock "
+                    "on the 2023 central and local rating lists."
                 ),
             },
             entity="firm",
@@ -2661,25 +2746,32 @@ def build_voa(content: bytes) -> dict[Path, str]:
 
                 One record set: each row is a rateable value band as printed (£), or the
                 Total row; each measure is a count or a total rateable value, for all
-                sectors or for one of retail, offices, industry and other (VOA groupings
-                of special category codes; 'Other' covers codes not readily assigned to
-                the other three). Total rateable value is '£ in thousands' (the
-                release's background information); the CSV states no unit. {facts}
-                facts.
+                sectors or for one of the VOA's four sector groups: retail, offices,
+                industry and other. The CSV states no unit. Total rateable value is in
+                £ thousand: the VOA's variable names file for the release,
+                ndr_sop_variable_names.csv (not in this zip), reads 'Total rateable
+                value (GBP thousands)', and the release commentary gives 2.14 million
+                properties and £70.9 billion for Table SOP2.1's Total, which the
+                generator checks. {facts} facts.
 
                 The unit counted is a rateable property (hereditament), not a firm: the
                 facts carry entity firm only because Chronicle has no property entity,
                 with entity_role non_domestic_rateable_property. England and Wales only:
-                Scotland and Northern Ireland keep their own valuation rolls. Tables
-                SOP2.2 (England) and SOP2.3 (Wales) are not exact parts of SOP2.1:
-                counts and values are rounded. Table SOP2.1's Total equals the stock of
-                Table SOP1.2 and SOP3.1's 2026 column; those tables are not ported in
-                this wave.
+                Scotland and Northern Ireland keep their own valuation rolls. Table
+                SOP1.1 lists the central rating list's rateable value separately.
+                Tables SOP2.2 (England) and SOP2.3 (Wales) are rounded on their own,
+                so their sum need not equal SOP2.1. Table SOP2.1's Total equals Table
+                SOP1.2's 'All Properties' row (the generator checks this); SOP1.2 and
+                SOP3 are not ported in this wave.
             """,
             block=block,
             record_sets=sets,
         )
     properties, value = totals["england_and_wales"]
+    sop12 = members_csv_rows(content, "table_SOP1_2.csv")
+    (all_properties,) = [line for line in sop12 if line[1] == "All Properties"]
+    if [all_properties[2], all_properties[3]] != [str(properties), str(value)]:
+        raise SystemExit("SOP2.1 Total no longer equals SOP1.2's All Properties")
     if round(properties / 10_000) != 214 or round(value / 100_000) != 709:
         raise SystemExit(
             "SOP2.1 total no longer matches 2.14 million and £70.9 billion"
@@ -2709,7 +2801,11 @@ def outputs() -> dict[Path, str]:
                 source_cells_from_xlsx(
                     BPE.read(),
                     metadata(BPE.filename),
-                    sheets=tuple(f"Table {table}" for table in BPE_TABLES),
+                    sheets=(
+                        "Contents",
+                        "notes for accessible tables",
+                        *(f"Table {table}" for table in BPE_TABLES),
+                    ),
                 )
             )
         )

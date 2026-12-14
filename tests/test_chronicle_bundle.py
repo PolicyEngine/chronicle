@@ -3270,15 +3270,16 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         expected_period_counts[f"month:2025-{month}"] += 8
     # chronicle#483's downloaded files: BPE 2025 (1,003, start 2025); Corporation
     # Tax Tables 9A/9B and 6A/6B, 72 a year from 2019-20 to 2024-25; R&D RD1 and
-    # RD4, 14 a year from 2016-17 (16 from 2023-24) and RD6's 212 in 2024-25;
+    # RD4, 14 a year from 2016-17, 16 in 2023-24 and 20 in 2024-25, and RD6's 208
+    # in 2024-25;
     # Employment Allowance, 33 a tax year from 2022-23; ASHE Table 4.7a (9,108 in
     # the tax year to April 2025); and the VOA stock at 31 March 2026 (570).
     expected_period_counts["calendar_year:2025"] += 1003
     for fiscal_year in range(2016, 2025):
-        rd = 16 if fiscal_year >= 2023 else 14
+        rd = {2023: 16, 2024: 20}.get(fiscal_year, 14)
         ct = 72 if fiscal_year >= 2019 else 0
         expected_period_counts[f"fiscal_year:{fiscal_year}"] += rd + ct
-    expected_period_counts["fiscal_year:2024"] += 212
+    expected_period_counts["fiscal_year:2024"] += 208
     for tax_year in (2022, 2023, 2024):
         expected_period_counts[f"tax_year:{tax_year}"] += 33
     expected_period_counts["tax_year:2024"] += 9108

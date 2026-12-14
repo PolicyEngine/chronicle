@@ -9,14 +9,16 @@
 # (sic2007_section) and two-digit divisions (sic2007_division), the summary rows 'All
 # Industries and Services', 'All Index of Production Industries' and 'All Service
 # Industries' (sic2007_summary_category) and 'NOT CLASSIFIED'
-# (ons_ashe_industry_classification); groupby sic2007_group. Sections and divisions are
+# (ashe_industry_classification); groupby sic2007_industry. Sections and divisions are
 # both detail rows: select one level by its filter and never sum across levels. 'All
-# Industries and Services' covers only jobs classified to an industry, so it is
-# all_classified, not all: on sheet 'All' it prints 24,882 thousand jobs against 24,889
-# thousand for all employees. The number of jobs (thousand; 'for indicative purposes
-# only', footnote b), the median, the mean and the 10th to 90th percentiles of annual pay,
-# with statistic estimate; the annual percentage changes are not ported, nor is Table
-# 4.7b's CVs (a later wave).
+# Industries and Services' is all_classified, not all: on sheet 'All' it prints 24,882
+# thousand jobs against 24,889 thousand for all employees, and its sections sum to about
+# the same. That it leaves out the jobs ONS could not classify to an industry is
+# Chronicle's reading of those figures: the NOT CLASSIFIED row's jobs are printed 'x' on
+# every sheet. The number of jobs (thousand; 'for indicative purposes only', footnote b),
+# the median, the mean and the 10th to 90th percentiles of annual pay, with statistic
+# estimate; the annual percentage changes are not ported, nor is Table 4.7b's CVs (a later
+# wave).
 #
 # Not read here: each sheet's 'ALL EMPLOYEES' row, which equals the 'All employees' row of
 # ons-ashe-table2-annual-pay-gross-2025-revised cell for cell on every sheet (the
@@ -37,12 +39,12 @@ dimension_labels:
   sic2007_section: SIC 2007 section
   sic2007_summary_category: SIC 2007 summary category
   sic2007_division: SIC 2007 division
-  sic2007_group: SIC 2007 industry group
+  sic2007_industry: SIC 2007 industry
   sex: Sex
   working_pattern: Working pattern
   statistic: Statistic
   earnings_percentile: Earnings percentile
-  ons_ashe_industry_classification: ASHE industry classification
+  ashe_industry_classification: ASHE industry classification
 dimension_value_labels:
   sic2007_section:
     A: Agriculture, Forestry and Fishing
@@ -68,7 +70,7 @@ dimension_value_labels:
       of households for own use
     U: Activities of extraterritorial organisations and bodies
   sic2007_summary_category:
-    all_classified: All industries and services (jobs classified to a SIC 2007 industry)
+    all_classified: All Industries and Services, as ASHE Table 4 prints it
     index_of_production: All Index of Production industries (SIC 2007 sections B to E)
     service_industries: All service industries (SIC 2007 sections G to U)
   sic2007_division:
@@ -168,7 +170,7 @@ dimension_value_labels:
     part_time: Part-time
   statistic:
     estimate: Estimate
-  ons_ashe_industry_classification:
+  ashe_industry_classification:
     not_classified: Not classified
 artifact:
   source_name: ons
@@ -201,7 +203,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -209,7 +211,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: all
     working_pattern: all
@@ -221,7 +223,7 @@ record_sets:
     label: Statistic
   rows:
   - value_id: summary_all_classified
-    label: All industries and services (jobs classified to a SIC 2007 industry)
+    label: All Industries and Services, as ASHE Table 4 prints it
     ordinal: 0
     row_number: 7
     expected_row_header_column: A
@@ -1567,7 +1569,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -1575,7 +1577,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: all
     working_pattern: all
@@ -1964,7 +1966,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -1972,7 +1974,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: all
     working_pattern: all
@@ -2155,7 +2157,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -2163,7 +2165,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: all
     working_pattern: all
@@ -2206,9 +2208,9 @@ record_sets:
     expected_row_header: NOT CLASSIFIED
     table_record_kind: detail
     filters:
-      ons_ashe_industry_classification: not_classified
+      ashe_industry_classification: not_classified
     constraints:
-    - variable: ons_ashe_industry_classification
+    - variable: ashe_industry_classification
       operator: ==
       value: not_classified
       label: ASHE industry classification
@@ -2246,7 +2248,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -2254,7 +2256,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: all
     working_pattern: all
@@ -3205,7 +3207,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -3213,7 +3215,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: all
     working_pattern: all
@@ -3377,7 +3379,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -3385,7 +3387,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: all
     working_pattern: all
@@ -3646,7 +3648,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -3654,7 +3656,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: all
     working_pattern: all
@@ -3915,7 +3917,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -3923,7 +3925,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: all
     working_pattern: all
@@ -4018,7 +4020,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -4026,7 +4028,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: all
     working_pattern: all
@@ -4334,7 +4336,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -4342,7 +4344,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: all
     working_pattern: all
@@ -4596,7 +4598,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -4604,7 +4606,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: all
     working_pattern: all
@@ -4955,7 +4957,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -4963,7 +4965,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: all
     working_pattern: all
@@ -5075,7 +5077,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -5083,7 +5085,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: male
     working_pattern: all
@@ -5099,7 +5101,7 @@ record_sets:
     label: Statistic
   rows:
   - value_id: summary_all_classified
-    label: All industries and services (jobs classified to a SIC 2007 industry)
+    label: All Industries and Services, as ASHE Table 4 prints it
     ordinal: 0
     row_number: 7
     expected_row_header_column: A
@@ -6141,7 +6143,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -6149,7 +6151,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: male
     working_pattern: all
@@ -6561,7 +6563,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -6569,7 +6571,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: male
     working_pattern: all
@@ -6737,7 +6739,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -6745,7 +6747,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: male
     working_pattern: all
@@ -6830,9 +6832,9 @@ record_sets:
     expected_row_header: NOT CLASSIFIED
     table_record_kind: detail
     filters:
-      ons_ashe_industry_classification: not_classified
+      ashe_industry_classification: not_classified
     constraints:
-    - variable: ons_ashe_industry_classification
+    - variable: ashe_industry_classification
       operator: ==
       value: not_classified
       label: ASHE industry classification
@@ -6870,7 +6872,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -6878,7 +6880,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: male
     working_pattern: all
@@ -7867,7 +7869,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -7875,7 +7877,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: male
     working_pattern: all
@@ -7991,7 +7993,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -7999,7 +8001,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: male
     working_pattern: all
@@ -8302,7 +8304,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -8310,7 +8312,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: male
     working_pattern: all
@@ -8722,7 +8724,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -8730,7 +8732,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: male
     working_pattern: all
@@ -8848,7 +8850,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -8856,7 +8858,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: male
     working_pattern: all
@@ -9168,7 +9170,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -9176,7 +9178,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: male
     working_pattern: all
@@ -9408,7 +9410,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -9416,7 +9418,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: male
     working_pattern: all
@@ -9640,7 +9642,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -9648,7 +9650,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: male
     working_pattern: all
@@ -9887,7 +9889,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -9895,7 +9897,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: male
     working_pattern: all
@@ -10205,7 +10207,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -10213,7 +10215,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: male
     working_pattern: all
@@ -10326,7 +10328,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -10334,7 +10336,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: female
     working_pattern: all
@@ -10350,7 +10352,7 @@ record_sets:
     label: Statistic
   rows:
   - value_id: summary_all_classified
-    label: All industries and services (jobs classified to a SIC 2007 industry)
+    label: All Industries and Services, as ASHE Table 4 prints it
     ordinal: 0
     row_number: 7
     expected_row_header_column: A
@@ -11221,7 +11223,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -11229,7 +11231,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: female
     working_pattern: all
@@ -11520,7 +11522,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -11528,7 +11530,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: female
     working_pattern: all
@@ -11767,7 +11769,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -11775,7 +11777,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: female
     working_pattern: all
@@ -11936,9 +11938,9 @@ record_sets:
     expected_row_header: NOT CLASSIFIED
     table_record_kind: detail
     filters:
-      ons_ashe_industry_classification: not_classified
+      ashe_industry_classification: not_classified
     constraints:
-    - variable: ons_ashe_industry_classification
+    - variable: ashe_industry_classification
       operator: ==
       value: not_classified
       label: ASHE industry classification
@@ -11976,7 +11978,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -11984,7 +11986,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: female
     working_pattern: all
@@ -12197,7 +12199,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -12205,7 +12207,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: female
     working_pattern: all
@@ -12321,7 +12323,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -12329,7 +12331,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: female
     working_pattern: all
@@ -13280,7 +13282,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -13288,7 +13290,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: female
     working_pattern: all
@@ -13572,7 +13574,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -13580,7 +13582,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: female
     working_pattern: all
@@ -13928,7 +13930,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -13936,7 +13938,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: female
     working_pattern: all
@@ -14213,7 +14215,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -14221,7 +14223,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: female
     working_pattern: all
@@ -14341,7 +14343,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -14349,7 +14351,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: female
     working_pattern: all
@@ -14571,7 +14573,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -14579,7 +14581,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: female
     working_pattern: all
@@ -14792,7 +14794,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -14800,7 +14802,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: female
     working_pattern: all
@@ -15129,7 +15131,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -15137,7 +15139,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: female
     working_pattern: all
@@ -15549,7 +15551,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -15557,7 +15559,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: female
     working_pattern: all
@@ -15751,7 +15753,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -15759,7 +15761,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: female
     working_pattern: all
@@ -15877,7 +15879,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -15885,7 +15887,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: female
     working_pattern: all
@@ -16280,7 +16282,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -16288,7 +16290,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: female
     working_pattern: all
@@ -16555,7 +16557,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -16563,7 +16565,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: female
     working_pattern: all
@@ -16828,7 +16830,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -16836,7 +16838,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: female
     working_pattern: all
@@ -17049,7 +17051,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -17057,7 +17059,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: female
     working_pattern: all
@@ -17296,7 +17298,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -17304,7 +17306,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: female
     working_pattern: all
@@ -17396,7 +17398,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -17404,7 +17406,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: all
     working_pattern: full_time
@@ -17420,7 +17422,7 @@ record_sets:
     label: Statistic
   rows:
   - value_id: summary_all_classified
-    label: All industries and services (jobs classified to a SIC 2007 industry)
+    label: All Industries and Services, as ASHE Table 4 prints it
     ordinal: 0
     row_number: 7
     expected_row_header_column: A
@@ -18614,7 +18616,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -18622,7 +18624,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: all
     working_pattern: full_time
@@ -19725,7 +19727,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -19733,7 +19735,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: all
     working_pattern: full_time
@@ -20029,7 +20031,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -20037,7 +20039,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: all
     working_pattern: full_time
@@ -20136,7 +20138,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -20144,7 +20146,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: all
     working_pattern: full_time
@@ -20286,7 +20288,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -20294,7 +20296,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: all
     working_pattern: full_time
@@ -20559,7 +20561,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -20567,7 +20569,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: all
     working_pattern: full_time
@@ -21002,7 +21004,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -21010,7 +21012,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: all
     working_pattern: full_time
@@ -21178,7 +21180,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -21186,7 +21188,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: all
     working_pattern: full_time
@@ -21479,7 +21481,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -21487,7 +21489,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: all
     working_pattern: full_time
@@ -21629,7 +21631,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -21637,7 +21639,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: all
     working_pattern: full_time
@@ -21947,7 +21949,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -21955,7 +21957,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: all
     working_pattern: full_time
@@ -21978,9 +21980,9 @@ record_sets:
     expected_row_header: NOT CLASSIFIED
     table_record_kind: detail
     filters:
-      ons_ashe_industry_classification: not_classified
+      ashe_industry_classification: not_classified
     constraints:
-    - variable: ons_ashe_industry_classification
+    - variable: ashe_industry_classification
       operator: ==
       value: not_classified
       label: ASHE industry classification
@@ -22024,7 +22026,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -22032,7 +22034,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: all
     working_pattern: part_time
@@ -22048,7 +22050,7 @@ record_sets:
     label: Statistic
   rows:
   - value_id: summary_all_classified
-    label: All industries and services (jobs classified to a SIC 2007 industry)
+    label: All Industries and Services, as ASHE Table 4 prints it
     ordinal: 0
     row_number: 7
     expected_row_header_column: A
@@ -22767,7 +22769,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -22775,7 +22777,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: all
     working_pattern: part_time
@@ -22924,7 +22926,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -22932,7 +22934,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: all
     working_pattern: part_time
@@ -23157,7 +23159,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -23165,7 +23167,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: all
     working_pattern: part_time
@@ -23850,7 +23852,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -23858,7 +23860,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: all
     working_pattern: part_time
@@ -24026,7 +24028,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -24034,7 +24036,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: all
     working_pattern: part_time
@@ -24154,7 +24156,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -24162,7 +24164,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: all
     working_pattern: part_time
@@ -24377,7 +24379,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -24385,7 +24387,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: all
     working_pattern: part_time
@@ -24633,7 +24635,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -24641,7 +24643,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: all
     working_pattern: part_time
@@ -24804,7 +24806,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -24812,7 +24814,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: all
     working_pattern: part_time
@@ -25103,7 +25105,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -25111,7 +25113,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: all
     working_pattern: part_time
@@ -25343,7 +25345,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -25351,7 +25353,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: all
     working_pattern: part_time
@@ -25668,7 +25670,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -25676,7 +25678,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: all
     working_pattern: part_time
@@ -25749,7 +25751,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -25757,7 +25759,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: all
     working_pattern: part_time
@@ -25894,7 +25896,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -25902,7 +25904,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: all
     working_pattern: part_time
@@ -26020,7 +26022,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -26028,7 +26030,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: all
     working_pattern: part_time
@@ -26103,7 +26105,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -26111,7 +26113,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: all
     working_pattern: part_time
@@ -26421,7 +26423,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -26429,7 +26431,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: all
     working_pattern: part_time
@@ -26642,7 +26644,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -26650,7 +26652,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: all
     working_pattern: part_time
@@ -26976,7 +26978,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -26984,7 +26986,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: all
     working_pattern: part_time
@@ -27268,7 +27270,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -27276,7 +27278,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: all
     working_pattern: part_time
@@ -27411,7 +27413,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -27419,7 +27421,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: all
     working_pattern: part_time
@@ -27658,7 +27660,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -27666,7 +27668,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: all
     working_pattern: part_time
@@ -27983,7 +27985,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -27991,7 +27993,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: all
     working_pattern: part_time
@@ -28256,7 +28258,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -28264,7 +28266,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: all
     working_pattern: part_time
@@ -28659,7 +28661,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -28667,7 +28669,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: all
     working_pattern: part_time
@@ -28854,7 +28856,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -28862,7 +28864,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: all
     working_pattern: part_time
@@ -28997,7 +28999,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -29005,7 +29007,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: all
     working_pattern: part_time
@@ -29218,7 +29220,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -29226,7 +29228,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: all
     working_pattern: part_time
@@ -29413,7 +29415,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -29421,7 +29423,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: all
     working_pattern: part_time
@@ -29686,7 +29688,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -29694,7 +29696,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: male
     working_pattern: full_time
@@ -29714,7 +29716,7 @@ record_sets:
     label: Statistic
   rows:
   - value_id: summary_all_classified
-    label: All industries and services (jobs classified to a SIC 2007 industry)
+    label: All Industries and Services, as ASHE Table 4 prints it
     ordinal: 0
     row_number: 7
     expected_row_header_column: A
@@ -30699,7 +30701,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -30707,7 +30709,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: male
     working_pattern: full_time
@@ -31833,7 +31835,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -31841,7 +31843,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: male
     working_pattern: full_time
@@ -32013,7 +32015,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -32021,7 +32023,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: male
     working_pattern: full_time
@@ -32131,9 +32133,9 @@ record_sets:
     expected_row_header: NOT CLASSIFIED
     table_record_kind: detail
     filters:
-      ons_ashe_industry_classification: not_classified
+      ashe_industry_classification: not_classified
     constraints:
-    - variable: ons_ashe_industry_classification
+    - variable: ashe_industry_classification
       operator: ==
       value: not_classified
       label: ASHE industry classification
@@ -32171,7 +32173,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -32179,7 +32181,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: male
     working_pattern: full_time
@@ -32318,7 +32320,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -32326,7 +32328,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: male
     working_pattern: full_time
@@ -32780,7 +32782,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -32788,7 +32790,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: male
     working_pattern: full_time
@@ -33057,7 +33059,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -33065,7 +33067,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: male
     working_pattern: full_time
@@ -33417,7 +33419,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -33425,7 +33427,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: male
     working_pattern: full_time
@@ -33741,7 +33743,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -33749,7 +33751,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: male
     working_pattern: full_time
@@ -33966,7 +33968,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -33974,7 +33976,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: male
     working_pattern: full_time
@@ -34068,7 +34070,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -34076,7 +34078,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: male
     working_pattern: full_time
@@ -34205,7 +34207,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -34213,7 +34215,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: male
     working_pattern: full_time
@@ -34467,7 +34469,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -34475,7 +34477,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: male
     working_pattern: full_time
@@ -34744,7 +34746,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -34752,7 +34754,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: male
     working_pattern: full_time
@@ -34855,7 +34857,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -34863,7 +34865,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: male
     working_pattern: full_time
@@ -35106,7 +35108,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -35114,7 +35116,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: male
     working_pattern: part_time
@@ -35134,7 +35136,7 @@ record_sets:
     label: Statistic
   rows:
   - value_id: summary_all_classified
-    label: All industries and services (jobs classified to a SIC 2007 industry)
+    label: All Industries and Services, as ASHE Table 4 prints it
     ordinal: 0
     row_number: 7
     expected_row_header_column: A
@@ -35573,7 +35575,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -35581,7 +35583,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: male
     working_pattern: part_time
@@ -36209,7 +36211,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -36217,7 +36219,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: male
     working_pattern: part_time
@@ -36581,7 +36583,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -36589,7 +36591,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: male
     working_pattern: part_time
@@ -36929,7 +36931,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -36937,7 +36939,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: male
     working_pattern: part_time
@@ -37085,7 +37087,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -37093,7 +37095,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: male
     working_pattern: part_time
@@ -37258,7 +37260,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -37266,7 +37268,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: male
     working_pattern: part_time
@@ -37457,7 +37459,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -37465,7 +37467,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: male
     working_pattern: part_time
@@ -37551,7 +37553,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -37559,7 +37561,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: male
     working_pattern: part_time
@@ -37847,7 +37849,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -37855,7 +37857,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: male
     working_pattern: part_time
@@ -38136,7 +38138,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -38144,7 +38146,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: male
     working_pattern: part_time
@@ -38448,7 +38450,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -38456,7 +38458,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: male
     working_pattern: part_time
@@ -38834,7 +38836,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -38842,7 +38844,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: male
     working_pattern: part_time
@@ -39130,7 +39132,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -39138,7 +39140,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: male
     working_pattern: part_time
@@ -39312,7 +39314,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -39320,7 +39322,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: male
     working_pattern: part_time
@@ -39513,7 +39515,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -39521,7 +39523,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: male
     working_pattern: part_time
@@ -39747,7 +39749,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -39755,7 +39757,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: male
     working_pattern: part_time
@@ -39946,7 +39948,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -39954,7 +39956,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: male
     working_pattern: part_time
@@ -40128,7 +40130,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -40136,7 +40138,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: male
     working_pattern: part_time
@@ -40417,7 +40419,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -40425,7 +40427,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: male
     working_pattern: part_time
@@ -40528,7 +40530,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -40536,7 +40538,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: male
     working_pattern: part_time
@@ -40684,7 +40686,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -40692,7 +40694,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: male
     working_pattern: part_time
@@ -40831,7 +40833,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -40839,7 +40841,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: male
     working_pattern: part_time
@@ -41039,7 +41041,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -41047,7 +41049,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: male
     working_pattern: part_time
@@ -41264,7 +41266,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -41272,7 +41274,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: male
     working_pattern: part_time
@@ -41375,7 +41377,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -41383,7 +41385,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: male
     working_pattern: part_time
@@ -41519,7 +41521,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -41527,7 +41529,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: male
     working_pattern: part_time
@@ -41675,7 +41677,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -41683,7 +41685,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: male
     working_pattern: part_time
@@ -41926,7 +41928,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -41934,7 +41936,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: female
     working_pattern: full_time
@@ -41954,7 +41956,7 @@ record_sets:
     label: Statistic
   rows:
   - value_id: summary_all_classified
-    label: All industries and services (jobs classified to a SIC 2007 industry)
+    label: All Industries and Services, as ASHE Table 4 prints it
     ordinal: 0
     row_number: 7
     expected_row_header_column: A
@@ -42692,7 +42694,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -42700,7 +42702,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: female
     working_pattern: full_time
@@ -43384,7 +43386,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -43392,7 +43394,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: female
     working_pattern: full_time
@@ -43557,9 +43559,9 @@ record_sets:
     expected_row_header: NOT CLASSIFIED
     table_record_kind: detail
     filters:
-      ons_ashe_industry_classification: not_classified
+      ashe_industry_classification: not_classified
     constraints:
-    - variable: ons_ashe_industry_classification
+    - variable: ashe_industry_classification
       operator: ==
       value: not_classified
       label: ASHE industry classification
@@ -43597,7 +43599,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -43605,7 +43607,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: female
     working_pattern: full_time
@@ -43843,7 +43845,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -43851,7 +43853,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: female
     working_pattern: full_time
@@ -43971,7 +43973,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -43979,7 +43981,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: female
     working_pattern: full_time
@@ -44896,7 +44898,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -44904,7 +44906,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: female
     working_pattern: full_time
@@ -45192,7 +45194,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -45200,7 +45202,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: female
     working_pattern: full_time
@@ -45507,7 +45509,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -45515,7 +45517,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: female
     working_pattern: full_time
@@ -45815,7 +45817,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -45823,7 +45825,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: female
     working_pattern: full_time
@@ -46049,7 +46051,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -46057,7 +46059,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: female
     working_pattern: full_time
@@ -46506,7 +46508,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -46514,7 +46516,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: female
     working_pattern: full_time
@@ -46809,7 +46811,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -46817,7 +46819,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: female
     working_pattern: full_time
@@ -46946,7 +46948,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -46954,7 +46956,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: female
     working_pattern: full_time
@@ -47154,7 +47156,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -47162,7 +47164,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: female
     working_pattern: part_time
@@ -47182,7 +47184,7 @@ record_sets:
     label: Statistic
   rows:
   - value_id: summary_all_classified
-    label: All industries and services (jobs classified to a SIC 2007 industry)
+    label: All Industries and Services, as ASHE Table 4 prints it
     ordinal: 0
     row_number: 7
     expected_row_header_column: A
@@ -47811,7 +47813,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -47819,7 +47821,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: female
     working_pattern: part_time
@@ -48504,7 +48506,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -48512,7 +48514,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: female
     working_pattern: part_time
@@ -48653,7 +48655,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -48661,7 +48663,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: female
     working_pattern: part_time
@@ -49063,7 +49065,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -49071,7 +49073,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: female
     working_pattern: part_time
@@ -49432,7 +49434,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -49440,7 +49442,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: female
     working_pattern: part_time
@@ -49579,7 +49581,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -49587,7 +49589,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: female
     working_pattern: part_time
@@ -49707,7 +49709,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -49715,7 +49717,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: female
     working_pattern: part_time
@@ -49996,7 +49998,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -50004,7 +50006,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: female
     working_pattern: part_time
@@ -50159,7 +50161,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -50167,7 +50169,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: female
     working_pattern: part_time
@@ -50289,7 +50291,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -50297,7 +50299,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: female
     working_pattern: part_time
@@ -50507,7 +50509,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -50515,7 +50517,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: female
     working_pattern: part_time
@@ -50931,7 +50933,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -50939,7 +50941,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: female
     working_pattern: part_time
@@ -51137,7 +51139,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -51145,7 +51147,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: female
     working_pattern: part_time
@@ -51414,7 +51416,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -51422,7 +51424,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: female
     working_pattern: part_time
@@ -51755,7 +51757,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -51763,7 +51765,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: female
     working_pattern: part_time
@@ -51916,7 +51918,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -51924,7 +51926,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: female
     working_pattern: part_time
@@ -52065,7 +52067,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -52073,7 +52075,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: female
     working_pattern: part_time
@@ -52316,7 +52318,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -52324,7 +52326,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: female
     working_pattern: part_time
@@ -52593,7 +52595,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -52601,7 +52603,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: female
     working_pattern: part_time
@@ -52837,7 +52839,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -52845,7 +52847,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: female
     working_pattern: part_time
@@ -52967,7 +52969,7 @@ record_sets:
     source_period_label: Tax year ending 5 April 2025
     notes: '''Annual estimates are provided for the tax year that ended on 5th April in the reference
       year'' (Notes sheet), here 2025; employees on adult rates who have been in the same job for more
-      than a year (table footnote a). ASHE samples their jobs in the pay period including 30 April 2025.'
+      than a year (table footnote a).'
   geography_id: K02000001
   geography_level: country
   geography_name: United Kingdom
@@ -52975,7 +52977,7 @@ record_sets:
   entity: person
   entity_role: employee_job
   domain: employment_earnings
-  groupby_dimension: sic2007_group
+  groupby_dimension: sic2007_industry
   shared_filters:
     sex: female
     working_pattern: part_time
