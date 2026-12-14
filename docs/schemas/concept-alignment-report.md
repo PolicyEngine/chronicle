@@ -8,13 +8,18 @@ and optionally asks Axiom to validate each canonical concept.
 `alignment_count` counts distinct combinations of `canonical_concept`,
 `source_concept`, `relation`, `authority`, `evidence_url`, `evidence_notes`
 and `legal_vintage`. Alignments appear in first-seen order. Each keeps the
-first fact's `fact_key` and `source_record_id` for provenance.
+first well-formed fact's `fact_key` and `source_record_id` for provenance.
 
 Rows that repeat a measure share one alignment. Measures with different
 authority or evidence stay separate, so an exact alignment without evidence
 still produces `missing_concept_evidence` even if another measure supplies it.
-A non-string alignment field produces `malformed_concept_alignment` with
-the field name. The report skips that row and checks the remaining facts.
+
+Chronicle skips rows with neither a source concept nor a relation. Otherwise
+it checks that the canonical concept is a string without NUL characters and
+that other supplied alignment fields are strings. A malformed field produces
+`malformed_concept_alignment` with the field name. Chronicle skips that row
+and checks the remaining facts. A well-formed row with a missing or empty
+source concept or relation contributes no alignment.
 
 ## `checked_count` and Axiom-CLI memoization
 
@@ -28,17 +33,22 @@ one call to `validate_concept_alignments`.
 
 The process must exit 0 and write a UTF-8 JSON object to stdout.
 
+- Field names must be unique within each object, including nested objects.
+- `NaN`, `Infinity` and `-Infinity` are invalid JSON tokens.
 - `valid` must be the boolean `true`.
 - `concept_id` may be absent. If supplied, it must match the requested ID.
 - `errors` may be absent. If supplied, it must be an empty list.
 - An explicit `null` fails either optional field's check.
 
 A completed check that fails any condition produces `axiom_concept_invalid`.
-Chronicle replaces undecodable bytes in stderr diagnostics.
+This includes responses that exceed the decoder's integer or nesting limits.
+Chronicle counts the check and continues with the next concept. It replaces
+undecodable bytes in stderr diagnostics.
 
-The per-process `axiom_timeout` defaults to 30 seconds. It must be a finite,
-positive `int` or `float`. A boolean or other invalid value raises `ValueError`
-before collection. A timeout (`axiom_cli_timeout`) or launch failure
+The per-process `axiom_timeout` defaults to 30 seconds. It must be a positive
+`int` or `float` no greater than 86,400 seconds (one day). A boolean or other
+invalid timeout raises `ValueError` before collection, as does a NUL character
+in any `axiom_roots` path. A timeout (`axiom_cli_timeout`) or launch failure
 (`axiom_cli_unavailable`) issues a warning and leaves that alignment and all
 later ones unchecked. Warnings alone leave the report valid. Suites and
 bundles with `--require-axiom-validation` fail if any alignment is unchecked.

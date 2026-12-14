@@ -139,6 +139,8 @@ def test_collect_concept_alignments_keeps_stable_input_order():
 @pytest.mark.parametrize(
     "field, value",
     [
+        ("concept", []),
+        ("concept", None),
         ("source_concept", []),
         ("concept_relation", {}),
         ("concept_authority", 1),
@@ -162,6 +164,63 @@ def test_malformed_alignment_names_the_field(field, value):
     assert report.alignment_count == 1
     assert [error.code for error in report.errors] == ["malformed_concept_alignment"]
     assert field in report.errors[0].message
+
+
+@pytest.mark.parametrize(
+    "source, relation",
+    [
+        (None, None),
+        (None, "exact"),
+        ("", "exact"),
+        (SOURCE_CREDIT_CONCEPT, None),
+        (SOURCE_CREDIT_CONCEPT, ""),
+    ],
+)
+def test_incomplete_alignment_is_skipped(source, relation):
+    fact = _credit_fact()
+    measure = replace(fact.measure, source_concept=source, concept_relation=relation)
+    report = validate_concept_alignments([replace(fact, measure=measure)])
+
+    assert report.valid
+    assert report.alignment_count == 0
+    assert report.warnings == ()
+
+
+def test_malformed_row_does_not_supply_alignment_provenance():
+    bad = _credit_fact(source_record_id=[])
+    good = replace(bad, filters={"filing_status": "single"}, source_record_id="good")
+
+    report = validate_concept_alignments([bad, good])
+
+    assert [error.code for error in report.errors] == ["malformed_concept_alignment"]
+    assert report.alignment_count == 1
+    assert report.alignments[0].fact_key == build_fact_key(good)
+    assert report.alignments[0].source_record_id == good.source_record_id
+
+
+def test_nul_in_canonical_concept_skips_only_that_fact(tmp_path):
+    good = _credit_fact()
+    bad = replace(good, measure=replace(good.measure, concept="a\x00b"))
+    command = _write_fake_axiom_cli(tmp_path)
+
+    report = validate_concept_alignments([bad, good], axiom_command=[str(command)])
+
+    assert [error.code for error in report.errors] == ["malformed_concept_alignment"]
+    assert "measure.concept" in report.errors[0].message
+    assert "NUL" in report.errors[0].message
+    assert report.alignment_count == report.checked_count == 1
+    assert report.alignments[0].canonical_concept == AXIOM_CREDIT_CONCEPT
+
+
+def test_nul_in_axiom_root_is_rejected_before_launch(tmp_path):
+    command, call_log = _write_call_counting_axiom_cli(tmp_path)
+    with pytest.raises(ValueError, match="axiom_roots.*NUL"):
+        validate_concept_alignments(
+            [_credit_fact()],
+            axiom_command=[str(command)],
+            axiom_roots=[tmp_path, "a\x00b"],
+        )
+    assert json.loads(call_log.read_text()) == []
 
 
 def test_missing_evidence_is_not_hidden_by_a_sibling_records_evidence():
@@ -344,8 +403,53 @@ def test_axiom_cli_decodes_stdout_strictly_and_replaces_bad_stderr(
         assert diagnostic in report.errors[0].message
 
 
+@pytest.mark.parametrize(
+    "stdout, diagnostic",
+    [
+        (
+            b'{"valid":true,"errors":[{"message":"missing"}],"errors":[]}',
+            "repeated field 'errors'",
+        ),
+        (b'{"valid":false,"valid":true}', "repeated field 'valid'"),
+        (b'{"valid":true,"data":[{"x":1,"x":1}]}', "repeated field 'x'"),
+        (b'{"valid":true,"score":NaN}', "NaN"),
+        (b'{"valid":true,"score":Infinity}', "Infinity"),
+        (b'{"valid":true,"score":-Infinity}', "-Infinity"),
+    ],
+)
+def test_axiom_rejects_repeated_fields_and_constants(tmp_path, stdout, diagnostic):
+    command = _write_raw_stdout_axiom_cli(tmp_path, stdout, exit_code=0)
+    report = validate_concept_alignments([_credit_fact()], axiom_command=[str(command)])
+
+    assert report.checked_count == 1
+    assert [error.code for error in report.errors] == ["axiom_concept_invalid"]
+    assert diagnostic in report.errors[0].message
+
+
+@pytest.mark.parametrize(
+    "stdout",
+    [
+        b'{"valid":' + b"9" * 5000 + b"}",
+        b'{"valid":true,"data":' + b"[" * 100_000 + b"0" + b"]" * 100_000 + b"}",
+    ],
+    ids=["oversized-integer", "deep-nesting"],
+)
+def test_axiom_parse_failure_allows_next_concept(tmp_path, stdout):
+    good = _credit_fact()
+    bad = replace(good, measure=replace(good.measure, concept=MISSING_CTC_CONCEPT))
+    command = _write_raw_stdout_axiom_cli(
+        tmp_path, stdout, exit_code=0, valid_concept=AXIOM_CREDIT_CONCEPT
+    )
+
+    report = validate_concept_alignments([bad, good], axiom_command=[str(command)])
+
+    assert report.checked_count == 2
+    assert [error.code for error in report.errors] == ["axiom_concept_invalid"]
+    assert report.errors[0].canonical_concept == MISSING_CTC_CONCEPT
+
+
 def test_validate_concept_alignments_rejects_non_object_json(tmp_path):
-    scalar_cli = _write_raw_stdout_axiom_cli(tmp_path, "true", exit_code=0)
+    scalar_cli = _write_raw_stdout_axiom_cli(tmp_path, b"true", exit_code=0)
 
     report = validate_concept_alignments(
         [_credit_fact()],
@@ -359,7 +463,7 @@ def test_validate_concept_alignments_rejects_non_object_json(tmp_path):
 
 
 def test_validate_concept_alignments_rejects_list_json(tmp_path):
-    list_cli = _write_raw_stdout_axiom_cli(tmp_path, "[]", exit_code=0)
+    list_cli = _write_raw_stdout_axiom_cli(tmp_path, b"[]", exit_code=0)
 
     report = validate_concept_alignments(
         [_credit_fact()],
@@ -448,7 +552,21 @@ def test_validate_concept_alignments_rejects_mismatched_concept_id(
 
 @pytest.mark.parametrize(
     "bad_timeout",
-    [None, float("nan"), float("inf"), float("-inf"), 0, -1, -1.0, True, False, "5"],
+    [
+        None,
+        float("nan"),
+        float("inf"),
+        float("-inf"),
+        0,
+        -1,
+        -1.0,
+        True,
+        False,
+        "5",
+        86_401,
+        -(10**400),
+        10**400,
+    ],
 )
 def test_validate_concept_alignments_rejects_invalid_axiom_timeout(bad_timeout):
     with pytest.raises(ValueError, match="axiom_timeout"):
@@ -457,6 +575,10 @@ def test_validate_concept_alignments_rejects_invalid_axiom_timeout(bad_timeout):
         validate_concept_alignments(
             [_credit_fact()], axiom_command=["unused"], axiom_timeout=bad_timeout
         )
+
+
+def test_axiom_timeout_accepts_one_day():
+    assert validate_concept_alignments([], axiom_timeout=86_400).valid
 
 
 def test_validate_concept_alignments_timeout_is_not_a_success(tmp_path):
@@ -597,19 +719,25 @@ def _write_fake_axiom_cli(tmp_path):
 def _write_scripted_axiom_cli(tmp_path, *, stdout_payload, exit_code, name="axiom"):
     return _write_raw_stdout_axiom_cli(
         tmp_path,
-        json.dumps(stdout_payload),
+        json.dumps(stdout_payload).encode(),
         exit_code=exit_code,
         name=name,
     )
 
 
-def _write_raw_stdout_axiom_cli(tmp_path, stdout_text, *, exit_code, name="axiom"):
+def _write_raw_stdout_axiom_cli(
+    tmp_path, stdout, *, exit_code, name="axiom", valid_concept=None
+):
     axiom_cli = tmp_path / name
     axiom_cli.write_text(
         textwrap.dedent(
             f"""\
             #!/usr/bin/env python3
-            print({stdout_text!r})
+            import sys
+            if sys.argv[sys.argv.index("validate") + 1] == {valid_concept!r}:
+                print('{{"valid":true}}')
+                raise SystemExit(0)
+            sys.stdout.buffer.write({stdout!r})
             raise SystemExit({exit_code!r})
             """
         )

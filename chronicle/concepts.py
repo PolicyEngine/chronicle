@@ -3,11 +3,10 @@
 from __future__ import annotations
 
 import json
-import math
 import subprocess
 from dataclasses import asdict, dataclass
 from pathlib import Path
-from typing import Any, Sequence
+from typing import Any, Never, Sequence
 
 from chronicle.core import AggregateFact, build_fact_key
 
@@ -99,12 +98,12 @@ def _collect_concept_alignments(
         measure = fact.measure
         if measure.source_concept is None and measure.concept_relation is None:
             continue
-        field = _malformed_alignment_field(fact)
-        if field:
+        field_error = _malformed_alignment_field(fact)
+        if field_error:
             errors.append(
                 ConceptAlignmentIssue(
                     code="malformed_concept_alignment",
-                    message=f"Fact {index} field {field} must be a string if supplied.",
+                    message=f"Fact {index} field {field_error}.",
                 )
             )
             continue
@@ -137,7 +136,9 @@ def _collect_concept_alignments(
 
 def _malformed_alignment_field(fact: AggregateFact) -> str | None:
     if not isinstance(fact.measure.concept, str):
-        return "measure.concept"
+        return "measure.concept must be a string"
+    if "\x00" in fact.measure.concept:
+        return "measure.concept must not contain NUL"
     for field in (
         "source_concept",
         "concept_relation",
@@ -148,13 +149,14 @@ def _malformed_alignment_field(fact: AggregateFact) -> str | None:
     ):
         value = getattr(fact.measure, field)
         if value is not None and not isinstance(value, str):
-            return f"measure.{field}"
+            return f"measure.{field} must be a string if supplied"
     if fact.source_record_id is not None and not isinstance(fact.source_record_id, str):
-        return "source_record_id"
+        return "source_record_id must be a string if supplied"
     return None
 
 
 DEFAULT_AXIOM_VALIDATE_TIMEOUT_SECONDS = 30.0
+MAX_AXIOM_VALIDATE_TIMEOUT_SECONDS = 86_400
 
 
 def validate_concept_alignments(
@@ -168,10 +170,14 @@ def validate_concept_alignments(
     if (
         isinstance(axiom_timeout, bool)
         or not isinstance(axiom_timeout, (int, float))
-        or not math.isfinite(axiom_timeout)
-        or axiom_timeout <= 0
+        or not 0 < axiom_timeout <= MAX_AXIOM_VALIDATE_TIMEOUT_SECONDS
     ):
-        raise ValueError("axiom_timeout must be a finite, positive number.")
+        raise ValueError(
+            "axiom_timeout must be positive and no greater than "
+            f"{MAX_AXIOM_VALIDATE_TIMEOUT_SECONDS} seconds."
+        )
+    if any("\x00" in str(root) for root in axiom_roots):
+        raise ValueError("axiom_roots must not contain NUL.")
     alignments, errors = _collect_concept_alignments(facts)
     errors.extend(_alignment_metadata_errors(alignments))
     warnings: list[ConceptAlignmentIssue] = []
@@ -316,7 +322,11 @@ def _run_axiom_validate(
             message=f"Axiom CLI validation skipped because command failed to run: {error}",
         ) from None
     try:
-        payload = json.loads(completed.stdout.decode("utf-8"))
+        payload = json.loads(
+            completed.stdout.decode("utf-8"),
+            object_pairs_hook=_axiom_json_object,
+            parse_constant=_reject_axiom_json_constant,
+        )
     except UnicodeDecodeError:
         return _invalid_axiom_result(
             "invalid_axiom_cli_output",
@@ -328,12 +338,30 @@ def _run_axiom_validate(
             completed.stderr.decode("utf-8", errors="replace").strip()
             or "Axiom CLI did not emit JSON.",
         )
+    except (ValueError, RecursionError) as error:
+        return _invalid_axiom_result(
+            "invalid_axiom_cli_output",
+            f"Could not decode Axiom CLI JSON ({error}).",
+        )
     if not isinstance(payload, dict):
         return _invalid_axiom_result(
             "invalid_axiom_cli_output",
             "Axiom CLI emitted non-object JSON.",
         )
     return _resolve_axiom_result(payload, concept_id, completed.returncode)
+
+
+def _axiom_json_object(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    result = {}
+    for name, value in pairs:
+        if name in result:
+            raise ValueError(f"repeated field {name!r}")
+        result[name] = value
+    return result
+
+
+def _reject_axiom_json_constant(token: str) -> Never:
+    raise ValueError(f"invalid JSON constant {token}")
 
 
 def _invalid_axiom_result(code: str, message: str) -> dict[str, Any]:
