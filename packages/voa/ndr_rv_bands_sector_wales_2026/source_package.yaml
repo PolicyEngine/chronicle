@@ -1,0 +1,634 @@
+# HM Revenue & Customs (Valuation Office), Non-domestic rating: stock of properties, March
+# 2026 (published 14 May 2026), Table SOP2.3 (table_SOP2_3.csv): the number of rateable
+# properties and their total rateable value by sector and rateable value band, Wales, as
+# at 31 March 2026 on the 2023 rating list, for PolicyEngine/chronicle#483. Written by
+# scripts/build_uk_firm_wave1b_packages.py from the pinned zip, which the three
+# voa-ndr-rv-bands-sector-* packages share.
+#
+# One record set: each row is a rateable value band as printed (£), or the Total row; each
+# measure is a count or a total rateable value, for all sectors or for one of retail,
+# offices, industry and other (VOA groupings of special category codes; 'Other' covers
+# codes not readily assigned to the other three). Total rateable value is '£ in thousands'
+# (the release's background information); the CSV states no unit. 190 facts.
+#
+# The unit counted is a rateable property (hereditament), not a firm: the facts carry
+# entity firm only because Chronicle has no property entity, with entity_role
+# non_domestic_rateable_property. England and Wales only: Scotland and Northern Ireland
+# keep their own valuation rolls. Tables SOP2.2 (England) and SOP2.3 (Wales) are not exact
+# parts of SOP2.1: counts and values are rounded. Table SOP2.1's Total equals the stock of
+# Table SOP1.2 and SOP3.1's 2026 column; those tables are not ported in this wave.
+schema_version: ledger.source_package.v1
+package_id: voa-ndr-rv-bands-sector-wales-2026
+label: 'VOA non-domestic rating stock of properties, March 2026, Table SOP2.3: properties and rateable
+  value by sector and rateable value band, Wales'
+dimension_labels:
+  voa_ndr_rateable_value_band: Rateable value band
+  voa_ndr_sector: Non-domestic rating sector
+dimension_value_labels:
+  voa_ndr_rateable_value_band:
+    0_to_999: £0 - 999
+    1000_to_1999: £1,000 - 1,999
+    2000_to_3999: £2,000 - 3,999
+    4000_to_6000: £4,000 - 6,000
+    6001_to_7999: £6,001 - 7,999
+    8000_to_9999: £8,000 - 9,999
+    10000_to_12000: £10,000 - 12,000
+    12001_to_13999: £12,001 - 13,999
+    14000_to_15000: £14,000 - 15,000
+    15001_to_19999: £15,001 - 19,999
+    20000_to_24999: £20,000 - 24,999
+    25000_to_49999: £25,000 - 49,999
+    50000_to_50999: £50,000 - 50,999
+    51000_to_99999: £51,000 - 99,999
+    100000_to_249999: £100,000 - 249,999
+    250000_to_499999: £250,000 - 499,999
+    500000_to_999999: £500,000 - 999,999
+    1000000_and_over: £1,000,000 and over
+  voa_ndr_sector:
+    retail: Retail
+    offices: Offices
+    industry: Industry
+    other: Other
+artifact:
+  source_name: voa
+  source_table: 'Non-domestic rating: stock of properties, March 2026, Table SOP2.3: number of rateable
+    properties and total rateable value by sector and rateable value band, Wales'
+  resource_package: db
+  resource_directory: data/voa/ndr_stock_of_properties_2026
+  manifest: manifest.yaml
+  vintage: ndr_stock_of_properties_2026
+  extracted_at: '2026-12-14'
+  extraction_method: zip archive CSV member full-row parse with source-row cells
+  parser: zip_delimited_text_full_rows
+  artifact_year: 2026
+  archive_member: table_SOP2_3.csv
+  sheet_name: table_SOP2_3.csv
+record_sets:
+- record_set_id: voa.ndr_stock_2026.sop2_3
+  provenance_class: administrative
+  assertion: observation
+  record_set_spec_id: voa.ndr_stock_2026.sop2_3.v1
+  source_record_id_prefix: voa.ndr_stock_2026.sop2_3
+  sheet_name: table_SOP2_3.csv
+  period_type: month
+  period: 2026-03
+  period_coverage:
+    start_date: '2026-03-31'
+    end_date: '2026-03-31'
+    basis: calendar
+    source_period_label: as at 31 March 2026
+    notes: Stock on the 2023 central and local rating lists as at 31 March 2026 (release page). The 2026
+      rating list came into force on 1 April 2026.
+  geography_id: W92000004
+  geography_level: country
+  geography_name: Wales
+  geography_vintage: current
+  entity: firm
+  entity_role: non_domestic_rateable_property
+  domain: non_domestic_rating_stock
+  groupby_dimension: voa_ndr_rateable_value_band
+  rows:
+  - value_id: 0_to_999
+    label: £0 - 999
+    ordinal: 0
+    row_number: 2
+    expected_row_header_column: A
+    expected_row_header: 0 - 999
+    table_record_kind: detail
+    filters:
+      voa_ndr_rateable_value_band: 0_to_999
+    constraints:
+    - variable: voa_ndr_rateable_value_band
+      operator: ==
+      value: 0_to_999
+      label: Rateable value band
+    source_row_dimensions:
+      voa_ndr_rateable_value_band: 0_to_999
+    guard_cells: []
+  - value_id: 1000_to_1999
+    label: £1,000 - 1,999
+    ordinal: 1
+    row_number: 3
+    expected_row_header_column: A
+    expected_row_header: 1,000 - 1,999
+    table_record_kind: detail
+    filters:
+      voa_ndr_rateable_value_band: 1000_to_1999
+    constraints:
+    - variable: voa_ndr_rateable_value_band
+      operator: ==
+      value: 1000_to_1999
+      label: Rateable value band
+    source_row_dimensions:
+      voa_ndr_rateable_value_band: 1000_to_1999
+  - value_id: 2000_to_3999
+    label: £2,000 - 3,999
+    ordinal: 2
+    row_number: 4
+    expected_row_header_column: A
+    expected_row_header: 2,000 - 3,999
+    table_record_kind: detail
+    filters:
+      voa_ndr_rateable_value_band: 2000_to_3999
+    constraints:
+    - variable: voa_ndr_rateable_value_band
+      operator: ==
+      value: 2000_to_3999
+      label: Rateable value band
+    source_row_dimensions:
+      voa_ndr_rateable_value_band: 2000_to_3999
+  - value_id: 4000_to_6000
+    label: £4,000 - 6,000
+    ordinal: 3
+    row_number: 5
+    expected_row_header_column: A
+    expected_row_header: 4,000 - 6,000
+    table_record_kind: detail
+    filters:
+      voa_ndr_rateable_value_band: 4000_to_6000
+    constraints:
+    - variable: voa_ndr_rateable_value_band
+      operator: ==
+      value: 4000_to_6000
+      label: Rateable value band
+    source_row_dimensions:
+      voa_ndr_rateable_value_band: 4000_to_6000
+  - value_id: 6001_to_7999
+    label: £6,001 - 7,999
+    ordinal: 4
+    row_number: 6
+    expected_row_header_column: A
+    expected_row_header: 6,001 - 7,999
+    table_record_kind: detail
+    filters:
+      voa_ndr_rateable_value_band: 6001_to_7999
+    constraints:
+    - variable: voa_ndr_rateable_value_band
+      operator: ==
+      value: 6001_to_7999
+      label: Rateable value band
+    source_row_dimensions:
+      voa_ndr_rateable_value_band: 6001_to_7999
+  - value_id: 8000_to_9999
+    label: £8,000 - 9,999
+    ordinal: 5
+    row_number: 7
+    expected_row_header_column: A
+    expected_row_header: 8,000 - 9,999
+    table_record_kind: detail
+    filters:
+      voa_ndr_rateable_value_band: 8000_to_9999
+    constraints:
+    - variable: voa_ndr_rateable_value_band
+      operator: ==
+      value: 8000_to_9999
+      label: Rateable value band
+    source_row_dimensions:
+      voa_ndr_rateable_value_band: 8000_to_9999
+  - value_id: 10000_to_12000
+    label: £10,000 - 12,000
+    ordinal: 6
+    row_number: 8
+    expected_row_header_column: A
+    expected_row_header: 10,000 - 12,000
+    table_record_kind: detail
+    filters:
+      voa_ndr_rateable_value_band: 10000_to_12000
+    constraints:
+    - variable: voa_ndr_rateable_value_band
+      operator: ==
+      value: 10000_to_12000
+      label: Rateable value band
+    source_row_dimensions:
+      voa_ndr_rateable_value_band: 10000_to_12000
+  - value_id: 12001_to_13999
+    label: £12,001 - 13,999
+    ordinal: 7
+    row_number: 9
+    expected_row_header_column: A
+    expected_row_header: 12,001 - 13,999
+    table_record_kind: detail
+    filters:
+      voa_ndr_rateable_value_band: 12001_to_13999
+    constraints:
+    - variable: voa_ndr_rateable_value_band
+      operator: ==
+      value: 12001_to_13999
+      label: Rateable value band
+    source_row_dimensions:
+      voa_ndr_rateable_value_band: 12001_to_13999
+  - value_id: 14000_to_15000
+    label: £14,000 - 15,000
+    ordinal: 8
+    row_number: 10
+    expected_row_header_column: A
+    expected_row_header: 14,000 - 15,000
+    table_record_kind: detail
+    filters:
+      voa_ndr_rateable_value_band: 14000_to_15000
+    constraints:
+    - variable: voa_ndr_rateable_value_band
+      operator: ==
+      value: 14000_to_15000
+      label: Rateable value band
+    source_row_dimensions:
+      voa_ndr_rateable_value_band: 14000_to_15000
+  - value_id: 15001_to_19999
+    label: £15,001 - 19,999
+    ordinal: 9
+    row_number: 11
+    expected_row_header_column: A
+    expected_row_header: 15,001 - 19,999
+    table_record_kind: detail
+    filters:
+      voa_ndr_rateable_value_band: 15001_to_19999
+    constraints:
+    - variable: voa_ndr_rateable_value_band
+      operator: ==
+      value: 15001_to_19999
+      label: Rateable value band
+    source_row_dimensions:
+      voa_ndr_rateable_value_band: 15001_to_19999
+  - value_id: 20000_to_24999
+    label: £20,000 - 24,999
+    ordinal: 10
+    row_number: 12
+    expected_row_header_column: A
+    expected_row_header: 20,000 - 24,999
+    table_record_kind: detail
+    filters:
+      voa_ndr_rateable_value_band: 20000_to_24999
+    constraints:
+    - variable: voa_ndr_rateable_value_band
+      operator: ==
+      value: 20000_to_24999
+      label: Rateable value band
+    source_row_dimensions:
+      voa_ndr_rateable_value_band: 20000_to_24999
+  - value_id: 25000_to_49999
+    label: £25,000 - 49,999
+    ordinal: 11
+    row_number: 13
+    expected_row_header_column: A
+    expected_row_header: 25,000 - 49,999
+    table_record_kind: detail
+    filters:
+      voa_ndr_rateable_value_band: 25000_to_49999
+    constraints:
+    - variable: voa_ndr_rateable_value_band
+      operator: ==
+      value: 25000_to_49999
+      label: Rateable value band
+    source_row_dimensions:
+      voa_ndr_rateable_value_band: 25000_to_49999
+  - value_id: 50000_to_50999
+    label: £50,000 - 50,999
+    ordinal: 12
+    row_number: 14
+    expected_row_header_column: A
+    expected_row_header: 50,000 - 50,999
+    table_record_kind: detail
+    filters:
+      voa_ndr_rateable_value_band: 50000_to_50999
+    constraints:
+    - variable: voa_ndr_rateable_value_band
+      operator: ==
+      value: 50000_to_50999
+      label: Rateable value band
+    source_row_dimensions:
+      voa_ndr_rateable_value_band: 50000_to_50999
+  - value_id: 51000_to_99999
+    label: £51,000 - 99,999
+    ordinal: 13
+    row_number: 15
+    expected_row_header_column: A
+    expected_row_header: 51,000 - 99,999
+    table_record_kind: detail
+    filters:
+      voa_ndr_rateable_value_band: 51000_to_99999
+    constraints:
+    - variable: voa_ndr_rateable_value_band
+      operator: ==
+      value: 51000_to_99999
+      label: Rateable value band
+    source_row_dimensions:
+      voa_ndr_rateable_value_band: 51000_to_99999
+  - value_id: 100000_to_249999
+    label: £100,000 - 249,999
+    ordinal: 14
+    row_number: 16
+    expected_row_header_column: A
+    expected_row_header: 100,000 - 249,999
+    table_record_kind: detail
+    filters:
+      voa_ndr_rateable_value_band: 100000_to_249999
+    constraints:
+    - variable: voa_ndr_rateable_value_band
+      operator: ==
+      value: 100000_to_249999
+      label: Rateable value band
+    source_row_dimensions:
+      voa_ndr_rateable_value_band: 100000_to_249999
+  - value_id: 250000_to_499999
+    label: £250,000 - 499,999
+    ordinal: 15
+    row_number: 17
+    expected_row_header_column: A
+    expected_row_header: 250,000 - 499,999
+    table_record_kind: detail
+    filters:
+      voa_ndr_rateable_value_band: 250000_to_499999
+    constraints:
+    - variable: voa_ndr_rateable_value_band
+      operator: ==
+      value: 250000_to_499999
+      label: Rateable value band
+    source_row_dimensions:
+      voa_ndr_rateable_value_band: 250000_to_499999
+  - value_id: 500000_to_999999
+    label: £500,000 - 999,999
+    ordinal: 16
+    row_number: 18
+    expected_row_header_column: A
+    expected_row_header: 500,000 - 999,999
+    table_record_kind: detail
+    filters:
+      voa_ndr_rateable_value_band: 500000_to_999999
+    constraints:
+    - variable: voa_ndr_rateable_value_band
+      operator: ==
+      value: 500000_to_999999
+      label: Rateable value band
+    source_row_dimensions:
+      voa_ndr_rateable_value_band: 500000_to_999999
+  - value_id: 1000000_and_over
+    label: £1,000,000 and over
+    ordinal: 17
+    row_number: 19
+    expected_row_header_column: A
+    expected_row_header: 1,000,000 and over
+    table_record_kind: detail
+    filters:
+      voa_ndr_rateable_value_band: 1000000_and_over
+    constraints:
+    - variable: voa_ndr_rateable_value_band
+      operator: ==
+      value: 1000000_and_over
+      label: Rateable value band
+    source_row_dimensions:
+      voa_ndr_rateable_value_band: 1000000_and_over
+  - value_id: total
+    label: All rateable value bands
+    ordinal: 18
+    row_number: 20
+    expected_row_header_column: A
+    expected_row_header: Total
+    table_record_kind: total
+  measures:
+  - measure_id: count_all
+    label: Number of rateable properties, all sectors
+    ordinal: 0
+    column: B
+    source_column_id: count_all
+    expected_column_header_row: 1
+    expected_column_header: count_all
+    concept: voa.ndr_rateable_properties
+    source_concept: voa.ndr_rateable_properties
+    concept_relation: source_label
+    concept_authority: voa
+    concept_evidence_url: https://www.gov.uk/government/statistics/non-domestic-rating-stock-of-properties-march-2026
+    concept_evidence_notes: 'Table SOP2.3 (table_SOP2_3.csv), column count_all: the number of rateable
+      properties (hereditaments).'
+    unit: count
+    aggregation: sum
+    expected_cell_type: number
+  - measure_id: total_rv_all
+    label: Total rateable value, all sectors
+    ordinal: 1
+    column: C
+    source_column_id: total_rv_all
+    expected_column_header_row: 1
+    expected_column_header: total_rv_all
+    concept: voa.ndr_total_rateable_value
+    source_concept: voa.ndr_total_rateable_value
+    concept_relation: source_label
+    concept_authority: voa
+    concept_evidence_url: https://www.gov.uk/government/statistics/non-domestic-rating-stock-of-properties-march-2026
+    concept_evidence_notes: 'Table SOP2.3 (table_SOP2_3.csv), column total_rv_all: total rateable value,
+      ''£ in thousands'' (the release''s background information).'
+    unit: gbp
+    aggregation: sum
+    value_scale: 1000
+    expected_cell_type: number
+  - measure_id: count_retail
+    label: Number of rateable properties, Retail
+    ordinal: 2
+    column: D
+    source_column_id: count_retail
+    source_column_dimensions:
+      voa_ndr_sector: retail
+    expected_column_header_row: 1
+    expected_column_header: count_retail
+    concept: voa.ndr_rateable_properties
+    source_concept: voa.ndr_rateable_properties
+    concept_relation: source_label
+    concept_authority: voa
+    concept_evidence_url: https://www.gov.uk/government/statistics/non-domestic-rating-stock-of-properties-march-2026
+    concept_evidence_notes: 'Table SOP2.3 (table_SOP2_3.csv), column count_retail: the number of rateable
+      properties (hereditaments).'
+    unit: count
+    aggregation: sum
+    filters:
+      voa_ndr_sector: retail
+    constraints:
+    - variable: voa_ndr_sector
+      operator: ==
+      value: retail
+      label: Non-domestic rating sector
+    expected_cell_type: number
+  - measure_id: total_rv_retail
+    label: Total rateable value, Retail
+    ordinal: 3
+    column: E
+    source_column_id: total_rv_retail
+    source_column_dimensions:
+      voa_ndr_sector: retail
+    expected_column_header_row: 1
+    expected_column_header: total_rv_retail
+    concept: voa.ndr_total_rateable_value
+    source_concept: voa.ndr_total_rateable_value
+    concept_relation: source_label
+    concept_authority: voa
+    concept_evidence_url: https://www.gov.uk/government/statistics/non-domestic-rating-stock-of-properties-march-2026
+    concept_evidence_notes: 'Table SOP2.3 (table_SOP2_3.csv), column total_rv_retail: total rateable value,
+      ''£ in thousands'' (the release''s background information).'
+    unit: gbp
+    aggregation: sum
+    value_scale: 1000
+    filters:
+      voa_ndr_sector: retail
+    constraints:
+    - variable: voa_ndr_sector
+      operator: ==
+      value: retail
+      label: Non-domestic rating sector
+    expected_cell_type: number
+  - measure_id: count_offices
+    label: Number of rateable properties, Offices
+    ordinal: 4
+    column: F
+    source_column_id: count_offices
+    source_column_dimensions:
+      voa_ndr_sector: offices
+    expected_column_header_row: 1
+    expected_column_header: count_offices
+    concept: voa.ndr_rateable_properties
+    source_concept: voa.ndr_rateable_properties
+    concept_relation: source_label
+    concept_authority: voa
+    concept_evidence_url: https://www.gov.uk/government/statistics/non-domestic-rating-stock-of-properties-march-2026
+    concept_evidence_notes: 'Table SOP2.3 (table_SOP2_3.csv), column count_offices: the number of rateable
+      properties (hereditaments).'
+    unit: count
+    aggregation: sum
+    filters:
+      voa_ndr_sector: offices
+    constraints:
+    - variable: voa_ndr_sector
+      operator: ==
+      value: offices
+      label: Non-domestic rating sector
+    expected_cell_type: number
+  - measure_id: total_rv_offices
+    label: Total rateable value, Offices
+    ordinal: 5
+    column: G
+    source_column_id: total_rv_offices
+    source_column_dimensions:
+      voa_ndr_sector: offices
+    expected_column_header_row: 1
+    expected_column_header: total_rv_offices
+    concept: voa.ndr_total_rateable_value
+    source_concept: voa.ndr_total_rateable_value
+    concept_relation: source_label
+    concept_authority: voa
+    concept_evidence_url: https://www.gov.uk/government/statistics/non-domestic-rating-stock-of-properties-march-2026
+    concept_evidence_notes: 'Table SOP2.3 (table_SOP2_3.csv), column total_rv_offices: total rateable
+      value, ''£ in thousands'' (the release''s background information).'
+    unit: gbp
+    aggregation: sum
+    value_scale: 1000
+    filters:
+      voa_ndr_sector: offices
+    constraints:
+    - variable: voa_ndr_sector
+      operator: ==
+      value: offices
+      label: Non-domestic rating sector
+    expected_cell_type: number
+  - measure_id: count_industry
+    label: Number of rateable properties, Industry
+    ordinal: 6
+    column: H
+    source_column_id: count_industry
+    source_column_dimensions:
+      voa_ndr_sector: industry
+    expected_column_header_row: 1
+    expected_column_header: count_industry
+    concept: voa.ndr_rateable_properties
+    source_concept: voa.ndr_rateable_properties
+    concept_relation: source_label
+    concept_authority: voa
+    concept_evidence_url: https://www.gov.uk/government/statistics/non-domestic-rating-stock-of-properties-march-2026
+    concept_evidence_notes: 'Table SOP2.3 (table_SOP2_3.csv), column count_industry: the number of rateable
+      properties (hereditaments).'
+    unit: count
+    aggregation: sum
+    filters:
+      voa_ndr_sector: industry
+    constraints:
+    - variable: voa_ndr_sector
+      operator: ==
+      value: industry
+      label: Non-domestic rating sector
+    expected_cell_type: number
+  - measure_id: total_rv_industry
+    label: Total rateable value, Industry
+    ordinal: 7
+    column: I
+    source_column_id: total_rv_industry
+    source_column_dimensions:
+      voa_ndr_sector: industry
+    expected_column_header_row: 1
+    expected_column_header: total_rv_industry
+    concept: voa.ndr_total_rateable_value
+    source_concept: voa.ndr_total_rateable_value
+    concept_relation: source_label
+    concept_authority: voa
+    concept_evidence_url: https://www.gov.uk/government/statistics/non-domestic-rating-stock-of-properties-march-2026
+    concept_evidence_notes: 'Table SOP2.3 (table_SOP2_3.csv), column total_rv_industry: total rateable
+      value, ''£ in thousands'' (the release''s background information).'
+    unit: gbp
+    aggregation: sum
+    value_scale: 1000
+    filters:
+      voa_ndr_sector: industry
+    constraints:
+    - variable: voa_ndr_sector
+      operator: ==
+      value: industry
+      label: Non-domestic rating sector
+    expected_cell_type: number
+  - measure_id: count_other
+    label: Number of rateable properties, Other
+    ordinal: 8
+    column: J
+    source_column_id: count_other
+    source_column_dimensions:
+      voa_ndr_sector: other
+    expected_column_header_row: 1
+    expected_column_header: count_other
+    concept: voa.ndr_rateable_properties
+    source_concept: voa.ndr_rateable_properties
+    concept_relation: source_label
+    concept_authority: voa
+    concept_evidence_url: https://www.gov.uk/government/statistics/non-domestic-rating-stock-of-properties-march-2026
+    concept_evidence_notes: 'Table SOP2.3 (table_SOP2_3.csv), column count_other: the number of rateable
+      properties (hereditaments).'
+    unit: count
+    aggregation: sum
+    filters:
+      voa_ndr_sector: other
+    constraints:
+    - variable: voa_ndr_sector
+      operator: ==
+      value: other
+      label: Non-domestic rating sector
+    expected_cell_type: number
+  - measure_id: total_rv_other
+    label: Total rateable value, Other
+    ordinal: 9
+    column: K
+    source_column_id: total_rv_other
+    source_column_dimensions:
+      voa_ndr_sector: other
+    expected_column_header_row: 1
+    expected_column_header: total_rv_other
+    concept: voa.ndr_total_rateable_value
+    source_concept: voa.ndr_total_rateable_value
+    concept_relation: source_label
+    concept_authority: voa
+    concept_evidence_url: https://www.gov.uk/government/statistics/non-domestic-rating-stock-of-properties-march-2026
+    concept_evidence_notes: 'Table SOP2.3 (table_SOP2_3.csv), column total_rv_other: total rateable value,
+      ''£ in thousands'' (the release''s background information).'
+    unit: gbp
+    aggregation: sum
+    value_scale: 1000
+    filters:
+      voa_ndr_sector: other
+    constraints:
+    - variable: voa_ndr_sector
+      operator: ==
+      value: other
+      label: Non-domestic rating sector
+    expected_cell_type: number

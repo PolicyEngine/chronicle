@@ -707,8 +707,8 @@ One package adds 487 facts; field contracts and caveats are in
 
 ## Beyond parity — UK firm sources, wave 1 (chronicle#483)
 
-Published sources that Microcosm's UK firm build reads. Six packages add 5,416 ONS facts;
-field contracts, overlaps and the files still to fetch are in
+Published sources that Microcosm's UK firm build reads. Eighteen packages add 16,970 facts;
+field contracts, overlaps and what is left for wave 2 are in
 [`docs/data-sources/uk-firm-sources-wave1-483.md`](data-sources/uk-firm-sources-wave1-483.md).
 
 - **UK Business 2025, Tables 12, 13 and 15** (`ons-uk-business-legal-status-industry-employment-2025`,
@@ -723,9 +723,25 @@ field contracts, overlaps and the files still to fetch are in
   32 facts). Table 2 of the June 2026 edition that `ons-public-sector-employment-june-2026` pins.
 - **ASHE weekly pay by employer size band, 2003 to 2015**
   (`ons-ashe-pay-by-employer-size-2003-2015`, 512 facts).
-- Not yet ported: BPE 2025, HMRC's Corporation Tax and R&D tax credit statistics 2026,
-  Employment Allowance take-up 2024-25, ASHE Table 4 2025 and VOA's 2026 stock of properties,
-  whose files are still to fetch; and the supply and use tables' product uses.
+- **DBT business population estimates 2025, Tables 1, 2, 3 and 5** (`dbt-bpe-2025-table-1`,
+  `-2`, `-3`, `-5`; 1,003 facts). Businesses, employment, employees, working proprietors and
+  turnover by size band, sector, legal status and SIC 2007 section, start 2025. Tables 2, 3
+  and 5 leave Table 1's repeated cells to it.
+- **HMRC Corporation Tax statistics 2026** (`hmrc-corporation-tax-liability-bands-2026`, 180
+  facts; `hmrc-corporation-tax-sic-sections-2026`, 252 facts). Tables 9A/9B by liability band
+  and 6A/6B by SIC section, 2019-20 to 2024-25; the build reads both sheets.
+- **HMRC R&D tax credit statistics, September 2026** (`hmrc-rd-tax-credits-2026`, 342 facts).
+  RD1, RD4 and RD6 2024-25.
+- **HMRC Employment Allowance take-up, 2024 to 2025** (`hmrc-employment-allowance-take-up-2024-25`,
+  99 facts). By sector, region and employer size, 2022-23 to 2024-25. The 2025 to 2026 edition
+  (30 June 2026) is newer and not yet registered.
+- **ASHE Table 4.7a, 2025 revised** (`ons-ashe-table4-annual-pay-gross-2025-revised`, 9,108
+  facts). Gross annual pay and jobs by SIC 2007 section and division, as Tables 2 and 6.
+- **VOA non-domestic rating stock, March 2026, Tables SOP2.1 to SOP2.3**
+  (`voa-ndr-rv-bands-sector-england-wales-2026`, `-england-2026`, `-wales-2026`; 570 facts).
+  Rateable properties and total rateable value by sector and rateable value band.
+- Not yet ported: VOA Tables SOP1.2 and SOP3, ASHE Table 4.7b, Employment Allowance 2025 to
+  2026, and the supply and use tables' product uses.
 
 ## Consumer contracts
 

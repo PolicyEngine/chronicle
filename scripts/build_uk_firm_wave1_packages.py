@@ -158,6 +158,8 @@ class Artifact:
     attribution: str
     fetched_at: str
     provenance_notes: str
+    source_id: str = "ons"
+    license_evidence: str | None = None
 
     @property
     def path(self) -> Path:
@@ -191,15 +193,16 @@ class Artifact:
                 entry["storage"] = old["storage"]
         return dump(
             {
-                "source_id": "ons",
+                "source_id": self.source_id,
                 "package_id": self.package_id,
-                "dataset": f"ons_{self.package_id}",
+                "dataset": f"{self.source_id}_{self.package_id}",
                 "source_page": self.source_page,
                 "table": self.table,
                 "license": OGL,
                 "license_url": OGL_URL,
                 "attribution": self.attribution,
-                "license_evidence": f"{ONS_LICENCE_EVIDENCE} (dataset page {self.source_page})",
+                "license_evidence": self.license_evidence
+                or f"{ONS_LICENCE_EVIDENCE} (dataset page {self.source_page})",
                 "license_verified_at": EXTRACTED_AT,
                 "files": {self.year: entry},
                 "registration_kind": "source_facts",
@@ -334,6 +337,7 @@ def measure(
     filters: dict | None = None,
     value_scale: int | None = None,
     source_concept: str | None = None,
+    authority: str = "ons",
 ) -> dict:
     spec = {
         "measure_id": measure_id,
@@ -351,7 +355,7 @@ def measure(
             "concept": concept,
             "source_concept": source_concept or concept,
             "concept_relation": "source_label",
-            "concept_authority": "ons",
+            "concept_authority": authority,
             "concept_evidence_url": evidence_url,
             "concept_evidence_notes": notes,
             "unit": unit,
@@ -461,7 +465,7 @@ def artifact_block(
     sheets: tuple[str, ...] = (),
 ) -> dict:
     block = {
-        "source_name": "ons",
+        "source_name": source.source_id,
         "source_table": source_table,
         "resource_package": "db",
         "resource_directory": f"data/{directory or source.directory}",
@@ -621,8 +625,9 @@ def build_uk_business(table: UKBusinessTable, grid: dict) -> str:
     units = grid[(sheet, 3, "A")]
     if units != "Units: Counts (control rounded to base 5)":
         raise SystemExit(f"{sheet}!A3 is {units!r}")
-    first_row, last_row = 6, max(
-        row for (name, row, column) in grid if name == sheet and column == "A"
+    first_row, last_row = (
+        6,
+        max(row for (name, row, column) in grid if name == sheet and column == "A"),
     )
     data_rows = [
         row
@@ -645,7 +650,9 @@ def build_uk_business(table: UKBusinessTable, grid: dict) -> str:
             column = get_column_letter(start + offset)
             header = grid.get((sheet, 5, column))
             if header != printed_band:
-                raise SystemExit(f"{sheet}!{column}5 is {header!r}, not {printed_band!r}")
+                raise SystemExit(
+                    f"{sheet}!{column}5 is {header!r}, not {printed_band!r}"
+                )
             band_text = (
                 f"{printed_band} employment"
                 if table.band_dimension == "uk.firm.employment_band"
@@ -658,7 +665,9 @@ def build_uk_business(table: UKBusinessTable, grid: dict) -> str:
                         f"Enterprises, {printed}, all size bands"
                         if band is None
                         else f"Enterprises, {printed}, {band_text}"
-                    ).replace("Enterprises, Total,", "Enterprises, all legal statuses,"),
+                    ).replace(
+                        "Enterprises, Total,", "Enterprises, all legal statuses,"
+                    ),
                     column,
                     concept="ons.idbr_enterprise_count",
                     evidence_url=UK_BUSINESS_PAGE,
@@ -700,7 +709,9 @@ def build_uk_business(table: UKBusinessTable, grid: dict) -> str:
                         ordinal=ordinal,
                         labels=UKB_LABELS,
                         kind=(
-                            "total" if geography_code in UKB_AGGREGATE_AREAS else "detail"
+                            "total"
+                            if geography_code in UKB_AGGREGATE_AREAS
+                            else "detail"
                         ),
                         geography={
                             "geography_id": geography_code,
@@ -818,7 +829,7 @@ def build_uk_business(table: UKBusinessTable, grid: dict) -> str:
 
         One record set per legal status block of the sheet (the seven statuses and the
         Total block, which carries no legal status filter). Each row is a
-        {'geography as printed (UK, Great Britain, England and Wales, England, the nine English regions, Wales, Scotland and Northern Ireland; the aggregates and their parts are all kept, so never sum across rows)' if table.by_region else 'broad industry group, or the Total row'};
+        {"geography as printed (UK, Great Britain, England and Wales, England, the nine English regions, Wales, Scotland and Northern Ireland; the aggregates and their parts are all kept, so never sum across rows)" if table.by_region else "broad industry group, or the Total row"};
         each measure a size band column or the block's Total column. {facts} facts.
 
         Tables 12, 13 and 15 overlap. {table.overlap_note} Note 7: "Totals across tables
@@ -855,7 +866,9 @@ def ukb_shared_cells_line_up(grid: dict) -> int:
 
     def cell(table: UKBusinessTable, block: int, offset: int, row: int) -> object:
         start = 2 + block * (len(table.bands) + 1)
-        return grid.get((f"Table {table.number}", row, get_column_letter(start + offset)))
+        return grid.get(
+            (f"Table {table.number}", row, get_column_letter(start + offset))
+        )
 
     t12, t13, t15 = UKB_TABLES
     rows12, rows13, rows15 = (rows_by_header(f"Table {t.number}") for t in UKB_TABLES)
@@ -1445,16 +1458,22 @@ def build_ashe_size(grid: dict) -> str:
                 rows = [
                     table_row(
                         "all" if band is None else band,
-                        "All employer sizes" if band is None else f"Employer size {printed}",
+                        "All employer sizes"
+                        if band is None
+                        else f"Employer size {printed}",
                         row,
                         "A",
                         printed,
                         ordinal=ordinal,
                         labels=ASHE_LABELS,
-                        filters=None if band is None else {"ashe_employer_size_band": band},
+                        filters=None
+                        if band is None
+                        else {"ashe_employer_size_band": band},
                         guards=[
                             guard("B", 1, title, "table title"),
-                            guard("D", block_rows[block_header], block_header, "statistic"),
+                            guard(
+                                "D", block_rows[block_header], block_header, "statistic"
+                            ),
                         ]
                         if ordinal == 0
                         else None,
@@ -1609,7 +1628,9 @@ def outputs() -> dict[Path, str]:
         source_cells_from_xls(ASHE_SIZE.read(), metadata(ASHE_SIZE.filename))
     )
     if ukb_shared_cells_line_up(ukb_grid) != 24 + 19:
-        raise SystemExit("Tables 12, 13 and 15: the count of differing shared cells moved")
+        raise SystemExit(
+            "Tables 12, 13 and 15: the count of differing shared cells moved"
+        )
     files: dict[Path, str] = {}
     for source in (UK_BUSINESS, SUT, ASHE_SIZE):
         files[DATA / source.directory / "manifest.yaml"] = source.manifest()
@@ -1617,11 +1638,12 @@ def outputs() -> dict[Path, str]:
         files[PACKAGES / table.directory / "source_package.yaml"] = build_uk_business(
             table, ukb_grid
         )
-    files[PACKAGES / "ons/supply_use_industry_accounts_margins_2024/source_package.yaml"] = (
-        build_sut(sut_grid)
-    )
     files[
-        PACKAGES / "ons/public_sector_employment_by_industry_june_2026/source_package.yaml"
+        PACKAGES / "ons/supply_use_industry_accounts_margins_2024/source_package.yaml"
+    ] = build_sut(sut_grid)
+    files[
+        PACKAGES
+        / "ons/public_sector_employment_by_industry_june_2026/source_package.yaml"
     ] = build_pse_june_2026_by_industry(june_grid)
     files[PACKAGES / "ons/ashe_pay_by_employer_size_2003_2015/source_package.yaml"] = (
         build_ashe_size(ashe_grid)

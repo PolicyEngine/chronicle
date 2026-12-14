@@ -1,0 +1,1307 @@
+# Department for Business and Trade, Business population estimates for the UK and regions
+# 2025 (published 2 October 2025), Table 3: private sector businesses by legal status and
+# number of employees, with employment and turnover, for PolicyEngine/chronicle#483.
+# Written by scripts/build_uk_firm_wave1b_packages.py from the pinned workbook, which the
+# four dbt-bpe-2025-table-* packages share.
+#
+# The private sector block repeats Table 1 cell for cell and is left to it (45 cells,
+# checked by the generator). Companies include public corporations and nationalised
+# bodies, so the legal status is dbt_bpe_legal_status, not uk.firm.legal_status. Cells
+# marked '[c]' (disclosive) or '[x]' carry no fact (16 cells); a row with such cells sits
+# in a record set whose measures leave those columns out. 119 facts.
+#
+# Business population estimates are 'Official statistics in development' (Contents).
+# Registered businesses come from the Inter-Departmental Business Register; 'The smallest
+# size class (zero employees) contains estimates of unregistered businesses', based on
+# HMRC self-assessment data and the ONS Labour Force Survey (Contents), and 'DBT impute
+# the turnover of unregistered businesses' (notes); hence provenance_class model_output.
+# Companies with only one PAYE employee are counted with no employees, the employee being
+# treated as a working proprietor (notes). Business counts are in businesses; employment,
+# employees and working proprietors in thousands of people; turnover in £ million (column
+# headers). Turnover excludes SIC 2007 section K 'where turnover is not available on a
+# comparable basis' (notes). Business counts are rounded, so totals may not equal the sum
+# of their parts. Printed zeros are facts. The percentage columns are not ported. Every
+# Table 1, 3 and 5 fact carries dbt_bpe_sector: private_sector, so it never shares a key
+# with Table 2's whole-economy cells. 'All employers' is a row of its own
+# (dbt_bpe_employer_status: employer), not a band. Table 2's 'Zero or 1 employee' and
+# Table 5's '500 or more' bands overlap Table 1's finer bands; never sum across them.
+schema_version: ledger.source_package.v1
+package_id: dbt-bpe-2025-table-3
+label: 'DBT business population estimates 2025, Table 3: private sector businesses by legal status and
+  number of employees, with employment and turnover, UK, start 2025'
+dimension_labels:
+  dbt_bpe_sector: BPE sector
+  dbt_bpe_employee_size_band: BPE employee size band
+  dbt_bpe_employer_status: BPE employer status
+  dbt_bpe_legal_status: BPE legal status
+dimension_value_labels:
+  dbt_bpe_sector:
+    private_sector: Private sector
+  dbt_bpe_employee_size_band:
+    no_employees_unregistered: With no employees (unregistered)
+    no_employees_registered: With no employees (registered)
+    exactly_1: 1 employee
+    2_to_4: 2 to 4 employees
+    5_to_9: 5 to 9 employees
+    10_to_19: 10 to 19 employees
+    20_to_49: 20 to 49 employees
+    50_to_99: 50 to 99 employees
+    100_to_199: 100 to 199 employees
+    200_to_249: 200 to 249 employees
+    250_to_499: 250 to 499 employees
+    500_to_999: 500 to 999 employees
+    1000_or_more: 1000 or more employees
+  dbt_bpe_employer_status:
+    employer: All employers
+  dbt_bpe_legal_status:
+    companies: Companies (including public corporations and nationalised bodies)
+    ordinary_partnerships: Ordinary partnerships
+    sole_proprietorships: Sole proprietorships
+artifact:
+  source_name: dbt
+  source_table: 'Business population estimates 2025, Table 3: private sector businesses by legal status
+    and number of employees, with employment and turnover'
+  resource_package: db
+  resource_directory: data/dbt/business_population_estimates_2025
+  manifest: manifest.yaml
+  vintage: business_population_estimates_2025
+  extracted_at: '2026-12-14'
+  extraction_method: xlsx used-range cell parse of sheet 'Table 3'
+  parser: xlsx_used_range
+  artifact_year: 2025
+  sheets:
+  - Table 3
+record_sets:
+- record_set_id: dbt.bpe_2025.table3.companies
+  provenance_class: model_output
+  assertion: observation
+  record_set_spec_id: dbt.bpe_2025.table3.companies.v1
+  source_record_id_prefix: dbt.bpe_2025.table3.companies
+  sheet_name: Table 3
+  period_type: calendar_year
+  period: 2025
+  period_coverage:
+    basis: calendar
+    source_period_label: start 2025
+    notes: The tables' titles give the reference as 'start 2025'; the workbook states no date.
+  geography_id: K02000001
+  geography_level: country
+  geography_name: United Kingdom
+  geography_vintage: current
+  entity: firm
+  entity_role: business
+  domain: business_population
+  groupby_dimension: dbt_bpe_employee_size_band
+  shared_filters:
+    dbt_bpe_sector: private_sector
+    dbt_bpe_legal_status: companies
+  shared_constraints:
+  - variable: dbt_bpe_sector
+    operator: ==
+    value: private_sector
+    label: BPE sector
+  - variable: dbt_bpe_legal_status
+    operator: ==
+    value: companies
+    label: BPE legal status
+  rows:
+  - value_id: all
+    label: All
+    ordinal: 0
+    row_number: 25
+    expected_row_header_column: A
+    expected_row_header: All businesses
+    table_record_kind: total
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: 'Tables 3 (UK legal status): Number and percentage of businesses in the private
+        sector and associated'
+      label: table title
+  - value_id: all_employers
+    label: All employers
+    ordinal: 1
+    row_number: 26
+    expected_row_header_column: A
+    expected_row_header: All employers
+    table_record_kind: detail
+    filters:
+      dbt_bpe_employer_status: employer
+    constraints:
+    - variable: dbt_bpe_employer_status
+      operator: ==
+      value: employer
+      label: BPE employer status
+  - value_id: no_employees_unregistered
+    label: With no employees (unregistered)
+    ordinal: 2
+    row_number: 27
+    expected_row_header_column: A
+    expected_row_header: With no employees (unregistered) [Note 2]
+    table_record_kind: detail
+    filters:
+      dbt_bpe_employee_size_band: no_employees_unregistered
+    constraints:
+    - variable: dbt_bpe_employee_size_band
+      operator: ==
+      value: no_employees_unregistered
+      label: BPE employee size band
+  - value_id: no_employees_registered
+    label: With no employees (registered)
+    ordinal: 3
+    row_number: 28
+    expected_row_header_column: A
+    expected_row_header: With no employees (registered) [Note 2] [Note 6]
+    table_record_kind: detail
+    filters:
+      dbt_bpe_employee_size_band: no_employees_registered
+    constraints:
+    - variable: dbt_bpe_employee_size_band
+      operator: ==
+      value: no_employees_registered
+      label: BPE employee size band
+  - value_id: exactly_1
+    label: 1 employee
+    ordinal: 4
+    row_number: 29
+    expected_row_header_column: A
+    expected_row_header: 1
+    table_record_kind: detail
+    filters:
+      dbt_bpe_employee_size_band: exactly_1
+    constraints:
+    - variable: dbt_bpe_employee_size_band
+      operator: ==
+      value: exactly_1
+      label: BPE employee size band
+  - value_id: 2_to_4
+    label: 2 to 4 employees
+    ordinal: 5
+    row_number: 30
+    expected_row_header_column: A
+    expected_row_header: 2 to 4
+    table_record_kind: detail
+    filters:
+      dbt_bpe_employee_size_band: 2_to_4
+    constraints:
+    - variable: dbt_bpe_employee_size_band
+      operator: ==
+      value: 2_to_4
+      label: BPE employee size band
+  - value_id: 5_to_9
+    label: 5 to 9 employees
+    ordinal: 6
+    row_number: 31
+    expected_row_header_column: A
+    expected_row_header: 5 to 9
+    table_record_kind: detail
+    filters:
+      dbt_bpe_employee_size_band: 5_to_9
+    constraints:
+    - variable: dbt_bpe_employee_size_band
+      operator: ==
+      value: 5_to_9
+      label: BPE employee size band
+  - value_id: 10_to_19
+    label: 10 to 19 employees
+    ordinal: 7
+    row_number: 32
+    expected_row_header_column: A
+    expected_row_header: 10 to 19
+    table_record_kind: detail
+    filters:
+      dbt_bpe_employee_size_band: 10_to_19
+    constraints:
+    - variable: dbt_bpe_employee_size_band
+      operator: ==
+      value: 10_to_19
+      label: BPE employee size band
+  - value_id: 20_to_49
+    label: 20 to 49 employees
+    ordinal: 8
+    row_number: 33
+    expected_row_header_column: A
+    expected_row_header: 20 to 49
+    table_record_kind: detail
+    filters:
+      dbt_bpe_employee_size_band: 20_to_49
+    constraints:
+    - variable: dbt_bpe_employee_size_band
+      operator: ==
+      value: 20_to_49
+      label: BPE employee size band
+  - value_id: 50_to_99
+    label: 50 to 99 employees
+    ordinal: 9
+    row_number: 34
+    expected_row_header_column: A
+    expected_row_header: 50 to 99
+    table_record_kind: detail
+    filters:
+      dbt_bpe_employee_size_band: 50_to_99
+    constraints:
+    - variable: dbt_bpe_employee_size_band
+      operator: ==
+      value: 50_to_99
+      label: BPE employee size band
+  - value_id: 100_to_199
+    label: 100 to 199 employees
+    ordinal: 10
+    row_number: 35
+    expected_row_header_column: A
+    expected_row_header: 100 to 199
+    table_record_kind: detail
+    filters:
+      dbt_bpe_employee_size_band: 100_to_199
+    constraints:
+    - variable: dbt_bpe_employee_size_band
+      operator: ==
+      value: 100_to_199
+      label: BPE employee size band
+  - value_id: 500_to_999
+    label: 500 to 999 employees
+    ordinal: 13
+    row_number: 38
+    expected_row_header_column: A
+    expected_row_header: 500 to 999
+    table_record_kind: detail
+    filters:
+      dbt_bpe_employee_size_band: 500_to_999
+    constraints:
+    - variable: dbt_bpe_employee_size_band
+      operator: ==
+      value: 500_to_999
+      label: BPE employee size band
+  measures:
+  - measure_id: business_number
+    label: Number of businesses
+    ordinal: 0
+    column: B
+    source_column_id: business_number
+    expected_column_header_row: 7
+    expected_column_header: 'Business number
+
+      [Note 7]'
+    concept: dbt.bpe_businesses
+    source_concept: dbt.bpe_businesses
+    concept_relation: source_label
+    concept_authority: dbt
+    concept_evidence_url: https://www.gov.uk/government/statistics/business-population-estimates-2025
+    concept_evidence_notes: 'Table 3, column B: ''Business number [Note 7]''.'
+    unit: count
+    aggregation: sum
+    expected_cell_type: number
+  - measure_id: employment
+    label: Employment (employees and working proprietors)
+    ordinal: 1
+    column: C
+    source_column_id: employment
+    expected_column_header_row: 7
+    expected_column_header: 'Employment
+
+      number
+
+      (thousands)
+
+      [Note 9]'
+    concept: dbt.bpe_employment
+    source_concept: dbt.bpe_employment
+    concept_relation: source_label
+    concept_authority: dbt
+    concept_evidence_url: https://www.gov.uk/government/statistics/business-population-estimates-2025
+    concept_evidence_notes: 'Table 3, column C: ''Employment number (thousands) [Note 9]''.'
+    unit: count
+    aggregation: sum
+    value_scale: 1000
+    expected_cell_type: number
+  - measure_id: turnover
+    label: Turnover
+    ordinal: 2
+    column: D
+    source_column_id: turnover
+    expected_column_header_row: 7
+    expected_column_header: "Turnover \n(£ millions)\n[Note 1] [Note 5]\n[Note 10]"
+    concept: dbt.bpe_turnover
+    source_concept: dbt.bpe_turnover
+    concept_relation: source_label
+    concept_authority: dbt
+    concept_evidence_url: https://www.gov.uk/government/statistics/business-population-estimates-2025
+    concept_evidence_notes: 'Table 3, column D: ''Turnover (£ millions) [Note 1] [Note 5] [Note 10]''.'
+    unit: gbp
+    aggregation: sum
+    value_scale: 1000000
+    expected_cell_type: number
+- record_set_id: dbt.bpe_2025.table3.companies.without_employment
+  provenance_class: model_output
+  assertion: observation
+  record_set_spec_id: dbt.bpe_2025.table3.companies.without_employment.v1
+  source_record_id_prefix: dbt.bpe_2025.table3.companies.without_employment
+  sheet_name: Table 3
+  period_type: calendar_year
+  period: 2025
+  period_coverage:
+    basis: calendar
+    source_period_label: start 2025
+    notes: The tables' titles give the reference as 'start 2025'; the workbook states no date.
+  geography_id: K02000001
+  geography_level: country
+  geography_name: United Kingdom
+  geography_vintage: current
+  entity: firm
+  entity_role: business
+  domain: business_population
+  groupby_dimension: dbt_bpe_employee_size_band
+  shared_filters:
+    dbt_bpe_sector: private_sector
+    dbt_bpe_legal_status: companies
+  shared_constraints:
+  - variable: dbt_bpe_sector
+    operator: ==
+    value: private_sector
+    label: BPE sector
+  - variable: dbt_bpe_legal_status
+    operator: ==
+    value: companies
+    label: BPE legal status
+  rows:
+  - value_id: 200_to_249
+    label: 200 to 249 employees
+    ordinal: 11
+    row_number: 36
+    expected_row_header_column: A
+    expected_row_header: 200 to 249
+    table_record_kind: detail
+    filters:
+      dbt_bpe_employee_size_band: 200_to_249
+    constraints:
+    - variable: dbt_bpe_employee_size_band
+      operator: ==
+      value: 200_to_249
+      label: BPE employee size band
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: 'Tables 3 (UK legal status): Number and percentage of businesses in the private
+        sector and associated'
+      label: table title
+  measures:
+  - measure_id: business_number
+    label: Number of businesses
+    ordinal: 0
+    column: B
+    source_column_id: business_number
+    expected_column_header_row: 7
+    expected_column_header: 'Business number
+
+      [Note 7]'
+    concept: dbt.bpe_businesses
+    source_concept: dbt.bpe_businesses
+    concept_relation: source_label
+    concept_authority: dbt
+    concept_evidence_url: https://www.gov.uk/government/statistics/business-population-estimates-2025
+    concept_evidence_notes: 'Table 3, column B: ''Business number [Note 7]''.'
+    unit: count
+    aggregation: sum
+    expected_cell_type: number
+  - measure_id: turnover
+    label: Turnover
+    ordinal: 2
+    column: D
+    source_column_id: turnover
+    expected_column_header_row: 7
+    expected_column_header: "Turnover \n(£ millions)\n[Note 1] [Note 5]\n[Note 10]"
+    concept: dbt.bpe_turnover
+    source_concept: dbt.bpe_turnover
+    concept_relation: source_label
+    concept_authority: dbt
+    concept_evidence_url: https://www.gov.uk/government/statistics/business-population-estimates-2025
+    concept_evidence_notes: 'Table 3, column D: ''Turnover (£ millions) [Note 1] [Note 5] [Note 10]''.'
+    unit: gbp
+    aggregation: sum
+    value_scale: 1000000
+    expected_cell_type: number
+- record_set_id: dbt.bpe_2025.table3.companies.without_employment_turnover
+  provenance_class: model_output
+  assertion: observation
+  record_set_spec_id: dbt.bpe_2025.table3.companies.without_employment_turnover.v1
+  source_record_id_prefix: dbt.bpe_2025.table3.companies.without_employment_turnover
+  sheet_name: Table 3
+  period_type: calendar_year
+  period: 2025
+  period_coverage:
+    basis: calendar
+    source_period_label: start 2025
+    notes: The tables' titles give the reference as 'start 2025'; the workbook states no date.
+  geography_id: K02000001
+  geography_level: country
+  geography_name: United Kingdom
+  geography_vintage: current
+  entity: firm
+  entity_role: business
+  domain: business_population
+  groupby_dimension: dbt_bpe_employee_size_band
+  shared_filters:
+    dbt_bpe_sector: private_sector
+    dbt_bpe_legal_status: companies
+  shared_constraints:
+  - variable: dbt_bpe_sector
+    operator: ==
+    value: private_sector
+    label: BPE sector
+  - variable: dbt_bpe_legal_status
+    operator: ==
+    value: companies
+    label: BPE legal status
+  rows:
+  - value_id: 250_to_499
+    label: 250 to 499 employees
+    ordinal: 12
+    row_number: 37
+    expected_row_header_column: A
+    expected_row_header: 250 to 499
+    table_record_kind: detail
+    filters:
+      dbt_bpe_employee_size_band: 250_to_499
+    constraints:
+    - variable: dbt_bpe_employee_size_band
+      operator: ==
+      value: 250_to_499
+      label: BPE employee size band
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: 'Tables 3 (UK legal status): Number and percentage of businesses in the private
+        sector and associated'
+      label: table title
+  - value_id: 1000_or_more
+    label: 1000 or more employees
+    ordinal: 14
+    row_number: 39
+    expected_row_header_column: A
+    expected_row_header: 1000 or more
+    table_record_kind: detail
+    filters:
+      dbt_bpe_employee_size_band: 1000_or_more
+    constraints:
+    - variable: dbt_bpe_employee_size_band
+      operator: ==
+      value: 1000_or_more
+      label: BPE employee size band
+  measures:
+  - measure_id: business_number
+    label: Number of businesses
+    ordinal: 0
+    column: B
+    source_column_id: business_number
+    expected_column_header_row: 7
+    expected_column_header: 'Business number
+
+      [Note 7]'
+    concept: dbt.bpe_businesses
+    source_concept: dbt.bpe_businesses
+    concept_relation: source_label
+    concept_authority: dbt
+    concept_evidence_url: https://www.gov.uk/government/statistics/business-population-estimates-2025
+    concept_evidence_notes: 'Table 3, column B: ''Business number [Note 7]''.'
+    unit: count
+    aggregation: sum
+    expected_cell_type: number
+- record_set_id: dbt.bpe_2025.table3.ordinary_partnerships
+  provenance_class: model_output
+  assertion: observation
+  record_set_spec_id: dbt.bpe_2025.table3.ordinary_partnerships.v1
+  source_record_id_prefix: dbt.bpe_2025.table3.ordinary_partnerships
+  sheet_name: Table 3
+  period_type: calendar_year
+  period: 2025
+  period_coverage:
+    basis: calendar
+    source_period_label: start 2025
+    notes: The tables' titles give the reference as 'start 2025'; the workbook states no date.
+  geography_id: K02000001
+  geography_level: country
+  geography_name: United Kingdom
+  geography_vintage: current
+  entity: firm
+  entity_role: business
+  domain: business_population
+  groupby_dimension: dbt_bpe_employee_size_band
+  shared_filters:
+    dbt_bpe_sector: private_sector
+    dbt_bpe_legal_status: ordinary_partnerships
+  shared_constraints:
+  - variable: dbt_bpe_sector
+    operator: ==
+    value: private_sector
+    label: BPE sector
+  - variable: dbt_bpe_legal_status
+    operator: ==
+    value: ordinary_partnerships
+    label: BPE legal status
+  rows:
+  - value_id: all
+    label: All
+    ordinal: 0
+    row_number: 41
+    expected_row_header_column: A
+    expected_row_header: All businesses
+    table_record_kind: total
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: 'Tables 3 (UK legal status): Number and percentage of businesses in the private
+        sector and associated'
+      label: table title
+  - value_id: all_employers
+    label: All employers
+    ordinal: 1
+    row_number: 42
+    expected_row_header_column: A
+    expected_row_header: All employers
+    table_record_kind: detail
+    filters:
+      dbt_bpe_employer_status: employer
+    constraints:
+    - variable: dbt_bpe_employer_status
+      operator: ==
+      value: employer
+      label: BPE employer status
+  - value_id: no_employees_unregistered
+    label: With no employees (unregistered)
+    ordinal: 2
+    row_number: 43
+    expected_row_header_column: A
+    expected_row_header: With no employees (unregistered) [Note 2]
+    table_record_kind: detail
+    filters:
+      dbt_bpe_employee_size_band: no_employees_unregistered
+    constraints:
+    - variable: dbt_bpe_employee_size_band
+      operator: ==
+      value: no_employees_unregistered
+      label: BPE employee size band
+  - value_id: no_employees_registered
+    label: With no employees (registered)
+    ordinal: 3
+    row_number: 44
+    expected_row_header_column: A
+    expected_row_header: With no employees (registered) [Note 2] [Note 6]
+    table_record_kind: detail
+    filters:
+      dbt_bpe_employee_size_band: no_employees_registered
+    constraints:
+    - variable: dbt_bpe_employee_size_band
+      operator: ==
+      value: no_employees_registered
+      label: BPE employee size band
+  - value_id: exactly_1
+    label: 1 employee
+    ordinal: 4
+    row_number: 45
+    expected_row_header_column: A
+    expected_row_header: 1
+    table_record_kind: detail
+    filters:
+      dbt_bpe_employee_size_band: exactly_1
+    constraints:
+    - variable: dbt_bpe_employee_size_band
+      operator: ==
+      value: exactly_1
+      label: BPE employee size band
+  - value_id: 2_to_4
+    label: 2 to 4 employees
+    ordinal: 5
+    row_number: 46
+    expected_row_header_column: A
+    expected_row_header: 2 to 4
+    table_record_kind: detail
+    filters:
+      dbt_bpe_employee_size_band: 2_to_4
+    constraints:
+    - variable: dbt_bpe_employee_size_band
+      operator: ==
+      value: 2_to_4
+      label: BPE employee size band
+  - value_id: 5_to_9
+    label: 5 to 9 employees
+    ordinal: 6
+    row_number: 47
+    expected_row_header_column: A
+    expected_row_header: 5 to 9
+    table_record_kind: detail
+    filters:
+      dbt_bpe_employee_size_band: 5_to_9
+    constraints:
+    - variable: dbt_bpe_employee_size_band
+      operator: ==
+      value: 5_to_9
+      label: BPE employee size band
+  - value_id: 10_to_19
+    label: 10 to 19 employees
+    ordinal: 7
+    row_number: 48
+    expected_row_header_column: A
+    expected_row_header: 10 to 19
+    table_record_kind: detail
+    filters:
+      dbt_bpe_employee_size_band: 10_to_19
+    constraints:
+    - variable: dbt_bpe_employee_size_band
+      operator: ==
+      value: 10_to_19
+      label: BPE employee size band
+  - value_id: 20_to_49
+    label: 20 to 49 employees
+    ordinal: 8
+    row_number: 49
+    expected_row_header_column: A
+    expected_row_header: 20 to 49
+    table_record_kind: detail
+    filters:
+      dbt_bpe_employee_size_band: 20_to_49
+    constraints:
+    - variable: dbt_bpe_employee_size_band
+      operator: ==
+      value: 20_to_49
+      label: BPE employee size band
+  - value_id: 50_to_99
+    label: 50 to 99 employees
+    ordinal: 9
+    row_number: 50
+    expected_row_header_column: A
+    expected_row_header: 50 to 99
+    table_record_kind: detail
+    filters:
+      dbt_bpe_employee_size_band: 50_to_99
+    constraints:
+    - variable: dbt_bpe_employee_size_band
+      operator: ==
+      value: 50_to_99
+      label: BPE employee size band
+  - value_id: 100_to_199
+    label: 100 to 199 employees
+    ordinal: 10
+    row_number: 51
+    expected_row_header_column: A
+    expected_row_header: 100 to 199
+    table_record_kind: detail
+    filters:
+      dbt_bpe_employee_size_band: 100_to_199
+    constraints:
+    - variable: dbt_bpe_employee_size_band
+      operator: ==
+      value: 100_to_199
+      label: BPE employee size band
+  - value_id: 250_to_499
+    label: 250 to 499 employees
+    ordinal: 12
+    row_number: 53
+    expected_row_header_column: A
+    expected_row_header: 250 to 499
+    table_record_kind: detail
+    filters:
+      dbt_bpe_employee_size_band: 250_to_499
+    constraints:
+    - variable: dbt_bpe_employee_size_band
+      operator: ==
+      value: 250_to_499
+      label: BPE employee size band
+  measures:
+  - measure_id: business_number
+    label: Number of businesses
+    ordinal: 0
+    column: B
+    source_column_id: business_number
+    expected_column_header_row: 7
+    expected_column_header: 'Business number
+
+      [Note 7]'
+    concept: dbt.bpe_businesses
+    source_concept: dbt.bpe_businesses
+    concept_relation: source_label
+    concept_authority: dbt
+    concept_evidence_url: https://www.gov.uk/government/statistics/business-population-estimates-2025
+    concept_evidence_notes: 'Table 3, column B: ''Business number [Note 7]''.'
+    unit: count
+    aggregation: sum
+    expected_cell_type: number
+  - measure_id: employment
+    label: Employment (employees and working proprietors)
+    ordinal: 1
+    column: C
+    source_column_id: employment
+    expected_column_header_row: 7
+    expected_column_header: 'Employment
+
+      number
+
+      (thousands)
+
+      [Note 9]'
+    concept: dbt.bpe_employment
+    source_concept: dbt.bpe_employment
+    concept_relation: source_label
+    concept_authority: dbt
+    concept_evidence_url: https://www.gov.uk/government/statistics/business-population-estimates-2025
+    concept_evidence_notes: 'Table 3, column C: ''Employment number (thousands) [Note 9]''.'
+    unit: count
+    aggregation: sum
+    value_scale: 1000
+    expected_cell_type: number
+  - measure_id: turnover
+    label: Turnover
+    ordinal: 2
+    column: D
+    source_column_id: turnover
+    expected_column_header_row: 7
+    expected_column_header: "Turnover \n(£ millions)\n[Note 1] [Note 5]\n[Note 10]"
+    concept: dbt.bpe_turnover
+    source_concept: dbt.bpe_turnover
+    concept_relation: source_label
+    concept_authority: dbt
+    concept_evidence_url: https://www.gov.uk/government/statistics/business-population-estimates-2025
+    concept_evidence_notes: 'Table 3, column D: ''Turnover (£ millions) [Note 1] [Note 5] [Note 10]''.'
+    unit: gbp
+    aggregation: sum
+    value_scale: 1000000
+    expected_cell_type: number
+- record_set_id: dbt.bpe_2025.table3.ordinary_partnerships.without_turnover
+  provenance_class: model_output
+  assertion: observation
+  record_set_spec_id: dbt.bpe_2025.table3.ordinary_partnerships.without_turnover.v1
+  source_record_id_prefix: dbt.bpe_2025.table3.ordinary_partnerships.without_turnover
+  sheet_name: Table 3
+  period_type: calendar_year
+  period: 2025
+  period_coverage:
+    basis: calendar
+    source_period_label: start 2025
+    notes: The tables' titles give the reference as 'start 2025'; the workbook states no date.
+  geography_id: K02000001
+  geography_level: country
+  geography_name: United Kingdom
+  geography_vintage: current
+  entity: firm
+  entity_role: business
+  domain: business_population
+  groupby_dimension: dbt_bpe_employee_size_band
+  shared_filters:
+    dbt_bpe_sector: private_sector
+    dbt_bpe_legal_status: ordinary_partnerships
+  shared_constraints:
+  - variable: dbt_bpe_sector
+    operator: ==
+    value: private_sector
+    label: BPE sector
+  - variable: dbt_bpe_legal_status
+    operator: ==
+    value: ordinary_partnerships
+    label: BPE legal status
+  rows:
+  - value_id: 200_to_249
+    label: 200 to 249 employees
+    ordinal: 11
+    row_number: 52
+    expected_row_header_column: A
+    expected_row_header: 200 to 249
+    table_record_kind: detail
+    filters:
+      dbt_bpe_employee_size_band: 200_to_249
+    constraints:
+    - variable: dbt_bpe_employee_size_band
+      operator: ==
+      value: 200_to_249
+      label: BPE employee size band
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: 'Tables 3 (UK legal status): Number and percentage of businesses in the private
+        sector and associated'
+      label: table title
+  measures:
+  - measure_id: business_number
+    label: Number of businesses
+    ordinal: 0
+    column: B
+    source_column_id: business_number
+    expected_column_header_row: 7
+    expected_column_header: 'Business number
+
+      [Note 7]'
+    concept: dbt.bpe_businesses
+    source_concept: dbt.bpe_businesses
+    concept_relation: source_label
+    concept_authority: dbt
+    concept_evidence_url: https://www.gov.uk/government/statistics/business-population-estimates-2025
+    concept_evidence_notes: 'Table 3, column B: ''Business number [Note 7]''.'
+    unit: count
+    aggregation: sum
+    expected_cell_type: number
+  - measure_id: employment
+    label: Employment (employees and working proprietors)
+    ordinal: 1
+    column: C
+    source_column_id: employment
+    expected_column_header_row: 7
+    expected_column_header: 'Employment
+
+      number
+
+      (thousands)
+
+      [Note 9]'
+    concept: dbt.bpe_employment
+    source_concept: dbt.bpe_employment
+    concept_relation: source_label
+    concept_authority: dbt
+    concept_evidence_url: https://www.gov.uk/government/statistics/business-population-estimates-2025
+    concept_evidence_notes: 'Table 3, column C: ''Employment number (thousands) [Note 9]''.'
+    unit: count
+    aggregation: sum
+    value_scale: 1000
+    expected_cell_type: number
+- record_set_id: dbt.bpe_2025.table3.ordinary_partnerships.without_employment_turnover
+  provenance_class: model_output
+  assertion: observation
+  record_set_spec_id: dbt.bpe_2025.table3.ordinary_partnerships.without_employment_turnover.v1
+  source_record_id_prefix: dbt.bpe_2025.table3.ordinary_partnerships.without_employment_turnover
+  sheet_name: Table 3
+  period_type: calendar_year
+  period: 2025
+  period_coverage:
+    basis: calendar
+    source_period_label: start 2025
+    notes: The tables' titles give the reference as 'start 2025'; the workbook states no date.
+  geography_id: K02000001
+  geography_level: country
+  geography_name: United Kingdom
+  geography_vintage: current
+  entity: firm
+  entity_role: business
+  domain: business_population
+  groupby_dimension: dbt_bpe_employee_size_band
+  shared_filters:
+    dbt_bpe_sector: private_sector
+    dbt_bpe_legal_status: ordinary_partnerships
+  shared_constraints:
+  - variable: dbt_bpe_sector
+    operator: ==
+    value: private_sector
+    label: BPE sector
+  - variable: dbt_bpe_legal_status
+    operator: ==
+    value: ordinary_partnerships
+    label: BPE legal status
+  rows:
+  - value_id: 500_to_999
+    label: 500 to 999 employees
+    ordinal: 13
+    row_number: 54
+    expected_row_header_column: A
+    expected_row_header: 500 to 999
+    table_record_kind: detail
+    filters:
+      dbt_bpe_employee_size_band: 500_to_999
+    constraints:
+    - variable: dbt_bpe_employee_size_band
+      operator: ==
+      value: 500_to_999
+      label: BPE employee size band
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: 'Tables 3 (UK legal status): Number and percentage of businesses in the private
+        sector and associated'
+      label: table title
+  - value_id: 1000_or_more
+    label: 1000 or more employees
+    ordinal: 14
+    row_number: 55
+    expected_row_header_column: A
+    expected_row_header: 1000 or more
+    table_record_kind: detail
+    filters:
+      dbt_bpe_employee_size_band: 1000_or_more
+    constraints:
+    - variable: dbt_bpe_employee_size_band
+      operator: ==
+      value: 1000_or_more
+      label: BPE employee size band
+  measures:
+  - measure_id: business_number
+    label: Number of businesses
+    ordinal: 0
+    column: B
+    source_column_id: business_number
+    expected_column_header_row: 7
+    expected_column_header: 'Business number
+
+      [Note 7]'
+    concept: dbt.bpe_businesses
+    source_concept: dbt.bpe_businesses
+    concept_relation: source_label
+    concept_authority: dbt
+    concept_evidence_url: https://www.gov.uk/government/statistics/business-population-estimates-2025
+    concept_evidence_notes: 'Table 3, column B: ''Business number [Note 7]''.'
+    unit: count
+    aggregation: sum
+    expected_cell_type: number
+- record_set_id: dbt.bpe_2025.table3.sole_proprietorships
+  provenance_class: model_output
+  assertion: observation
+  record_set_spec_id: dbt.bpe_2025.table3.sole_proprietorships.v1
+  source_record_id_prefix: dbt.bpe_2025.table3.sole_proprietorships
+  sheet_name: Table 3
+  period_type: calendar_year
+  period: 2025
+  period_coverage:
+    basis: calendar
+    source_period_label: start 2025
+    notes: The tables' titles give the reference as 'start 2025'; the workbook states no date.
+  geography_id: K02000001
+  geography_level: country
+  geography_name: United Kingdom
+  geography_vintage: current
+  entity: firm
+  entity_role: business
+  domain: business_population
+  groupby_dimension: dbt_bpe_employee_size_band
+  shared_filters:
+    dbt_bpe_sector: private_sector
+    dbt_bpe_legal_status: sole_proprietorships
+  shared_constraints:
+  - variable: dbt_bpe_sector
+    operator: ==
+    value: private_sector
+    label: BPE sector
+  - variable: dbt_bpe_legal_status
+    operator: ==
+    value: sole_proprietorships
+    label: BPE legal status
+  rows:
+  - value_id: all
+    label: All
+    ordinal: 0
+    row_number: 57
+    expected_row_header_column: A
+    expected_row_header: All businesses
+    table_record_kind: total
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: 'Tables 3 (UK legal status): Number and percentage of businesses in the private
+        sector and associated'
+      label: table title
+  - value_id: all_employers
+    label: All employers
+    ordinal: 1
+    row_number: 58
+    expected_row_header_column: A
+    expected_row_header: All employers
+    table_record_kind: detail
+    filters:
+      dbt_bpe_employer_status: employer
+    constraints:
+    - variable: dbt_bpe_employer_status
+      operator: ==
+      value: employer
+      label: BPE employer status
+  - value_id: no_employees_unregistered
+    label: With no employees (unregistered)
+    ordinal: 2
+    row_number: 59
+    expected_row_header_column: A
+    expected_row_header: With no employees (unregistered) [Note 2]
+    table_record_kind: detail
+    filters:
+      dbt_bpe_employee_size_band: no_employees_unregistered
+    constraints:
+    - variable: dbt_bpe_employee_size_band
+      operator: ==
+      value: no_employees_unregistered
+      label: BPE employee size band
+  - value_id: no_employees_registered
+    label: With no employees (registered)
+    ordinal: 3
+    row_number: 60
+    expected_row_header_column: A
+    expected_row_header: With no employees (registered) [Note 2] [Note 6]
+    table_record_kind: detail
+    filters:
+      dbt_bpe_employee_size_band: no_employees_registered
+    constraints:
+    - variable: dbt_bpe_employee_size_band
+      operator: ==
+      value: no_employees_registered
+      label: BPE employee size band
+  - value_id: exactly_1
+    label: 1 employee
+    ordinal: 4
+    row_number: 61
+    expected_row_header_column: A
+    expected_row_header: 1
+    table_record_kind: detail
+    filters:
+      dbt_bpe_employee_size_band: exactly_1
+    constraints:
+    - variable: dbt_bpe_employee_size_band
+      operator: ==
+      value: exactly_1
+      label: BPE employee size band
+  - value_id: 2_to_4
+    label: 2 to 4 employees
+    ordinal: 5
+    row_number: 62
+    expected_row_header_column: A
+    expected_row_header: 2 to 4
+    table_record_kind: detail
+    filters:
+      dbt_bpe_employee_size_band: 2_to_4
+    constraints:
+    - variable: dbt_bpe_employee_size_band
+      operator: ==
+      value: 2_to_4
+      label: BPE employee size band
+  - value_id: 5_to_9
+    label: 5 to 9 employees
+    ordinal: 6
+    row_number: 63
+    expected_row_header_column: A
+    expected_row_header: 5 to 9
+    table_record_kind: detail
+    filters:
+      dbt_bpe_employee_size_band: 5_to_9
+    constraints:
+    - variable: dbt_bpe_employee_size_band
+      operator: ==
+      value: 5_to_9
+      label: BPE employee size band
+  - value_id: 10_to_19
+    label: 10 to 19 employees
+    ordinal: 7
+    row_number: 64
+    expected_row_header_column: A
+    expected_row_header: 10 to 19
+    table_record_kind: detail
+    filters:
+      dbt_bpe_employee_size_band: 10_to_19
+    constraints:
+    - variable: dbt_bpe_employee_size_band
+      operator: ==
+      value: 10_to_19
+      label: BPE employee size band
+  - value_id: 20_to_49
+    label: 20 to 49 employees
+    ordinal: 8
+    row_number: 65
+    expected_row_header_column: A
+    expected_row_header: 20 to 49
+    table_record_kind: detail
+    filters:
+      dbt_bpe_employee_size_band: 20_to_49
+    constraints:
+    - variable: dbt_bpe_employee_size_band
+      operator: ==
+      value: 20_to_49
+      label: BPE employee size band
+  - value_id: 50_to_99
+    label: 50 to 99 employees
+    ordinal: 9
+    row_number: 66
+    expected_row_header_column: A
+    expected_row_header: 50 to 99
+    table_record_kind: detail
+    filters:
+      dbt_bpe_employee_size_band: 50_to_99
+    constraints:
+    - variable: dbt_bpe_employee_size_band
+      operator: ==
+      value: 50_to_99
+      label: BPE employee size band
+  - value_id: 100_to_199
+    label: 100 to 199 employees
+    ordinal: 10
+    row_number: 67
+    expected_row_header_column: A
+    expected_row_header: 100 to 199
+    table_record_kind: detail
+    filters:
+      dbt_bpe_employee_size_band: 100_to_199
+    constraints:
+    - variable: dbt_bpe_employee_size_band
+      operator: ==
+      value: 100_to_199
+      label: BPE employee size band
+  - value_id: 1000_or_more
+    label: 1000 or more employees
+    ordinal: 14
+    row_number: 71
+    expected_row_header_column: A
+    expected_row_header: 1000 or more
+    table_record_kind: detail
+    filters:
+      dbt_bpe_employee_size_band: 1000_or_more
+    constraints:
+    - variable: dbt_bpe_employee_size_band
+      operator: ==
+      value: 1000_or_more
+      label: BPE employee size band
+  measures:
+  - measure_id: business_number
+    label: Number of businesses
+    ordinal: 0
+    column: B
+    source_column_id: business_number
+    expected_column_header_row: 7
+    expected_column_header: 'Business number
+
+      [Note 7]'
+    concept: dbt.bpe_businesses
+    source_concept: dbt.bpe_businesses
+    concept_relation: source_label
+    concept_authority: dbt
+    concept_evidence_url: https://www.gov.uk/government/statistics/business-population-estimates-2025
+    concept_evidence_notes: 'Table 3, column B: ''Business number [Note 7]''.'
+    unit: count
+    aggregation: sum
+    expected_cell_type: number
+  - measure_id: employment
+    label: Employment (employees and working proprietors)
+    ordinal: 1
+    column: C
+    source_column_id: employment
+    expected_column_header_row: 7
+    expected_column_header: 'Employment
+
+      number
+
+      (thousands)
+
+      [Note 9]'
+    concept: dbt.bpe_employment
+    source_concept: dbt.bpe_employment
+    concept_relation: source_label
+    concept_authority: dbt
+    concept_evidence_url: https://www.gov.uk/government/statistics/business-population-estimates-2025
+    concept_evidence_notes: 'Table 3, column C: ''Employment number (thousands) [Note 9]''.'
+    unit: count
+    aggregation: sum
+    value_scale: 1000
+    expected_cell_type: number
+  - measure_id: turnover
+    label: Turnover
+    ordinal: 2
+    column: D
+    source_column_id: turnover
+    expected_column_header_row: 7
+    expected_column_header: "Turnover \n(£ millions)\n[Note 1] [Note 5]\n[Note 10]"
+    concept: dbt.bpe_turnover
+    source_concept: dbt.bpe_turnover
+    concept_relation: source_label
+    concept_authority: dbt
+    concept_evidence_url: https://www.gov.uk/government/statistics/business-population-estimates-2025
+    concept_evidence_notes: 'Table 3, column D: ''Turnover (£ millions) [Note 1] [Note 5] [Note 10]''.'
+    unit: gbp
+    aggregation: sum
+    value_scale: 1000000
+    expected_cell_type: number
+- record_set_id: dbt.bpe_2025.table3.sole_proprietorships.without_employment_turnover
+  provenance_class: model_output
+  assertion: observation
+  record_set_spec_id: dbt.bpe_2025.table3.sole_proprietorships.without_employment_turnover.v1
+  source_record_id_prefix: dbt.bpe_2025.table3.sole_proprietorships.without_employment_turnover
+  sheet_name: Table 3
+  period_type: calendar_year
+  period: 2025
+  period_coverage:
+    basis: calendar
+    source_period_label: start 2025
+    notes: The tables' titles give the reference as 'start 2025'; the workbook states no date.
+  geography_id: K02000001
+  geography_level: country
+  geography_name: United Kingdom
+  geography_vintage: current
+  entity: firm
+  entity_role: business
+  domain: business_population
+  groupby_dimension: dbt_bpe_employee_size_band
+  shared_filters:
+    dbt_bpe_sector: private_sector
+    dbt_bpe_legal_status: sole_proprietorships
+  shared_constraints:
+  - variable: dbt_bpe_sector
+    operator: ==
+    value: private_sector
+    label: BPE sector
+  - variable: dbt_bpe_legal_status
+    operator: ==
+    value: sole_proprietorships
+    label: BPE legal status
+  rows:
+  - value_id: 200_to_249
+    label: 200 to 249 employees
+    ordinal: 11
+    row_number: 68
+    expected_row_header_column: A
+    expected_row_header: 200 to 249
+    table_record_kind: detail
+    filters:
+      dbt_bpe_employee_size_band: 200_to_249
+    constraints:
+    - variable: dbt_bpe_employee_size_band
+      operator: ==
+      value: 200_to_249
+      label: BPE employee size band
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: 'Tables 3 (UK legal status): Number and percentage of businesses in the private
+        sector and associated'
+      label: table title
+  - value_id: 250_to_499
+    label: 250 to 499 employees
+    ordinal: 12
+    row_number: 69
+    expected_row_header_column: A
+    expected_row_header: 250 to 499
+    table_record_kind: detail
+    filters:
+      dbt_bpe_employee_size_band: 250_to_499
+    constraints:
+    - variable: dbt_bpe_employee_size_band
+      operator: ==
+      value: 250_to_499
+      label: BPE employee size band
+  - value_id: 500_to_999
+    label: 500 to 999 employees
+    ordinal: 13
+    row_number: 70
+    expected_row_header_column: A
+    expected_row_header: 500 to 999
+    table_record_kind: detail
+    filters:
+      dbt_bpe_employee_size_band: 500_to_999
+    constraints:
+    - variable: dbt_bpe_employee_size_band
+      operator: ==
+      value: 500_to_999
+      label: BPE employee size band
+  measures:
+  - measure_id: business_number
+    label: Number of businesses
+    ordinal: 0
+    column: B
+    source_column_id: business_number
+    expected_column_header_row: 7
+    expected_column_header: 'Business number
+
+      [Note 7]'
+    concept: dbt.bpe_businesses
+    source_concept: dbt.bpe_businesses
+    concept_relation: source_label
+    concept_authority: dbt
+    concept_evidence_url: https://www.gov.uk/government/statistics/business-population-estimates-2025
+    concept_evidence_notes: 'Table 3, column B: ''Business number [Note 7]''.'
+    unit: count
+    aggregation: sum
+    expected_cell_type: number

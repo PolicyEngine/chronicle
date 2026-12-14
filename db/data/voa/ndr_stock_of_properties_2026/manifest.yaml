@@ -1,0 +1,26 @@
+source_id: voa
+package_id: voa-ndr-stock-of-properties-2026
+dataset: voa_voa-ndr-stock-of-properties-2026
+source_page: https://www.gov.uk/government/statistics/non-domestic-rating-stock-of-properties-march-2026
+table: 'Non-domestic rating: stock of properties, March 2026, CSV tables (published 14 May
+  2026)'
+license: Open Government Licence v3.0
+license_url: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+attribution: 'Source: HM Revenue & Customs (Valuation Office), Non-domestic rating: stock
+  of properties, March 2026. Contains public sector information licensed under the Open Government
+  Licence v3.0.'
+license_evidence: 'The GOV.UK publication page (https://www.gov.uk/government/statistics/non-domestic-rating-stock-of-properties-march-2026)
+  states: ''All content is available under the Open Government Licence v3.0, except where
+  otherwise stated.'''
+license_verified_at: '2026-12-14'
+files:
+  2026:
+    filename: ndr_stock_of_properties_2026.zip
+    source_url: https://assets.publishing.service.gov.uk/media/69f9bdf9a96f4d06cda76fbf/ndr_stock_of_properties_2026.zip
+    sha256: 722d59ae5894ba77e08f5eea39f7eb8cf69285b2ef93bf5e2c7b6a21ff643961
+    size_bytes: 1076301
+    fetched_at: '2026-12-14T10:10:50+00:00'
+registration_kind: source_facts
+provenance_notes: Downloaded from source_url on 14 December 2026 for this registration; the
+  sha256 and size match the pin in Microcosm's UK firm fixture firm_rateable_value_2024, whose
+  provenance records the same link.

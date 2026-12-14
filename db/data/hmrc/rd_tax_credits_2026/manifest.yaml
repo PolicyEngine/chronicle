@@ -1,0 +1,26 @@
+source_id: hmrc
+package_id: hmrc-rd-tax-credits-2026
+dataset: hmrc_hmrc-rd-tax-credits-2026
+source_page: https://www.gov.uk/government/statistics/corporate-tax-research-and-development-tax-credit
+table: 'Research and Development Tax Credits statistics: main tables 2026 (published 29 September
+  2026)'
+license: Open Government Licence v3.0
+license_url: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+attribution: 'Source: HM Revenue and Customs, Research and Development Tax Credits statistics,
+  September 2026. Contains public sector information licensed under the Open Government Licence
+  v3.0.'
+license_evidence: 'The GOV.UK publication page (https://www.gov.uk/government/statistics/corporate-tax-research-and-development-tax-credit)
+  states: ''All content is available under the Open Government Licence v3.0, except where
+  otherwise stated.'''
+license_verified_at: '2026-12-14'
+files:
+  2026:
+    filename: rd_tax_credits_main_tables_2026.ods
+    source_url: https://assets.publishing.service.gov.uk/media/6ab52b118cb3c0580e501188/rd_tax_credits_main_tables_2026.ods
+    sha256: efc2238695c40dc4273acc8846f9057bbe582ff04c951c75085c32632c004324
+    size_bytes: 24793
+    fetched_at: '2026-12-14T10:10:49+00:00'
+registration_kind: source_facts
+provenance_notes: Downloaded from source_url on 14 December 2026 for this registration; the
+  sha256 and size match the pin in Microcosm's UK firm fixture firm_rd_tax_credits_2024_25,
+  whose provenance records the same link.
