@@ -326,7 +326,7 @@ def test_table_1_1_taxable_income_is_for_taxable_returns_only(year):
 
 @pytest.mark.parametrize("year", YEARS)
 def test_no_two_measures_read_one_column(year):
-    """One id for one column: the package's 45 measures read 45 columns."""
+    """One id for one column: the package's 49 measures read 49 columns."""
     payload = yaml.safe_load(
         (IRS_SOI_PACKAGES / "table_1_4" / "source_package.yaml").read_text()
     )
@@ -339,7 +339,7 @@ def test_no_two_measures_read_one_column(year):
         assert letters not in columns, (year, measure["measure_id"], columns[letters])
         columns[letters] = measure["measure_id"]
 
-    assert len(columns) == {2020: 37, 2021: 45, 2022: 45, 2023: 45}[year]
+    assert len(columns) == {2020: 41, 2021: 49, 2022: 49, 2023: 49}[year]
     assert {columns[line.columns[year]] for line in LINES.values()} == set(LINES)
 
 

@@ -235,12 +235,14 @@ def test_record_set_measure_year_scope_preserves_legacy_layout(tmp_path):
 
     # The eight all-returns interest, dividend and taxable income measures
     # apply to every year (29 -> 37 and 37 -> 45), so the TY2020 hash moved
-    # from 22ed3e367531f2331f744623. The eight year-scoped legs still leave
+    # from 22ed3e367531f2331f744623; the four tax-exempt interest and total
+    # pensions measures (37 -> 41 and 45 -> 49) moved it from
+    # 2b1cfd3ae0882327e6c050ed. The eight year-scoped legs still leave
     # TY2020's layout as it would be without them.
-    assert len(legacy_set.measures) == 37
-    assert len(current_set.measures) == 45
+    assert len(legacy_set.measures) == 41
+    assert len(current_set.measures) == 49
     assert legacy_record.layout is not None
-    assert legacy_record.layout.record_set_spec_hash == "2b1cfd3ae0882327e6c050ed"
+    assert legacy_record.layout.record_set_spec_hash == "796b6fad4f18da25132b4784"
     payload = yaml.safe_load((package_path / "source_package.yaml").read_text())
     (record_set,) = payload["record_sets"]
     record_set["measures"] = [
@@ -1398,8 +1400,8 @@ def test_source_package_path_builds_valid_soi_table_1_4_facts():
 
     assert package.package_id == "soi-table-1-4"
     assert len(cells) == 8109
-    # 45 measures at 20 AGI rows.
-    assert len(facts) == 900
+    # 49 measures at 20 AGI rows.
+    assert len(facts) == 980
     assert validate_facts(facts).valid
     assert facts[0].source.source_table == "Publication 1304 Table 1.4"
     assert facts[0].source.url == "https://www.irs.gov/pub/irs-soi/23in14ar.xls"
