@@ -1,75 +1,64 @@
 # Concept-alignment report semantics
 
-`chronicle.concepts.ConceptAlignmentReport` (built by
-`validate_concept_alignments` in `chronicle/concepts.py`) describes
-Chronicle's source-to-canonical concept alignments and, optionally, the
-result of checking them against an external Axiom CLI. This note fixes
-the semantics of two fields that are easy to misread, and states the
-gap between what this module verifies and what it does not.
+`validate_concept_alignments` in `chronicle/concepts.py` checks local evidence
+and optionally asks Axiom to validate each canonical concept.
 
 ## Alignment identity
 
-An alignment is uniquely identified by **every** field on
-`ConceptAlignment`: `canonical_concept`, `source_concept`, `relation`,
-`fact_key`, `source_record_id`, `authority`, `evidence_url`,
-`evidence_notes`, and `legal_vintage`. Two facts collapse into one
-alignment only when all of these match exactly. Deduplicating on a
-partial key (e.g. `source_concept` + `canonical_concept` + `relation` +
-`legal_vintage` alone, as `collect_concept_alignments` did before this
-fix) silently discards distinct facts' identities and evidence — in
-particular, it can hide that one record backing a claimed alignment has
-no evidence at all, because a sibling record with evidence happened to
-be collected first. `alignment_count` reflects the number of these
-fully-distinct assertions, not the number of unique concept pairs.
+`alignment_count` counts distinct combinations of `canonical_concept`,
+`source_concept`, `relation`, `authority`, `evidence_url`, `evidence_notes`
+and `legal_vintage`. Alignments appear in first-seen order. Each keeps the
+first fact's `fact_key` and `source_record_id` for provenance.
+
+Rows that repeat a measure share one alignment. Measures with different
+authority or evidence stay separate, so an exact alignment without evidence
+still produces `missing_concept_evidence` even if another measure supplies it.
+A non-string alignment field produces `malformed_concept_alignment` with
+the field name. The report skips that row and checks the remaining facts.
 
 ## `checked_count` and Axiom-CLI memoization
 
-`checked_count` is the number of **alignments** for which a check
-result (cached or freshly run) was obtained — not the number of
-subprocess invocations. When the same `canonical_concept` appears
-across multiple distinct alignments (common: many source records
-asserting the same source→canonical mapping), `validate_concept_alignments`
-invokes the Axiom CLI once per distinct `canonical_concept` per call and
-reuses that result for every alignment sharing it. This avoids spawning
-one process per fact while still counting and reporting every alignment
-individually.
+`checked_count` counts alignments that received a result, including failures
+and cached results. Chronicle runs the CLI at most once per canonical concept
+reached before checking stops. Two distinct alignments for one concept can
+therefore count as two checks from a single invocation. The cache lasts for
+one call to `validate_concept_alignments`.
 
 ## What counts as a successful Axiom check
 
-A response from the configured Axiom command is accepted as valid only
-when **all** of the following hold:
+The process must exit 0 and write a UTF-8 JSON object to stdout.
 
-- the process exited `0`;
-- stdout parses as a JSON object (not a scalar or list);
-- its `concept_id`, if present, matches the concept that was requested;
-- its `valid` field is the literal boolean `true` (not a truthy
-  non-boolean such as `"true"` or `1`);
-- it does not simultaneously report `valid: true` and a non-empty
-  `errors` list.
+- `valid` must be the boolean `true`.
+- `concept_id` may be absent. If supplied, it must match the requested ID.
+- `errors` may be absent. If supplied, it must be an empty list.
+- An explicit `null` fails either optional field's check.
 
-Any other combination — nonzero exit with `valid: true`, a missing or
-non-boolean `valid` field, a mismatched `concept_id`, non-object JSON,
-or a contradictory `valid`/`errors` pair — is treated as an invalid
-concept check, never as success. A process that fails to start or
-exceeds the bounded timeout (`axiom_timeout`, default 30s) is reported
-as an `axiom_cli_timeout` / `axiom_cli_unavailable` warning and checking
-stops for that call; it is never reported as a passing check.
+A completed check that fails any condition produces `axiom_concept_invalid`.
+Chronicle replaces undecodable bytes in stderr diagnostics.
 
-## Remaining real-interface gap
+The per-process `axiom_timeout` defaults to 30 seconds. It must be a finite,
+positive `int` or `float`. A boolean or other invalid value raises `ValueError`
+before collection. A timeout (`axiom_cli_timeout`) or launch failure
+(`axiom_cli_unavailable`) issues a warning and leaves that alignment and all
+later ones unchecked. Warnings alone leave the report valid. Suites and
+bundles with `--require-axiom-validation` fail if any alignment is unchecked.
 
-This module implements and tests one specific CLI protocol:
-`<axiom_command> concepts validate <concept_id> --json [--root ...]`,
-returning a JSON object with `concept_id`/`valid`/`errors`. Chronicle's
-tests exercise this protocol only against a fake executable written for
-the test; **no compatible production implementation of this exact
-protocol has been verified**. The actual Axiom Encode library exposes a
-different, verified surface (`load_concept_registry`,
-`ConceptRegistry`, and an `axiom-encode concepts-audit --roots ... --json`
-corpus-drift CLI) — the existence of that surface is not evidence that
-the `concepts validate --json` protocol assumed here exists anywhere.
-Passing this module's tests demonstrates that `validate_concept_alignments`
-correctly handles well- and ill-formed responses to its own assumed
-protocol; it does not demonstrate semantic equivalence to any real
-Axiom concept check, and no such claim should be made from it. Wiring
-this module to a real Axiom interface — whatever protocol that
-interface actually exposes — is separate, unstarted work.
+## Axiom Rules Engine CLI
+
+TheAxiomFoundation/axiom-rules-engine ships the [`axiom` entry point](https://github.com/TheAxiomFoundation/axiom-rules-engine/blob/944d931c54379688e79e4cfd8c8eb1837d9af74e/python/pyproject.toml#L8-L10).
+Its [concept commands](https://github.com/TheAxiomFoundation/axiom-rules-engine/blob/944d931c54379688e79e4cfd8c8eb1837d9af74e/python/axiom_rules_engine/cli.py#L133-L147)
+include [this validation command](https://github.com/TheAxiomFoundation/axiom-rules-engine/blob/944d931c54379688e79e4cfd8c8eb1837d9af74e/README.md#L266).
+
+```bash
+axiom concepts validate us:statutes/26/62#adjusted_gross_income --root /path/to/rulespec-us --json
+```
+
+Chronicle passes each `--axiom-root` through as [`--root`](https://github.com/TheAxiomFoundation/axiom-rules-engine/blob/944d931c54379688e79e4cfd8c8eb1837d9af74e/python/axiom_rules_engine/cli.py#L103-L117).
+Supply at least one. Each must be the [absolute, unaliased path to a real directory named `rulespec-<country>`](https://github.com/TheAxiomFoundation/axiom-rules-engine/blob/944d931c54379688e79e4cfd8c8eb1837d9af74e/python/axiom_rules_engine/concepts.py#L259-L297).
+The CLI [writes the result and exits 0 or 1](https://github.com/TheAxiomFoundation/axiom-rules-engine/blob/944d931c54379688e79e4cfd8c8eb1837d9af74e/python/axiom_rules_engine/cli.py#L57-L67).
+Its [JSON payload](https://github.com/TheAxiomFoundation/axiom-rules-engine/blob/944d931c54379688e79e4cfd8c8eb1837d9af74e/python/axiom_rules_engine/concepts.py#L85-L107)
+includes `concept_id`, boolean `valid` and an `errors` list.
+
+Chronicle's tests use fake executables to exercise the command, response
+handling, timeouts and caching. They do not run the installed Rules Engine
+against a RuleSpec checkout.

@@ -385,7 +385,8 @@ pins its `artifact_year` and uses year-independent declarations.
 Builds without an Axiom CLI still pass when the source package is otherwise
 valid, but `agent_acceptance.json` warns with
 `concept_alignment_validation_skipped`. For strict agent review, require every
-canonical concept to resolve through Axiom:
+canonical concept to resolve through Axiom. Set `--axiom-root` to the absolute
+path of your `rulespec-us` checkout.
 
 ```bash
 uv run chronicle build-suite packages/irs_soi/table_1_1 \
@@ -393,7 +394,7 @@ uv run chronicle build-suite packages/irs_soi/table_1_1 \
   --out /tmp/chronicle-suite \
   --replace \
   --axiom-cli axiom \
-  --axiom-root ../rules-us \
+  --axiom-root /path/to/rulespec-us \
   --require-axiom-validation
 ```
 
@@ -546,13 +547,14 @@ input under IRC section 62 rather than an exact statutory term.
 This lets Chronicle share vocabulary with Axiom legal terms without importing Axiom
 runtime code.
 
-To validate source-to-canonical concept alignments against an installed Axiom
-concept CLI outside the full suite:
+To validate source-to-canonical concept alignments outside the full suite,
+use the [Axiom Rules Engine CLI](docs/schemas/concept-alignment-report.md#axiom-rules-engine-cli).
+Pass the absolute path to the real `rulespec-us` directory as `--axiom-root`.
 
 ```bash
 uv run chronicle validate-concept-alignments --input /tmp/chronicle-soi-facts.jsonl \
   --axiom-cli axiom \
-  --axiom-root ../rules-us
+  --axiom-root /path/to/rulespec-us
 ```
 
 The command emits JSON with the alignments checked, validation errors, and

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import math
 import subprocess
 from dataclasses import asdict, dataclass
 from pathlib import Path
@@ -79,17 +80,48 @@ def collect_concept_alignments(
 ) -> tuple[ConceptAlignment, ...]:
     """Collect unique source-to-canonical concept alignments from facts.
 
-    Two facts collapse into one alignment only when every asserted field
-    matches exactly (same fact identity, source record, authority, and
-    evidence) — not merely the same source/canonical/relation/vintage
-    tuple, which would otherwise hide distinct assertions' evidence.
+    Group by canonical_concept, source_concept, relation, authority,
+    evidence_url, evidence_notes, and legal_vintage in first-seen order.
+    Keep the first fact's fact_key and source_record_id for each group.
     """
-    alignments: dict[ConceptAlignment, None] = {}
-    for fact in facts:
+    alignments, errors = _collect_concept_alignments(facts)
+    if errors:
+        raise ValueError(errors[0].message)
+    return alignments
+
+
+def _collect_concept_alignments(
+    facts: list[AggregateFact],
+) -> tuple[tuple[ConceptAlignment, ...], list[ConceptAlignmentIssue]]:
+    alignments: dict[tuple[str | None, ...], ConceptAlignment] = {}
+    errors = []
+    for index, fact in enumerate(facts):
         measure = fact.measure
+        if measure.source_concept is None and measure.concept_relation is None:
+            continue
+        field = _malformed_alignment_field(fact)
+        if field:
+            errors.append(
+                ConceptAlignmentIssue(
+                    code="malformed_concept_alignment",
+                    message=f"Fact {index} field {field} must be a string if supplied.",
+                )
+            )
+            continue
         if not measure.source_concept or not measure.concept_relation:
             continue
-        alignment = ConceptAlignment(
+        key = (
+            measure.concept,
+            measure.source_concept,
+            measure.concept_relation,
+            measure.concept_authority,
+            measure.concept_evidence_url,
+            measure.concept_evidence_notes,
+            measure.legal_vintage,
+        )
+        if key in alignments:
+            continue
+        alignments[key] = ConceptAlignment(
             canonical_concept=measure.concept,
             source_concept=measure.source_concept,
             relation=measure.concept_relation,
@@ -100,8 +132,26 @@ def collect_concept_alignments(
             evidence_notes=measure.concept_evidence_notes,
             legal_vintage=measure.legal_vintage,
         )
-        alignments.setdefault(alignment, None)
-    return tuple(alignments.keys())
+    return tuple(alignments.values()), errors
+
+
+def _malformed_alignment_field(fact: AggregateFact) -> str | None:
+    if not isinstance(fact.measure.concept, str):
+        return "measure.concept"
+    for field in (
+        "source_concept",
+        "concept_relation",
+        "concept_authority",
+        "concept_evidence_url",
+        "concept_evidence_notes",
+        "legal_vintage",
+    ):
+        value = getattr(fact.measure, field)
+        if value is not None and not isinstance(value, str):
+            return f"measure.{field}"
+    if fact.source_record_id is not None and not isinstance(fact.source_record_id, str):
+        return "source_record_id"
+    return None
 
 
 DEFAULT_AXIOM_VALIDATE_TIMEOUT_SECONDS = 30.0
@@ -115,8 +165,15 @@ def validate_concept_alignments(
     axiom_timeout: float = DEFAULT_AXIOM_VALIDATE_TIMEOUT_SECONDS,
 ) -> ConceptAlignmentReport:
     """Validate Chronicle concept alignments against optional Axiom CLI metadata."""
-    alignments = collect_concept_alignments(facts)
-    errors = list(_alignment_metadata_errors(alignments))
+    if (
+        isinstance(axiom_timeout, bool)
+        or not isinstance(axiom_timeout, (int, float))
+        or not math.isfinite(axiom_timeout)
+        or axiom_timeout <= 0
+    ):
+        raise ValueError("axiom_timeout must be a finite, positive number.")
+    alignments, errors = _collect_concept_alignments(facts)
+    errors.extend(_alignment_metadata_errors(alignments))
     warnings: list[ConceptAlignmentIssue] = []
     checked_count = 0
 
@@ -246,7 +303,6 @@ def _run_axiom_validate(
             command,
             check=False,
             capture_output=True,
-            text=True,
             timeout=timeout,
         )
     except subprocess.TimeoutExpired:
@@ -260,11 +316,17 @@ def _run_axiom_validate(
             message=f"Axiom CLI validation skipped because command failed to run: {error}",
         ) from None
     try:
-        payload = json.loads(completed.stdout)
+        payload = json.loads(completed.stdout.decode("utf-8"))
+    except UnicodeDecodeError:
+        return _invalid_axiom_result(
+            "invalid_axiom_cli_output",
+            "Axiom CLI stdout is not valid UTF-8.",
+        )
     except json.JSONDecodeError:
         return _invalid_axiom_result(
             "invalid_axiom_cli_output",
-            completed.stderr.strip() or "Axiom CLI did not emit JSON.",
+            completed.stderr.decode("utf-8", errors="replace").strip()
+            or "Axiom CLI did not emit JSON.",
         )
     if not isinstance(payload, dict):
         return _invalid_axiom_result(
@@ -288,7 +350,7 @@ def _resolve_axiom_result(
 ) -> dict[str, Any]:
     """Apply strict boolean/exit-status checks to a parsed Axiom CLI response."""
     response_concept_id = payload.get("concept_id")
-    if response_concept_id is not None and response_concept_id != concept_id:
+    if "concept_id" in payload and response_concept_id != concept_id:
         return _invalid_axiom_result(
             "axiom_cli_concept_mismatch",
             f"Axiom CLI response concept_id {response_concept_id!r} does not "
@@ -302,10 +364,14 @@ def _resolve_axiom_result(
             "Axiom CLI 'valid' field must be a boolean.",
         )
 
-    errors_field = payload.get("errors")
-    has_reported_errors = isinstance(errors_field, list) and bool(errors_field)
+    errors_field = payload.get("errors", [])
+    if not isinstance(errors_field, list):
+        return _invalid_axiom_result(
+            "invalid_axiom_cli_output",
+            "Axiom CLI 'errors' field must be a list.",
+        )
 
-    if valid_field and has_reported_errors:
+    if valid_field and errors_field:
         return _invalid_axiom_result(
             "axiom_cli_contradictory_response",
             "Axiom CLI reported valid=true alongside validation errors.",

@@ -3,7 +3,11 @@
 from __future__ import annotations
 
 import json
+import sys
 import textwrap
+from dataclasses import replace
+
+import pytest
 
 from chronicle.concepts import (
     collect_concept_alignments,
@@ -80,25 +84,29 @@ def test_collect_concept_alignments_deduplicates_assertions():
     assert alignments[0].source_concept == SOURCE_CREDIT_CONCEPT
 
 
-def test_collect_concept_alignments_preserves_distinct_fact_evidence():
-    first = _credit_fact(
-        source_record_id="irs_soi.ty2023.synthetic.indian_employment_credit.first",
+def test_collect_concept_alignments_keeps_first_row_of_one_measure():
+    first = _credit_fact(source_record_id="first")
+    second = replace(
+        first, source_record_id="second", filters={"filing_status": "single"}
     )
-    second = _credit_fact(
-        source_record_id="irs_soi.ty2023.synthetic.indian_employment_credit.second",
-        measure=Measure(
-            concept=AXIOM_CREDIT_CONCEPT,
-            unit="usd",
-            source_concept=SOURCE_CREDIT_CONCEPT,
-            concept_relation="exact",
-            concept_authority="ledger-us",
-            concept_evidence_notes=(
-                "A second, independently sourced assertion of the same "
-                "canonical/source concept pair with different evidence."
-            ),
-            legal_vintage="tax_year_2023",
-        ),
-    )
+
+    assert build_fact_key(first) != build_fact_key(second)
+    (alignment,) = collect_concept_alignments([first, second])
+
+    assert alignment.fact_key == build_fact_key(first)
+    assert alignment.source_record_id == first.source_record_id
+
+
+@pytest.mark.parametrize(
+    "evidence",
+    [
+        {"concept_evidence_notes": "Independent evidence for this credit."},
+        {"concept_evidence_url": "https://example.org/credit"},
+    ],
+)
+def test_collect_concept_alignments_preserves_distinct_fact_evidence(evidence):
+    first = _credit_fact()
+    second = replace(first, measure=replace(first.measure, **evidence))
 
     alignments = collect_concept_alignments([first, second])
 
@@ -109,20 +117,51 @@ def test_collect_concept_alignments_preserves_distinct_fact_evidence():
     assert alignments[1].fact_key == build_fact_key(second)
     assert alignments[1].source_record_id == second.source_record_id
     assert alignments[1].evidence_notes == second.measure.concept_evidence_notes
+    assert alignments[1].evidence_url == second.measure.concept_evidence_url
 
 
 def test_collect_concept_alignments_keeps_stable_input_order():
+    fact = _credit_fact()
     facts = [
-        _credit_fact(source_record_id=f"irs_soi.ty2023.synthetic.record.{index}")
-        for index in range(3)
+        replace(
+            fact,
+            source_record_id=str(index),
+            measure=replace(fact.measure, concept_authority=f"authority-{index}"),
+        )
+        for index in (2, 0, 2, 1)
     ]
 
     alignments = collect_concept_alignments(facts)
 
-    assert len(alignments) == 3
-    assert [alignment.source_record_id for alignment in alignments] == [
-        fact.source_record_id for fact in facts
-    ]
+    assert [alignment.source_record_id for alignment in alignments] == ["2", "0", "1"]
+
+
+@pytest.mark.parametrize(
+    "field, value",
+    [
+        ("source_concept", []),
+        ("concept_relation", {}),
+        ("concept_authority", 1),
+        ("concept_evidence_url", {}),
+        ("concept_evidence_notes", []),
+        ("legal_vintage", 2023),
+        ("source_record_id", []),
+    ],
+)
+def test_malformed_alignment_names_the_field(field, value):
+    fact = _credit_fact()
+    if field == "source_record_id":
+        bad = replace(fact, source_record_id=value)
+    else:
+        bad = replace(fact, measure=replace(fact.measure, **{field: value}))
+
+    with pytest.raises(ValueError, match=field):
+        collect_concept_alignments([bad])
+    report = validate_concept_alignments([bad, fact])
+
+    assert report.alignment_count == 1
+    assert [error.code for error in report.errors] == ["malformed_concept_alignment"]
+    assert field in report.errors[0].message
 
 
 def test_missing_evidence_is_not_hidden_by_a_sibling_records_evidence():
@@ -181,6 +220,7 @@ def test_validate_concept_alignments_checks_encoded_axiom_concept(tmp_path):
         [_credit_fact()],
         axiom_command=[str(axiom_cli)],
         axiom_roots=[tmp_path / "rules-us"],
+        axiom_timeout=5,
     )
 
     assert report.valid
@@ -274,6 +314,34 @@ def test_validate_concept_alignments_rejects_missing_valid_field(tmp_path):
     assert not report.valid
     assert report.checked_count == 1
     assert [error.code for error in report.errors] == ["axiom_concept_invalid"]
+    assert "'valid' field must be a boolean" in report.errors[0].message
+
+
+@pytest.mark.parametrize(
+    "stdout, stderr, diagnostic",
+    [
+        (b'{"valid":true,"note":"\xff"}', b"", "UTF-8"),
+        (b'{"valid":true}', b"\xff", None),
+        (b"not JSON", b"bad input: \xff", "bad input: \ufffd"),
+    ],
+)
+def test_axiom_cli_decodes_stdout_strictly_and_replaces_bad_stderr(
+    stdout, stderr, diagnostic
+):
+    script = (
+        f"import sys\nsys.stdout.buffer.write({stdout!r})\n"
+        f"sys.stderr.buffer.write({stderr!r})"
+    )
+    report = validate_concept_alignments(
+        [_credit_fact()], axiom_command=[sys.executable, "-c", script]
+    )
+
+    assert report.checked_count == 1
+    if diagnostic is None:
+        assert report.valid
+    else:
+        assert [error.code for error in report.errors] == ["axiom_concept_invalid"]
+        assert diagnostic in report.errors[0].message
 
 
 def test_validate_concept_alignments_rejects_non_object_json(tmp_path):
@@ -326,13 +394,40 @@ def test_validate_concept_alignments_rejects_contradictory_valid_true_with_error
     assert not report.valid
     assert report.checked_count == 1
     assert [error.code for error in report.errors] == ["axiom_concept_invalid"]
+    assert "alongside validation errors" in report.errors[0].message
 
 
-def test_validate_concept_alignments_rejects_mismatched_concept_id(tmp_path):
+@pytest.mark.parametrize("errors", [{"message": "missing"}, "missing", 1, None])
+def test_validate_concept_alignments_rejects_non_list_errors_field(tmp_path, errors):
+    command = _write_scripted_axiom_cli(
+        tmp_path, stdout_payload={"valid": True, "errors": errors}, exit_code=0
+    )
+    report = validate_concept_alignments([_credit_fact()], axiom_command=[str(command)])
+
+    assert report.checked_count == 1
+    assert [error.code for error in report.errors] == ["axiom_concept_invalid"]
+    assert "'errors' field must be a list" in report.errors[0].message
+
+
+@pytest.mark.parametrize("payload", [{"valid": True, "errors": []}, {"valid": True}])
+def test_validate_concept_alignments_accepts_absent_concept_id(tmp_path, payload):
+    command = _write_scripted_axiom_cli(tmp_path, stdout_payload=payload, exit_code=0)
+    report = validate_concept_alignments([_credit_fact()], axiom_command=[str(command)])
+
+    assert report.checked_count == 1
+    assert report.valid
+
+
+@pytest.mark.parametrize(
+    "concept_id", [MISSING_CTC_CONCEPT, None], ids=["wrong", "null"]
+)
+def test_validate_concept_alignments_rejects_mismatched_concept_id(
+    tmp_path, concept_id
+):
     axiom_cli = _write_scripted_axiom_cli(
         tmp_path,
         stdout_payload={
-            "concept_id": MISSING_CTC_CONCEPT,
+            "concept_id": concept_id,
             "valid": True,
             "errors": [],
         },
@@ -348,6 +443,20 @@ def test_validate_concept_alignments_rejects_mismatched_concept_id(tmp_path):
     assert not report.valid
     assert report.checked_count == 1
     assert [error.code for error in report.errors] == ["axiom_concept_invalid"]
+    assert "concept_id" in report.errors[0].message
+
+
+@pytest.mark.parametrize(
+    "bad_timeout",
+    [None, float("nan"), float("inf"), float("-inf"), 0, -1, -1.0, True, False, "5"],
+)
+def test_validate_concept_alignments_rejects_invalid_axiom_timeout(bad_timeout):
+    with pytest.raises(ValueError, match="axiom_timeout"):
+        validate_concept_alignments([], axiom_timeout=bad_timeout)
+    with pytest.raises(ValueError, match="axiom_timeout"):
+        validate_concept_alignments(
+            [_credit_fact()], axiom_command=["unused"], axiom_timeout=bad_timeout
+        )
 
 
 def test_validate_concept_alignments_timeout_is_not_a_success(tmp_path):
@@ -364,6 +473,28 @@ def test_validate_concept_alignments_timeout_is_not_a_success(tmp_path):
     assert report.errors == ()
     assert [warning.code for warning in report.warnings] == ["axiom_cli_timeout"]
     assert report.valid
+
+
+def test_missing_command_leaves_all_assertions_unchecked(tmp_path):
+    missing = tmp_path / "nonexistent-validator"
+    first = _credit_fact()
+    second = replace(first, measure=replace(first.measure, concept_authority="other"))
+    report = validate_concept_alignments([first, second], axiom_command=[str(missing)])
+
+    assert report.alignment_count == 2
+    assert report.checked_count == 0
+    assert report.errors == ()
+    assert [warning.code for warning in report.warnings] == ["axiom_cli_unavailable"]
+
+
+def test_zero_exit_cannot_override_explicit_invalid_concept(tmp_path):
+    command = _write_scripted_axiom_cli(
+        tmp_path, stdout_payload={"valid": False, "errors": []}, exit_code=0
+    )
+    report = validate_concept_alignments([_credit_fact()], axiom_command=[str(command)])
+    assert report.checked_count == 1
+    assert not report.valid
+    assert [error.code for error in report.errors] == ["axiom_concept_invalid"]
 
 
 def test_validate_concept_alignments_memoizes_repeated_concept_checks(tmp_path):

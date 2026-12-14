@@ -1,1 +1,1 @@
-Keep every distinct concept alignment's evidence, and treat an Axiom validation as valid only when the CLI exits cleanly, reports a boolean, names the requested concept and lists no errors.
+Group alignments by `canonical_concept`, `source_concept`, `relation`, `authority`, `evidence_url`, `evidence_notes` and `legal_vintage` in first-seen order. Keep each group's first `fact_key` and `source_record_id`. Require Axiom to exit 0 and return boolean `true` for `valid`. The `concept_id`, if supplied, must match the request. The `errors` field, if supplied, must be an empty list.
