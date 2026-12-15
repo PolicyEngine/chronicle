@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 import subprocess
 from dataclasses import asdict, dataclass
 from pathlib import Path
@@ -134,11 +135,21 @@ def _collect_concept_alignments(
     return tuple(alignments.values()), errors
 
 
+def _axiom_argument_error(value: str) -> str | None:
+    if "\x00" in value:
+        return "must not contain NUL"
+    try:
+        os.fsencode(value)
+    except UnicodeEncodeError:
+        return "cannot be encoded for the Axiom CLI"
+    return None
+
+
 def _malformed_alignment_field(fact: AggregateFact) -> str | None:
     if not isinstance(fact.measure.concept, str):
         return "measure.concept must be a string"
-    if "\x00" in fact.measure.concept:
-        return "measure.concept must not contain NUL"
+    if error := _axiom_argument_error(fact.measure.concept):
+        return f"measure.concept {error}"
     for field in (
         "source_concept",
         "concept_relation",
@@ -176,8 +187,9 @@ def validate_concept_alignments(
             "axiom_timeout must be positive and no greater than "
             f"{MAX_AXIOM_VALIDATE_TIMEOUT_SECONDS} seconds."
         )
-    if any("\x00" in str(root) for root in axiom_roots):
-        raise ValueError("axiom_roots must not contain NUL.")
+    for root in axiom_roots:
+        if error := _axiom_argument_error(str(root)):
+            raise ValueError(f"axiom_roots {error}.")
     alignments, errors = _collect_concept_alignments(facts)
     errors.extend(_alignment_metadata_errors(alignments))
     warnings: list[ConceptAlignmentIssue] = []
@@ -377,8 +389,13 @@ def _resolve_axiom_result(
     returncode: int,
 ) -> dict[str, Any]:
     """Apply strict boolean/exit-status checks to a parsed Axiom CLI response."""
-    response_concept_id = payload.get("concept_id")
-    if "concept_id" in payload and response_concept_id != concept_id:
+    response_concept_id = payload.get("concept_id", concept_id)
+    if not isinstance(response_concept_id, str):
+        return _invalid_axiom_result(
+            "invalid_axiom_cli_output",
+            "Axiom CLI 'concept_id' field must be a string.",
+        )
+    if response_concept_id != concept_id:
         return _invalid_axiom_result(
             "axiom_cli_concept_mismatch",
             f"Axiom CLI response concept_id {response_concept_id!r} does not "
@@ -417,6 +434,8 @@ def _axiom_error_message(result: dict[str, Any]) -> str:
     errors = result.get("errors")
     if isinstance(errors, list) and errors:
         first = errors[0]
-        if isinstance(first, dict) and first.get("message"):
-            return str(first["message"])
+        if isinstance(first, dict):
+            message = first.get("message")
+            if isinstance(message, str) and message:
+                return message
     return "Axiom CLI reported invalid concept."

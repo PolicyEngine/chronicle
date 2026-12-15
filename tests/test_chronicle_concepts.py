@@ -24,6 +24,7 @@ from chronicle.core import (
     build_fact_key,
 )
 from chronicle.harness import main as harness_main
+from chronicle.harness import validate_concept_alignment_file
 from chronicle.store import save_facts_jsonl
 
 AXIOM_CREDIT_CONCEPT = "us:statutes/26/45A/a#indian_employment_credit"
@@ -219,6 +220,33 @@ def test_nul_in_axiom_root_is_rejected_before_launch(tmp_path):
             [_credit_fact()],
             axiom_command=[str(command)],
             axiom_roots=[tmp_path, "a\x00b"],
+        )
+    assert json.loads(call_log.read_text()) == []
+
+
+def test_unencodable_concept_in_jsonl_skips_only_that_fact(tmp_path):
+    good = _credit_fact()
+    bad = replace(good, measure=replace(good.measure, concept="a\ud800b"))
+    fact_path = tmp_path / "facts.jsonl"
+    save_facts_jsonl([bad, good], fact_path)
+    command, call_log = _write_call_counting_axiom_cli(tmp_path)
+
+    report = validate_concept_alignment_file(fact_path, axiom_command=[str(command)])
+
+    assert [error.code for error in report.errors] == ["malformed_concept_alignment"]
+    assert "measure.concept" in report.errors[0].message
+    assert report.alignment_count == report.checked_count == 1
+    assert report.alignments[0].canonical_concept == AXIOM_CREDIT_CONCEPT
+    assert json.loads(call_log.read_text()) == [AXIOM_CREDIT_CONCEPT]
+
+
+def test_unencodable_axiom_root_is_rejected_before_launch(tmp_path):
+    command, call_log = _write_call_counting_axiom_cli(tmp_path)
+    with pytest.raises(ValueError, match="axiom_roots.*encod"):
+        validate_concept_alignments(
+            [_credit_fact()],
+            axiom_command=[str(command)],
+            axiom_roots=[tmp_path, tmp_path / "a\ud800b"],
         )
     assert json.loads(call_log.read_text()) == []
 
@@ -446,6 +474,47 @@ def test_axiom_parse_failure_allows_next_concept(tmp_path, stdout):
     assert report.checked_count == 2
     assert [error.code for error in report.errors] == ["axiom_concept_invalid"]
     assert report.errors[0].canonical_concept == MISSING_CTC_CONCEPT
+
+
+@pytest.mark.parametrize(
+    "prefix, suffix, diagnostic",
+    [
+        (
+            b'{"valid":true,"concept_id":',
+            b"}",
+            "Axiom CLI 'concept_id' field must be a string.",
+        ),
+        (
+            b'{"valid":false,"errors":[{"message":',
+            b"}]}",
+            "Axiom CLI reported invalid concept.",
+        ),
+    ],
+    ids=["concept-id", "error-message"],
+)
+def test_axiom_non_string_field_allows_next_concept(
+    tmp_path, prefix, suffix, diagnostic
+):
+    good = _credit_fact()
+    bad = replace(good, measure=replace(good.measure, concept=MISSING_CTC_CONCEPT))
+    # Decoding and formatting hit different, platform-dependent stack limits.
+    for depth in (50_000, 43_000, 1):
+        nested = b"[" * depth + b"0" + b"]" * depth
+        command = _write_raw_stdout_axiom_cli(
+            tmp_path,
+            prefix + nested + suffix,
+            exit_code=0,
+            valid_concept=AXIOM_CREDIT_CONCEPT,
+        )
+        report = validate_concept_alignments([bad, good], axiom_command=[str(command)])
+
+        assert report.alignment_count == report.checked_count == 2
+        (error,) = report.errors
+        assert error.code == "axiom_concept_invalid"
+        assert error.canonical_concept == MISSING_CTC_CONCEPT
+        if not error.message.startswith("Could not decode Axiom CLI JSON"):
+            break
+    assert error.message == diagnostic
 
 
 def test_validate_concept_alignments_rejects_non_object_json(tmp_path):
