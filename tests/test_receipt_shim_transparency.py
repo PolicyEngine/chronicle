@@ -87,14 +87,27 @@ PREFIX_LINE_COUNT = int(
         "prefixLineCount"
     ]
 )
-RELEASE_CHAIN_OK = re.compile(
-    rb"release chain OK: "
-    + str(RELEASE_COUNT).encode("ascii")
-    + rb" releases, HEAD="
-    + re.escape(NEW_RELEASE_STEM.encode("ascii"))
-    + rb"\.json, digicert=\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z, "
-    + rb"freetsa=\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z\n"
-)
+# Receipt prints a genTime's fraction of a second when it is nonzero. FreeTSA
+# began issuing sub-second genTimes in December 2026: the release proposed in
+# chronicle#489 carried freetsa=2026-12-15T11:03:48.872000Z.
+_RECEIPT_TIME = rb"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,6})?Z"
+
+
+def _release_chain_ok(release_count: int, head_stem: str) -> re.Pattern[bytes]:
+    return re.compile(
+        rb"release chain OK: "
+        + str(release_count).encode("ascii")
+        + rb" releases, HEAD="
+        + re.escape(head_stem.encode("ascii"))
+        + rb"\.json, digicert="
+        + _RECEIPT_TIME
+        + rb", freetsa="
+        + _RECEIPT_TIME
+        + rb"\n"
+    )
+
+
+RELEASE_CHAIN_OK = _release_chain_ok(RELEASE_COUNT, NEW_RELEASE_STEM)
 APPEND_GATE_OK = (
     f"thesis-facts append check OK: {CANDIDATE_LINE_COUNT} rows, "
     f"immutable prefix {PREFIX_LINE_COUNT}, "
@@ -335,15 +348,33 @@ def test_shim_verifies_the_live_release_chain() -> None:
     )
     assert shim.returncode == 0, shim.stderr
     assert shim.stderr == b""
-    assert re.fullmatch(
-        rb"release chain OK: "
-        + str(len(live)).encode("ascii")
-        + rb" releases, HEAD="
-        + re.escape(live[-1].stem.encode("ascii"))
-        + rb"\.json, digicert=\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z, "
-        + rb"freetsa=\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z\n",
-        shim.stdout,
-    ), shim.stdout
+    pattern = _release_chain_ok(len(live), live[-1].stem)
+    assert pattern.fullmatch(shim.stdout), shim.stdout
+
+
+@pytest.mark.parametrize(
+    ("freetsa", "accepted"),
+    [
+        (b"2026-12-15T11:03:48.872000Z", True),
+        (b"2026-12-15T11:03:48.8Z", True),
+        (b"2026-12-15T11:03:48Z", True),
+        (b"2026-12-15T11:03:48.Z", False),
+        (b"2026-12-15T11:03:48.8720001Z", False),
+        (b"2026-12-15T11:03:48,872Z", False),
+        (b"2026-12-15T11:03:48.872000", False),
+    ],
+)
+def test_release_chain_line_takes_whole_or_subsecond_receipt_times(
+    freetsa: bytes, accepted: bool
+) -> None:
+    # What the shim printed for chronicle#489, the first release with a
+    # sub-second FreeTSA genTime, with the FreeTSA time varied.
+    line = (
+        b"release chain OK: 37 releases, HEAD=0036-6746aa3794415417.json, "
+        b"digicert=2026-12-15T11:03:48Z, freetsa=" + freetsa + b"\n"
+    )
+    pattern = _release_chain_ok(37, "0036-6746aa3794415417")
+    assert (pattern.fullmatch(line) is not None) is accepted
 
 
 def _flip_middle_byte(path: pathlib.Path) -> None:
