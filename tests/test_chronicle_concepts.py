@@ -454,26 +454,34 @@ def test_axiom_rejects_repeated_fields_and_constants(tmp_path, stdout, diagnosti
     assert diagnostic in report.errors[0].message
 
 
-@pytest.mark.parametrize(
-    "stdout",
-    [
-        b'{"valid":' + b"9" * 5000 + b"}",
-        b'{"valid":true,"data":' + b"[" * 100_000 + b"0" + b"]" * 100_000 + b"}",
-    ],
-    ids=["oversized-integer", "deep-nesting"],
-)
-def test_axiom_parse_failure_allows_next_concept(tmp_path, stdout):
+@pytest.mark.parametrize("too_deep", [False, True], ids=["oversized-integer", "depth"])
+def test_axiom_parse_failure_allows_next_concept(tmp_path, monkeypatch, too_deep):
+    stdout = (
+        b'{"valid":true,"data":[]}' if too_deep else b'{"valid":' + b"9" * 5000 + b"}"
+    )
     good = _credit_fact()
     bad = replace(good, measure=replace(good.measure, concept=MISSING_CTC_CONCEPT))
     command = _write_raw_stdout_axiom_cli(
         tmp_path, stdout, exit_code=0, valid_concept=AXIOM_CREDIT_CONCEPT
     )
+    if too_deep:
+        # The nesting depth that fails to decode depends on the platform's stack,
+        # so raise the decoder's error for this response directly.
+        decode = json.loads
+
+        def loads(text, **kwargs):
+            if '"data"' in text:
+                raise RecursionError("maximum recursion depth exceeded")
+            return decode(text, **kwargs)
+
+        monkeypatch.setattr(json, "loads", loads)
 
     report = validate_concept_alignments([bad, good], axiom_command=[str(command)])
 
     assert report.checked_count == 2
     assert [error.code for error in report.errors] == ["axiom_concept_invalid"]
     assert report.errors[0].canonical_concept == MISSING_CTC_CONCEPT
+    assert report.errors[0].message.startswith("Could not decode Axiom CLI JSON")
 
 
 @pytest.mark.parametrize(
