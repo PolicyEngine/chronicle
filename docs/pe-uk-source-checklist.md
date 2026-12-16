@@ -301,9 +301,9 @@ Not ported:
 Published area inputs requested in
 [#412](https://github.com/PolicyEngine/chronicle/issues/412) for
 PolicyEngine/microcosm#931, which draws each household's output area conditioned on its
-FRS deprivation decile and council tax band. uk-data has no such input. All 23 are
-raw-only registrations (no package, alias, bundle entry or fact). Field contracts, checks
-and gaps are in
+FRS deprivation decile and council tax band. uk-data has no such input. All 23 were
+registered raw-only (no package, alias, bundle entry or fact); chronicle#493 later parsed
+the StatsWales band D composition into facts. Field contracts, checks and gaps are in
 [`docs/data-sources/uk-geography-first-area-inputs.md`](data-sources/uk-geography-first-area-inputs.md).
 
 - **Deprivation by small area**, at both candidate vintages:
@@ -704,6 +704,28 @@ One package adds 487 facts; field contracts and caveats are in
   - The issue names workbook 2, which has no equivalised decile table for all households.
 - Not ported: the detailed items, the groups' income boundaries, the percentage and quintile
   tables, workbook 2 and earlier editions.
+
+## Beyond parity — Welsh band D and council tax base by authority (chronicle#493)
+
+Published facts for Microcosm's council tax check by authority
+(PolicyEngine/microcosm#2116), item 1 of
+[chronicle#493](https://github.com/PolicyEngine/chronicle/issues/493). Two packages add
+3,062 facts from two StatsWales CSV exports Chronicle already pins; field contracts and
+caveats are in
+[`docs/data-sources/uk-welsh-band-d-taxbase-facts-493.md`](data-sources/uk-welsh-band-d-taxbase-facts-493.md).
+
+- **Band D composition** (`welshgov-band-d-council-tax-composition-1993-94-to-2026-27`,
+  2,970 facts): the average band D and its county council, community council and police
+  elements, for Wales and its 22 billing authorities from 1996-97 to 2026-27, and Wales's
+  average band D for 1993-94 to 1995-96. The 1996-97 to 2000-01 reorganisation reduction
+  scheme row is ported too, so that the elements add to the average in those years.
+- **Council tax base** (`welshgov-council-tax-base-2023-24-to-2026-27`, 92 facts): CT1 line
+  E5, the tax base for tax-setting purposes in band D equivalents, for Wales and its 22
+  billing authorities, 2023-24 to 2026-27.
+- Not ported: the percentage change rows, the county element with community councils (the
+  sum of two ported elements), CT1 lines E1 to E4 and E6, and E5 before 2023-24.
+- Items 2 to 4 of #493 ask only for sources to be found and confirmed; nothing is packaged
+  for them.
 
 ## Consumer contracts
 

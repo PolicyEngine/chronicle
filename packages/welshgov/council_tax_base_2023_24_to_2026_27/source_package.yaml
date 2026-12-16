@@ -1,0 +1,1835 @@
+# StatsWales, 'Council tax dwellings by authority and band'
+# (https://stats.gov.wales/en-GB/062488e2-3fd6-4755-9b0b-a64547fc570f; Welsh Government
+# accredited official statistics from the councils' council tax dwellings (CT1) returns;
+# revision 4, published 26 January 2026): line E5, the council tax base for tax-setting
+# purposes, for PolicyEngine/chronicle#493 item 1 (Microcosm's council tax check by
+# authority, PolicyEngine/microcosm#2116). Written by scripts/build_uk_493_packages.py.
+# The CSV is the one welshgov-council-tax-dwellings-2023-24-to-2026-27 pins (sha256
+# fbef9c20…; the API returned the same bytes on 2026-12-16). That package leaves out the
+# band D equivalent and tax base rows; this one reads line E5 for the same four financial
+# years.
+#
+# Ported: 'E5 - Tax setting taxbase', in band D equivalent dwellings, for Wales ('Total
+# Unitary Authorities') and its 22 billing authorities, 2023-24 to 2026-27, as
+# welshgov.council_tax.council_tax_base, the Welsh counterpart of England's
+# mhclg.council_tax.council_tax_base ('Council tax base for council tax setting
+# purposes'). The dataset defines E5 as E3 + E4: E3 is the band D equivalent dwellings
+# after discounts (E1) adjusted for the authority's collection rate (E2), and E4 the
+# authority's estimate of what the Secretary of State for Defence is likely to pay for
+# class O dwellings. E1 equals line C4 (total discounted band D equivalent dwellings) in
+# every ported cell, so E5 includes the long-term empty property and second homes
+# adjustment, the discounts and premiums, that line C8 leaves out. The CT1 survey runs
+# from October to December and reports in early January, about three months before the
+# financial year whose tax base it records; each year is stored by that financial year's
+# opening year.
+#
+# Not ported: lines E1 to E4; line E6, the 100% tax base for revenue support grant, which
+# the dataset defines as E1 + E4 but which in every ported cell equals C8 + E4, without
+# the long-term empty property and second homes adjustment; and line E5 before 2023-24,
+# which PolicyEngine/chronicle#493 does not ask for. Codes and names as in
+# welshgov-band-d-council-tax-composition-1993-94-to-2026-27; every row is a
+# geography-only total.
+#
+# Parity, asserted by the generator and the tests: E5 = E3 + E4 and E1 = C4 within 0.011
+# in every ported cell (92 checks each), and E6 = C8 + E4 as well; the 22 authorities add
+# to the Wales row within 0.12 in each year (4 checks); and in 2026-27 each authority's E5
+# times its band D county council element with community councils
+# (welshgov-band-d-council-tax-composition-1993-94-to-2026-27) gives the council tax
+# income of Table 3 in welshgov-council-tax-levels-2026-27 to within a relative 3.8e-06
+# (22 checks). The tests also check 2024-25 against Table 3 of the 2024-25 release
+# (welshgov-council-tax-levels-2024-25), printed to £0.1m. Wales: 1,262,523.44 band D
+# equivalents in 2023-24 and 1,302,383.24 in 2026-27. 92 facts.
+schema_version: ledger.source_package.v1
+package_id: welshgov-council-tax-base-2023-24-to-2026-27
+label: 'StatsWales council tax dwellings (CT1): council tax base for tax-setting purposes (line E5) by
+  billing authority, 2023-24 to 2026-27'
+dimension_labels:
+  geography: Geography
+artifact:
+  source_name: welshgov
+  source_table: 'StatsWales: Council tax dwellings by authority and band (CT1 returns), full-dataset CSV
+    export'
+  resource_package: db
+  resource_directory: data/welshgov/council_tax_dwellings_2023_24_to_2026_27
+  manifest: manifest.yaml
+  vintage: statswales_ct1_revision_4_2026_01_26
+  extracted_at: '2026-12-16'
+  extraction_method: delimited text full-row parse with the CT1 line E5 observations selected for financial
+    years 2023-24 to 2026-27
+  parser: delimited_text_full_rows
+  sheet_name: statswales_council_tax_dwellings_by_authority_and_band.csv
+  artifact_year: 2026
+  selected_rows:
+  - {Year: 2023-24, Row: E5 - Tax setting taxbase, Band: Total, Authority: Total Unitary Authorities}
+  - {Year: 2023-24, Row: E5 - Tax setting taxbase, Band: Total, Authority: Isle of Anglesey}
+  - {Year: 2023-24, Row: E5 - Tax setting taxbase, Band: Total, Authority: Gwynedd}
+  - {Year: 2023-24, Row: E5 - Tax setting taxbase, Band: Total, Authority: Conwy}
+  - {Year: 2023-24, Row: E5 - Tax setting taxbase, Band: Total, Authority: Denbighshire}
+  - {Year: 2023-24, Row: E5 - Tax setting taxbase, Band: Total, Authority: Flintshire}
+  - {Year: 2023-24, Row: E5 - Tax setting taxbase, Band: Total, Authority: Wrexham}
+  - {Year: 2023-24, Row: E5 - Tax setting taxbase, Band: Total, Authority: Powys}
+  - {Year: 2023-24, Row: E5 - Tax setting taxbase, Band: Total, Authority: Ceredigion}
+  - {Year: 2023-24, Row: E5 - Tax setting taxbase, Band: Total, Authority: Pembrokeshire}
+  - {Year: 2023-24, Row: E5 - Tax setting taxbase, Band: Total, Authority: Carmarthenshire}
+  - {Year: 2023-24, Row: E5 - Tax setting taxbase, Band: Total, Authority: Swansea}
+  - {Year: 2023-24, Row: E5 - Tax setting taxbase, Band: Total, Authority: Neath Port Talbot}
+  - {Year: 2023-24, Row: E5 - Tax setting taxbase, Band: Total, Authority: Bridgend}
+  - {Year: 2023-24, Row: E5 - Tax setting taxbase, Band: Total, Authority: Vale of Glamorgan}
+  - {Year: 2023-24, Row: E5 - Tax setting taxbase, Band: Total, Authority: Rhondda Cynon Taf}
+  - {Year: 2023-24, Row: E5 - Tax setting taxbase, Band: Total, Authority: Merthyr Tydfil}
+  - {Year: 2023-24, Row: E5 - Tax setting taxbase, Band: Total, Authority: Caerphilly}
+  - {Year: 2023-24, Row: E5 - Tax setting taxbase, Band: Total, Authority: Blaenau Gwent}
+  - {Year: 2023-24, Row: E5 - Tax setting taxbase, Band: Total, Authority: Torfaen}
+  - {Year: 2023-24, Row: E5 - Tax setting taxbase, Band: Total, Authority: Monmouthshire}
+  - {Year: 2023-24, Row: E5 - Tax setting taxbase, Band: Total, Authority: Newport}
+  - {Year: 2023-24, Row: E5 - Tax setting taxbase, Band: Total, Authority: Cardiff}
+  - {Year: 2024-25, Row: E5 - Tax setting taxbase, Band: Total, Authority: Total Unitary Authorities}
+  - {Year: 2024-25, Row: E5 - Tax setting taxbase, Band: Total, Authority: Isle of Anglesey}
+  - {Year: 2024-25, Row: E5 - Tax setting taxbase, Band: Total, Authority: Gwynedd}
+  - {Year: 2024-25, Row: E5 - Tax setting taxbase, Band: Total, Authority: Conwy}
+  - {Year: 2024-25, Row: E5 - Tax setting taxbase, Band: Total, Authority: Denbighshire}
+  - {Year: 2024-25, Row: E5 - Tax setting taxbase, Band: Total, Authority: Flintshire}
+  - {Year: 2024-25, Row: E5 - Tax setting taxbase, Band: Total, Authority: Wrexham}
+  - {Year: 2024-25, Row: E5 - Tax setting taxbase, Band: Total, Authority: Powys}
+  - {Year: 2024-25, Row: E5 - Tax setting taxbase, Band: Total, Authority: Ceredigion}
+  - {Year: 2024-25, Row: E5 - Tax setting taxbase, Band: Total, Authority: Pembrokeshire}
+  - {Year: 2024-25, Row: E5 - Tax setting taxbase, Band: Total, Authority: Carmarthenshire}
+  - {Year: 2024-25, Row: E5 - Tax setting taxbase, Band: Total, Authority: Swansea}
+  - {Year: 2024-25, Row: E5 - Tax setting taxbase, Band: Total, Authority: Neath Port Talbot}
+  - {Year: 2024-25, Row: E5 - Tax setting taxbase, Band: Total, Authority: Bridgend}
+  - {Year: 2024-25, Row: E5 - Tax setting taxbase, Band: Total, Authority: Vale of Glamorgan}
+  - {Year: 2024-25, Row: E5 - Tax setting taxbase, Band: Total, Authority: Rhondda Cynon Taf}
+  - {Year: 2024-25, Row: E5 - Tax setting taxbase, Band: Total, Authority: Merthyr Tydfil}
+  - {Year: 2024-25, Row: E5 - Tax setting taxbase, Band: Total, Authority: Caerphilly}
+  - {Year: 2024-25, Row: E5 - Tax setting taxbase, Band: Total, Authority: Blaenau Gwent}
+  - {Year: 2024-25, Row: E5 - Tax setting taxbase, Band: Total, Authority: Torfaen}
+  - {Year: 2024-25, Row: E5 - Tax setting taxbase, Band: Total, Authority: Monmouthshire}
+  - {Year: 2024-25, Row: E5 - Tax setting taxbase, Band: Total, Authority: Newport}
+  - {Year: 2024-25, Row: E5 - Tax setting taxbase, Band: Total, Authority: Cardiff}
+  - {Year: 2025-26, Row: E5 - Tax setting taxbase, Band: Total, Authority: Total Unitary Authorities}
+  - {Year: 2025-26, Row: E5 - Tax setting taxbase, Band: Total, Authority: Isle of Anglesey}
+  - {Year: 2025-26, Row: E5 - Tax setting taxbase, Band: Total, Authority: Gwynedd}
+  - {Year: 2025-26, Row: E5 - Tax setting taxbase, Band: Total, Authority: Conwy}
+  - {Year: 2025-26, Row: E5 - Tax setting taxbase, Band: Total, Authority: Denbighshire}
+  - {Year: 2025-26, Row: E5 - Tax setting taxbase, Band: Total, Authority: Flintshire}
+  - {Year: 2025-26, Row: E5 - Tax setting taxbase, Band: Total, Authority: Wrexham}
+  - {Year: 2025-26, Row: E5 - Tax setting taxbase, Band: Total, Authority: Powys}
+  - {Year: 2025-26, Row: E5 - Tax setting taxbase, Band: Total, Authority: Ceredigion}
+  - {Year: 2025-26, Row: E5 - Tax setting taxbase, Band: Total, Authority: Pembrokeshire}
+  - {Year: 2025-26, Row: E5 - Tax setting taxbase, Band: Total, Authority: Carmarthenshire}
+  - {Year: 2025-26, Row: E5 - Tax setting taxbase, Band: Total, Authority: Swansea}
+  - {Year: 2025-26, Row: E5 - Tax setting taxbase, Band: Total, Authority: Neath Port Talbot}
+  - {Year: 2025-26, Row: E5 - Tax setting taxbase, Band: Total, Authority: Bridgend}
+  - {Year: 2025-26, Row: E5 - Tax setting taxbase, Band: Total, Authority: Vale of Glamorgan}
+  - {Year: 2025-26, Row: E5 - Tax setting taxbase, Band: Total, Authority: Rhondda Cynon Taf}
+  - {Year: 2025-26, Row: E5 - Tax setting taxbase, Band: Total, Authority: Merthyr Tydfil}
+  - {Year: 2025-26, Row: E5 - Tax setting taxbase, Band: Total, Authority: Caerphilly}
+  - {Year: 2025-26, Row: E5 - Tax setting taxbase, Band: Total, Authority: Blaenau Gwent}
+  - {Year: 2025-26, Row: E5 - Tax setting taxbase, Band: Total, Authority: Torfaen}
+  - {Year: 2025-26, Row: E5 - Tax setting taxbase, Band: Total, Authority: Monmouthshire}
+  - {Year: 2025-26, Row: E5 - Tax setting taxbase, Band: Total, Authority: Newport}
+  - {Year: 2025-26, Row: E5 - Tax setting taxbase, Band: Total, Authority: Cardiff}
+  - {Year: 2026-27, Row: E5 - Tax setting taxbase, Band: Total, Authority: Total Unitary Authorities}
+  - {Year: 2026-27, Row: E5 - Tax setting taxbase, Band: Total, Authority: Isle of Anglesey}
+  - {Year: 2026-27, Row: E5 - Tax setting taxbase, Band: Total, Authority: Gwynedd}
+  - {Year: 2026-27, Row: E5 - Tax setting taxbase, Band: Total, Authority: Conwy}
+  - {Year: 2026-27, Row: E5 - Tax setting taxbase, Band: Total, Authority: Denbighshire}
+  - {Year: 2026-27, Row: E5 - Tax setting taxbase, Band: Total, Authority: Flintshire}
+  - {Year: 2026-27, Row: E5 - Tax setting taxbase, Band: Total, Authority: Wrexham}
+  - {Year: 2026-27, Row: E5 - Tax setting taxbase, Band: Total, Authority: Powys}
+  - {Year: 2026-27, Row: E5 - Tax setting taxbase, Band: Total, Authority: Ceredigion}
+  - {Year: 2026-27, Row: E5 - Tax setting taxbase, Band: Total, Authority: Pembrokeshire}
+  - {Year: 2026-27, Row: E5 - Tax setting taxbase, Band: Total, Authority: Carmarthenshire}
+  - {Year: 2026-27, Row: E5 - Tax setting taxbase, Band: Total, Authority: Swansea}
+  - {Year: 2026-27, Row: E5 - Tax setting taxbase, Band: Total, Authority: Neath Port Talbot}
+  - {Year: 2026-27, Row: E5 - Tax setting taxbase, Band: Total, Authority: Bridgend}
+  - {Year: 2026-27, Row: E5 - Tax setting taxbase, Band: Total, Authority: Vale of Glamorgan}
+  - {Year: 2026-27, Row: E5 - Tax setting taxbase, Band: Total, Authority: Rhondda Cynon Taf}
+  - {Year: 2026-27, Row: E5 - Tax setting taxbase, Band: Total, Authority: Merthyr Tydfil}
+  - {Year: 2026-27, Row: E5 - Tax setting taxbase, Band: Total, Authority: Caerphilly}
+  - {Year: 2026-27, Row: E5 - Tax setting taxbase, Band: Total, Authority: Blaenau Gwent}
+  - {Year: 2026-27, Row: E5 - Tax setting taxbase, Band: Total, Authority: Torfaen}
+  - {Year: 2026-27, Row: E5 - Tax setting taxbase, Band: Total, Authority: Monmouthshire}
+  - {Year: 2026-27, Row: E5 - Tax setting taxbase, Band: Total, Authority: Newport}
+  - {Year: 2026-27, Row: E5 - Tax setting taxbase, Band: Total, Authority: Cardiff}
+record_sets:
+- record_set_id: welshgov.ct1.fy2023.e5_tax_setting_taxbase
+  provenance_class: administrative
+  assertion: observation
+  record_set_spec_id: uk.local_geography.council_tax.wales_ct1.e5_tax_setting_taxbase.v1
+  source_record_id_prefix: welshgov.ct1.fy2023.e5_tax_setting_taxbase
+  sheet_name: statswales_council_tax_dwellings_by_authority_and_band.csv
+  period_type: fiscal_year
+  period: 2023
+  period_coverage:
+    start_date: '2023-04-01'
+    end_date: '2024-03-31'
+    basis: fiscal
+    source_period_label: 2023-24
+    notes: period.value stores the opening year of the financial year whose tax base the CT1 return records;
+      councils make the return in the autumn before it.
+  geography_id: W92000004
+  geography_level: country
+  geography_name: Wales
+  geography_vintage: gss_2023
+  entity: dwelling
+  entity_role: chargeable_dwelling
+  domain: council_tax
+  groupby_dimension: geography
+  measures:
+  - measure_id: council_tax_base
+    label: E5 - Tax setting taxbase (2023-24)
+    ordinal: 0
+    column: A
+    source_column_id: Data values
+    expected_column_header_row: 1
+    expected_column_header: Data values
+    concept: welshgov.council_tax.council_tax_base
+    source_concept: welshgov.council_tax.council_tax_base
+    concept_relation: source_label
+    concept_authority: welshgov
+    concept_evidence_url: https://stats.gov.wales/en-GB/062488e2-3fd6-4755-9b0b-a64547fc570f
+    concept_evidence_notes: 'StatsWales, ''Council tax dwellings by authority and band'' (Welsh Government;
+      accredited official statistics from the councils'' council tax dwellings (CT1) returns; revision
+      4, published 26 January 2026), row ''E5 - Tax setting taxbase'', band ''Total'', 2023-24. The dataset''s
+      row descriptions define E5 as the council tax base for tax-setting purposes, E3 + E4: E3 is the
+      band D equivalent dwellings after discounts (E1) adjusted for the authority''s collection rate (E2),
+      and E4 the authority''s estimate of what the Secretary of State for Defence is likely to pay for
+      dwellings in exempt class O (armed forces accommodation). E1 equals row ''C4 - Total discounted
+      band D equivalent dwellings'' in every cell ported here, so the tax base includes the long term
+      empty property and second homes adjustment that row ''C8 - Band D equivalents excluding long term
+      empty and second homes adjustment'' leaves out. The survey runs from October to December and reports
+      in early January, about three months before the financial year whose tax base it records (dataset
+      summary). Counted in band D equivalents, as mhclg.council_tax.council_tax_base is for England.'
+    unit: count
+    aggregation: sum
+    expected_cell_type: number
+  rows:
+  - value_id: w92000004
+    label: Wales
+    ordinal: 0
+    row_number: 2
+    expected_row_header_column: F
+    expected_row_header: Total Unitary Authorities
+    geography_id: W92000004
+    geography_level: country
+    geography_name: Wales
+    geography_vintage: gss_2023
+    table_record_kind: total
+    guard_cells:
+    - {column: B, row: 2, expected_value: Taxbase, label: data description}
+    - {column: C, row: 2, expected_value: 2023-24, label: financial year}
+    - {column: D, row: 2, expected_value: E5 - Tax setting taxbase, label: CT1 row}
+    - {column: E, row: 2, expected_value: Total, label: council tax band}
+  - value_id: w06000001
+    label: Isle of Anglesey
+    ordinal: 1
+    row_number: 3
+    expected_row_header_column: F
+    expected_row_header: Isle of Anglesey
+    geography_id: W06000001
+    geography_level: local_authority
+    geography_name: Isle of Anglesey
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - {column: B, row: 3, expected_value: Taxbase, label: data description}
+    - {column: C, row: 3, expected_value: 2023-24, label: financial year}
+    - {column: D, row: 3, expected_value: E5 - Tax setting taxbase, label: CT1 row}
+    - {column: E, row: 3, expected_value: Total, label: council tax band}
+  - value_id: w06000002
+    label: Gwynedd
+    ordinal: 2
+    row_number: 4
+    expected_row_header_column: F
+    expected_row_header: Gwynedd
+    geography_id: W06000002
+    geography_level: local_authority
+    geography_name: Gwynedd
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - {column: B, row: 4, expected_value: Taxbase, label: data description}
+    - {column: C, row: 4, expected_value: 2023-24, label: financial year}
+    - {column: D, row: 4, expected_value: E5 - Tax setting taxbase, label: CT1 row}
+    - {column: E, row: 4, expected_value: Total, label: council tax band}
+  - value_id: w06000003
+    label: Conwy
+    ordinal: 3
+    row_number: 5
+    expected_row_header_column: F
+    expected_row_header: Conwy
+    geography_id: W06000003
+    geography_level: local_authority
+    geography_name: Conwy
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - {column: B, row: 5, expected_value: Taxbase, label: data description}
+    - {column: C, row: 5, expected_value: 2023-24, label: financial year}
+    - {column: D, row: 5, expected_value: E5 - Tax setting taxbase, label: CT1 row}
+    - {column: E, row: 5, expected_value: Total, label: council tax band}
+  - value_id: w06000004
+    label: Denbighshire
+    ordinal: 4
+    row_number: 6
+    expected_row_header_column: F
+    expected_row_header: Denbighshire
+    geography_id: W06000004
+    geography_level: local_authority
+    geography_name: Denbighshire
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - {column: B, row: 6, expected_value: Taxbase, label: data description}
+    - {column: C, row: 6, expected_value: 2023-24, label: financial year}
+    - {column: D, row: 6, expected_value: E5 - Tax setting taxbase, label: CT1 row}
+    - {column: E, row: 6, expected_value: Total, label: council tax band}
+  - value_id: w06000005
+    label: Flintshire
+    ordinal: 5
+    row_number: 7
+    expected_row_header_column: F
+    expected_row_header: Flintshire
+    geography_id: W06000005
+    geography_level: local_authority
+    geography_name: Flintshire
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - {column: B, row: 7, expected_value: Taxbase, label: data description}
+    - {column: C, row: 7, expected_value: 2023-24, label: financial year}
+    - {column: D, row: 7, expected_value: E5 - Tax setting taxbase, label: CT1 row}
+    - {column: E, row: 7, expected_value: Total, label: council tax band}
+  - value_id: w06000006
+    label: Wrexham
+    ordinal: 6
+    row_number: 8
+    expected_row_header_column: F
+    expected_row_header: Wrexham
+    geography_id: W06000006
+    geography_level: local_authority
+    geography_name: Wrexham
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - {column: B, row: 8, expected_value: Taxbase, label: data description}
+    - {column: C, row: 8, expected_value: 2023-24, label: financial year}
+    - {column: D, row: 8, expected_value: E5 - Tax setting taxbase, label: CT1 row}
+    - {column: E, row: 8, expected_value: Total, label: council tax band}
+  - value_id: w06000023
+    label: Powys
+    ordinal: 7
+    row_number: 9
+    expected_row_header_column: F
+    expected_row_header: Powys
+    geography_id: W06000023
+    geography_level: local_authority
+    geography_name: Powys
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - {column: B, row: 9, expected_value: Taxbase, label: data description}
+    - {column: C, row: 9, expected_value: 2023-24, label: financial year}
+    - {column: D, row: 9, expected_value: E5 - Tax setting taxbase, label: CT1 row}
+    - {column: E, row: 9, expected_value: Total, label: council tax band}
+  - value_id: w06000008
+    label: Ceredigion
+    ordinal: 8
+    row_number: 10
+    expected_row_header_column: F
+    expected_row_header: Ceredigion
+    geography_id: W06000008
+    geography_level: local_authority
+    geography_name: Ceredigion
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - {column: B, row: 10, expected_value: Taxbase, label: data description}
+    - {column: C, row: 10, expected_value: 2023-24, label: financial year}
+    - {column: D, row: 10, expected_value: E5 - Tax setting taxbase, label: CT1 row}
+    - {column: E, row: 10, expected_value: Total, label: council tax band}
+  - value_id: w06000009
+    label: Pembrokeshire
+    ordinal: 9
+    row_number: 11
+    expected_row_header_column: F
+    expected_row_header: Pembrokeshire
+    geography_id: W06000009
+    geography_level: local_authority
+    geography_name: Pembrokeshire
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - {column: B, row: 11, expected_value: Taxbase, label: data description}
+    - {column: C, row: 11, expected_value: 2023-24, label: financial year}
+    - {column: D, row: 11, expected_value: E5 - Tax setting taxbase, label: CT1 row}
+    - {column: E, row: 11, expected_value: Total, label: council tax band}
+  - value_id: w06000010
+    label: Carmarthenshire
+    ordinal: 10
+    row_number: 12
+    expected_row_header_column: F
+    expected_row_header: Carmarthenshire
+    geography_id: W06000010
+    geography_level: local_authority
+    geography_name: Carmarthenshire
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - {column: B, row: 12, expected_value: Taxbase, label: data description}
+    - {column: C, row: 12, expected_value: 2023-24, label: financial year}
+    - {column: D, row: 12, expected_value: E5 - Tax setting taxbase, label: CT1 row}
+    - {column: E, row: 12, expected_value: Total, label: council tax band}
+  - value_id: w06000011
+    label: Swansea
+    ordinal: 11
+    row_number: 13
+    expected_row_header_column: F
+    expected_row_header: Swansea
+    geography_id: W06000011
+    geography_level: local_authority
+    geography_name: Swansea
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - {column: B, row: 13, expected_value: Taxbase, label: data description}
+    - {column: C, row: 13, expected_value: 2023-24, label: financial year}
+    - {column: D, row: 13, expected_value: E5 - Tax setting taxbase, label: CT1 row}
+    - {column: E, row: 13, expected_value: Total, label: council tax band}
+  - value_id: w06000012
+    label: Neath Port Talbot
+    ordinal: 12
+    row_number: 14
+    expected_row_header_column: F
+    expected_row_header: Neath Port Talbot
+    geography_id: W06000012
+    geography_level: local_authority
+    geography_name: Neath Port Talbot
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - {column: B, row: 14, expected_value: Taxbase, label: data description}
+    - {column: C, row: 14, expected_value: 2023-24, label: financial year}
+    - {column: D, row: 14, expected_value: E5 - Tax setting taxbase, label: CT1 row}
+    - {column: E, row: 14, expected_value: Total, label: council tax band}
+  - value_id: w06000013
+    label: Bridgend
+    ordinal: 13
+    row_number: 15
+    expected_row_header_column: F
+    expected_row_header: Bridgend
+    geography_id: W06000013
+    geography_level: local_authority
+    geography_name: Bridgend
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - {column: B, row: 15, expected_value: Taxbase, label: data description}
+    - {column: C, row: 15, expected_value: 2023-24, label: financial year}
+    - {column: D, row: 15, expected_value: E5 - Tax setting taxbase, label: CT1 row}
+    - {column: E, row: 15, expected_value: Total, label: council tax band}
+  - value_id: w06000014
+    label: Vale of Glamorgan
+    ordinal: 14
+    row_number: 16
+    expected_row_header_column: F
+    expected_row_header: Vale of Glamorgan
+    geography_id: W06000014
+    geography_level: local_authority
+    geography_name: Vale of Glamorgan
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - {column: B, row: 16, expected_value: Taxbase, label: data description}
+    - {column: C, row: 16, expected_value: 2023-24, label: financial year}
+    - {column: D, row: 16, expected_value: E5 - Tax setting taxbase, label: CT1 row}
+    - {column: E, row: 16, expected_value: Total, label: council tax band}
+  - value_id: w06000016
+    label: Rhondda Cynon Taf
+    ordinal: 15
+    row_number: 17
+    expected_row_header_column: F
+    expected_row_header: Rhondda Cynon Taf
+    geography_id: W06000016
+    geography_level: local_authority
+    geography_name: Rhondda Cynon Taf
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - {column: B, row: 17, expected_value: Taxbase, label: data description}
+    - {column: C, row: 17, expected_value: 2023-24, label: financial year}
+    - {column: D, row: 17, expected_value: E5 - Tax setting taxbase, label: CT1 row}
+    - {column: E, row: 17, expected_value: Total, label: council tax band}
+  - value_id: w06000024
+    label: Merthyr Tydfil
+    ordinal: 16
+    row_number: 18
+    expected_row_header_column: F
+    expected_row_header: Merthyr Tydfil
+    geography_id: W06000024
+    geography_level: local_authority
+    geography_name: Merthyr Tydfil
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - {column: B, row: 18, expected_value: Taxbase, label: data description}
+    - {column: C, row: 18, expected_value: 2023-24, label: financial year}
+    - {column: D, row: 18, expected_value: E5 - Tax setting taxbase, label: CT1 row}
+    - {column: E, row: 18, expected_value: Total, label: council tax band}
+  - value_id: w06000018
+    label: Caerphilly
+    ordinal: 17
+    row_number: 19
+    expected_row_header_column: F
+    expected_row_header: Caerphilly
+    geography_id: W06000018
+    geography_level: local_authority
+    geography_name: Caerphilly
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - {column: B, row: 19, expected_value: Taxbase, label: data description}
+    - {column: C, row: 19, expected_value: 2023-24, label: financial year}
+    - {column: D, row: 19, expected_value: E5 - Tax setting taxbase, label: CT1 row}
+    - {column: E, row: 19, expected_value: Total, label: council tax band}
+  - value_id: w06000019
+    label: Blaenau Gwent
+    ordinal: 18
+    row_number: 20
+    expected_row_header_column: F
+    expected_row_header: Blaenau Gwent
+    geography_id: W06000019
+    geography_level: local_authority
+    geography_name: Blaenau Gwent
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - {column: B, row: 20, expected_value: Taxbase, label: data description}
+    - {column: C, row: 20, expected_value: 2023-24, label: financial year}
+    - {column: D, row: 20, expected_value: E5 - Tax setting taxbase, label: CT1 row}
+    - {column: E, row: 20, expected_value: Total, label: council tax band}
+  - value_id: w06000020
+    label: Torfaen
+    ordinal: 19
+    row_number: 21
+    expected_row_header_column: F
+    expected_row_header: Torfaen
+    geography_id: W06000020
+    geography_level: local_authority
+    geography_name: Torfaen
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - {column: B, row: 21, expected_value: Taxbase, label: data description}
+    - {column: C, row: 21, expected_value: 2023-24, label: financial year}
+    - {column: D, row: 21, expected_value: E5 - Tax setting taxbase, label: CT1 row}
+    - {column: E, row: 21, expected_value: Total, label: council tax band}
+  - value_id: w06000021
+    label: Monmouthshire
+    ordinal: 20
+    row_number: 22
+    expected_row_header_column: F
+    expected_row_header: Monmouthshire
+    geography_id: W06000021
+    geography_level: local_authority
+    geography_name: Monmouthshire
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - {column: B, row: 22, expected_value: Taxbase, label: data description}
+    - {column: C, row: 22, expected_value: 2023-24, label: financial year}
+    - {column: D, row: 22, expected_value: E5 - Tax setting taxbase, label: CT1 row}
+    - {column: E, row: 22, expected_value: Total, label: council tax band}
+  - value_id: w06000022
+    label: Newport
+    ordinal: 21
+    row_number: 23
+    expected_row_header_column: F
+    expected_row_header: Newport
+    geography_id: W06000022
+    geography_level: local_authority
+    geography_name: Newport
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - {column: B, row: 23, expected_value: Taxbase, label: data description}
+    - {column: C, row: 23, expected_value: 2023-24, label: financial year}
+    - {column: D, row: 23, expected_value: E5 - Tax setting taxbase, label: CT1 row}
+    - {column: E, row: 23, expected_value: Total, label: council tax band}
+  - value_id: w06000015
+    label: Cardiff
+    ordinal: 22
+    row_number: 24
+    expected_row_header_column: F
+    expected_row_header: Cardiff
+    geography_id: W06000015
+    geography_level: local_authority
+    geography_name: Cardiff
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - {column: B, row: 24, expected_value: Taxbase, label: data description}
+    - {column: C, row: 24, expected_value: 2023-24, label: financial year}
+    - {column: D, row: 24, expected_value: E5 - Tax setting taxbase, label: CT1 row}
+    - {column: E, row: 24, expected_value: Total, label: council tax band}
+- record_set_id: welshgov.ct1.fy2024.e5_tax_setting_taxbase
+  provenance_class: administrative
+  assertion: observation
+  record_set_spec_id: uk.local_geography.council_tax.wales_ct1.e5_tax_setting_taxbase.v1
+  source_record_id_prefix: welshgov.ct1.fy2024.e5_tax_setting_taxbase
+  sheet_name: statswales_council_tax_dwellings_by_authority_and_band.csv
+  period_type: fiscal_year
+  period: 2024
+  period_coverage:
+    start_date: '2024-04-01'
+    end_date: '2025-03-31'
+    basis: fiscal
+    source_period_label: 2024-25
+    notes: period.value stores the opening year of the financial year whose tax base the CT1 return records;
+      councils make the return in the autumn before it.
+  geography_id: W92000004
+  geography_level: country
+  geography_name: Wales
+  geography_vintage: gss_2023
+  entity: dwelling
+  entity_role: chargeable_dwelling
+  domain: council_tax
+  groupby_dimension: geography
+  measures:
+  - measure_id: council_tax_base
+    label: E5 - Tax setting taxbase (2024-25)
+    ordinal: 0
+    column: A
+    source_column_id: Data values
+    expected_column_header_row: 1
+    expected_column_header: Data values
+    concept: welshgov.council_tax.council_tax_base
+    source_concept: welshgov.council_tax.council_tax_base
+    concept_relation: source_label
+    concept_authority: welshgov
+    concept_evidence_url: https://stats.gov.wales/en-GB/062488e2-3fd6-4755-9b0b-a64547fc570f
+    concept_evidence_notes: 'StatsWales, ''Council tax dwellings by authority and band'' (Welsh Government;
+      accredited official statistics from the councils'' council tax dwellings (CT1) returns; revision
+      4, published 26 January 2026), row ''E5 - Tax setting taxbase'', band ''Total'', 2024-25. The dataset''s
+      row descriptions define E5 as the council tax base for tax-setting purposes, E3 + E4: E3 is the
+      band D equivalent dwellings after discounts (E1) adjusted for the authority''s collection rate (E2),
+      and E4 the authority''s estimate of what the Secretary of State for Defence is likely to pay for
+      dwellings in exempt class O (armed forces accommodation). E1 equals row ''C4 - Total discounted
+      band D equivalent dwellings'' in every cell ported here, so the tax base includes the long term
+      empty property and second homes adjustment that row ''C8 - Band D equivalents excluding long term
+      empty and second homes adjustment'' leaves out. The survey runs from October to December and reports
+      in early January, about three months before the financial year whose tax base it records (dataset
+      summary). Counted in band D equivalents, as mhclg.council_tax.council_tax_base is for England.'
+    unit: count
+    aggregation: sum
+    expected_cell_type: number
+  rows:
+  - value_id: w92000004
+    label: Wales
+    ordinal: 0
+    row_number: 25
+    expected_row_header_column: F
+    expected_row_header: Total Unitary Authorities
+    geography_id: W92000004
+    geography_level: country
+    geography_name: Wales
+    geography_vintage: gss_2023
+    table_record_kind: total
+    guard_cells:
+    - {column: B, row: 25, expected_value: Taxbase, label: data description}
+    - {column: C, row: 25, expected_value: 2024-25, label: financial year}
+    - {column: D, row: 25, expected_value: E5 - Tax setting taxbase, label: CT1 row}
+    - {column: E, row: 25, expected_value: Total, label: council tax band}
+  - value_id: w06000001
+    label: Isle of Anglesey
+    ordinal: 1
+    row_number: 26
+    expected_row_header_column: F
+    expected_row_header: Isle of Anglesey
+    geography_id: W06000001
+    geography_level: local_authority
+    geography_name: Isle of Anglesey
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - {column: B, row: 26, expected_value: Taxbase, label: data description}
+    - {column: C, row: 26, expected_value: 2024-25, label: financial year}
+    - {column: D, row: 26, expected_value: E5 - Tax setting taxbase, label: CT1 row}
+    - {column: E, row: 26, expected_value: Total, label: council tax band}
+  - value_id: w06000002
+    label: Gwynedd
+    ordinal: 2
+    row_number: 27
+    expected_row_header_column: F
+    expected_row_header: Gwynedd
+    geography_id: W06000002
+    geography_level: local_authority
+    geography_name: Gwynedd
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - {column: B, row: 27, expected_value: Taxbase, label: data description}
+    - {column: C, row: 27, expected_value: 2024-25, label: financial year}
+    - {column: D, row: 27, expected_value: E5 - Tax setting taxbase, label: CT1 row}
+    - {column: E, row: 27, expected_value: Total, label: council tax band}
+  - value_id: w06000003
+    label: Conwy
+    ordinal: 3
+    row_number: 28
+    expected_row_header_column: F
+    expected_row_header: Conwy
+    geography_id: W06000003
+    geography_level: local_authority
+    geography_name: Conwy
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - {column: B, row: 28, expected_value: Taxbase, label: data description}
+    - {column: C, row: 28, expected_value: 2024-25, label: financial year}
+    - {column: D, row: 28, expected_value: E5 - Tax setting taxbase, label: CT1 row}
+    - {column: E, row: 28, expected_value: Total, label: council tax band}
+  - value_id: w06000004
+    label: Denbighshire
+    ordinal: 4
+    row_number: 29
+    expected_row_header_column: F
+    expected_row_header: Denbighshire
+    geography_id: W06000004
+    geography_level: local_authority
+    geography_name: Denbighshire
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - {column: B, row: 29, expected_value: Taxbase, label: data description}
+    - {column: C, row: 29, expected_value: 2024-25, label: financial year}
+    - {column: D, row: 29, expected_value: E5 - Tax setting taxbase, label: CT1 row}
+    - {column: E, row: 29, expected_value: Total, label: council tax band}
+  - value_id: w06000005
+    label: Flintshire
+    ordinal: 5
+    row_number: 30
+    expected_row_header_column: F
+    expected_row_header: Flintshire
+    geography_id: W06000005
+    geography_level: local_authority
+    geography_name: Flintshire
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - {column: B, row: 30, expected_value: Taxbase, label: data description}
+    - {column: C, row: 30, expected_value: 2024-25, label: financial year}
+    - {column: D, row: 30, expected_value: E5 - Tax setting taxbase, label: CT1 row}
+    - {column: E, row: 30, expected_value: Total, label: council tax band}
+  - value_id: w06000006
+    label: Wrexham
+    ordinal: 6
+    row_number: 31
+    expected_row_header_column: F
+    expected_row_header: Wrexham
+    geography_id: W06000006
+    geography_level: local_authority
+    geography_name: Wrexham
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - {column: B, row: 31, expected_value: Taxbase, label: data description}
+    - {column: C, row: 31, expected_value: 2024-25, label: financial year}
+    - {column: D, row: 31, expected_value: E5 - Tax setting taxbase, label: CT1 row}
+    - {column: E, row: 31, expected_value: Total, label: council tax band}
+  - value_id: w06000023
+    label: Powys
+    ordinal: 7
+    row_number: 32
+    expected_row_header_column: F
+    expected_row_header: Powys
+    geography_id: W06000023
+    geography_level: local_authority
+    geography_name: Powys
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - {column: B, row: 32, expected_value: Taxbase, label: data description}
+    - {column: C, row: 32, expected_value: 2024-25, label: financial year}
+    - {column: D, row: 32, expected_value: E5 - Tax setting taxbase, label: CT1 row}
+    - {column: E, row: 32, expected_value: Total, label: council tax band}
+  - value_id: w06000008
+    label: Ceredigion
+    ordinal: 8
+    row_number: 33
+    expected_row_header_column: F
+    expected_row_header: Ceredigion
+    geography_id: W06000008
+    geography_level: local_authority
+    geography_name: Ceredigion
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - {column: B, row: 33, expected_value: Taxbase, label: data description}
+    - {column: C, row: 33, expected_value: 2024-25, label: financial year}
+    - {column: D, row: 33, expected_value: E5 - Tax setting taxbase, label: CT1 row}
+    - {column: E, row: 33, expected_value: Total, label: council tax band}
+  - value_id: w06000009
+    label: Pembrokeshire
+    ordinal: 9
+    row_number: 34
+    expected_row_header_column: F
+    expected_row_header: Pembrokeshire
+    geography_id: W06000009
+    geography_level: local_authority
+    geography_name: Pembrokeshire
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - {column: B, row: 34, expected_value: Taxbase, label: data description}
+    - {column: C, row: 34, expected_value: 2024-25, label: financial year}
+    - {column: D, row: 34, expected_value: E5 - Tax setting taxbase, label: CT1 row}
+    - {column: E, row: 34, expected_value: Total, label: council tax band}
+  - value_id: w06000010
+    label: Carmarthenshire
+    ordinal: 10
+    row_number: 35
+    expected_row_header_column: F
+    expected_row_header: Carmarthenshire
+    geography_id: W06000010
+    geography_level: local_authority
+    geography_name: Carmarthenshire
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - {column: B, row: 35, expected_value: Taxbase, label: data description}
+    - {column: C, row: 35, expected_value: 2024-25, label: financial year}
+    - {column: D, row: 35, expected_value: E5 - Tax setting taxbase, label: CT1 row}
+    - {column: E, row: 35, expected_value: Total, label: council tax band}
+  - value_id: w06000011
+    label: Swansea
+    ordinal: 11
+    row_number: 36
+    expected_row_header_column: F
+    expected_row_header: Swansea
+    geography_id: W06000011
+    geography_level: local_authority
+    geography_name: Swansea
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - {column: B, row: 36, expected_value: Taxbase, label: data description}
+    - {column: C, row: 36, expected_value: 2024-25, label: financial year}
+    - {column: D, row: 36, expected_value: E5 - Tax setting taxbase, label: CT1 row}
+    - {column: E, row: 36, expected_value: Total, label: council tax band}
+  - value_id: w06000012
+    label: Neath Port Talbot
+    ordinal: 12
+    row_number: 37
+    expected_row_header_column: F
+    expected_row_header: Neath Port Talbot
+    geography_id: W06000012
+    geography_level: local_authority
+    geography_name: Neath Port Talbot
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - {column: B, row: 37, expected_value: Taxbase, label: data description}
+    - {column: C, row: 37, expected_value: 2024-25, label: financial year}
+    - {column: D, row: 37, expected_value: E5 - Tax setting taxbase, label: CT1 row}
+    - {column: E, row: 37, expected_value: Total, label: council tax band}
+  - value_id: w06000013
+    label: Bridgend
+    ordinal: 13
+    row_number: 38
+    expected_row_header_column: F
+    expected_row_header: Bridgend
+    geography_id: W06000013
+    geography_level: local_authority
+    geography_name: Bridgend
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - {column: B, row: 38, expected_value: Taxbase, label: data description}
+    - {column: C, row: 38, expected_value: 2024-25, label: financial year}
+    - {column: D, row: 38, expected_value: E5 - Tax setting taxbase, label: CT1 row}
+    - {column: E, row: 38, expected_value: Total, label: council tax band}
+  - value_id: w06000014
+    label: Vale of Glamorgan
+    ordinal: 14
+    row_number: 39
+    expected_row_header_column: F
+    expected_row_header: Vale of Glamorgan
+    geography_id: W06000014
+    geography_level: local_authority
+    geography_name: Vale of Glamorgan
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - {column: B, row: 39, expected_value: Taxbase, label: data description}
+    - {column: C, row: 39, expected_value: 2024-25, label: financial year}
+    - {column: D, row: 39, expected_value: E5 - Tax setting taxbase, label: CT1 row}
+    - {column: E, row: 39, expected_value: Total, label: council tax band}
+  - value_id: w06000016
+    label: Rhondda Cynon Taf
+    ordinal: 15
+    row_number: 40
+    expected_row_header_column: F
+    expected_row_header: Rhondda Cynon Taf
+    geography_id: W06000016
+    geography_level: local_authority
+    geography_name: Rhondda Cynon Taf
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - {column: B, row: 40, expected_value: Taxbase, label: data description}
+    - {column: C, row: 40, expected_value: 2024-25, label: financial year}
+    - {column: D, row: 40, expected_value: E5 - Tax setting taxbase, label: CT1 row}
+    - {column: E, row: 40, expected_value: Total, label: council tax band}
+  - value_id: w06000024
+    label: Merthyr Tydfil
+    ordinal: 16
+    row_number: 41
+    expected_row_header_column: F
+    expected_row_header: Merthyr Tydfil
+    geography_id: W06000024
+    geography_level: local_authority
+    geography_name: Merthyr Tydfil
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - {column: B, row: 41, expected_value: Taxbase, label: data description}
+    - {column: C, row: 41, expected_value: 2024-25, label: financial year}
+    - {column: D, row: 41, expected_value: E5 - Tax setting taxbase, label: CT1 row}
+    - {column: E, row: 41, expected_value: Total, label: council tax band}
+  - value_id: w06000018
+    label: Caerphilly
+    ordinal: 17
+    row_number: 42
+    expected_row_header_column: F
+    expected_row_header: Caerphilly
+    geography_id: W06000018
+    geography_level: local_authority
+    geography_name: Caerphilly
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - {column: B, row: 42, expected_value: Taxbase, label: data description}
+    - {column: C, row: 42, expected_value: 2024-25, label: financial year}
+    - {column: D, row: 42, expected_value: E5 - Tax setting taxbase, label: CT1 row}
+    - {column: E, row: 42, expected_value: Total, label: council tax band}
+  - value_id: w06000019
+    label: Blaenau Gwent
+    ordinal: 18
+    row_number: 43
+    expected_row_header_column: F
+    expected_row_header: Blaenau Gwent
+    geography_id: W06000019
+    geography_level: local_authority
+    geography_name: Blaenau Gwent
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - {column: B, row: 43, expected_value: Taxbase, label: data description}
+    - {column: C, row: 43, expected_value: 2024-25, label: financial year}
+    - {column: D, row: 43, expected_value: E5 - Tax setting taxbase, label: CT1 row}
+    - {column: E, row: 43, expected_value: Total, label: council tax band}
+  - value_id: w06000020
+    label: Torfaen
+    ordinal: 19
+    row_number: 44
+    expected_row_header_column: F
+    expected_row_header: Torfaen
+    geography_id: W06000020
+    geography_level: local_authority
+    geography_name: Torfaen
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - {column: B, row: 44, expected_value: Taxbase, label: data description}
+    - {column: C, row: 44, expected_value: 2024-25, label: financial year}
+    - {column: D, row: 44, expected_value: E5 - Tax setting taxbase, label: CT1 row}
+    - {column: E, row: 44, expected_value: Total, label: council tax band}
+  - value_id: w06000021
+    label: Monmouthshire
+    ordinal: 20
+    row_number: 45
+    expected_row_header_column: F
+    expected_row_header: Monmouthshire
+    geography_id: W06000021
+    geography_level: local_authority
+    geography_name: Monmouthshire
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - {column: B, row: 45, expected_value: Taxbase, label: data description}
+    - {column: C, row: 45, expected_value: 2024-25, label: financial year}
+    - {column: D, row: 45, expected_value: E5 - Tax setting taxbase, label: CT1 row}
+    - {column: E, row: 45, expected_value: Total, label: council tax band}
+  - value_id: w06000022
+    label: Newport
+    ordinal: 21
+    row_number: 46
+    expected_row_header_column: F
+    expected_row_header: Newport
+    geography_id: W06000022
+    geography_level: local_authority
+    geography_name: Newport
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - {column: B, row: 46, expected_value: Taxbase, label: data description}
+    - {column: C, row: 46, expected_value: 2024-25, label: financial year}
+    - {column: D, row: 46, expected_value: E5 - Tax setting taxbase, label: CT1 row}
+    - {column: E, row: 46, expected_value: Total, label: council tax band}
+  - value_id: w06000015
+    label: Cardiff
+    ordinal: 22
+    row_number: 47
+    expected_row_header_column: F
+    expected_row_header: Cardiff
+    geography_id: W06000015
+    geography_level: local_authority
+    geography_name: Cardiff
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - {column: B, row: 47, expected_value: Taxbase, label: data description}
+    - {column: C, row: 47, expected_value: 2024-25, label: financial year}
+    - {column: D, row: 47, expected_value: E5 - Tax setting taxbase, label: CT1 row}
+    - {column: E, row: 47, expected_value: Total, label: council tax band}
+- record_set_id: welshgov.ct1.fy2025.e5_tax_setting_taxbase
+  provenance_class: administrative
+  assertion: observation
+  record_set_spec_id: uk.local_geography.council_tax.wales_ct1.e5_tax_setting_taxbase.v1
+  source_record_id_prefix: welshgov.ct1.fy2025.e5_tax_setting_taxbase
+  sheet_name: statswales_council_tax_dwellings_by_authority_and_band.csv
+  period_type: fiscal_year
+  period: 2025
+  period_coverage:
+    start_date: '2025-04-01'
+    end_date: '2026-03-31'
+    basis: fiscal
+    source_period_label: 2025-26
+    notes: period.value stores the opening year of the financial year whose tax base the CT1 return records;
+      councils make the return in the autumn before it.
+  geography_id: W92000004
+  geography_level: country
+  geography_name: Wales
+  geography_vintage: gss_2023
+  entity: dwelling
+  entity_role: chargeable_dwelling
+  domain: council_tax
+  groupby_dimension: geography
+  measures:
+  - measure_id: council_tax_base
+    label: E5 - Tax setting taxbase (2025-26)
+    ordinal: 0
+    column: A
+    source_column_id: Data values
+    expected_column_header_row: 1
+    expected_column_header: Data values
+    concept: welshgov.council_tax.council_tax_base
+    source_concept: welshgov.council_tax.council_tax_base
+    concept_relation: source_label
+    concept_authority: welshgov
+    concept_evidence_url: https://stats.gov.wales/en-GB/062488e2-3fd6-4755-9b0b-a64547fc570f
+    concept_evidence_notes: 'StatsWales, ''Council tax dwellings by authority and band'' (Welsh Government;
+      accredited official statistics from the councils'' council tax dwellings (CT1) returns; revision
+      4, published 26 January 2026), row ''E5 - Tax setting taxbase'', band ''Total'', 2025-26. The dataset''s
+      row descriptions define E5 as the council tax base for tax-setting purposes, E3 + E4: E3 is the
+      band D equivalent dwellings after discounts (E1) adjusted for the authority''s collection rate (E2),
+      and E4 the authority''s estimate of what the Secretary of State for Defence is likely to pay for
+      dwellings in exempt class O (armed forces accommodation). E1 equals row ''C4 - Total discounted
+      band D equivalent dwellings'' in every cell ported here, so the tax base includes the long term
+      empty property and second homes adjustment that row ''C8 - Band D equivalents excluding long term
+      empty and second homes adjustment'' leaves out. The survey runs from October to December and reports
+      in early January, about three months before the financial year whose tax base it records (dataset
+      summary). Counted in band D equivalents, as mhclg.council_tax.council_tax_base is for England.'
+    unit: count
+    aggregation: sum
+    expected_cell_type: number
+  rows:
+  - value_id: w92000004
+    label: Wales
+    ordinal: 0
+    row_number: 48
+    expected_row_header_column: F
+    expected_row_header: Total Unitary Authorities
+    geography_id: W92000004
+    geography_level: country
+    geography_name: Wales
+    geography_vintage: gss_2023
+    table_record_kind: total
+    guard_cells:
+    - {column: B, row: 48, expected_value: Taxbase, label: data description}
+    - {column: C, row: 48, expected_value: 2025-26, label: financial year}
+    - {column: D, row: 48, expected_value: E5 - Tax setting taxbase, label: CT1 row}
+    - {column: E, row: 48, expected_value: Total, label: council tax band}
+  - value_id: w06000001
+    label: Isle of Anglesey
+    ordinal: 1
+    row_number: 49
+    expected_row_header_column: F
+    expected_row_header: Isle of Anglesey
+    geography_id: W06000001
+    geography_level: local_authority
+    geography_name: Isle of Anglesey
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - {column: B, row: 49, expected_value: Taxbase, label: data description}
+    - {column: C, row: 49, expected_value: 2025-26, label: financial year}
+    - {column: D, row: 49, expected_value: E5 - Tax setting taxbase, label: CT1 row}
+    - {column: E, row: 49, expected_value: Total, label: council tax band}
+  - value_id: w06000002
+    label: Gwynedd
+    ordinal: 2
+    row_number: 50
+    expected_row_header_column: F
+    expected_row_header: Gwynedd
+    geography_id: W06000002
+    geography_level: local_authority
+    geography_name: Gwynedd
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - {column: B, row: 50, expected_value: Taxbase, label: data description}
+    - {column: C, row: 50, expected_value: 2025-26, label: financial year}
+    - {column: D, row: 50, expected_value: E5 - Tax setting taxbase, label: CT1 row}
+    - {column: E, row: 50, expected_value: Total, label: council tax band}
+  - value_id: w06000003
+    label: Conwy
+    ordinal: 3
+    row_number: 51
+    expected_row_header_column: F
+    expected_row_header: Conwy
+    geography_id: W06000003
+    geography_level: local_authority
+    geography_name: Conwy
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - {column: B, row: 51, expected_value: Taxbase, label: data description}
+    - {column: C, row: 51, expected_value: 2025-26, label: financial year}
+    - {column: D, row: 51, expected_value: E5 - Tax setting taxbase, label: CT1 row}
+    - {column: E, row: 51, expected_value: Total, label: council tax band}
+  - value_id: w06000004
+    label: Denbighshire
+    ordinal: 4
+    row_number: 52
+    expected_row_header_column: F
+    expected_row_header: Denbighshire
+    geography_id: W06000004
+    geography_level: local_authority
+    geography_name: Denbighshire
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - {column: B, row: 52, expected_value: Taxbase, label: data description}
+    - {column: C, row: 52, expected_value: 2025-26, label: financial year}
+    - {column: D, row: 52, expected_value: E5 - Tax setting taxbase, label: CT1 row}
+    - {column: E, row: 52, expected_value: Total, label: council tax band}
+  - value_id: w06000005
+    label: Flintshire
+    ordinal: 5
+    row_number: 53
+    expected_row_header_column: F
+    expected_row_header: Flintshire
+    geography_id: W06000005
+    geography_level: local_authority
+    geography_name: Flintshire
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - {column: B, row: 53, expected_value: Taxbase, label: data description}
+    - {column: C, row: 53, expected_value: 2025-26, label: financial year}
+    - {column: D, row: 53, expected_value: E5 - Tax setting taxbase, label: CT1 row}
+    - {column: E, row: 53, expected_value: Total, label: council tax band}
+  - value_id: w06000006
+    label: Wrexham
+    ordinal: 6
+    row_number: 54
+    expected_row_header_column: F
+    expected_row_header: Wrexham
+    geography_id: W06000006
+    geography_level: local_authority
+    geography_name: Wrexham
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - {column: B, row: 54, expected_value: Taxbase, label: data description}
+    - {column: C, row: 54, expected_value: 2025-26, label: financial year}
+    - {column: D, row: 54, expected_value: E5 - Tax setting taxbase, label: CT1 row}
+    - {column: E, row: 54, expected_value: Total, label: council tax band}
+  - value_id: w06000023
+    label: Powys
+    ordinal: 7
+    row_number: 55
+    expected_row_header_column: F
+    expected_row_header: Powys
+    geography_id: W06000023
+    geography_level: local_authority
+    geography_name: Powys
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - {column: B, row: 55, expected_value: Taxbase, label: data description}
+    - {column: C, row: 55, expected_value: 2025-26, label: financial year}
+    - {column: D, row: 55, expected_value: E5 - Tax setting taxbase, label: CT1 row}
+    - {column: E, row: 55, expected_value: Total, label: council tax band}
+  - value_id: w06000008
+    label: Ceredigion
+    ordinal: 8
+    row_number: 56
+    expected_row_header_column: F
+    expected_row_header: Ceredigion
+    geography_id: W06000008
+    geography_level: local_authority
+    geography_name: Ceredigion
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - {column: B, row: 56, expected_value: Taxbase, label: data description}
+    - {column: C, row: 56, expected_value: 2025-26, label: financial year}
+    - {column: D, row: 56, expected_value: E5 - Tax setting taxbase, label: CT1 row}
+    - {column: E, row: 56, expected_value: Total, label: council tax band}
+  - value_id: w06000009
+    label: Pembrokeshire
+    ordinal: 9
+    row_number: 57
+    expected_row_header_column: F
+    expected_row_header: Pembrokeshire
+    geography_id: W06000009
+    geography_level: local_authority
+    geography_name: Pembrokeshire
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - {column: B, row: 57, expected_value: Taxbase, label: data description}
+    - {column: C, row: 57, expected_value: 2025-26, label: financial year}
+    - {column: D, row: 57, expected_value: E5 - Tax setting taxbase, label: CT1 row}
+    - {column: E, row: 57, expected_value: Total, label: council tax band}
+  - value_id: w06000010
+    label: Carmarthenshire
+    ordinal: 10
+    row_number: 58
+    expected_row_header_column: F
+    expected_row_header: Carmarthenshire
+    geography_id: W06000010
+    geography_level: local_authority
+    geography_name: Carmarthenshire
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - {column: B, row: 58, expected_value: Taxbase, label: data description}
+    - {column: C, row: 58, expected_value: 2025-26, label: financial year}
+    - {column: D, row: 58, expected_value: E5 - Tax setting taxbase, label: CT1 row}
+    - {column: E, row: 58, expected_value: Total, label: council tax band}
+  - value_id: w06000011
+    label: Swansea
+    ordinal: 11
+    row_number: 59
+    expected_row_header_column: F
+    expected_row_header: Swansea
+    geography_id: W06000011
+    geography_level: local_authority
+    geography_name: Swansea
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - {column: B, row: 59, expected_value: Taxbase, label: data description}
+    - {column: C, row: 59, expected_value: 2025-26, label: financial year}
+    - {column: D, row: 59, expected_value: E5 - Tax setting taxbase, label: CT1 row}
+    - {column: E, row: 59, expected_value: Total, label: council tax band}
+  - value_id: w06000012
+    label: Neath Port Talbot
+    ordinal: 12
+    row_number: 60
+    expected_row_header_column: F
+    expected_row_header: Neath Port Talbot
+    geography_id: W06000012
+    geography_level: local_authority
+    geography_name: Neath Port Talbot
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - {column: B, row: 60, expected_value: Taxbase, label: data description}
+    - {column: C, row: 60, expected_value: 2025-26, label: financial year}
+    - {column: D, row: 60, expected_value: E5 - Tax setting taxbase, label: CT1 row}
+    - {column: E, row: 60, expected_value: Total, label: council tax band}
+  - value_id: w06000013
+    label: Bridgend
+    ordinal: 13
+    row_number: 61
+    expected_row_header_column: F
+    expected_row_header: Bridgend
+    geography_id: W06000013
+    geography_level: local_authority
+    geography_name: Bridgend
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - {column: B, row: 61, expected_value: Taxbase, label: data description}
+    - {column: C, row: 61, expected_value: 2025-26, label: financial year}
+    - {column: D, row: 61, expected_value: E5 - Tax setting taxbase, label: CT1 row}
+    - {column: E, row: 61, expected_value: Total, label: council tax band}
+  - value_id: w06000014
+    label: Vale of Glamorgan
+    ordinal: 14
+    row_number: 62
+    expected_row_header_column: F
+    expected_row_header: Vale of Glamorgan
+    geography_id: W06000014
+    geography_level: local_authority
+    geography_name: Vale of Glamorgan
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - {column: B, row: 62, expected_value: Taxbase, label: data description}
+    - {column: C, row: 62, expected_value: 2025-26, label: financial year}
+    - {column: D, row: 62, expected_value: E5 - Tax setting taxbase, label: CT1 row}
+    - {column: E, row: 62, expected_value: Total, label: council tax band}
+  - value_id: w06000016
+    label: Rhondda Cynon Taf
+    ordinal: 15
+    row_number: 63
+    expected_row_header_column: F
+    expected_row_header: Rhondda Cynon Taf
+    geography_id: W06000016
+    geography_level: local_authority
+    geography_name: Rhondda Cynon Taf
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - {column: B, row: 63, expected_value: Taxbase, label: data description}
+    - {column: C, row: 63, expected_value: 2025-26, label: financial year}
+    - {column: D, row: 63, expected_value: E5 - Tax setting taxbase, label: CT1 row}
+    - {column: E, row: 63, expected_value: Total, label: council tax band}
+  - value_id: w06000024
+    label: Merthyr Tydfil
+    ordinal: 16
+    row_number: 64
+    expected_row_header_column: F
+    expected_row_header: Merthyr Tydfil
+    geography_id: W06000024
+    geography_level: local_authority
+    geography_name: Merthyr Tydfil
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - {column: B, row: 64, expected_value: Taxbase, label: data description}
+    - {column: C, row: 64, expected_value: 2025-26, label: financial year}
+    - {column: D, row: 64, expected_value: E5 - Tax setting taxbase, label: CT1 row}
+    - {column: E, row: 64, expected_value: Total, label: council tax band}
+  - value_id: w06000018
+    label: Caerphilly
+    ordinal: 17
+    row_number: 65
+    expected_row_header_column: F
+    expected_row_header: Caerphilly
+    geography_id: W06000018
+    geography_level: local_authority
+    geography_name: Caerphilly
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - {column: B, row: 65, expected_value: Taxbase, label: data description}
+    - {column: C, row: 65, expected_value: 2025-26, label: financial year}
+    - {column: D, row: 65, expected_value: E5 - Tax setting taxbase, label: CT1 row}
+    - {column: E, row: 65, expected_value: Total, label: council tax band}
+  - value_id: w06000019
+    label: Blaenau Gwent
+    ordinal: 18
+    row_number: 66
+    expected_row_header_column: F
+    expected_row_header: Blaenau Gwent
+    geography_id: W06000019
+    geography_level: local_authority
+    geography_name: Blaenau Gwent
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - {column: B, row: 66, expected_value: Taxbase, label: data description}
+    - {column: C, row: 66, expected_value: 2025-26, label: financial year}
+    - {column: D, row: 66, expected_value: E5 - Tax setting taxbase, label: CT1 row}
+    - {column: E, row: 66, expected_value: Total, label: council tax band}
+  - value_id: w06000020
+    label: Torfaen
+    ordinal: 19
+    row_number: 67
+    expected_row_header_column: F
+    expected_row_header: Torfaen
+    geography_id: W06000020
+    geography_level: local_authority
+    geography_name: Torfaen
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - {column: B, row: 67, expected_value: Taxbase, label: data description}
+    - {column: C, row: 67, expected_value: 2025-26, label: financial year}
+    - {column: D, row: 67, expected_value: E5 - Tax setting taxbase, label: CT1 row}
+    - {column: E, row: 67, expected_value: Total, label: council tax band}
+  - value_id: w06000021
+    label: Monmouthshire
+    ordinal: 20
+    row_number: 68
+    expected_row_header_column: F
+    expected_row_header: Monmouthshire
+    geography_id: W06000021
+    geography_level: local_authority
+    geography_name: Monmouthshire
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - {column: B, row: 68, expected_value: Taxbase, label: data description}
+    - {column: C, row: 68, expected_value: 2025-26, label: financial year}
+    - {column: D, row: 68, expected_value: E5 - Tax setting taxbase, label: CT1 row}
+    - {column: E, row: 68, expected_value: Total, label: council tax band}
+  - value_id: w06000022
+    label: Newport
+    ordinal: 21
+    row_number: 69
+    expected_row_header_column: F
+    expected_row_header: Newport
+    geography_id: W06000022
+    geography_level: local_authority
+    geography_name: Newport
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - {column: B, row: 69, expected_value: Taxbase, label: data description}
+    - {column: C, row: 69, expected_value: 2025-26, label: financial year}
+    - {column: D, row: 69, expected_value: E5 - Tax setting taxbase, label: CT1 row}
+    - {column: E, row: 69, expected_value: Total, label: council tax band}
+  - value_id: w06000015
+    label: Cardiff
+    ordinal: 22
+    row_number: 70
+    expected_row_header_column: F
+    expected_row_header: Cardiff
+    geography_id: W06000015
+    geography_level: local_authority
+    geography_name: Cardiff
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - {column: B, row: 70, expected_value: Taxbase, label: data description}
+    - {column: C, row: 70, expected_value: 2025-26, label: financial year}
+    - {column: D, row: 70, expected_value: E5 - Tax setting taxbase, label: CT1 row}
+    - {column: E, row: 70, expected_value: Total, label: council tax band}
+- record_set_id: welshgov.ct1.fy2026.e5_tax_setting_taxbase
+  provenance_class: administrative
+  assertion: observation
+  record_set_spec_id: uk.local_geography.council_tax.wales_ct1.e5_tax_setting_taxbase.v1
+  source_record_id_prefix: welshgov.ct1.fy2026.e5_tax_setting_taxbase
+  sheet_name: statswales_council_tax_dwellings_by_authority_and_band.csv
+  period_type: fiscal_year
+  period: 2026
+  period_coverage:
+    start_date: '2026-04-01'
+    end_date: '2027-03-31'
+    basis: fiscal
+    source_period_label: 2026-27
+    notes: period.value stores the opening year of the financial year whose tax base the CT1 return records;
+      councils make the return in the autumn before it.
+  geography_id: W92000004
+  geography_level: country
+  geography_name: Wales
+  geography_vintage: gss_2023
+  entity: dwelling
+  entity_role: chargeable_dwelling
+  domain: council_tax
+  groupby_dimension: geography
+  measures:
+  - measure_id: council_tax_base
+    label: E5 - Tax setting taxbase (2026-27)
+    ordinal: 0
+    column: A
+    source_column_id: Data values
+    expected_column_header_row: 1
+    expected_column_header: Data values
+    concept: welshgov.council_tax.council_tax_base
+    source_concept: welshgov.council_tax.council_tax_base
+    concept_relation: source_label
+    concept_authority: welshgov
+    concept_evidence_url: https://stats.gov.wales/en-GB/062488e2-3fd6-4755-9b0b-a64547fc570f
+    concept_evidence_notes: 'StatsWales, ''Council tax dwellings by authority and band'' (Welsh Government;
+      accredited official statistics from the councils'' council tax dwellings (CT1) returns; revision
+      4, published 26 January 2026), row ''E5 - Tax setting taxbase'', band ''Total'', 2026-27. The dataset''s
+      row descriptions define E5 as the council tax base for tax-setting purposes, E3 + E4: E3 is the
+      band D equivalent dwellings after discounts (E1) adjusted for the authority''s collection rate (E2),
+      and E4 the authority''s estimate of what the Secretary of State for Defence is likely to pay for
+      dwellings in exempt class O (armed forces accommodation). E1 equals row ''C4 - Total discounted
+      band D equivalent dwellings'' in every cell ported here, so the tax base includes the long term
+      empty property and second homes adjustment that row ''C8 - Band D equivalents excluding long term
+      empty and second homes adjustment'' leaves out. The survey runs from October to December and reports
+      in early January, about three months before the financial year whose tax base it records (dataset
+      summary). Counted in band D equivalents, as mhclg.council_tax.council_tax_base is for England.'
+    unit: count
+    aggregation: sum
+    expected_cell_type: number
+  rows:
+  - value_id: w92000004
+    label: Wales
+    ordinal: 0
+    row_number: 71
+    expected_row_header_column: F
+    expected_row_header: Total Unitary Authorities
+    geography_id: W92000004
+    geography_level: country
+    geography_name: Wales
+    geography_vintage: gss_2023
+    table_record_kind: total
+    guard_cells:
+    - {column: B, row: 71, expected_value: Taxbase, label: data description}
+    - {column: C, row: 71, expected_value: 2026-27, label: financial year}
+    - {column: D, row: 71, expected_value: E5 - Tax setting taxbase, label: CT1 row}
+    - {column: E, row: 71, expected_value: Total, label: council tax band}
+  - value_id: w06000001
+    label: Isle of Anglesey
+    ordinal: 1
+    row_number: 72
+    expected_row_header_column: F
+    expected_row_header: Isle of Anglesey
+    geography_id: W06000001
+    geography_level: local_authority
+    geography_name: Isle of Anglesey
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - {column: B, row: 72, expected_value: Taxbase, label: data description}
+    - {column: C, row: 72, expected_value: 2026-27, label: financial year}
+    - {column: D, row: 72, expected_value: E5 - Tax setting taxbase, label: CT1 row}
+    - {column: E, row: 72, expected_value: Total, label: council tax band}
+  - value_id: w06000002
+    label: Gwynedd
+    ordinal: 2
+    row_number: 73
+    expected_row_header_column: F
+    expected_row_header: Gwynedd
+    geography_id: W06000002
+    geography_level: local_authority
+    geography_name: Gwynedd
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - {column: B, row: 73, expected_value: Taxbase, label: data description}
+    - {column: C, row: 73, expected_value: 2026-27, label: financial year}
+    - {column: D, row: 73, expected_value: E5 - Tax setting taxbase, label: CT1 row}
+    - {column: E, row: 73, expected_value: Total, label: council tax band}
+  - value_id: w06000003
+    label: Conwy
+    ordinal: 3
+    row_number: 74
+    expected_row_header_column: F
+    expected_row_header: Conwy
+    geography_id: W06000003
+    geography_level: local_authority
+    geography_name: Conwy
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - {column: B, row: 74, expected_value: Taxbase, label: data description}
+    - {column: C, row: 74, expected_value: 2026-27, label: financial year}
+    - {column: D, row: 74, expected_value: E5 - Tax setting taxbase, label: CT1 row}
+    - {column: E, row: 74, expected_value: Total, label: council tax band}
+  - value_id: w06000004
+    label: Denbighshire
+    ordinal: 4
+    row_number: 75
+    expected_row_header_column: F
+    expected_row_header: Denbighshire
+    geography_id: W06000004
+    geography_level: local_authority
+    geography_name: Denbighshire
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - {column: B, row: 75, expected_value: Taxbase, label: data description}
+    - {column: C, row: 75, expected_value: 2026-27, label: financial year}
+    - {column: D, row: 75, expected_value: E5 - Tax setting taxbase, label: CT1 row}
+    - {column: E, row: 75, expected_value: Total, label: council tax band}
+  - value_id: w06000005
+    label: Flintshire
+    ordinal: 5
+    row_number: 76
+    expected_row_header_column: F
+    expected_row_header: Flintshire
+    geography_id: W06000005
+    geography_level: local_authority
+    geography_name: Flintshire
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - {column: B, row: 76, expected_value: Taxbase, label: data description}
+    - {column: C, row: 76, expected_value: 2026-27, label: financial year}
+    - {column: D, row: 76, expected_value: E5 - Tax setting taxbase, label: CT1 row}
+    - {column: E, row: 76, expected_value: Total, label: council tax band}
+  - value_id: w06000006
+    label: Wrexham
+    ordinal: 6
+    row_number: 77
+    expected_row_header_column: F
+    expected_row_header: Wrexham
+    geography_id: W06000006
+    geography_level: local_authority
+    geography_name: Wrexham
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - {column: B, row: 77, expected_value: Taxbase, label: data description}
+    - {column: C, row: 77, expected_value: 2026-27, label: financial year}
+    - {column: D, row: 77, expected_value: E5 - Tax setting taxbase, label: CT1 row}
+    - {column: E, row: 77, expected_value: Total, label: council tax band}
+  - value_id: w06000023
+    label: Powys
+    ordinal: 7
+    row_number: 78
+    expected_row_header_column: F
+    expected_row_header: Powys
+    geography_id: W06000023
+    geography_level: local_authority
+    geography_name: Powys
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - {column: B, row: 78, expected_value: Taxbase, label: data description}
+    - {column: C, row: 78, expected_value: 2026-27, label: financial year}
+    - {column: D, row: 78, expected_value: E5 - Tax setting taxbase, label: CT1 row}
+    - {column: E, row: 78, expected_value: Total, label: council tax band}
+  - value_id: w06000008
+    label: Ceredigion
+    ordinal: 8
+    row_number: 79
+    expected_row_header_column: F
+    expected_row_header: Ceredigion
+    geography_id: W06000008
+    geography_level: local_authority
+    geography_name: Ceredigion
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - {column: B, row: 79, expected_value: Taxbase, label: data description}
+    - {column: C, row: 79, expected_value: 2026-27, label: financial year}
+    - {column: D, row: 79, expected_value: E5 - Tax setting taxbase, label: CT1 row}
+    - {column: E, row: 79, expected_value: Total, label: council tax band}
+  - value_id: w06000009
+    label: Pembrokeshire
+    ordinal: 9
+    row_number: 80
+    expected_row_header_column: F
+    expected_row_header: Pembrokeshire
+    geography_id: W06000009
+    geography_level: local_authority
+    geography_name: Pembrokeshire
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - {column: B, row: 80, expected_value: Taxbase, label: data description}
+    - {column: C, row: 80, expected_value: 2026-27, label: financial year}
+    - {column: D, row: 80, expected_value: E5 - Tax setting taxbase, label: CT1 row}
+    - {column: E, row: 80, expected_value: Total, label: council tax band}
+  - value_id: w06000010
+    label: Carmarthenshire
+    ordinal: 10
+    row_number: 81
+    expected_row_header_column: F
+    expected_row_header: Carmarthenshire
+    geography_id: W06000010
+    geography_level: local_authority
+    geography_name: Carmarthenshire
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - {column: B, row: 81, expected_value: Taxbase, label: data description}
+    - {column: C, row: 81, expected_value: 2026-27, label: financial year}
+    - {column: D, row: 81, expected_value: E5 - Tax setting taxbase, label: CT1 row}
+    - {column: E, row: 81, expected_value: Total, label: council tax band}
+  - value_id: w06000011
+    label: Swansea
+    ordinal: 11
+    row_number: 82
+    expected_row_header_column: F
+    expected_row_header: Swansea
+    geography_id: W06000011
+    geography_level: local_authority
+    geography_name: Swansea
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - {column: B, row: 82, expected_value: Taxbase, label: data description}
+    - {column: C, row: 82, expected_value: 2026-27, label: financial year}
+    - {column: D, row: 82, expected_value: E5 - Tax setting taxbase, label: CT1 row}
+    - {column: E, row: 82, expected_value: Total, label: council tax band}
+  - value_id: w06000012
+    label: Neath Port Talbot
+    ordinal: 12
+    row_number: 83
+    expected_row_header_column: F
+    expected_row_header: Neath Port Talbot
+    geography_id: W06000012
+    geography_level: local_authority
+    geography_name: Neath Port Talbot
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - {column: B, row: 83, expected_value: Taxbase, label: data description}
+    - {column: C, row: 83, expected_value: 2026-27, label: financial year}
+    - {column: D, row: 83, expected_value: E5 - Tax setting taxbase, label: CT1 row}
+    - {column: E, row: 83, expected_value: Total, label: council tax band}
+  - value_id: w06000013
+    label: Bridgend
+    ordinal: 13
+    row_number: 84
+    expected_row_header_column: F
+    expected_row_header: Bridgend
+    geography_id: W06000013
+    geography_level: local_authority
+    geography_name: Bridgend
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - {column: B, row: 84, expected_value: Taxbase, label: data description}
+    - {column: C, row: 84, expected_value: 2026-27, label: financial year}
+    - {column: D, row: 84, expected_value: E5 - Tax setting taxbase, label: CT1 row}
+    - {column: E, row: 84, expected_value: Total, label: council tax band}
+  - value_id: w06000014
+    label: Vale of Glamorgan
+    ordinal: 14
+    row_number: 85
+    expected_row_header_column: F
+    expected_row_header: Vale of Glamorgan
+    geography_id: W06000014
+    geography_level: local_authority
+    geography_name: Vale of Glamorgan
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - {column: B, row: 85, expected_value: Taxbase, label: data description}
+    - {column: C, row: 85, expected_value: 2026-27, label: financial year}
+    - {column: D, row: 85, expected_value: E5 - Tax setting taxbase, label: CT1 row}
+    - {column: E, row: 85, expected_value: Total, label: council tax band}
+  - value_id: w06000016
+    label: Rhondda Cynon Taf
+    ordinal: 15
+    row_number: 86
+    expected_row_header_column: F
+    expected_row_header: Rhondda Cynon Taf
+    geography_id: W06000016
+    geography_level: local_authority
+    geography_name: Rhondda Cynon Taf
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - {column: B, row: 86, expected_value: Taxbase, label: data description}
+    - {column: C, row: 86, expected_value: 2026-27, label: financial year}
+    - {column: D, row: 86, expected_value: E5 - Tax setting taxbase, label: CT1 row}
+    - {column: E, row: 86, expected_value: Total, label: council tax band}
+  - value_id: w06000024
+    label: Merthyr Tydfil
+    ordinal: 16
+    row_number: 87
+    expected_row_header_column: F
+    expected_row_header: Merthyr Tydfil
+    geography_id: W06000024
+    geography_level: local_authority
+    geography_name: Merthyr Tydfil
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - {column: B, row: 87, expected_value: Taxbase, label: data description}
+    - {column: C, row: 87, expected_value: 2026-27, label: financial year}
+    - {column: D, row: 87, expected_value: E5 - Tax setting taxbase, label: CT1 row}
+    - {column: E, row: 87, expected_value: Total, label: council tax band}
+  - value_id: w06000018
+    label: Caerphilly
+    ordinal: 17
+    row_number: 88
+    expected_row_header_column: F
+    expected_row_header: Caerphilly
+    geography_id: W06000018
+    geography_level: local_authority
+    geography_name: Caerphilly
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - {column: B, row: 88, expected_value: Taxbase, label: data description}
+    - {column: C, row: 88, expected_value: 2026-27, label: financial year}
+    - {column: D, row: 88, expected_value: E5 - Tax setting taxbase, label: CT1 row}
+    - {column: E, row: 88, expected_value: Total, label: council tax band}
+  - value_id: w06000019
+    label: Blaenau Gwent
+    ordinal: 18
+    row_number: 89
+    expected_row_header_column: F
+    expected_row_header: Blaenau Gwent
+    geography_id: W06000019
+    geography_level: local_authority
+    geography_name: Blaenau Gwent
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - {column: B, row: 89, expected_value: Taxbase, label: data description}
+    - {column: C, row: 89, expected_value: 2026-27, label: financial year}
+    - {column: D, row: 89, expected_value: E5 - Tax setting taxbase, label: CT1 row}
+    - {column: E, row: 89, expected_value: Total, label: council tax band}
+  - value_id: w06000020
+    label: Torfaen
+    ordinal: 19
+    row_number: 90
+    expected_row_header_column: F
+    expected_row_header: Torfaen
+    geography_id: W06000020
+    geography_level: local_authority
+    geography_name: Torfaen
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - {column: B, row: 90, expected_value: Taxbase, label: data description}
+    - {column: C, row: 90, expected_value: 2026-27, label: financial year}
+    - {column: D, row: 90, expected_value: E5 - Tax setting taxbase, label: CT1 row}
+    - {column: E, row: 90, expected_value: Total, label: council tax band}
+  - value_id: w06000021
+    label: Monmouthshire
+    ordinal: 20
+    row_number: 91
+    expected_row_header_column: F
+    expected_row_header: Monmouthshire
+    geography_id: W06000021
+    geography_level: local_authority
+    geography_name: Monmouthshire
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - {column: B, row: 91, expected_value: Taxbase, label: data description}
+    - {column: C, row: 91, expected_value: 2026-27, label: financial year}
+    - {column: D, row: 91, expected_value: E5 - Tax setting taxbase, label: CT1 row}
+    - {column: E, row: 91, expected_value: Total, label: council tax band}
+  - value_id: w06000022
+    label: Newport
+    ordinal: 21
+    row_number: 92
+    expected_row_header_column: F
+    expected_row_header: Newport
+    geography_id: W06000022
+    geography_level: local_authority
+    geography_name: Newport
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - {column: B, row: 92, expected_value: Taxbase, label: data description}
+    - {column: C, row: 92, expected_value: 2026-27, label: financial year}
+    - {column: D, row: 92, expected_value: E5 - Tax setting taxbase, label: CT1 row}
+    - {column: E, row: 92, expected_value: Total, label: council tax band}
+  - value_id: w06000015
+    label: Cardiff
+    ordinal: 22
+    row_number: 93
+    expected_row_header_column: F
+    expected_row_header: Cardiff
+    geography_id: W06000015
+    geography_level: local_authority
+    geography_name: Cardiff
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - {column: B, row: 93, expected_value: Taxbase, label: data description}
+    - {column: C, row: 93, expected_value: 2026-27, label: financial year}
+    - {column: D, row: 93, expected_value: E5 - Tax setting taxbase, label: CT1 row}
+    - {column: E, row: 93, expected_value: Total, label: council tax band}
