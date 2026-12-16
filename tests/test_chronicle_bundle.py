@@ -699,7 +699,10 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         # 1,291 facts in four packages and tables: 1,189 government (meals,
         # percents and dollars) and 102 person (participation); 8 new
         # duplicate keys (see below).
-        "fact_count": 2423125,
+        # The Census PEP national age packages add an age_0 row each
+        # (microcosm#1888): two person facts, Vintage 2024 and Vintage 2025.
+        # No new geography, period or entity key, duplicate key or warning.
+        "fact_count": 2423127,
         # The same change adds 82,064 geography keys: 46,363 Scottish 2022
         # output areas (UV404), 35,673 LSOA-level keys from the DESNZ LSOA
         # workbooks (Scotland's data zones already exist), the 26 Northern
@@ -943,7 +946,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
             assert row["aggregate_fact_key"].startswith("ledger.aggregate_fact.v2:")
             assert row["semantic_fact_key"].startswith("ledger.semantic_fact.v2:")
     # The same count as the summary's and the coverage's fact_count pins.
-    assert row_count == 2423125
+    assert row_count == 2423127
     assert provenance_classes <= {
         "administrative",
         "census",
@@ -999,7 +1002,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         "jct-tax-expenditures-2025",
         "ny-dtf-pit-summary-dataset-2",
     ]
-    assert coverage["fact_count"] == 2423125
+    assert coverage["fact_count"] == 2423127
     assert coverage["counts"]["by_source"] == {
         "bea": 446,
         "bfp_economic_outlook": 5,
@@ -1007,7 +1010,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         "census": 488,
         "census_acs": 468,
         "census_cps_asec": 823,
-        "census_pep": 5834,
+        "census_pep": 5836,
         "census_population_projections": 86,
         "census_sehsd": 216,
         "census_stc": 46,
@@ -3231,6 +3234,10 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     for index in range(47):
         year, month = divmod(2022 * 12 + 9 + index, 12)
         expected_period_counts[f"month:{year}-{month + 1:02d}"] += 14
+    # The Census PEP national age packages add an age_0 row each
+    # (microcosm#1888): Vintage 2024 in calendar 2024, Vintage 2025 in 2025.
+    expected_period_counts["calendar_year:2024"] += 1
+    expected_period_counts["calendar_year:2025"] += 1
     assert coverage["counts"]["by_period"] == expected_period_counts
     # country:NZ: 330 WFF (#209) + 5 national population (#211) + 27 Treasury
     # (#321) + 3,522 IRD I1 (#318) + 510 IRD I2 (#210) + 103 MSD (#319)
@@ -3311,7 +3318,9 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     # Census's poverty thresholds add 488: 61 a year, 2018 to 2025.
     # Census SEHSD's HIPM working papers add 216.
     # Census's P60 reports add 823.
-    assert coverage["counts"]["by_geography"]["country:0100000US"] == 13338
+    # The Census PEP national age packages add 2: an age_0 row each
+    # (microcosm#1888).
+    assert coverage["counts"]["by_geography"]["country:0100000US"] == 13340
     assert coverage["counts"]["by_geography"]["statistical_scope:ssa:all_areas"] == 4
     # HUD's Picture state file puts its XX rows ("XX Missing") at a scope.
     assert (
@@ -3503,6 +3512,8 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     # Census's P60 reports add 823 people.
     # FNS's NSLP and SBP tables: government +1,189 (meals, percents and
     # dollars) and people +102 (participation).
+    # The Census PEP national age packages add 2 people: an age_0 row each
+    # (microcosm#1888).
     assert coverage["counts"]["by_entity"] == {
         "benefit_unit": 33645,
         "dwelling": 710247,
@@ -3512,7 +3523,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         "household": 747082,
         "institutional_sector": 10118,
         "pension_plan": 2,
-        "person": 737592,
+        "person": 737594,
         "return": 16087,
         "social_protection_scheme": 36,
         # chronicle#447 adds 30,222 district-file tax units: 7,200 (item 2.2),

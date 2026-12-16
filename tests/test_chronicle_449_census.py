@@ -340,7 +340,7 @@ def test_pep_national_2025_facts_equal_the_csv_cells(build_year: int):
     # builds the same July 1, 2025 facts.
     facts = _build("census-pep-2025-national-age-sex", build_year)
 
-    assert len(facts) == 19
+    assert len(facts) == 20
     assert {(fact.period.type, fact.period.value) for fact in facts} == {
         ("calendar_year", 2025)
     }
@@ -359,6 +359,10 @@ def test_pep_national_2025_facts_equal_the_csv_cells(build_year: int):
             assert not _age_bounds(fact)
             assert fact.value == by_age[999]
             continue
+        if value_id == "age_0":
+            assert _age_bounds(fact) == {">=": 0, "<": 1}
+            assert fact.value == by_age[0]
+            continue
         first, last = PEP_GROUPS[value_id]
         if last is None:
             assert _age_bounds(fact) == {">=": first}
@@ -366,7 +370,7 @@ def test_pep_national_2025_facts_equal_the_csv_cells(build_year: int):
         else:
             assert _age_bounds(fact) == {">=": first, "<": last + 1}
             assert fact.value == sum(by_age[age] for age in range(first, last + 1))
-    assert set(values) == {"all", *PEP_GROUPS}
+    assert set(values) == {"all", "age_0", *PEP_GROUPS}
 
 
 def test_pep_national_2025_equals_vintage_2024_but_for_the_edition():
