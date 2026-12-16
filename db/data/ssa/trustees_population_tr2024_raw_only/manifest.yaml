@@ -1,0 +1,69 @@
+source_id: ssa
+package_id: ssa-trustees-population-tr2024
+dataset: ssa_trustees_population_tr2024
+source_name: 2024 Trustees Report, Social Security area population as of July 1, by age,
+  sex and marital status
+publisher: Social Security Administration, Office of the Chief Actuary
+source_page: https://www.ssa.gov/oact/HistEst/Population/2024/Population2024.html
+table: SSPopJul_TR2024.csv, Social Security area population as of July 1 by age (codes
+  0 to 100), sex and marital status, 1941 to 2100
+license: Public domain within the United States (17 U.S.C. 105)
+attribution: Social Security Administration, Office of the Chief Actuary, 2024 Trustees
+  Report, population as of July 1. Which of the report's assumption sets the table
+  follows was not checked.
+license_evidence: >-
+  The file is attributed to SSA's Office of the Chief Actuary through the
+  copy it was taken from: PolicyEngine/policyengine-us-data's
+  docs/long_term_projections.ipynb at commit 966923a6 names its source as
+  the 2024 Trustees Report page given in source_page
+  (https://github.com/PolicyEngine/policyengine-us-data/blob/966923a6a8a058cff688c534c3f124be1a07ac85/docs/long_term_projections.ipynb?plain=1#L145-L146).
+  On that attribution it is a work of the United States Government, not
+  subject to copyright within the United States under 17 U.S.C. 105. The
+  file states no licence of its own. This assessment rests on that copy and
+  its attribution: ssa.gov answered with HTTP 403 on 2026-12-08, so neither
+  the publisher's page nor a download from it was checked directly.
+license_verified_at: '2026-12-08'
+registration_kind: raw_only
+provenance_notes: >-
+  Raw-only record; no Chronicle build parses this file. It is the Office of
+  the Chief Actuary's population table for the 2024 Trustees Report: 16,160
+  rows of Year (1941 to 2100) and Age, coded 0 to 100, with columns Total,
+  then for each sex (M, F) Tot, Sin, Mar, Wid and Div.
+  PolicyEngine/microcosm reads Age 100 as 100 and over; that reading is
+  Microcosm's and was not checked against SSA's documentation. ssa.gov
+  answered automated requests from the maintainer's agent with HTTP 403 on
+  2026-12-08, so the bytes were not fetched from source_url here. They were
+  copied on 2026-12-08, the date that fetched_at and retrieved_at record,
+  from PolicyEngine/policyengine-us-data at commit 966923a6 (2025-11-11),
+  the only commit there that touches the file's current path,
+  policyengine_us_data/storage/SSPopJul_TR2024.csv; GitHub reports the same
+  git blob (d56ae6cf) and size at that commit. That commit moved the file
+  there from policyengine_us_data/datasets/cps/long_term/SSPopJul_TR2024.csv,
+  where its parent (c0c00ff1) held the same blob; the history at the earlier
+  path was not traced. The maintainer's copies in
+  two CRFB analysis checkouts (crfb-tob-impacts and crfb-cert) and the
+  sha256 that PolicyEngine/microcosm's
+  experiments/957-static-aging/README.md records for this file all agree
+  with these bytes. Nothing here checks them against ssa.gov directly, and
+  no Chronicle path downloads source_url for a raw-only registration; a copy
+  obtained from ssa.gov separately can be compared with this sha256.
+  PolicyEngine/microcosm's US static aging reads the file through --ssa-csv,
+  checking the sha256 passed as --ssa-sha256. Committed here because the
+  file is public domain. The bytes were uploaded to storage.r2 on 2026-12-08
+  with chronicle publish-raw and checked there with chronicle verify-raw.
+files:
+  population:
+    filename: SSPopJul_TR2024.csv
+    source_url: https://www.ssa.gov/oact/HistEst/Population/2024/SSPopJul_TR2024.csv
+    source_table: Social Security area population as of July 1, 2024 Trustees Report
+    sha256: cb6ab96eba35554e92e279e839662106602078ba7ff0dfaa306a8a0ca5a919e5
+    size_bytes: 1294096
+    fetched_at: '2026-12-08T12:27:56+00:00'
+    retrieved_at: '2026-12-08'
+    vintage: ssa_tr2024
+    storage:
+      r2:
+        provider: r2
+        bucket: ledger-raw
+        key: raw/ssa/ssa-trustees-population-tr2024/population/cb6ab96eba35554e92e279e839662106602078ba7ff0dfaa306a8a0ca5a919e5/SSPopJul_TR2024.csv
+        uri: r2://ledger-raw/raw/ssa/ssa-trustees-population-tr2024/population/cb6ab96eba35554e92e279e839662106602078ba7ff0dfaa306a8a0ca5a919e5/SSPopJul_TR2024.csv

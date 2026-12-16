@@ -1,0 +1,38 @@
+source_id: census_cps_asec
+package_id: census-p60-280-table-b2-spm
+dataset: census_p60_280_b2
+publisher: U.S. Census Bureau
+source_page: https://www.census.gov/library/publications/2023/demo/p60-280.html
+table: 'Table B-2. Number and Percentage of People in Poverty Using the Supplemental
+  Poverty Measure by Age, Race, and Hispanic Origin: 2009 to 2022'
+vintage: 'Poverty in the United States: 2022 (P60-280)'
+notes: 'Sheet "TableB-2", titled "Table B-2. Number and Percentage of People in Poverty
+  Using the Supplemental Poverty Measure by Age, Race, and Hispanic Origin: 2009 to
+  2022" in A2. A3 states the units and timing: Populations in thousands. Margins of
+  error in thousands or percentage points as appropriate. Population as of March of
+  the following year. The table shows 2009 through 2022 by race, Hispanic origin,
+  and age. This package reads the 2022 row of the ALL RACES block. A223: 1 A margin
+  of error (MOE) is a measure of an estimate''s variability. The larger the MOE in
+  relation to the size of the estimate, the less reliable the estimate. This number,
+  when added to and subtracted from the estimate, forms the 90 percent confidence
+  interval. MOEs shown in this table are based on standard errors calculated using
+  replicate weights. A224: 2 Implementation of 2020 Census-based population controls.
+  A225: 3 Estimates reflect the implementation of revised Supplemental Poverty Measure
+  methodology. More information is provided in the SPM technical documentation available
+  at <https://www2.census.gov/programs-surveys/supplemental-poverty-measure/datasets/spm/spm_techdoc.pdf>.
+  Publisher Last-Modified was Tue, 12 Sep 2023 13:02:45 GMT.'
+files:
+  2022:
+    filename: tableB-2.xlsx
+    source_url: https://www2.census.gov/programs-surveys/demo/tables/p60/280/tableB-2.xlsx
+    sha256: 09ef3849b60effc03d7ce022c9f937a2690f0387883afa81fea44860d86418ed
+    size_bytes: 41345
+    fetched_at: '2026-12-09T13:54:52+00:00'
+    source_urls:
+    - https://www2.census.gov/programs-surveys/demo/tables/p60/280/tableB-2.xlsx
+    storage:
+      r2:
+        provider: r2
+        bucket: ledger-raw
+        key: raw/census_cps_asec/census-p60-280-table-b2-spm/2022/09ef3849b60effc03d7ce022c9f937a2690f0387883afa81fea44860d86418ed/tableB-2.xlsx
+        uri: r2://ledger-raw/raw/census_cps_asec/census-p60-280-table-b2-spm/2022/09ef3849b60effc03d7ce022c9f937a2690f0387883afa81fea44860d86418ed/tableB-2.xlsx
