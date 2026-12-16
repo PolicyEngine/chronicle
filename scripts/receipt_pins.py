@@ -86,13 +86,79 @@ APPEND_GATE_SPEC = AppendGateSpec(
             (f"releases/anchors/{LEDGER_SPEC.producer_public_key_filename}"),
         }
     ),
+    # The files in the judging (base) checkout that decide the gate's verdict:
+    # the gate's code and pins, the trust anchors, the files that build its
+    # interpreter and environment, the append workflow, and the .gitattributes
+    # files git applies to any of them. A proposal that changes one of them
+    # together with the ledger is refused as mixed, and a proposal that
+    # changes only these is reported by name. A "dir/**" entry matches only
+    # paths below dir, so each one is also listed bare: otherwise a symlink or
+    # file committed at dir itself would be unclassified, and dropped on the
+    # data path.
+    #
+    # Not covered: modules on the judge's import path that this list cannot
+    # name in advance.
+    # - The judge runs a script in scripts/, so scripts/ is sys.path[0], and
+    #   both pull request jobs also put it on PYTHONPATH. A new module there
+    #   shadows an import: a scripts/tempfile.py, a scripts/receipt/ package,
+    #   or another spelling of sitecustomize or receipt_pins (a package, a
+    #   sourceless .pyc, an extension module).
+    # - uv installs this project editable, and the .pth file that adds puts
+    #   the repository root on sys.path. So a new module at the root, such as
+    #   a sitecustomize/ package, can be imported at startup, and the editable
+    #   build also reads README.md.
+    # Listing all of scripts/ would close the first, but it would also refuse
+    # a catalog-builder change shipped with its regenerated
+    # ledger/series_catalog.json (as in #128), which the catalog tests require
+    # to land together. The fix for both is in how the workflow runs the
+    # judge: isolated (python -I), without installing this project.
     gate_surface=frozenset(
         {
             "scripts/check_thesis_facts_append.py",
             "scripts/verify_release_chain.py",
             "scripts/canonical_json.py",
             "scripts/cut_release_manifest.py",
+            "scripts/receipt_pins.py",
+            # Python runs a sitecustomize.py it finds on PYTHONPATH, or on
+            # the path the editable install adds, at startup, and loads an
+            # unchecked-hash .pyc from __pycache__ in place of its source.
+            "scripts/sitecustomize.py",
+            "sitecustomize.py",
+            "scripts/__pycache__",
+            "scripts/__pycache__/**",
             ".github/workflows/thesis-facts-append.yml",
+            # `uv sync --locked --no-dev --project <base>` builds the judge's
+            # environment from these, including the receipt version that
+            # implements the gate. uv also reads the project's uv.toml and
+            # .python-version (or .python-versions), and reuses a .venv it
+            # finds there. It installs this project with hatchling, which
+            # reads hatch.toml and runs a hatch_build.py hook when one is
+            # configured.
+            "pyproject.toml",
+            "uv.lock",
+            "uv.toml",
+            ".python-version",
+            ".python-versions",
+            ".venv",
+            ".venv/**",
+            "hatch.toml",
+            "hatch_build.py",
+            # Git applies the .gitattributes in each directory above a file
+            # when it checks out the judge, so every one above an entry here
+            # is listed. The root and releases/ files decide the bytes of the
+            # anchors the judge pins. The scripts/ file reaches the gate's
+            # Python, and the .github/ files reach no entry here but the
+            # workflow, which the judge does not read. Receipt refuses filter,
+            # ident and working-tree-encoding on every surface path, and
+            # Python reads either line ending, so these three cannot change a
+            # verdict today. They are listed so that this does not depend on
+            # the receipt version.
+            ".gitattributes",
+            "releases/.gitattributes",
+            "scripts/.gitattributes",
+            ".github/.gitattributes",
+            ".github/workflows/.gitattributes",
+            "releases/anchors",
             "releases/anchors/**",
         }
     ),
