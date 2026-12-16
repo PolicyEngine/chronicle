@@ -14,7 +14,6 @@ import copy
 import hashlib
 import json
 import re
-import os
 import subprocess
 import sys
 from pathlib import Path
@@ -121,6 +120,7 @@ def _write_checker_fixture(path: Path, ledger_text: str, manifest: dict) -> None
         "check_thesis_facts_append.py",
         "canonical_json.py",
         "verify_release_chain.py",
+        "receipt_pins.py",
     ):
         (scripts_dir / name).write_text(
             (ROOT / "scripts" / name).read_text(encoding="utf-8"),
@@ -353,12 +353,10 @@ def test_base_gate_uses_base_script_and_dependency_imports(
 
     candidate_commit = _commit_candidate(candidate)
 
-    environment = os.environ.copy()
-    environment["PYTHONPATH"] = str(base_gate / "scripts")
-    environment["PYTHONNOUSERSITE"] = "1"
     completed = subprocess.run(
         [
             sys.executable,
+            "-I",
             str(base_gate / "scripts" / "check_thesis_facts_append.py"),
             "--root",
             str(candidate),
@@ -368,7 +366,6 @@ def test_base_gate_uses_base_script_and_dependency_imports(
             base,
         ],
         cwd=tmp_path,
-        env=environment,
         capture_output=True,
         text=True,
     )
@@ -398,13 +395,17 @@ def test_workflow_has_a_base_owned_trusted_pr_gate():
         '[[ "$MERGE_SHA" =~ ^[0-9a-f]{40,64}$ ]]',
         '[[ "$PR_NUMBER" =~ ^[0-9]+$ ]]',
         '"+refs/pull/${PR_NUMBER}/merge:refs/remotes/origin/pr-merge"',
-        'PYTHONPATH="$base_gate/scripts"',
         # The base gate provisions the BASE commit's own hash-locked env and
         # runs with it — dropping either line would let a shimmed base gate
-        # ModuleNotFoundError or resolve deps the PR could influence.
+        # ModuleNotFoundError or resolve deps the PR could influence. The env
+        # leaves the project out, unless the base gate still imports its pins
+        # by name, and every start is isolated.
+        'uv sync --locked --no-dev --no-install-project --project "$base_gate"',
+        'base_gate_python=(uv run --no-sync --project "$base_gate" python -I)',
         'uv sync --locked --no-dev --project "$base_gate"',
-        'uv run --locked --no-dev --project "$base_gate"',
-        'python "$base_gate/scripts/check_thesis_facts_append.py"',
+        'base_gate_python=(uv run --locked --no-dev --project "$base_gate" python -I)',
+        'base_gate_script="$base_gate/scripts/check_thesis_facts_append.py"',
+        '"${base_gate_python[@]}" "$base_gate_script"',
         '--root "$candidate"',
         '--base-ref "$BASE_SHA"',
         # The commit under judgement is named on the command line in all three
