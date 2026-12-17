@@ -720,6 +720,12 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         # four facts go in each of TY2022 and TY2023, net 192. Measured with
         # the IRS SOI packages at bundle year 2023: no new geography, period or
         # entity key, duplicate key or warning.
+        # England's 2025-26 area Band D moves package: the 2026-27 Table 10
+        # package drops the 296 fiscal 2025 facts it read from line 16(d), a
+        # 2026-27 column, and mhclg-council-tax-levels-england-2025-26 adds 296
+        # from the 2025-26 Table 10's line 17. Same concept, period, entity and
+        # authorities, so of the counts here only the package and table counts
+        # move.
         "fact_count": 2426473,
         # The same change adds 82,064 geography keys: 46,363 Scottish 2022
         # output areas (UV404), 35,673 LSOA-level keys from the DESNZ LSOA
@@ -922,7 +928,8 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         # add four.
         # chronicle#493 adds two: StatsWales's band D composition and the CT1
         # tax base.
-        "source_package_count": 572,
+        # MHCLG's 2025-26 Table 10 adds one, for 2025-26's area Band D.
+        "source_package_count": 573,
         # 1 semantic-duplicate warning, plus the publisher wording Chronicle
         # keeps as published: values two packages word differently, groupby
         # rows that drift inside one package (chronicle#265, #266), and the
@@ -982,7 +989,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         "model_output",
         "survey_aggregate",
     }
-    assert source_packages["source_package_count"] == 572
+    assert source_packages["source_package_count"] == 573
     # chronicle#449 adds jct-tax-expenditures-2025 (JCX-45-25, fiscal year
     # 2025), which has no artifact for 2023, like its predecessor. NY DTF's PIT
     # Summary Dataset 2 package has only a tax year 2024 artifact, and
@@ -1138,7 +1145,8 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     # FNS's NSLP and SBP tables add four, one per package.
     # chronicle#493 adds one, the band D composition export; its tax base
     # package reads the CT1 export and keeps the CT1 package's table name.
-    assert len(table_counts) == 500
+    # MHCLG's 2025-26 Table 10 adds one.
+    assert len(table_counts) == 501
     assert (
         table_counts[
             "hmrc:Benefits in kind statistics: July 2026, Tables 1 to 4: company car "

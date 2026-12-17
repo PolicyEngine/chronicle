@@ -9,9 +9,14 @@
 # excluded (computed) under the facts-only ADR, but both of its inputs are
 # published, so both are ported here.
 #
-# Two periods, one record set each: the worksheet prints a previous-year and a
-# current-year column for every item, and a period is not a measure. Split-year
-# labels store the opening year, so 2025-26 is fiscal_year 2025.
+# Two periods, one record set each: a period is not a measure. The worksheet
+# prints a previous-year and a current-year column for lines 7 to 9 only. Lines
+# 16(a) to 16(d) and line 17, the average Band D for the area of the billing
+# authority with every precept, are printed for the current year only (columns
+# AH to AL), so the fy2025 record set has no area Band D: 2025-26's line 17 is
+# the current-year column of the 2025-26 Table 10, in
+# mhclg-council-tax-levels-england-2025-26. Split-year labels store the opening
+# year, so 2025-26 is fiscal_year 2025.
 #
 # Excluded: the class-aggregate rows (England TE, inner and outer London
 # boroughs, metropolitan and shire districts, unitary authorities), which are
@@ -90,17 +95,6 @@ record_sets:
     expected_cell_type: number
     expected_column_header_row: 5
     expected_column_header: '9. Average (Band D 2 Adult equivalent) council tax (including Adult Social Care precept and excluding local precepts) (previous year)'
-  - measure_id: average_band_d_billing_authority_area
-    label: 'Average Band D council tax for the area of the billing authority'
-    ordinal: 3
-    column: AK
-    source_column_id: average_band_d_billing_authority_area
-    concept: mhclg.council_tax.average_band_d_billing_authority_area
-    unit: gbp
-    aggregation: mean
-    expected_cell_type: number
-    expected_column_header_row: 5
-    expected_column_header: '16. Average council tax of major precepting authorities in the billing authority''s area (combined authority)'
   rows:
   - value_id: e07000223
     label: 'Adur'
