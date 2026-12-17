@@ -710,6 +710,8 @@ One package adds 487 facts; field contracts and caveats are in
 Published sources that Microcosm's UK firm build reads. Eighteen packages add 16,970 facts;
 field contracts, overlaps and what is left for wave 2 are in
 [`docs/data-sources/uk-firm-sources-wave1-483.md`](data-sources/uk-firm-sources-wave1-483.md).
+Wave 2 (chronicle#484) adds four packages and 11,798 facts from the same files; its choices are
+in [`docs/data-sources/uk-firm-sources-wave2-484.md`](data-sources/uk-firm-sources-wave2-484.md).
 
 - **UK Business 2025, Tables 12, 13 and 15** (`ons-uk-business-legal-status-industry-employment-2025`,
   `ons-uk-business-legal-status-industry-turnover-2025`,
@@ -740,8 +742,16 @@ field contracts, overlaps and what is left for wave 2 are in
 - **VOA non-domestic rating stock, March 2026, Tables SOP2.1 to SOP2.3**
   (`voa-ndr-rv-bands-sector-england-wales-2026`, `-england-2026`, `-wales-2026`; 570 facts).
   Rateable properties and total rateable value by sector and rateable value band.
-- Not yet ported: VOA Tables SOP1.2 and SOP3, ASHE Table 4.7b, Employment Allowance 2025 to
-  2026, and the supply and use tables' product uses.
+- **ASHE Table 4.7b, 2025 revised** (`ons-ashe-table4-annual-pay-gross-cv-2025-revised`, 9,108
+  facts; chronicle#484). The coefficients of variation for Table 4.7a, as Tables 2 and 6.
+- **VOA non-domestic rating stock, March 2026, Table SOP1.2** (`voa-ndr-property-types-2026`,
+  542 facts; chronicle#484). Properties and rateable value (total, mean, median) by property
+  type.
+- **VOA non-domestic rating stock, Tables SOP3.1 and SOP3.2** (`voa-ndr-stock-count-by-area-2026`,
+  `voa-ndr-stock-rv-by-area-2026`; 1,074 facts each; chronicle#484). Properties and total
+  rateable value by area at 31 March 2024 to 2026, the 2023 rating list's years.
+- Not yet ported: Employment Allowance 2025 to 2026 (its file awaits download), and the supply
+  and use tables' product uses.
 
 ## Consumer contracts
 

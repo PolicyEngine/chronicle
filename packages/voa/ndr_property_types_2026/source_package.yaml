@@ -1,0 +1,3437 @@
+# HM Revenue & Customs (Valuation Office), Non-domestic rating: stock of properties, March
+# 2026 (published 14 May 2026), Table SOP1.2 (table_SOP1_2.csv): the number of rateable
+# properties, their total rateable value and the mean and median rateable value, by
+# property type, for England and Wales together, England, and Wales, as at 31 March 2026
+# on the 2023 rating list, for PolicyEngine/chronicle#484. Written by
+# scripts/build_uk_firm_wave2_packages.py from the zip wave 1 pinned
+# (db/data/voa/ndr_stock_of_properties_2026).
+#
+# The release's background information says common primary descriptions 'are grouped
+# together to form Property Type', with '6 broad property types and 35 more detailed
+# property types as shown in Table SOP1.2', a classification separate from the special
+# category (SCat) codes behind wave 1's voa_ndr_sector. So these rows use dimensions of
+# their own, one per level, each row carrying only its own level's filter:
+# voa_ndr_property_type_group (the six broad types, codes C, E, U, I, L and M),
+# voa_ndr_property_type (the 35 two-letter types) and voa_ndr_shop_type (CS7, CS8, CS9 and
+# CS1, the four kinds of shop under CS); groupby voa_ndr_property_classification. Each
+# level is a partition of its parent: select one level by its filter and never sum across
+# levels. A type's parent is the row above it at the next level up, as the table orders
+# them (Docks, Electricity companies, Bus stations and Other utilities sit under U
+# Utilities); value labels name the parent. Children sum to their parent within the
+# rounding (checked). Microcosm's 'sector' level for this table is
+# voa_ndr_property_type_group, not voa_ndr_sector.
+#
+# The CSV states no unit. Total rateable value is in £ thousand: the VOA's variable names
+# file for the release, ndr_sop_variable_names.csv (not in this zip), reads 'Total
+# rateable value (GBP thousands)', as wave 1's voa-ndr-rv-bands-sector-* packages record.
+# Mean and median rateable values are in £ thousand too, on the table's own evidence: each
+# country's mean checks against its total rateable value over its count, and the 30
+# hypermarkets (CS8) in England and Wales print a mean of 1320.2 and a median of 1510,
+# which only thousands of pounds can be. The generator checks both. Every count is printed
+# as a multiple of 10 (checked); the release's commentary says its counts are rounded to
+# the nearest 10.
+#
+# Not read here: the All Properties row's count and total rateable value, which equal the
+# Total rows of Tables SOP2.1, SOP2.2 and SOP2.3 that wave 1's voa-ndr-rv-bands-sector-*
+# packages read (checked); its mean and median are read here. Cells the VOA prints '[c]'
+# (Wales's hypermarkets, all four columns) carry no fact (4 cells); they are not derived
+# from the other cells either. 542 facts.
+#
+# The unit counted is a rateable property (hereditament), not a firm: the facts carry
+# entity firm only because Chronicle has no property entity, with entity_role
+# non_domestic_rateable_property, as wave 1's VOA packages do. England and Wales only,
+# local rating list: Table SOP1.1 lists the central rating list separately.
+schema_version: ledger.source_package.v1
+package_id: voa-ndr-property-types-2026
+label: 'VOA non-domestic rating stock of properties, March 2026, Table SOP1.2: properties and rateable
+  value by property type, England and Wales together, England, and Wales'
+dimension_labels:
+  voa_ndr_property_type_group: VOA broad property type
+  voa_ndr_property_type: VOA property type
+  voa_ndr_shop_type: VOA shop type
+  voa_ndr_property_classification: VOA property type (any level)
+dimension_value_labels:
+  voa_ndr_property_type_group:
+    c: Commercial
+    e: Educational, training & cultural
+    u: Utilities
+    i: Industrial
+    l: Leisure
+    m: Miscellaneous
+  voa_ndr_property_type:
+    ca: Advertising rights (Commercial)
+    cc: Holiday sites (Commercial)
+    cg: Garages & petrol stations (Commercial)
+    ch: Hotels etc. (Commercial)
+    cl: Pubs & wine bars (Commercial)
+    cm: Markets (Commercial)
+    co: Offices (Commercial)
+    cp: Car parks (Commercial)
+    cr: Restaurants & cafes (Commercial)
+    cs: Shops (Commercial)
+    cw: Warehouses & stores (Commercial)
+    cx: Other commercial (Commercial)
+    el: Local authority schools & colleges (Educational, training & cultural)
+    em: Libraries and museums (Educational, training & cultural)
+    ep: Private schools & colleges (Educational, training & cultural)
+    eu: Universities (Educational, training & cultural)
+    ex: Other educational, training and cultural (Educational, training & cultural)
+    fd: Docks (Utilities)
+    fe: Electricity companies (Utilities)
+    nt: Bus stations, moorings etc. (Utilities)
+    nx: Other utilities (Utilities)
+    if: Factories, mills & workshops (Industrial)
+    im: Quarries, mines etc. (Industrial)
+    ix: Other industrial (Industrial)
+    lc: Community centres & halls (Leisure)
+    li: Sports centres & stadia (Leisure)
+    ls: Sports grounds, golf courses etc (Leisure)
+    lt: Cinemas, theatres etc. (Leisure)
+    lx: Other leisure (Leisure)
+    mc: Cemeteries and crematoria (Miscellaneous)
+    mh: Medical facilities (Miscellaneous)
+    ml: Local government offices (Miscellaneous)
+    mp: Police stations & courts (Miscellaneous)
+    mr: Hostels & homes (Miscellaneous)
+    mx: Other properties (Miscellaneous)
+  voa_ndr_shop_type:
+    cs7: Showroom and premises (Shops)
+    cs8: Hypermarket and premises (Shops)
+    cs9: Superstore and premises (Shops)
+    cs1: Other Shops (Shops)
+artifact:
+  source_name: voa
+  source_table: 'Non-domestic rating: stock of properties, March 2026, Table SOP1.2: number of rateable
+    properties and rateable value by property type, England and Wales together, England, and Wales'
+  resource_package: db
+  resource_directory: data/voa/ndr_stock_of_properties_2026
+  manifest: manifest.yaml
+  vintage: ndr_stock_of_properties_2026
+  extracted_at: '2026-12-17'
+  extraction_method: zip archive CSV member full-row parse with source-row cells
+  parser: zip_delimited_text_full_rows
+  artifact_year: 2026
+  archive_member: table_SOP1_2.csv
+  sheet_name: table_SOP1_2.csv
+record_sets:
+- record_set_id: voa.ndr_stock_2026.sop1_2.engwal.all_properties
+  provenance_class: administrative
+  assertion: observation
+  record_set_spec_id: voa.ndr_stock_2026.sop1_2.engwal.all_properties.v1
+  source_record_id_prefix: voa.ndr_stock_2026.sop1_2.engwal.all_properties
+  sheet_name: table_SOP1_2.csv
+  period_type: month
+  period: 2026-03
+  period_coverage:
+    start_date: '2026-03-31'
+    end_date: '2026-03-31'
+    basis: calendar
+    source_period_label: as at 31 March 2026
+    notes: Stock as at 31 March 2026; the release describes it as the stock on the 2023 central and local
+      rating lists.
+  geography_id: K04000001
+  geography_level: country
+  geography_name: England and Wales
+  geography_vintage: current
+  entity: firm
+  entity_role: non_domestic_rateable_property
+  domain: non_domestic_rating_stock
+  groupby_dimension: voa_ndr_property_classification
+  rows:
+  - value_id: all
+    label: All properties
+    ordinal: 0
+    row_number: 2
+    expected_row_header_column: B
+    expected_row_header: All Properties
+    table_record_kind: total
+    guard_cells:
+    - column: A
+      row: 2
+      expected_value: '[z]'
+      label: property type code
+  measures:
+  - measure_id: mean_rv
+    label: Mean rateable value
+    ordinal: 2
+    column: E
+    source_column_id: mean_rv
+    expected_column_header_row: 1
+    expected_column_header: mean_rv_engwal
+    concept: voa.ndr_rateable_value
+    source_concept: voa.ndr_rateable_value
+    concept_relation: source_label
+    concept_authority: voa
+    concept_evidence_url: https://www.gov.uk/government/statistics/non-domestic-rating-stock-of-properties-march-2026
+    concept_evidence_notes: 'Table SOP1.2 (table_SOP1_2.csv), column mean_rv_engwal: the mean rateable
+      value of a property, in £ thousand (see the package header).'
+    unit: gbp
+    aggregation: mean
+    value_scale: 1000
+    expected_cell_type: number
+  - measure_id: median_rv
+    label: Median rateable value
+    ordinal: 3
+    column: F
+    source_column_id: median_rv
+    expected_column_header_row: 1
+    expected_column_header: median_rv_engwal
+    concept: voa.ndr_rateable_value
+    source_concept: voa.ndr_rateable_value
+    concept_relation: source_label
+    concept_authority: voa
+    concept_evidence_url: https://www.gov.uk/government/statistics/non-domestic-rating-stock-of-properties-march-2026
+    concept_evidence_notes: 'Table SOP1.2 (table_SOP1_2.csv), column median_rv_engwal: the median rateable
+      value of a property, in £ thousand (see the package header).'
+    unit: gbp
+    aggregation: median
+    value_scale: 1000
+    expected_cell_type: number
+- record_set_id: voa.ndr_stock_2026.sop1_2.engwal
+  provenance_class: administrative
+  assertion: observation
+  record_set_spec_id: voa.ndr_stock_2026.sop1_2.engwal.v1
+  source_record_id_prefix: voa.ndr_stock_2026.sop1_2.engwal
+  sheet_name: table_SOP1_2.csv
+  period_type: month
+  period: 2026-03
+  period_coverage:
+    start_date: '2026-03-31'
+    end_date: '2026-03-31'
+    basis: calendar
+    source_period_label: as at 31 March 2026
+    notes: Stock as at 31 March 2026; the release describes it as the stock on the 2023 central and local
+      rating lists.
+  geography_id: K04000001
+  geography_level: country
+  geography_name: England and Wales
+  geography_vintage: current
+  entity: firm
+  entity_role: non_domestic_rateable_property
+  domain: non_domestic_rating_stock
+  groupby_dimension: voa_ndr_property_classification
+  rows:
+  - value_id: c
+    label: Commercial
+    ordinal: 0
+    row_number: 3
+    expected_row_header_column: B
+    expected_row_header: Commercial
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type_group: c
+    constraints:
+    - variable: voa_ndr_property_type_group
+      operator: ==
+      value: c
+      label: VOA broad property type
+    guard_cells:
+    - column: A
+      row: 3
+      expected_value: C
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type_group: c
+  - value_id: ca
+    label: Advertising rights (Commercial)
+    ordinal: 1
+    row_number: 4
+    expected_row_header_column: B
+    expected_row_header: Advertising rights
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type: ca
+    constraints:
+    - variable: voa_ndr_property_type
+      operator: ==
+      value: ca
+      label: VOA property type
+    guard_cells:
+    - column: A
+      row: 4
+      expected_value: CA
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type: ca
+  - value_id: cc
+    label: Holiday sites (Commercial)
+    ordinal: 2
+    row_number: 5
+    expected_row_header_column: B
+    expected_row_header: Holiday sites
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type: cc
+    constraints:
+    - variable: voa_ndr_property_type
+      operator: ==
+      value: cc
+      label: VOA property type
+    guard_cells:
+    - column: A
+      row: 5
+      expected_value: CC
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type: cc
+  - value_id: cg
+    label: Garages & petrol stations (Commercial)
+    ordinal: 3
+    row_number: 6
+    expected_row_header_column: B
+    expected_row_header: Garages & petrol stations
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type: cg
+    constraints:
+    - variable: voa_ndr_property_type
+      operator: ==
+      value: cg
+      label: VOA property type
+    guard_cells:
+    - column: A
+      row: 6
+      expected_value: CG
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type: cg
+  - value_id: ch
+    label: Hotels etc. (Commercial)
+    ordinal: 4
+    row_number: 7
+    expected_row_header_column: B
+    expected_row_header: Hotels etc.
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type: ch
+    constraints:
+    - variable: voa_ndr_property_type
+      operator: ==
+      value: ch
+      label: VOA property type
+    guard_cells:
+    - column: A
+      row: 7
+      expected_value: CH
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type: ch
+  - value_id: cl
+    label: Pubs & wine bars (Commercial)
+    ordinal: 5
+    row_number: 8
+    expected_row_header_column: B
+    expected_row_header: Pubs & wine bars
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type: cl
+    constraints:
+    - variable: voa_ndr_property_type
+      operator: ==
+      value: cl
+      label: VOA property type
+    guard_cells:
+    - column: A
+      row: 8
+      expected_value: CL
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type: cl
+  - value_id: cm
+    label: Markets (Commercial)
+    ordinal: 6
+    row_number: 9
+    expected_row_header_column: B
+    expected_row_header: Markets
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type: cm
+    constraints:
+    - variable: voa_ndr_property_type
+      operator: ==
+      value: cm
+      label: VOA property type
+    guard_cells:
+    - column: A
+      row: 9
+      expected_value: CM
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type: cm
+  - value_id: co
+    label: Offices (Commercial)
+    ordinal: 7
+    row_number: 10
+    expected_row_header_column: B
+    expected_row_header: Offices
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type: co
+    constraints:
+    - variable: voa_ndr_property_type
+      operator: ==
+      value: co
+      label: VOA property type
+    guard_cells:
+    - column: A
+      row: 10
+      expected_value: CO
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type: co
+  - value_id: cp
+    label: Car parks (Commercial)
+    ordinal: 8
+    row_number: 11
+    expected_row_header_column: B
+    expected_row_header: Car parks
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type: cp
+    constraints:
+    - variable: voa_ndr_property_type
+      operator: ==
+      value: cp
+      label: VOA property type
+    guard_cells:
+    - column: A
+      row: 11
+      expected_value: CP
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type: cp
+  - value_id: cr
+    label: Restaurants & cafes (Commercial)
+    ordinal: 9
+    row_number: 12
+    expected_row_header_column: B
+    expected_row_header: Restaurants & cafes
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type: cr
+    constraints:
+    - variable: voa_ndr_property_type
+      operator: ==
+      value: cr
+      label: VOA property type
+    guard_cells:
+    - column: A
+      row: 12
+      expected_value: CR
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type: cr
+  - value_id: cs
+    label: Shops (Commercial)
+    ordinal: 10
+    row_number: 13
+    expected_row_header_column: B
+    expected_row_header: Shops
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type: cs
+    constraints:
+    - variable: voa_ndr_property_type
+      operator: ==
+      value: cs
+      label: VOA property type
+    guard_cells:
+    - column: A
+      row: 13
+      expected_value: CS
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type: cs
+  - value_id: cs7
+    label: Showroom and premises (Shops)
+    ordinal: 11
+    row_number: 14
+    expected_row_header_column: B
+    expected_row_header: Showroom and premises
+    table_record_kind: detail
+    filters:
+      voa_ndr_shop_type: cs7
+    constraints:
+    - variable: voa_ndr_shop_type
+      operator: ==
+      value: cs7
+      label: VOA shop type
+    guard_cells:
+    - column: A
+      row: 14
+      expected_value: CS7
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_shop_type: cs7
+  - value_id: cs8
+    label: Hypermarket and premises (Shops)
+    ordinal: 12
+    row_number: 15
+    expected_row_header_column: B
+    expected_row_header: Hypermarket and premises
+    table_record_kind: detail
+    filters:
+      voa_ndr_shop_type: cs8
+    constraints:
+    - variable: voa_ndr_shop_type
+      operator: ==
+      value: cs8
+      label: VOA shop type
+    guard_cells:
+    - column: A
+      row: 15
+      expected_value: CS8
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_shop_type: cs8
+  - value_id: cs9
+    label: Superstore and premises (Shops)
+    ordinal: 13
+    row_number: 16
+    expected_row_header_column: B
+    expected_row_header: Superstore and premises
+    table_record_kind: detail
+    filters:
+      voa_ndr_shop_type: cs9
+    constraints:
+    - variable: voa_ndr_shop_type
+      operator: ==
+      value: cs9
+      label: VOA shop type
+    guard_cells:
+    - column: A
+      row: 16
+      expected_value: CS9
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_shop_type: cs9
+  - value_id: cs1
+    label: Other Shops (Shops)
+    ordinal: 14
+    row_number: 17
+    expected_row_header_column: B
+    expected_row_header: Other Shops
+    table_record_kind: detail
+    filters:
+      voa_ndr_shop_type: cs1
+    constraints:
+    - variable: voa_ndr_shop_type
+      operator: ==
+      value: cs1
+      label: VOA shop type
+    guard_cells:
+    - column: A
+      row: 17
+      expected_value: CS1
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_shop_type: cs1
+  - value_id: cw
+    label: Warehouses & stores (Commercial)
+    ordinal: 15
+    row_number: 18
+    expected_row_header_column: B
+    expected_row_header: Warehouses & stores
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type: cw
+    constraints:
+    - variable: voa_ndr_property_type
+      operator: ==
+      value: cw
+      label: VOA property type
+    guard_cells:
+    - column: A
+      row: 18
+      expected_value: CW
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type: cw
+  - value_id: cx
+    label: Other commercial (Commercial)
+    ordinal: 16
+    row_number: 19
+    expected_row_header_column: B
+    expected_row_header: Other commercial
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type: cx
+    constraints:
+    - variable: voa_ndr_property_type
+      operator: ==
+      value: cx
+      label: VOA property type
+    guard_cells:
+    - column: A
+      row: 19
+      expected_value: CX
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type: cx
+  - value_id: e
+    label: Educational, training & cultural
+    ordinal: 17
+    row_number: 20
+    expected_row_header_column: B
+    expected_row_header: Educational, training & cultural
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type_group: e
+    constraints:
+    - variable: voa_ndr_property_type_group
+      operator: ==
+      value: e
+      label: VOA broad property type
+    guard_cells:
+    - column: A
+      row: 20
+      expected_value: E
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type_group: e
+  - value_id: el
+    label: Local authority schools & colleges (Educational, training & cultural)
+    ordinal: 18
+    row_number: 21
+    expected_row_header_column: B
+    expected_row_header: Local authority schools & colleges
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type: el
+    constraints:
+    - variable: voa_ndr_property_type
+      operator: ==
+      value: el
+      label: VOA property type
+    guard_cells:
+    - column: A
+      row: 21
+      expected_value: EL
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type: el
+  - value_id: em
+    label: Libraries and museums (Educational, training & cultural)
+    ordinal: 19
+    row_number: 22
+    expected_row_header_column: B
+    expected_row_header: Libraries and museums
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type: em
+    constraints:
+    - variable: voa_ndr_property_type
+      operator: ==
+      value: em
+      label: VOA property type
+    guard_cells:
+    - column: A
+      row: 22
+      expected_value: EM
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type: em
+  - value_id: ep
+    label: Private schools & colleges (Educational, training & cultural)
+    ordinal: 20
+    row_number: 23
+    expected_row_header_column: B
+    expected_row_header: Private schools & colleges
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type: ep
+    constraints:
+    - variable: voa_ndr_property_type
+      operator: ==
+      value: ep
+      label: VOA property type
+    guard_cells:
+    - column: A
+      row: 23
+      expected_value: EP
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type: ep
+  - value_id: eu
+    label: Universities (Educational, training & cultural)
+    ordinal: 21
+    row_number: 24
+    expected_row_header_column: B
+    expected_row_header: Universities
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type: eu
+    constraints:
+    - variable: voa_ndr_property_type
+      operator: ==
+      value: eu
+      label: VOA property type
+    guard_cells:
+    - column: A
+      row: 24
+      expected_value: EU
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type: eu
+  - value_id: ex
+    label: Other educational, training and cultural (Educational, training & cultural)
+    ordinal: 22
+    row_number: 25
+    expected_row_header_column: B
+    expected_row_header: Other educational, training and cultural
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type: ex
+    constraints:
+    - variable: voa_ndr_property_type
+      operator: ==
+      value: ex
+      label: VOA property type
+    guard_cells:
+    - column: A
+      row: 25
+      expected_value: EX
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type: ex
+  - value_id: u
+    label: Utilities
+    ordinal: 23
+    row_number: 26
+    expected_row_header_column: B
+    expected_row_header: Utilities
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type_group: u
+    constraints:
+    - variable: voa_ndr_property_type_group
+      operator: ==
+      value: u
+      label: VOA broad property type
+    guard_cells:
+    - column: A
+      row: 26
+      expected_value: U
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type_group: u
+  - value_id: fd
+    label: Docks (Utilities)
+    ordinal: 24
+    row_number: 27
+    expected_row_header_column: B
+    expected_row_header: Docks
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type: fd
+    constraints:
+    - variable: voa_ndr_property_type
+      operator: ==
+      value: fd
+      label: VOA property type
+    guard_cells:
+    - column: A
+      row: 27
+      expected_value: FD
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type: fd
+  - value_id: fe
+    label: Electricity companies (Utilities)
+    ordinal: 25
+    row_number: 28
+    expected_row_header_column: B
+    expected_row_header: Electricity companies
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type: fe
+    constraints:
+    - variable: voa_ndr_property_type
+      operator: ==
+      value: fe
+      label: VOA property type
+    guard_cells:
+    - column: A
+      row: 28
+      expected_value: FE
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type: fe
+  - value_id: nt
+    label: Bus stations, moorings etc. (Utilities)
+    ordinal: 26
+    row_number: 29
+    expected_row_header_column: B
+    expected_row_header: Bus stations, moorings etc.
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type: nt
+    constraints:
+    - variable: voa_ndr_property_type
+      operator: ==
+      value: nt
+      label: VOA property type
+    guard_cells:
+    - column: A
+      row: 29
+      expected_value: NT
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type: nt
+  - value_id: nx
+    label: Other utilities (Utilities)
+    ordinal: 27
+    row_number: 30
+    expected_row_header_column: B
+    expected_row_header: Other utilities
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type: nx
+    constraints:
+    - variable: voa_ndr_property_type
+      operator: ==
+      value: nx
+      label: VOA property type
+    guard_cells:
+    - column: A
+      row: 30
+      expected_value: NX
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type: nx
+  - value_id: i
+    label: Industrial
+    ordinal: 28
+    row_number: 31
+    expected_row_header_column: B
+    expected_row_header: Industrial
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type_group: i
+    constraints:
+    - variable: voa_ndr_property_type_group
+      operator: ==
+      value: i
+      label: VOA broad property type
+    guard_cells:
+    - column: A
+      row: 31
+      expected_value: I
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type_group: i
+  - value_id: if
+    label: Factories, mills & workshops (Industrial)
+    ordinal: 29
+    row_number: 32
+    expected_row_header_column: B
+    expected_row_header: Factories, mills & workshops
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type: if
+    constraints:
+    - variable: voa_ndr_property_type
+      operator: ==
+      value: if
+      label: VOA property type
+    guard_cells:
+    - column: A
+      row: 32
+      expected_value: IF
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type: if
+  - value_id: im
+    label: Quarries, mines etc. (Industrial)
+    ordinal: 30
+    row_number: 33
+    expected_row_header_column: B
+    expected_row_header: Quarries, mines etc.
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type: im
+    constraints:
+    - variable: voa_ndr_property_type
+      operator: ==
+      value: im
+      label: VOA property type
+    guard_cells:
+    - column: A
+      row: 33
+      expected_value: IM
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type: im
+  - value_id: ix
+    label: Other industrial (Industrial)
+    ordinal: 31
+    row_number: 34
+    expected_row_header_column: B
+    expected_row_header: Other industrial
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type: ix
+    constraints:
+    - variable: voa_ndr_property_type
+      operator: ==
+      value: ix
+      label: VOA property type
+    guard_cells:
+    - column: A
+      row: 34
+      expected_value: IX
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type: ix
+  - value_id: l
+    label: Leisure
+    ordinal: 32
+    row_number: 35
+    expected_row_header_column: B
+    expected_row_header: Leisure
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type_group: l
+    constraints:
+    - variable: voa_ndr_property_type_group
+      operator: ==
+      value: l
+      label: VOA broad property type
+    guard_cells:
+    - column: A
+      row: 35
+      expected_value: L
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type_group: l
+  - value_id: lc
+    label: Community centres & halls (Leisure)
+    ordinal: 33
+    row_number: 36
+    expected_row_header_column: B
+    expected_row_header: Community centres & halls
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type: lc
+    constraints:
+    - variable: voa_ndr_property_type
+      operator: ==
+      value: lc
+      label: VOA property type
+    guard_cells:
+    - column: A
+      row: 36
+      expected_value: LC
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type: lc
+  - value_id: li
+    label: Sports centres & stadia (Leisure)
+    ordinal: 34
+    row_number: 37
+    expected_row_header_column: B
+    expected_row_header: Sports centres & stadia
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type: li
+    constraints:
+    - variable: voa_ndr_property_type
+      operator: ==
+      value: li
+      label: VOA property type
+    guard_cells:
+    - column: A
+      row: 37
+      expected_value: LI
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type: li
+  - value_id: ls
+    label: Sports grounds, golf courses etc (Leisure)
+    ordinal: 35
+    row_number: 38
+    expected_row_header_column: B
+    expected_row_header: Sports grounds, golf courses etc
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type: ls
+    constraints:
+    - variable: voa_ndr_property_type
+      operator: ==
+      value: ls
+      label: VOA property type
+    guard_cells:
+    - column: A
+      row: 38
+      expected_value: LS
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type: ls
+  - value_id: lt
+    label: Cinemas, theatres etc. (Leisure)
+    ordinal: 36
+    row_number: 39
+    expected_row_header_column: B
+    expected_row_header: Cinemas, theatres etc.
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type: lt
+    constraints:
+    - variable: voa_ndr_property_type
+      operator: ==
+      value: lt
+      label: VOA property type
+    guard_cells:
+    - column: A
+      row: 39
+      expected_value: LT
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type: lt
+  - value_id: lx
+    label: Other leisure (Leisure)
+    ordinal: 37
+    row_number: 40
+    expected_row_header_column: B
+    expected_row_header: Other leisure
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type: lx
+    constraints:
+    - variable: voa_ndr_property_type
+      operator: ==
+      value: lx
+      label: VOA property type
+    guard_cells:
+    - column: A
+      row: 40
+      expected_value: LX
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type: lx
+  - value_id: m
+    label: Miscellaneous
+    ordinal: 38
+    row_number: 41
+    expected_row_header_column: B
+    expected_row_header: Miscellaneous
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type_group: m
+    constraints:
+    - variable: voa_ndr_property_type_group
+      operator: ==
+      value: m
+      label: VOA broad property type
+    guard_cells:
+    - column: A
+      row: 41
+      expected_value: M
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type_group: m
+  - value_id: mc
+    label: Cemeteries and crematoria (Miscellaneous)
+    ordinal: 39
+    row_number: 42
+    expected_row_header_column: B
+    expected_row_header: Cemeteries and crematoria
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type: mc
+    constraints:
+    - variable: voa_ndr_property_type
+      operator: ==
+      value: mc
+      label: VOA property type
+    guard_cells:
+    - column: A
+      row: 42
+      expected_value: MC
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type: mc
+  - value_id: mh
+    label: Medical facilities (Miscellaneous)
+    ordinal: 40
+    row_number: 43
+    expected_row_header_column: B
+    expected_row_header: Medical facilities
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type: mh
+    constraints:
+    - variable: voa_ndr_property_type
+      operator: ==
+      value: mh
+      label: VOA property type
+    guard_cells:
+    - column: A
+      row: 43
+      expected_value: MH
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type: mh
+  - value_id: ml
+    label: Local government offices (Miscellaneous)
+    ordinal: 41
+    row_number: 44
+    expected_row_header_column: B
+    expected_row_header: Local government offices
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type: ml
+    constraints:
+    - variable: voa_ndr_property_type
+      operator: ==
+      value: ml
+      label: VOA property type
+    guard_cells:
+    - column: A
+      row: 44
+      expected_value: ML
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type: ml
+  - value_id: mp
+    label: Police stations & courts (Miscellaneous)
+    ordinal: 42
+    row_number: 45
+    expected_row_header_column: B
+    expected_row_header: Police stations & courts
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type: mp
+    constraints:
+    - variable: voa_ndr_property_type
+      operator: ==
+      value: mp
+      label: VOA property type
+    guard_cells:
+    - column: A
+      row: 45
+      expected_value: MP
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type: mp
+  - value_id: mr
+    label: Hostels & homes (Miscellaneous)
+    ordinal: 43
+    row_number: 46
+    expected_row_header_column: B
+    expected_row_header: Hostels & homes
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type: mr
+    constraints:
+    - variable: voa_ndr_property_type
+      operator: ==
+      value: mr
+      label: VOA property type
+    guard_cells:
+    - column: A
+      row: 46
+      expected_value: MR
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type: mr
+  - value_id: mx
+    label: Other properties (Miscellaneous)
+    ordinal: 44
+    row_number: 47
+    expected_row_header_column: B
+    expected_row_header: Other properties
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type: mx
+    constraints:
+    - variable: voa_ndr_property_type
+      operator: ==
+      value: mx
+      label: VOA property type
+    guard_cells:
+    - column: A
+      row: 47
+      expected_value: MX
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type: mx
+  measures:
+  - measure_id: count
+    label: Number of rateable properties
+    ordinal: 0
+    column: C
+    source_column_id: count
+    expected_column_header_row: 1
+    expected_column_header: count_engwal
+    concept: voa.ndr_rateable_properties
+    source_concept: voa.ndr_rateable_properties
+    concept_relation: source_label
+    concept_authority: voa
+    concept_evidence_url: https://www.gov.uk/government/statistics/non-domestic-rating-stock-of-properties-march-2026
+    concept_evidence_notes: 'Table SOP1.2 (table_SOP1_2.csv), column count_engwal: the number of rateable
+      properties (hereditaments).'
+    unit: count
+    aggregation: sum
+    expected_cell_type: number
+  - measure_id: total_rv
+    label: Total rateable value
+    ordinal: 1
+    column: D
+    source_column_id: total_rv
+    expected_column_header_row: 1
+    expected_column_header: total_rv_engwal
+    concept: voa.ndr_total_rateable_value
+    source_concept: voa.ndr_total_rateable_value
+    concept_relation: source_label
+    concept_authority: voa
+    concept_evidence_url: https://www.gov.uk/government/statistics/non-domestic-rating-stock-of-properties-march-2026
+    concept_evidence_notes: 'Table SOP1.2 (table_SOP1_2.csv), column total_rv_engwal: total rateable value,
+      in £ thousand (see the package header).'
+    unit: gbp
+    aggregation: sum
+    value_scale: 1000
+    expected_cell_type: number
+  - measure_id: mean_rv
+    label: Mean rateable value
+    ordinal: 2
+    column: E
+    source_column_id: mean_rv
+    expected_column_header_row: 1
+    expected_column_header: mean_rv_engwal
+    concept: voa.ndr_rateable_value
+    source_concept: voa.ndr_rateable_value
+    concept_relation: source_label
+    concept_authority: voa
+    concept_evidence_url: https://www.gov.uk/government/statistics/non-domestic-rating-stock-of-properties-march-2026
+    concept_evidence_notes: 'Table SOP1.2 (table_SOP1_2.csv), column mean_rv_engwal: the mean rateable
+      value of a property, in £ thousand (see the package header).'
+    unit: gbp
+    aggregation: mean
+    value_scale: 1000
+    expected_cell_type: number
+  - measure_id: median_rv
+    label: Median rateable value
+    ordinal: 3
+    column: F
+    source_column_id: median_rv
+    expected_column_header_row: 1
+    expected_column_header: median_rv_engwal
+    concept: voa.ndr_rateable_value
+    source_concept: voa.ndr_rateable_value
+    concept_relation: source_label
+    concept_authority: voa
+    concept_evidence_url: https://www.gov.uk/government/statistics/non-domestic-rating-stock-of-properties-march-2026
+    concept_evidence_notes: 'Table SOP1.2 (table_SOP1_2.csv), column median_rv_engwal: the median rateable
+      value of a property, in £ thousand (see the package header).'
+    unit: gbp
+    aggregation: median
+    value_scale: 1000
+    expected_cell_type: number
+- record_set_id: voa.ndr_stock_2026.sop1_2.eng.all_properties
+  provenance_class: administrative
+  assertion: observation
+  record_set_spec_id: voa.ndr_stock_2026.sop1_2.eng.all_properties.v1
+  source_record_id_prefix: voa.ndr_stock_2026.sop1_2.eng.all_properties
+  sheet_name: table_SOP1_2.csv
+  period_type: month
+  period: 2026-03
+  period_coverage:
+    start_date: '2026-03-31'
+    end_date: '2026-03-31'
+    basis: calendar
+    source_period_label: as at 31 March 2026
+    notes: Stock as at 31 March 2026; the release describes it as the stock on the 2023 central and local
+      rating lists.
+  geography_id: E92000001
+  geography_level: country
+  geography_name: England
+  geography_vintage: current
+  entity: firm
+  entity_role: non_domestic_rateable_property
+  domain: non_domestic_rating_stock
+  groupby_dimension: voa_ndr_property_classification
+  rows:
+  - value_id: all
+    label: All properties
+    ordinal: 0
+    row_number: 2
+    expected_row_header_column: B
+    expected_row_header: All Properties
+    table_record_kind: total
+    guard_cells:
+    - column: A
+      row: 2
+      expected_value: '[z]'
+      label: property type code
+  measures:
+  - measure_id: mean_rv
+    label: Mean rateable value
+    ordinal: 2
+    column: I
+    source_column_id: mean_rv
+    expected_column_header_row: 1
+    expected_column_header: mean_rv_eng
+    concept: voa.ndr_rateable_value
+    source_concept: voa.ndr_rateable_value
+    concept_relation: source_label
+    concept_authority: voa
+    concept_evidence_url: https://www.gov.uk/government/statistics/non-domestic-rating-stock-of-properties-march-2026
+    concept_evidence_notes: 'Table SOP1.2 (table_SOP1_2.csv), column mean_rv_eng: the mean rateable value
+      of a property, in £ thousand (see the package header).'
+    unit: gbp
+    aggregation: mean
+    value_scale: 1000
+    expected_cell_type: number
+  - measure_id: median_rv
+    label: Median rateable value
+    ordinal: 3
+    column: J
+    source_column_id: median_rv
+    expected_column_header_row: 1
+    expected_column_header: median_rv_eng
+    concept: voa.ndr_rateable_value
+    source_concept: voa.ndr_rateable_value
+    concept_relation: source_label
+    concept_authority: voa
+    concept_evidence_url: https://www.gov.uk/government/statistics/non-domestic-rating-stock-of-properties-march-2026
+    concept_evidence_notes: 'Table SOP1.2 (table_SOP1_2.csv), column median_rv_eng: the median rateable
+      value of a property, in £ thousand (see the package header).'
+    unit: gbp
+    aggregation: median
+    value_scale: 1000
+    expected_cell_type: number
+- record_set_id: voa.ndr_stock_2026.sop1_2.eng
+  provenance_class: administrative
+  assertion: observation
+  record_set_spec_id: voa.ndr_stock_2026.sop1_2.eng.v1
+  source_record_id_prefix: voa.ndr_stock_2026.sop1_2.eng
+  sheet_name: table_SOP1_2.csv
+  period_type: month
+  period: 2026-03
+  period_coverage:
+    start_date: '2026-03-31'
+    end_date: '2026-03-31'
+    basis: calendar
+    source_period_label: as at 31 March 2026
+    notes: Stock as at 31 March 2026; the release describes it as the stock on the 2023 central and local
+      rating lists.
+  geography_id: E92000001
+  geography_level: country
+  geography_name: England
+  geography_vintage: current
+  entity: firm
+  entity_role: non_domestic_rateable_property
+  domain: non_domestic_rating_stock
+  groupby_dimension: voa_ndr_property_classification
+  rows:
+  - value_id: c
+    label: Commercial
+    ordinal: 0
+    row_number: 3
+    expected_row_header_column: B
+    expected_row_header: Commercial
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type_group: c
+    constraints:
+    - variable: voa_ndr_property_type_group
+      operator: ==
+      value: c
+      label: VOA broad property type
+    guard_cells:
+    - column: A
+      row: 3
+      expected_value: C
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type_group: c
+  - value_id: ca
+    label: Advertising rights (Commercial)
+    ordinal: 1
+    row_number: 4
+    expected_row_header_column: B
+    expected_row_header: Advertising rights
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type: ca
+    constraints:
+    - variable: voa_ndr_property_type
+      operator: ==
+      value: ca
+      label: VOA property type
+    guard_cells:
+    - column: A
+      row: 4
+      expected_value: CA
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type: ca
+  - value_id: cc
+    label: Holiday sites (Commercial)
+    ordinal: 2
+    row_number: 5
+    expected_row_header_column: B
+    expected_row_header: Holiday sites
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type: cc
+    constraints:
+    - variable: voa_ndr_property_type
+      operator: ==
+      value: cc
+      label: VOA property type
+    guard_cells:
+    - column: A
+      row: 5
+      expected_value: CC
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type: cc
+  - value_id: cg
+    label: Garages & petrol stations (Commercial)
+    ordinal: 3
+    row_number: 6
+    expected_row_header_column: B
+    expected_row_header: Garages & petrol stations
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type: cg
+    constraints:
+    - variable: voa_ndr_property_type
+      operator: ==
+      value: cg
+      label: VOA property type
+    guard_cells:
+    - column: A
+      row: 6
+      expected_value: CG
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type: cg
+  - value_id: ch
+    label: Hotels etc. (Commercial)
+    ordinal: 4
+    row_number: 7
+    expected_row_header_column: B
+    expected_row_header: Hotels etc.
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type: ch
+    constraints:
+    - variable: voa_ndr_property_type
+      operator: ==
+      value: ch
+      label: VOA property type
+    guard_cells:
+    - column: A
+      row: 7
+      expected_value: CH
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type: ch
+  - value_id: cl
+    label: Pubs & wine bars (Commercial)
+    ordinal: 5
+    row_number: 8
+    expected_row_header_column: B
+    expected_row_header: Pubs & wine bars
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type: cl
+    constraints:
+    - variable: voa_ndr_property_type
+      operator: ==
+      value: cl
+      label: VOA property type
+    guard_cells:
+    - column: A
+      row: 8
+      expected_value: CL
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type: cl
+  - value_id: cm
+    label: Markets (Commercial)
+    ordinal: 6
+    row_number: 9
+    expected_row_header_column: B
+    expected_row_header: Markets
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type: cm
+    constraints:
+    - variable: voa_ndr_property_type
+      operator: ==
+      value: cm
+      label: VOA property type
+    guard_cells:
+    - column: A
+      row: 9
+      expected_value: CM
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type: cm
+  - value_id: co
+    label: Offices (Commercial)
+    ordinal: 7
+    row_number: 10
+    expected_row_header_column: B
+    expected_row_header: Offices
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type: co
+    constraints:
+    - variable: voa_ndr_property_type
+      operator: ==
+      value: co
+      label: VOA property type
+    guard_cells:
+    - column: A
+      row: 10
+      expected_value: CO
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type: co
+  - value_id: cp
+    label: Car parks (Commercial)
+    ordinal: 8
+    row_number: 11
+    expected_row_header_column: B
+    expected_row_header: Car parks
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type: cp
+    constraints:
+    - variable: voa_ndr_property_type
+      operator: ==
+      value: cp
+      label: VOA property type
+    guard_cells:
+    - column: A
+      row: 11
+      expected_value: CP
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type: cp
+  - value_id: cr
+    label: Restaurants & cafes (Commercial)
+    ordinal: 9
+    row_number: 12
+    expected_row_header_column: B
+    expected_row_header: Restaurants & cafes
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type: cr
+    constraints:
+    - variable: voa_ndr_property_type
+      operator: ==
+      value: cr
+      label: VOA property type
+    guard_cells:
+    - column: A
+      row: 12
+      expected_value: CR
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type: cr
+  - value_id: cs
+    label: Shops (Commercial)
+    ordinal: 10
+    row_number: 13
+    expected_row_header_column: B
+    expected_row_header: Shops
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type: cs
+    constraints:
+    - variable: voa_ndr_property_type
+      operator: ==
+      value: cs
+      label: VOA property type
+    guard_cells:
+    - column: A
+      row: 13
+      expected_value: CS
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type: cs
+  - value_id: cs7
+    label: Showroom and premises (Shops)
+    ordinal: 11
+    row_number: 14
+    expected_row_header_column: B
+    expected_row_header: Showroom and premises
+    table_record_kind: detail
+    filters:
+      voa_ndr_shop_type: cs7
+    constraints:
+    - variable: voa_ndr_shop_type
+      operator: ==
+      value: cs7
+      label: VOA shop type
+    guard_cells:
+    - column: A
+      row: 14
+      expected_value: CS7
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_shop_type: cs7
+  - value_id: cs8
+    label: Hypermarket and premises (Shops)
+    ordinal: 12
+    row_number: 15
+    expected_row_header_column: B
+    expected_row_header: Hypermarket and premises
+    table_record_kind: detail
+    filters:
+      voa_ndr_shop_type: cs8
+    constraints:
+    - variable: voa_ndr_shop_type
+      operator: ==
+      value: cs8
+      label: VOA shop type
+    guard_cells:
+    - column: A
+      row: 15
+      expected_value: CS8
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_shop_type: cs8
+  - value_id: cs9
+    label: Superstore and premises (Shops)
+    ordinal: 13
+    row_number: 16
+    expected_row_header_column: B
+    expected_row_header: Superstore and premises
+    table_record_kind: detail
+    filters:
+      voa_ndr_shop_type: cs9
+    constraints:
+    - variable: voa_ndr_shop_type
+      operator: ==
+      value: cs9
+      label: VOA shop type
+    guard_cells:
+    - column: A
+      row: 16
+      expected_value: CS9
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_shop_type: cs9
+  - value_id: cs1
+    label: Other Shops (Shops)
+    ordinal: 14
+    row_number: 17
+    expected_row_header_column: B
+    expected_row_header: Other Shops
+    table_record_kind: detail
+    filters:
+      voa_ndr_shop_type: cs1
+    constraints:
+    - variable: voa_ndr_shop_type
+      operator: ==
+      value: cs1
+      label: VOA shop type
+    guard_cells:
+    - column: A
+      row: 17
+      expected_value: CS1
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_shop_type: cs1
+  - value_id: cw
+    label: Warehouses & stores (Commercial)
+    ordinal: 15
+    row_number: 18
+    expected_row_header_column: B
+    expected_row_header: Warehouses & stores
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type: cw
+    constraints:
+    - variable: voa_ndr_property_type
+      operator: ==
+      value: cw
+      label: VOA property type
+    guard_cells:
+    - column: A
+      row: 18
+      expected_value: CW
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type: cw
+  - value_id: cx
+    label: Other commercial (Commercial)
+    ordinal: 16
+    row_number: 19
+    expected_row_header_column: B
+    expected_row_header: Other commercial
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type: cx
+    constraints:
+    - variable: voa_ndr_property_type
+      operator: ==
+      value: cx
+      label: VOA property type
+    guard_cells:
+    - column: A
+      row: 19
+      expected_value: CX
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type: cx
+  - value_id: e
+    label: Educational, training & cultural
+    ordinal: 17
+    row_number: 20
+    expected_row_header_column: B
+    expected_row_header: Educational, training & cultural
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type_group: e
+    constraints:
+    - variable: voa_ndr_property_type_group
+      operator: ==
+      value: e
+      label: VOA broad property type
+    guard_cells:
+    - column: A
+      row: 20
+      expected_value: E
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type_group: e
+  - value_id: el
+    label: Local authority schools & colleges (Educational, training & cultural)
+    ordinal: 18
+    row_number: 21
+    expected_row_header_column: B
+    expected_row_header: Local authority schools & colleges
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type: el
+    constraints:
+    - variable: voa_ndr_property_type
+      operator: ==
+      value: el
+      label: VOA property type
+    guard_cells:
+    - column: A
+      row: 21
+      expected_value: EL
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type: el
+  - value_id: em
+    label: Libraries and museums (Educational, training & cultural)
+    ordinal: 19
+    row_number: 22
+    expected_row_header_column: B
+    expected_row_header: Libraries and museums
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type: em
+    constraints:
+    - variable: voa_ndr_property_type
+      operator: ==
+      value: em
+      label: VOA property type
+    guard_cells:
+    - column: A
+      row: 22
+      expected_value: EM
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type: em
+  - value_id: ep
+    label: Private schools & colleges (Educational, training & cultural)
+    ordinal: 20
+    row_number: 23
+    expected_row_header_column: B
+    expected_row_header: Private schools & colleges
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type: ep
+    constraints:
+    - variable: voa_ndr_property_type
+      operator: ==
+      value: ep
+      label: VOA property type
+    guard_cells:
+    - column: A
+      row: 23
+      expected_value: EP
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type: ep
+  - value_id: eu
+    label: Universities (Educational, training & cultural)
+    ordinal: 21
+    row_number: 24
+    expected_row_header_column: B
+    expected_row_header: Universities
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type: eu
+    constraints:
+    - variable: voa_ndr_property_type
+      operator: ==
+      value: eu
+      label: VOA property type
+    guard_cells:
+    - column: A
+      row: 24
+      expected_value: EU
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type: eu
+  - value_id: ex
+    label: Other educational, training and cultural (Educational, training & cultural)
+    ordinal: 22
+    row_number: 25
+    expected_row_header_column: B
+    expected_row_header: Other educational, training and cultural
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type: ex
+    constraints:
+    - variable: voa_ndr_property_type
+      operator: ==
+      value: ex
+      label: VOA property type
+    guard_cells:
+    - column: A
+      row: 25
+      expected_value: EX
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type: ex
+  - value_id: u
+    label: Utilities
+    ordinal: 23
+    row_number: 26
+    expected_row_header_column: B
+    expected_row_header: Utilities
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type_group: u
+    constraints:
+    - variable: voa_ndr_property_type_group
+      operator: ==
+      value: u
+      label: VOA broad property type
+    guard_cells:
+    - column: A
+      row: 26
+      expected_value: U
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type_group: u
+  - value_id: fd
+    label: Docks (Utilities)
+    ordinal: 24
+    row_number: 27
+    expected_row_header_column: B
+    expected_row_header: Docks
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type: fd
+    constraints:
+    - variable: voa_ndr_property_type
+      operator: ==
+      value: fd
+      label: VOA property type
+    guard_cells:
+    - column: A
+      row: 27
+      expected_value: FD
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type: fd
+  - value_id: fe
+    label: Electricity companies (Utilities)
+    ordinal: 25
+    row_number: 28
+    expected_row_header_column: B
+    expected_row_header: Electricity companies
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type: fe
+    constraints:
+    - variable: voa_ndr_property_type
+      operator: ==
+      value: fe
+      label: VOA property type
+    guard_cells:
+    - column: A
+      row: 28
+      expected_value: FE
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type: fe
+  - value_id: nt
+    label: Bus stations, moorings etc. (Utilities)
+    ordinal: 26
+    row_number: 29
+    expected_row_header_column: B
+    expected_row_header: Bus stations, moorings etc.
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type: nt
+    constraints:
+    - variable: voa_ndr_property_type
+      operator: ==
+      value: nt
+      label: VOA property type
+    guard_cells:
+    - column: A
+      row: 29
+      expected_value: NT
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type: nt
+  - value_id: nx
+    label: Other utilities (Utilities)
+    ordinal: 27
+    row_number: 30
+    expected_row_header_column: B
+    expected_row_header: Other utilities
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type: nx
+    constraints:
+    - variable: voa_ndr_property_type
+      operator: ==
+      value: nx
+      label: VOA property type
+    guard_cells:
+    - column: A
+      row: 30
+      expected_value: NX
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type: nx
+  - value_id: i
+    label: Industrial
+    ordinal: 28
+    row_number: 31
+    expected_row_header_column: B
+    expected_row_header: Industrial
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type_group: i
+    constraints:
+    - variable: voa_ndr_property_type_group
+      operator: ==
+      value: i
+      label: VOA broad property type
+    guard_cells:
+    - column: A
+      row: 31
+      expected_value: I
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type_group: i
+  - value_id: if
+    label: Factories, mills & workshops (Industrial)
+    ordinal: 29
+    row_number: 32
+    expected_row_header_column: B
+    expected_row_header: Factories, mills & workshops
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type: if
+    constraints:
+    - variable: voa_ndr_property_type
+      operator: ==
+      value: if
+      label: VOA property type
+    guard_cells:
+    - column: A
+      row: 32
+      expected_value: IF
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type: if
+  - value_id: im
+    label: Quarries, mines etc. (Industrial)
+    ordinal: 30
+    row_number: 33
+    expected_row_header_column: B
+    expected_row_header: Quarries, mines etc.
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type: im
+    constraints:
+    - variable: voa_ndr_property_type
+      operator: ==
+      value: im
+      label: VOA property type
+    guard_cells:
+    - column: A
+      row: 33
+      expected_value: IM
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type: im
+  - value_id: ix
+    label: Other industrial (Industrial)
+    ordinal: 31
+    row_number: 34
+    expected_row_header_column: B
+    expected_row_header: Other industrial
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type: ix
+    constraints:
+    - variable: voa_ndr_property_type
+      operator: ==
+      value: ix
+      label: VOA property type
+    guard_cells:
+    - column: A
+      row: 34
+      expected_value: IX
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type: ix
+  - value_id: l
+    label: Leisure
+    ordinal: 32
+    row_number: 35
+    expected_row_header_column: B
+    expected_row_header: Leisure
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type_group: l
+    constraints:
+    - variable: voa_ndr_property_type_group
+      operator: ==
+      value: l
+      label: VOA broad property type
+    guard_cells:
+    - column: A
+      row: 35
+      expected_value: L
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type_group: l
+  - value_id: lc
+    label: Community centres & halls (Leisure)
+    ordinal: 33
+    row_number: 36
+    expected_row_header_column: B
+    expected_row_header: Community centres & halls
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type: lc
+    constraints:
+    - variable: voa_ndr_property_type
+      operator: ==
+      value: lc
+      label: VOA property type
+    guard_cells:
+    - column: A
+      row: 36
+      expected_value: LC
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type: lc
+  - value_id: li
+    label: Sports centres & stadia (Leisure)
+    ordinal: 34
+    row_number: 37
+    expected_row_header_column: B
+    expected_row_header: Sports centres & stadia
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type: li
+    constraints:
+    - variable: voa_ndr_property_type
+      operator: ==
+      value: li
+      label: VOA property type
+    guard_cells:
+    - column: A
+      row: 37
+      expected_value: LI
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type: li
+  - value_id: ls
+    label: Sports grounds, golf courses etc (Leisure)
+    ordinal: 35
+    row_number: 38
+    expected_row_header_column: B
+    expected_row_header: Sports grounds, golf courses etc
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type: ls
+    constraints:
+    - variable: voa_ndr_property_type
+      operator: ==
+      value: ls
+      label: VOA property type
+    guard_cells:
+    - column: A
+      row: 38
+      expected_value: LS
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type: ls
+  - value_id: lt
+    label: Cinemas, theatres etc. (Leisure)
+    ordinal: 36
+    row_number: 39
+    expected_row_header_column: B
+    expected_row_header: Cinemas, theatres etc.
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type: lt
+    constraints:
+    - variable: voa_ndr_property_type
+      operator: ==
+      value: lt
+      label: VOA property type
+    guard_cells:
+    - column: A
+      row: 39
+      expected_value: LT
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type: lt
+  - value_id: lx
+    label: Other leisure (Leisure)
+    ordinal: 37
+    row_number: 40
+    expected_row_header_column: B
+    expected_row_header: Other leisure
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type: lx
+    constraints:
+    - variable: voa_ndr_property_type
+      operator: ==
+      value: lx
+      label: VOA property type
+    guard_cells:
+    - column: A
+      row: 40
+      expected_value: LX
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type: lx
+  - value_id: m
+    label: Miscellaneous
+    ordinal: 38
+    row_number: 41
+    expected_row_header_column: B
+    expected_row_header: Miscellaneous
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type_group: m
+    constraints:
+    - variable: voa_ndr_property_type_group
+      operator: ==
+      value: m
+      label: VOA broad property type
+    guard_cells:
+    - column: A
+      row: 41
+      expected_value: M
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type_group: m
+  - value_id: mc
+    label: Cemeteries and crematoria (Miscellaneous)
+    ordinal: 39
+    row_number: 42
+    expected_row_header_column: B
+    expected_row_header: Cemeteries and crematoria
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type: mc
+    constraints:
+    - variable: voa_ndr_property_type
+      operator: ==
+      value: mc
+      label: VOA property type
+    guard_cells:
+    - column: A
+      row: 42
+      expected_value: MC
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type: mc
+  - value_id: mh
+    label: Medical facilities (Miscellaneous)
+    ordinal: 40
+    row_number: 43
+    expected_row_header_column: B
+    expected_row_header: Medical facilities
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type: mh
+    constraints:
+    - variable: voa_ndr_property_type
+      operator: ==
+      value: mh
+      label: VOA property type
+    guard_cells:
+    - column: A
+      row: 43
+      expected_value: MH
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type: mh
+  - value_id: ml
+    label: Local government offices (Miscellaneous)
+    ordinal: 41
+    row_number: 44
+    expected_row_header_column: B
+    expected_row_header: Local government offices
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type: ml
+    constraints:
+    - variable: voa_ndr_property_type
+      operator: ==
+      value: ml
+      label: VOA property type
+    guard_cells:
+    - column: A
+      row: 44
+      expected_value: ML
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type: ml
+  - value_id: mp
+    label: Police stations & courts (Miscellaneous)
+    ordinal: 42
+    row_number: 45
+    expected_row_header_column: B
+    expected_row_header: Police stations & courts
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type: mp
+    constraints:
+    - variable: voa_ndr_property_type
+      operator: ==
+      value: mp
+      label: VOA property type
+    guard_cells:
+    - column: A
+      row: 45
+      expected_value: MP
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type: mp
+  - value_id: mr
+    label: Hostels & homes (Miscellaneous)
+    ordinal: 43
+    row_number: 46
+    expected_row_header_column: B
+    expected_row_header: Hostels & homes
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type: mr
+    constraints:
+    - variable: voa_ndr_property_type
+      operator: ==
+      value: mr
+      label: VOA property type
+    guard_cells:
+    - column: A
+      row: 46
+      expected_value: MR
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type: mr
+  - value_id: mx
+    label: Other properties (Miscellaneous)
+    ordinal: 44
+    row_number: 47
+    expected_row_header_column: B
+    expected_row_header: Other properties
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type: mx
+    constraints:
+    - variable: voa_ndr_property_type
+      operator: ==
+      value: mx
+      label: VOA property type
+    guard_cells:
+    - column: A
+      row: 47
+      expected_value: MX
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type: mx
+  measures:
+  - measure_id: count
+    label: Number of rateable properties
+    ordinal: 0
+    column: G
+    source_column_id: count
+    expected_column_header_row: 1
+    expected_column_header: count_eng
+    concept: voa.ndr_rateable_properties
+    source_concept: voa.ndr_rateable_properties
+    concept_relation: source_label
+    concept_authority: voa
+    concept_evidence_url: https://www.gov.uk/government/statistics/non-domestic-rating-stock-of-properties-march-2026
+    concept_evidence_notes: 'Table SOP1.2 (table_SOP1_2.csv), column count_eng: the number of rateable
+      properties (hereditaments).'
+    unit: count
+    aggregation: sum
+    expected_cell_type: number
+  - measure_id: total_rv
+    label: Total rateable value
+    ordinal: 1
+    column: H
+    source_column_id: total_rv
+    expected_column_header_row: 1
+    expected_column_header: total_rv_eng
+    concept: voa.ndr_total_rateable_value
+    source_concept: voa.ndr_total_rateable_value
+    concept_relation: source_label
+    concept_authority: voa
+    concept_evidence_url: https://www.gov.uk/government/statistics/non-domestic-rating-stock-of-properties-march-2026
+    concept_evidence_notes: 'Table SOP1.2 (table_SOP1_2.csv), column total_rv_eng: total rateable value,
+      in £ thousand (see the package header).'
+    unit: gbp
+    aggregation: sum
+    value_scale: 1000
+    expected_cell_type: number
+  - measure_id: mean_rv
+    label: Mean rateable value
+    ordinal: 2
+    column: I
+    source_column_id: mean_rv
+    expected_column_header_row: 1
+    expected_column_header: mean_rv_eng
+    concept: voa.ndr_rateable_value
+    source_concept: voa.ndr_rateable_value
+    concept_relation: source_label
+    concept_authority: voa
+    concept_evidence_url: https://www.gov.uk/government/statistics/non-domestic-rating-stock-of-properties-march-2026
+    concept_evidence_notes: 'Table SOP1.2 (table_SOP1_2.csv), column mean_rv_eng: the mean rateable value
+      of a property, in £ thousand (see the package header).'
+    unit: gbp
+    aggregation: mean
+    value_scale: 1000
+    expected_cell_type: number
+  - measure_id: median_rv
+    label: Median rateable value
+    ordinal: 3
+    column: J
+    source_column_id: median_rv
+    expected_column_header_row: 1
+    expected_column_header: median_rv_eng
+    concept: voa.ndr_rateable_value
+    source_concept: voa.ndr_rateable_value
+    concept_relation: source_label
+    concept_authority: voa
+    concept_evidence_url: https://www.gov.uk/government/statistics/non-domestic-rating-stock-of-properties-march-2026
+    concept_evidence_notes: 'Table SOP1.2 (table_SOP1_2.csv), column median_rv_eng: the median rateable
+      value of a property, in £ thousand (see the package header).'
+    unit: gbp
+    aggregation: median
+    value_scale: 1000
+    expected_cell_type: number
+- record_set_id: voa.ndr_stock_2026.sop1_2.wal.all_properties
+  provenance_class: administrative
+  assertion: observation
+  record_set_spec_id: voa.ndr_stock_2026.sop1_2.wal.all_properties.v1
+  source_record_id_prefix: voa.ndr_stock_2026.sop1_2.wal.all_properties
+  sheet_name: table_SOP1_2.csv
+  period_type: month
+  period: 2026-03
+  period_coverage:
+    start_date: '2026-03-31'
+    end_date: '2026-03-31'
+    basis: calendar
+    source_period_label: as at 31 March 2026
+    notes: Stock as at 31 March 2026; the release describes it as the stock on the 2023 central and local
+      rating lists.
+  geography_id: W92000004
+  geography_level: country
+  geography_name: Wales
+  geography_vintage: current
+  entity: firm
+  entity_role: non_domestic_rateable_property
+  domain: non_domestic_rating_stock
+  groupby_dimension: voa_ndr_property_classification
+  rows:
+  - value_id: all
+    label: All properties
+    ordinal: 0
+    row_number: 2
+    expected_row_header_column: B
+    expected_row_header: All Properties
+    table_record_kind: total
+    guard_cells:
+    - column: A
+      row: 2
+      expected_value: '[z]'
+      label: property type code
+  measures:
+  - measure_id: mean_rv
+    label: Mean rateable value
+    ordinal: 2
+    column: M
+    source_column_id: mean_rv
+    expected_column_header_row: 1
+    expected_column_header: mean_rv_wal
+    concept: voa.ndr_rateable_value
+    source_concept: voa.ndr_rateable_value
+    concept_relation: source_label
+    concept_authority: voa
+    concept_evidence_url: https://www.gov.uk/government/statistics/non-domestic-rating-stock-of-properties-march-2026
+    concept_evidence_notes: 'Table SOP1.2 (table_SOP1_2.csv), column mean_rv_wal: the mean rateable value
+      of a property, in £ thousand (see the package header).'
+    unit: gbp
+    aggregation: mean
+    value_scale: 1000
+    expected_cell_type: number
+  - measure_id: median_rv
+    label: Median rateable value
+    ordinal: 3
+    column: N
+    source_column_id: median_rv
+    expected_column_header_row: 1
+    expected_column_header: median_rv_wal
+    concept: voa.ndr_rateable_value
+    source_concept: voa.ndr_rateable_value
+    concept_relation: source_label
+    concept_authority: voa
+    concept_evidence_url: https://www.gov.uk/government/statistics/non-domestic-rating-stock-of-properties-march-2026
+    concept_evidence_notes: 'Table SOP1.2 (table_SOP1_2.csv), column median_rv_wal: the median rateable
+      value of a property, in £ thousand (see the package header).'
+    unit: gbp
+    aggregation: median
+    value_scale: 1000
+    expected_cell_type: number
+- record_set_id: voa.ndr_stock_2026.sop1_2.wal
+  provenance_class: administrative
+  assertion: observation
+  record_set_spec_id: voa.ndr_stock_2026.sop1_2.wal.v1
+  source_record_id_prefix: voa.ndr_stock_2026.sop1_2.wal
+  sheet_name: table_SOP1_2.csv
+  period_type: month
+  period: 2026-03
+  period_coverage:
+    start_date: '2026-03-31'
+    end_date: '2026-03-31'
+    basis: calendar
+    source_period_label: as at 31 March 2026
+    notes: Stock as at 31 March 2026; the release describes it as the stock on the 2023 central and local
+      rating lists.
+  geography_id: W92000004
+  geography_level: country
+  geography_name: Wales
+  geography_vintage: current
+  entity: firm
+  entity_role: non_domestic_rateable_property
+  domain: non_domestic_rating_stock
+  groupby_dimension: voa_ndr_property_classification
+  rows:
+  - value_id: c
+    label: Commercial
+    ordinal: 0
+    row_number: 3
+    expected_row_header_column: B
+    expected_row_header: Commercial
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type_group: c
+    constraints:
+    - variable: voa_ndr_property_type_group
+      operator: ==
+      value: c
+      label: VOA broad property type
+    guard_cells:
+    - column: A
+      row: 3
+      expected_value: C
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type_group: c
+  - value_id: ca
+    label: Advertising rights (Commercial)
+    ordinal: 1
+    row_number: 4
+    expected_row_header_column: B
+    expected_row_header: Advertising rights
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type: ca
+    constraints:
+    - variable: voa_ndr_property_type
+      operator: ==
+      value: ca
+      label: VOA property type
+    guard_cells:
+    - column: A
+      row: 4
+      expected_value: CA
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type: ca
+  - value_id: cc
+    label: Holiday sites (Commercial)
+    ordinal: 2
+    row_number: 5
+    expected_row_header_column: B
+    expected_row_header: Holiday sites
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type: cc
+    constraints:
+    - variable: voa_ndr_property_type
+      operator: ==
+      value: cc
+      label: VOA property type
+    guard_cells:
+    - column: A
+      row: 5
+      expected_value: CC
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type: cc
+  - value_id: cg
+    label: Garages & petrol stations (Commercial)
+    ordinal: 3
+    row_number: 6
+    expected_row_header_column: B
+    expected_row_header: Garages & petrol stations
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type: cg
+    constraints:
+    - variable: voa_ndr_property_type
+      operator: ==
+      value: cg
+      label: VOA property type
+    guard_cells:
+    - column: A
+      row: 6
+      expected_value: CG
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type: cg
+  - value_id: ch
+    label: Hotels etc. (Commercial)
+    ordinal: 4
+    row_number: 7
+    expected_row_header_column: B
+    expected_row_header: Hotels etc.
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type: ch
+    constraints:
+    - variable: voa_ndr_property_type
+      operator: ==
+      value: ch
+      label: VOA property type
+    guard_cells:
+    - column: A
+      row: 7
+      expected_value: CH
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type: ch
+  - value_id: cl
+    label: Pubs & wine bars (Commercial)
+    ordinal: 5
+    row_number: 8
+    expected_row_header_column: B
+    expected_row_header: Pubs & wine bars
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type: cl
+    constraints:
+    - variable: voa_ndr_property_type
+      operator: ==
+      value: cl
+      label: VOA property type
+    guard_cells:
+    - column: A
+      row: 8
+      expected_value: CL
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type: cl
+  - value_id: cm
+    label: Markets (Commercial)
+    ordinal: 6
+    row_number: 9
+    expected_row_header_column: B
+    expected_row_header: Markets
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type: cm
+    constraints:
+    - variable: voa_ndr_property_type
+      operator: ==
+      value: cm
+      label: VOA property type
+    guard_cells:
+    - column: A
+      row: 9
+      expected_value: CM
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type: cm
+  - value_id: co
+    label: Offices (Commercial)
+    ordinal: 7
+    row_number: 10
+    expected_row_header_column: B
+    expected_row_header: Offices
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type: co
+    constraints:
+    - variable: voa_ndr_property_type
+      operator: ==
+      value: co
+      label: VOA property type
+    guard_cells:
+    - column: A
+      row: 10
+      expected_value: CO
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type: co
+  - value_id: cp
+    label: Car parks (Commercial)
+    ordinal: 8
+    row_number: 11
+    expected_row_header_column: B
+    expected_row_header: Car parks
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type: cp
+    constraints:
+    - variable: voa_ndr_property_type
+      operator: ==
+      value: cp
+      label: VOA property type
+    guard_cells:
+    - column: A
+      row: 11
+      expected_value: CP
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type: cp
+  - value_id: cr
+    label: Restaurants & cafes (Commercial)
+    ordinal: 9
+    row_number: 12
+    expected_row_header_column: B
+    expected_row_header: Restaurants & cafes
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type: cr
+    constraints:
+    - variable: voa_ndr_property_type
+      operator: ==
+      value: cr
+      label: VOA property type
+    guard_cells:
+    - column: A
+      row: 12
+      expected_value: CR
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type: cr
+  - value_id: cs
+    label: Shops (Commercial)
+    ordinal: 10
+    row_number: 13
+    expected_row_header_column: B
+    expected_row_header: Shops
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type: cs
+    constraints:
+    - variable: voa_ndr_property_type
+      operator: ==
+      value: cs
+      label: VOA property type
+    guard_cells:
+    - column: A
+      row: 13
+      expected_value: CS
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type: cs
+  - value_id: cs7
+    label: Showroom and premises (Shops)
+    ordinal: 11
+    row_number: 14
+    expected_row_header_column: B
+    expected_row_header: Showroom and premises
+    table_record_kind: detail
+    filters:
+      voa_ndr_shop_type: cs7
+    constraints:
+    - variable: voa_ndr_shop_type
+      operator: ==
+      value: cs7
+      label: VOA shop type
+    guard_cells:
+    - column: A
+      row: 14
+      expected_value: CS7
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_shop_type: cs7
+  - value_id: cs9
+    label: Superstore and premises (Shops)
+    ordinal: 13
+    row_number: 16
+    expected_row_header_column: B
+    expected_row_header: Superstore and premises
+    table_record_kind: detail
+    filters:
+      voa_ndr_shop_type: cs9
+    constraints:
+    - variable: voa_ndr_shop_type
+      operator: ==
+      value: cs9
+      label: VOA shop type
+    guard_cells:
+    - column: A
+      row: 16
+      expected_value: CS9
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_shop_type: cs9
+  - value_id: cs1
+    label: Other Shops (Shops)
+    ordinal: 14
+    row_number: 17
+    expected_row_header_column: B
+    expected_row_header: Other Shops
+    table_record_kind: detail
+    filters:
+      voa_ndr_shop_type: cs1
+    constraints:
+    - variable: voa_ndr_shop_type
+      operator: ==
+      value: cs1
+      label: VOA shop type
+    guard_cells:
+    - column: A
+      row: 17
+      expected_value: CS1
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_shop_type: cs1
+  - value_id: cw
+    label: Warehouses & stores (Commercial)
+    ordinal: 15
+    row_number: 18
+    expected_row_header_column: B
+    expected_row_header: Warehouses & stores
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type: cw
+    constraints:
+    - variable: voa_ndr_property_type
+      operator: ==
+      value: cw
+      label: VOA property type
+    guard_cells:
+    - column: A
+      row: 18
+      expected_value: CW
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type: cw
+  - value_id: cx
+    label: Other commercial (Commercial)
+    ordinal: 16
+    row_number: 19
+    expected_row_header_column: B
+    expected_row_header: Other commercial
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type: cx
+    constraints:
+    - variable: voa_ndr_property_type
+      operator: ==
+      value: cx
+      label: VOA property type
+    guard_cells:
+    - column: A
+      row: 19
+      expected_value: CX
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type: cx
+  - value_id: e
+    label: Educational, training & cultural
+    ordinal: 17
+    row_number: 20
+    expected_row_header_column: B
+    expected_row_header: Educational, training & cultural
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type_group: e
+    constraints:
+    - variable: voa_ndr_property_type_group
+      operator: ==
+      value: e
+      label: VOA broad property type
+    guard_cells:
+    - column: A
+      row: 20
+      expected_value: E
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type_group: e
+  - value_id: el
+    label: Local authority schools & colleges (Educational, training & cultural)
+    ordinal: 18
+    row_number: 21
+    expected_row_header_column: B
+    expected_row_header: Local authority schools & colleges
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type: el
+    constraints:
+    - variable: voa_ndr_property_type
+      operator: ==
+      value: el
+      label: VOA property type
+    guard_cells:
+    - column: A
+      row: 21
+      expected_value: EL
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type: el
+  - value_id: em
+    label: Libraries and museums (Educational, training & cultural)
+    ordinal: 19
+    row_number: 22
+    expected_row_header_column: B
+    expected_row_header: Libraries and museums
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type: em
+    constraints:
+    - variable: voa_ndr_property_type
+      operator: ==
+      value: em
+      label: VOA property type
+    guard_cells:
+    - column: A
+      row: 22
+      expected_value: EM
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type: em
+  - value_id: ep
+    label: Private schools & colleges (Educational, training & cultural)
+    ordinal: 20
+    row_number: 23
+    expected_row_header_column: B
+    expected_row_header: Private schools & colleges
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type: ep
+    constraints:
+    - variable: voa_ndr_property_type
+      operator: ==
+      value: ep
+      label: VOA property type
+    guard_cells:
+    - column: A
+      row: 23
+      expected_value: EP
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type: ep
+  - value_id: eu
+    label: Universities (Educational, training & cultural)
+    ordinal: 21
+    row_number: 24
+    expected_row_header_column: B
+    expected_row_header: Universities
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type: eu
+    constraints:
+    - variable: voa_ndr_property_type
+      operator: ==
+      value: eu
+      label: VOA property type
+    guard_cells:
+    - column: A
+      row: 24
+      expected_value: EU
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type: eu
+  - value_id: ex
+    label: Other educational, training and cultural (Educational, training & cultural)
+    ordinal: 22
+    row_number: 25
+    expected_row_header_column: B
+    expected_row_header: Other educational, training and cultural
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type: ex
+    constraints:
+    - variable: voa_ndr_property_type
+      operator: ==
+      value: ex
+      label: VOA property type
+    guard_cells:
+    - column: A
+      row: 25
+      expected_value: EX
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type: ex
+  - value_id: u
+    label: Utilities
+    ordinal: 23
+    row_number: 26
+    expected_row_header_column: B
+    expected_row_header: Utilities
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type_group: u
+    constraints:
+    - variable: voa_ndr_property_type_group
+      operator: ==
+      value: u
+      label: VOA broad property type
+    guard_cells:
+    - column: A
+      row: 26
+      expected_value: U
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type_group: u
+  - value_id: fd
+    label: Docks (Utilities)
+    ordinal: 24
+    row_number: 27
+    expected_row_header_column: B
+    expected_row_header: Docks
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type: fd
+    constraints:
+    - variable: voa_ndr_property_type
+      operator: ==
+      value: fd
+      label: VOA property type
+    guard_cells:
+    - column: A
+      row: 27
+      expected_value: FD
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type: fd
+  - value_id: fe
+    label: Electricity companies (Utilities)
+    ordinal: 25
+    row_number: 28
+    expected_row_header_column: B
+    expected_row_header: Electricity companies
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type: fe
+    constraints:
+    - variable: voa_ndr_property_type
+      operator: ==
+      value: fe
+      label: VOA property type
+    guard_cells:
+    - column: A
+      row: 28
+      expected_value: FE
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type: fe
+  - value_id: nt
+    label: Bus stations, moorings etc. (Utilities)
+    ordinal: 26
+    row_number: 29
+    expected_row_header_column: B
+    expected_row_header: Bus stations, moorings etc.
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type: nt
+    constraints:
+    - variable: voa_ndr_property_type
+      operator: ==
+      value: nt
+      label: VOA property type
+    guard_cells:
+    - column: A
+      row: 29
+      expected_value: NT
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type: nt
+  - value_id: nx
+    label: Other utilities (Utilities)
+    ordinal: 27
+    row_number: 30
+    expected_row_header_column: B
+    expected_row_header: Other utilities
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type: nx
+    constraints:
+    - variable: voa_ndr_property_type
+      operator: ==
+      value: nx
+      label: VOA property type
+    guard_cells:
+    - column: A
+      row: 30
+      expected_value: NX
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type: nx
+  - value_id: i
+    label: Industrial
+    ordinal: 28
+    row_number: 31
+    expected_row_header_column: B
+    expected_row_header: Industrial
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type_group: i
+    constraints:
+    - variable: voa_ndr_property_type_group
+      operator: ==
+      value: i
+      label: VOA broad property type
+    guard_cells:
+    - column: A
+      row: 31
+      expected_value: I
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type_group: i
+  - value_id: if
+    label: Factories, mills & workshops (Industrial)
+    ordinal: 29
+    row_number: 32
+    expected_row_header_column: B
+    expected_row_header: Factories, mills & workshops
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type: if
+    constraints:
+    - variable: voa_ndr_property_type
+      operator: ==
+      value: if
+      label: VOA property type
+    guard_cells:
+    - column: A
+      row: 32
+      expected_value: IF
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type: if
+  - value_id: im
+    label: Quarries, mines etc. (Industrial)
+    ordinal: 30
+    row_number: 33
+    expected_row_header_column: B
+    expected_row_header: Quarries, mines etc.
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type: im
+    constraints:
+    - variable: voa_ndr_property_type
+      operator: ==
+      value: im
+      label: VOA property type
+    guard_cells:
+    - column: A
+      row: 33
+      expected_value: IM
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type: im
+  - value_id: ix
+    label: Other industrial (Industrial)
+    ordinal: 31
+    row_number: 34
+    expected_row_header_column: B
+    expected_row_header: Other industrial
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type: ix
+    constraints:
+    - variable: voa_ndr_property_type
+      operator: ==
+      value: ix
+      label: VOA property type
+    guard_cells:
+    - column: A
+      row: 34
+      expected_value: IX
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type: ix
+  - value_id: l
+    label: Leisure
+    ordinal: 32
+    row_number: 35
+    expected_row_header_column: B
+    expected_row_header: Leisure
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type_group: l
+    constraints:
+    - variable: voa_ndr_property_type_group
+      operator: ==
+      value: l
+      label: VOA broad property type
+    guard_cells:
+    - column: A
+      row: 35
+      expected_value: L
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type_group: l
+  - value_id: lc
+    label: Community centres & halls (Leisure)
+    ordinal: 33
+    row_number: 36
+    expected_row_header_column: B
+    expected_row_header: Community centres & halls
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type: lc
+    constraints:
+    - variable: voa_ndr_property_type
+      operator: ==
+      value: lc
+      label: VOA property type
+    guard_cells:
+    - column: A
+      row: 36
+      expected_value: LC
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type: lc
+  - value_id: li
+    label: Sports centres & stadia (Leisure)
+    ordinal: 34
+    row_number: 37
+    expected_row_header_column: B
+    expected_row_header: Sports centres & stadia
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type: li
+    constraints:
+    - variable: voa_ndr_property_type
+      operator: ==
+      value: li
+      label: VOA property type
+    guard_cells:
+    - column: A
+      row: 37
+      expected_value: LI
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type: li
+  - value_id: ls
+    label: Sports grounds, golf courses etc (Leisure)
+    ordinal: 35
+    row_number: 38
+    expected_row_header_column: B
+    expected_row_header: Sports grounds, golf courses etc
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type: ls
+    constraints:
+    - variable: voa_ndr_property_type
+      operator: ==
+      value: ls
+      label: VOA property type
+    guard_cells:
+    - column: A
+      row: 38
+      expected_value: LS
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type: ls
+  - value_id: lt
+    label: Cinemas, theatres etc. (Leisure)
+    ordinal: 36
+    row_number: 39
+    expected_row_header_column: B
+    expected_row_header: Cinemas, theatres etc.
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type: lt
+    constraints:
+    - variable: voa_ndr_property_type
+      operator: ==
+      value: lt
+      label: VOA property type
+    guard_cells:
+    - column: A
+      row: 39
+      expected_value: LT
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type: lt
+  - value_id: lx
+    label: Other leisure (Leisure)
+    ordinal: 37
+    row_number: 40
+    expected_row_header_column: B
+    expected_row_header: Other leisure
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type: lx
+    constraints:
+    - variable: voa_ndr_property_type
+      operator: ==
+      value: lx
+      label: VOA property type
+    guard_cells:
+    - column: A
+      row: 40
+      expected_value: LX
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type: lx
+  - value_id: m
+    label: Miscellaneous
+    ordinal: 38
+    row_number: 41
+    expected_row_header_column: B
+    expected_row_header: Miscellaneous
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type_group: m
+    constraints:
+    - variable: voa_ndr_property_type_group
+      operator: ==
+      value: m
+      label: VOA broad property type
+    guard_cells:
+    - column: A
+      row: 41
+      expected_value: M
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type_group: m
+  - value_id: mc
+    label: Cemeteries and crematoria (Miscellaneous)
+    ordinal: 39
+    row_number: 42
+    expected_row_header_column: B
+    expected_row_header: Cemeteries and crematoria
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type: mc
+    constraints:
+    - variable: voa_ndr_property_type
+      operator: ==
+      value: mc
+      label: VOA property type
+    guard_cells:
+    - column: A
+      row: 42
+      expected_value: MC
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type: mc
+  - value_id: mh
+    label: Medical facilities (Miscellaneous)
+    ordinal: 40
+    row_number: 43
+    expected_row_header_column: B
+    expected_row_header: Medical facilities
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type: mh
+    constraints:
+    - variable: voa_ndr_property_type
+      operator: ==
+      value: mh
+      label: VOA property type
+    guard_cells:
+    - column: A
+      row: 43
+      expected_value: MH
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type: mh
+  - value_id: ml
+    label: Local government offices (Miscellaneous)
+    ordinal: 41
+    row_number: 44
+    expected_row_header_column: B
+    expected_row_header: Local government offices
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type: ml
+    constraints:
+    - variable: voa_ndr_property_type
+      operator: ==
+      value: ml
+      label: VOA property type
+    guard_cells:
+    - column: A
+      row: 44
+      expected_value: ML
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type: ml
+  - value_id: mp
+    label: Police stations & courts (Miscellaneous)
+    ordinal: 42
+    row_number: 45
+    expected_row_header_column: B
+    expected_row_header: Police stations & courts
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type: mp
+    constraints:
+    - variable: voa_ndr_property_type
+      operator: ==
+      value: mp
+      label: VOA property type
+    guard_cells:
+    - column: A
+      row: 45
+      expected_value: MP
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type: mp
+  - value_id: mr
+    label: Hostels & homes (Miscellaneous)
+    ordinal: 43
+    row_number: 46
+    expected_row_header_column: B
+    expected_row_header: Hostels & homes
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type: mr
+    constraints:
+    - variable: voa_ndr_property_type
+      operator: ==
+      value: mr
+      label: VOA property type
+    guard_cells:
+    - column: A
+      row: 46
+      expected_value: MR
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type: mr
+  - value_id: mx
+    label: Other properties (Miscellaneous)
+    ordinal: 44
+    row_number: 47
+    expected_row_header_column: B
+    expected_row_header: Other properties
+    table_record_kind: detail
+    filters:
+      voa_ndr_property_type: mx
+    constraints:
+    - variable: voa_ndr_property_type
+      operator: ==
+      value: mx
+      label: VOA property type
+    guard_cells:
+    - column: A
+      row: 47
+      expected_value: MX
+      label: property type code
+    source_row_dimensions:
+      voa_ndr_property_type: mx
+  measures:
+  - measure_id: count
+    label: Number of rateable properties
+    ordinal: 0
+    column: K
+    source_column_id: count
+    expected_column_header_row: 1
+    expected_column_header: count_wal
+    concept: voa.ndr_rateable_properties
+    source_concept: voa.ndr_rateable_properties
+    concept_relation: source_label
+    concept_authority: voa
+    concept_evidence_url: https://www.gov.uk/government/statistics/non-domestic-rating-stock-of-properties-march-2026
+    concept_evidence_notes: 'Table SOP1.2 (table_SOP1_2.csv), column count_wal: the number of rateable
+      properties (hereditaments).'
+    unit: count
+    aggregation: sum
+    expected_cell_type: number
+  - measure_id: total_rv
+    label: Total rateable value
+    ordinal: 1
+    column: L
+    source_column_id: total_rv
+    expected_column_header_row: 1
+    expected_column_header: total_rv_wal
+    concept: voa.ndr_total_rateable_value
+    source_concept: voa.ndr_total_rateable_value
+    concept_relation: source_label
+    concept_authority: voa
+    concept_evidence_url: https://www.gov.uk/government/statistics/non-domestic-rating-stock-of-properties-march-2026
+    concept_evidence_notes: 'Table SOP1.2 (table_SOP1_2.csv), column total_rv_wal: total rateable value,
+      in £ thousand (see the package header).'
+    unit: gbp
+    aggregation: sum
+    value_scale: 1000
+    expected_cell_type: number
+  - measure_id: mean_rv
+    label: Mean rateable value
+    ordinal: 2
+    column: M
+    source_column_id: mean_rv
+    expected_column_header_row: 1
+    expected_column_header: mean_rv_wal
+    concept: voa.ndr_rateable_value
+    source_concept: voa.ndr_rateable_value
+    concept_relation: source_label
+    concept_authority: voa
+    concept_evidence_url: https://www.gov.uk/government/statistics/non-domestic-rating-stock-of-properties-march-2026
+    concept_evidence_notes: 'Table SOP1.2 (table_SOP1_2.csv), column mean_rv_wal: the mean rateable value
+      of a property, in £ thousand (see the package header).'
+    unit: gbp
+    aggregation: mean
+    value_scale: 1000
+    expected_cell_type: number
+  - measure_id: median_rv
+    label: Median rateable value
+    ordinal: 3
+    column: N
+    source_column_id: median_rv
+    expected_column_header_row: 1
+    expected_column_header: median_rv_wal
+    concept: voa.ndr_rateable_value
+    source_concept: voa.ndr_rateable_value
+    concept_relation: source_label
+    concept_authority: voa
+    concept_evidence_url: https://www.gov.uk/government/statistics/non-domestic-rating-stock-of-properties-march-2026
+    concept_evidence_notes: 'Table SOP1.2 (table_SOP1_2.csv), column median_rv_wal: the median rateable
+      value of a property, in £ thousand (see the package header).'
+    unit: gbp
+    aggregation: median
+    value_scale: 1000
+    expected_cell_type: number

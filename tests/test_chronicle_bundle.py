@@ -714,7 +714,14 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         # revised (9,108 person facts); and the VOA's non-domestic rating stock,
         # Tables SOP2.1 to SOP2.3 (570 firm facts). Their geography, period and
         # entity keys already exist; no duplicate keys or warnings.
-        "fact_count": 2440095,
+        # PolicyEngine/chronicle#484 (wave 2) adds 11,798 facts in four packages
+        # and source tables, from files wave 1 pinned: ASHE Table 4.7b's CVs
+        # (9,108 person facts) and the VOA stock's Table SOP1.2 (542) and Tables
+        # SOP3.1 and SOP3.2 at 31 March 2024 to 2026 (1,074 each), 2,690 firm
+        # facts. The SOP3 areas are the council tax stock packages' areas, so its
+        # geography, period and entity keys already exist; no duplicate keys or
+        # warnings.
+        "fact_count": 2451893,
         # The same change adds 82,064 geography keys: 46,363 Scottish 2022
         # output areas (UV404), 35,673 LSOA-level keys from the DESNZ LSOA
         # workbooks (Scotland's data zones already exist), the 26 Northern
@@ -912,8 +919,8 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         # of P60-280, -283, -287 and -290.
         # FNS's NSLP and SBP national monthly and state cash payment tables
         # add four.
-        # chronicle#483 adds eighteen UK firm source packages.
-        "source_package_count": 588,
+        # chronicle#483 adds eighteen UK firm source packages, chronicle#484 four.
+        "source_package_count": 592,
         # 1 semantic-duplicate warning, plus the publisher wording Chronicle
         # keeps as published: values two packages word differently, groupby
         # rows that drift inside one package (chronicle#265, #266), and the
@@ -966,14 +973,14 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
             assert row["aggregate_fact_key"].startswith("ledger.aggregate_fact.v2:")
             assert row["semantic_fact_key"].startswith("ledger.semantic_fact.v2:")
     # The same count as the summary's and the coverage's fact_count pins.
-    assert row_count == 2440095
+    assert row_count == 2451893
     assert provenance_classes <= {
         "administrative",
         "census",
         "model_output",
         "survey_aggregate",
     }
-    assert source_packages["source_package_count"] == 588
+    assert source_packages["source_package_count"] == 592
     # chronicle#449 adds jct-tax-expenditures-2025 (JCX-45-25, fiscal year
     # 2025), which has no artifact for 2023, like its predecessor. NY DTF's PIT
     # Summary Dataset 2 package has only a tax year 2024 artifact.
@@ -1022,7 +1029,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         "jct-tax-expenditures-2025",
         "ny-dtf-pit-summary-dataset-2",
     ]
-    assert coverage["fact_count"] == 2440095
+    assert coverage["fact_count"] == 2451893
     assert coverage["counts"]["by_source"] == {
         "bea": 446,
         "bfp_economic_outlook": 5,
@@ -1069,7 +1076,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         "obr": 4539,
         "ofgem": 3640,
         "onem_rva_unemployment": 1,
-        "ons": 519051,
+        "ons": 528159,
         "onss_contributions": 1,
         "opgroeien_groeipakket": 11,
         "orr": 99,
@@ -1091,7 +1098,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         "stats_nz": 2060,
         "usda_fns": 1924,
         "usda_snap": 1068,
-        "voa": 226159,
+        "voa": 228849,
         "welshgov": 9878,
     }
     table_counts = coverage["counts"]["by_source_table"]
@@ -1125,8 +1132,8 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     # Census SEHSD's HIPM working papers add three, one per paper.
     # Census's P60 reports add twelve, one per package.
     # FNS's NSLP and SBP tables add four, one per package.
-    # chronicle#483 adds eighteen, one per package.
-    assert len(table_counts) == 517
+    # chronicle#483 adds eighteen, one per package; chronicle#484 four.
+    assert len(table_counts) == 521
     assert (
         table_counts[
             "hmrc:Benefits in kind statistics: July 2026, Tables 1 to 4: company car "
@@ -3284,6 +3291,14 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         expected_period_counts[f"tax_year:{tax_year}"] += 33
     expected_period_counts["tax_year:2024"] += 9108
     expected_period_counts["month:2026-03"] += 570
+    # chronicle#484: ASHE Table 4.7b (9,108 in the tax year to April 2025); VOA
+    # Tables SOP3.1 and SOP3.2, 359 areas each at 31 March 2024 and 2025 and 356
+    # at 31 March 2026 (the countries' 2026 cells are SOP2's), and Table SOP1.2
+    # (542, at 31 March 2026).
+    expected_period_counts["tax_year:2024"] += 9108
+    expected_period_counts["month:2024-03"] += 2 * 359
+    expected_period_counts["month:2025-03"] += 2 * 359
+    expected_period_counts["month:2026-03"] += 2 * 356 + 542
     assert coverage["counts"]["by_period"] == expected_period_counts
     # country:NZ: 330 WFF (#209) + 5 national population (#211) + 27 Treasury
     # (#321) + 3,522 IRD I1 (#318) + 510 IRD I2 (#210) + 103 MSD (#319)
@@ -3436,8 +3451,8 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     # ad hoc 004960 (512) and public sector employment Table 2 (32). Its
     # downloaded files add 10,948: BPE (1,003), Corporation Tax (432), R&D (342),
     # Employment Allowance's UK totals and sector and size rows (63) and ASHE
-    # Table 4.7a (9,108).
-    assert coverage["counts"]["by_geography"]["country:K02000001"] == 125494
+    # Table 4.7a (9,108). chronicle#484's ASHE Table 4.7b adds 9,108.
+    assert coverage["counts"]["by_geography"]["country:K02000001"] == 134602
     # chronicle#343 adds the 63 OBR surcharge-costing facts for England, and
     # chronicle#358 ONS's 606 single-year residence-type rows for England. GSGB
     # 2025's England participation rows add 40. ISA Tables 9.9 and 9.12's
@@ -3450,8 +3465,9 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     # report's Table 2 adds its England-only health and education costs (2,
     # chronicle#442).
     # UK Business 2025 Table 15's England row adds 88 (chronicle#483), and the VOA
-    # stock's Table SOP2.2 190.
-    assert coverage["counts"]["by_geography"]["country:E92000001"] == 23798
+    # stock's Table SOP2.2 190. chronicle#484 adds 186: Table SOP1.2's England
+    # columns (182) and SOP3.1 and SOP3.2's England row in 2024 and 2025 (4).
+    assert coverage["counts"]["by_geography"]["country:E92000001"] == 23984
     # Great Britain gains HBAI's FYE 1995-2002 rows (32), Move to UC (80), the
     # table 4.9 lines DWP counts over Great Britain (56) and BUS04 (2): +170.
     # chronicle#381's 1,435 Gambling Commission facts, the National Lottery's
@@ -3471,8 +3487,9 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     # Pathways to Work package adds 1,240 (England, Wales and abroad), and its QEP
     # payment-method tables 99. chronicle#442's Table 28 adds 88.
     # UK Business 2025 Table 15's England and Wales row adds 88 (chronicle#483),
-    # and the VOA stock's Table SOP2.1 190.
-    assert coverage["counts"]["by_geography"]["country:K04000001"] == 3918
+    # and the VOA stock's Table SOP2.1 190. chronicle#484 adds 186: Table SOP1.2's
+    # England and Wales columns (182) and SOP3's England and Wales row (4).
+    assert coverage["counts"]["by_geography"]["country:K04000001"] == 4104
     assert coverage["counts"]["by_geography"]["statistical_scope:ofgem:london"] == 216
     # PolicyEngine/microcosm#1415 adds HMRC's overseas and unknown scope, and
     # PolicyEngine/uk-autumn-budget-dashboard-2026#316 its unknown recipient region.
@@ -3575,13 +3592,14 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         # 728) and 544 person facts (ASHE 512, public sector employment 32). Its
         # downloaded files add 2,446 firm facts (BPE 1,003, Corporation Tax 432,
         # R&D 342, Employment Allowance 99, VOA 570) and 9,108 person facts (ASHE
-        # Table 4.7a).
-        "firm": 9245,
+        # Table 4.7a). chronicle#484 adds 2,690 firm facts (VOA SOP1.2 542, SOP3.1
+        # and SOP3.2 1,074 each) and 9,108 person facts (ASHE Table 4.7b).
+        "firm": 11935,
         "government": 15935,
         "household": 747082,
         "institutional_sector": 10118,
         "pension_plan": 2,
-        "person": 747244,
+        "person": 756352,
         "return": 16087,
         "social_protection_scheme": 36,
         # chronicle#447 adds 30,222 district-file tax units: 7,200 (item 2.2),
