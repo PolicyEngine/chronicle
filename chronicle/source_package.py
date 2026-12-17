@@ -1314,6 +1314,16 @@ SOURCE_PACKAGE_ALIASES = {
     "welshgov-council-tax-dwellings-2023-24-to-2026-27": Path(
         "welshgov/council_tax_dwellings_2023_24_to_2026_27"
     ),
+    # chronicle#493: Welsh band D and its elements by billing authority, every year
+    # StatsWales publishes, and the CT1 tax base for tax-setting purposes, for
+    # Microcosm's council tax check by authority (PolicyEngine/microcosm#2116).
+    "welshgov-band-d-council-tax-composition-1993-94-to-2026-27": Path(
+        "welshgov/band_d_council_tax_composition_1993_94_to_2026_27"
+    ),
+    "welshgov-council-tax-base-2023-24-to-2026-27": Path(
+        "welshgov/council_tax_base_2023_24_to_2026_27"
+    ),
+    # end chronicle#493
     "welshgov-transport-revenue-outturn-2024-25": Path(
         "welshgov/transport_revenue_outturn_2024_25"
     ),
