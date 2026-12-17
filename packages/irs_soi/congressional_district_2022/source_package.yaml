@@ -28926,29 +28926,6 @@ record_sets:
     aggregation: sum
     value_scale: 1000
     expected_cell_type: number
-  - measure_id: taxable_state_local_income_tax_refunds_returns
-    label: Returns with taxable refunds of state and local income taxes
-    ordinal: 74
-    column: AH
-    source_column_id: N00700
-    expected_column_header_row: 1
-    expected_column_header: N00700
-    concept: irs_soi.returns_with_taxable_state_local_income_tax_refunds
-    unit: count
-    aggregation: sum
-    expected_cell_type: number
-  - measure_id: taxable_state_local_income_tax_refunds_amount
-    label: Taxable refunds of state and local income taxes
-    ordinal: 75
-    column: AI
-    source_column_id: A00700
-    expected_column_header_row: 1
-    expected_column_header: A00700
-    concept: irs_soi.taxable_state_local_income_tax_refunds
-    unit: usd
-    aggregation: sum
-    value_scale: 1000
-    expected_cell_type: number
   - measure_id: standard_deduction_returns
     label: Returns with standard deduction
     ordinal: 77
@@ -29197,29 +29174,6 @@ record_sets:
     expected_column_header_row: 1
     expected_column_header: A03150
     concept: irs_soi.ira_deduction
-    unit: usd
-    aggregation: sum
-    value_scale: 1000
-    expected_cell_type: number
-  - measure_id: student_loan_interest_deduction_returns
-    label: Returns with student loan interest deduction
-    ordinal: 103
-    column: BK
-    source_column_id: N03210
-    expected_column_header_row: 1
-    expected_column_header: N03210
-    concept: irs_soi.returns_with_student_loan_interest_deduction
-    unit: count
-    aggregation: sum
-    expected_cell_type: number
-  - measure_id: student_loan_interest_deduction_amount
-    label: Student loan interest deduction
-    ordinal: 104
-    column: BL
-    source_column_id: A03210
-    expected_column_header_row: 1
-    expected_column_header: A03210
-    concept: irs_soi.student_loan_interest_deduction
     unit: usd
     aggregation: sum
     value_scale: 1000

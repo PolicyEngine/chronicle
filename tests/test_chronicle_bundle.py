@@ -702,7 +702,18 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         # The Census PEP national age packages add an age_0 row each
         # (microcosm#1888): two person facts, Vintage 2024 and Vintage 2025.
         # No new geography, period or entity key, duplicate key or warning.
-        "fact_count": 2423127,
+        # IRS SOI Table 1.4 adds 280 TY2023 tax-unit facts (chronicle#492):
+        # state income tax refunds, Form 4797 net gain and net loss, total
+        # Social Security benefits and the educator expenses, health savings
+        # account and student loan interest deductions, returns and amount, at
+        # its 20 all-returns rows. Its refunds and student loan interest
+        # totals have the semantic keys of the congressional district files'
+        # US totals of those lines, so the district packages give no fact for
+        # them (chronicle#449, rule 1): four facts go in each of TY2022 and
+        # TY2023, net 272. Measured with the IRS SOI packages at bundle year
+        # 2023: no new geography, period or entity key, duplicate key or
+        # warning.
+        "fact_count": 2423399,
         # The same change adds 82,064 geography keys: 46,363 Scottish 2022
         # output areas (UV404), 35,673 LSOA-level keys from the DESNZ LSOA
         # workbooks (Scotland's data zones already exist), the 26 Northern
@@ -813,6 +824,10 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         # same seven classes share a key with the TY2023 national package's US
         # row. No package publishes total pensions and annuities. The IRS keys
         # go from 150 to 164.
+        # chronicle#492's Table 1.4 lines add none: the district packages' US
+        # totals of the state income tax refunds and student loan interest
+        # lines go, and no other package publishes the other five lines at
+        # the national level.
         # Census SEHSD's HIPM working papers print the years they share
         # again, each under one key: 72 keys, 36 rates (33 in all three
         # papers) and 36 margins of error the two later papers share.
@@ -947,7 +962,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
             assert row["aggregate_fact_key"].startswith("ledger.aggregate_fact.v2:")
             assert row["semantic_fact_key"].startswith("ledger.semantic_fact.v2:")
     # The same count as the summary's and the coverage's fact_count pins.
-    assert row_count == 2423127
+    assert row_count == 2423399
     assert provenance_classes <= {
         "administrative",
         "census",
@@ -1006,7 +1021,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         "jct-tax-expenditures-2026",
         "ny-dtf-pit-summary-dataset-2",
     ]
-    assert coverage["fact_count"] == 2423127
+    assert coverage["fact_count"] == 2423399
     assert coverage["counts"]["by_source"] == {
         "bea": 446,
         "bfp_economic_outlook": 5,
@@ -1037,7 +1052,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         "hud": 2652,
         "ici": 12,
         "ird": 4362,
-        "irs_soi": 146906,
+        "irs_soi": 147178,
         "isc": 4,
         "jrc_euromod_be": 90,
         "kff": 52,
@@ -1577,16 +1592,19 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     # item 2.1 adds 8,622: two measures for nine AGI classes at 479 rows;
     # item 2.3 adds 14,400: 30 columns without a state twin at 480 rows.
     # chronicle#449: 54,500 district facts (436 districts), and the totals no
-    # other package gives: 1,836 state and 30 United States facts.
-    assert table_counts["irs_soi:Congressional District Data 2022"] == 56366
+    # other package gives: 1,836 state and 26 United States facts (30 before
+    # Table 1.4 gave the state income tax refunds and student loan interest
+    # lines, chronicle#492).
+    assert table_counts["irs_soi:Congressional District Data 2022"] == 56362
     assert table_counts["irs_soi:IRS SOI County Data 2022"] == 6286
     # chronicle#444: the TY2023 district file (118th Congress districts, with
     # chronicle#448's record sets and without the file's EITC total), the
     # TY2023 county file, the four filing-season snapshots beside the week 47
     # snapshot already there (34), and W-2 TY2023. The district file gives
     # 54,064 district facts (436 districts), and the totals no other package
-    # gives: 1,938 state and 30 United States facts (chronicle#449).
-    assert table_counts["irs_soi:Congressional District Data 2023"] == 56032
+    # gives: 1,938 state and 26 United States facts (chronicle#449; 30 before
+    # chronicle#492).
+    assert table_counts["irs_soi:Congressional District Data 2023"] == 56028
     assert table_counts["irs_soi:IRS SOI County Data 2023"] == 6286
     assert table_counts["irs_soi:Filing Season Statistics Table 1"] == 7922
     assert (
@@ -2731,6 +2749,12 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     # IRS SOI Table 1.4's tax-exempt interest and total pensions and annuities,
     # returns and amount at 20 AGI rows, TY2023.
     expected_period_counts["tax_year:2023"] += 80
+    # chronicle#492: IRS SOI Table 1.4's six more lines, returns and amount at
+    # 20 AGI rows, TY2023 (280). The district packages' US totals of the
+    # state income tax refunds and student loan interest lines go (four in
+    # each of TY2022 and TY2023).
+    expected_period_counts["tax_year:2023"] += 280 - 4
+    expected_period_counts["tax_year:2022"] -= 4
     # chronicle#393: the OBR October 2026 EFO packages, by fiscal and calendar year.
     for key, count in {
         "calendar_year:2024": 1,
@@ -3324,7 +3348,11 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     # Census's P60 reports add 823.
     # The Census PEP national age packages add 2: an age_0 row each
     # (microcosm#1888).
-    assert coverage["counts"]["by_geography"]["country:0100000US"] == 13340
+    # chronicle#492: IRS SOI Table 1.4 adds 280 (14 measures at 20 AGI rows),
+    # and the district file's US totals of the state income tax refunds and
+    # student loan interest lines go (four of TY2022 and four of TY2023; 26
+    # stay for each year).
+    assert coverage["counts"]["by_geography"]["country:0100000US"] == 13612
     assert coverage["counts"]["by_geography"]["statistical_scope:ssa:all_areas"] == 4
     # HUD's Picture state file puts its XX rows ("XX Missing") at a scope.
     assert (
@@ -3542,7 +3570,9 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         # Historic Table 2's US rows add 44 (Schedule A line 14).
         # IRS SOI Table 1.4 adds 160 (eight all-returns measures at 20 rows).
         # Its tax-exempt interest and total pensions add 80 (four measures).
-        "tax_unit": 148211,
+        # chronicle#492: its six more lines add 280 (14 measures), and the
+        # district files' US totals of two of the lines take 8 off.
+        "tax_unit": 148483,
     }
     assert not coverage["duplicates"]["aggregate_fact_keys"]
     # The same count as the summary's semantic_duplicate_key_count pin.

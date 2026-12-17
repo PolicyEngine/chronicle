@@ -367,17 +367,18 @@ def test_build_source_suite_supports_soi_table_1_4(tmp_path):
     # qualified dividends, taxable income) add 160 facts and 288 constraints,
     # and widen the read region from column DS (123) to EM (143). Tax-exempt
     # interest and total pensions and annuities add 80 facts and 144
-    # constraints inside that region.
+    # constraints inside that region, and the fourteen measures of
+    # chronicle#492 280 facts and 504 constraints.
     assert summary["counts"] == {
         "artifact_count": 1,
         "agent_acceptance_error_count": 0,
         "concept_alignment_count": 8,
-        "constraint_count": 1764,
-        "consumer_fact_count": 980,
-        "fact_count": 980,
+        "constraint_count": 2268,
+        "consumer_fact_count": 1260,
+        "fact_count": 1260,
         "lineage_coverage": 1.0,
         "source_cell_count": 8109,
-        "source_record_count": 980,
+        "source_record_count": 1260,
         "source_region_count": 1,
         "source_row_count": 0,
     }

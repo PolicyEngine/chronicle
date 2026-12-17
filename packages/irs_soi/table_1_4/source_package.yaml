@@ -1258,3 +1258,290 @@ record_sets:
         unit: usd
         aggregation: sum
         value_scale: 1000
+      # Six more lines, returns and amount (chronicle#492), in the workbook's
+      # column order. The columns move between the TY2021 and TY2022 files,
+      # and from the Social Security total on also between the TY2020 and
+      # TY2021 files; each measure guards the column number that row 8 prints
+      # above it.
+      #
+      # State income tax refunds: Form 1040 Schedule 1 line 1, the line that
+      # Historic Table 2 and the congressional district files publish as
+      # N00700/A00700. These measures carry those packages' ids, concepts and
+      # labels (docs/concept-migrations.md), so the district files' US totals
+      # of the line give no fact (chronicle#449, rule 1).
+      - measure_id: taxable_state_local_income_tax_refunds_returns
+        label: Returns with taxable refunds of state and local income taxes
+        ordinal: 49
+        column: AB
+        column_by_year:
+          2020: P
+          2021: P
+          2022: AB
+          2023: AB
+        expected_column_header_row: 8
+        expected_column_header_by_year:
+          2020: 15
+          2021: 15
+          2022: 27
+          2023: 27
+        concept: irs_soi.returns_with_taxable_state_local_income_tax_refunds
+        unit: count
+        aggregation: sum
+      - measure_id: taxable_state_local_income_tax_refunds_amount
+        label: Taxable refunds of state and local income taxes
+        ordinal: 50
+        column: AC
+        column_by_year:
+          2020: Q
+          2021: Q
+          2022: AC
+          2023: AC
+        expected_column_header_row: 8
+        expected_column_header_by_year:
+          2020: 16
+          2021: 16
+          2022: 28
+          2023: 28
+        concept: irs_soi.taxable_state_local_income_tax_refunds
+        unit: usd
+        aggregation: sum
+        value_scale: 1000
+      # Sales of property other than capital assets: Form 1040 Schedule 1
+      # line 4, other gains or losses from Form 4797. They are not the "Other
+      # income" columns (Schedule 1 line 8) that other_income_net_income_* and
+      # other_income_net_loss_* read. The workbook prints the net loss as a
+      # positive amount.
+      - measure_id: other_property_sales_net_gain_returns
+        label: Returns with sales of property other than capital assets (net gain)
+        ordinal: 51
+        column: AP
+        column_by_year:
+          2020: AD
+          2021: AD
+          2022: AP
+          2023: AP
+        expected_column_header_row: 8
+        expected_column_header_by_year:
+          2020: 29
+          2021: 29
+          2022: 41
+          2023: 41
+        concept: irs_soi.returns_with_sales_of_property_other_than_capital_assets_net_gain
+        unit: count
+        aggregation: sum
+      - measure_id: other_property_sales_net_gain_amount
+        label: Sales of property other than capital assets (net gain)
+        ordinal: 52
+        column: AQ
+        column_by_year:
+          2020: AE
+          2021: AE
+          2022: AQ
+          2023: AQ
+        expected_column_header_row: 8
+        expected_column_header_by_year:
+          2020: 30
+          2021: 30
+          2022: 42
+          2023: 42
+        concept: irs_soi.sales_of_property_other_than_capital_assets_net_gain
+        unit: usd
+        aggregation: sum
+        value_scale: 1000
+      - measure_id: other_property_sales_net_loss_returns
+        label: Returns with sales of property other than capital assets (net loss)
+        ordinal: 53
+        column: AR
+        column_by_year:
+          2020: AF
+          2021: AF
+          2022: AR
+          2023: AR
+        expected_column_header_row: 8
+        expected_column_header_by_year:
+          2020: 31
+          2021: 31
+          2022: 43
+          2023: 43
+        concept: irs_soi.returns_with_sales_of_property_other_than_capital_assets_net_loss
+        unit: count
+        aggregation: sum
+      - measure_id: other_property_sales_net_loss_amount
+        label: Sales of property other than capital assets (net loss)
+        ordinal: 54
+        column: AS
+        column_by_year:
+          2020: AG
+          2021: AG
+          2022: AS
+          2023: AS
+        expected_column_header_row: 8
+        expected_column_header_by_year:
+          2020: 32
+          2021: 32
+          2022: 44
+          2023: 44
+        concept: irs_soi.sales_of_property_other_than_capital_assets_net_loss
+        unit: usd
+        aggregation: sum
+        value_scale: 1000
+      # Social security benefits, total: the gross benefits on filed returns
+      # (Form 1040 line 6a). Table 1.4 marks the column "Not included in total
+      # income" (footnote [1] to TY2021, [2] from TY2022). The taxable part
+      # (line 6b) is taxable_social_security_* above.
+      - measure_id: total_social_security_returns
+        label: Returns with total Social Security benefits
+        ordinal: 55
+        column: CH
+        column_by_year:
+          2020: BT
+          2021: BV
+          2022: CH
+          2023: CH
+        expected_column_header_row: 8
+        expected_column_header_by_year:
+          2020: 71
+          2021: 73
+          2022: 85
+          2023: 85
+        concept: irs_soi.returns_with_total_social_security_benefits
+        unit: count
+        aggregation: sum
+      - measure_id: total_social_security_amount
+        label: Total Social Security benefits
+        ordinal: 56
+        column: CI
+        column_by_year:
+          2020: BU
+          2021: BW
+          2022: CI
+          2023: CI
+        expected_column_header_row: 8
+        expected_column_header_by_year:
+          2020: 72
+          2021: 74
+          2022: 86
+          2023: 86
+        concept: irs_soi.total_social_security_benefits
+        unit: usd
+        aggregation: sum
+        value_scale: 1000
+      # Three statutory adjustments (Form 1040 Schedule 1, Part II), each the
+      # deduction allowed on the return after its cap or phase-out: educator
+      # expenses, the health savings account deduction and the student loan
+      # interest deduction. The ids follow self_employed_health_insurance_ald
+      # above, except the student loan interest pair: the congressional
+      # district files publish that line as N03210/A03210, and these measures
+      # carry their ids, concepts and labels, so the district files' US totals
+      # of the line give no fact (chronicle#449, rule 1).
+      - measure_id: educator_expense_ald_returns
+        label: Returns with educator expenses deduction
+        ordinal: 57
+        column: DB
+        column_by_year:
+          2020: CN
+          2021: CP
+          2022: DB
+          2023: DB
+        expected_column_header_row: 8
+        expected_column_header_by_year:
+          2020: 91
+          2021: 93
+          2022: 105
+          2023: 105
+        concept: irs_soi.returns_with_educator_expenses_deduction
+        unit: count
+        aggregation: sum
+      - measure_id: educator_expense_ald
+        label: Educator expenses deduction
+        ordinal: 58
+        column: DC
+        column_by_year:
+          2020: CO
+          2021: CQ
+          2022: DC
+          2023: DC
+        expected_column_header_row: 8
+        expected_column_header_by_year:
+          2020: 92
+          2021: 94
+          2022: 106
+          2023: 106
+        concept: irs_soi.educator_expenses_deduction
+        unit: usd
+        aggregation: sum
+        value_scale: 1000
+      - measure_id: health_savings_account_ald_returns
+        label: Returns with health savings account deduction
+        ordinal: 59
+        column: DF
+        column_by_year:
+          2020: CR
+          2021: CT
+          2022: DF
+          2023: DF
+        expected_column_header_row: 8
+        expected_column_header_by_year:
+          2020: 95
+          2021: 97
+          2022: 109
+          2023: 109
+        concept: irs_soi.returns_with_health_savings_account_deduction
+        unit: count
+        aggregation: sum
+      - measure_id: health_savings_account_ald
+        label: Health savings account deduction
+        ordinal: 60
+        column: DG
+        column_by_year:
+          2020: CS
+          2021: CU
+          2022: DG
+          2023: DG
+        expected_column_header_row: 8
+        expected_column_header_by_year:
+          2020: 96
+          2021: 98
+          2022: 110
+          2023: 110
+        concept: irs_soi.health_savings_account_deduction
+        unit: usd
+        aggregation: sum
+        value_scale: 1000
+      - measure_id: student_loan_interest_deduction_returns
+        label: Returns with student loan interest deduction
+        ordinal: 61
+        column: DV
+        column_by_year:
+          2020: DH
+          2021: DJ
+          2022: DV
+          2023: DV
+        expected_column_header_row: 8
+        expected_column_header_by_year:
+          2020: 111
+          2021: 113
+          2022: 125
+          2023: 125
+        concept: irs_soi.returns_with_student_loan_interest_deduction
+        unit: count
+        aggregation: sum
+      - measure_id: student_loan_interest_deduction_amount
+        label: Student loan interest deduction
+        ordinal: 62
+        column: DW
+        column_by_year:
+          2020: DI
+          2021: DK
+          2022: DW
+          2023: DW
+        expected_column_header_row: 8
+        expected_column_header_by_year:
+          2020: 112
+          2021: 114
+          2022: 126
+          2023: 126
+        concept: irs_soi.student_loan_interest_deduction
+        unit: usd
+        aggregation: sum
+        value_scale: 1000
