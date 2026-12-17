@@ -840,8 +840,9 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         # (40 -> 41). The same list gives source_packages.json's count below.
         # NY DTF's PIT Summary Dataset 2 package registers its CSV for tax year
         # 2024 only, so the 2023 bundle skips it too (41 -> 42); no fact or key
-        # count moves.
-        "skipped_source_count": 42,
+        # count moves. chronicle#480's jct-tax-expenditures-2026 has no 2023
+        # artifact either (42 -> 43).
+        "skipped_source_count": 43,
         # chronicle#381 adds the Gambling Commission, and chronicle#420 item 13
         # Registers of Scotland. The US poverty gap packages add FNS (usda_fns)
         # and HUD.
@@ -956,8 +957,10 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     assert source_packages["source_package_count"] == 570
     # chronicle#449 adds jct-tax-expenditures-2025 (JCX-45-25, fiscal year
     # 2025), which has no artifact for 2023, like its predecessor. NY DTF's PIT
-    # Summary Dataset 2 package has only a tax year 2024 artifact.
-    assert source_packages["skipped_source_count"] == 42
+    # Summary Dataset 2 package has only a tax year 2024 artifact, and
+    # chronicle#480 adds jct-tax-expenditures-2026 (JCX-56-26), which has no
+    # artifact for 2023 either.
+    assert source_packages["skipped_source_count"] == 43
     assert sorted(item["source"] for item in source_packages["skipped_sources"]) == [
         "census-acs-s0101-congressional-district-age-2024",
         "census-acs-s0101-national-age-2024",
@@ -1000,6 +1003,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         "jct-obbba-revenue-estimates-2025",
         "jct-tax-expenditures-2024",
         "jct-tax-expenditures-2025",
+        "jct-tax-expenditures-2026",
         "ny-dtf-pit-summary-dataset-2",
     ]
     assert coverage["fact_count"] == 2423127
