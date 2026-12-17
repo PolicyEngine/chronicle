@@ -18,6 +18,12 @@ files:
     sha256: d1a1ea0e9ae5c8e3045c99d5b1aad242b659d955d9569df4d202feac9b24aa21
     size_bytes: 71415
     fetched_at: '2026-12-14T10:10:49+00:00'
+    storage:
+      r2:
+        provider: r2
+        bucket: ledger-raw
+        key: raw/uk/hmrc/hmrc-corporation-tax-statistics-2026/2026/d1a1ea0e9ae5c8e3045c99d5b1aad242b659d955d9569df4d202feac9b24aa21/corporation_tax_data_tables_2026.ods
+        uri: r2://ledger-raw/raw/uk/hmrc/hmrc-corporation-tax-statistics-2026/2026/d1a1ea0e9ae5c8e3045c99d5b1aad242b659d955d9569df4d202feac9b24aa21/corporation_tax_data_tables_2026.ods
 registration_kind: source_facts
 provenance_notes: Downloaded from source_url on 14 December 2026 for this registration; the
   sha256 and size match the pin in Microcosm's UK firm fixture firm_ct_2024, whose provenance

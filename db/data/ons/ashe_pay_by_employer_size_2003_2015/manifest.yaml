@@ -19,6 +19,12 @@ files:
     sha256: 45f2b05e7623971bbd264f5336123248ee6bbdd13fc3bbd784702d7f54247541
     size_bytes: 78336
     fetched_at: '2026-12-09T10:21:26+00:00'
+    storage:
+      r2:
+        provider: r2
+        bucket: ledger-raw
+        key: raw/uk/ons/ons-ashe-pay-by-employer-size-2003-2015/2015/45f2b05e7623971bbd264f5336123248ee6bbdd13fc3bbd784702d7f54247541/earningsbyemployersizeband20032015_tcm77-425890.xls
+        uri: r2://ledger-raw/raw/uk/ons/ons-ashe-pay-by-employer-size-2003-2015/2015/45f2b05e7623971bbd264f5336123248ee6bbdd13fc3bbd784702d7f54247541/earningsbyemployersizeband20032015_tcm77-425890.xls
 registration_kind: source_facts
 provenance_notes: Not fetched for this registration. The bytes were downloaded from source_url
   on 9 December 2026 (HTTP 200, no redirect) for Microcosm's UK firm build (the firm_pay_by_size_2015

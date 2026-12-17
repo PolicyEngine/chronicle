@@ -19,6 +19,12 @@ files:
     sha256: 223790dfd61d41d5866b747f2ea24535cef0db754ee261ae9a2d88bba9f478d7
     size_bytes: 634622
     fetched_at: '2026-12-14T10:10:49+00:00'
+    storage:
+      r2:
+        provider: r2
+        bucket: ledger-raw
+        key: raw/uk/dbt/dbt-business-population-estimates-2025/2025/223790dfd61d41d5866b747f2ea24535cef0db754ee261ae9a2d88bba9f478d7/BPE_2025_detailed_tables.xlsx
+        uri: r2://ledger-raw/raw/uk/dbt/dbt-business-population-estimates-2025/2025/223790dfd61d41d5866b747f2ea24535cef0db754ee261ae9a2d88bba9f478d7/BPE_2025_detailed_tables.xlsx
 registration_kind: source_facts
 provenance_notes: Downloaded from source_url on 14 December 2026 for this registration; the
   sha256 and size match the pin in Microcosm's UK firm fixture firm_bpe_2025, whose provenance

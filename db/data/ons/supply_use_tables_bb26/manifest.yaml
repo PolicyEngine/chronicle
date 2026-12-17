@@ -19,6 +19,12 @@ files:
     sha256: 716c9e023e95cad60d3ca6affb058540887f436ad21a2f3c0f8f01eec0bbeaa8
     size_bytes: 3160155
     fetched_at: '2026-11-22'
+    storage:
+      r2:
+        provider: r2
+        bucket: ledger-raw
+        key: raw/uk/ons/ons-supply-use-tables-bb26/2024/716c9e023e95cad60d3ca6affb058540887f436ad21a2f3c0f8f01eec0bbeaa8/supublicationtablesbb26.xlsx
+        uri: r2://ledger-raw/raw/uk/ons/ons-supply-use-tables-bb26/2024/716c9e023e95cad60d3ca6affb058540887f436ad21a2f3c0f8f01eec0bbeaa8/supublicationtablesbb26.xlsx
 registration_kind: source_facts
 provenance_notes: Not fetched for this registration. The bytes are a local copy saved as sut_bb26.xlsx
   and committed here under the publisher's file name; the sha256 and size match the pin in

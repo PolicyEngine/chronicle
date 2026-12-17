@@ -20,6 +20,12 @@ files:
     sha256: efc2238695c40dc4273acc8846f9057bbe582ff04c951c75085c32632c004324
     size_bytes: 24793
     fetched_at: '2026-12-14T10:10:49+00:00'
+    storage:
+      r2:
+        provider: r2
+        bucket: ledger-raw
+        key: raw/uk/hmrc/hmrc-rd-tax-credits-2026/2026/efc2238695c40dc4273acc8846f9057bbe582ff04c951c75085c32632c004324/rd_tax_credits_main_tables_2026.ods
+        uri: r2://ledger-raw/raw/uk/hmrc/hmrc-rd-tax-credits-2026/2026/efc2238695c40dc4273acc8846f9057bbe582ff04c951c75085c32632c004324/rd_tax_credits_main_tables_2026.ods
 registration_kind: source_facts
 provenance_notes: Downloaded from source_url on 14 December 2026 for this registration; the
   sha256 and size match the pin in Microcosm's UK firm fixture firm_rd_tax_credits_2024_25,
