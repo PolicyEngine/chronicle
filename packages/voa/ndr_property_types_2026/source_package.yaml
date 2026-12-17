@@ -22,16 +22,16 @@
 # voa_ndr_property_type_group, not voa_ndr_sector.
 #
 # The CSV states no unit. Total rateable value is in £ thousand: the release's Metadata
-# zip (ndr_stock_metadata_2026.zip, https://assets.publishing.service.gov.uk/media/69f9be9
-# 8097169e6a7a76fb8/ndr_stock_metadata_2026.zip, 134,689 bytes, sha256 2580175a…a446f,
-# read 17 December 2026), whose ndr_sop_variable_names.csv reads 'Total rateable value
-# (GBP thousands)'. The same file gives the mean and median in £ thousand ('Average
-# rateable value (GBP thousands) ... total rateable value divided by total number of
-# rateable properties'; 'Median rateable value (GBP thousands)'), and the table agrees:
-# each country's mean checks against its total rateable value over its count, and the 30
-# hypermarkets (CS8) in England and Wales print a mean of 1320.2 and a median of 1510. The
-# generator checks both. Every count is printed as a multiple of 10 (checked); the
-# release's commentary says its counts are rounded to the nearest 10.
+# zip on its GOV.UK page (ndr_stock_metadata_2026.zip, 134,689 bytes, sha256
+# 2580175a…a446f, read 17 December 2026), whose ndr_sop_variable_names.csv reads 'Total
+# rateable value (GBP thousands)' for Tables SOP1 and SOP2. The same file gives the mean
+# and median in £ thousand ('Average rateable value (GBP thousands) ... total rateable
+# value divided by total number of rateable properties'; 'Median rateable value (GBP
+# thousands)'), and the table agrees: each country's mean checks against its total
+# rateable value over its count, and the 30 hypermarkets (CS8) in England and Wales print
+# a mean of 1320.2 and a median of 1510. The generator checks both. Every count is printed
+# as a multiple of 10 (checked); the release's commentary says its counts are rounded to
+# the nearest 10.
 #
 # Not read here: the All Properties row's count and total rateable value, which equal the
 # Total rows of Tables SOP2.1, SOP2.2 and SOP2.3 that wave 1's voa-ndr-rv-bands-sector-*
@@ -129,8 +129,8 @@ record_sets:
     end_date: '2026-03-31'
     basis: calendar
     source_period_label: as at 31 March 2026
-    notes: Stock as at 31 March 2026; the release describes it as the stock on the 2023 central and local
-      rating lists.
+    notes: Stock as at 31 March 2026; the release describes its stock as on the 2023 central and local
+      rating lists, and these tables give the local list.
   geography_id: K04000001
   geography_level: country
   geography_name: England and Wales
@@ -202,8 +202,8 @@ record_sets:
     end_date: '2026-03-31'
     basis: calendar
     source_period_label: as at 31 March 2026
-    notes: Stock as at 31 March 2026; the release describes it as the stock on the 2023 central and local
-      rating lists.
+    notes: Stock as at 31 March 2026; the release describes its stock as on the 2023 central and local
+      rating lists, and these tables give the local list.
   geography_id: K04000001
   geography_level: country
   geography_name: England and Wales
@@ -1243,8 +1243,8 @@ record_sets:
     end_date: '2026-03-31'
     basis: calendar
     source_period_label: as at 31 March 2026
-    notes: Stock as at 31 March 2026; the release describes it as the stock on the 2023 central and local
-      rating lists.
+    notes: Stock as at 31 March 2026; the release describes its stock as on the 2023 central and local
+      rating lists, and these tables give the local list.
   geography_id: E92000001
   geography_level: country
   geography_name: England
@@ -1316,8 +1316,8 @@ record_sets:
     end_date: '2026-03-31'
     basis: calendar
     source_period_label: as at 31 March 2026
-    notes: Stock as at 31 March 2026; the release describes it as the stock on the 2023 central and local
-      rating lists.
+    notes: Stock as at 31 March 2026; the release describes its stock as on the 2023 central and local
+      rating lists, and these tables give the local list.
   geography_id: E92000001
   geography_level: country
   geography_name: England
@@ -2357,8 +2357,8 @@ record_sets:
     end_date: '2026-03-31'
     basis: calendar
     source_period_label: as at 31 March 2026
-    notes: Stock as at 31 March 2026; the release describes it as the stock on the 2023 central and local
-      rating lists.
+    notes: Stock as at 31 March 2026; the release describes its stock as on the 2023 central and local
+      rating lists, and these tables give the local list.
   geography_id: W92000004
   geography_level: country
   geography_name: Wales
@@ -2430,8 +2430,8 @@ record_sets:
     end_date: '2026-03-31'
     basis: calendar
     source_period_label: as at 31 March 2026
-    notes: Stock as at 31 March 2026; the release describes it as the stock on the 2023 central and local
-      rating lists.
+    notes: Stock as at 31 March 2026; the release describes its stock as on the 2023 central and local
+      rating lists, and these tables give the local list.
   geography_id: W92000004
   geography_level: country
   geography_name: Wales

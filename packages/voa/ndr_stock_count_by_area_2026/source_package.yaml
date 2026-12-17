@@ -30,10 +30,10 @@
 # an abolished year (2019, 2021 or 2023), such as Corby or Allerdale. The tables keep
 # printing those through 2026 beside the unitary authorities that replaced them (Corby,
 # East Northamptonshire, Kettering and Wellingborough sum to North Northamptonshire). The
-# metadata defines abolished_year as the 'Calendar year that abolished areas were replaced
-# with new areas due to local authority structural changes' (the release's Metadata zip
-# (ndr_stock_metadata_2026.zip, https://assets.publishing.service.gov.uk/media/69f9be98097
-# 169e6a7a76fb8/ndr_stock_metadata_2026.zip, 134,689 bytes, sha256 2580175a…a446f, read 17
+# metadata defines abolished_year, the column these tables share with the revaluation
+# tables it lists, as the 'Calendar year that abolished areas were replaced with new areas
+# due to local authority structural changes' (the release's Metadata zip on its GOV.UK
+# page (ndr_stock_metadata_2026.zip, 134,689 bytes, sha256 2580175a…a446f, read 17
 # December 2026), whose ndr_sop_variable_names.csv), so those rows would double count
 # their successors. 1074 facts.
 #
@@ -17391,8 +17391,8 @@ record_sets:
     end_date: '2026-03-31'
     basis: calendar
     source_period_label: as at 31 March 2026
-    notes: Stock as at 31 March 2026; the release describes it as the stock on the 2023 central and local
-      rating lists.
+    notes: Stock as at 31 March 2026; the release describes its stock as on the 2023 central and local
+      rating lists, and these tables give the local list.
   geography_id: K04000001
   geography_level: country
   geography_name: England and Wales

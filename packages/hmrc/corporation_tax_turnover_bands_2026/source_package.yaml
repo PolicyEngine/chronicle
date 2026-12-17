@@ -9,10 +9,12 @@
 # 'Unknown'. Table 10A's Total is its total-kind row. Concept hmrc.ct_trading_turnover,
 # GBP million: the only unit statement is A5, 'Table 10A presents the total tax liability
 # per turnover band in £ millions', which names the wrong measure (the table title and A3
-# say trading turnover) but gives the unit. Table 10A's band 0 row prints '-' in every
-# year; the sheet gives no key for it, so it is no fact. Companies are rounded to the
-# nearest 5 (A3). HMRC labels the columns by financial year (1 April to 31 March). 150
-# facts (2019-20: 25, 2020-21: 25, 2021-22: 25, 2022-23: 25, 2023-24: 25, 2024-25: 25).
+# say trading turnover) but gives the unit. The generator checks the reading: in every
+# year each band's figure in £ million over its Table 10B count falls inside the band.
+# Table 10A's band 0 row prints '-' in every year; the sheet gives no key for it, so it is
+# no fact. Companies are rounded to the nearest 5 (A3). HMRC labels the columns by
+# financial year (1 April to 31 March). 150 facts (2019-20: 25, 2020-21: 25, 2021-22: 25,
+# 2022-23: 25, 2023-24: 25, 2024-25: 25).
 #
 # Table 10B's Total is not read: it equals Table 9B's 'All companies who submitted a tax
 # return' in every year (the generator checks this), which

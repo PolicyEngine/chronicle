@@ -393,9 +393,11 @@ def build_1a(grid: dict) -> dict[Path, str]:
 
             One record set per financial year. Each row is a tax as HMRC prints it and
             carries hmrc_corporate_tax_type; 'All Corporate Taxes' is the total-kind
-            row. Concept {RECEIPTS}, GBP million as printed ('Amounts in £ millions',
-            A3). These are receipts, not the liabilities of Tables 2 to 11: the period
-            is the financial year of receipt, and the sheet says no more about it than
+            row. 'Total onshore and offshore Corporation Tax' is the sum of the onshore
+            and offshore rows, so never sum across hmrc_corporate_tax_type. Concept
+            {RECEIPTS}, GBP million as printed ('Amounts in £ millions', A3). These are
+            receipts, not the liabilities of Tables 2 to 11: the period is the
+            financial year of receipt, and the sheet says no more about it than
             its title ('Corporate Tax receipts by type, 2020-21 to 2025-26'). 'Some
             cells in this table are empty to indicate the tax or charge was not in
             operation that year' (A4): an empty cell is no fact. {facts} facts
@@ -1248,6 +1250,45 @@ def turnover_band(text: object) -> str:
     return wave1b.ct_band(str(text))
 
 
+BAND_SUFFIX = {"": 1, "k": 1_000, "m": 1_000_000, "b": 1_000_000_000}
+
+
+def band_bounds(text: str) -> tuple[float, float]:
+    """(lower, upper) in £ of a Table 10 band such as '>1m-10m' or '>1b'."""
+
+    def amount(part: str) -> float:
+        part = part.replace(",", "").lower()
+        suffix = part[-1] if part[-1] in BAND_SUFFIX else ""
+        return float(part.removesuffix(suffix) or 0) * BAND_SUFFIX[suffix]
+
+    lower, _, upper = text.lstrip(">").partition("-")
+    return amount(lower), amount(upper) if upper else float("inf")
+
+
+def check_turnover_unit(grid: dict, bands: list, a_years: list) -> None:
+    """Table 10A's A5 calls its figures tax liability; its title says turnover.
+
+    Each band's 10A figure in £ million over its 10B count must fall inside the band
+    in every year, which only trading turnover in £ million can do.
+    """
+    for column, label in a_years:
+        for offset, (row_number, text) in enumerate(bands):
+            if text == 0:
+                continue
+            total, count = (
+                grid[(T10, row_number, column)],
+                grid[(T10, 21 + offset, column)],
+            )
+            if not all(isinstance(v, int | float) for v in (total, count)) or not count:
+                raise SystemExit(f"{T10}!{column}{row_number}: no band mean to check")
+            lower, upper = band_bounds(str(text))
+            if not lower < total * 1_000_000 / count <= upper:
+                raise SystemExit(
+                    f"{T10}!{column}{row_number} ({label}, band {text}): mean "
+                    f"{total * 1_000_000 / count:,.0f} is outside the band"
+                )
+
+
 def build_10(grid: dict) -> dict[Path, str]:
     wrong_unit = (
         "Table 10A presents the total tax liability per turnover band in £ millions"
@@ -1277,6 +1318,7 @@ def build_10(grid: dict) -> dict[Path, str]:
     a_years = years(grid, T10, 6, "2019-20", "2024-25")
     if years(grid, T10, 20, "2019-20", "2024-25") != a_years:
         raise SystemExit(f"{T10}: 10B years differ from 10A's")
+    check_turnover_unit(grid, bands, a_years)
     guards_a = sheet_guards(
         grid,
         T10,
@@ -1398,7 +1440,9 @@ def build_10(grid: dict) -> dict[Path, str]:
             hmrc_ct_turnover_band; 10B also prints 'Unknown'. Table 10A's Total is
             its total-kind row. Concept hmrc.ct_trading_turnover, GBP million: the
             only unit statement is A5, '{wrong_unit}', which names the wrong measure
-            (the table title and A3 say trading turnover) but gives the unit. Table
+            (the table title and A3 say trading turnover) but gives the unit. The
+            generator checks the reading: in every year each band's figure in £ million
+            over its Table 10B count falls inside the band. Table
             10A's band 0 row prints '-' in every year; the sheet gives no key for it,
             so it is no fact. Companies are rounded to the nearest 5 (A3). HMRC labels
             the columns by financial year (1 April to 31 March). {facts} facts
@@ -1550,7 +1594,9 @@ def build_11(grid: dict) -> dict[Path, str]:
 
             One record set per table and financial year; each row is a size category
             as printed (Micro, Small, Medium, 'Total SME', Large, Unknown) and carries
-            hmrc_ct_company_size. The sheet does not define the categories beyond
+            hmrc_ct_company_size. 'Total SME' is micro, small and medium together, so
+            never sum across hmrc_ct_company_size. The sheet does not define the
+            categories beyond
             calling them 'estimated company size' (A1). Table 11A takes wave 1's
             concept hmrc.ct_liability, as its 'All' row equals Table 9A's Total in
             every year. Table 11B's 'All' row equals Table 9B's 'Companies with > £0
@@ -1591,8 +1637,8 @@ AIA = "of which Annual Investment Allowance"
 VALUE_LABELS["hmrc_ct_capital_allowance_type"] = {
     value_id: text for text, value_id in ALLOWANCES.items()
 } | {
-    "annual_investment_allowance": "Annual Investment Allowance (of which, of the "
-    "total)",
+    "annual_investment_allowance": "of which Annual Investment Allowance (part of "
+    "the total)",
     "any": "Any capital allowance or balancing charge (the 'Total capital allowances' "
     "row of Table 12B)",
 }
@@ -1789,7 +1835,8 @@ def build_12(grid: dict) -> dict[Path, str]:
 
             One record set per table and financial year; each row is an allowance type
             as printed and carries hmrc_ct_capital_allowance_type, including 'of which
-            Annual Investment Allowance'. Concept hmrc.ct_capital_allowances (Table
+            Annual Investment Allowance', which the sheet prints under the total as
+            part of it, so never sum across hmrc_ct_capital_allowance_type. Concept hmrc.ct_capital_allowances (Table
             12A; its 'Total capital allowances' is the total-kind row) and
             hmrc.ct_companies (Table 12B, where the 'Total capital allowances' row, the
             companies claiming any allowance, carries

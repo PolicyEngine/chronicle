@@ -364,14 +364,20 @@ VOA_ENTITY = {
 # The release's metadata zip, downloaded on 17 December 2026 (at Vahid's approval) to
 # read its variable names; it holds no figures, so it is cited, not registered.
 VOA_METADATA = (
-    "the release's Metadata zip (ndr_stock_metadata_2026.zip, "
-    "https://assets.publishing.service.gov.uk/media/69f9be98097169e6a7a76fb8/"
-    "ndr_stock_metadata_2026.zip, 134,689 bytes, sha256 2580175a…a446f, read 17 "
-    "December 2026), whose ndr_sop_variable_names.csv"
+    "the release's Metadata zip on its GOV.UK page (ndr_stock_metadata_2026.zip, "
+    "134,689 bytes, sha256 2580175a…a446f, read 17 December 2026), whose "
+    "ndr_sop_variable_names.csv"
 )
 VOA_UNIT_NOTE = (
     "The CSV states no unit. Total rateable value is in £ thousand: "
-    f"{VOA_METADATA} reads 'Total rateable value (GBP thousands)'."
+    f"{VOA_METADATA} reads 'Total rateable value (GBP thousands)' for Tables SOP1 "
+    "and SOP2."
+)
+SOP3_RV_UNIT_NOTE = (
+    "The CSV states no unit. Total rateable value is in £ thousand: each country's "
+    "2026 cell equals the Total row of Table SOP2.1, SOP2.2 or SOP2.3 (checked), whose "
+    f"total rateable value {VOA_METADATA} gives in 'GBP thousands'. The file has no "
+    "entry for SOP3.2's year columns."
 )
 COUNT_NOTE = (
     "Every count is printed as a multiple of 10 (checked); the release's commentary "
@@ -417,8 +423,9 @@ def voa_month(year: int) -> dict:
             "background information says the time series' figures for '2024 onwards "
             "are based on the 2023 rating list'."
             if year < 2026
-            else "Stock as at 31 March 2026; the release describes it as the stock on "
-            "the 2023 central and local rating lists."
+            else "Stock as at 31 March 2026; the release describes its stock as on "
+            "the 2023 central and local rating lists, and these tables give the local "
+            "list."
         ),
     }
 
@@ -930,7 +937,7 @@ def build_sop3(content: bytes, totals: dict) -> dict[Path, str]:
             record_sets += sets
         facts = fact_count(record_sets)
         county_rows, authority_rows = kinds["CTYMET"], kinds["LAUA"]
-        unit_note = VOA_UNIT_NOTE if statistic == "total_rv" else COUNT_NOTE
+        unit_note = SOP3_RV_UNIT_NOTE if statistic == "total_rv" else COUNT_NOTE
         (other,) = [item for item in SOP3_TABLES if item[0] != table]
         block = artifact_block(
             VOA,
@@ -990,7 +997,8 @@ def build_sop3(content: bytes, totals: dict) -> dict[Path, str]:
                 2023), such as Corby or Allerdale. The tables keep printing those through
                 2026 beside the unitary authorities that replaced them (Corby, East
                 Northamptonshire, Kettering and Wellingborough sum to North
-                Northamptonshire). The metadata defines abolished_year as the 'Calendar year
+                Northamptonshire). The metadata defines abolished_year, the column these
+                tables share with the revaluation tables it lists, as the 'Calendar year
                 that abolished areas were replaced with new areas due to local authority
                 structural changes' ({VOA_METADATA}), so those rows would double count
                 their successors. {facts} facts.

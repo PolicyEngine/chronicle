@@ -6,14 +6,15 @@
 #
 # One record set per table and financial year; each row is a size category as printed
 # (Micro, Small, Medium, 'Total SME', Large, Unknown) and carries hmrc_ct_company_size.
-# The sheet does not define the categories beyond calling them 'estimated company size'
-# (A1). Table 11A takes wave 1's concept hmrc.ct_liability, as its 'All' row equals Table
-# 9A's Total in every year. Table 11B's 'All' row equals Table 9B's 'Companies with > £0
-# tax payable' in every year, so its facts carry hmrc_ct_liability_status: positive, as
-# Table 6B's do; the sheet's own words are only 'Number of companies by size category'.
-# Companies are rounded to the nearest 5 (A3). HMRC labels the columns by financial year
-# (1 April to 31 March). 72 facts (2019-20: 12, 2020-21: 12, 2021-22: 12, 2022-23: 12,
-# 2023-24: 12, 2024-25: 12).
+# 'Total SME' is micro, small and medium together, so never sum across
+# hmrc_ct_company_size. The sheet does not define the categories beyond calling them
+# 'estimated company size' (A1). Table 11A takes wave 1's concept hmrc.ct_liability, as
+# its 'All' row equals Table 9A's Total in every year. Table 11B's 'All' row equals Table
+# 9B's 'Companies with > £0 tax payable' in every year, so its facts carry
+# hmrc_ct_liability_status: positive, as Table 6B's do; the sheet's own words are only
+# 'Number of companies by size category'. Companies are rounded to the nearest 5 (A3).
+# HMRC labels the columns by financial year (1 April to 31 March). 72 facts (2019-20: 12,
+# 2020-21: 12, 2021-22: 12, 2022-23: 12, 2023-24: 12, 2024-25: 12).
 #
 # The 'All' rows are not read: they repeat Table 9A's Total and Table 9B's 'Companies with
 # > £0 tax payable' (the generator checks both), which

@@ -3546,9 +3546,10 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
             coverage["counts"]["by_geography"][f"statistical_scope:nz-wi-{region}"] == 3
         )
     # chronicle#408 adds 675 to each: VOA's council tax stock (660) and Live
-    # Table 126 (15).
-    assert coverage["counts"]["by_geography"]["region:E13000001"] == 875
-    assert coverage["counts"]["by_geography"]["region:E13000002"] == 875
+    # Table 126 (15). chronicle#484's VOA Tables SOP3.1 and SOP3.2 add 6 each
+    # (31 March 2024 to 2026).
+    assert coverage["counts"]["by_geography"]["region:E13000001"] == 881
+    assert coverage["counts"]["by_geography"]["region:E13000002"] == 881
     # chronicle#326/#339/#356/#357/#358: households +521,305 (the DESNZ LSOA
     # and Northern Ireland energy rows, the UC area cells net of the retired
     # all-claims ones, UV404 by output area and Move to UC), people +25,216

@@ -496,6 +496,12 @@ def build_ea25(new: dict, old: dict) -> dict[Path, str]:
             which contains details of enterprise level addresses' ({EA_REGION} A5).
             Employer size is 'the number of employees being employed by the PAYE scheme
             at the end of the tax year' ({EA_SIZE} A5). {markers}
+
+            Not ported, as in the 2024 to 2025 package: the '{EA_OVERVIEW}' sheet, whose
+            2025 to 2026 total is the Total row read here and whose 2014-15 to 2021-22
+            totals are outside the firm build's scope, and the
+            '4_Constituency_breakdown' sheet (2024-25 and 2025-26 by constituency,
+            rounded to the nearest 100).
         """,
         block=block,
         record_sets=record_sets,

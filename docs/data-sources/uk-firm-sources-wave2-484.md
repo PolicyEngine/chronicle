@@ -57,7 +57,9 @@ Details:
 
 ## Choices
 
-Fable 5.2 ruled on each of these before the packages were built, because Vahid was away.
+Fable 5.2 ruled on the ASHE, VOA and Employment Allowance choices before the packages were
+built, because Vahid was away. The Corporation Tax choices follow wave 1's Tables 6 and 9, and
+an independent check of the whole wave reviewed them.
 
 - **ASHE Table 4.7b follows the Table 2 CV packages.**
   - Each CV takes its estimate's concept with the suffix `_coefficient_of_variation`, unit per
@@ -75,7 +77,9 @@ Fable 5.2 ruled on each of these before the packages were built, because Vahid w
   - Microcosm's "sector" level for this table is `voa_ndr_property_type_group`.
 - **SOP1.2 units.** The release's metadata gives mean and median rateable value in "GBP
   thousands", and the table agrees: each country's mean equals total rateable value over count,
-  and the 30 hypermarkets print a mean of 1320.2 and a median of 1510.
+  and the 30 hypermarkets print a mean of 1320.2 and a median of 1510. The metadata has no
+  entry for SOP3.2's year columns. Its total rateable value is in £ thousand because each
+  country's 2026 cell equals the SOP2 Total row (checked).
 - **SOP3 years.** Only 2024 to 2026 are ported: the years on the 2023 rating list, which the
   firm build reads. The release puts 2011 to 2017 on the 2010 list and 2018 to 2023 on the 2017
   list, at a different level of rateable value. The `_reval` tables are not ported either.
@@ -89,14 +93,14 @@ Fable 5.2 ruled on each of these before the packages were built, because Vahid w
 - **Abolished authorities are left out.** The 36 rows with an abolished year (2019, 2021 or
   2023) keep printing through 2026 beside the unitary authorities that replaced them. For
   example, Corby, East Northamptonshire, Kettering and Wellingborough sum to North
-  Northamptonshire. The metadata defines the abolished year as the year "abolished areas were
-  replaced with new areas", so these rows would double count their successors.
+  Northamptonshire. The metadata, which lists the column for the revaluation tables, defines
+  the abolished year as the year "abolished areas were replaced with new areas", so these rows
+  would double count their successors.
 - **Repeats are read once.** All Properties' count and total rateable value (SOP1.2), and the
   countries' 2026 cells (SOP3), equal the SOP2.1 to SOP2.3 Total rows that wave 1 reads
   (checked).
 - **Cells the VOA prints '[c]' carry no fact.** These are Wales's hypermarkets, all four
   columns. They are not derived from the other cells either.
-
 - **Corporation Tax tables.** Each sheet is a package, built the way wave 1 built Tables 6
   and 9:
   - Each line of Tables 3A and 5A is a concept of its own; the count tables use
@@ -110,14 +114,20 @@ Fable 5.2 ruled on each of these before the packages were built, because Vahid w
     of companies by size category", but its All row equals Table 9B's "> £0" row in every year.
   - Table 10A's A5 says it "presents the total tax liability per turnover band in £ millions",
     while its title and A3 say trading turnover. The header quotes both and reads the figures as
-    turnover in £ million.
+    turnover in £ million. The generator checks that reading: in every year, each band's
+    figure over its Table 10B count falls inside the band.
+  - Some rows overlap others in the same dimension, and the headers say never to sum across
+    it: Table 1A's onshore and offshore total, Table 11's "Total SME", and Table 12's "of which
+    Annual Investment Allowance".
   - The OBR's October 2026 EFO prints 2025-26 outturn for eight of Table 1A's lines, in £ billion
     to three decimals and under OBR concepts. The generator checks they equal HMRC's cells to
-    the nearest £1 million. Both are kept: HMRC is the publisher of the receipts.
+    the nearest £1 million. Both are kept, under different concepts. HMRC produces the receipts
+    figures, so its cells are the primary facts; the OBR's are a reprint at lower precision.
 - **Employment Allowance 2025 to 2026 supplies only its new tax year.** Microcosm pins the 2024
-  to 2025 edition, so that package stays. The new edition reprints 2023-24 and 2024-25 (and the
-  overview's 2022-23). All 147 reprinted cells equal the 2024 to 2025 edition's (checked), so
-  there is no revision. The 250-or-more-employees row prints a value for the first time: 4,000,
+  to 2025 edition, so that package stays. The new edition's three ported sheets reprint 2023-24
+  and 2024-25, and its overview reprints totals from 2014-15. All 147 cells it reprints for
+  the earlier package's years (2022-23 to 2024-25) equal the 2024 to 2025 edition's (checked),
+  so there is no revision. The 250-or-more-employees row prints a value for the first time: 4,000,
   where earlier years printed '<500'. HMRC's commentary notes that from April 2025 the allowance
   rose from £5,000 to £10,500 and became available to employers with an employer NICs liability
   above £100,000.
@@ -129,5 +139,9 @@ Fable 5.2 ruled on each of these before the packages were built, because Vahid w
   rates, Patent Box, BERD and others. They were out of this wave's scope.
 - **BPE and R&D tables.** The firm build reads no tables beyond those wave 1 registered: BPE
   Tables 1 to 3 (and 5), and R&D RD1, RD4 and RD6 2024-25.
-- **The rest of the Corporation Tax file.** Tables 2A/B, 4A–D, 7, 8 and 13A/B are not issue
-  #484's list and are not registered, apart from Table 2's guard rows.
+- **The rest of the Corporation Tax file.** Tables 2A/B, 4A–D, 7, 8 and 13A/B are not in
+  issue #484's list and are not registered.
+- **Employment Allowance sheets 1 and 4.** These are the overview and the constituencies
+  (2024-25 and 2025-26, rounded to the nearest 100). They are left out, as in the 2024 to 2025
+  package. The overview's 2025-26 total equals the Total row read here; its 2014-15 to
+  2021-22 totals are outside the firm build's scope.

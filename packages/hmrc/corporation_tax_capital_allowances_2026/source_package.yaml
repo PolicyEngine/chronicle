@@ -8,9 +8,10 @@
 #
 # One record set per table and financial year; each row is an allowance type as printed
 # and carries hmrc_ct_capital_allowance_type, including 'of which Annual Investment
-# Allowance'. Concept hmrc.ct_capital_allowances (Table 12A; its 'Total capital
-# allowances' is the total-kind row) and hmrc.ct_companies (Table 12B, where the 'Total
-# capital allowances' row, the companies claiming any allowance, carries
+# Allowance', which the sheet prints under the total as part of it, so never sum across
+# hmrc_ct_capital_allowance_type. Concept hmrc.ct_capital_allowances (Table 12A; its
+# 'Total capital allowances' is the total-kind row) and hmrc.ct_companies (Table 12B,
+# where the 'Total capital allowances' row, the companies claiming any allowance, carries
 # hmrc_ct_capital_allowance_type: any, as it is not all companies). Amounts are in £
 # millions and companies are rounded to the nearest 5 (A3). Markers carry no fact: '[z] =
 # not applicable, indicates the allowance, or a box on the CT600, was not available in
@@ -36,7 +37,7 @@ dimension_value_labels:
     enterprise_zones: Enterprise zones
     zero_emissions_goods_vehicles: Zero emissions goods vehicles
     zero_emissions_cars: Zero emissions cars
-    annual_investment_allowance: Annual Investment Allowance (of which, of the total)
+    annual_investment_allowance: of which Annual Investment Allowance (part of the total)
     any: Any capital allowance or balancing charge (the 'Total capital allowances' row of Table 12B)
 artifact:
   source_name: hmrc
@@ -190,7 +191,7 @@ record_sets:
     expected_row_header: Total capital allowances
     table_record_kind: total
   - value_id: annual_investment_allowance
-    label: Annual Investment Allowance (of which, of the total)
+    label: of which Annual Investment Allowance (part of the total)
     ordinal: 8
     row_number: 15
     expected_row_header_column: A
@@ -370,7 +371,7 @@ record_sets:
       value: any
       label: Capital allowance type
   - value_id: annual_investment_allowance
-    label: Annual Investment Allowance (of which, of the total)
+    label: of which Annual Investment Allowance (part of the total)
     ordinal: 8
     row_number: 25
     expected_row_header_column: A
@@ -541,7 +542,7 @@ record_sets:
     expected_row_header: Total capital allowances
     table_record_kind: total
   - value_id: annual_investment_allowance
-    label: Annual Investment Allowance (of which, of the total)
+    label: of which Annual Investment Allowance (part of the total)
     ordinal: 8
     row_number: 15
     expected_row_header_column: A
@@ -721,7 +722,7 @@ record_sets:
       value: any
       label: Capital allowance type
   - value_id: annual_investment_allowance
-    label: Annual Investment Allowance (of which, of the total)
+    label: of which Annual Investment Allowance (part of the total)
     ordinal: 8
     row_number: 25
     expected_row_header_column: A
@@ -878,7 +879,7 @@ record_sets:
     expected_row_header: Total capital allowances
     table_record_kind: total
   - value_id: annual_investment_allowance
-    label: Annual Investment Allowance (of which, of the total)
+    label: of which Annual Investment Allowance (part of the total)
     ordinal: 8
     row_number: 15
     expected_row_header_column: A
@@ -1044,7 +1045,7 @@ record_sets:
       value: any
       label: Capital allowance type
   - value_id: annual_investment_allowance
-    label: Annual Investment Allowance (of which, of the total)
+    label: of which Annual Investment Allowance (part of the total)
     ordinal: 8
     row_number: 25
     expected_row_header_column: A
@@ -1201,7 +1202,7 @@ record_sets:
     expected_row_header: Total capital allowances
     table_record_kind: total
   - value_id: annual_investment_allowance
-    label: Annual Investment Allowance (of which, of the total)
+    label: of which Annual Investment Allowance (part of the total)
     ordinal: 8
     row_number: 15
     expected_row_header_column: A
@@ -1367,7 +1368,7 @@ record_sets:
       value: any
       label: Capital allowance type
   - value_id: annual_investment_allowance
-    label: Annual Investment Allowance (of which, of the total)
+    label: of which Annual Investment Allowance (part of the total)
     ordinal: 8
     row_number: 25
     expected_row_header_column: A
@@ -1524,7 +1525,7 @@ record_sets:
     expected_row_header: Total capital allowances
     table_record_kind: total
   - value_id: annual_investment_allowance
-    label: Annual Investment Allowance (of which, of the total)
+    label: of which Annual Investment Allowance (part of the total)
     ordinal: 8
     row_number: 15
     expected_row_header_column: A
@@ -1690,7 +1691,7 @@ record_sets:
       value: any
       label: Capital allowance type
   - value_id: annual_investment_allowance
-    label: Annual Investment Allowance (of which, of the total)
+    label: of which Annual Investment Allowance (part of the total)
     ordinal: 8
     row_number: 25
     expected_row_header_column: A
@@ -1875,7 +1876,7 @@ record_sets:
     expected_row_header: Total capital allowances
     table_record_kind: total
   - value_id: annual_investment_allowance
-    label: Annual Investment Allowance (of which, of the total)
+    label: of which Annual Investment Allowance (part of the total)
     ordinal: 8
     row_number: 15
     expected_row_header_column: A
@@ -2069,7 +2070,7 @@ record_sets:
       value: any
       label: Capital allowance type
   - value_id: annual_investment_allowance
-    label: Annual Investment Allowance (of which, of the total)
+    label: of which Annual Investment Allowance (part of the total)
     ordinal: 8
     row_number: 25
     expected_row_header_column: A
