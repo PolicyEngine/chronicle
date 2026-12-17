@@ -702,14 +702,15 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         # The Census PEP national age packages add an age_0 row each
         # (microcosm#1888): two person facts, Vintage 2024 and Vintage 2025.
         # No new geography, period or entity key, duplicate key or warning.
-        # chronicle#493 adds 3,062 Welsh dwelling facts: StatsWales's band D
+        # chronicle#493 adds 3,154 Welsh dwelling facts: StatsWales's band D
         # composition (2,970: the average band D and its elements for Wales and
         # its 22 authorities from 1996-97, and Wales from 1993-94) and CT1's tax
-        # base for tax-setting purposes, 2023-24 to 2026-27 (92). Measured with
+        # base for tax-setting purposes (E5) with its band D equivalents before
+        # the collection rate (E1), 2023-24 to 2026-27 (184). Measured with
         # welshgov-council-tax-levels-2026-27 at bundle year 2023: no new
         # geography, period or entity key and no new warning; 88 new duplicate
         # keys (see below).
-        "fact_count": 2426189,
+        "fact_count": 2426281,
         # The same change adds 82,064 geography keys: 46,363 Scottish 2022
         # output areas (UV404), 35,673 LSOA-level keys from the DESNZ LSOA
         # workbooks (Scotland's data zones already exist), the 26 Northern
@@ -960,7 +961,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
             assert row["aggregate_fact_key"].startswith("ledger.aggregate_fact.v2:")
             assert row["semantic_fact_key"].startswith("ledger.semantic_fact.v2:")
     # The same count as the summary's and the coverage's fact_count pins.
-    assert row_count == 2426189
+    assert row_count == 2426281
     assert provenance_classes <= {
         "administrative",
         "census",
@@ -1019,7 +1020,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         "jct-tax-expenditures-2026",
         "ny-dtf-pit-summary-dataset-2",
     ]
-    assert coverage["fact_count"] == 2426189
+    assert coverage["fact_count"] == 2426281
     assert coverage["counts"]["by_source"] == {
         "bea": 446,
         "bfp_economic_outlook": 5,
@@ -1088,7 +1089,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         "usda_fns": 1924,
         "usda_snap": 1068,
         "voa": 225589,
-        "welshgov": 12940,
+        "welshgov": 13032,
     }
     table_counts = coverage["counts"]["by_source_table"]
     # chronicle#407 adds 15 source tables, one per package, and chronicle#408
@@ -3259,12 +3260,12 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     expected_period_counts["calendar_year:2025"] += 1
     # chronicle#493: Wales's average band D in 1993-94 to 1995-96; from 1996-97,
     # four band D concepts for Wales and its 22 authorities, and five in 1996-97
-    # to 2000-01 with the reduction scheme row; and the CT1 tax base for the 23
-    # areas in 2023-24 to 2026-27.
+    # to 2000-01 with the reduction scheme row; and the CT1 lines E5 and E1 for
+    # the 23 areas in 2023-24 to 2026-27.
     for year in range(1993, 2027):
         count = 1 if year < 1996 else 23 * (5 if year <= 2000 else 4)
         if year >= 2023:
-            count += 23
+            count += 2 * 23
         expected_period_counts[f"fiscal_year:{year}"] += count
     assert coverage["counts"]["by_period"] == expected_period_counts
     # country:NZ: 330 WFF (#209) + 5 national population (#211) + 27 Treasury
@@ -3542,11 +3543,11 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     # dollars) and people +102 (participation).
     # The Census PEP national age packages add 2 people: an age_0 row each
     # (microcosm#1888).
-    # chronicle#493 adds 3,062 dwellings (StatsWales's band D composition and
-    # the CT1 tax base).
+    # chronicle#493 adds 3,154 dwellings (StatsWales's band D composition and
+    # CT1 lines E5 and E1).
     assert coverage["counts"]["by_entity"] == {
         "benefit_unit": 33645,
-        "dwelling": 713309,
+        "dwelling": 713401,
         "family": 2243,
         "firm": 1927,
         "government": 15935,

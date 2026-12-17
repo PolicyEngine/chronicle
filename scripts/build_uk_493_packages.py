@@ -178,9 +178,41 @@ E1, E3, E4, E5, E6 = (
     "E5 - Tax setting taxbase",
     "E6 - Council taxbase for RSG purposes",
 )
+E2 = "E2 - Collection rate (percentage)"
 C4 = "C4 - Total discounted band D equivalent dwellings"
 C8 = "C8 - Band D equivalents excluding long term empty and second homes adjustment"
 TAXBASE_YEARS = (2023, 2024, 2025, 2026)  # the CT1 package's four financial years
+# Band D ratios (Local Government Finance Act 1992 s5; 'A-' is band A with the
+# disability reduction), and the CT1 lines from which C2 is built, by band.
+BAND_RATIOS = {
+    "A-": 5 / 9,
+    "A": 6 / 9,
+    "B": 7 / 9,
+    "C": 8 / 9,
+    "D": 1,
+    "E": 11 / 9,
+    "F": 13 / 9,
+    "G": 15 / 9,
+    "H": 18 / 9,
+    "I": 21 / 9,
+}
+CHAIN_LINES = ("A3", "B2a", "B2b", "B4", "B5", "B6", "B7", "C2", "C4")
+CTRS_NOTE = (
+    "No CT1 line deducts council tax reduction scheme reductions: from the chargeable "
+    "dwellings to E5 the lines close without them."
+)
+E1_DEFINITION = (
+    f"StatsWales, '{CT1_TITLE}' (Welsh Government; accredited official statistics "
+    "from the councils' council tax dwellings (CT1) returns; revision 4, published 26 "
+    "January 2026), row '{row}', band 'Total', {label}. E1 is the band D equivalent "
+    "dwellings after discounts, disability reductions and premiums: it equals row 'C4 - "
+    "Total discounted band D equivalent dwellings' in every cell ported here. It is "
+    "before the authority's collection rate (E2) and the class O contribution (E4): "
+    "the dataset's tax base for tax-setting purposes, E5, is E3 + E4, where E3 is E1 x "
+    f"E2. {CTRS_NOTE} The survey runs from October to December and reports in early "
+    "January, about three months before the financial year whose tax base it records "
+    "(dataset summary). Counted in band D equivalents."
+)
 TAXBASE_DEFINITION = (
     f"StatsWales, '{CT1_TITLE}' (Welsh Government; accredited official statistics "
     "from the councils' council tax dwellings (CT1) returns; revision 4, published 26 "
@@ -193,10 +225,10 @@ TAXBASE_DEFINITION = (
     "equivalent dwellings' in every cell ported here, so the tax base includes the "
     "long term empty property and second homes adjustment that row 'C8 - Band D "
     "equivalents excluding long term empty and second homes adjustment' leaves out. "
-    "The survey runs from October to December and reports in early January, about "
-    "three months before the financial year whose tax base it records (dataset "
-    "summary). Counted in band D equivalents, as mhclg.council_tax.council_tax_base "
-    "is for England."
+    f"{CTRS_NOTE} The survey runs from October to December and reports in early "
+    "January, about three months before the financial year whose tax base it records "
+    "(dataset summary). Counted in band D equivalents, as "
+    "mhclg.council_tax.council_tax_base is for England."
 )
 
 
@@ -672,11 +704,11 @@ def build_composition() -> str:
 
 
 def ct1_values(rows: list, codes: dict) -> dict[tuple[str, int, str], float]:
-    """{(CT1 row, opening year, authority): value} for C4, C8 and E1 to E6 but E2,
-    band Total."""
+    """{(CT1 row, opening year, authority): value} for C4, C8 and E1 to E6, band
+    Total."""
     values: dict[tuple[str, int, str], float] = {}
     for row in rows:
-        if row.values["Row"] not in (C4, C8, E1, E3, E4, E5, E6):
+        if row.values["Row"] not in (C4, C8, E1, E2, E3, E4, E5, E6):
             continue
         assert row.values["Data description"] == TAXBASE, row.values
         if row.values["Row"] in (C4, C8) and row.values["Band"] != "Total":
@@ -693,20 +725,49 @@ def ct1_values(rows: list, codes: dict) -> dict[tuple[str, int, str], float]:
     return values
 
 
-def check_taxbase(values: dict, areas: list[str], composition: dict) -> dict:
-    """E5 = E3 + E4 and E1 = C4, so E5 carries the long term empty and second homes
-    adjustment, which E6 = C8 + E4 leaves out; the authorities add to Wales; E5 x
-    the county band D with community councils gives Table 3's council tax income in
-    2026-27."""
+def ct1_band_values(rows: list) -> dict[tuple[str, int, str, str], float]:
+    """{(CT1 line code, opening year, band, authority): value} for the lines that build
+    C4 from the chargeable dwellings, by band, in the ported years."""
+    values: dict[tuple[str, int, str, str], float] = {}
+    for row in rows:
+        code = row.values["Row"].split(" - ")[0]
+        if code not in CHAIN_LINES or row.values["Band"] not in BAND_RATIOS:
+            continue
+        opening = int(row.values["Year"][:4])
+        if opening not in TAXBASE_YEARS:
+            continue
+        key = (code, opening, row.values["Band"], row.values["Authority"])
+        assert key not in values and is_number(row.values["Data values"]), key
+        values[key] = row.values["Data values"]
+    return values
+
+
+def check_taxbase(
+    values: dict, bands: dict, areas: list[str], composition: dict
+) -> dict:
+    """E5 = E3 + E4, E3 = E1 x E2 and E1 = C4, so E5 carries the long term empty and
+    second homes adjustment, which E6 = C8 + E4 leaves out; C4 is C2 in band D
+    equivalents, and C2 is built from the chargeable dwellings, their discounts and
+    their premiums, with no council tax reduction scheme line; the authorities add to
+    Wales; E5 x the county band D with community councils gives Table 3's council tax
+    income in 2026-27."""
     _, table_3 = release_2026_tables()
     checks = {
         "E5 = E3 + E4": 0,
+        "E3 = E1 x E2": 0,
         "E1 = C4": 0,
+        "C4 from C2": 0,
+        "C2 from the B lines": 0,
         "E6 = C8 + E4": 0,
         "authority sums": 0,
         "council tax income": 0,
     }
-    largest_gap, largest_ratio = 0.0, 0.0
+    largest_gap, largest_ratio, largest_c4 = 0.0, 0.0, 0.0
+
+    def band(code: str, year: int, band_name: str, area: str) -> float:
+        # StatsWales prints no 'A-' cell for some B lines: none counts as zero.
+        return bands.get((code, year, band_name, area), 0.0)
+
     for year in TAXBASE_YEARS:
         for area in areas:
             e5 = values[(E5, year, area)]
@@ -714,16 +775,43 @@ def check_taxbase(values: dict, areas: list[str], composition: dict) -> dict:
             e4 = values.get((E4, year, area), 0)
             assert e5 > 0 and abs(e3 + e4 - e5) <= 0.011, (year, area)
             checks["E5 = E3 + E4"] += 1
-            assert abs(values[(E1, year, area)] - values[(C4, year, area)]) <= 0.011
+            e1, e2 = values[(E1, year, area)], values[(E2, year, area)]
+            # E2 is printed to two decimals of a percentage point.
+            assert abs(e3 - e1 * e2 / 100) <= e1 * 0.005 / 100 + 0.011, (year, area)
+            checks["E3 = E1 x E2"] += 1
+            assert abs(e1 - values[(C4, year, area)]) <= 0.011
             checks["E1 = C4"] += 1
+            c4 = sum(
+                ratio * band("C2", year, b, area) for b, ratio in BAND_RATIOS.items()
+            )
+            # Each of the ten C2 cells is printed to 0.01.
+            gap = abs(c4 - values[(C4, year, area)])
+            assert gap <= 0.07, (year, area, gap)
+            largest_c4 = max(largest_c4, gap)
+            checks["C4 from C2"] += 1
+            for b in BAND_RATIOS:
+                assert band("B4", year, b, area) == band("A3", year, b, area)
+                built = (
+                    band("B4", year, b, area)
+                    - 0.25 * band("B2a", year, b, area)
+                    - 0.5 * band("B2b", year, b, area)
+                    - band("B5", year, b, area)
+                    - band("B6", year, b, area)
+                    + band("B7", year, b, area)
+                )
+                assert abs(built - band("C2", year, b, area)) <= 0.001, (year, b, area)
+                checks["C2 from the B lines"] += 1
             e6, c8 = values[(E6, year, area)], values[(C8, year, area)]
             assert abs(c8 + e4 - e6) <= 0.011, (year, area)
             checks["E6 = C8 + E4"] += 1
-        total = sum(values[(E5, year, area)] for area in areas if area != WALES_ROW)
-        gap = abs(total - values[(E5, year, WALES_ROW)])
-        assert gap <= 0.5, (year, gap)
-        largest_gap = max(largest_gap, gap)
-        checks["authority sums"] += 1
+        for line in (E5, E1):
+            total = sum(
+                values[(line, year, area)] for area in areas if area != WALES_ROW
+            )
+            gap = abs(total - values[(line, year, WALES_ROW)])
+            assert gap <= 0.5, (line, year, gap)
+            largest_gap = max(largest_gap, gap)
+            checks["authority sums"] += 1
     for area, income in table_3.items():
         band_d = composition[(COUNTY_INC, 2026, area)]
         ratio = abs(values[(E5, 2026, area)] * band_d / 1e6 / income - 1)
@@ -732,12 +820,34 @@ def check_taxbase(values: dict, areas: list[str], composition: dict) -> dict:
         checks["council tax income"] += 1
     checks["largest sum gap"] = largest_gap
     checks["largest income ratio"] = largest_ratio
+    checks["largest C4 gap"] = largest_c4
     return checks
 
 
-def taxbase_record_set(year: int, placed: list, codes: dict, filename: str) -> dict:
+# The two CT1 lines ported, in the order their rows sit in the virtual grid: E5's
+# record sets keep the ids and row numbers they had before E1 joined them.
+TAXBASE_LINES = {
+    E5: {
+        "slug": "e5_tax_setting_taxbase",
+        "measure_id": "council_tax_base",
+        "concept": "welshgov.council_tax.council_tax_base",
+        "definition": TAXBASE_DEFINITION,
+    },
+    E1: {
+        "slug": "e1_total_band_d_equivalent_dwellings",
+        "measure_id": "band_d_equivalents_after_discounts",
+        "concept": "welshgov.council_tax.band_d_equivalents_after_discounts",
+        "definition": E1_DEFINITION,
+    },
+}
+
+
+def taxbase_record_set(
+    line: str, year: int, placed: list, codes: dict, filename: str
+) -> dict:
+    spec = TAXBASE_LINES[line]
     label = year_label(year)
-    record_set_id = f"welshgov.ct1.fy{year}.e5_tax_setting_taxbase"
+    record_set_id = f"welshgov.ct1.fy{year}.{spec['slug']}"
     rows = []
     for ordinal, (row_number, area) in enumerate(placed):
         if area == WALES_ROW:
@@ -765,7 +875,7 @@ def taxbase_record_set(year: int, placed: list, codes: dict, filename: str) -> d
                 "guard_cells": [
                     guard("B", row_number, TAXBASE, "data description"),
                     guard("C", row_number, label, "financial year"),
-                    guard("D", row_number, E5, "CT1 row"),
+                    guard("D", row_number, line, "CT1 row"),
                     guard("E", row_number, "Total", "council tax band"),
                 ],
             }
@@ -775,7 +885,7 @@ def taxbase_record_set(year: int, placed: list, codes: dict, filename: str) -> d
         "provenance_class": "administrative",
         "assertion": "observation",
         "record_set_spec_id": (
-            "uk.local_geography.council_tax.wales_ct1.e5_tax_setting_taxbase.v1"
+            f"uk.local_geography.council_tax.wales_ct1.{spec['slug']}.v1"
         ),
         "source_record_id_prefix": record_set_id,
         "sheet_name": filename,
@@ -797,19 +907,21 @@ def taxbase_record_set(year: int, placed: list, codes: dict, filename: str) -> d
         "groupby_dimension": "geography",
         "measures": [
             {
-                "measure_id": "council_tax_base",
-                "label": f"{E5} ({label})",
+                "measure_id": spec["measure_id"],
+                "label": f"{line} ({label})",
                 "ordinal": 0,
                 "column": "A",
                 "source_column_id": "Data values",
                 "expected_column_header_row": 1,
                 "expected_column_header": "Data values",
-                "concept": "welshgov.council_tax.council_tax_base",
-                "source_concept": "welshgov.council_tax.council_tax_base",
+                "concept": spec["concept"],
+                "source_concept": spec["concept"],
                 "concept_relation": "source_label",
                 "concept_authority": "welshgov",
                 "concept_evidence_url": CT1_PAGE,
-                "concept_evidence_notes": TAXBASE_DEFINITION.format(row=E5, label=label),
+                "concept_evidence_notes": spec["definition"].format(
+                    row=line, label=label
+                ),
                 "unit": "count",
                 "aggregation": "sum",
                 "expected_cell_type": "number",
@@ -826,38 +938,43 @@ def build_taxbase() -> str:
     _, composition_rows = csv_rows(COMPOSITION_DIR, COMPOSITION_HEADER)
     composition = composition_values(composition_rows)
     areas = composition_areas(composition, codes)
-    checks = check_taxbase(values, areas, composition)
+    checks = check_taxbase(values, ct1_band_values(rows), areas, composition)
     selections = []
     record_sets = []
     row_number = 2
-    for year in TAXBASE_YEARS:
-        placed = [(row_number + i, area) for i, area in enumerate(areas)]
-        row_number += len(areas)
-        for _, area in placed:
-            selections.append(
-                Flow(
-                    {
-                        "Year": year_label(year),
-                        "Row": E5,
-                        "Band": "Total",
-                        "Authority": area,
-                    }
+    for line in TAXBASE_LINES:
+        for year in TAXBASE_YEARS:
+            placed = [(row_number + i, area) for i, area in enumerate(areas)]
+            row_number += len(areas)
+            for _, area in placed:
+                selections.append(
+                    Flow(
+                        {
+                            "Year": year_label(year),
+                            "Row": line,
+                            "Band": "Total",
+                            "Authority": area,
+                        }
+                    )
                 )
+            record_sets.append(
+                taxbase_record_set(line, year, placed, codes, entry["filename"])
             )
-        record_sets.append(taxbase_record_set(year, placed, codes, entry["filename"]))
     grid = virtual_grid(rows, [dict(selection) for selection in selections])
     for index, selection in enumerate(selections, start=2):
         year = int(selection["Year"][:4])
-        assert grid[(index, "A")] == values[(E5, year, selection["Authority"])]
+        key = (selection["Row"], year, selection["Authority"])
+        assert grid[(index, "A")] == values[key]
         assert grid[(index, "F")] == selection["Authority"]
     facts = sum(len(rs["rows"]) * len(rs["measures"]) for rs in record_sets)
-    assert facts == len(selections) == 92
+    assert facts == len(selections) == 184
     payload = {
         "schema_version": "ledger.source_package.v1",
         "package_id": TAXBASE_ID,
         "label": (
             "StatsWales council tax dwellings (CT1): council tax base for tax-setting "
-            "purposes (line E5) by billing authority, 2023-24 to 2026-27"
+            "purposes (line E5) and band D equivalent dwellings (line E1) by billing "
+            "authority, 2023-24 to 2026-27"
         ),
         "dimension_labels": {"geography": "Geography"},
         "artifact": {
@@ -872,7 +989,7 @@ def build_taxbase() -> str:
             "vintage": "statswales_ct1_revision_4_2026_01_26",
             "extracted_at": EXTRACTED_AT,
             "extraction_method": (
-                "delimited text full-row parse with the CT1 line E5 observations "
+                "delimited text full-row parse with the CT1 line E5 and E1 observations "
                 "selected for financial years 2023-24 to 2026-27"
             ),
             "parser": "delimited_text_full_rows",
@@ -882,49 +999,63 @@ def build_taxbase() -> str:
         },
         "record_sets": record_sets,
     }
-    wales = {year: values[(E5, year, WALES_ROW)] for year in (2023, 2026)}
+    wales = {
+        (line, year): values[(line, year, WALES_ROW)]
+        for line in (E5, E1)
+        for year in (2023, 2026)
+    }
     header = f"""
     StatsWales, '{CT1_TITLE}' ({CT1_PAGE}; Welsh Government accredited official
     statistics from the councils' council tax dwellings (CT1) returns; revision 4,
     published 26 January 2026): line E5, the council tax base for tax-setting purposes,
-    for {ISSUE} item 1 (Microcosm's council tax check by authority,
-    PolicyEngine/microcosm#2116). Written by {SCRIPT}. The CSV is the one
-    {CT1_PACKAGE_ID} pins (sha256 {entry["sha256"][:8]}…; the API returned the same
-    bytes on 2026-12-16). That package leaves out the band D equivalent and tax base
-    rows; this one reads line E5 for the same four financial years.
+    and line E1, the band D equivalent dwellings it is built from, for {ISSUE} item 1
+    (Microcosm's council tax check by authority, PolicyEngine/microcosm#2116). Written
+    by {SCRIPT}. The CSV is the one {CT1_PACKAGE_ID} pins (sha256
+    {entry["sha256"][:8]}…; the API returned the same bytes on 2026-12-16). That package
+    leaves out the band D equivalent and tax base rows; this one reads lines E5 and E1
+    for the same four financial years.
 
-    Ported: 'E5 - Tax setting taxbase', in band D equivalent dwellings, for Wales
-    ('Total Unitary Authorities') and its 22 billing authorities, 2023-24 to 2026-27,
-    as welshgov.council_tax.council_tax_base, the Welsh counterpart of England's
+    Ported, in band D equivalent dwellings, for Wales ('Total Unitary Authorities') and
+    its 22 billing authorities, 2023-24 to 2026-27: 'E5 - Tax setting taxbase', as
+    welshgov.council_tax.council_tax_base, the Welsh counterpart of England's
     mhclg.council_tax.council_tax_base ('Council tax base for council tax setting
-    purposes'). The dataset defines E5 as E3 + E4: E3 is the band D equivalent
-    dwellings after discounts (E1) adjusted for the authority's collection rate (E2),
-    and E4 the authority's estimate of what the Secretary of State for Defence is likely
-    to pay for class O dwellings. E1 equals line C4 (total discounted band D equivalent
-    dwellings) in every ported cell, so E5 includes the long-term empty property and
-    second homes adjustment, the discounts and premiums, that line C8 leaves out. The
-    CT1 survey runs from October to December and reports in early January, about three
-    months before the financial year whose tax base it records; each year is stored by
-    that financial year's opening year.
+    purposes'); and 'E1 - Total band D equivalent dwellings', as
+    welshgov.council_tax.band_d_equivalents_after_discounts. The dataset defines E5 as
+    E3 + E4: E3 is E1 times the authority's collection rate (E2), and E4 the
+    authority's estimate of what the Secretary of State for Defence is likely to pay for
+    class O dwellings. So E1 is the band D equivalents after discounts, disability
+    reductions and premiums, before the collection rate and the class O contribution.
+    E1 equals line C4 (total discounted band D equivalent dwellings) in every ported
+    cell, so E1 and E5 include the long-term empty property and second homes
+    adjustment, the discounts and premiums, that line C8 leaves out.
 
-    Not ported: lines E1 to E4; line E6, the 100% tax base for revenue support grant,
+    {CTRS_NOTE} The CT1 survey runs from October to December and reports in early
+    January, about three months before the financial year whose tax base it records;
+    each year is stored by that financial year's opening year.
+
+    Not ported: lines E2 to E4; line E6, the 100% tax base for revenue support grant,
     which the dataset defines as E1 + E4 but which in every ported cell equals C8 + E4,
-    without the long-term empty property and second homes adjustment; and line E5
-    before 2023-24, which {ISSUE} does not ask for. Codes and names as in
+    without the long-term empty property and second homes adjustment; and lines E1 and
+    E5 before 2023-24, which {ISSUE} does not ask for. Codes and names as in
     {COMPOSITION_ID}; every row is a geography-only total.
 
-    Parity, asserted by the generator and the tests: E5 = E3 + E4 and E1 = C4 within
-    0.011 in every ported cell ({checks["E5 = E3 + E4"]} checks each), and E6 = C8 + E4
-    as well; the 22 authorities add to the Wales
-    row within {checks["largest sum gap"]:.2f} in each year
-    ({checks["authority sums"]} checks); and in 2026-27 each authority's E5 times its
-    band D county council element with community councils ({COMPOSITION_ID}) gives
-    the council tax income of Table 3 in welshgov-council-tax-levels-2026-27 to within
-    a relative {checks["largest income ratio"]:.1e} ({checks["council tax income"]}
-    checks). The tests also check 2024-25 against Table 3 of the 2024-25 release
-    (welshgov-council-tax-levels-2024-25), printed to £0.1m. Wales:
-    {wales[2023]:,.2f} band D equivalents in 2023-24 and {wales[2026]:,.2f} in 2026-27.
-    {facts} facts.
+    Parity, asserted by the generator and the tests, in every ported cell: E5 = E3 + E4
+    and E1 = C4 within 0.011 ({checks["E5 = E3 + E4"]} checks each), and E6 = C8 + E4
+    as well; E3 = E1 x E2 within the rounding of E2 to two decimals
+    ({checks["E3 = E1 x E2"]} checks); C4 is C2 in band D equivalents, with band ratios
+    5/9 to 21/9, within {checks["largest C4 gap"]:.2f} ({checks["C4 from C2"]} checks);
+    and, in every band, C2 = B4 - 0.25 x B2a - 0.5 x B2b - B5 - B6 + B7, where B4
+    equals A3, the chargeable dwellings after disability reductions
+    ({checks["C2 from the B lines"]} checks). For E5 and for E1, the 22 authorities add
+    to the Wales row within {checks["largest sum gap"]:.2f} in each year
+    ({checks["authority sums"]} checks). In 2026-27 each authority's E5 times its band D
+    county council element with community councils ({COMPOSITION_ID}) gives the council
+    tax income of Table 3 in welshgov-council-tax-levels-2026-27 to within a relative
+    {checks["largest income ratio"]:.1e} ({checks["council tax income"]} checks). The
+    tests also check 2024-25 against Table 3 of the 2024-25 release
+    (welshgov-council-tax-levels-2024-25), printed to £0.1m. Wales: E5
+    {wales[(E5, 2023)]:,.2f} band D equivalents in 2023-24 and {wales[(E5, 2026)]:,.2f}
+    in 2026-27; E1 {wales[(E1, 2023)]:,.2f} and {wales[(E1, 2026)]:,.2f}. {facts} facts.
     """
     return render(header, payload)
 

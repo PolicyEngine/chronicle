@@ -710,7 +710,7 @@ One package adds 487 facts; field contracts and caveats are in
 Published facts for Microcosm's council tax check by authority
 (PolicyEngine/microcosm#2116), item 1 of
 [chronicle#493](https://github.com/PolicyEngine/chronicle/issues/493). Two packages add
-3,062 facts from two StatsWales CSV exports Chronicle already pins; field contracts and
+3,154 facts from two StatsWales CSV exports Chronicle already pins; field contracts and
 caveats are in
 [`docs/data-sources/uk-welsh-band-d-taxbase-facts-493.md`](data-sources/uk-welsh-band-d-taxbase-facts-493.md).
 
@@ -719,11 +719,12 @@ caveats are in
   elements, for Wales and its 22 billing authorities from 1996-97 to 2026-27, and Wales's
   average band D for 1993-94 to 1995-96. The 1996-97 to 2000-01 reorganisation reduction
   scheme row is ported too, so that the elements add to the average in those years.
-- **Council tax base** (`welshgov-council-tax-base-2023-24-to-2026-27`, 92 facts): CT1 line
-  E5, the tax base for tax-setting purposes in band D equivalents, for Wales and its 22
-  billing authorities, 2023-24 to 2026-27.
+- **Council tax base** (`welshgov-council-tax-base-2023-24-to-2026-27`, 184 facts): CT1 line
+  E5, the tax base for tax-setting purposes, and line E1, the band D equivalents before the
+  collection rate and the class O contribution, for Wales and its 22 billing authorities,
+  2023-24 to 2026-27. Neither line deducts the council tax reduction scheme.
 - Not ported: the percentage change rows, the county element with community councils (the
-  sum of two ported elements), CT1 lines E1 to E4 and E6, and E5 before 2023-24.
+  sum of two ported elements), CT1 lines E2 to E4 and E6, and E1 and E5 before 2023-24.
 - Items 2 to 4 of #493 ask only for sources to be found and confirmed; nothing is packaged
   for them.
 

@@ -3,9 +3,10 @@
 Checks the two packages scripts/build_uk_493_packages.py writes from pinned StatsWales
 CSV exports: the composition of average band D council tax by billing authority, for
 every year StatsWales publishes, and the CT1 council tax base for tax-setting purposes
-(line E5), 2023-24 to 2026-27. Values are re-read from the pinned CSVs with the csv
-module, and each fact's CSV row is found from the fact's own concept, year and area,
-not from the package's coordinates.
+(line E5) with the band D equivalent dwellings it is built from (line E1), 2023-24 to
+2026-27. Values are re-read from the pinned CSVs with the csv module, and each fact's
+CSV row is found from the fact's own concept, year and area, not from the package's
+coordinates.
 """
 
 from __future__ import annotations
@@ -41,7 +42,7 @@ TAXBASE = "welshgov-council-tax-base-2023-24-to-2026-27"
 LEVELS_2026 = "welshgov-council-tax-levels-2026-27"
 PACKAGES = {
     COMPOSITION: ("welshgov/band_d_council_tax_composition_1993_94_to_2026_27", 2970),
-    TAXBASE: ("welshgov/council_tax_base_2023_24_to_2026_27", 92),
+    TAXBASE: ("welshgov/council_tax_base_2023_24_to_2026_27", 184),
 }
 COMPOSITION_CSV = (
     DATA
@@ -59,13 +60,14 @@ RELEASE_2024_PDF = (
 
 WALES = "W92000004"
 WALES_ROW = "Total Unitary Authorities"
-AVERAGE, COUNTY, COMMUNITY, POLICE, REDUCTION, BASE = (
+AVERAGE, COUNTY, COMMUNITY, POLICE, REDUCTION, BASE, BAND_D_EQUIVALENTS = (
     "welshgov.council_tax.average_band_d",
     "welshgov.council_tax.county_council_element",
     "welshgov.council_tax.community_council_element",
     "welshgov.council_tax.police_authority_element",
     "welshgov.council_tax.reorganisation_reduction_scheme_element",
     "welshgov.council_tax.council_tax_base",
+    "welshgov.council_tax.band_d_equivalents_after_discounts",
 )
 # Each concept's StatsWales 'Row' value.
 ROWS = {
@@ -77,12 +79,29 @@ ROWS = {
 }
 COUNTY_INC = "County council CT (inc. community councils)"
 E5 = "E5 - Tax setting taxbase"
-E1, E3, E4 = (
+E1, E2, E3, E4 = (
     "E1 - Total band D equivalent dwellings",
+    "E2 - Collection rate (percentage)",
     "E3 - E1x E2",
     "E4 - Class O exempt dwellings",
 )
 C4 = "C4 - Total discounted band D equivalent dwellings"
+# Each tax base concept's CT1 line.
+LINES = {BASE: E5, BAND_D_EQUIVALENTS: E1}
+# Band D ratios; 'A-' is band A with the disability reduction.
+BAND_RATIOS = {
+    "A-": 5 / 9,
+    "A": 6 / 9,
+    "B": 7 / 9,
+    "C": 8 / 9,
+    "D": 1,
+    "E": 11 / 9,
+    "F": 13 / 9,
+    "G": 15 / 9,
+    "H": 18 / 9,
+    "I": 21 / 9,
+}
+TAXBASE_YEARS = ("2023-24", "2024-25", "2025-26", "2026-27")
 
 
 @pytest.fixture(scope="module")
@@ -118,6 +137,22 @@ def ct1_csv() -> dict[tuple[str, str, str], float]:
             (row["Row"], row["Year"], row["Authority"]): float(row["Data values"])
             for row in csv.DictReader(handle)
             if row["Band"] == "Total"
+        }
+
+
+@pytest.fixture(scope="module")
+def ct1_bands() -> dict[tuple[str, str, str, str], float]:
+    """{(CT1 line code, year label, band, authority): value}, 2023-24 to 2026-27."""
+    with CT1_CSV.open(encoding="utf-8-sig", newline="") as handle:
+        return {
+            (
+                row["Row"].split(" - ")[0],
+                row["Year"],
+                row["Band"],
+                row["Authority"],
+            ): float(row["Data values"])
+            for row in csv.DictReader(handle)
+            if row["Band"] in BAND_RATIOS and row["Year"] in TAXBASE_YEARS
         }
 
 
@@ -238,20 +273,57 @@ def test_composition_facts_are_the_published_cells(built, composition_csv):
 def test_tax_base_facts_are_the_published_cells(built, ct1_csv):
     _, facts = built[TAXBASE]
     for fact in facts:
-        assert fact.measure.concept == BASE
         label, area = _label(fact.period.value), _area(fact)
-        assert ct1_csv[(E5, label, area)] == fact.value, fact.source_record_id
-        # E5 = E3 + E4, and E1 = C4: the tax base carries the long-term empty and
-        # second homes adjustment (discounts and premiums).
+        line = LINES[fact.measure.concept]
+        assert ct1_csv[(line, label, area)] == fact.value, fact.source_record_id
+        # E5 = E3 + E4, E3 = E1 x E2 (E2 printed to two decimals) and E1 = C4: both
+        # carry the long-term empty and second homes adjustment (discounts and
+        # premiums), and E1 is before the collection rate and class O.
+        e1, e2 = ct1_csv[(E1, label, area)], ct1_csv[(E2, label, area)]
         e4 = ct1_csv.get((E4, label, area), 0.0)
-        assert abs(ct1_csv[(E3, label, area)] + e4 - fact.value) <= 0.011
-        assert abs(ct1_csv[(E1, label, area)] - ct1_csv[(C4, label, area)]) <= 0.011
-    assert Counter(fact.period.value for fact in facts) == {
-        2023: 23,
-        2024: 23,
-        2025: 23,
-        2026: 23,
+        e3, e5 = ct1_csv[(E3, label, area)], ct1_csv[(E5, label, area)]
+        assert abs(e3 + e4 - e5) <= 0.011
+        assert abs(e3 - e1 * e2 / 100) <= e1 * 0.005 / 100 + 0.011
+        assert abs(e1 - ct1_csv[(C4, label, area)]) <= 0.011
+    assert Counter((fact.measure.concept, fact.period.value) for fact in facts) == {
+        (concept, year): 23 for concept in LINES for year in (2023, 2024, 2025, 2026)
     }
+
+
+def test_no_ct1_line_deducts_the_council_tax_reduction_scheme(built, ct1_bands):
+    """From the chargeable dwellings to E5, the CT1 lines close with dwellings,
+    disability reductions, discounts, premiums, the collection rate and class O only."""
+    with CT1_CSV.open(encoding="utf-8-sig", newline="") as handle:
+        lines = {row["Row"] for row in csv.DictReader(handle)}
+    unwanted = re.compile(r"reduction scheme|support", re.I)
+    assert not [line for line in lines if unwanted.search(line)]
+
+    def band(code, label, band_name, area):
+        # StatsWales prints no 'A-' cell for some B lines: none counts as zero.
+        return ct1_bands.get((code, label, band_name, area), 0.0)
+
+    _, facts = built[TAXBASE]
+    checked = Counter()
+    for fact in facts:
+        if fact.measure.concept != BAND_D_EQUIVALENTS:
+            continue
+        label, area = _label(fact.period.value), _area(fact)
+        c4 = sum(ratio * band("C2", label, b, area) for b, ratio in BAND_RATIOS.items())
+        assert abs(c4 - fact.value) <= 0.07, (label, area)
+        checked["C4 from C2"] += 1
+        for b in BAND_RATIOS:
+            assert band("B4", label, b, area) == band("A3", label, b, area)
+            built_c2 = (
+                band("B4", label, b, area)
+                - 0.25 * band("B2a", label, b, area)
+                - 0.5 * band("B2b", label, b, area)
+                - band("B5", label, b, area)
+                - band("B6", label, b, area)
+                + band("B7", label, b, area)
+            )
+            assert abs(built_c2 - band("C2", label, b, area)) <= 0.001, (label, b, area)
+            checked["C2 from the B lines"] += 1
+    assert checked == {"C4 from C2": 4 * 23, "C2 from the B lines": 4 * 23 * 10}
 
 
 # ---------------------------------------------------------------- parity
@@ -306,14 +378,23 @@ def test_tax_base_adds_up_and_gives_the_published_council_tax_income(
 ):
     _, base_facts = built[TAXBASE]
     _, composition_facts = built[COMPOSITION]
-    base = _values(base_facts)
+    values = _values(base_facts)
     band_d = _values(composition_facts)
+    # E1, like E5, adds over the authorities to the Wales row.
+    for concept in LINES:
+        sums = defaultdict(float)
+        for (c, year, area), value in values.items():
+            if c == concept and area != WALES:
+                sums[year] += value
+        assert len(sums) == 4
+        for year, total in sums.items():
+            assert abs(total - values[(concept, year, WALES)]) <= 0.5, (concept, year)
+    base = {key: value for key, value in values.items() if key[0] == BASE}
     sums = defaultdict(float)
     for (_, year, area), value in base.items():
         if area != WALES:
             sums[year] += value
     for year, total in sums.items():
-        assert abs(total - base[(BASE, year, WALES)]) <= 0.5, year
         # Wales's band D and its elements are the tax-base-weighted means of the
         # authorities'.
         for concept in (AVERAGE, COUNTY, COMMUNITY, POLICE):
@@ -340,6 +421,7 @@ def test_tax_base_gives_the_2024_25_release_council_tax_income(built):
     _, composition_facts = built[COMPOSITION]
     base = _values(base_facts)
     band_d = _values(composition_facts)
+    base = {key: value for key, value in base.items() if key[0] == BASE}
     text = PdfReader(RELEASE_2024_PDF).pages[5].extract_text()
     assert "Table 3:  Budget requirement and council tax income" in text
     printed = {}
@@ -386,7 +468,11 @@ def test_periods_entities_and_evidence_travel_with_the_facts(built, package_id):
         assert f", {_label(year)}." in notes
         if package_id == TAXBASE:
             assert (fact.measure.unit, fact.aggregation.method) == ("count", "sum")
+            assert f"row '{LINES[fact.measure.concept]}'" in notes
             assert "E3 + E4" in notes
+            assert "No CT1 line deducts council tax reduction scheme" in notes
+            if fact.measure.concept == BAND_D_EQUIVALENTS:
+                assert "before the authority's collection rate (E2)" in notes
         else:
             assert (fact.measure.unit, fact.aggregation.method) == ("gbp", "mean")
             assert f"row '{ROWS[fact.measure.concept]}'" in notes

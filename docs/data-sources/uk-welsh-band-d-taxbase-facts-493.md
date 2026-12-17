@@ -8,7 +8,7 @@ by authority with published totals, and moves a published total to a later year 
 authority's change in band D and tax base. Items 2 to 4 ask only for sources to be found and
 confirmed.
 
-Two packages add 3,062 facts and pin no new file. Both read StatsWales CSV exports that
+Two packages add 3,154 facts and pin no new file. Both read StatsWales CSV exports that
 Chronicle already pins: chronicle#412 registered the band D composition raw-only, and
 chronicle#262 pinned the CT1 export. `scripts/build_uk_493_packages.py` writes both packages
 from the pinned bytes and asserts the checks under "Parity"; `--check` compares its output
@@ -21,7 +21,7 @@ no microdata is read or stored.
 | Package | Facts | File | Publisher, release | sha256 |
 |---|---|---|---|---|
 | `welshgov-band-d-council-tax-composition-1993-94-to-2026-27` | 2,970 | `statswales_band_d_council_tax_composition_by_billing_authority.csv` | Welsh Government, StatsWales [Composition of average band D council tax by billing authority](https://stats.gov.wales/en-GB/3ca971eb-7d9b-4b79-89fa-6d7f77431aad), revision 2, 24 March 2026 | `b6ea9848…` |
-| `welshgov-council-tax-base-2023-24-to-2026-27` | 92 | `statswales_council_tax_dwellings_by_authority_and_band.csv` | Welsh Government, StatsWales [Council tax dwellings by authority and band](https://stats.gov.wales/en-GB/062488e2-3fd6-4755-9b0b-a64547fc570f), revision 4, 26 January 2026 | `fbef9c20…` |
+| `welshgov-council-tax-base-2023-24-to-2026-27` | 184 | `statswales_council_tax_dwellings_by_authority_and_band.csv` | Welsh Government, StatsWales [Council tax dwellings by authority and band](https://stats.gov.wales/en-GB/062488e2-3fd6-4755-9b0b-a64547fc570f), revision 4, 26 January 2026 | `fbef9c20…` |
 
 - The councils' budget requirement (BR1) returns give the band D composition. Their council
   tax dwellings (CT1) returns give the tax base.
@@ -71,25 +71,35 @@ values):
 
 ### Council tax base
 
-`welshgov.council_tax.council_tax_base` is CT1 line 'E5 - Tax setting taxbase', in band D
-equivalent dwellings, for Wales and its 22 billing authorities from 2023-24 to 2026-27
-(92 facts; unit `count`, aggregation `sum`). It is the Welsh counterpart of England's
-`mhclg.council_tax.council_tax_base`.
+Two CT1 lines, in band D equivalent dwellings, for Wales and its 22 billing authorities from
+2023-24 to 2026-27 (unit `count`, aggregation `sum`):
 
-- StatsWales defines E5 as the council tax base for tax-setting purposes, E3 + E4. E3 is E1,
-  the band D equivalent dwellings after discounts, times the authority's collection rate
-  (E2). E4 is the authority's estimate of what the Secretary of State for Defence is likely to
-  pay for class O dwellings (armed forces accommodation).
-- E1 equals line C4 in every ported cell. So E5 includes the long-term empty property and
-  second homes adjustment, for discounts and premiums, that line C8 leaves out.
+| Concept | CT1 line | Facts |
+|---|---|---|
+| `welshgov.council_tax.council_tax_base` | E5 - Tax setting taxbase | 92 |
+| `welshgov.council_tax.band_d_equivalents_after_discounts` | E1 - Total band D equivalent dwellings | 92 |
+
+- `welshgov.council_tax.council_tax_base` is the Welsh counterpart of England's
+  `mhclg.council_tax.council_tax_base`.
+- StatsWales defines E5 as the council tax base for tax-setting purposes, E3 + E4. E3 is E1
+  times the authority's collection rate (E2). E4 is the authority's estimate of what the
+  Secretary of State for Defence is likely to pay for class O dwellings (armed forces
+  accommodation).
+- So E1 is the tax base before the collection rate and the class O contribution: the band D
+  equivalent dwellings after discounts, disability reductions and premiums. E1 counts the
+  dwellings before collection losses; E5 counts what the council expects to collect on.
+- E1 equals line C4 in every ported cell. So E1 and E5 include the long-term empty property
+  and second homes adjustment, for discounts and premiums, that line C8 leaves out.
 - The four years are the years of the CT1 package. chronicle#493 asks for 2024-25 to 2026-27.
 
-| Year | Wales tax base (band D equivalents) |
-|---|---|
-| 2023-24 | 1,262,523.44 |
-| 2024-25 | 1,280,944.06 |
-| 2025-26 | 1,293,238.74 |
-| 2026-27 | 1,302,383.24 |
+Wales, in band D equivalents (E2 is not ported):
+
+| Year | E1: before the collection rate | E2: collection rate | E5: tax base |
+|---|---|---|---|
+| 2023-24 | 1,290,846.25 | 97.75% | 1,262,523.44 |
+| 2024-25 | 1,308,044.28 | 97.87% | 1,280,944.06 |
+| 2025-26 | 1,320,624.59 | 97.87% | 1,293,238.74 |
+| 2026-27 | 1,329,256.46 | 97.92% | 1,302,383.24 |
 
 ## Read them this way
 
@@ -105,9 +115,19 @@ equivalent dwellings, for Wales and its 22 billing authorities from 2023-24 to 2
   average over its community areas. Wales's band D and each of its elements equal the means
   of the 22 authorities' values weighted by their tax base, within £0.01 in 2023-24 to
   2026-27.
-- **Council tax income.** In 2026-27, an authority's tax base times its county council
-  element with community councils gives the council tax income of Table 3 in the 2026-27
-  release. The police element is not in that income.
+- **Council tax reduction scheme.** The tax base is before reductions under the council
+  tax reduction scheme (CTRS). No CT1 line deducts them: from the chargeable dwellings to
+  E5, the lines close with dwellings, disability reductions, discounts, premiums, the
+  collection rate and class O only (see "Parity"). The net collectable debit in
+  `welshgov-council-tax-collection-2024-25` and `welshgov-council-tax-collection-2025-26` is
+  net of CTRS: their publisher note 3 says the amounts are net of all deductions on bills,
+  such as CTRS.
+- **Council tax income and the police element.** In 2026-27, an authority's tax base times
+  its county council element with community councils gives the council tax income of Table 3
+  in the 2026-27 release. The police element is not in that income. The average band D
+  covers the whole bill: the county council, community council and police elements. The
+  collection rates release says that billing authorities collect council tax on behalf of the
+  other charging authorities, so its debit includes the police element.
 - **E6 and its definition.** StatsWales defines E6, the tax base for revenue support grant,
   as E1 + E4. From 2017-18 its cells leave out the long-term empty and second homes
   adjustment: they equal C6 + E4 in 2017-18 to 2019-20 and C8 + E4 from 2020-21. E6 is not
@@ -128,8 +148,15 @@ The generator or the tests assert each check below, from the pinned files.
   Wales average (92 checks). chronicle#412 checked that Table 1 of the 2024-25 release (a PDF)
   prints the 2024-25 cells rounded to the pound.
 - E5 = E3 + E4 and E1 = C4 within 0.011 in every ported cell (92 checks each), and so does
-  E6 = C8 + E4.
-- The 22 authorities' tax bases add to the Wales row within 0.12 in each year.
+  E6 = C8 + E4. E3 = E1 × E2 within the rounding of E2, which StatsWales prints to two
+  decimals (92 checks).
+- C4 is C2 in band D equivalents, with the band ratios 5/9 (band A with the disability
+  reduction) to 21/9 (band I), within 0.03 (92 checks). In every band, C2 = B4 − 0.25 × B2a −
+  0.5 × B2b − B5 − B6 + B7 (920 checks), and B4 equals A3, the chargeable dwellings after
+  disability reductions. B2a and B2b count the dwellings with a 25% and a 50% discount; B5 is
+  the variable discounts, B6 the long-term empty and second homes discount adjustment, and B7
+  the premium adjustment.
+- The 22 authorities' E5 and E1 each add to the Wales row within 0.12 in each year.
 - In 2026-27, each authority's tax base times its county council element with community
   councils gives its council tax income in Table 3 of the 2026-27 release within a relative
   3.8e-6 (22 checks). For 2024-25, the same product gives Table 3 of the 2024-25 release
@@ -142,6 +169,6 @@ The generator or the tests assert each check below, from the pinned files.
   to 0.24 points (police, 2012-13).
 - 'County council CT (inc. community councils)', which is the county element plus the
   community element.
-- CT1 lines E1 to E4 and E6, and line E5 before 2023-24.
+- CT1 lines E2 to E4 and E6, and lines E1 and E5 before 2023-24.
 - The 2024-25 and 2025-26 release tables. The 2024-25 release stays a raw-only registration,
   which the tests read for its Table 3.
