@@ -1,6 +1,6 @@
-"""Table 1.4's refunds, Form 4797, Social Security total and adjustment lines.
+"""Table 1.4's refunds, Form 4797, Social Security and student loan lines.
 
-``soi-table-1-4`` (Publication 1304 Table 1.4, ``2Xin14ar.xls``) reads six
+``soi-table-1-4`` (Publication 1304 Table 1.4, ``2Xin14ar.xls``) reads four
 more lines, returns and amount, at its 20 rows for all returns (the total and
 19 AGI classes), for TY2020 to TY2023 (chronicle#492):
 
@@ -9,14 +9,18 @@ more lines, returns and amount, at its 20 rows for all returns (the total and
   one pair for the net gain and one for the net loss;
 - total Social Security benefits, the gross benefits (Form 1040 line 6a),
   which Table 1.4 marks "Not included in total income";
-- the educator expenses, health savings account and student loan interest
-  deductions, each the amount allowed on the return.
+- the student loan interest deduction, the amount allowed on the return.
 
 The congressional district files publish the refunds line (N00700/A00700) and
 the student loan interest deduction (N03210/A03210), and Historic Table 2's
 state rows the refunds line. Those four measures keep the ids, concepts and
 labels of those packages, so the district files' US totals of the two lines
 give no fact (chronicle#449, rule 1).
+
+chronicle#492 also lists the educator expenses and health savings account
+deductions. The package does not read them: the IRS prints some of their AGI
+class cells as "**" (data combined to avoid disclosure), and under that mark
+the workbook stores 0 or the value of a wider class.
 
 These tests read the workbooks with xlrd and the district files with csv, so
 the values they check do not depend on Chronicle's own cell or row parser.
@@ -136,38 +140,6 @@ LINES = {
         _columns("BU", "BW", "CI"),
         None,
     ),
-    "educator_expense_ald_returns": Line(
-        "irs_soi.returns_with_educator_expenses_deduction",
-        "Returns with educator expenses deduction",
-        "count",
-        (ADJUSTMENTS, "Educator expenses deduction", RETURNS),
-        _columns("CN", "CP", "DB"),
-        None,
-    ),
-    "educator_expense_ald": Line(
-        "irs_soi.educator_expenses_deduction",
-        "Educator expenses deduction",
-        "usd",
-        (ADJUSTMENTS, "Educator expenses deduction", AMOUNT),
-        _columns("CO", "CQ", "DC"),
-        None,
-    ),
-    "health_savings_account_ald_returns": Line(
-        "irs_soi.returns_with_health_savings_account_deduction",
-        "Returns with health savings account deduction",
-        "count",
-        (ADJUSTMENTS, "Health savings account deduction", RETURNS),
-        _columns("CR", "CT", "DF"),
-        None,
-    ),
-    "health_savings_account_ald": Line(
-        "irs_soi.health_savings_account_deduction",
-        "Health savings account deduction",
-        "usd",
-        (ADJUSTMENTS, "Health savings account deduction", AMOUNT),
-        _columns("CS", "CU", "DG"),
-        None,
-    ),
     "student_loan_interest_deduction_returns": Line(
         "irs_soi.returns_with_student_loan_interest_deduction",
         "Returns with student loan interest deduction",
@@ -212,11 +184,40 @@ OTHER_INCOME = (
     "other_income_net_loss_amount",
 )
 FORM_4797 = tuple(measure_id for measure_id in LINES if "property_sales" in measure_id)
-# The educator expenses deduction is capped per eligible educator, and a joint
-# return can have two: $250 each for TY2020 and TY2021, $300 from TY2022.
-EDUCATOR_CAP_PER_RETURN = {2020: 500, 2021: 500, 2022: 600, 2023: 600}
 # The student loan interest deduction is capped at $2,500 a return.
 STUDENT_LOAN_INTEREST_CAP = 2_500
+# The marks that a cell's number format prints before its value. The notes
+# under the table give their meaning.
+COMBINED = "**"
+CAUTION = "*"
+MARK = re.compile(r'"(\*{1,2})\s')
+ADDRESS = re.compile(r"([A-Z]+)(\d+)")
+# The measures that the package read before chronicle#492 and that read "**"
+# cells (92 cells in TY2020 to TY2023).
+MEASURES_ON_COMBINED_CELLS = frozenset(
+    {
+        "alimony_received_returns",
+        "alimony_received_amount",
+        "alimony_paid_returns",
+        "alimony_paid_amount",
+        "capital_gain_distributions_returns",
+        "capital_gain_distributions_amount",
+        "estate_trust_net_loss_returns",
+        "estate_trust_net_loss_amount",
+    }
+)
+# The two lines of chronicle#492 that the package does not read: their
+# returns and amount columns.
+LEFT_OUT = {
+    "Educator expenses deduction": (
+        _columns("CN", "CP", "DB"),
+        _columns("CO", "CQ", "DC"),
+    ),
+    "Health savings account deduction": (
+        _columns("CR", "CT", "DF"),
+        _columns("CS", "CU", "DG"),
+    ),
+}
 # The district file's US cell of a shared line over Table 1.4's total.
 DISTRICT_US_CELL_RATIOS = {
     2022: {
@@ -256,6 +257,19 @@ def _number(year: int, row_number: int, letters: str) -> int:
     assert cell.ctype == xlrd.XL_CELL_NUMBER, (year, row_number, letters)
     assert cell.value == int(cell.value), (year, row_number, letters)
     return int(cell.value)
+
+
+def _mark(year: int, row_number: int, letters: str) -> str:
+    """The mark that a cell's number format prints before its value, if any.
+
+    The cell holds a number, so a reader that does not read number formats,
+    as Chronicle's does not, sees no mark.
+    """
+    sheet = _sheet(year)
+    xf_index = sheet.cell_xf_index(row_number - 1, _column_index(letters))
+    format_key = sheet.book.xf_list[xf_index].format_key
+    match = MARK.match(sheet.book.format_map[format_key].format_str)
+    return match.group(1) if match else ""
 
 
 def _heading(sheet: xlrd.sheet.Sheet, row_number: int, index: int) -> str:
@@ -351,14 +365,14 @@ def _guide(year: int) -> dict[str, tuple[str, str]]:
 
 @pytest.mark.parametrize("year", YEARS)
 def test_every_new_fact_is_its_published_cell(year):
-    """Exhaustive: 14 measures at the 20 all-returns rows of the year."""
+    """Exhaustive: 10 measures at the 20 all-returns rows of the year."""
     cells, facts = _built("soi-table-1-4", year)
     address_by_key = {build_source_cell_key(cell): cell.address for cell in cells}
     # Counted before _facts indexes them, so a repeated record id would show.
     new = [fact for fact in facts if fact.layout.measure_id in LINES]
 
     assert len(new) == len({fact.source_record_id for fact in new})
-    assert len(new) == len(LINES) * len(ROWS) == 280
+    assert len(new) == len(LINES) * len(ROWS) == 200
     for row_number, value_id in ROWS.items():
         for ordinal, (measure_id, line) in enumerate(
             LINES.items(), start=FIRST_NEW_ORDINAL
@@ -476,14 +490,13 @@ def test_the_taxable_part_is_at_most_85_percent_of_total_social_security(year):
 
 
 @pytest.mark.parametrize("year", YEARS)
-def test_the_deductions_are_the_amounts_allowed_on_the_return(year):
-    """Two of the three adjustments show their caps and phase-out.
+def test_the_student_loan_interest_deduction_is_the_amount_allowed(year):
+    """The deduction shows its cap and phase-out.
 
-    The student loan interest deduction is at most $2,500 a return, and it
-    phases out below $200,000 of modified AGI for every filing status in
-    these years, so every class from $200,000 up is zero. The educator
-    expenses deduction averages no more than two educators' cap a return. A
-    column of the expenses paid would not have to keep either bound.
+    It is at most $2,500 a return, and it phases out below $200,000 of
+    modified AGI for every filing status in these years, so every class from
+    $200,000 up is zero. A column of the interest paid would not have to keep
+    either bound.
     """
     for value_id in ROWS.values():
         returns = _fact(year, value_id, "student_loan_interest_deduction_returns")
@@ -495,18 +508,8 @@ def test_the_deductions_are_the_amounts_allowed_on_the_return(year):
                 year,
                 value_id,
             )
-        educators = _fact(year, value_id, "educator_expense_ald_returns").value
-        educator_amount = _fact(year, value_id, "educator_expense_ald").value
-        assert educator_amount <= EDUCATOR_CAP_PER_RETURN[year] * educators, (
-            year,
-            value_id,
-        )
-    for measure_id in (
-        "student_loan_interest_deduction_amount",
-        "educator_expense_ald",
-        "health_savings_account_ald",
-    ):
-        assert _fact(year, "all", measure_id).value > 0, (year, measure_id)
+    total = _fact(year, "all", "student_loan_interest_deduction_amount")
+    assert total.value > 0, year
 
 
 @pytest.mark.parametrize("year", YEARS)
@@ -627,7 +630,7 @@ def test_the_new_measures_carry_one_identity_across_irs_soi_packages():
     """Every IRS SOI package declares each line with one id, label, unit and
     scale. The district packages and Historic Table 2's state packages
     declare the refunds line, and the district packages the student loan
-    interest deduction; no other package declares the other ten measures'
+    interest deduction; no other package declares the other six measures'
     concepts.
     """
     by_concept = {line.concept: measure_id for measure_id, line in LINES.items()}
@@ -664,9 +667,9 @@ def test_the_ty2023_totals_are_the_lines_chronicle_492_lists():
     chronicle#492 lists them rounded: 3,109,096 and $4.31B of refunds;
     945,122 and $49.6B of net gain, and 775,387 and $19.4B of net loss, from
     sales of property other than capital assets; 32,104,077 and $973.6B of
-    Social Security benefits; 3,811,310 and $1.16B of educator expenses,
-    2,012,002 and $6.33B of health savings account and 6,844,802 and $5.28B
-    of student loan interest deductions.
+    Social Security benefits; and 6,844,802 and $5.28B of student loan
+    interest deductions. It also lists the educator expenses and health
+    savings account deductions, which the package does not read.
     """
     assert {
         measure_id: _fact(2023, "all", measure_id).value for measure_id in LINES
@@ -679,10 +682,75 @@ def test_the_ty2023_totals_are_the_lines_chronicle_492_lists():
         "other_property_sales_net_loss_amount": 19_448_929_000,
         "total_social_security_returns": 32_104_077,
         "total_social_security_amount": 973_642_779_000,
-        "educator_expense_ald_returns": 3_811_310,
-        "educator_expense_ald": 1_156_415_000,
-        "health_savings_account_ald_returns": 2_012_002,
-        "health_savings_account_ald": 6_334_546_000,
         "student_loan_interest_deduction_returns": 6_844_802,
         "student_loan_interest_deduction_amount": 5_284_561_000,
+    }
+
+
+@pytest.mark.parametrize("year", YEARS)
+def test_no_new_measure_reads_a_cell_the_irs_marks(year):
+    """No new fact is a cell that the IRS marks "**" or "*".
+
+    Under "**" (data combined to avoid disclosure) the workbook stores 0 or
+    the value of a wider class, so a fact from that cell would be wrong. "*"
+    marks an estimate from few sample returns, and a fact does not carry the
+    mark. Of the package's other measures, only the eight that it read
+    before chronicle#492 read "**" cells, so a measure added later fails
+    here if it reads one.
+    """
+    sheet = _sheet(year)
+    notes = [
+        text
+        for text in (
+            str(sheet.cell_value(row, 0)).strip() for row in range(28, sheet.nrows)
+        )
+        if text.startswith(CAUTION)
+    ]
+    assert len(notes) == 2, notes
+    assert notes[0].startswith("* Estimate should be used with caution"), notes
+    assert notes[1].startswith("** Data combined to"), notes
+
+    cells, facts = _built("soi-table-1-4", year)
+    address_by_key = {build_source_cell_key(cell): cell.address for cell in cells}
+    measures_by_mark: dict[str, set[str]] = {COMBINED: set(), CAUTION: set()}
+    for fact in facts:
+        ((letters, row_number),) = [
+            (letters, int(row))
+            for letters, row in (
+                ADDRESS.fullmatch(address_by_key[key]).groups()
+                for key in fact.source_cell_keys
+            )
+            if int(row) in ROWS
+        ]
+        if mark := _mark(year, row_number, letters):
+            measures_by_mark[mark].add(fact.layout.measure_id)
+    assert not measures_by_mark[COMBINED] & set(LINES), year
+    assert not measures_by_mark[CAUTION] & set(LINES), year
+    assert measures_by_mark[COMBINED] <= MEASURES_ON_COMBINED_CELLS, year
+
+
+def test_the_two_lines_left_out_have_combined_cells():
+    """The educator expenses and health savings account lines have "**"
+    cells in the returns and the amount column alike: the classes from
+    $200,000 up for educator expenses in TY2020, TY2021 and TY2023, and no
+    AGI and $1 to $5,000 for the HSA deduction in TY2023.
+    """
+    combined = {}
+    for line, (returns_columns, amount_columns) in LEFT_OUT.items():
+        for year in YEARS:
+            rows = []
+            for columns, kind in ((returns_columns, RETURNS), (amount_columns, AMOUNT)):
+                letters = columns[year]
+                assert _header(year, letters) == (ADJUSTMENTS, line, kind), year
+                rows.append(
+                    tuple(row for row in ROWS if _mark(year, row, letters) == COMBINED)
+                )
+            assert rows[0] == rows[1], (line, year, rows)
+            if rows[0]:
+                combined[(line, year)] = tuple(ROWS[row] for row in rows[0])
+    assert combined == {
+        ("Educator expenses deduction", 2020): FROM_200K,
+        ("Educator expenses deduction", 2021): FROM_200K,
+        ("Educator expenses deduction", 2023): FROM_200K,
+        ("Health savings account deduction", 2023): ("under_1", "1_to_5k"),
     }

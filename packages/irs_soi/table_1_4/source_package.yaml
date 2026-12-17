@@ -1258,11 +1258,12 @@ record_sets:
         unit: usd
         aggregation: sum
         value_scale: 1000
-      # Six more lines, returns and amount (chronicle#492), in the workbook's
-      # column order. The columns move between the TY2021 and TY2022 files,
-      # and from the Social Security total on also between the TY2020 and
-      # TY2021 files; each measure guards the column number that row 8 prints
-      # above it.
+      # Four more lines, returns and amount (chronicle#492), in the workbook's
+      # column order; Form 4797 has a pair for the net gain and one for the
+      # net loss. The columns move between the TY2021 and TY2022 files, and
+      # from the Social Security total on also between the TY2020 and TY2021
+      # files; each measure guards the column number that row 8 prints above
+      # it.
       #
       # State income tax refunds: Form 1040 Schedule 1 line 1, the line that
       # Historic Table 2 and the congressional district files publish as
@@ -1426,91 +1427,19 @@ record_sets:
         unit: usd
         aggregation: sum
         value_scale: 1000
-      # Three statutory adjustments (Form 1040 Schedule 1, Part II), each the
-      # deduction allowed on the return after its cap or phase-out: educator
-      # expenses, the health savings account deduction and the student loan
-      # interest deduction. The ids follow self_employed_health_insurance_ald
-      # above, except the student loan interest pair: the congressional
-      # district files publish that line as N03210/A03210, and these measures
-      # carry their ids, concepts and labels, so the district files' US totals
-      # of the line give no fact (chronicle#449, rule 1).
-      - measure_id: educator_expense_ald_returns
-        label: Returns with educator expenses deduction
-        ordinal: 57
-        column: DB
-        column_by_year:
-          2020: CN
-          2021: CP
-          2022: DB
-          2023: DB
-        expected_column_header_row: 8
-        expected_column_header_by_year:
-          2020: 91
-          2021: 93
-          2022: 105
-          2023: 105
-        concept: irs_soi.returns_with_educator_expenses_deduction
-        unit: count
-        aggregation: sum
-      - measure_id: educator_expense_ald
-        label: Educator expenses deduction
-        ordinal: 58
-        column: DC
-        column_by_year:
-          2020: CO
-          2021: CQ
-          2022: DC
-          2023: DC
-        expected_column_header_row: 8
-        expected_column_header_by_year:
-          2020: 92
-          2021: 94
-          2022: 106
-          2023: 106
-        concept: irs_soi.educator_expenses_deduction
-        unit: usd
-        aggregation: sum
-        value_scale: 1000
-      - measure_id: health_savings_account_ald_returns
-        label: Returns with health savings account deduction
-        ordinal: 59
-        column: DF
-        column_by_year:
-          2020: CR
-          2021: CT
-          2022: DF
-          2023: DF
-        expected_column_header_row: 8
-        expected_column_header_by_year:
-          2020: 95
-          2021: 97
-          2022: 109
-          2023: 109
-        concept: irs_soi.returns_with_health_savings_account_deduction
-        unit: count
-        aggregation: sum
-      - measure_id: health_savings_account_ald
-        label: Health savings account deduction
-        ordinal: 60
-        column: DG
-        column_by_year:
-          2020: CS
-          2021: CU
-          2022: DG
-          2023: DG
-        expected_column_header_row: 8
-        expected_column_header_by_year:
-          2020: 96
-          2021: 98
-          2022: 110
-          2023: 110
-        concept: irs_soi.health_savings_account_deduction
-        unit: usd
-        aggregation: sum
-        value_scale: 1000
+      # The student loan interest deduction (Form 1040 Schedule 1, Part II),
+      # the deduction allowed on the return after its cap and phase-out. The
+      # congressional district files publish the line as N03210/A03210, and
+      # these measures carry their ids, concepts and labels, so the district
+      # files' US totals of the line give no fact (chronicle#449, rule 1).
+      # The two statutory adjustments before it in the workbook, the educator
+      # expenses and health savings account deductions, are not read: the IRS
+      # prints some of their AGI class cells as "**" (data combined to avoid
+      # disclosure), and under that mark the workbook stores 0 or the value
+      # of a wider class (chronicle#492).
       - measure_id: student_loan_interest_deduction_returns
         label: Returns with student loan interest deduction
-        ordinal: 61
+        ordinal: 57
         column: DV
         column_by_year:
           2020: DH
@@ -1528,7 +1457,7 @@ record_sets:
         aggregation: sum
       - measure_id: student_loan_interest_deduction_amount
         label: Student loan interest deduction
-        ordinal: 62
+        ordinal: 58
         column: DW
         column_by_year:
           2020: DI

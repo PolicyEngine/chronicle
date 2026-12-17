@@ -362,23 +362,23 @@ def test_build_source_suite_supports_soi_table_1_4(tmp_path):
     summary = json.loads((output_dir / "reports" / "build_summary.json").read_text())
 
     assert report.valid
-    # 49 measures at 20 AGI rows. The eight all-returns lines that Historic
+    # 59 measures at 20 AGI rows. The eight all-returns lines that Historic
     # Table 2's US row also publishes (taxable interest, ordinary and
     # qualified dividends, taxable income) add 160 facts and 288 constraints,
     # and widen the read region from column DS (123) to EM (143). Tax-exempt
     # interest and total pensions and annuities add 80 facts and 144
-    # constraints inside that region, and the fourteen measures of
-    # chronicle#492 280 facts and 504 constraints.
+    # constraints inside that region, and the ten measures of
+    # chronicle#492 200 facts and 360 constraints.
     assert summary["counts"] == {
         "artifact_count": 1,
         "agent_acceptance_error_count": 0,
         "concept_alignment_count": 8,
-        "constraint_count": 2268,
-        "consumer_fact_count": 1260,
-        "fact_count": 1260,
+        "constraint_count": 2124,
+        "consumer_fact_count": 1180,
+        "fact_count": 1180,
         "lineage_coverage": 1.0,
         "source_cell_count": 8109,
-        "source_record_count": 1260,
+        "source_record_count": 1180,
         "source_region_count": 1,
         "source_row_count": 0,
     }
