@@ -1432,6 +1432,15 @@ record_sets:
       # congressional district files publish the line as N03210/A03210, and
       # these measures carry their ids, concepts and labels, so the district
       # files' US totals of the line give no fact (chronicle#449, rule 1).
+      #
+      # TY2020 to TY2023 fall in the federal student loan payment pause. From
+      # March 2020, eligible federal student loans had a 0% interest rate and
+      # no payment due. Interest started again on 1 September 2023, and
+      # payments in October 2023 (Federal Student Aid, electronic
+      # announcement LOANS-24-02, 31 January 2024). So those loans accrued
+      # interest in part of TY2020, in none of TY2021 and TY2022, and in the
+      # last four months of TY2023.
+      #
       # The two statutory adjustments before it in the workbook, the educator
       # expenses and health savings account deductions, are not read: the IRS
       # prints some of their AGI class cells as "**" (data combined to avoid
