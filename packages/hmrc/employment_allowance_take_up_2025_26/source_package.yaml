@@ -1,0 +1,852 @@
+# HMRC Employment Allowance take-up statistics: 2025 to 2026 tax year estimates (published
+# 30 June 2026), for PolicyEngine/chronicle#484. Written by
+# scripts/build_uk_firm_wave2_ea_packages.py from the pinned workbook. The number of
+# employers benefitting from the Employment Allowance in the 2025-26 tax year, by sector
+# (sheet '2_Sector_breakdown'), by region (sheet '3_Regional_breakdown') and by employer
+# size (sheet '5_Employer_size_breakdown'). One record set per sheet. 34 facts.
+#
+# Only the new period: each of the three sheets prints the 2023-24, 2024-25 and 2025-26
+# tax years, and this package registers 2025-26 alone. The 2024 to 2025 edition stays
+# registered, unchanged, as hmrc-employment-allowance-take-up-2024-25 (2022-23 to
+# 2024-25), because Microcosm's UK firm build pins that edition; the project's reviewer
+# ruled that the newest edition supplies only the periods the earlier package does not
+# hold, so that no fact is registered twice. The generator compares every cell this
+# edition reprints for the years the 2024-25 package holds (147 cells: the counts and
+# percentage shares of 2023-24 and 2024-25 on the three sheets, Total rows and '<500'
+# markers included, and the '1_Overview' totals for 2022-23 to 2024-25) with the 2024 to
+# 2025 workbook. None of them differs, so this package lists no revised cell. The size
+# sheet's A6 now reads 'Employer size' (it read 'Business size').
+#
+# Counts are 'rounded to the nearest 1,000'; the percentage shares the sheets print beside
+# them are not ported. Cases without sector, region or size information 'have been
+# apportioned' across the known ones (each sheet's notes, quoted in the period notes). The
+# sheets' Total rows are equal, and equal the 1_Overview sheet's 2025 to 2026 row; they
+# are read once, from the sector sheet (the generator checks this). Sector rows A to T
+# carry sic2007_section, and HMRC's 'Other' row, sections B, D, E, O and U combined,
+# carries hmrc_ea_sector. Region rows carry the GSS code of the region or country as
+# geography: HMRC prints W99999999, S99999999 and N99999999 for Wales, Scotland and
+# Northern Ireland, read here as W92000004, S92000003 and N92000002 (a guard keeps the
+# printed code). Location 'is taken from the BLT which contains details of enterprise
+# level addresses' (3_Regional_breakdown A5). Employer size is 'the number of employees
+# being employed by the PAYE scheme at the end of the tax year' (5_Employer_size_breakdown
+# A5). In 2025-26 the 250+ size row prints a count, where the earlier years print '<500',
+# and no cell of the year carries a marker.
+schema_version: ledger.source_package.v1
+package_id: hmrc-employment-allowance-take-up-2025-26
+label: 'HMRC Employment Allowance take-up, 2025 to 2026 tax year estimate: employers benefitting by sector,
+  region and employer size, 2025-26'
+dimension_labels:
+  geography: Geography
+  sic2007_section: SIC 2007 section
+  sic2007_industry: SIC 2007 industry
+  hmrc_ea_sector: HMRC Employment Allowance sector group
+  hmrc_ea_employer_size_band: Employment Allowance employer size band
+dimension_value_labels:
+  sic2007_section:
+    A: Agriculture, Forestry and Fishing
+    C: Manufacturing
+    F: Construction
+    G: Wholesale and retail trade; repair of motor vehicles and motorcycles
+    H: Transportation and storage
+    I: Accommodation and food service activities
+    J: Information and communication
+    K: Financial and insurance activities
+    L: Real estate activities
+    M: Professional, scientific and technical activities
+    N: Administrative and support service activities
+    P: Education
+    Q: Human health and social work activities
+    R: Arts, entertainment and recreation
+    S: Other service activities
+    T: Activities of households as employers; undifferentiated goods- and services-producing activities
+      of households for own use
+  hmrc_ea_sector:
+    b_d_e_o_u_other: 'Other: SIC 2007 sections B, D, E, O and U combined (HMRC ''Other'')'
+  hmrc_ea_employer_size_band:
+    '1_9': 1 to 9 employees
+    '10_49': 10 to 49 employees
+    '50_249': 50 to 249 employees
+    250_plus: 250 or more employees
+artifact:
+  source_name: hmrc
+  source_table: 'Employment Allowance take-up statistics, 2025 to 2026 tax year estimates: sector, regional
+    and employer size breakdowns'
+  resource_package: db
+  resource_directory: data/hmrc/employment_allowance_take_up_2025_26
+  manifest: manifest.yaml
+  vintage: employment_allowance_take_up_2025_26
+  extracted_at: '2026-12-17'
+  extraction_method: ods used-range cell parse
+  parser: ods_used_range
+  artifact_year: 2025
+record_sets:
+- record_set_id: hmrc.employment_allowance_2025_26.sector_breakdown.ty2025_26
+  provenance_class: administrative
+  assertion: observation
+  record_set_spec_id: hmrc.employment_allowance_2025_26.sector_breakdown.ty2025_26.v1
+  source_record_id_prefix: hmrc.employment_allowance_2025_26.sector_breakdown.ty2025_26
+  sheet_name: 2_Sector_breakdown
+  period_type: tax_year
+  period: 2025
+  period_coverage:
+    start_date: '2025-04-06'
+    end_date: '2026-04-05'
+    basis: tax
+    source_period_label: 2025 to 2026 tax year
+    notes: Tax year 2025-26 (6 April to 5 April). 'Cases without sector information have been apportioned
+      across sectors based on the distribution of cases where sector information is known' (A5).
+  geography_id: K02000001
+  geography_level: country
+  geography_name: United Kingdom
+  geography_vintage: current
+  entity: firm
+  entity_role: employer
+  domain: employment_allowance
+  groupby_dimension: sic2007_industry
+  rows:
+  - value_id: section_a
+    label: Agriculture, Forestry and Fishing
+    ordinal: 0
+    row_number: 7
+    expected_row_header_column: A
+    expected_row_header: A
+    table_record_kind: detail
+    filters:
+      sic2007_section: A
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: A
+      label: SIC 2007 section
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: 'Employment Allowance take-up: Sector breakdown'
+      label: sheet title
+    - column: A
+      row: 3
+      expected_value: Figures are rounded to the nearest 1,000 and the nearest %
+      label: rounding
+    - column: A
+      row: 2
+      expected_value: '''Other'' sector includes: ‘Mining and quarrying’, ‘Electricity, gas, steam and
+        air conditioning supply’, ‘Water supply; sewerage, waste management and remediation activities’,
+        ‘Public administration and defence; compulsory social security’, and ''Activities of extraterritorial
+        organisations and bodies'''
+      label: '''Other'' sector definition'
+    - column: A
+      row: 5
+      expected_value: Cases without sector information have been apportioned across sectors based on the
+        distribution of cases where sector information is known
+      label: apportionment
+    - column: B
+      row: 7
+      expected_value: Agriculture, forestry and fishing
+      label: sector description
+  - value_id: section_c
+    label: Manufacturing
+    ordinal: 1
+    row_number: 8
+    expected_row_header_column: A
+    expected_row_header: C
+    table_record_kind: detail
+    filters:
+      sic2007_section: C
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: C
+      label: SIC 2007 section
+    guard_cells:
+    - column: B
+      row: 8
+      expected_value: Manufacturing
+      label: sector description
+  - value_id: section_f
+    label: Construction
+    ordinal: 2
+    row_number: 9
+    expected_row_header_column: A
+    expected_row_header: F
+    table_record_kind: detail
+    filters:
+      sic2007_section: F
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: F
+      label: SIC 2007 section
+    guard_cells:
+    - column: B
+      row: 9
+      expected_value: Construction
+      label: sector description
+  - value_id: section_g
+    label: Wholesale and retail trade; repair of motor vehicles and motorcycles
+    ordinal: 3
+    row_number: 10
+    expected_row_header_column: A
+    expected_row_header: G
+    table_record_kind: detail
+    filters:
+      sic2007_section: G
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: G
+      label: SIC 2007 section
+    guard_cells:
+    - column: B
+      row: 10
+      expected_value: Wholesale and retail trade; repair of motor vehicles and motorcycles
+      label: sector description
+  - value_id: section_h
+    label: Transportation and storage
+    ordinal: 4
+    row_number: 11
+    expected_row_header_column: A
+    expected_row_header: H
+    table_record_kind: detail
+    filters:
+      sic2007_section: H
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: H
+      label: SIC 2007 section
+    guard_cells:
+    - column: B
+      row: 11
+      expected_value: Transportation and storage
+      label: sector description
+  - value_id: section_i
+    label: Accommodation and food service activities
+    ordinal: 5
+    row_number: 12
+    expected_row_header_column: A
+    expected_row_header: I
+    table_record_kind: detail
+    filters:
+      sic2007_section: I
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: I
+      label: SIC 2007 section
+    guard_cells:
+    - column: B
+      row: 12
+      expected_value: Accommodation and food service activities
+      label: sector description
+  - value_id: section_j
+    label: Information and communication
+    ordinal: 6
+    row_number: 13
+    expected_row_header_column: A
+    expected_row_header: J
+    table_record_kind: detail
+    filters:
+      sic2007_section: J
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: J
+      label: SIC 2007 section
+    guard_cells:
+    - column: B
+      row: 13
+      expected_value: Information and communication
+      label: sector description
+  - value_id: section_k
+    label: Financial and insurance activities
+    ordinal: 7
+    row_number: 14
+    expected_row_header_column: A
+    expected_row_header: K
+    table_record_kind: detail
+    filters:
+      sic2007_section: K
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: K
+      label: SIC 2007 section
+    guard_cells:
+    - column: B
+      row: 14
+      expected_value: Financial and insurance activities
+      label: sector description
+  - value_id: section_l
+    label: Real estate activities
+    ordinal: 8
+    row_number: 15
+    expected_row_header_column: A
+    expected_row_header: L
+    table_record_kind: detail
+    filters:
+      sic2007_section: L
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: L
+      label: SIC 2007 section
+    guard_cells:
+    - column: B
+      row: 15
+      expected_value: Real estate activities
+      label: sector description
+  - value_id: section_m
+    label: Professional, scientific and technical activities
+    ordinal: 9
+    row_number: 16
+    expected_row_header_column: A
+    expected_row_header: M
+    table_record_kind: detail
+    filters:
+      sic2007_section: M
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: M
+      label: SIC 2007 section
+    guard_cells:
+    - column: B
+      row: 16
+      expected_value: Professional, scientific and technical activities
+      label: sector description
+  - value_id: section_n
+    label: Administrative and support service activities
+    ordinal: 10
+    row_number: 17
+    expected_row_header_column: A
+    expected_row_header: N
+    table_record_kind: detail
+    filters:
+      sic2007_section: N
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: N
+      label: SIC 2007 section
+    guard_cells:
+    - column: B
+      row: 17
+      expected_value: Administrative and support service activities
+      label: sector description
+  - value_id: section_p
+    label: Education
+    ordinal: 11
+    row_number: 18
+    expected_row_header_column: A
+    expected_row_header: P
+    table_record_kind: detail
+    filters:
+      sic2007_section: P
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: P
+      label: SIC 2007 section
+    guard_cells:
+    - column: B
+      row: 18
+      expected_value: Education
+      label: sector description
+  - value_id: section_q
+    label: Human health and social work activities
+    ordinal: 12
+    row_number: 19
+    expected_row_header_column: A
+    expected_row_header: Q
+    table_record_kind: detail
+    filters:
+      sic2007_section: Q
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: Q
+      label: SIC 2007 section
+    guard_cells:
+    - column: B
+      row: 19
+      expected_value: Human health and social work activities
+      label: sector description
+  - value_id: section_r
+    label: Arts, entertainment and recreation
+    ordinal: 13
+    row_number: 20
+    expected_row_header_column: A
+    expected_row_header: R
+    table_record_kind: detail
+    filters:
+      sic2007_section: R
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: R
+      label: SIC 2007 section
+    guard_cells:
+    - column: B
+      row: 20
+      expected_value: Arts, entertainment and recreation
+      label: sector description
+  - value_id: section_s
+    label: Other service activities
+    ordinal: 14
+    row_number: 21
+    expected_row_header_column: A
+    expected_row_header: S
+    table_record_kind: detail
+    filters:
+      sic2007_section: S
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: S
+      label: SIC 2007 section
+    guard_cells:
+    - column: B
+      row: 21
+      expected_value: Other service activities
+      label: sector description
+  - value_id: section_t
+    label: Activities of households as employers; undifferentiated goods- and services-producing activities
+      of households for own use
+    ordinal: 15
+    row_number: 22
+    expected_row_header_column: A
+    expected_row_header: T
+    table_record_kind: detail
+    filters:
+      sic2007_section: T
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: T
+      label: SIC 2007 section
+    guard_cells:
+    - column: B
+      row: 22
+      expected_value: Activities of households as employers...
+      label: sector description
+  - value_id: b_d_e_o_u_other
+    label: 'Other: SIC 2007 sections B, D, E, O and U combined (HMRC ''Other'')'
+    ordinal: 16
+    row_number: 23
+    expected_row_header_column: A
+    expected_row_header: B,D,E,O,U
+    table_record_kind: detail
+    filters:
+      hmrc_ea_sector: b_d_e_o_u_other
+    constraints:
+    - variable: hmrc_ea_sector
+      operator: ==
+      value: b_d_e_o_u_other
+      label: HMRC Employment Allowance sector group
+    guard_cells:
+    - column: B
+      row: 23
+      expected_value: Other
+      label: sector description
+  - value_id: total
+    label: All employers
+    ordinal: 17
+    row_number: 24
+    expected_row_header_column: A
+    expected_row_header: Total
+    table_record_kind: total
+    guard_cells:
+    - column: B
+      row: 24
+      expected_value: Total
+      label: total description
+  measures:
+  - measure_id: employers_benefitting
+    label: Employers benefitting from the Employment Allowance
+    ordinal: 0
+    column: G
+    source_column_id: employers_benefitting
+    expected_column_header_row: 6
+    expected_column_header: '2025 to 2026 tax year: Employers benefitting from EA'
+    concept: hmrc.employment_allowance_employers_benefitting
+    source_concept: hmrc.employment_allowance_employers_benefitting
+    concept_relation: source_label
+    concept_authority: hmrc
+    concept_evidence_url: https://www.gov.uk/government/statistics/employment-allowance-take-up-2025-to-2026-tax-year-estimate
+    concept_evidence_notes: 'Sheet ''2_Sector_breakdown'', column G: employers benefitting from the Employment
+      Allowance in the 2025 to 2026 tax year, ''rounded to the nearest 1,000''.'
+    unit: count
+    aggregation: sum
+    expected_cell_type: number
+- record_set_id: hmrc.employment_allowance_2025_26.regional_breakdown.ty2025_26
+  provenance_class: administrative
+  assertion: observation
+  record_set_spec_id: hmrc.employment_allowance_2025_26.regional_breakdown.ty2025_26.v1
+  source_record_id_prefix: hmrc.employment_allowance_2025_26.regional_breakdown.ty2025_26
+  sheet_name: 3_Regional_breakdown
+  period_type: tax_year
+  period: 2025
+  period_coverage:
+    start_date: '2025-04-06'
+    end_date: '2026-04-05'
+    basis: tax
+    source_period_label: 2025 to 2026 tax year
+    notes: Tax year 2025-26 (6 April to 5 April). 'Cases without region information have been apportioned
+      across regions based on the distribution of cases where region information is known' (A4).
+  geography_id: K02000001
+  geography_level: country
+  geography_name: United Kingdom
+  geography_vintage: current
+  entity: firm
+  entity_role: employer
+  domain: employment_allowance
+  groupby_dimension: geography
+  rows:
+  - value_id: e12000001
+    label: North East
+    ordinal: 0
+    row_number: 7
+    expected_row_header_column: A
+    expected_row_header: E12000001
+    geography_id: E12000001
+    geography_level: region
+    geography_name: North East
+    geography_vintage: current
+    table_record_kind: detail
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: 'Employment Allowance take-up: Regional breakdown'
+      label: sheet title
+    - column: A
+      row: 2
+      expected_value: Figures are rounded to the nearest 1,000 and the nearest %
+      label: rounding
+    - column: A
+      row: 4
+      expected_value: Cases without region information have been apportioned across regions based on the
+        distribution of cases where region information is known
+      label: apportionment
+    - column: A
+      row: 5
+      expected_value: Location information is taken from the BLT which contains details of enterprise
+        level addresses. Large enterprises tend to operate from multiple locations, and a single postcode
+        may not necessarily reflect where they carry out their operations
+      label: location
+    - column: B
+      row: 7
+      expected_value: North East
+      label: region description
+  - value_id: e12000002
+    label: North West
+    ordinal: 1
+    row_number: 8
+    expected_row_header_column: A
+    expected_row_header: E12000002
+    geography_id: E12000002
+    geography_level: region
+    geography_name: North West
+    geography_vintage: current
+    table_record_kind: detail
+    guard_cells:
+    - column: B
+      row: 8
+      expected_value: North West
+      label: region description
+  - value_id: e12000003
+    label: Yorkshire and The Humber
+    ordinal: 2
+    row_number: 9
+    expected_row_header_column: A
+    expected_row_header: E12000003
+    geography_id: E12000003
+    geography_level: region
+    geography_name: Yorkshire and The Humber
+    geography_vintage: current
+    table_record_kind: detail
+    guard_cells:
+    - column: B
+      row: 9
+      expected_value: Yorkshire and The Humber
+      label: region description
+  - value_id: e12000004
+    label: East Midlands
+    ordinal: 3
+    row_number: 10
+    expected_row_header_column: A
+    expected_row_header: E12000004
+    geography_id: E12000004
+    geography_level: region
+    geography_name: East Midlands
+    geography_vintage: current
+    table_record_kind: detail
+    guard_cells:
+    - column: B
+      row: 10
+      expected_value: East Midlands
+      label: region description
+  - value_id: e12000005
+    label: West Midlands
+    ordinal: 4
+    row_number: 11
+    expected_row_header_column: A
+    expected_row_header: E12000005
+    geography_id: E12000005
+    geography_level: region
+    geography_name: West Midlands
+    geography_vintage: current
+    table_record_kind: detail
+    guard_cells:
+    - column: B
+      row: 11
+      expected_value: West Midlands
+      label: region description
+  - value_id: e12000006
+    label: East of England
+    ordinal: 5
+    row_number: 12
+    expected_row_header_column: A
+    expected_row_header: E12000006
+    geography_id: E12000006
+    geography_level: region
+    geography_name: East of England
+    geography_vintage: current
+    table_record_kind: detail
+    guard_cells:
+    - column: B
+      row: 12
+      expected_value: East of England
+      label: region description
+  - value_id: e12000007
+    label: London
+    ordinal: 6
+    row_number: 13
+    expected_row_header_column: A
+    expected_row_header: E12000007
+    geography_id: E12000007
+    geography_level: region
+    geography_name: London
+    geography_vintage: current
+    table_record_kind: detail
+    guard_cells:
+    - column: B
+      row: 13
+      expected_value: London
+      label: region description
+  - value_id: e12000008
+    label: South East
+    ordinal: 7
+    row_number: 14
+    expected_row_header_column: A
+    expected_row_header: E12000008
+    geography_id: E12000008
+    geography_level: region
+    geography_name: South East
+    geography_vintage: current
+    table_record_kind: detail
+    guard_cells:
+    - column: B
+      row: 14
+      expected_value: South East
+      label: region description
+  - value_id: e12000009
+    label: South West
+    ordinal: 8
+    row_number: 15
+    expected_row_header_column: A
+    expected_row_header: E12000009
+    geography_id: E12000009
+    geography_level: region
+    geography_name: South West
+    geography_vintage: current
+    table_record_kind: detail
+    guard_cells:
+    - column: B
+      row: 15
+      expected_value: South West
+      label: region description
+  - value_id: w92000004
+    label: Wales
+    ordinal: 9
+    row_number: 16
+    expected_row_header_column: A
+    expected_row_header: W99999999
+    geography_id: W92000004
+    geography_level: country
+    geography_name: Wales
+    geography_vintage: current
+    table_record_kind: detail
+    guard_cells:
+    - column: B
+      row: 16
+      expected_value: Wales
+      label: region description
+  - value_id: s92000003
+    label: Scotland
+    ordinal: 10
+    row_number: 17
+    expected_row_header_column: A
+    expected_row_header: S99999999
+    geography_id: S92000003
+    geography_level: country
+    geography_name: Scotland
+    geography_vintage: current
+    table_record_kind: detail
+    guard_cells:
+    - column: B
+      row: 17
+      expected_value: Scotland
+      label: region description
+  - value_id: n92000002
+    label: Northern Ireland
+    ordinal: 11
+    row_number: 18
+    expected_row_header_column: A
+    expected_row_header: N99999999
+    geography_id: N92000002
+    geography_level: country
+    geography_name: Northern Ireland
+    geography_vintage: current
+    table_record_kind: detail
+    guard_cells:
+    - column: B
+      row: 18
+      expected_value: Northern Ireland
+      label: region description
+  measures:
+  - measure_id: employers_benefitting
+    label: Employers benefitting from the Employment Allowance
+    ordinal: 0
+    column: G
+    source_column_id: employers_benefitting
+    expected_column_header_row: 6
+    expected_column_header: '2025 to 2026 tax year: Employers benefitting from EA'
+    concept: hmrc.employment_allowance_employers_benefitting
+    source_concept: hmrc.employment_allowance_employers_benefitting
+    concept_relation: source_label
+    concept_authority: hmrc
+    concept_evidence_url: https://www.gov.uk/government/statistics/employment-allowance-take-up-2025-to-2026-tax-year-estimate
+    concept_evidence_notes: 'Sheet ''3_Regional_breakdown'', column G: employers benefitting from the
+      Employment Allowance in the 2025 to 2026 tax year, ''rounded to the nearest 1,000''.'
+    unit: count
+    aggregation: sum
+    expected_cell_type: number
+- record_set_id: hmrc.employment_allowance_2025_26.employer_size_breakdown.ty2025_26
+  provenance_class: administrative
+  assertion: observation
+  record_set_spec_id: hmrc.employment_allowance_2025_26.employer_size_breakdown.ty2025_26.v1
+  source_record_id_prefix: hmrc.employment_allowance_2025_26.employer_size_breakdown.ty2025_26
+  sheet_name: 5_Employer_size_breakdown
+  period_type: tax_year
+  period: 2025
+  period_coverage:
+    start_date: '2025-04-06'
+    end_date: '2026-04-05'
+    basis: tax
+    source_period_label: 2025 to 2026 tax year
+    notes: Tax year 2025-26 (6 April to 5 April). 'Cases without employer size information have been apportioned
+      across bands based on the distribution of cases where employer size information is known' (A4).
+  geography_id: K02000001
+  geography_level: country
+  geography_name: United Kingdom
+  geography_vintage: current
+  entity: firm
+  entity_role: employer
+  domain: employment_allowance
+  groupby_dimension: hmrc_ea_employer_size_band
+  rows:
+  - value_id: '1_9'
+    label: 1 to 9 employees
+    ordinal: 0
+    row_number: 7
+    expected_row_header_column: A
+    expected_row_header: 1-9
+    table_record_kind: detail
+    filters:
+      hmrc_ea_employer_size_band: '1_9'
+    constraints:
+    - variable: hmrc_ea_employer_size_band
+      operator: ==
+      value: '1_9'
+      label: Employment Allowance employer size band
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: 'Employment Allowance take-up: Employer size breakdown'
+      label: sheet title
+    - column: A
+      row: 2
+      expected_value: Figures are rounded to the nearest 1,000 and the nearest %
+      label: rounding
+    - column: A
+      row: 4
+      expected_value: Cases without employer size information have been apportioned across bands based
+        on the distribution of cases where employer size information is known
+      label: apportionment
+    - column: A
+      row: 5
+      expected_value: Employer size information is taken as the number of employees being employed by
+        the PAYE scheme at the end of the tax year. This may not be entirely representative of actual
+        employer size where businesses have large fluctuations in employment over the course of the year.
+        Employers may also have multiple PAYE schemes.
+      label: employer size
+  - value_id: '10_49'
+    label: 10 to 49 employees
+    ordinal: 1
+    row_number: 8
+    expected_row_header_column: A
+    expected_row_header: 10-49
+    table_record_kind: detail
+    filters:
+      hmrc_ea_employer_size_band: '10_49'
+    constraints:
+    - variable: hmrc_ea_employer_size_band
+      operator: ==
+      value: '10_49'
+      label: Employment Allowance employer size band
+  - value_id: '50_249'
+    label: 50 to 249 employees
+    ordinal: 2
+    row_number: 9
+    expected_row_header_column: A
+    expected_row_header: 50-249
+    table_record_kind: detail
+    filters:
+      hmrc_ea_employer_size_band: '50_249'
+    constraints:
+    - variable: hmrc_ea_employer_size_band
+      operator: ==
+      value: '50_249'
+      label: Employment Allowance employer size band
+  - value_id: 250_plus
+    label: 250 or more employees
+    ordinal: 3
+    row_number: 10
+    expected_row_header_column: A
+    expected_row_header: 250+
+    table_record_kind: detail
+    filters:
+      hmrc_ea_employer_size_band: 250_plus
+    constraints:
+    - variable: hmrc_ea_employer_size_band
+      operator: ==
+      value: 250_plus
+      label: Employment Allowance employer size band
+  measures:
+  - measure_id: employers_benefitting
+    label: Employers benefitting from the Employment Allowance
+    ordinal: 0
+    column: F
+    source_column_id: employers_benefitting
+    expected_column_header_row: 6
+    expected_column_header: '2025 to 2026 tax year: Employers benefitting from EA'
+    concept: hmrc.employment_allowance_employers_benefitting
+    source_concept: hmrc.employment_allowance_employers_benefitting
+    concept_relation: source_label
+    concept_authority: hmrc
+    concept_evidence_url: https://www.gov.uk/government/statistics/employment-allowance-take-up-2025-to-2026-tax-year-estimate
+    concept_evidence_notes: 'Sheet ''5_Employer_size_breakdown'', column F: employers benefitting from
+      the Employment Allowance in the 2025 to 2026 tax year, ''rounded to the nearest 1,000''.'
+    unit: count
+    aggregation: sum
+    expected_cell_type: number

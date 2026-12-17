@@ -1,0 +1,26 @@
+source_id: hmrc
+package_id: hmrc-employment-allowance-take-up-2025-26
+dataset: hmrc_hmrc-employment-allowance-take-up-2025-26
+source_page: https://www.gov.uk/government/statistics/employment-allowance-take-up-2025-to-2026-tax-year-estimate
+table: 'Employment Allowance take-up: 2025 to 2026 tax year estimate (published 30 June 2026)'
+license: Open Government Licence v3.0
+license_url: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+attribution: 'Source: HM Revenue and Customs, Employment Allowance take-up statistics, 2025
+  to 2026 tax year. Contains public sector information licensed under the Open Government
+  Licence v3.0.'
+license_evidence: 'The GOV.UK publication page (https://www.gov.uk/government/statistics/employment-allowance-take-up-2025-to-2026-tax-year-estimate)
+  states: ''All content is available under the Open Government Licence v3.0, except where
+  otherwise stated.'''
+license_verified_at: '2026-12-17'
+files:
+  2025:
+    filename: Employment_Allowance_2025-2026.ods
+    source_url: https://assets.publishing.service.gov.uk/media/6a3957dfc6e94f095f3efc21/Employment_Allowance_2025-2026.ods
+    sha256: dd73d60ec61ae84c06d8690f196e0f83fa919500098719f019f5cd59901dde9f
+    size_bytes: 36615
+    fetched_at: '2026-12-17T09:43:12+00:00'
+registration_kind: source_facts
+provenance_notes: 'Downloaded from source_url on 17 December 2026 for this registration, at
+  the approval of the maintainer, Vahid. No Microcosm fixture pins this edition: Microcosm''s
+  UK firm fixture firm_employment_allowance_takeup_2024_25 pins the 2024 to 2025 edition,
+  registered as hmrc-employment-allowance-take-up-2024-25.'

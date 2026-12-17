@@ -1,0 +1,2102 @@
+# HMRC Corporation Tax statistics 2026 (Accredited Official Statistics, published 24
+# September 2026), sheet 'Tables_12A,B': Table 12A, capital allowances minus balancing
+# charges by type (£ million), and Table 12B, the number of companies claiming capital
+# allowances or recording balancing charges, financial years 2019-20 to 2024-25, for
+# PolicyEngine/chronicle#484. Written by scripts/build_uk_firm_wave2_ct_packages.py from
+# the workbook wave 1 pinned. The allowances companies claimed on their CT600 returns, a
+# breakdown of the tax base; none is an estimate of what an allowance costs.
+#
+# One record set per table and financial year; each row is an allowance type as printed
+# and carries hmrc_ct_capital_allowance_type, including 'of which Annual Investment
+# Allowance'. Concept hmrc.ct_capital_allowances (Table 12A; its 'Total capital
+# allowances' is the total-kind row) and hmrc.ct_companies (Table 12B, where the 'Total
+# capital allowances' row, the companies claiming any allowance, carries
+# hmrc_ct_capital_allowance_type: any, as it is not all companies). Amounts are in £
+# millions and companies are rounded to the nearest 5 (A3). Markers carry no fact: '[z] =
+# not applicable, indicates the allowance, or a box on the CT600, was not available in
+# that year' (A4) and '[X] = confidential, and indicates information can't be revealed in
+# order to protect taxpayer confidentiality' (A5). HMRC labels the columns by financial
+# year (1 April to 31 March). 92 facts (2019-20: 16, 2020-21: 16, 2021-22: 14, 2022-23:
+# 14, 2023-24: 14, 2024-25: 18).
+#
+# Table 12A's 2024-25 'Total capital allowances' is also Table 5A's Total of 'Capital
+# allowances included in profits and losses'; it is read here only.
+schema_version: ledger.source_package.v1
+package_id: hmrc-corporation-tax-capital-allowances-2026
+label: 'HMRC Corporation Tax statistics 2026, Tables 12A and 12B: capital allowances minus balancing charges,
+  and companies claiming them, by type, 2019-20 to 2024-25'
+dimension_labels:
+  hmrc_ct_capital_allowance_type: Capital allowance type
+dimension_value_labels:
+  hmrc_ct_capital_allowance_type:
+    machinery_and_plant: Total machinery and plant (including full expensing)
+    structures_and_buildings: Structures and buildings
+    other_allowances_and_charges: Other allowances and charges
+    electric_charge_points: Electric charge points
+    enterprise_zones: Enterprise zones
+    zero_emissions_goods_vehicles: Zero emissions goods vehicles
+    zero_emissions_cars: Zero emissions cars
+    annual_investment_allowance: Annual Investment Allowance (of which, of the total)
+    any: Any capital allowance or balancing charge (the 'Total capital allowances' row of Table 12B)
+artifact:
+  source_name: hmrc
+  source_table: 'Corporation Tax statistics 2026, Tables 12A and 12B: capital allowances by type'
+  resource_package: db
+  resource_directory: data/hmrc/corporation_tax_statistics_2026
+  manifest: manifest.yaml
+  vintage: corporation_tax_statistics_2026
+  extracted_at: '2026-12-17'
+  extraction_method: ods used-range cell parse of sheet 'Tables_12A,B'
+  parser: ods_used_range
+  artifact_year: 2026
+record_sets:
+- record_set_id: hmrc.ct_statistics_2026.table12a.fy2019_20
+  provenance_class: administrative
+  assertion: observation
+  record_set_spec_id: hmrc.ct_statistics_2026.table12a.fy2019_20.v1
+  source_record_id_prefix: hmrc.ct_statistics_2026.table12a.fy2019_20
+  sheet_name: Tables_12A,B
+  period_type: fiscal_year
+  period: 2019
+  period_coverage:
+    start_date: '2019-04-01'
+    end_date: '2020-03-31'
+    basis: fiscal
+    source_period_label: 2019-20
+    notes: HMRC labels the column by financial year (1 April to 31 March); all tables of the 2026 edition
+      were updated in September 2026 (Cover sheet).
+  geography_id: K02000001
+  geography_level: country
+  geography_name: United Kingdom
+  geography_vintage: current
+  entity: firm
+  entity_role: company
+  domain: corporation_tax
+  groupby_dimension: hmrc_ct_capital_allowance_type
+  rows:
+  - value_id: machinery_and_plant
+    label: Total machinery and plant (including full expensing)
+    ordinal: 0
+    row_number: 7
+    expected_row_header_column: A
+    expected_row_header: Total machinery and plant (including full expensing)
+    table_record_kind: detail
+    filters:
+      hmrc_ct_capital_allowance_type: machinery_and_plant
+    constraints:
+    - variable: hmrc_ct_capital_allowance_type
+      operator: ==
+      value: machinery_and_plant
+      label: Capital allowance type
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: Summary of capital allowances by year, 2019-20 to 2024-25
+      label: sheet title
+    - column: A
+      row: 3
+      expected_value: The first table presents a breakdown of types of capital allowances in £ millions,
+        the second table by the number of companies in each category rounded to the nearest 5
+      label: sheet description
+    - column: A
+      row: 4
+      expected_value: '[z] = not applicable, indicates the allowance, or a box on the CT600, was not available
+        in that year'
+      label: '[z] key'
+    - column: A
+      row: 5
+      expected_value: '[X] = confidential, and indicates information can''t be revealed in order to protect
+        taxpayer confidentiality'
+      label: '[X] key'
+    - column: A
+      row: 6
+      expected_value: 'Table 12A: Capital allowances minus balancing charges'
+      label: table title
+  - value_id: structures_and_buildings
+    label: Structures and buildings
+    ordinal: 1
+    row_number: 8
+    expected_row_header_column: A
+    expected_row_header: Structures and buildings
+    table_record_kind: detail
+    filters:
+      hmrc_ct_capital_allowance_type: structures_and_buildings
+    constraints:
+    - variable: hmrc_ct_capital_allowance_type
+      operator: ==
+      value: structures_and_buildings
+      label: Capital allowance type
+  - value_id: other_allowances_and_charges
+    label: Other allowances and charges
+    ordinal: 2
+    row_number: 9
+    expected_row_header_column: A
+    expected_row_header: Other allowances and charges
+    table_record_kind: detail
+    filters:
+      hmrc_ct_capital_allowance_type: other_allowances_and_charges
+    constraints:
+    - variable: hmrc_ct_capital_allowance_type
+      operator: ==
+      value: other_allowances_and_charges
+      label: Capital allowance type
+  - value_id: electric_charge_points
+    label: Electric charge points
+    ordinal: 3
+    row_number: 10
+    expected_row_header_column: A
+    expected_row_header: Electric charge points
+    table_record_kind: detail
+    filters:
+      hmrc_ct_capital_allowance_type: electric_charge_points
+    constraints:
+    - variable: hmrc_ct_capital_allowance_type
+      operator: ==
+      value: electric_charge_points
+      label: Capital allowance type
+  - value_id: enterprise_zones
+    label: Enterprise zones
+    ordinal: 4
+    row_number: 11
+    expected_row_header_column: A
+    expected_row_header: Enterprise zones
+    table_record_kind: detail
+    filters:
+      hmrc_ct_capital_allowance_type: enterprise_zones
+    constraints:
+    - variable: hmrc_ct_capital_allowance_type
+      operator: ==
+      value: enterprise_zones
+      label: Capital allowance type
+  - value_id: zero_emissions_goods_vehicles
+    label: Zero emissions goods vehicles
+    ordinal: 5
+    row_number: 12
+    expected_row_header_column: A
+    expected_row_header: Zero emissions goods vehicles
+    table_record_kind: detail
+    filters:
+      hmrc_ct_capital_allowance_type: zero_emissions_goods_vehicles
+    constraints:
+    - variable: hmrc_ct_capital_allowance_type
+      operator: ==
+      value: zero_emissions_goods_vehicles
+      label: Capital allowance type
+  - value_id: total
+    label: Total capital allowances
+    ordinal: 7
+    row_number: 14
+    expected_row_header_column: A
+    expected_row_header: Total capital allowances
+    table_record_kind: total
+  - value_id: annual_investment_allowance
+    label: Annual Investment Allowance (of which, of the total)
+    ordinal: 8
+    row_number: 15
+    expected_row_header_column: A
+    expected_row_header: of which Annual Investment Allowance
+    table_record_kind: detail
+    filters:
+      hmrc_ct_capital_allowance_type: annual_investment_allowance
+    constraints:
+    - variable: hmrc_ct_capital_allowance_type
+      operator: ==
+      value: annual_investment_allowance
+      label: Capital allowance type
+  measures:
+  - measure_id: amount
+    label: Capital allowances minus balancing charges, 2019-20
+    ordinal: 0
+    column: B
+    source_column_id: amount
+    expected_column_header_row: 6
+    expected_column_header: 2019-20
+    concept: hmrc.ct_capital_allowances
+    source_concept: hmrc.ct_capital_allowances
+    concept_relation: source_label
+    concept_authority: hmrc
+    concept_evidence_url: https://www.gov.uk/government/statistics/corporation-tax-statistics-2026
+    concept_evidence_notes: Table 12A (sheet 'Tables_12A,B'), column B, £ millions (A3). A cell printed
+      [z] or [X] is no fact.
+    unit: gbp
+    aggregation: sum
+    value_scale: 1000000
+    expected_cell_type: number
+- record_set_id: hmrc.ct_statistics_2026.table12b.fy2019_20
+  provenance_class: administrative
+  assertion: observation
+  record_set_spec_id: hmrc.ct_statistics_2026.table12b.fy2019_20.v1
+  source_record_id_prefix: hmrc.ct_statistics_2026.table12b.fy2019_20
+  sheet_name: Tables_12A,B
+  period_type: fiscal_year
+  period: 2019
+  period_coverage:
+    start_date: '2019-04-01'
+    end_date: '2020-03-31'
+    basis: fiscal
+    source_period_label: 2019-20
+    notes: HMRC labels the column by financial year (1 April to 31 March); all tables of the 2026 edition
+      were updated in September 2026 (Cover sheet).
+  geography_id: K02000001
+  geography_level: country
+  geography_name: United Kingdom
+  geography_vintage: current
+  entity: firm
+  entity_role: company
+  domain: corporation_tax
+  groupby_dimension: hmrc_ct_capital_allowance_type
+  rows:
+  - value_id: machinery_and_plant
+    label: Total machinery and plant (including full expensing)
+    ordinal: 0
+    row_number: 17
+    expected_row_header_column: A
+    expected_row_header: Total machinery and plant (including full expensing)
+    table_record_kind: detail
+    filters:
+      hmrc_ct_capital_allowance_type: machinery_and_plant
+    constraints:
+    - variable: hmrc_ct_capital_allowance_type
+      operator: ==
+      value: machinery_and_plant
+      label: Capital allowance type
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: Summary of capital allowances by year, 2019-20 to 2024-25
+      label: sheet title
+    - column: A
+      row: 3
+      expected_value: The first table presents a breakdown of types of capital allowances in £ millions,
+        the second table by the number of companies in each category rounded to the nearest 5
+      label: sheet description
+    - column: A
+      row: 4
+      expected_value: '[z] = not applicable, indicates the allowance, or a box on the CT600, was not available
+        in that year'
+      label: '[z] key'
+    - column: A
+      row: 5
+      expected_value: '[X] = confidential, and indicates information can''t be revealed in order to protect
+        taxpayer confidentiality'
+      label: '[X] key'
+    - column: A
+      row: 16
+      expected_value: 'Table 12B: Number of companies claiming capital allowances, or recording balancing
+        charges'
+      label: table title
+  - value_id: structures_and_buildings
+    label: Structures and buildings
+    ordinal: 1
+    row_number: 18
+    expected_row_header_column: A
+    expected_row_header: Structures and buildings
+    table_record_kind: detail
+    filters:
+      hmrc_ct_capital_allowance_type: structures_and_buildings
+    constraints:
+    - variable: hmrc_ct_capital_allowance_type
+      operator: ==
+      value: structures_and_buildings
+      label: Capital allowance type
+  - value_id: other_allowances_and_charges
+    label: Other allowances and charges
+    ordinal: 2
+    row_number: 19
+    expected_row_header_column: A
+    expected_row_header: Other allowances and charges
+    table_record_kind: detail
+    filters:
+      hmrc_ct_capital_allowance_type: other_allowances_and_charges
+    constraints:
+    - variable: hmrc_ct_capital_allowance_type
+      operator: ==
+      value: other_allowances_and_charges
+      label: Capital allowance type
+  - value_id: electric_charge_points
+    label: Electric charge points
+    ordinal: 3
+    row_number: 20
+    expected_row_header_column: A
+    expected_row_header: Electric charge points
+    table_record_kind: detail
+    filters:
+      hmrc_ct_capital_allowance_type: electric_charge_points
+    constraints:
+    - variable: hmrc_ct_capital_allowance_type
+      operator: ==
+      value: electric_charge_points
+      label: Capital allowance type
+  - value_id: enterprise_zones
+    label: Enterprise zones
+    ordinal: 4
+    row_number: 21
+    expected_row_header_column: A
+    expected_row_header: Enterprise zones
+    table_record_kind: detail
+    filters:
+      hmrc_ct_capital_allowance_type: enterprise_zones
+    constraints:
+    - variable: hmrc_ct_capital_allowance_type
+      operator: ==
+      value: enterprise_zones
+      label: Capital allowance type
+  - value_id: zero_emissions_goods_vehicles
+    label: Zero emissions goods vehicles
+    ordinal: 5
+    row_number: 22
+    expected_row_header_column: A
+    expected_row_header: Zero emissions goods vehicles
+    table_record_kind: detail
+    filters:
+      hmrc_ct_capital_allowance_type: zero_emissions_goods_vehicles
+    constraints:
+    - variable: hmrc_ct_capital_allowance_type
+      operator: ==
+      value: zero_emissions_goods_vehicles
+      label: Capital allowance type
+  - value_id: any
+    label: Any capital allowance or balancing charge (the 'Total capital allowances' row of Table 12B)
+    ordinal: 7
+    row_number: 24
+    expected_row_header_column: A
+    expected_row_header: Total capital allowances
+    table_record_kind: detail
+    filters:
+      hmrc_ct_capital_allowance_type: any
+    constraints:
+    - variable: hmrc_ct_capital_allowance_type
+      operator: ==
+      value: any
+      label: Capital allowance type
+  - value_id: annual_investment_allowance
+    label: Annual Investment Allowance (of which, of the total)
+    ordinal: 8
+    row_number: 25
+    expected_row_header_column: A
+    expected_row_header: of which Annual Investment Allowance
+    table_record_kind: detail
+    filters:
+      hmrc_ct_capital_allowance_type: annual_investment_allowance
+    constraints:
+    - variable: hmrc_ct_capital_allowance_type
+      operator: ==
+      value: annual_investment_allowance
+      label: Capital allowance type
+  measures:
+  - measure_id: companies
+    label: Number of companies, 2019-20
+    ordinal: 0
+    column: B
+    source_column_id: companies
+    expected_column_header_row: 16
+    expected_column_header: 2019-20
+    concept: hmrc.ct_companies
+    source_concept: hmrc.ct_companies
+    concept_relation: source_label
+    concept_authority: hmrc
+    concept_evidence_url: https://www.gov.uk/government/statistics/corporation-tax-statistics-2026
+    concept_evidence_notes: 'Table 12B (sheet ''Tables_12A,B''), column B: companies in each category,
+      rounded to the nearest 5 (A3 of the sheet). A cell printed [z] or [X] is no fact.'
+    unit: count
+    aggregation: sum
+    expected_cell_type: number
+- record_set_id: hmrc.ct_statistics_2026.table12a.fy2020_21
+  provenance_class: administrative
+  assertion: observation
+  record_set_spec_id: hmrc.ct_statistics_2026.table12a.fy2020_21.v1
+  source_record_id_prefix: hmrc.ct_statistics_2026.table12a.fy2020_21
+  sheet_name: Tables_12A,B
+  period_type: fiscal_year
+  period: 2020
+  period_coverage:
+    start_date: '2020-04-01'
+    end_date: '2021-03-31'
+    basis: fiscal
+    source_period_label: 2020-21
+    notes: HMRC labels the column by financial year (1 April to 31 March); all tables of the 2026 edition
+      were updated in September 2026 (Cover sheet).
+  geography_id: K02000001
+  geography_level: country
+  geography_name: United Kingdom
+  geography_vintage: current
+  entity: firm
+  entity_role: company
+  domain: corporation_tax
+  groupby_dimension: hmrc_ct_capital_allowance_type
+  rows:
+  - value_id: machinery_and_plant
+    label: Total machinery and plant (including full expensing)
+    ordinal: 0
+    row_number: 7
+    expected_row_header_column: A
+    expected_row_header: Total machinery and plant (including full expensing)
+    table_record_kind: detail
+    filters:
+      hmrc_ct_capital_allowance_type: machinery_and_plant
+    constraints:
+    - variable: hmrc_ct_capital_allowance_type
+      operator: ==
+      value: machinery_and_plant
+      label: Capital allowance type
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: Summary of capital allowances by year, 2019-20 to 2024-25
+      label: sheet title
+    - column: A
+      row: 3
+      expected_value: The first table presents a breakdown of types of capital allowances in £ millions,
+        the second table by the number of companies in each category rounded to the nearest 5
+      label: sheet description
+    - column: A
+      row: 4
+      expected_value: '[z] = not applicable, indicates the allowance, or a box on the CT600, was not available
+        in that year'
+      label: '[z] key'
+    - column: A
+      row: 5
+      expected_value: '[X] = confidential, and indicates information can''t be revealed in order to protect
+        taxpayer confidentiality'
+      label: '[X] key'
+    - column: A
+      row: 6
+      expected_value: 'Table 12A: Capital allowances minus balancing charges'
+      label: table title
+  - value_id: structures_and_buildings
+    label: Structures and buildings
+    ordinal: 1
+    row_number: 8
+    expected_row_header_column: A
+    expected_row_header: Structures and buildings
+    table_record_kind: detail
+    filters:
+      hmrc_ct_capital_allowance_type: structures_and_buildings
+    constraints:
+    - variable: hmrc_ct_capital_allowance_type
+      operator: ==
+      value: structures_and_buildings
+      label: Capital allowance type
+  - value_id: other_allowances_and_charges
+    label: Other allowances and charges
+    ordinal: 2
+    row_number: 9
+    expected_row_header_column: A
+    expected_row_header: Other allowances and charges
+    table_record_kind: detail
+    filters:
+      hmrc_ct_capital_allowance_type: other_allowances_and_charges
+    constraints:
+    - variable: hmrc_ct_capital_allowance_type
+      operator: ==
+      value: other_allowances_and_charges
+      label: Capital allowance type
+  - value_id: electric_charge_points
+    label: Electric charge points
+    ordinal: 3
+    row_number: 10
+    expected_row_header_column: A
+    expected_row_header: Electric charge points
+    table_record_kind: detail
+    filters:
+      hmrc_ct_capital_allowance_type: electric_charge_points
+    constraints:
+    - variable: hmrc_ct_capital_allowance_type
+      operator: ==
+      value: electric_charge_points
+      label: Capital allowance type
+  - value_id: enterprise_zones
+    label: Enterprise zones
+    ordinal: 4
+    row_number: 11
+    expected_row_header_column: A
+    expected_row_header: Enterprise zones
+    table_record_kind: detail
+    filters:
+      hmrc_ct_capital_allowance_type: enterprise_zones
+    constraints:
+    - variable: hmrc_ct_capital_allowance_type
+      operator: ==
+      value: enterprise_zones
+      label: Capital allowance type
+  - value_id: zero_emissions_goods_vehicles
+    label: Zero emissions goods vehicles
+    ordinal: 5
+    row_number: 12
+    expected_row_header_column: A
+    expected_row_header: Zero emissions goods vehicles
+    table_record_kind: detail
+    filters:
+      hmrc_ct_capital_allowance_type: zero_emissions_goods_vehicles
+    constraints:
+    - variable: hmrc_ct_capital_allowance_type
+      operator: ==
+      value: zero_emissions_goods_vehicles
+      label: Capital allowance type
+  - value_id: total
+    label: Total capital allowances
+    ordinal: 7
+    row_number: 14
+    expected_row_header_column: A
+    expected_row_header: Total capital allowances
+    table_record_kind: total
+  - value_id: annual_investment_allowance
+    label: Annual Investment Allowance (of which, of the total)
+    ordinal: 8
+    row_number: 15
+    expected_row_header_column: A
+    expected_row_header: of which Annual Investment Allowance
+    table_record_kind: detail
+    filters:
+      hmrc_ct_capital_allowance_type: annual_investment_allowance
+    constraints:
+    - variable: hmrc_ct_capital_allowance_type
+      operator: ==
+      value: annual_investment_allowance
+      label: Capital allowance type
+  measures:
+  - measure_id: amount
+    label: Capital allowances minus balancing charges, 2020-21
+    ordinal: 0
+    column: C
+    source_column_id: amount
+    expected_column_header_row: 6
+    expected_column_header: 2020-21
+    concept: hmrc.ct_capital_allowances
+    source_concept: hmrc.ct_capital_allowances
+    concept_relation: source_label
+    concept_authority: hmrc
+    concept_evidence_url: https://www.gov.uk/government/statistics/corporation-tax-statistics-2026
+    concept_evidence_notes: Table 12A (sheet 'Tables_12A,B'), column C, £ millions (A3). A cell printed
+      [z] or [X] is no fact.
+    unit: gbp
+    aggregation: sum
+    value_scale: 1000000
+    expected_cell_type: number
+- record_set_id: hmrc.ct_statistics_2026.table12b.fy2020_21
+  provenance_class: administrative
+  assertion: observation
+  record_set_spec_id: hmrc.ct_statistics_2026.table12b.fy2020_21.v1
+  source_record_id_prefix: hmrc.ct_statistics_2026.table12b.fy2020_21
+  sheet_name: Tables_12A,B
+  period_type: fiscal_year
+  period: 2020
+  period_coverage:
+    start_date: '2020-04-01'
+    end_date: '2021-03-31'
+    basis: fiscal
+    source_period_label: 2020-21
+    notes: HMRC labels the column by financial year (1 April to 31 March); all tables of the 2026 edition
+      were updated in September 2026 (Cover sheet).
+  geography_id: K02000001
+  geography_level: country
+  geography_name: United Kingdom
+  geography_vintage: current
+  entity: firm
+  entity_role: company
+  domain: corporation_tax
+  groupby_dimension: hmrc_ct_capital_allowance_type
+  rows:
+  - value_id: machinery_and_plant
+    label: Total machinery and plant (including full expensing)
+    ordinal: 0
+    row_number: 17
+    expected_row_header_column: A
+    expected_row_header: Total machinery and plant (including full expensing)
+    table_record_kind: detail
+    filters:
+      hmrc_ct_capital_allowance_type: machinery_and_plant
+    constraints:
+    - variable: hmrc_ct_capital_allowance_type
+      operator: ==
+      value: machinery_and_plant
+      label: Capital allowance type
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: Summary of capital allowances by year, 2019-20 to 2024-25
+      label: sheet title
+    - column: A
+      row: 3
+      expected_value: The first table presents a breakdown of types of capital allowances in £ millions,
+        the second table by the number of companies in each category rounded to the nearest 5
+      label: sheet description
+    - column: A
+      row: 4
+      expected_value: '[z] = not applicable, indicates the allowance, or a box on the CT600, was not available
+        in that year'
+      label: '[z] key'
+    - column: A
+      row: 5
+      expected_value: '[X] = confidential, and indicates information can''t be revealed in order to protect
+        taxpayer confidentiality'
+      label: '[X] key'
+    - column: A
+      row: 16
+      expected_value: 'Table 12B: Number of companies claiming capital allowances, or recording balancing
+        charges'
+      label: table title
+  - value_id: structures_and_buildings
+    label: Structures and buildings
+    ordinal: 1
+    row_number: 18
+    expected_row_header_column: A
+    expected_row_header: Structures and buildings
+    table_record_kind: detail
+    filters:
+      hmrc_ct_capital_allowance_type: structures_and_buildings
+    constraints:
+    - variable: hmrc_ct_capital_allowance_type
+      operator: ==
+      value: structures_and_buildings
+      label: Capital allowance type
+  - value_id: other_allowances_and_charges
+    label: Other allowances and charges
+    ordinal: 2
+    row_number: 19
+    expected_row_header_column: A
+    expected_row_header: Other allowances and charges
+    table_record_kind: detail
+    filters:
+      hmrc_ct_capital_allowance_type: other_allowances_and_charges
+    constraints:
+    - variable: hmrc_ct_capital_allowance_type
+      operator: ==
+      value: other_allowances_and_charges
+      label: Capital allowance type
+  - value_id: electric_charge_points
+    label: Electric charge points
+    ordinal: 3
+    row_number: 20
+    expected_row_header_column: A
+    expected_row_header: Electric charge points
+    table_record_kind: detail
+    filters:
+      hmrc_ct_capital_allowance_type: electric_charge_points
+    constraints:
+    - variable: hmrc_ct_capital_allowance_type
+      operator: ==
+      value: electric_charge_points
+      label: Capital allowance type
+  - value_id: enterprise_zones
+    label: Enterprise zones
+    ordinal: 4
+    row_number: 21
+    expected_row_header_column: A
+    expected_row_header: Enterprise zones
+    table_record_kind: detail
+    filters:
+      hmrc_ct_capital_allowance_type: enterprise_zones
+    constraints:
+    - variable: hmrc_ct_capital_allowance_type
+      operator: ==
+      value: enterprise_zones
+      label: Capital allowance type
+  - value_id: zero_emissions_goods_vehicles
+    label: Zero emissions goods vehicles
+    ordinal: 5
+    row_number: 22
+    expected_row_header_column: A
+    expected_row_header: Zero emissions goods vehicles
+    table_record_kind: detail
+    filters:
+      hmrc_ct_capital_allowance_type: zero_emissions_goods_vehicles
+    constraints:
+    - variable: hmrc_ct_capital_allowance_type
+      operator: ==
+      value: zero_emissions_goods_vehicles
+      label: Capital allowance type
+  - value_id: any
+    label: Any capital allowance or balancing charge (the 'Total capital allowances' row of Table 12B)
+    ordinal: 7
+    row_number: 24
+    expected_row_header_column: A
+    expected_row_header: Total capital allowances
+    table_record_kind: detail
+    filters:
+      hmrc_ct_capital_allowance_type: any
+    constraints:
+    - variable: hmrc_ct_capital_allowance_type
+      operator: ==
+      value: any
+      label: Capital allowance type
+  - value_id: annual_investment_allowance
+    label: Annual Investment Allowance (of which, of the total)
+    ordinal: 8
+    row_number: 25
+    expected_row_header_column: A
+    expected_row_header: of which Annual Investment Allowance
+    table_record_kind: detail
+    filters:
+      hmrc_ct_capital_allowance_type: annual_investment_allowance
+    constraints:
+    - variable: hmrc_ct_capital_allowance_type
+      operator: ==
+      value: annual_investment_allowance
+      label: Capital allowance type
+  measures:
+  - measure_id: companies
+    label: Number of companies, 2020-21
+    ordinal: 0
+    column: C
+    source_column_id: companies
+    expected_column_header_row: 16
+    expected_column_header: 2020-21
+    concept: hmrc.ct_companies
+    source_concept: hmrc.ct_companies
+    concept_relation: source_label
+    concept_authority: hmrc
+    concept_evidence_url: https://www.gov.uk/government/statistics/corporation-tax-statistics-2026
+    concept_evidence_notes: 'Table 12B (sheet ''Tables_12A,B''), column C: companies in each category,
+      rounded to the nearest 5 (A3 of the sheet). A cell printed [z] or [X] is no fact.'
+    unit: count
+    aggregation: sum
+    expected_cell_type: number
+- record_set_id: hmrc.ct_statistics_2026.table12a.fy2021_22
+  provenance_class: administrative
+  assertion: observation
+  record_set_spec_id: hmrc.ct_statistics_2026.table12a.fy2021_22.v1
+  source_record_id_prefix: hmrc.ct_statistics_2026.table12a.fy2021_22
+  sheet_name: Tables_12A,B
+  period_type: fiscal_year
+  period: 2021
+  period_coverage:
+    start_date: '2021-04-01'
+    end_date: '2022-03-31'
+    basis: fiscal
+    source_period_label: 2021-22
+    notes: HMRC labels the column by financial year (1 April to 31 March); all tables of the 2026 edition
+      were updated in September 2026 (Cover sheet).
+  geography_id: K02000001
+  geography_level: country
+  geography_name: United Kingdom
+  geography_vintage: current
+  entity: firm
+  entity_role: company
+  domain: corporation_tax
+  groupby_dimension: hmrc_ct_capital_allowance_type
+  rows:
+  - value_id: machinery_and_plant
+    label: Total machinery and plant (including full expensing)
+    ordinal: 0
+    row_number: 7
+    expected_row_header_column: A
+    expected_row_header: Total machinery and plant (including full expensing)
+    table_record_kind: detail
+    filters:
+      hmrc_ct_capital_allowance_type: machinery_and_plant
+    constraints:
+    - variable: hmrc_ct_capital_allowance_type
+      operator: ==
+      value: machinery_and_plant
+      label: Capital allowance type
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: Summary of capital allowances by year, 2019-20 to 2024-25
+      label: sheet title
+    - column: A
+      row: 3
+      expected_value: The first table presents a breakdown of types of capital allowances in £ millions,
+        the second table by the number of companies in each category rounded to the nearest 5
+      label: sheet description
+    - column: A
+      row: 4
+      expected_value: '[z] = not applicable, indicates the allowance, or a box on the CT600, was not available
+        in that year'
+      label: '[z] key'
+    - column: A
+      row: 5
+      expected_value: '[X] = confidential, and indicates information can''t be revealed in order to protect
+        taxpayer confidentiality'
+      label: '[X] key'
+    - column: A
+      row: 6
+      expected_value: 'Table 12A: Capital allowances minus balancing charges'
+      label: table title
+  - value_id: structures_and_buildings
+    label: Structures and buildings
+    ordinal: 1
+    row_number: 8
+    expected_row_header_column: A
+    expected_row_header: Structures and buildings
+    table_record_kind: detail
+    filters:
+      hmrc_ct_capital_allowance_type: structures_and_buildings
+    constraints:
+    - variable: hmrc_ct_capital_allowance_type
+      operator: ==
+      value: structures_and_buildings
+      label: Capital allowance type
+  - value_id: other_allowances_and_charges
+    label: Other allowances and charges
+    ordinal: 2
+    row_number: 9
+    expected_row_header_column: A
+    expected_row_header: Other allowances and charges
+    table_record_kind: detail
+    filters:
+      hmrc_ct_capital_allowance_type: other_allowances_and_charges
+    constraints:
+    - variable: hmrc_ct_capital_allowance_type
+      operator: ==
+      value: other_allowances_and_charges
+      label: Capital allowance type
+  - value_id: electric_charge_points
+    label: Electric charge points
+    ordinal: 3
+    row_number: 10
+    expected_row_header_column: A
+    expected_row_header: Electric charge points
+    table_record_kind: detail
+    filters:
+      hmrc_ct_capital_allowance_type: electric_charge_points
+    constraints:
+    - variable: hmrc_ct_capital_allowance_type
+      operator: ==
+      value: electric_charge_points
+      label: Capital allowance type
+  - value_id: zero_emissions_cars
+    label: Zero emissions cars
+    ordinal: 6
+    row_number: 13
+    expected_row_header_column: A
+    expected_row_header: Zero emissions cars
+    table_record_kind: detail
+    filters:
+      hmrc_ct_capital_allowance_type: zero_emissions_cars
+    constraints:
+    - variable: hmrc_ct_capital_allowance_type
+      operator: ==
+      value: zero_emissions_cars
+      label: Capital allowance type
+  - value_id: total
+    label: Total capital allowances
+    ordinal: 7
+    row_number: 14
+    expected_row_header_column: A
+    expected_row_header: Total capital allowances
+    table_record_kind: total
+  - value_id: annual_investment_allowance
+    label: Annual Investment Allowance (of which, of the total)
+    ordinal: 8
+    row_number: 15
+    expected_row_header_column: A
+    expected_row_header: of which Annual Investment Allowance
+    table_record_kind: detail
+    filters:
+      hmrc_ct_capital_allowance_type: annual_investment_allowance
+    constraints:
+    - variable: hmrc_ct_capital_allowance_type
+      operator: ==
+      value: annual_investment_allowance
+      label: Capital allowance type
+  measures:
+  - measure_id: amount
+    label: Capital allowances minus balancing charges, 2021-22
+    ordinal: 0
+    column: D
+    source_column_id: amount
+    expected_column_header_row: 6
+    expected_column_header: 2021-22
+    concept: hmrc.ct_capital_allowances
+    source_concept: hmrc.ct_capital_allowances
+    concept_relation: source_label
+    concept_authority: hmrc
+    concept_evidence_url: https://www.gov.uk/government/statistics/corporation-tax-statistics-2026
+    concept_evidence_notes: Table 12A (sheet 'Tables_12A,B'), column D, £ millions (A3). A cell printed
+      [z] or [X] is no fact.
+    unit: gbp
+    aggregation: sum
+    value_scale: 1000000
+    expected_cell_type: number
+- record_set_id: hmrc.ct_statistics_2026.table12b.fy2021_22
+  provenance_class: administrative
+  assertion: observation
+  record_set_spec_id: hmrc.ct_statistics_2026.table12b.fy2021_22.v1
+  source_record_id_prefix: hmrc.ct_statistics_2026.table12b.fy2021_22
+  sheet_name: Tables_12A,B
+  period_type: fiscal_year
+  period: 2021
+  period_coverage:
+    start_date: '2021-04-01'
+    end_date: '2022-03-31'
+    basis: fiscal
+    source_period_label: 2021-22
+    notes: HMRC labels the column by financial year (1 April to 31 March); all tables of the 2026 edition
+      were updated in September 2026 (Cover sheet).
+  geography_id: K02000001
+  geography_level: country
+  geography_name: United Kingdom
+  geography_vintage: current
+  entity: firm
+  entity_role: company
+  domain: corporation_tax
+  groupby_dimension: hmrc_ct_capital_allowance_type
+  rows:
+  - value_id: machinery_and_plant
+    label: Total machinery and plant (including full expensing)
+    ordinal: 0
+    row_number: 17
+    expected_row_header_column: A
+    expected_row_header: Total machinery and plant (including full expensing)
+    table_record_kind: detail
+    filters:
+      hmrc_ct_capital_allowance_type: machinery_and_plant
+    constraints:
+    - variable: hmrc_ct_capital_allowance_type
+      operator: ==
+      value: machinery_and_plant
+      label: Capital allowance type
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: Summary of capital allowances by year, 2019-20 to 2024-25
+      label: sheet title
+    - column: A
+      row: 3
+      expected_value: The first table presents a breakdown of types of capital allowances in £ millions,
+        the second table by the number of companies in each category rounded to the nearest 5
+      label: sheet description
+    - column: A
+      row: 4
+      expected_value: '[z] = not applicable, indicates the allowance, or a box on the CT600, was not available
+        in that year'
+      label: '[z] key'
+    - column: A
+      row: 5
+      expected_value: '[X] = confidential, and indicates information can''t be revealed in order to protect
+        taxpayer confidentiality'
+      label: '[X] key'
+    - column: A
+      row: 16
+      expected_value: 'Table 12B: Number of companies claiming capital allowances, or recording balancing
+        charges'
+      label: table title
+  - value_id: structures_and_buildings
+    label: Structures and buildings
+    ordinal: 1
+    row_number: 18
+    expected_row_header_column: A
+    expected_row_header: Structures and buildings
+    table_record_kind: detail
+    filters:
+      hmrc_ct_capital_allowance_type: structures_and_buildings
+    constraints:
+    - variable: hmrc_ct_capital_allowance_type
+      operator: ==
+      value: structures_and_buildings
+      label: Capital allowance type
+  - value_id: other_allowances_and_charges
+    label: Other allowances and charges
+    ordinal: 2
+    row_number: 19
+    expected_row_header_column: A
+    expected_row_header: Other allowances and charges
+    table_record_kind: detail
+    filters:
+      hmrc_ct_capital_allowance_type: other_allowances_and_charges
+    constraints:
+    - variable: hmrc_ct_capital_allowance_type
+      operator: ==
+      value: other_allowances_and_charges
+      label: Capital allowance type
+  - value_id: electric_charge_points
+    label: Electric charge points
+    ordinal: 3
+    row_number: 20
+    expected_row_header_column: A
+    expected_row_header: Electric charge points
+    table_record_kind: detail
+    filters:
+      hmrc_ct_capital_allowance_type: electric_charge_points
+    constraints:
+    - variable: hmrc_ct_capital_allowance_type
+      operator: ==
+      value: electric_charge_points
+      label: Capital allowance type
+  - value_id: zero_emissions_cars
+    label: Zero emissions cars
+    ordinal: 6
+    row_number: 23
+    expected_row_header_column: A
+    expected_row_header: Zero emissions cars
+    table_record_kind: detail
+    filters:
+      hmrc_ct_capital_allowance_type: zero_emissions_cars
+    constraints:
+    - variable: hmrc_ct_capital_allowance_type
+      operator: ==
+      value: zero_emissions_cars
+      label: Capital allowance type
+  - value_id: any
+    label: Any capital allowance or balancing charge (the 'Total capital allowances' row of Table 12B)
+    ordinal: 7
+    row_number: 24
+    expected_row_header_column: A
+    expected_row_header: Total capital allowances
+    table_record_kind: detail
+    filters:
+      hmrc_ct_capital_allowance_type: any
+    constraints:
+    - variable: hmrc_ct_capital_allowance_type
+      operator: ==
+      value: any
+      label: Capital allowance type
+  - value_id: annual_investment_allowance
+    label: Annual Investment Allowance (of which, of the total)
+    ordinal: 8
+    row_number: 25
+    expected_row_header_column: A
+    expected_row_header: of which Annual Investment Allowance
+    table_record_kind: detail
+    filters:
+      hmrc_ct_capital_allowance_type: annual_investment_allowance
+    constraints:
+    - variable: hmrc_ct_capital_allowance_type
+      operator: ==
+      value: annual_investment_allowance
+      label: Capital allowance type
+  measures:
+  - measure_id: companies
+    label: Number of companies, 2021-22
+    ordinal: 0
+    column: D
+    source_column_id: companies
+    expected_column_header_row: 16
+    expected_column_header: 2021-22
+    concept: hmrc.ct_companies
+    source_concept: hmrc.ct_companies
+    concept_relation: source_label
+    concept_authority: hmrc
+    concept_evidence_url: https://www.gov.uk/government/statistics/corporation-tax-statistics-2026
+    concept_evidence_notes: 'Table 12B (sheet ''Tables_12A,B''), column D: companies in each category,
+      rounded to the nearest 5 (A3 of the sheet). A cell printed [z] or [X] is no fact.'
+    unit: count
+    aggregation: sum
+    expected_cell_type: number
+- record_set_id: hmrc.ct_statistics_2026.table12a.fy2022_23
+  provenance_class: administrative
+  assertion: observation
+  record_set_spec_id: hmrc.ct_statistics_2026.table12a.fy2022_23.v1
+  source_record_id_prefix: hmrc.ct_statistics_2026.table12a.fy2022_23
+  sheet_name: Tables_12A,B
+  period_type: fiscal_year
+  period: 2022
+  period_coverage:
+    start_date: '2022-04-01'
+    end_date: '2023-03-31'
+    basis: fiscal
+    source_period_label: 2022-23
+    notes: HMRC labels the column by financial year (1 April to 31 March); all tables of the 2026 edition
+      were updated in September 2026 (Cover sheet).
+  geography_id: K02000001
+  geography_level: country
+  geography_name: United Kingdom
+  geography_vintage: current
+  entity: firm
+  entity_role: company
+  domain: corporation_tax
+  groupby_dimension: hmrc_ct_capital_allowance_type
+  rows:
+  - value_id: machinery_and_plant
+    label: Total machinery and plant (including full expensing)
+    ordinal: 0
+    row_number: 7
+    expected_row_header_column: A
+    expected_row_header: Total machinery and plant (including full expensing)
+    table_record_kind: detail
+    filters:
+      hmrc_ct_capital_allowance_type: machinery_and_plant
+    constraints:
+    - variable: hmrc_ct_capital_allowance_type
+      operator: ==
+      value: machinery_and_plant
+      label: Capital allowance type
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: Summary of capital allowances by year, 2019-20 to 2024-25
+      label: sheet title
+    - column: A
+      row: 3
+      expected_value: The first table presents a breakdown of types of capital allowances in £ millions,
+        the second table by the number of companies in each category rounded to the nearest 5
+      label: sheet description
+    - column: A
+      row: 4
+      expected_value: '[z] = not applicable, indicates the allowance, or a box on the CT600, was not available
+        in that year'
+      label: '[z] key'
+    - column: A
+      row: 5
+      expected_value: '[X] = confidential, and indicates information can''t be revealed in order to protect
+        taxpayer confidentiality'
+      label: '[X] key'
+    - column: A
+      row: 6
+      expected_value: 'Table 12A: Capital allowances minus balancing charges'
+      label: table title
+  - value_id: structures_and_buildings
+    label: Structures and buildings
+    ordinal: 1
+    row_number: 8
+    expected_row_header_column: A
+    expected_row_header: Structures and buildings
+    table_record_kind: detail
+    filters:
+      hmrc_ct_capital_allowance_type: structures_and_buildings
+    constraints:
+    - variable: hmrc_ct_capital_allowance_type
+      operator: ==
+      value: structures_and_buildings
+      label: Capital allowance type
+  - value_id: other_allowances_and_charges
+    label: Other allowances and charges
+    ordinal: 2
+    row_number: 9
+    expected_row_header_column: A
+    expected_row_header: Other allowances and charges
+    table_record_kind: detail
+    filters:
+      hmrc_ct_capital_allowance_type: other_allowances_and_charges
+    constraints:
+    - variable: hmrc_ct_capital_allowance_type
+      operator: ==
+      value: other_allowances_and_charges
+      label: Capital allowance type
+  - value_id: electric_charge_points
+    label: Electric charge points
+    ordinal: 3
+    row_number: 10
+    expected_row_header_column: A
+    expected_row_header: Electric charge points
+    table_record_kind: detail
+    filters:
+      hmrc_ct_capital_allowance_type: electric_charge_points
+    constraints:
+    - variable: hmrc_ct_capital_allowance_type
+      operator: ==
+      value: electric_charge_points
+      label: Capital allowance type
+  - value_id: zero_emissions_cars
+    label: Zero emissions cars
+    ordinal: 6
+    row_number: 13
+    expected_row_header_column: A
+    expected_row_header: Zero emissions cars
+    table_record_kind: detail
+    filters:
+      hmrc_ct_capital_allowance_type: zero_emissions_cars
+    constraints:
+    - variable: hmrc_ct_capital_allowance_type
+      operator: ==
+      value: zero_emissions_cars
+      label: Capital allowance type
+  - value_id: total
+    label: Total capital allowances
+    ordinal: 7
+    row_number: 14
+    expected_row_header_column: A
+    expected_row_header: Total capital allowances
+    table_record_kind: total
+  - value_id: annual_investment_allowance
+    label: Annual Investment Allowance (of which, of the total)
+    ordinal: 8
+    row_number: 15
+    expected_row_header_column: A
+    expected_row_header: of which Annual Investment Allowance
+    table_record_kind: detail
+    filters:
+      hmrc_ct_capital_allowance_type: annual_investment_allowance
+    constraints:
+    - variable: hmrc_ct_capital_allowance_type
+      operator: ==
+      value: annual_investment_allowance
+      label: Capital allowance type
+  measures:
+  - measure_id: amount
+    label: Capital allowances minus balancing charges, 2022-23
+    ordinal: 0
+    column: E
+    source_column_id: amount
+    expected_column_header_row: 6
+    expected_column_header: 2022-23
+    concept: hmrc.ct_capital_allowances
+    source_concept: hmrc.ct_capital_allowances
+    concept_relation: source_label
+    concept_authority: hmrc
+    concept_evidence_url: https://www.gov.uk/government/statistics/corporation-tax-statistics-2026
+    concept_evidence_notes: Table 12A (sheet 'Tables_12A,B'), column E, £ millions (A3). A cell printed
+      [z] or [X] is no fact.
+    unit: gbp
+    aggregation: sum
+    value_scale: 1000000
+    expected_cell_type: number
+- record_set_id: hmrc.ct_statistics_2026.table12b.fy2022_23
+  provenance_class: administrative
+  assertion: observation
+  record_set_spec_id: hmrc.ct_statistics_2026.table12b.fy2022_23.v1
+  source_record_id_prefix: hmrc.ct_statistics_2026.table12b.fy2022_23
+  sheet_name: Tables_12A,B
+  period_type: fiscal_year
+  period: 2022
+  period_coverage:
+    start_date: '2022-04-01'
+    end_date: '2023-03-31'
+    basis: fiscal
+    source_period_label: 2022-23
+    notes: HMRC labels the column by financial year (1 April to 31 March); all tables of the 2026 edition
+      were updated in September 2026 (Cover sheet).
+  geography_id: K02000001
+  geography_level: country
+  geography_name: United Kingdom
+  geography_vintage: current
+  entity: firm
+  entity_role: company
+  domain: corporation_tax
+  groupby_dimension: hmrc_ct_capital_allowance_type
+  rows:
+  - value_id: machinery_and_plant
+    label: Total machinery and plant (including full expensing)
+    ordinal: 0
+    row_number: 17
+    expected_row_header_column: A
+    expected_row_header: Total machinery and plant (including full expensing)
+    table_record_kind: detail
+    filters:
+      hmrc_ct_capital_allowance_type: machinery_and_plant
+    constraints:
+    - variable: hmrc_ct_capital_allowance_type
+      operator: ==
+      value: machinery_and_plant
+      label: Capital allowance type
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: Summary of capital allowances by year, 2019-20 to 2024-25
+      label: sheet title
+    - column: A
+      row: 3
+      expected_value: The first table presents a breakdown of types of capital allowances in £ millions,
+        the second table by the number of companies in each category rounded to the nearest 5
+      label: sheet description
+    - column: A
+      row: 4
+      expected_value: '[z] = not applicable, indicates the allowance, or a box on the CT600, was not available
+        in that year'
+      label: '[z] key'
+    - column: A
+      row: 5
+      expected_value: '[X] = confidential, and indicates information can''t be revealed in order to protect
+        taxpayer confidentiality'
+      label: '[X] key'
+    - column: A
+      row: 16
+      expected_value: 'Table 12B: Number of companies claiming capital allowances, or recording balancing
+        charges'
+      label: table title
+  - value_id: structures_and_buildings
+    label: Structures and buildings
+    ordinal: 1
+    row_number: 18
+    expected_row_header_column: A
+    expected_row_header: Structures and buildings
+    table_record_kind: detail
+    filters:
+      hmrc_ct_capital_allowance_type: structures_and_buildings
+    constraints:
+    - variable: hmrc_ct_capital_allowance_type
+      operator: ==
+      value: structures_and_buildings
+      label: Capital allowance type
+  - value_id: other_allowances_and_charges
+    label: Other allowances and charges
+    ordinal: 2
+    row_number: 19
+    expected_row_header_column: A
+    expected_row_header: Other allowances and charges
+    table_record_kind: detail
+    filters:
+      hmrc_ct_capital_allowance_type: other_allowances_and_charges
+    constraints:
+    - variable: hmrc_ct_capital_allowance_type
+      operator: ==
+      value: other_allowances_and_charges
+      label: Capital allowance type
+  - value_id: electric_charge_points
+    label: Electric charge points
+    ordinal: 3
+    row_number: 20
+    expected_row_header_column: A
+    expected_row_header: Electric charge points
+    table_record_kind: detail
+    filters:
+      hmrc_ct_capital_allowance_type: electric_charge_points
+    constraints:
+    - variable: hmrc_ct_capital_allowance_type
+      operator: ==
+      value: electric_charge_points
+      label: Capital allowance type
+  - value_id: zero_emissions_cars
+    label: Zero emissions cars
+    ordinal: 6
+    row_number: 23
+    expected_row_header_column: A
+    expected_row_header: Zero emissions cars
+    table_record_kind: detail
+    filters:
+      hmrc_ct_capital_allowance_type: zero_emissions_cars
+    constraints:
+    - variable: hmrc_ct_capital_allowance_type
+      operator: ==
+      value: zero_emissions_cars
+      label: Capital allowance type
+  - value_id: any
+    label: Any capital allowance or balancing charge (the 'Total capital allowances' row of Table 12B)
+    ordinal: 7
+    row_number: 24
+    expected_row_header_column: A
+    expected_row_header: Total capital allowances
+    table_record_kind: detail
+    filters:
+      hmrc_ct_capital_allowance_type: any
+    constraints:
+    - variable: hmrc_ct_capital_allowance_type
+      operator: ==
+      value: any
+      label: Capital allowance type
+  - value_id: annual_investment_allowance
+    label: Annual Investment Allowance (of which, of the total)
+    ordinal: 8
+    row_number: 25
+    expected_row_header_column: A
+    expected_row_header: of which Annual Investment Allowance
+    table_record_kind: detail
+    filters:
+      hmrc_ct_capital_allowance_type: annual_investment_allowance
+    constraints:
+    - variable: hmrc_ct_capital_allowance_type
+      operator: ==
+      value: annual_investment_allowance
+      label: Capital allowance type
+  measures:
+  - measure_id: companies
+    label: Number of companies, 2022-23
+    ordinal: 0
+    column: E
+    source_column_id: companies
+    expected_column_header_row: 16
+    expected_column_header: 2022-23
+    concept: hmrc.ct_companies
+    source_concept: hmrc.ct_companies
+    concept_relation: source_label
+    concept_authority: hmrc
+    concept_evidence_url: https://www.gov.uk/government/statistics/corporation-tax-statistics-2026
+    concept_evidence_notes: 'Table 12B (sheet ''Tables_12A,B''), column E: companies in each category,
+      rounded to the nearest 5 (A3 of the sheet). A cell printed [z] or [X] is no fact.'
+    unit: count
+    aggregation: sum
+    expected_cell_type: number
+- record_set_id: hmrc.ct_statistics_2026.table12a.fy2023_24
+  provenance_class: administrative
+  assertion: observation
+  record_set_spec_id: hmrc.ct_statistics_2026.table12a.fy2023_24.v1
+  source_record_id_prefix: hmrc.ct_statistics_2026.table12a.fy2023_24
+  sheet_name: Tables_12A,B
+  period_type: fiscal_year
+  period: 2023
+  period_coverage:
+    start_date: '2023-04-01'
+    end_date: '2024-03-31'
+    basis: fiscal
+    source_period_label: 2023-24
+    notes: HMRC labels the column by financial year (1 April to 31 March); all tables of the 2026 edition
+      were updated in September 2026 (Cover sheet).
+  geography_id: K02000001
+  geography_level: country
+  geography_name: United Kingdom
+  geography_vintage: current
+  entity: firm
+  entity_role: company
+  domain: corporation_tax
+  groupby_dimension: hmrc_ct_capital_allowance_type
+  rows:
+  - value_id: machinery_and_plant
+    label: Total machinery and plant (including full expensing)
+    ordinal: 0
+    row_number: 7
+    expected_row_header_column: A
+    expected_row_header: Total machinery and plant (including full expensing)
+    table_record_kind: detail
+    filters:
+      hmrc_ct_capital_allowance_type: machinery_and_plant
+    constraints:
+    - variable: hmrc_ct_capital_allowance_type
+      operator: ==
+      value: machinery_and_plant
+      label: Capital allowance type
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: Summary of capital allowances by year, 2019-20 to 2024-25
+      label: sheet title
+    - column: A
+      row: 3
+      expected_value: The first table presents a breakdown of types of capital allowances in £ millions,
+        the second table by the number of companies in each category rounded to the nearest 5
+      label: sheet description
+    - column: A
+      row: 4
+      expected_value: '[z] = not applicable, indicates the allowance, or a box on the CT600, was not available
+        in that year'
+      label: '[z] key'
+    - column: A
+      row: 5
+      expected_value: '[X] = confidential, and indicates information can''t be revealed in order to protect
+        taxpayer confidentiality'
+      label: '[X] key'
+    - column: A
+      row: 6
+      expected_value: 'Table 12A: Capital allowances minus balancing charges'
+      label: table title
+  - value_id: structures_and_buildings
+    label: Structures and buildings
+    ordinal: 1
+    row_number: 8
+    expected_row_header_column: A
+    expected_row_header: Structures and buildings
+    table_record_kind: detail
+    filters:
+      hmrc_ct_capital_allowance_type: structures_and_buildings
+    constraints:
+    - variable: hmrc_ct_capital_allowance_type
+      operator: ==
+      value: structures_and_buildings
+      label: Capital allowance type
+  - value_id: other_allowances_and_charges
+    label: Other allowances and charges
+    ordinal: 2
+    row_number: 9
+    expected_row_header_column: A
+    expected_row_header: Other allowances and charges
+    table_record_kind: detail
+    filters:
+      hmrc_ct_capital_allowance_type: other_allowances_and_charges
+    constraints:
+    - variable: hmrc_ct_capital_allowance_type
+      operator: ==
+      value: other_allowances_and_charges
+      label: Capital allowance type
+  - value_id: electric_charge_points
+    label: Electric charge points
+    ordinal: 3
+    row_number: 10
+    expected_row_header_column: A
+    expected_row_header: Electric charge points
+    table_record_kind: detail
+    filters:
+      hmrc_ct_capital_allowance_type: electric_charge_points
+    constraints:
+    - variable: hmrc_ct_capital_allowance_type
+      operator: ==
+      value: electric_charge_points
+      label: Capital allowance type
+  - value_id: zero_emissions_cars
+    label: Zero emissions cars
+    ordinal: 6
+    row_number: 13
+    expected_row_header_column: A
+    expected_row_header: Zero emissions cars
+    table_record_kind: detail
+    filters:
+      hmrc_ct_capital_allowance_type: zero_emissions_cars
+    constraints:
+    - variable: hmrc_ct_capital_allowance_type
+      operator: ==
+      value: zero_emissions_cars
+      label: Capital allowance type
+  - value_id: total
+    label: Total capital allowances
+    ordinal: 7
+    row_number: 14
+    expected_row_header_column: A
+    expected_row_header: Total capital allowances
+    table_record_kind: total
+  - value_id: annual_investment_allowance
+    label: Annual Investment Allowance (of which, of the total)
+    ordinal: 8
+    row_number: 15
+    expected_row_header_column: A
+    expected_row_header: of which Annual Investment Allowance
+    table_record_kind: detail
+    filters:
+      hmrc_ct_capital_allowance_type: annual_investment_allowance
+    constraints:
+    - variable: hmrc_ct_capital_allowance_type
+      operator: ==
+      value: annual_investment_allowance
+      label: Capital allowance type
+  measures:
+  - measure_id: amount
+    label: Capital allowances minus balancing charges, 2023-24
+    ordinal: 0
+    column: F
+    source_column_id: amount
+    expected_column_header_row: 6
+    expected_column_header: 2023-24
+    concept: hmrc.ct_capital_allowances
+    source_concept: hmrc.ct_capital_allowances
+    concept_relation: source_label
+    concept_authority: hmrc
+    concept_evidence_url: https://www.gov.uk/government/statistics/corporation-tax-statistics-2026
+    concept_evidence_notes: Table 12A (sheet 'Tables_12A,B'), column F, £ millions (A3). A cell printed
+      [z] or [X] is no fact.
+    unit: gbp
+    aggregation: sum
+    value_scale: 1000000
+    expected_cell_type: number
+- record_set_id: hmrc.ct_statistics_2026.table12b.fy2023_24
+  provenance_class: administrative
+  assertion: observation
+  record_set_spec_id: hmrc.ct_statistics_2026.table12b.fy2023_24.v1
+  source_record_id_prefix: hmrc.ct_statistics_2026.table12b.fy2023_24
+  sheet_name: Tables_12A,B
+  period_type: fiscal_year
+  period: 2023
+  period_coverage:
+    start_date: '2023-04-01'
+    end_date: '2024-03-31'
+    basis: fiscal
+    source_period_label: 2023-24
+    notes: HMRC labels the column by financial year (1 April to 31 March); all tables of the 2026 edition
+      were updated in September 2026 (Cover sheet).
+  geography_id: K02000001
+  geography_level: country
+  geography_name: United Kingdom
+  geography_vintage: current
+  entity: firm
+  entity_role: company
+  domain: corporation_tax
+  groupby_dimension: hmrc_ct_capital_allowance_type
+  rows:
+  - value_id: machinery_and_plant
+    label: Total machinery and plant (including full expensing)
+    ordinal: 0
+    row_number: 17
+    expected_row_header_column: A
+    expected_row_header: Total machinery and plant (including full expensing)
+    table_record_kind: detail
+    filters:
+      hmrc_ct_capital_allowance_type: machinery_and_plant
+    constraints:
+    - variable: hmrc_ct_capital_allowance_type
+      operator: ==
+      value: machinery_and_plant
+      label: Capital allowance type
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: Summary of capital allowances by year, 2019-20 to 2024-25
+      label: sheet title
+    - column: A
+      row: 3
+      expected_value: The first table presents a breakdown of types of capital allowances in £ millions,
+        the second table by the number of companies in each category rounded to the nearest 5
+      label: sheet description
+    - column: A
+      row: 4
+      expected_value: '[z] = not applicable, indicates the allowance, or a box on the CT600, was not available
+        in that year'
+      label: '[z] key'
+    - column: A
+      row: 5
+      expected_value: '[X] = confidential, and indicates information can''t be revealed in order to protect
+        taxpayer confidentiality'
+      label: '[X] key'
+    - column: A
+      row: 16
+      expected_value: 'Table 12B: Number of companies claiming capital allowances, or recording balancing
+        charges'
+      label: table title
+  - value_id: structures_and_buildings
+    label: Structures and buildings
+    ordinal: 1
+    row_number: 18
+    expected_row_header_column: A
+    expected_row_header: Structures and buildings
+    table_record_kind: detail
+    filters:
+      hmrc_ct_capital_allowance_type: structures_and_buildings
+    constraints:
+    - variable: hmrc_ct_capital_allowance_type
+      operator: ==
+      value: structures_and_buildings
+      label: Capital allowance type
+  - value_id: other_allowances_and_charges
+    label: Other allowances and charges
+    ordinal: 2
+    row_number: 19
+    expected_row_header_column: A
+    expected_row_header: Other allowances and charges
+    table_record_kind: detail
+    filters:
+      hmrc_ct_capital_allowance_type: other_allowances_and_charges
+    constraints:
+    - variable: hmrc_ct_capital_allowance_type
+      operator: ==
+      value: other_allowances_and_charges
+      label: Capital allowance type
+  - value_id: electric_charge_points
+    label: Electric charge points
+    ordinal: 3
+    row_number: 20
+    expected_row_header_column: A
+    expected_row_header: Electric charge points
+    table_record_kind: detail
+    filters:
+      hmrc_ct_capital_allowance_type: electric_charge_points
+    constraints:
+    - variable: hmrc_ct_capital_allowance_type
+      operator: ==
+      value: electric_charge_points
+      label: Capital allowance type
+  - value_id: zero_emissions_cars
+    label: Zero emissions cars
+    ordinal: 6
+    row_number: 23
+    expected_row_header_column: A
+    expected_row_header: Zero emissions cars
+    table_record_kind: detail
+    filters:
+      hmrc_ct_capital_allowance_type: zero_emissions_cars
+    constraints:
+    - variable: hmrc_ct_capital_allowance_type
+      operator: ==
+      value: zero_emissions_cars
+      label: Capital allowance type
+  - value_id: any
+    label: Any capital allowance or balancing charge (the 'Total capital allowances' row of Table 12B)
+    ordinal: 7
+    row_number: 24
+    expected_row_header_column: A
+    expected_row_header: Total capital allowances
+    table_record_kind: detail
+    filters:
+      hmrc_ct_capital_allowance_type: any
+    constraints:
+    - variable: hmrc_ct_capital_allowance_type
+      operator: ==
+      value: any
+      label: Capital allowance type
+  - value_id: annual_investment_allowance
+    label: Annual Investment Allowance (of which, of the total)
+    ordinal: 8
+    row_number: 25
+    expected_row_header_column: A
+    expected_row_header: of which Annual Investment Allowance
+    table_record_kind: detail
+    filters:
+      hmrc_ct_capital_allowance_type: annual_investment_allowance
+    constraints:
+    - variable: hmrc_ct_capital_allowance_type
+      operator: ==
+      value: annual_investment_allowance
+      label: Capital allowance type
+  measures:
+  - measure_id: companies
+    label: Number of companies, 2023-24
+    ordinal: 0
+    column: F
+    source_column_id: companies
+    expected_column_header_row: 16
+    expected_column_header: 2023-24
+    concept: hmrc.ct_companies
+    source_concept: hmrc.ct_companies
+    concept_relation: source_label
+    concept_authority: hmrc
+    concept_evidence_url: https://www.gov.uk/government/statistics/corporation-tax-statistics-2026
+    concept_evidence_notes: 'Table 12B (sheet ''Tables_12A,B''), column F: companies in each category,
+      rounded to the nearest 5 (A3 of the sheet). A cell printed [z] or [X] is no fact.'
+    unit: count
+    aggregation: sum
+    expected_cell_type: number
+- record_set_id: hmrc.ct_statistics_2026.table12a.fy2024_25
+  provenance_class: administrative
+  assertion: observation
+  record_set_spec_id: hmrc.ct_statistics_2026.table12a.fy2024_25.v1
+  source_record_id_prefix: hmrc.ct_statistics_2026.table12a.fy2024_25
+  sheet_name: Tables_12A,B
+  period_type: fiscal_year
+  period: 2024
+  period_coverage:
+    start_date: '2024-04-01'
+    end_date: '2025-03-31'
+    basis: fiscal
+    source_period_label: 2024-25
+    notes: HMRC labels the column by financial year (1 April to 31 March); all tables of the 2026 edition
+      were updated in September 2026 (Cover sheet).
+  geography_id: K02000001
+  geography_level: country
+  geography_name: United Kingdom
+  geography_vintage: current
+  entity: firm
+  entity_role: company
+  domain: corporation_tax
+  groupby_dimension: hmrc_ct_capital_allowance_type
+  rows:
+  - value_id: machinery_and_plant
+    label: Total machinery and plant (including full expensing)
+    ordinal: 0
+    row_number: 7
+    expected_row_header_column: A
+    expected_row_header: Total machinery and plant (including full expensing)
+    table_record_kind: detail
+    filters:
+      hmrc_ct_capital_allowance_type: machinery_and_plant
+    constraints:
+    - variable: hmrc_ct_capital_allowance_type
+      operator: ==
+      value: machinery_and_plant
+      label: Capital allowance type
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: Summary of capital allowances by year, 2019-20 to 2024-25
+      label: sheet title
+    - column: A
+      row: 3
+      expected_value: The first table presents a breakdown of types of capital allowances in £ millions,
+        the second table by the number of companies in each category rounded to the nearest 5
+      label: sheet description
+    - column: A
+      row: 4
+      expected_value: '[z] = not applicable, indicates the allowance, or a box on the CT600, was not available
+        in that year'
+      label: '[z] key'
+    - column: A
+      row: 5
+      expected_value: '[X] = confidential, and indicates information can''t be revealed in order to protect
+        taxpayer confidentiality'
+      label: '[X] key'
+    - column: A
+      row: 6
+      expected_value: 'Table 12A: Capital allowances minus balancing charges'
+      label: table title
+  - value_id: structures_and_buildings
+    label: Structures and buildings
+    ordinal: 1
+    row_number: 8
+    expected_row_header_column: A
+    expected_row_header: Structures and buildings
+    table_record_kind: detail
+    filters:
+      hmrc_ct_capital_allowance_type: structures_and_buildings
+    constraints:
+    - variable: hmrc_ct_capital_allowance_type
+      operator: ==
+      value: structures_and_buildings
+      label: Capital allowance type
+  - value_id: other_allowances_and_charges
+    label: Other allowances and charges
+    ordinal: 2
+    row_number: 9
+    expected_row_header_column: A
+    expected_row_header: Other allowances and charges
+    table_record_kind: detail
+    filters:
+      hmrc_ct_capital_allowance_type: other_allowances_and_charges
+    constraints:
+    - variable: hmrc_ct_capital_allowance_type
+      operator: ==
+      value: other_allowances_and_charges
+      label: Capital allowance type
+  - value_id: electric_charge_points
+    label: Electric charge points
+    ordinal: 3
+    row_number: 10
+    expected_row_header_column: A
+    expected_row_header: Electric charge points
+    table_record_kind: detail
+    filters:
+      hmrc_ct_capital_allowance_type: electric_charge_points
+    constraints:
+    - variable: hmrc_ct_capital_allowance_type
+      operator: ==
+      value: electric_charge_points
+      label: Capital allowance type
+  - value_id: enterprise_zones
+    label: Enterprise zones
+    ordinal: 4
+    row_number: 11
+    expected_row_header_column: A
+    expected_row_header: Enterprise zones
+    table_record_kind: detail
+    filters:
+      hmrc_ct_capital_allowance_type: enterprise_zones
+    constraints:
+    - variable: hmrc_ct_capital_allowance_type
+      operator: ==
+      value: enterprise_zones
+      label: Capital allowance type
+  - value_id: zero_emissions_goods_vehicles
+    label: Zero emissions goods vehicles
+    ordinal: 5
+    row_number: 12
+    expected_row_header_column: A
+    expected_row_header: Zero emissions goods vehicles
+    table_record_kind: detail
+    filters:
+      hmrc_ct_capital_allowance_type: zero_emissions_goods_vehicles
+    constraints:
+    - variable: hmrc_ct_capital_allowance_type
+      operator: ==
+      value: zero_emissions_goods_vehicles
+      label: Capital allowance type
+  - value_id: zero_emissions_cars
+    label: Zero emissions cars
+    ordinal: 6
+    row_number: 13
+    expected_row_header_column: A
+    expected_row_header: Zero emissions cars
+    table_record_kind: detail
+    filters:
+      hmrc_ct_capital_allowance_type: zero_emissions_cars
+    constraints:
+    - variable: hmrc_ct_capital_allowance_type
+      operator: ==
+      value: zero_emissions_cars
+      label: Capital allowance type
+  - value_id: total
+    label: Total capital allowances
+    ordinal: 7
+    row_number: 14
+    expected_row_header_column: A
+    expected_row_header: Total capital allowances
+    table_record_kind: total
+  - value_id: annual_investment_allowance
+    label: Annual Investment Allowance (of which, of the total)
+    ordinal: 8
+    row_number: 15
+    expected_row_header_column: A
+    expected_row_header: of which Annual Investment Allowance
+    table_record_kind: detail
+    filters:
+      hmrc_ct_capital_allowance_type: annual_investment_allowance
+    constraints:
+    - variable: hmrc_ct_capital_allowance_type
+      operator: ==
+      value: annual_investment_allowance
+      label: Capital allowance type
+  measures:
+  - measure_id: amount
+    label: Capital allowances minus balancing charges, 2024-25
+    ordinal: 0
+    column: G
+    source_column_id: amount
+    expected_column_header_row: 6
+    expected_column_header: 2024-25
+    concept: hmrc.ct_capital_allowances
+    source_concept: hmrc.ct_capital_allowances
+    concept_relation: source_label
+    concept_authority: hmrc
+    concept_evidence_url: https://www.gov.uk/government/statistics/corporation-tax-statistics-2026
+    concept_evidence_notes: Table 12A (sheet 'Tables_12A,B'), column G, £ millions (A3). A cell printed
+      [z] or [X] is no fact.
+    unit: gbp
+    aggregation: sum
+    value_scale: 1000000
+    expected_cell_type: number
+- record_set_id: hmrc.ct_statistics_2026.table12b.fy2024_25
+  provenance_class: administrative
+  assertion: observation
+  record_set_spec_id: hmrc.ct_statistics_2026.table12b.fy2024_25.v1
+  source_record_id_prefix: hmrc.ct_statistics_2026.table12b.fy2024_25
+  sheet_name: Tables_12A,B
+  period_type: fiscal_year
+  period: 2024
+  period_coverage:
+    start_date: '2024-04-01'
+    end_date: '2025-03-31'
+    basis: fiscal
+    source_period_label: 2024-25
+    notes: HMRC labels the column by financial year (1 April to 31 March); all tables of the 2026 edition
+      were updated in September 2026 (Cover sheet).
+  geography_id: K02000001
+  geography_level: country
+  geography_name: United Kingdom
+  geography_vintage: current
+  entity: firm
+  entity_role: company
+  domain: corporation_tax
+  groupby_dimension: hmrc_ct_capital_allowance_type
+  rows:
+  - value_id: machinery_and_plant
+    label: Total machinery and plant (including full expensing)
+    ordinal: 0
+    row_number: 17
+    expected_row_header_column: A
+    expected_row_header: Total machinery and plant (including full expensing)
+    table_record_kind: detail
+    filters:
+      hmrc_ct_capital_allowance_type: machinery_and_plant
+    constraints:
+    - variable: hmrc_ct_capital_allowance_type
+      operator: ==
+      value: machinery_and_plant
+      label: Capital allowance type
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: Summary of capital allowances by year, 2019-20 to 2024-25
+      label: sheet title
+    - column: A
+      row: 3
+      expected_value: The first table presents a breakdown of types of capital allowances in £ millions,
+        the second table by the number of companies in each category rounded to the nearest 5
+      label: sheet description
+    - column: A
+      row: 4
+      expected_value: '[z] = not applicable, indicates the allowance, or a box on the CT600, was not available
+        in that year'
+      label: '[z] key'
+    - column: A
+      row: 5
+      expected_value: '[X] = confidential, and indicates information can''t be revealed in order to protect
+        taxpayer confidentiality'
+      label: '[X] key'
+    - column: A
+      row: 16
+      expected_value: 'Table 12B: Number of companies claiming capital allowances, or recording balancing
+        charges'
+      label: table title
+  - value_id: structures_and_buildings
+    label: Structures and buildings
+    ordinal: 1
+    row_number: 18
+    expected_row_header_column: A
+    expected_row_header: Structures and buildings
+    table_record_kind: detail
+    filters:
+      hmrc_ct_capital_allowance_type: structures_and_buildings
+    constraints:
+    - variable: hmrc_ct_capital_allowance_type
+      operator: ==
+      value: structures_and_buildings
+      label: Capital allowance type
+  - value_id: other_allowances_and_charges
+    label: Other allowances and charges
+    ordinal: 2
+    row_number: 19
+    expected_row_header_column: A
+    expected_row_header: Other allowances and charges
+    table_record_kind: detail
+    filters:
+      hmrc_ct_capital_allowance_type: other_allowances_and_charges
+    constraints:
+    - variable: hmrc_ct_capital_allowance_type
+      operator: ==
+      value: other_allowances_and_charges
+      label: Capital allowance type
+  - value_id: electric_charge_points
+    label: Electric charge points
+    ordinal: 3
+    row_number: 20
+    expected_row_header_column: A
+    expected_row_header: Electric charge points
+    table_record_kind: detail
+    filters:
+      hmrc_ct_capital_allowance_type: electric_charge_points
+    constraints:
+    - variable: hmrc_ct_capital_allowance_type
+      operator: ==
+      value: electric_charge_points
+      label: Capital allowance type
+  - value_id: enterprise_zones
+    label: Enterprise zones
+    ordinal: 4
+    row_number: 21
+    expected_row_header_column: A
+    expected_row_header: Enterprise zones
+    table_record_kind: detail
+    filters:
+      hmrc_ct_capital_allowance_type: enterprise_zones
+    constraints:
+    - variable: hmrc_ct_capital_allowance_type
+      operator: ==
+      value: enterprise_zones
+      label: Capital allowance type
+  - value_id: zero_emissions_goods_vehicles
+    label: Zero emissions goods vehicles
+    ordinal: 5
+    row_number: 22
+    expected_row_header_column: A
+    expected_row_header: Zero emissions goods vehicles
+    table_record_kind: detail
+    filters:
+      hmrc_ct_capital_allowance_type: zero_emissions_goods_vehicles
+    constraints:
+    - variable: hmrc_ct_capital_allowance_type
+      operator: ==
+      value: zero_emissions_goods_vehicles
+      label: Capital allowance type
+  - value_id: zero_emissions_cars
+    label: Zero emissions cars
+    ordinal: 6
+    row_number: 23
+    expected_row_header_column: A
+    expected_row_header: Zero emissions cars
+    table_record_kind: detail
+    filters:
+      hmrc_ct_capital_allowance_type: zero_emissions_cars
+    constraints:
+    - variable: hmrc_ct_capital_allowance_type
+      operator: ==
+      value: zero_emissions_cars
+      label: Capital allowance type
+  - value_id: any
+    label: Any capital allowance or balancing charge (the 'Total capital allowances' row of Table 12B)
+    ordinal: 7
+    row_number: 24
+    expected_row_header_column: A
+    expected_row_header: Total capital allowances
+    table_record_kind: detail
+    filters:
+      hmrc_ct_capital_allowance_type: any
+    constraints:
+    - variable: hmrc_ct_capital_allowance_type
+      operator: ==
+      value: any
+      label: Capital allowance type
+  - value_id: annual_investment_allowance
+    label: Annual Investment Allowance (of which, of the total)
+    ordinal: 8
+    row_number: 25
+    expected_row_header_column: A
+    expected_row_header: of which Annual Investment Allowance
+    table_record_kind: detail
+    filters:
+      hmrc_ct_capital_allowance_type: annual_investment_allowance
+    constraints:
+    - variable: hmrc_ct_capital_allowance_type
+      operator: ==
+      value: annual_investment_allowance
+      label: Capital allowance type
+  measures:
+  - measure_id: companies
+    label: Number of companies, 2024-25
+    ordinal: 0
+    column: G
+    source_column_id: companies
+    expected_column_header_row: 16
+    expected_column_header: 2024-25
+    concept: hmrc.ct_companies
+    source_concept: hmrc.ct_companies
+    concept_relation: source_label
+    concept_authority: hmrc
+    concept_evidence_url: https://www.gov.uk/government/statistics/corporation-tax-statistics-2026
+    concept_evidence_notes: 'Table 12B (sheet ''Tables_12A,B''), column G: companies in each category,
+      rounded to the nearest 5 (A3 of the sheet). A cell printed [z] or [X] is no fact.'
+    unit: count
+    aggregation: sum
+    expected_cell_type: number

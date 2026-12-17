@@ -1486,6 +1486,33 @@ SOURCE_PACKAGE_ALIASES = {
     "voa-ndr-property-types-2026": Path("voa/ndr_property_types_2026"),
     "voa-ndr-stock-count-by-area-2026": Path("voa/ndr_stock_count_by_area_2026"),
     "voa-ndr-stock-rv-by-area-2026": Path("voa/ndr_stock_rv_by_area_2026"),
+    "hmrc-corporation-tax-receipts-by-type-2026": Path(
+        "hmrc/corporation_tax_receipts_by_type_2026"
+    ),
+    "hmrc-corporation-tax-receipts-by-sic-section-2026": Path(
+        "hmrc/corporation_tax_receipts_by_sic_section_2026"
+    ),
+    "hmrc-corporation-tax-profits-losses-2026": Path(
+        "hmrc/corporation_tax_profits_losses_2026"
+    ),
+    "hmrc-corporation-tax-profits-losses-by-sic-section-2026": Path(
+        "hmrc/corporation_tax_profits_losses_by_sic_section_2026"
+    ),
+    "hmrc-corporation-tax-turnover-bands-2026": Path(
+        "hmrc/corporation_tax_turnover_bands_2026"
+    ),
+    "hmrc-corporation-tax-company-size-2026": Path(
+        "hmrc/corporation_tax_company_size_2026"
+    ),
+    "hmrc-corporation-tax-capital-allowances-2026": Path(
+        "hmrc/corporation_tax_capital_allowances_2026"
+    ),
+    "hmrc-corporation-tax-capital-allowances-qualifying-expenditure-2026": Path(
+        "hmrc/corporation_tax_capital_allowances_qualifying_expenditure_2026"
+    ),
+    "hmrc-employment-allowance-take-up-2025-26": Path(
+        "hmrc/employment_allowance_take_up_2025_26"
+    ),
     "usda-fns-nslp-national-monthly": Path("usda_fns/nslp_national_monthly"),
     "usda-fns-nslp-state-cash-payments": Path("usda_fns/nslp_state_cash_payments"),
     "usda-fns-sbp-national-monthly": Path("usda_fns/sbp_national_monthly"),

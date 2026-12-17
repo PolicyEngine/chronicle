@@ -29,9 +29,13 @@
 # voa-ndr-rv-bands-sector-* packages read (checked); and the 36 rows of authorities with
 # an abolished year (2019, 2021 or 2023), such as Corby or Allerdale. The tables keep
 # printing those through 2026 beside the unitary authorities that replaced them (Corby,
-# East Northamptonshire, Kettering and Wellingborough sum to North Northamptonshire), and
-# the files on disk do not say what an abolished row counts after abolition, so they would
-# double count. 1074 facts.
+# East Northamptonshire, Kettering and Wellingborough sum to North Northamptonshire). The
+# metadata defines abolished_year as the 'Calendar year that abolished areas were replaced
+# with new areas due to local authority structural changes' (the release's Metadata zip
+# (ndr_stock_metadata_2026.zip, https://assets.publishing.service.gov.uk/media/69f9be98097
+# 169e6a7a76fb8/ndr_stock_metadata_2026.zip, 134,689 bytes, sha256 2580175a…a446f, read 17
+# December 2026), whose ndr_sop_variable_names.csv), so those rows would double count
+# their successors. 1074 facts.
 #
 # The unit counted is a rateable property (hereditament), not a firm: the facts carry
 # entity firm only because Chronicle has no property entity, with entity_role

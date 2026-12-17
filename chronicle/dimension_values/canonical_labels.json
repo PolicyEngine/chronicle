@@ -8224,8 +8224,36 @@
       "band_20000_30000": "Total income from GBP 20 000 to GBP 30 000",
       "band_500000_1000000": "Total income from GBP 500 000 to GBP 1 000 000"
     },
+    "hmrc_corporate_tax_type": {
+      "onshore_and_offshore_corporation_tax": "Total onshore and offshore Corporation Tax"
+    },
     "hmrc_ct_liability_status": {
       "positive": "Companies with more than £0 tax payable"
+    },
+    "hmrc_ct_return_line": {
+      "ct_chargeable": "Corporation Tax chargeable",
+      "gross_chargeable_gains": "Gross chargeable gains",
+      "group_relief": "Group relief including carried forward group relief",
+      "in_year_and_brought_forward_losses": "In-year and brought forward losses claimed against profits",
+      "non_trade_deficits": "Non-trade deficits on loan relationships and derivative contracts",
+      "other_deductions": "Other deductions",
+      "other_taxable_income": "Other taxable income",
+      "profits_chargeable": "Profits chargeable to Corporation Tax",
+      "total_deductions_and_reliefs": "Total deductions and reliefs",
+      "total_taxable_income": "Total taxable income",
+      "trading_losses_arising_in_year": "Trading losses arising in-year",
+      "trading_profits": "Trading profits"
+    },
+    "hmrc_ct_sector": {
+      "overseas_unclassified_dormant_non_trading": "Overseas; unclassified, dormant and non-trading (HMRC row U)"
+    },
+    "hmrc_ea_employer_size_band": {
+      "10_49": "10 to 49 employees",
+      "1_9": "1 to 9 employees",
+      "50_249": "50 to 249 employees"
+    },
+    "hmrc_ea_sector": {
+      "b_d_e_o_u_other": "Other: SIC 2007 sections B, D, E, O and U combined (HMRC 'Other')"
     },
     "household_income_band": {
       "all_dwellings": "All dwellings",
@@ -13320,6 +13348,7 @@
       "99": "Activities of extraterritorial organisations and bodies"
     },
     "sic2007_industry": {
+      "b_d_e_o_u_other": "Other: SIC 2007 sections B, D, E, O and U combined (HMRC 'Other')",
       "division_01": "Crop and animal production, hunting and related service activities",
       "division_02": "Forestry and logging",
       "division_03": "Fishing and aquaculture",
@@ -13428,7 +13457,8 @@
       "section_u": "Activities of extraterritorial organisations and bodies",
       "summary_all_classified": "All Industries and Services, as ASHE Table 4 prints it",
       "summary_index_of_production": "All Index of Production industries (SIC 2007 sections B to E)",
-      "summary_service_industries": "All service industries (SIC 2007 sections G to U)"
+      "summary_service_industries": "All service industries (SIC 2007 sections G to U)",
+      "total": "All employers"
     },
     "sic2007_section": {
       "A": "Agriculture, Forestry and Fishing",

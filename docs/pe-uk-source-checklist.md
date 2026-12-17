@@ -710,7 +710,7 @@ One package adds 487 facts; field contracts and caveats are in
 Published sources that Microcosm's UK firm build reads. Eighteen packages add 16,970 facts;
 field contracts, overlaps and what is left for wave 2 are in
 [`docs/data-sources/uk-firm-sources-wave1-483.md`](data-sources/uk-firm-sources-wave1-483.md).
-Wave 2 (chronicle#484) adds four packages and 11,798 facts from the same files; its choices are
+Wave 2 (chronicle#484) adds thirteen packages and 12,936 facts; its choices are
 in [`docs/data-sources/uk-firm-sources-wave2-484.md`](data-sources/uk-firm-sources-wave2-484.md).
 
 - **UK Business 2025, Tables 12, 13 and 15** (`ons-uk-business-legal-status-industry-employment-2025`,
@@ -736,7 +736,7 @@ in [`docs/data-sources/uk-firm-sources-wave2-484.md`](data-sources/uk-firm-sourc
   RD1, RD4 and RD6 2024-25.
 - **HMRC Employment Allowance take-up, 2024 to 2025** (`hmrc-employment-allowance-take-up-2024-25`,
   99 facts). By sector, region and employer size, 2022-23 to 2024-25. The 2025 to 2026 edition
-  (30 June 2026) is newer and not yet registered.
+  (30 June 2026) supplies only its new tax year (chronicle#484).
 - **ASHE Table 4.7a, 2025 revised** (`ons-ashe-table4-annual-pay-gross-2025-revised`, 9,108
   facts). Gross annual pay and jobs by SIC 2007 section and division, as Tables 2 and 6.
 - **VOA non-domestic rating stock, March 2026, Tables SOP2.1 to SOP2.3**
@@ -750,8 +750,14 @@ in [`docs/data-sources/uk-firm-sources-wave2-484.md`](data-sources/uk-firm-sourc
 - **VOA non-domestic rating stock, Tables SOP3.1 and SOP3.2** (`voa-ndr-stock-count-by-area-2026`,
   `voa-ndr-stock-rv-by-area-2026`; 1,074 facts each; chronicle#484). Properties and total
   rateable value by area at 31 March 2024 to 2026, the 2023 rating list's years.
-- Not yet ported: Employment Allowance 2025 to 2026 (its file awaits download), and the supply
-  and use tables' product uses.
+- **HMRC Corporation Tax statistics 2026, Tables 1A, 1B, 3A/B, 5A/B, 10A/B, 11A/B, 12A/B and
+  14A/B** (eight `hmrc-corporation-tax-*-2026` packages, 1,104 facts; chronicle#484). Receipts by
+  type and SIC section, profits, losses and deductions, turnover bands, company size and capital
+  allowances.
+- **HMRC Employment Allowance take-up, 2025 to 2026** (`hmrc-employment-allowance-take-up-2025-26`,
+  34 facts; chronicle#484). Its new tax year only; the cells it reprints equal the 2024 to 2025
+  edition's.
+- Not yet ported: the supply and use tables' product uses.
 
 ## Consumer contracts
 
