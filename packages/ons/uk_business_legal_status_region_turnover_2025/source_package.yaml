@@ -26,9 +26,9 @@
 # Turnover bands are in GBP thousand. For most traders turnover is from VAT returns for a
 # 12-month period, for 2025 the financial year 2023/2024; it generally excludes VAT and
 # includes other taxes (note 4). An enterprise is placed at its main operating site or
-# head office (note 3). The curated packages ons-uk-business-firm-targets-2025 and
-# ons-uk-business-firm-sector-targets-2025 extract other tables of the same edition and
-# are left unchanged.
+# head office (note 3). The packages ons-uk-business-firm-targets-2025 and
+# ons-uk-business-firm-sector-targets-2025 (Tables 8 and 3, read from this workbook) carry
+# other tables of the same edition.
 schema_version: ledger.source_package.v1
 package_id: ons-uk-business-legal-status-region-turnover-2025
 label: 'ONS UK business: activity, size and location 2025, Table 15: enterprises by legal status, region

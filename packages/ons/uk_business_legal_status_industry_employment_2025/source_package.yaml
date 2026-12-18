@@ -22,9 +22,9 @@
 # rounded down to zero, so zeros are not necessarily true zeros, and totals across tables
 # may differ by minor amounts due to the disclosure control methods used (note 7).
 # Employment is mainly from the Business Register Employment Survey; for the smallest
-# units it is PAYE jobs or employment imputed from VAT turnover (note 5). The curated
-# packages ons-uk-business-firm-targets-2025 and ons-uk-business-firm-sector-targets-2025
-# extract other tables of the same edition and are left unchanged.
+# units it is PAYE jobs or employment imputed from VAT turnover (note 5). The packages
+# ons-uk-business-firm-targets-2025 and ons-uk-business-firm-sector-targets-2025 (Tables 8
+# and 3, read from this workbook) carry other tables of the same edition.
 schema_version: ledger.source_package.v1
 package_id: ons-uk-business-legal-status-industry-employment-2025
 label: 'ONS UK business: activity, size and location 2025, Table 12: enterprises by legal status, broad

@@ -47,10 +47,12 @@ The other six files were downloaded from the URLs in the list below on 14 Decemb
 into its own empty directory; their sha256 and size match Microcosm's fixture pins, and each
 manifest's `source_url` is the file's own link.
 
-**R2.** The nine new files are not in R2 yet, so their manifests have no `storage` block, and
-the consumer contract reports `missing_contract_provenance` on `source.raw_r2_uri` for
-seventeen packages. A maintainer needs to run `chronicle publish-raw` for them. Until then the bundle
-build refuses them. The public sector employment package reads a file that is already
+**R2.** A maintainer published the nine new files with `chronicle publish-raw` on 17 December
+2026, and `chronicle verify-raw` found each object with its manifest's sha256 and size; the
+manifests carry the `storage.r2` blocks it wrote. `dbt` is now in `R2_COUNTRY_PUBLISHERS["uk"]`,
+so the BPE workbook's key is `raw/uk/dbt/...`, where it was uploaded. After a future
+`publish-raw`, rerun both generators: `publish-raw` re-wraps the YAML, and `--check` fails until
+they write it again. The public sector employment package reads a file that was already
 published.
 
 ## Packages
@@ -78,7 +80,8 @@ published.
 
 Notes on each:
 - **UK Business.** Enterprises are counted with `ons.idbr_enterprise_count`, a different concept
-  from the curated packages' `uk.firm.count`, which are left unchanged. The band filters reuse
+  from the `uk.firm.count` of `ons-uk-business-firm-targets-2025` and
+  `ons-uk-business-firm-sector-targets-2025`. The band filters reuse
   those packages' ids and labels (`uk.firm.employment_band`, `uk.firm.turnover_band`), and add
   five turnover bands above GBP 1 million that Tables 13 and 15 print.
 - **SUT.** The SUT is a modelled national-accounts balance, so its provenance class is
@@ -90,6 +93,9 @@ Notes on each:
 - **Public sector employment.** A sibling of `ons-public-sector-employment-june-2026`, which
   ports Table 1 of the same workbook. Table 2's total column, G7AU, is Table 1's series, so it
   stays in that package. The row dimension is labelled "Reference date", as in that package.
+  Footnote 3 dates the HM Forces series from June 2008 at 1 April, 1 July, 1 October and 1
+  January, so its "Dec 2025" figure is at 1 January 2026. Its period stays the quarter end the
+  row prints, and each HM Forces note gives the footnote's date.
 - **ASHE.** These figures are weekly pay, not annual pay. The workbook prints two columns for
   2004 (with and without supplementary information), 2006 (on 2007's methodology, `2006*`) and
   2011 (SOC 2000 and SOC 2010). Each column keeps its own `ashe_series_column` filter, its
@@ -137,6 +143,21 @@ Notes on each:
   not in the zip) says so, and the release commentary's £70.9 billion matches SOP2.1's Total,
   which the generator checks, as it checks that Total against SOP1.2's 'All Properties'.
   Table SOP1.1 lists the central rating list's rateable value separately.
+
+## The sector targets, re-extracted
+
+`ons-uk-business-firm-sector-targets-2025` came from #67, which read a curated CSV of the firm
+paper's processed 2024-25 sector matrices rather than the ONS workbook. 549 of its 1,232 values
+differed from the published workbook this wave pins: 298 of Table 8's 616 cells (SIC division
+by turnover band) and 251 of Table 3's 616 (by employment band), by up to 30 enterprises. For
+example, Table 8 prints 41,615 enterprises in division 01 with turnover under £50,000; the
+package held 41,610.
+
+The package now reads Tables 8 and 3 of `db/data/ons/uk_business_2025`, the United Kingdom
+block, and the generator writes it. Its record sets, row value ids, measure, filters,
+constraints and semantic keys are unchanged, so a consumer selecting by record set and
+dimension gets the same 1,232 facts with the published values. The curated CSV and its manifest
+(`db/data/ons/uk_business_firm_sector_targets_2025`) are removed, as nothing reads them.
 
 ## Overlaps Chronicle keeps
 
@@ -194,5 +215,5 @@ registered:
 (Table 1) and 2026; ASHE Tables 2 and 6; ASHE pension contribution bands and membership by
 business size and by industry; PAYE RTI by age; HMRC's benefits in kind, employer NICs age
 reliefs, stamp taxes and hydrocarbon oils; tax relief statistics January 2026; ONS vehicle duty
-paid by businesses; OBR fuel duty; and the curated `ons-uk-business-firm-targets-2025`,
-`ons-uk-business-firm-sector-targets-2025` and `hmrc-vat-firm(-sector)-targets-2024-25`.
+paid by businesses; OBR fuel duty; and the curated `ons-uk-business-firm-targets-2025` and
+`hmrc-vat-firm(-sector)-targets-2024-25`.

@@ -838,9 +838,10 @@ def build_uk_business(table: UKBusinessTable, grid: dict) -> str:
         semantic keys of the overlapping cells repeat across the three packages, and a
         consumer chooses one table for each use.
 
-        {UKB_COMMON_NOTE} {table.band_note} The curated packages
+        {UKB_COMMON_NOTE} {table.band_note} The packages
         ons-uk-business-firm-targets-2025 and ons-uk-business-firm-sector-targets-2025
-        extract other tables of the same edition and are left unchanged.
+        (Tables 8 and 3, read from this workbook) carry other tables of the same
+        edition.
     """
     return render(header, payload)
 
@@ -899,6 +900,295 @@ def ukb_shared_cells_line_up(grid: dict) -> int:
                 cell(t15, block, offset, rows15[uk_header]),
             )
     return differ
+
+
+# ------------------------------------- 1b. UK Business 2025, Tables 3 and 8 (sector)
+
+SECTOR_PACKAGE_DIRECTORY = "ons/uk_business_firm_sector_targets_2025"
+SECTOR_EXTRACTED_AT = "2026-12-18"
+
+
+@dataclass(frozen=True)
+class SectorTable:
+    sheet: str
+    record_set_id: str
+    band_dimension: str
+    band_label: str
+    # Band as printed -> (value id, label, lower bound, upper bound or None).
+    bands: dict[str, tuple[str, str, int, int | None]]
+    bound_variable: str
+    bound_unit: str
+    bound_noun: str
+    evidence_note: str
+
+
+SECTOR_TABLES = (
+    SectorTable(
+        sheet="Table 8",
+        record_set_id="ons.uk_business.cy2025.enterprise_count.by_sic_turnover_band",
+        band_dimension="uk.firm.turnover_band",
+        band_label="Annual turnover band",
+        bands={
+            "0-49": ("0_49k", "GBP 0 to GBP 49,999 annual turnover", 0, 50_000),
+            "50-99": (
+                "50_99k",
+                "GBP 50,000 to GBP 99,999 annual turnover",
+                50_000,
+                100_000,
+            ),
+            "100-249": (
+                "100_249k",
+                "GBP 100,000 to GBP 249,999 annual turnover",
+                100_000,
+                250_000,
+            ),
+            "250-499": (
+                "250_499k",
+                "GBP 250,000 to GBP 499,999 annual turnover",
+                250_000,
+                500_000,
+            ),
+            "500-999": (
+                "500_999k",
+                "GBP 500,000 to GBP 999,999 annual turnover",
+                500_000,
+                1_000_000,
+            ),
+            "1000-4999": (
+                "1000_4999k",
+                "GBP 1,000,000 to GBP 4,999,999 annual turnover",
+                1_000_000,
+                5_000_000,
+            ),
+            "5000+": (
+                "5000k_plus",
+                "GBP 5,000,000 or more annual turnover",
+                5_000_000,
+                None,
+            ),
+        },
+        bound_variable="uk.firm.annual_turnover",
+        bound_unit="gbp",
+        bound_noun="Annual turnover",
+        evidence_note=(
+            "ONS UK Business publishes enterprise counts by SIC division and annual "
+            "turnover band; Ledger represents these cells as firm calibration count facts."
+        ),
+    ),
+    SectorTable(
+        sheet="Table 3",
+        record_set_id="ons.uk_business.cy2025.enterprise_count.by_sic_employment_band",
+        band_dimension="uk.firm.employment_band",
+        band_label="Employment band",
+        bands={
+            "0-4": ("0_4", "0 to 4 employees", 0, 5),
+            "5-9": ("5_9", "5 to 9 employees", 5, 10),
+            "10-19": ("10_19", "10 to 19 employees", 10, 20),
+            "20-49": ("20_49", "20 to 49 employees", 20, 50),
+            "50-99": ("50_99", "50 to 99 employees", 50, 100),
+            "100-249": ("100_249", "100 to 249 employees", 100, 250),
+            "250+": ("250_plus", "250 or more employees", 250, None),
+        },
+        bound_variable="uk.firm.employees",
+        bound_unit="count",
+        bound_noun="Employee",
+        evidence_note=(
+            "ONS UK Business publishes enterprise counts by SIC division and employment "
+            "size band; Ledger represents these cells as firm calibration count facts."
+        ),
+    ),
+)
+SECTOR_TITLES = {
+    "Table 8": (
+        "Table 8 - Number of VAT and/or PAYE based enterprises within region by Standard "
+        "Industrial Classification (SIC) division, turnover sizebands (£000's) and region "
+        "[note 1] [note 2] [note 3] [note 4] [note 6] [note 7]"
+    ),
+    "Table 3": (
+        "Table 3 - Number of VAT and/or PAYE based enterprises within region by Standard "
+        "Industrial Classification (SIC) division, employment sizebands and region "
+        "[note 1] [note 2] [note 3] [note 5] [note 6] [note 7]"
+    ),
+}
+SECTOR_FIRST_ROW, SECTOR_LAST_ROW = 6, 93
+
+
+def _sector_divisions(grid: dict, sheet: str) -> list[tuple[int, str, str, str]]:
+    """(row, five-digit SIC code, division name, printed header) for rows 6 to 93."""
+    divisions = []
+    for row in range(SECTOR_FIRST_ROW, SECTOR_LAST_ROW + 1):
+        header = grid[(sheet, row, "A")]
+        match = re.fullmatch(r"(\d{2}) : (.+)", str(header))
+        if match is None:
+            raise SystemExit(f"{sheet}!A{row} is {header!r}, not a SIC division")
+        divisions.append((row, match.group(1).zfill(5), match.group(2), header))
+    if grid.get((sheet, SECTOR_LAST_ROW + 1, "A")) != "Total":
+        raise SystemExit(f"{sheet}!A{SECTOR_LAST_ROW + 1} is not the Total row")
+    return divisions
+
+
+def _sector_record_set(table: SectorTable, grid: dict) -> dict:
+    sheet = table.sheet
+    for row, column, expected, label in (
+        (1, "A", SECTOR_TITLES[sheet], "table title"),
+        (3, "A", "Units: Counts (control rounded to base 5)", "units"),
+        (4, "B", "K02000001 : United Kingdom", "geography block"),
+        (5, "I", "Total", "block total column"),
+    ):
+        if clean(grid.get((sheet, row, column))) != clean(expected):
+            raise SystemExit(
+                f"{sheet}!{column}{row} is {grid.get((sheet, row, column))!r}"
+            )
+    columns = []
+    for offset, printed in enumerate(table.bands):
+        column = get_column_letter(2 + offset)
+        if grid.get((sheet, 5, column)) != printed:
+            raise SystemExit(f"{sheet}!{column}5 is not band {printed!r}")
+        columns.append((column, printed))
+    rows = []
+    for division_index, (row, code, name, header) in enumerate(
+        _sector_divisions(grid, sheet)
+    ):
+        for band_index, (column, printed) in enumerate(columns):
+            value_id, band_text, lower, upper = table.bands[printed]
+            if not isinstance(grid.get((sheet, row, column)), int | float):
+                raise SystemExit(f"{sheet}!{column}{row} is not a number")
+            filters = {"uk.firm.sic_code": code, table.band_dimension: value_id}
+            constraints = [
+                {
+                    "variable": "uk.firm.sic_code",
+                    "operator": "==",
+                    "value": code,
+                    "label": "SIC code",
+                },
+                {
+                    "variable": table.band_dimension,
+                    "operator": "==",
+                    "value": value_id,
+                    "label": table.band_label,
+                },
+                {
+                    "variable": table.bound_variable,
+                    "operator": ">=",
+                    "value": lower,
+                    "unit": table.bound_unit,
+                    "label": f"{table.bound_noun} lower bound",
+                },
+            ]
+            if upper is not None:
+                constraints.append(
+                    {
+                        "variable": table.bound_variable,
+                        "operator": "<",
+                        "value": upper,
+                        "unit": table.bound_unit,
+                        "label": f"{table.bound_noun} upper bound",
+                    }
+                )
+            spec = {
+                "value_id": f"sic_{code}__{value_id}",
+                "label": f"SIC {code} {name} - {band_text}",
+                "ordinal": division_index * len(columns) + band_index,
+                "row_number": row,
+                "column": column,
+                "expected_column_header_row": 5,
+                "expected_column_header": printed,
+                "expected_row_header_column": "A",
+                "expected_row_header": header,
+                "filters": filters,
+                "constraints": constraints,
+            }
+            if not rows:
+                spec["guard_cells"] = [
+                    guard("A", 1, grid[(sheet, 1, "A")], "table title"),
+                    guard("A", 3, grid[(sheet, 3, "A")], "units"),
+                    guard("B", 4, grid[(sheet, 4, "B")], "geography block"),
+                ]
+            rows.append(spec)
+    return {
+        "record_set_id": table.record_set_id,
+        "provenance_class": "administrative",
+        "record_set_spec_id": table.record_set_id.replace(".cy2025", "") + ".v1",
+        "source_record_id_prefix": table.record_set_id,
+        "sheet_name": sheet,
+        "period_type": "calendar_year",
+        "period": 2025,
+        **UK,
+        "entity": "firm",
+        "entity_role": "enterprise",
+        "domain": "uk_business_enterprises",
+        "groupby_dimension": "uk.firm.sic_code",
+        "rows": rows,
+        "measures": [
+            {
+                "measure_id": "enterprise_count",
+                "label": "ONS enterprise count",
+                "ordinal": 0,
+                "column": "B",
+                "source_column_id": "enterprise_count",
+                "expected_column_header_row": 5,
+                "expected_column_header": columns[0][1],
+                "concept": "uk.firm.count",
+                "source_concept": "ons.uk_business.enterprise_count",
+                "concept_relation": "approximate",
+                "concept_authority": "ledger-uk",
+                "concept_evidence_url": UK_BUSINESS_PAGE,
+                "concept_evidence_notes": table.evidence_note,
+                "unit": "count",
+                "aggregation": "sum",
+                "expected_cell_type": "number",
+            }
+        ],
+    }
+
+
+def build_ukb_sector_targets(grid: dict) -> str:
+    """ons-uk-business-firm-sector-targets-2025, read from the published workbook."""
+    turnover, employment = SECTOR_TABLES
+    if [d[:3] for d in _sector_divisions(grid, turnover.sheet)] != [
+        d[:3] for d in _sector_divisions(grid, employment.sheet)
+    ]:
+        raise SystemExit("Tables 3 and 8 do not print the same SIC divisions")
+    payload = {
+        "schema_version": "ledger.source_package.v1",
+        "package_id": "ons-uk-business-firm-sector-targets-2025",
+        "label": "ONS UK Business 2025 detailed firm calibration targets",
+        "artifact": artifact_block(
+            UK_BUSINESS,
+            "UK business: activity, size and location 2025, Tables 3 and 8: number of VAT "
+            "and/or PAYE based enterprises by SIC division and employment or turnover size "
+            "band, United Kingdom",
+            "uk_business_2025",
+            "xlsx_used_range",
+            "xlsx used-range cell parse of sheets 'Table 8' and 'Table 3', United Kingdom "
+            "block (columns B to H)",
+            sheets=(turnover.sheet, employment.sheet),
+        ),
+        "record_sets": [_sector_record_set(table, grid) for table in SECTOR_TABLES],
+    }
+    payload["artifact"]["extracted_at"] = SECTOR_EXTRACTED_AT
+    header = """
+        ONS, UK business: activity, size and location 2025 (published 24 September
+        2025), Tables 8 and 3: the number of VAT and/or PAYE based enterprises in the
+        United Kingdom by SIC 2007 division (88 rows) and turnover size band (GBP
+        thousand) or employment size band. Written by scripts/build_uk_firm_wave1_packages.py from the pinned workbook
+        that the ons-uk-business-legal-status-* packages share.
+
+        Re-extracted for PolicyEngine/chronicle#486. This package came from #67, which
+        read a curated CSV of the firm paper's processed 2024-25 sector matrices, and
+        549 of its 1,232 values differed from the workbook, by up to 30 enterprises. It
+        now reads the published cells: each fact is the United Kingdom block's cell for
+        its division row and band column. The record sets, row value ids, measure,
+        filters and constraints are unchanged, so consumers select the same facts.
+
+        One record set per table: Table 8 by turnover band, Table 3 by employment band.
+        The tables' Total row and Total columns are not read. Counts are control rounded
+        to base 5 (the Units line); values may be rounded down to zero, and totals
+        across tables may differ by minor amounts due to the disclosure control methods
+        used (note 7). For most traders turnover is from VAT returns for a 12-month
+        period, for 2025 the financial year 2023/2024 (note 4).
+    """
+    return render(header, payload)
 
 
 # --------------------------------------------- 2. Supply and use tables, 2024 (BB26)
@@ -1215,6 +1505,9 @@ PSE_NOTES = {
     ),
 }
 QUARTER_END = {"03": "31", "06": "30", "09": "30", "12": "31"}
+# Footnote 3: "From June 2008 onwards March = 1 April, June = 1 July, September = 1
+# October, December = 1 January." The HM Forces figure's own date, by quarter month.
+HM_FORCES_DATE = {"03": "1 April", "06": "1 July", "09": "1 October", "12": "1 January"}
 MONTHS = {"Mar": "03", "Jun": "06", "Sep": "09", "Dec": "12"}
 
 
@@ -1241,7 +1534,19 @@ def _pse_record_set(
                 concept=f"ons.pse_headcount_{measure_id}",
                 source_concept=f"ons.{cdid.lower()}",
                 evidence_url=PSE_PAGE,
-                notes=f"{edition}, {sheet}, {clean(printed)}, series {cdid}. {PSE_NOTES[sheet]}",
+                notes=(
+                    f"{edition}, {sheet}, {clean(printed)}, series {cdid}. "
+                    f"{PSE_NOTES[sheet]}"
+                    + (
+                        " Footnote 3: 'From June 2008 onwards March = 1 April, June = "
+                        "1 July, September = 1 October, December = 1 January', so this "
+                        f"figure is at {HM_FORCES_DATE[month]} "
+                        f"{int(year) + (month == '12')}, not the quarter end the period "
+                        "records."
+                        if measure_id == "hm_forces"
+                        else ""
+                    )
+                ),
                 unit="count",
                 aggregation="sum",
                 ordinal=ordinal,
@@ -1603,7 +1908,8 @@ def outputs() -> dict[Path, str]:
         source_cells_from_xlsx(
             UK_BUSINESS.read(),
             metadata(UK_BUSINESS.filename),
-            sheets=tuple(f"Table {table.number}" for table in UKB_TABLES),
+            sheets=tuple(f"Table {table.number}" for table in UKB_TABLES)
+            + tuple(table.sheet for table in SECTOR_TABLES),
         )
     )
     sut_grid = grid_of(
@@ -1638,6 +1944,9 @@ def outputs() -> dict[Path, str]:
         files[PACKAGES / table.directory / "source_package.yaml"] = build_uk_business(
             table, ukb_grid
         )
+    files[PACKAGES / SECTOR_PACKAGE_DIRECTORY / "source_package.yaml"] = (
+        build_ukb_sector_targets(ukb_grid)
+    )
     files[
         PACKAGES / "ons/supply_use_industry_accounts_margins_2024/source_package.yaml"
     ] = build_sut(sut_grid)

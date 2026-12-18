@@ -3319,10 +3319,11 @@ def test_ons_uk_business_firm_sector_targets_source_package_builds_firm_facts():
     values_by_record = {fact.source_record_id: fact for fact in facts}
 
     assert package.package_id == "ons-uk-business-firm-sector-targets-2025"
-    assert len(rows) == 1_232
-    assert validate_source_rows(rows).valid
+    # The package reads workbook cells (chronicle#486), not CSV rows.
+    assert rows == []
     assert validate_source_cells(cells).valid
-    assert len(cells) == 16_029
+    # Tables 8 and 3 of the workbook (chronicle#486); 16,029 from the curated CSV.
+    assert len(cells) == 27_457
     assert len(facts) == 1_232
     assert validate_facts(facts).valid
     assert validate_consumer_fact_contract(facts).valid
@@ -3339,7 +3340,8 @@ def test_ons_uk_business_firm_sector_targets_source_package_builds_firm_facts():
         row["lineage"]["source_record_id"]: row for row in consumer_fact_rows(facts)
     }
 
-    assert crop_small_turnover.value == 41_610
+    # Table 8!B6; the curated CSV this package read before chronicle#486 held 41,610.
+    assert crop_small_turnover.value == 41_615
     assert crop_small_turnover.filters == {
         "uk.firm.sic_code": "00001",
         "uk.firm.turnover_band": "0_49k",
@@ -3360,7 +3362,8 @@ def test_ons_uk_business_firm_sector_targets_source_package_builds_firm_facts():
         "uk.firm.turnover_band": "0_49k",
     }
 
-    assert crop_small_employment.value == 116_500
+    # Table 3!B6; the curated CSV held 116,500.
+    assert crop_small_employment.value == 116_525
     assert {
         (constraint.variable, constraint.operator, constraint.value)
         for constraint in crop_small_employment.constraints

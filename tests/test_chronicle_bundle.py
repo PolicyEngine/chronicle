@@ -1723,8 +1723,9 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     assert table_counts["ssa:SSA Annual Statistical Supplement 2025 Table 7.B7"] == 65
     assert (
         table_counts[
-            "ons:UK Business, Activity, Size and Location 2025 enterprise "
-            "counts by SIC division, turnover band, and employment size band"
+            "ons:UK business: activity, size and location 2025, Tables 3 and 8: "
+            "number of VAT and/or PAYE based enterprises by SIC division and "
+            "employment or turnover size band, United Kingdom"
         ]
         == 1232
     )
