@@ -1,0 +1,19 @@
+source_id: mhclg
+package_id: mhclg-council-tax-levels-england-2025-26
+dataset: mhclg_mhclg-council-tax-levels-england-2025-26
+source_page: https://www.gov.uk/government/statistics/council-tax-levels-set-by-local-authorities-in-england-2025-to-2026
+table: 'Council Tax levels set by local authorities in England 2025 to 2026, Table
+  10: local authority level data (revised)'
+files:
+  2026:
+    filename: Table_10_2025-26.ods
+    source_url: https://assets.publishing.service.gov.uk/media/6a02f143e71c4cdf4026ba48/Table_10_2025-26.ods
+    sha256: 79766eb7b591a4f49e1e9f95cb6b0a232c7a9165945de9acb076769c002e6e5c
+    size_bytes: 303692
+    fetched_at: '2026-12-17T20:05:11+00:00'
+    storage:
+      r2:
+        provider: r2
+        bucket: ledger-raw
+        key: raw/uk/mhclg/mhclg-council-tax-levels-england-2025-26/2026/79766eb7b591a4f49e1e9f95cb6b0a232c7a9165945de9acb076769c002e6e5c/Table_10_2025-26.ods
+        uri: r2://ledger-raw/raw/uk/mhclg/mhclg-council-tax-levels-england-2025-26/2026/79766eb7b591a4f49e1e9f95cb6b0a232c7a9165945de9acb076769c002e6e5c/Table_10_2025-26.ods

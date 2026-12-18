@@ -820,6 +820,11 @@ SOURCE_PACKAGE_ALIASES = {
     ),
     "isc-annual-census-2023": Path("isc/annual_census_2023"),
     "isc-annual-census-2024": Path("isc/annual_census_2024"),
+    # 2025-26's line 17, the area Band D, which the 2026-27 table prints for 2026-27
+    # only (PolicyEngine/microcosm#2116).
+    "mhclg-council-tax-levels-england-2025-26": Path(
+        "mhclg/council_tax_levels_england_2025_26"
+    ),
     "mhclg-council-tax-levels-england-2026-27": Path(
         "mhclg/council_tax_levels_england_2026_27"
     ),

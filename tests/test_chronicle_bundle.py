@@ -720,7 +720,18 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         # four facts go in each of TY2022 and TY2023, net 192. Measured with
         # the IRS SOI packages at bundle year 2023: no new geography, period or
         # entity key, duplicate key or warning.
-        "fact_count": 2426473,
+        # England's 2025-26 area Band D moves package: the 2026-27 Table 10
+        # package drops the 296 fiscal 2025 facts it read from line 16(d), a
+        # 2026-27 column, and mhclg-council-tax-levels-england-2025-26 adds 296
+        # from the 2025-26 Table 10's line 17. Same concept, period, entity and
+        # authorities, so of the counts here only the package and table counts
+        # move.
+        # The 2026-27 Table 10 package then adds line 4, the tax base before the
+        # collection rate: 296 facts in each of fiscal 2025 and 2026, all
+        # dwelling, on the same authorities. Measured with the two Table 10
+        # packages at bundle year 2023: no new geography or period key, duplicate
+        # key or warning.
+        "fact_count": 2427065,
         # The same change adds 82,064 geography keys: 46,363 Scottish 2022
         # output areas (UV404), 35,673 LSOA-level keys from the DESNZ LSOA
         # workbooks (Scotland's data zones already exist), the 26 Northern
@@ -922,7 +933,8 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         # add four.
         # chronicle#493 adds two: StatsWales's band D composition and the CT1
         # tax base.
-        "source_package_count": 572,
+        # MHCLG's 2025-26 Table 10 adds one, for 2025-26's area Band D.
+        "source_package_count": 573,
         # 1 semantic-duplicate warning, plus the publisher wording Chronicle
         # keeps as published: values two packages word differently, groupby
         # rows that drift inside one package (chronicle#265, #266), and the
@@ -975,14 +987,14 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
             assert row["aggregate_fact_key"].startswith("ledger.aggregate_fact.v2:")
             assert row["semantic_fact_key"].startswith("ledger.semantic_fact.v2:")
     # The same count as the summary's and the coverage's fact_count pins.
-    assert row_count == 2426473
+    assert row_count == 2427065
     assert provenance_classes <= {
         "administrative",
         "census",
         "model_output",
         "survey_aggregate",
     }
-    assert source_packages["source_package_count"] == 572
+    assert source_packages["source_package_count"] == 573
     # chronicle#449 adds jct-tax-expenditures-2025 (JCX-45-25, fiscal year
     # 2025), which has no artifact for 2023, like its predecessor. NY DTF's PIT
     # Summary Dataset 2 package has only a tax year 2024 artifact, and
@@ -1034,7 +1046,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         "jct-tax-expenditures-2026",
         "ny-dtf-pit-summary-dataset-2",
     ]
-    assert coverage["fact_count"] == 2426473
+    assert coverage["fact_count"] == 2427065
     assert coverage["counts"]["by_source"] == {
         "bea": 446,
         "bfp_economic_outlook": 5,
@@ -1071,7 +1083,8 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         "kff": 52,
         "lps": 996,
         "mbie": 5663,
-        "mhclg": 220523,
+        # chronicle#498 adds 592: Table 10's line 4 for 2025-26 and 2026-27.
+        "mhclg": 221115,
         "msd": 304,
         "nbb_national_accounts": 1,
         "nisra": 29227,
@@ -1138,7 +1151,8 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     # FNS's NSLP and SBP tables add four, one per package.
     # chronicle#493 adds one, the band D composition export; its tax base
     # package reads the CT1 export and keeps the CT1 package's table name.
-    assert len(table_counts) == 500
+    # MHCLG's 2025-26 Table 10 adds one.
+    assert len(table_counts) == 501
     assert (
         table_counts[
             "hmrc:Benefits in kind statistics: July 2026, Tables 1 to 4: company car "
@@ -3290,6 +3304,10 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         if year >= 2023:
             count += 2 * 23
         expected_period_counts[f"fiscal_year:{year}"] += count
+    # chronicle#498: Table 10's line 4 for England's 296 billing authorities, in
+    # 2025-26 and 2026-27.
+    expected_period_counts["fiscal_year:2025"] += 296
+    expected_period_counts["fiscal_year:2026"] += 296
     assert coverage["counts"]["by_period"] == expected_period_counts
     # country:NZ: 330 WFF (#209) + 5 national population (#211) + 27 Treasury
     # (#321) + 3,522 IRD I1 (#318) + 510 IRD I2 (#210) + 103 MSD (#319)
@@ -3574,7 +3592,8 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     # CT1 lines E5 and E1).
     assert coverage["counts"]["by_entity"] == {
         "benefit_unit": 33645,
-        "dwelling": 713401,
+        # chronicle#498 adds 592: Table 10's line 4 for 2025-26 and 2026-27.
+        "dwelling": 713993,
         "family": 2243,
         "firm": 1927,
         "government": 15935,
