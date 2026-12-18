@@ -125,6 +125,10 @@ an independent check of the whole wave reviewed them.
     count them twice, and the headers say never to sum across it.
   - The Total rows of the count tables 12B and 14B are `total`, as the amount tables' are.
     They keep their `any` filter, so they stay apart from Table 9B's count of all companies.
+  - Tables 1A and 1B carry HMRC's stored values, which the sheets display as whole £ millions:
+    1A's B6 stores 49,988.381475620568 and displays 49,988. Every numeric cell in these two
+    sheets has a fractional part; no other Corporation Tax sheet has any, so their stored and
+    displayed values agree. Chronicle reads the stored cell and does not round it.
   - The OBR's October 2026 EFO prints 2025-26 outturn for eight of Table 1A's lines, in £ billion
     to three decimals and under OBR concepts. The generator checks they equal HMRC's cells to
     the nearest £1 million. Both are kept, under different concepts. HMRC produces the receipts

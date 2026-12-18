@@ -401,7 +401,7 @@ def build_1a(grid: dict) -> dict[Path, str]:
             carries hmrc_corporate_tax_type; 'All Corporate Taxes' is the total-kind
             row. 'Total onshore and offshore Corporation Tax' is the sum of the onshore
             and offshore rows, so never sum across hmrc_corporate_tax_type. Concept
-            {RECEIPTS}, GBP million as printed ('Amounts in £ millions', A3). These are
+            {RECEIPTS}, GBP million ('Amounts in £ millions', A3), as stored: the sheet displays whole £ millions, but every cell stores more decimal places (B6 stores 49,988.381475620568 and displays 49,988). These are
             receipts, not the liabilities of Tables 2 to 11: the period is the
             financial year of receipt, and the sheet says no more about it than
             its title ('Corporate Tax receipts by type, 2020-21 to 2025-26'). 'Some
@@ -548,7 +548,7 @@ def build_1b(grid: dict) -> dict[Path, str]:
             years; it says no more about them). Concept {RECEIPTS} with
             hmrc_corporate_tax_type: onshore_and_offshore_corporation_tax, as the
             table's title ('Onshore and offshore CT receipts payments by SIC section')
-            limits it, GBP million ('Amounts are in £ millions', A4). Rows A to M and
+            limits it, GBP million ('Amounts are in £ millions', A4), as stored: the sheet displays whole £ millions, but every cell stores more decimal places, as in Table 1A. Rows A to M and
             P to T carry sic2007_section. 'Some SIC sections have been combined to
             protect taxpayer confidentiality' (A3): the row 'N. Admin and Support
             Services; O. Public Admin, Defence and Social Services' carries

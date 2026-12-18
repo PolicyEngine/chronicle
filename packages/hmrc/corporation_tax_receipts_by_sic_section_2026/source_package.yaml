@@ -8,12 +8,13 @@
 # no more about them). Concept hmrc.corporate_tax_receipts with hmrc_corporate_tax_type:
 # onshore_and_offshore_corporation_tax, as the table's title ('Onshore and offshore CT
 # receipts payments by SIC section') limits it, GBP million ('Amounts are in £ millions',
-# A4). Rows A to M and P to T carry sic2007_section. 'Some SIC sections have been combined
-# to protect taxpayer confidentiality' (A3): the row 'N. Admin and Support Services; O.
-# Public Admin, Defence and Social Services' carries hmrc_ct_sector: sections_n_and_o, and
-# HMRC's row 'U. Overseas; Unclassified', which is not SIC section U and is worded
-# differently from the liability tables' 'U. Overseas; Unclassified, Dormant and
-# Non-trading', carries hmrc_ct_sector: overseas_unclassified. 120 facts (2020-21: 20,
+# A4), as stored: the sheet displays whole £ millions, but every cell stores more decimal
+# places, as in Table 1A. Rows A to M and P to T carry sic2007_section. 'Some SIC sections
+# have been combined to protect taxpayer confidentiality' (A3): the row 'N. Admin and
+# Support Services; O. Public Admin, Defence and Social Services' carries hmrc_ct_sector:
+# sections_n_and_o, and HMRC's row 'U. Overseas; Unclassified', which is not SIC section U
+# and is worded differently from the liability tables' 'U. Overseas; Unclassified, Dormant
+# and Non-trading', carries hmrc_ct_sector: overseas_unclassified. 120 facts (2020-21: 20,
 # 2021-22: 20, 2022-23: 20, 2023-24: 20, 2024-25: 20, 2025-26: 20).
 #
 # The Total row is not read: in every year it equals Table 1A's 'Total onshore and

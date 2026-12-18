@@ -7,13 +7,14 @@
 # One record set per financial year. Each row is a tax as HMRC prints it and carries
 # hmrc_corporate_tax_type; 'All Corporate Taxes' is the total-kind row. 'Total onshore and
 # offshore Corporation Tax' is the sum of the onshore and offshore rows, so never sum
-# across hmrc_corporate_tax_type. Concept hmrc.corporate_tax_receipts, GBP million as
-# printed ('Amounts in £ millions', A3). These are receipts, not the liabilities of Tables
-# 2 to 11: the period is the financial year of receipt, and the sheet says no more about
-# it than its title ('Corporate Tax receipts by type, 2020-21 to 2025-26'). 'Some cells in
-# this table are empty to indicate the tax or charge was not in operation that year' (A4):
-# an empty cell is no fact. 47 facts (2020-21: 6, 2021-22: 6, 2022-23: 8, 2023-24: 9,
-# 2024-25: 9, 2025-26: 9).
+# across hmrc_corporate_tax_type. Concept hmrc.corporate_tax_receipts, GBP million
+# ('Amounts in £ millions', A3), as stored: the sheet displays whole £ millions, but every
+# cell stores more decimal places (B6 stores 49,988.381475620568 and displays 49,988).
+# These are receipts, not the liabilities of Tables 2 to 11: the period is the financial
+# year of receipt, and the sheet says no more about it than its title ('Corporate Tax
+# receipts by type, 2020-21 to 2025-26'). 'Some cells in this table are empty to indicate
+# the tax or charge was not in operation that year' (A4): an empty cell is no fact. 47
+# facts (2020-21: 6, 2021-22: 6, 2022-23: 8, 2023-24: 9, 2024-25: 9, 2025-26: 9).
 #
 # The OBR's October 2026 EFO (obr-efo-receipts-october-2026, table 4.8, cash receipts)
 # prints 2025-26 outturn, in £ billion to three places, for the eight rows above 'All
