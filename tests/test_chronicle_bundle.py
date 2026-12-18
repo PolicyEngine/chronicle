@@ -725,7 +725,39 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         # 12A/B and 14A/B (1,104, from the file wave 1 pinned) and Employment
         # Allowance take-up 2025 to 2026 (34, its new tax year only). Their keys
         # already exist; no duplicate keys or warnings.
-        "fact_count": 2453031,
+        # The Census PEP national age packages add an age_0 row each
+        # (microcosm#1888): two person facts, Vintage 2024 and Vintage 2025.
+        # No new geography, period or entity key, duplicate key or warning.
+        # chronicle#493 adds 3,154 Welsh dwelling facts: StatsWales's band D
+        # composition (2,970: the average band D and its elements for Wales and
+        # its 22 authorities from 1996-97, and Wales from 1993-94) and CT1's tax
+        # base for tax-setting purposes (E5) with its band D equivalents before
+        # the collection rate (E1), 2023-24 to 2026-27 (184). Measured with
+        # welshgov-council-tax-levels-2026-27 at bundle year 2023: no new
+        # geography, period or entity key and no new warning; 88 new duplicate
+        # keys (see below).
+        # IRS SOI Table 1.4 adds 200 TY2023 tax-unit facts (chronicle#492):
+        # state income tax refunds, Form 4797 net gain and net loss, total
+        # Social Security benefits and the student loan interest deduction,
+        # returns and amount, at its 20 all-returns rows. Its refunds and
+        # student loan interest totals have the semantic keys of the
+        # congressional district files' US totals of those lines, so the
+        # district packages give no fact for them (chronicle#449, rule 1):
+        # four facts go in each of TY2022 and TY2023, net 192. Measured with
+        # the IRS SOI packages at bundle year 2023: no new geography, period or
+        # entity key, duplicate key or warning.
+        # England's 2025-26 area Band D moves package: the 2026-27 Table 10
+        # package drops the 296 fiscal 2025 facts it read from line 16(d), a
+        # 2026-27 column, and mhclg-council-tax-levels-england-2025-26 adds 296
+        # from the 2025-26 Table 10's line 17. Same concept, period, entity and
+        # authorities, so of the counts here only the package and table counts
+        # move.
+        # The 2026-27 Table 10 package then adds line 4, the tax base before the
+        # collection rate: 296 facts in each of fiscal 2025 and 2026, all
+        # dwelling, on the same authorities. Measured with the two Table 10
+        # packages at bundle year 2023: no new geography or period key, duplicate
+        # key or warning.
+        "fact_count": 2456971,
         # The same change adds 82,064 geography keys: 46,363 Scottish 2022
         # output areas (UV404), 35,673 LSOA-level keys from the DESNZ LSOA
         # workbooks (Scotland's data zones already exist), the 26 Northern
@@ -836,6 +868,10 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         # same seven classes share a key with the TY2023 national package's US
         # row. No package publishes total pensions and annuities. The IRS keys
         # go from 150 to 164.
+        # chronicle#492's Table 1.4 lines add none: the district packages' US
+        # totals of the state income tax refunds and student loan interest
+        # lines go, and no other package publishes the other two lines (Form
+        # 4797 and the Social Security total) at the national level.
         # Census SEHSD's HIPM working papers print the years they share
         # again, each under one key: 72 keys, 36 rates (33 in all three
         # papers) and 36 margins of error the two later papers share.
@@ -850,7 +886,11 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         # counts are control rounded, and note 7 says totals across tables may
         # differ by minor amounts: 43 of the pairs differ by 5 or 10. Chronicle
         # keeps every print.
-        "semantic_duplicate_key_count": 2728,
+        # chronicle#493's band D composition shares 88 keys with
+        # welshgov-council-tax-levels-2026-27: the average band D and its
+        # county, community council and police elements for the 22 authorities
+        # in 2026-27, under the same concepts and with the same values.
+        "semantic_duplicate_key_count": 2816,
         # chronicle#310's six FSA portfolio packages (FY2026 files) and the
         # ACS 2024 S1501 state package have no 2023 artifact, so the 2023
         # bundle skips them (10 -> 17); no fact or key count moves.
@@ -869,8 +909,9 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         # (40 -> 41). The same list gives source_packages.json's count below.
         # NY DTF's PIT Summary Dataset 2 package registers its CSV for tax year
         # 2024 only, so the 2023 bundle skips it too (41 -> 42); no fact or key
-        # count moves.
-        "skipped_source_count": 42,
+        # count moves. chronicle#480's jct-tax-expenditures-2026 has no 2023
+        # artifact either (42 -> 43).
+        "skipped_source_count": 43,
         # chronicle#381 adds the Gambling Commission, and chronicle#420 item 13
         # Registers of Scotland. The US poverty gap packages add FNS (usda_fns)
         # and HUD.
@@ -925,7 +966,11 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         # add four.
         # chronicle#483 adds eighteen UK firm source packages, chronicle#484
         # thirteen.
-        "source_package_count": 601,
+        # chronicle#483 adds eighteen UK firm source packages.
+        # chronicle#493 adds two: StatsWales's band D composition and the CT1
+        # tax base.
+        # MHCLG's 2025-26 Table 10 adds one, for 2025-26's area Band D.
+        "source_package_count": 604,
         # 1 semantic-duplicate warning, plus the publisher wording Chronicle
         # keeps as published: values two packages word differently, groupby
         # rows that drift inside one package (chronicle#265, #266), and the
@@ -978,18 +1023,20 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
             assert row["aggregate_fact_key"].startswith("ledger.aggregate_fact.v2:")
             assert row["semantic_fact_key"].startswith("ledger.semantic_fact.v2:")
     # The same count as the summary's and the coverage's fact_count pins.
-    assert row_count == 2453031
+    assert row_count == 2456971
     assert provenance_classes <= {
         "administrative",
         "census",
         "model_output",
         "survey_aggregate",
     }
-    assert source_packages["source_package_count"] == 601
+    assert source_packages["source_package_count"] == 604
     # chronicle#449 adds jct-tax-expenditures-2025 (JCX-45-25, fiscal year
     # 2025), which has no artifact for 2023, like its predecessor. NY DTF's PIT
-    # Summary Dataset 2 package has only a tax year 2024 artifact.
-    assert source_packages["skipped_source_count"] == 42
+    # Summary Dataset 2 package has only a tax year 2024 artifact, and
+    # chronicle#480 adds jct-tax-expenditures-2026 (JCX-56-26), which has no
+    # artifact for 2023 either.
+    assert source_packages["skipped_source_count"] == 43
     assert sorted(item["source"] for item in source_packages["skipped_sources"]) == [
         "census-acs-s0101-congressional-district-age-2024",
         "census-acs-s0101-national-age-2024",
@@ -1032,9 +1079,10 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         "jct-obbba-revenue-estimates-2025",
         "jct-tax-expenditures-2024",
         "jct-tax-expenditures-2025",
+        "jct-tax-expenditures-2026",
         "ny-dtf-pit-summary-dataset-2",
     ]
-    assert coverage["fact_count"] == 2453031
+    assert coverage["fact_count"] == 2456971
     assert coverage["counts"]["by_source"] == {
         "bea": 446,
         "bfp_economic_outlook": 5,
@@ -1042,7 +1090,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         "census": 488,
         "census_acs": 468,
         "census_cps_asec": 823,
-        "census_pep": 5834,
+        "census_pep": 5836,
         "census_population_projections": 86,
         "census_sehsd": 216,
         "census_stc": 46,
@@ -1066,13 +1114,14 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         "hud": 2652,
         "ici": 12,
         "ird": 4362,
-        "irs_soi": 146906,
+        "irs_soi": 147098,
         "isc": 4,
         "jrc_euromod_be": 90,
         "kff": 52,
         "lps": 996,
         "mbie": 5663,
-        "mhclg": 220523,
+        # chronicle#498 adds 592: Table 10's line 4 for 2025-26 and 2026-27.
+        "mhclg": 221115,
         "msd": 304,
         "nbb_national_accounts": 1,
         "nisra": 29227,
@@ -1104,7 +1153,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         "usda_fns": 1924,
         "usda_snap": 1068,
         "voa": 228849,
-        "welshgov": 9878,
+        "welshgov": 13032,
     }
     table_counts = coverage["counts"]["by_source_table"]
     # chronicle#407 adds 15 source tables, one per package, and chronicle#408
@@ -1138,7 +1187,11 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     # Census's P60 reports add twelve, one per package.
     # FNS's NSLP and SBP tables add four, one per package.
     # chronicle#483 adds eighteen, one per package; chronicle#484 thirteen.
-    assert len(table_counts) == 530
+    # chronicle#483 adds eighteen, one per package.
+    # chronicle#493 adds one, the band D composition export; its tax base
+    # package reads the CT1 export and keeps the CT1 package's table name.
+    # MHCLG's 2025-26 Table 10 adds one.
+    assert len(table_counts) == 532
     assert (
         table_counts[
             "hmrc:Benefits in kind statistics: July 2026, Tables 1 to 4: company car "
@@ -1607,16 +1660,19 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     # item 2.1 adds 8,622: two measures for nine AGI classes at 479 rows;
     # item 2.3 adds 14,400: 30 columns without a state twin at 480 rows.
     # chronicle#449: 54,500 district facts (436 districts), and the totals no
-    # other package gives: 1,836 state and 30 United States facts.
-    assert table_counts["irs_soi:Congressional District Data 2022"] == 56366
+    # other package gives: 1,836 state and 26 United States facts (30 before
+    # Table 1.4 gave the state income tax refunds and student loan interest
+    # lines, chronicle#492).
+    assert table_counts["irs_soi:Congressional District Data 2022"] == 56362
     assert table_counts["irs_soi:IRS SOI County Data 2022"] == 6286
     # chronicle#444: the TY2023 district file (118th Congress districts, with
     # chronicle#448's record sets and without the file's EITC total), the
     # TY2023 county file, the four filing-season snapshots beside the week 47
     # snapshot already there (34), and W-2 TY2023. The district file gives
     # 54,064 district facts (436 districts), and the totals no other package
-    # gives: 1,938 state and 30 United States facts (chronicle#449).
-    assert table_counts["irs_soi:Congressional District Data 2023"] == 56032
+    # gives: 1,938 state and 26 United States facts (chronicle#449; 30 before
+    # chronicle#492).
+    assert table_counts["irs_soi:Congressional District Data 2023"] == 56028
     assert table_counts["irs_soi:IRS SOI County Data 2023"] == 6286
     assert table_counts["irs_soi:Filing Season Statistics Table 1"] == 7922
     assert (
@@ -1681,8 +1737,9 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     assert table_counts["ssa:SSA Annual Statistical Supplement 2025 Table 7.B7"] == 65
     assert (
         table_counts[
-            "ons:UK Business, Activity, Size and Location 2025 enterprise "
-            "counts by SIC division, turnover band, and employment size band"
+            "ons:UK business: activity, size and location 2025, Tables 3 and 8: "
+            "number of VAT and/or PAYE based enterprises by SIC division and "
+            "employment or turnover size band, United Kingdom"
         ]
         == 1232
     )
@@ -2761,6 +2818,12 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     # IRS SOI Table 1.4's tax-exempt interest and total pensions and annuities,
     # returns and amount at 20 AGI rows, TY2023.
     expected_period_counts["tax_year:2023"] += 80
+    # chronicle#492: IRS SOI Table 1.4's four more lines, returns and amount at
+    # 20 AGI rows, TY2023 (200). The district packages' US totals of the
+    # state income tax refunds and student loan interest lines go (four in
+    # each of TY2022 and TY2023).
+    expected_period_counts["tax_year:2023"] += 200 - 4
+    expected_period_counts["tax_year:2022"] -= 4
     # chronicle#393: the OBR October 2026 EFO packages, by fiscal and calendar year.
     for key, count in {
         "calendar_year:2024": 1,
@@ -3318,6 +3381,23 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     }.items():
         expected_period_counts[f"fiscal_year:{fiscal_year}"] += count
     expected_period_counts["tax_year:2025"] += 34
+    # The Census PEP national age packages add an age_0 row each
+    # (microcosm#1888): Vintage 2024 in calendar 2024, Vintage 2025 in 2025.
+    expected_period_counts["calendar_year:2024"] += 1
+    expected_period_counts["calendar_year:2025"] += 1
+    # chronicle#493: Wales's average band D in 1993-94 to 1995-96; from 1996-97,
+    # four band D concepts for Wales and its 22 authorities, and five in 1996-97
+    # to 2000-01 with the reduction scheme row; and the CT1 lines E5 and E1 for
+    # the 23 areas in 2023-24 to 2026-27.
+    for year in range(1993, 2027):
+        count = 1 if year < 1996 else 23 * (5 if year <= 2000 else 4)
+        if year >= 2023:
+            count += 2 * 23
+        expected_period_counts[f"fiscal_year:{year}"] += count
+    # chronicle#498: Table 10's line 4 for England's 296 billing authorities, in
+    # 2025-26 and 2026-27.
+    expected_period_counts["fiscal_year:2025"] += 296
+    expected_period_counts["fiscal_year:2026"] += 296
     assert coverage["counts"]["by_period"] == expected_period_counts
     # country:NZ: 330 WFF (#209) + 5 national population (#211) + 27 Treasury
     # (#321) + 3,522 IRD I1 (#318) + 510 IRD I2 (#210) + 103 MSD (#319)
@@ -3398,7 +3478,13 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     # Census's poverty thresholds add 488: 61 a year, 2018 to 2025.
     # Census SEHSD's HIPM working papers add 216.
     # Census's P60 reports add 823.
-    assert coverage["counts"]["by_geography"]["country:0100000US"] == 13338
+    # The Census PEP national age packages add 2: an age_0 row each
+    # (microcosm#1888).
+    # chronicle#492: IRS SOI Table 1.4 adds 200 (10 measures at 20 AGI rows),
+    # and the district file's US totals of the state income tax refunds and
+    # student loan interest lines go (four of TY2022 and four of TY2023; 26
+    # stay for each year).
+    assert coverage["counts"]["by_geography"]["country:0100000US"] == 13532
     assert coverage["counts"]["by_geography"]["statistical_scope:ssa:all_areas"] == 4
     # HUD's Picture state file puts its XX rows ("XX Missing") at a scope.
     assert (
@@ -3606,9 +3692,14 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     # Census's P60 reports add 823 people.
     # FNS's NSLP and SBP tables: government +1,189 (meals, percents and
     # dollars) and people +102 (participation).
+    # The Census PEP national age packages add 2 people: an age_0 row each
+    # (microcosm#1888).
+    # chronicle#493 adds 3,154 dwellings (StatsWales's band D composition and
+    # CT1 lines E5 and E1).
     assert coverage["counts"]["by_entity"] == {
         "benefit_unit": 33645,
-        "dwelling": 710247,
+        # chronicle#498 adds 592: Table 10's line 4 for 2025-26 and 2026-27.
+        "dwelling": 713993,
         "family": 2243,
         # chronicle#483 adds 4,872 firm facts (UK Business 4,144, supply and use
         # 728) and 544 person facts (ASHE 512, public sector employment 32). Its
@@ -3622,7 +3713,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         "household": 747082,
         "institutional_sector": 10118,
         "pension_plan": 2,
-        "person": 756352,
+        "person": 756354,
         "return": 16087,
         "social_protection_scheme": 36,
         # chronicle#447 adds 30,222 district-file tax units: 7,200 (item 2.2),
@@ -3637,11 +3728,13 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         # Historic Table 2's US rows add 44 (Schedule A line 14).
         # IRS SOI Table 1.4 adds 160 (eight all-returns measures at 20 rows).
         # Its tax-exempt interest and total pensions add 80 (four measures).
-        "tax_unit": 148211,
+        # chronicle#492: its four more lines add 200 (10 measures), and the
+        # district files' US totals of two of the lines take 8 off.
+        "tax_unit": 148403,
     }
     assert not coverage["duplicates"]["aggregate_fact_keys"]
     # The same count as the summary's semantic_duplicate_key_count pin.
-    assert len(coverage["duplicates"]["semantic_fact_keys"]) == 2728
+    assert len(coverage["duplicates"]["semantic_fact_keys"]) == 2816
     assert Counter(warning["code"] for warning in summary["warnings"]) == {
         "conflicting_geography_name_across_packages": 91,
         "duplicate_semantic_fact_key": 1,

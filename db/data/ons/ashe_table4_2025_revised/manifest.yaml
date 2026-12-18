@@ -18,6 +18,12 @@ files:
     sha256: df87c313d1cb40bf499f1ec001076bcb9c9884c6443d76b186f09e84ff614bc3
     size_bytes: 2961773
     fetched_at: '2026-12-14T10:10:50+00:00'
+    storage:
+      r2:
+        provider: r2
+        bucket: ledger-raw
+        key: raw/uk/ons/ons-ashe-table4-2025-revised/2025/df87c313d1cb40bf499f1ec001076bcb9c9884c6443d76b186f09e84ff614bc3/ashetable42025revised.zip
+        uri: r2://ledger-raw/raw/uk/ons/ons-ashe-table4-2025-revised/2025/df87c313d1cb40bf499f1ec001076bcb9c9884c6443d76b186f09e84ff614bc3/ashetable42025revised.zip
 registration_kind: source_facts
 provenance_notes: Downloaded from source_url on 14 December 2026 for this registration; the
   sha256 and size match the pin in Microcosm's UK firm fixture firm_paybill_2024, whose provenance

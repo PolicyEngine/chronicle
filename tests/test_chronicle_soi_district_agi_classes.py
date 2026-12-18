@@ -143,7 +143,7 @@ TY2022 = DistrictFile(
     above_one_million=474,
     measures=107,
     state_total_facts=1_836,
-    us_total_facts=30,
+    us_total_facts=26,
 )
 TY2023 = DistrictFile(
     year=2023,
@@ -153,7 +153,7 @@ TY2023 = DistrictFile(
     above_one_million=470,
     measures=106,
     state_total_facts=1_938,
-    us_total_facts=30,
+    us_total_facts=26,
 )
 FILES = pytest.mark.parametrize(
     "district", [TY2022, TY2023], ids=lambda district: f"ty{district.year}"
@@ -762,8 +762,8 @@ def test_each_package_holds_all_436_districts(district):
         "country": district.us_total_facts,
     }
     assert {
-        2022: (54_500, 56_366),
-        2023: (54_064, 56_032),
+        2022: (54_500, 56_362),
+        2023: (54_064, 56_028),
     }[district.year] == (district.district_facts, len(facts))
     by_level: dict[str, set[str]] = defaultdict(set)
     for fact in facts.values():
@@ -1236,7 +1236,7 @@ def test_the_table_1_4_pair_is_schedule_1_line_16_on_both_sides(district):
     assert paired.value == {2022: 29_483_344_000, 2023: 30_130_848_000}[year]
 
 
-# Publication 1304 prints twelve more lines that the district file also has,
+# Publication 1304 prints eight more lines that the district file also has,
 # in workbook columns that no package reads: district measure id, then the
 # package of the table, the workbook column (the same in TY2022 and TY2023)
 # and the heading over it. No package gives these quantities, so the district
@@ -1255,16 +1255,6 @@ PUBLICATION_1304_UNREAD_COLUMNS = {
     # Table 1.2 prints the returns with a standard deduction beside the amount
     # that ``soi-table-1-2`` reads (column G).
     "standard_deduction_returns": ("soi-table-1-2", "F", "Standard deduction"),
-    "taxable_state_local_income_tax_refunds_returns": (
-        "soi-table-1-4",
-        "AB",
-        "State income tax refunds",
-    ),
-    "taxable_state_local_income_tax_refunds_amount": (
-        "soi-table-1-4",
-        "AC",
-        "State income tax refunds",
-    ),
     "self_employed_retirement_plans_returns": (
         "soi-table-1-4",
         "DL",
@@ -1272,16 +1262,6 @@ PUBLICATION_1304_UNREAD_COLUMNS = {
     ),
     "ira_deduction_returns": ("soi-table-1-4", "DT", "IRA payments"),
     "ira_deduction_amount": ("soi-table-1-4", "DU", "IRA payments"),
-    "student_loan_interest_deduction_returns": (
-        "soi-table-1-4",
-        "DV",
-        "Student loan interest deduction",
-    ),
-    "student_loan_interest_deduction_amount": (
-        "soi-table-1-4",
-        "DW",
-        "Student loan interest deduction",
-    ),
     "alternative_minimum_tax_returns": (
         "soi-table-1-4",
         "EN",
@@ -1319,7 +1299,7 @@ def test_no_package_reads_the_other_publication_1304_columns_yet(district):
     fact. The test knows only these three tables: a package for another
     Publication 1304 table needs its own look.
     """
-    assert len(PUBLICATION_1304_UNREAD_COLUMNS) == 12
+    assert len(PUBLICATION_1304_UNREAD_COLUMNS) == 8
     year = district.year
     facts = _facts(district)
     pairs = set(PUBLICATION_1304_LINES)
@@ -1493,8 +1473,8 @@ def test_a_total_stays_only_where_no_other_package_gives_it(district):
     }
     assert kept == totals_in_package
     assert len(kept) == district.state_total_facts + district.us_total_facts
-    # 4,539 state and 77 US totals in TY2022, 4,386 and 76 in TY2023.
-    assert len(dropped) == {2022: 4_616, 2023: 4_462}[district.year]
+    # 4,539 state and 81 US totals in TY2022, 4,386 and 80 in TY2023.
+    assert len(dropped) == {2022: 4_620, 2023: 4_466}[district.year]
     # Each of the 15 pairs is needed: neither a key nor a column removes it.
     assert by_line_only == publication_1304_lines
     assert len(by_line_only) == 15
@@ -1524,6 +1504,12 @@ def test_a_total_stays_only_where_no_other_package_gives_it(district):
         # semantic key.
         "all_returns.us.charitable_amount": False,
         "all_returns.us.charitable_returns": False,
+        # Table 1.4 gives the nation's state income tax refunds and student
+        # loan interest deduction under the same semantic key (chronicle#492).
+        # No package gives the student loan interest deduction of a state.
+        "all_returns.us.taxable_state_local_income_tax_refunds_amount": False,
+        "all_returns.us.student_loan_interest_deduction_returns": False,
+        "all_returns.al_total.student_loan_interest_deduction_amount": True,
         # No package gives the returns with that deduction or the total tax
         # liability for the nation, or the standard deduction of a state.
         "all_returns.us.self_employed_retirement_plans_returns": True,

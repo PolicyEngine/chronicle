@@ -4,9 +4,10 @@ Issue #412 asks for the deprivation indices that the FRS 2024-25 deciles may ref
 with crosswalks to the 2021 and 2022 small areas; the 2024-25 Band D council tax of
 every billing authority in England and Wales; and, for a later LCFS change, the 2011
 Output Area Classification. Each file is registered raw-only: pinned, archived in R2
-and never parsed into facts. The content checks read the committed bytes and pin what
-docs/data-sources/uk-geography-first-area-inputs.md says they hold, as fetched on
-2026-11-04.
+and never parsed into facts. The one exception is the StatsWales band D composition,
+which chronicle#493 later parsed into facts (PARSED_SOURCES). The content checks read
+the committed bytes and pin what docs/data-sources/uk-geography-first-area-inputs.md
+says they hold, as fetched on 2026-11-04.
 """
 
 from __future__ import annotations
@@ -201,14 +202,6 @@ RAW_SOURCES = (
         417_849,
     ),
     (
-        "welshgov/band_d_council_tax_composition_1993_94_to_2026_27",
-        "welshgov-band-d-council-tax-composition-1993-94-to-2026-27",
-        2026,
-        "statswales_band_d_council_tax_composition_by_billing_authority.csv",
-        "b6ea9848bd0fdf4a6310b62a62d614fd4c325b8f8d2e83a4d89eb85886ce552e",
-        590_478,
-    ),
-    (
         "ons/oac2011_clusters_and_names_v3",
         "ons-oac2011-clusters-and-names-v3",
         2011,
@@ -225,6 +218,18 @@ RAW_SOURCES = (
         9_835_499,
     ),
 )
+# Registered raw-only here and parsed into facts later: chronicle#493 packages the
+# StatsWales band D composition (tests/test_source_uk_welsh_band_d_taxbase_493.py).
+PARSED_SOURCES = (
+    (
+        "welshgov/band_d_council_tax_composition_1993_94_to_2026_27",
+        "welshgov-band-d-council-tax-composition-1993-94-to-2026-27",
+        2026,
+        "statswales_band_d_council_tax_composition_by_billing_authority.csv",
+        "b6ea9848bd0fdf4a6310b62a62d614fd4c325b8f8d2e83a4d89eb85886ce552e",
+        590_478,
+    ),
+)
 # As in chronicle#356, the raw-only files above 9 MB stay in R2 and out of Git.
 R2_ONLY_ABOVE_BYTES = 9_000_000
 
@@ -234,7 +239,11 @@ def _manifest(directory: str) -> dict:
 
 
 def _path(directory: str) -> Path:
-    (filename,) = (source[3] for source in RAW_SOURCES if source[0] == directory)
+    (filename,) = (
+        source[3]
+        for source in (*RAW_SOURCES, *PARSED_SOURCES)
+        if source[0] == directory
+    )
     return DATA_ROOT / directory / filename
 
 
@@ -330,6 +339,38 @@ def test_raw_only_registration(
     assert not (
         REPOSITORY_ROOT / "packages" / directory / "source_package.yaml"
     ).exists()
+
+
+@pytest.mark.parametrize(
+    ("directory", "package_id", "year", "filename", "sha256", "size_bytes"),
+    PARSED_SOURCES,
+)
+def test_parsed_registration_keeps_its_412_pin(
+    directory, package_id, year, filename, sha256, size_bytes
+):
+    """A #412 registration a later issue parses keeps its bytes, R2 key and history."""
+    manifest = _manifest(directory)
+    source_id = directory.split("/")[0]
+    assert manifest["source_id"] == source_id
+    assert manifest["package_id"] == package_id
+    assert manifest["registration_kind"] == "source_facts"
+    assert "chronicle#412" in manifest["provenance_notes"]
+    assert "chronicle#493" in manifest["provenance_notes"]
+    assert list(manifest["files"]) == [year]
+    entry = manifest["files"][year]
+    assert (entry["filename"], entry["sha256"], entry["size_bytes"]) == (
+        filename,
+        sha256,
+        size_bytes,
+    )
+    key = f"raw/uk/{source_id}/{package_id}/{year}/{sha256}/{filename}"
+    assert entry["storage"]["r2"]["key"] == key
+    payload = (DATA_ROOT / directory / filename).read_bytes()
+    assert hashlib.sha256(payload).hexdigest() == sha256
+
+    assert SOURCE_PACKAGE_ALIASES[package_id] == Path(directory)
+    assert package_id in UK_BUNDLE_SOURCES
+    assert (REPOSITORY_ROOT / "packages" / directory / "source_package.yaml").exists()
 
 
 def test_r2_only_registrations_stay_valid_without_their_bytes(tmp_path):

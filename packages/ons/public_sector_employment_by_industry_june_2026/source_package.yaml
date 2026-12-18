@@ -106,7 +106,9 @@ record_sets:
       2, Mar 2025, series G7EU. UK headcounts by industry in thousands, seasonally adjusted. Each series
       is seasonally adjusted on its own, so the industries need not sum to the total public sector (footnote
       7). England and Wales police headcounts are based on projections (footnote 4); HM Forces and the
-      National Health Service carry footnotes 3 and 5.'
+      National Health Service carry footnotes 3 and 5. Footnote 3: ''From June 2008 onwards March = 1
+      April, June = 1 July, September = 1 October, December = 1 January'', so this figure is at 1 April
+      2025, not the quarter end the period records.'
     unit: count
     aggregation: sum
     value_scale: 1000
@@ -316,7 +318,9 @@ record_sets:
       2, Jun 2025 [r], series G7EU. UK headcounts by industry in thousands, seasonally adjusted. Each
       series is seasonally adjusted on its own, so the industries need not sum to the total public sector
       (footnote 7). England and Wales police headcounts are based on projections (footnote 4); HM Forces
-      and the National Health Service carry footnotes 3 and 5.'
+      and the National Health Service carry footnotes 3 and 5. Footnote 3: ''From June 2008 onwards March
+      = 1 April, June = 1 July, September = 1 October, December = 1 January'', so this figure is at 1
+      July 2025, not the quarter end the period records.'
     unit: count
     aggregation: sum
     value_scale: 1000
@@ -526,7 +530,9 @@ record_sets:
       2, Sep 2025, series G7EU. UK headcounts by industry in thousands, seasonally adjusted. Each series
       is seasonally adjusted on its own, so the industries need not sum to the total public sector (footnote
       7). England and Wales police headcounts are based on projections (footnote 4); HM Forces and the
-      National Health Service carry footnotes 3 and 5.'
+      National Health Service carry footnotes 3 and 5. Footnote 3: ''From June 2008 onwards March = 1
+      April, June = 1 July, September = 1 October, December = 1 January'', so this figure is at 1 October
+      2025, not the quarter end the period records.'
     unit: count
     aggregation: sum
     value_scale: 1000
@@ -736,7 +742,9 @@ record_sets:
       2, Dec 2025, series G7EU. UK headcounts by industry in thousands, seasonally adjusted. Each series
       is seasonally adjusted on its own, so the industries need not sum to the total public sector (footnote
       7). England and Wales police headcounts are based on projections (footnote 4); HM Forces and the
-      National Health Service carry footnotes 3 and 5.'
+      National Health Service carry footnotes 3 and 5. Footnote 3: ''From June 2008 onwards March = 1
+      April, June = 1 July, September = 1 October, December = 1 January'', so this figure is at 1 January
+      2026, not the quarter end the period records.'
     unit: count
     aggregation: sum
     value_scale: 1000

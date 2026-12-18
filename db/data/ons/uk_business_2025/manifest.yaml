@@ -17,6 +17,12 @@ files:
     sha256: 5e51666eb97e6170051154aa09181fc785558712fa66816d2590aef998a09b6b
     size_bytes: 1050564
     fetched_at: '2026-06-21'
+    storage:
+      r2:
+        provider: r2
+        bucket: ledger-raw
+        key: raw/uk/ons/ons-uk-business-2025/2025/5e51666eb97e6170051154aa09181fc785558712fa66816d2590aef998a09b6b/ukbusinessworkbook2025new.xlsx
+        uri: r2://ledger-raw/raw/uk/ons/ons-uk-business-2025/2025/5e51666eb97e6170051154aa09181fc785558712fa66816d2590aef998a09b6b/ukbusinessworkbook2025new.xlsx
 registration_kind: source_facts
 provenance_notes: Not fetched for this registration. The bytes are the 2025 edition's workbook
   as PolicyEngine/firm-microsim-paper tracks it (data/raw/ons/ukbusinessworkbook2025new.xlsx,

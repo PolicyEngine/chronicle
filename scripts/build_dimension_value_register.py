@@ -107,6 +107,7 @@ BUILD_YEARS = {
     "jct-obbba-revenue-estimates-2025": 2026,
     "jct-tax-expenditures-2024": 2024,
     "jct-tax-expenditures-2025": 2025,
+    "jct-tax-expenditures-2026": 2026,
     "ny-dtf-pit-summary-dataset-2": 2024,
 }
 
