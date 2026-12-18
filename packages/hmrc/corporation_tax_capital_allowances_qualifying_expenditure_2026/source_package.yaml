@@ -272,7 +272,7 @@ record_sets:
     row_number: 16
     expected_row_header_column: A
     expected_row_header: Total qualifying expenditure
-    table_record_kind: detail
+    table_record_kind: total
     filters:
       hmrc_ct_qualifying_expenditure_type: any
     constraints:
@@ -528,7 +528,7 @@ record_sets:
     row_number: 16
     expected_row_header_column: A
     expected_row_header: Total qualifying expenditure
-    table_record_kind: detail
+    table_record_kind: total
     filters:
       hmrc_ct_qualifying_expenditure_type: any
     constraints:
@@ -784,7 +784,7 @@ record_sets:
     row_number: 16
     expected_row_header_column: A
     expected_row_header: Total qualifying expenditure
-    table_record_kind: detail
+    table_record_kind: total
     filters:
       hmrc_ct_qualifying_expenditure_type: any
     constraints:
@@ -1040,7 +1040,7 @@ record_sets:
     row_number: 16
     expected_row_header_column: A
     expected_row_header: Total qualifying expenditure
-    table_record_kind: detail
+    table_record_kind: total
     filters:
       hmrc_ct_qualifying_expenditure_type: any
     constraints:
@@ -1296,7 +1296,7 @@ record_sets:
     row_number: 16
     expected_row_header_column: A
     expected_row_header: Total qualifying expenditure
-    table_record_kind: detail
+    table_record_kind: total
     filters:
       hmrc_ct_qualifying_expenditure_type: any
     constraints:
@@ -1552,7 +1552,7 @@ record_sets:
     row_number: 16
     expected_row_header_column: A
     expected_row_header: Total qualifying expenditure
-    table_record_kind: detail
+    table_record_kind: total
     filters:
       hmrc_ct_qualifying_expenditure_type: any
     constraints:

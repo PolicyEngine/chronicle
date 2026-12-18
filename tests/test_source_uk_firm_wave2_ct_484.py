@@ -299,3 +299,33 @@ def test_qualifying_expenditure_published_values():
     assert _values(EXPENDITURE, amount)[2024] == 192_317 * MILLION
     assert _values(EXPENDITURE, "hmrc.ct_companies", **{kind: "any"})[2024] == 823_565
     assert _values(EXPENDITURE, "hmrc.ct_companies") == {}
+
+
+def test_overlapping_rows_are_subtotals_and_totals_match_across_tables():
+    """Rows that other rows of the same dimension sum to are subtotal-kind (review of
+    #496), and the B tables' Total rows are total-kind as the A tables' are."""
+
+    def kinds(package_id: str, dimension: str) -> dict:
+        found: dict = {}
+        for fact in _facts(package_id):
+            value = fact.filters.get(dimension, "<total>")
+            found.setdefault(value, set()).add(fact.layout.table_record_kind)
+        return found
+
+    receipts = kinds(RECEIPTS, "hmrc_corporate_tax_type")
+    assert receipts["onshore_and_offshore_corporation_tax"] == {"subtotal"}
+    assert receipts["<total>"] == {"total"}
+    assert {"detail"} == receipts["bank_levy"] == receipts["onshore_corporation_tax"]
+    size = kinds(SIZE, "hmrc_ct_company_size")
+    assert size["sme"] == {"subtotal"}
+    assert size["micro"] == size["large"] == {"detail"}
+    for package_id, dimension in (
+        (ALLOWANCES, "hmrc_ct_capital_allowance_type"),
+        (EXPENDITURE, "hmrc_ct_qualifying_expenditure_type"),
+    ):
+        found = kinds(package_id, dimension)
+        # Table A's Total (no filter) and Table B's Total ('any') are both total-kind.
+        assert found["<total>"] == found["any"] == {"total"}
+    assert kinds(ALLOWANCES, "hmrc_ct_capital_allowance_type")[
+        "annual_investment_allowance"
+    ] == {"subtotal"}

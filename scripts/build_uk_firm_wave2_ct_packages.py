@@ -323,6 +323,12 @@ def build_1a(grid: dict) -> dict[Path, str]:
                 text,
                 ordinal=offset,
                 filters={"hmrc_corporate_tax_type": value_id},
+                # The onshore and offshore rows sum to it.
+                kind=(
+                    "subtotal"
+                    if value_id == "onshore_and_offshore_corporation_tax"
+                    else None
+                ),
             )
             for offset, (row_number, (text, value_id, display)) in enumerate(
                 RECEIPT_TYPES.items()
@@ -1527,6 +1533,8 @@ def build_11(grid: dict) -> dict[Path, str]:
                     text,
                     ordinal=offset,
                     filters={"hmrc_ct_company_size": value_id},
+                    # Micro, small and medium sum to it.
+                    kind="subtotal" if value_id == "sme" else None,
                 )
                 for offset, (text, value_id) in enumerate(SIZES.items())
             ]
@@ -1722,6 +1730,9 @@ def typed_tables(
                         total_text,
                         ordinal=len(rows),
                         filters={dimension: "any"},
+                        # Table A's total row is total-kind too; the filter keeps
+                        # it apart from Table 9B's all companies.
+                        kind="total",
                     )
                 )
             if extra:
@@ -1733,6 +1744,8 @@ def typed_tables(
                         extra[0],
                         ordinal=len(rows),
                         filters={dimension: extra[1]},
+                        # Printed under the total as part of it.
+                        kind="subtotal",
                     )
                 )
             marker_text = "A cell printed [z] or [X] is no fact."

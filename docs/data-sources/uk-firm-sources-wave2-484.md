@@ -19,6 +19,9 @@ raw file, downloaded on 17 December 2026 at Vahid's approval:
 |---|---|---|---|
 | `hmrc/employment_allowance_take_up_2025_26` | [`Employment_Allowance_2025-2026.ods`](https://assets.publishing.service.gov.uk/media/6a3957dfc6e94f095f3efc21/Employment_Allowance_2025-2026.ods) | `dd73d60e…01dde9f` | 36,615 |
 
+A maintainer published it to R2 with `chronicle publish-raw`, and its manifest carries the
+`storage.r2` block that wrote, as do the files wave 1 pinned.
+
 The VOA release's metadata zip
 ([`ndr_stock_metadata_2026.zip`](https://assets.publishing.service.gov.uk/media/69f9be98097169e6a7a76fb8/ndr_stock_metadata_2026.zip),
 134,689 bytes, sha256 `2580175a…a446f`) was also downloaded that day, at Vahid's approval. It
@@ -116,9 +119,12 @@ an independent check of the whole wave reviewed them.
     while its title and A3 say trading turnover. The header quotes both and reads the figures as
     turnover in £ million. The generator checks that reading: in every year, each band's
     figure over its Table 10B count falls inside the band.
-  - Some rows overlap others in the same dimension, and the headers say never to sum across
-    it: Table 1A's onshore and offshore total, Table 11's "Total SME", and Table 12's "of which
-    Annual Investment Allowance".
+  - Some rows overlap others in the same dimension: Table 1A's onshore and offshore total,
+    Table 11's "Total SME", and Table 12's "of which Annual Investment Allowance". They are
+    `table_record_kind: subtotal`, so a consumer summing the dimension's detail rows does not
+    count them twice, and the headers say never to sum across it.
+  - The Total rows of the count tables 12B and 14B are `total`, as the amount tables' are.
+    They keep their `any` filter, so they stay apart from Table 9B's count of all companies.
   - The OBR's October 2026 EFO prints 2025-26 outturn for eight of Table 1A's lines, in £ billion
     to three decimals and under OBR concepts. The generator checks they equal HMRC's cells to
     the nearest £1 million. Both are kept, under different concepts. HMRC produces the receipts

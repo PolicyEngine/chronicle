@@ -196,7 +196,7 @@ record_sets:
     row_number: 15
     expected_row_header_column: A
     expected_row_header: of which Annual Investment Allowance
-    table_record_kind: detail
+    table_record_kind: subtotal
     filters:
       hmrc_ct_capital_allowance_type: annual_investment_allowance
     constraints:
@@ -362,7 +362,7 @@ record_sets:
     row_number: 24
     expected_row_header_column: A
     expected_row_header: Total capital allowances
-    table_record_kind: detail
+    table_record_kind: total
     filters:
       hmrc_ct_capital_allowance_type: any
     constraints:
@@ -376,7 +376,7 @@ record_sets:
     row_number: 25
     expected_row_header_column: A
     expected_row_header: of which Annual Investment Allowance
-    table_record_kind: detail
+    table_record_kind: subtotal
     filters:
       hmrc_ct_capital_allowance_type: annual_investment_allowance
     constraints:
@@ -547,7 +547,7 @@ record_sets:
     row_number: 15
     expected_row_header_column: A
     expected_row_header: of which Annual Investment Allowance
-    table_record_kind: detail
+    table_record_kind: subtotal
     filters:
       hmrc_ct_capital_allowance_type: annual_investment_allowance
     constraints:
@@ -713,7 +713,7 @@ record_sets:
     row_number: 24
     expected_row_header_column: A
     expected_row_header: Total capital allowances
-    table_record_kind: detail
+    table_record_kind: total
     filters:
       hmrc_ct_capital_allowance_type: any
     constraints:
@@ -727,7 +727,7 @@ record_sets:
     row_number: 25
     expected_row_header_column: A
     expected_row_header: of which Annual Investment Allowance
-    table_record_kind: detail
+    table_record_kind: subtotal
     filters:
       hmrc_ct_capital_allowance_type: annual_investment_allowance
     constraints:
@@ -884,7 +884,7 @@ record_sets:
     row_number: 15
     expected_row_header_column: A
     expected_row_header: of which Annual Investment Allowance
-    table_record_kind: detail
+    table_record_kind: subtotal
     filters:
       hmrc_ct_capital_allowance_type: annual_investment_allowance
     constraints:
@@ -1036,7 +1036,7 @@ record_sets:
     row_number: 24
     expected_row_header_column: A
     expected_row_header: Total capital allowances
-    table_record_kind: detail
+    table_record_kind: total
     filters:
       hmrc_ct_capital_allowance_type: any
     constraints:
@@ -1050,7 +1050,7 @@ record_sets:
     row_number: 25
     expected_row_header_column: A
     expected_row_header: of which Annual Investment Allowance
-    table_record_kind: detail
+    table_record_kind: subtotal
     filters:
       hmrc_ct_capital_allowance_type: annual_investment_allowance
     constraints:
@@ -1207,7 +1207,7 @@ record_sets:
     row_number: 15
     expected_row_header_column: A
     expected_row_header: of which Annual Investment Allowance
-    table_record_kind: detail
+    table_record_kind: subtotal
     filters:
       hmrc_ct_capital_allowance_type: annual_investment_allowance
     constraints:
@@ -1359,7 +1359,7 @@ record_sets:
     row_number: 24
     expected_row_header_column: A
     expected_row_header: Total capital allowances
-    table_record_kind: detail
+    table_record_kind: total
     filters:
       hmrc_ct_capital_allowance_type: any
     constraints:
@@ -1373,7 +1373,7 @@ record_sets:
     row_number: 25
     expected_row_header_column: A
     expected_row_header: of which Annual Investment Allowance
-    table_record_kind: detail
+    table_record_kind: subtotal
     filters:
       hmrc_ct_capital_allowance_type: annual_investment_allowance
     constraints:
@@ -1530,7 +1530,7 @@ record_sets:
     row_number: 15
     expected_row_header_column: A
     expected_row_header: of which Annual Investment Allowance
-    table_record_kind: detail
+    table_record_kind: subtotal
     filters:
       hmrc_ct_capital_allowance_type: annual_investment_allowance
     constraints:
@@ -1682,7 +1682,7 @@ record_sets:
     row_number: 24
     expected_row_header_column: A
     expected_row_header: Total capital allowances
-    table_record_kind: detail
+    table_record_kind: total
     filters:
       hmrc_ct_capital_allowance_type: any
     constraints:
@@ -1696,7 +1696,7 @@ record_sets:
     row_number: 25
     expected_row_header_column: A
     expected_row_header: of which Annual Investment Allowance
-    table_record_kind: detail
+    table_record_kind: subtotal
     filters:
       hmrc_ct_capital_allowance_type: annual_investment_allowance
     constraints:
@@ -1881,7 +1881,7 @@ record_sets:
     row_number: 15
     expected_row_header_column: A
     expected_row_header: of which Annual Investment Allowance
-    table_record_kind: detail
+    table_record_kind: subtotal
     filters:
       hmrc_ct_capital_allowance_type: annual_investment_allowance
     constraints:
@@ -2061,7 +2061,7 @@ record_sets:
     row_number: 24
     expected_row_header_column: A
     expected_row_header: Total capital allowances
-    table_record_kind: detail
+    table_record_kind: total
     filters:
       hmrc_ct_capital_allowance_type: any
     constraints:
@@ -2075,7 +2075,7 @@ record_sets:
     row_number: 25
     expected_row_header_column: A
     expected_row_header: of which Annual Investment Allowance
-    table_record_kind: detail
+    table_record_kind: subtotal
     filters:
       hmrc_ct_capital_allowance_type: annual_investment_allowance
     constraints:

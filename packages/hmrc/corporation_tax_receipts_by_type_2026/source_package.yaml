@@ -128,7 +128,7 @@ record_sets:
     row_number: 8
     expected_row_header_column: A
     expected_row_header: Total onshore and offshore Corporation Tax
-    table_record_kind: detail
+    table_record_kind: subtotal
     filters:
       hmrc_corporate_tax_type: onshore_and_offshore_corporation_tax
     constraints:
@@ -268,7 +268,7 @@ record_sets:
     row_number: 8
     expected_row_header_column: A
     expected_row_header: Total onshore and offshore Corporation Tax
-    table_record_kind: detail
+    table_record_kind: subtotal
     filters:
       hmrc_corporate_tax_type: onshore_and_offshore_corporation_tax
     constraints:
@@ -408,7 +408,7 @@ record_sets:
     row_number: 8
     expected_row_header_column: A
     expected_row_header: Total onshore and offshore Corporation Tax
-    table_record_kind: detail
+    table_record_kind: subtotal
     filters:
       hmrc_corporate_tax_type: onshore_and_offshore_corporation_tax
     constraints:
@@ -576,7 +576,7 @@ record_sets:
     row_number: 8
     expected_row_header_column: A
     expected_row_header: Total onshore and offshore Corporation Tax
-    table_record_kind: detail
+    table_record_kind: subtotal
     filters:
       hmrc_corporate_tax_type: onshore_and_offshore_corporation_tax
     constraints:
@@ -758,7 +758,7 @@ record_sets:
     row_number: 8
     expected_row_header_column: A
     expected_row_header: Total onshore and offshore Corporation Tax
-    table_record_kind: detail
+    table_record_kind: subtotal
     filters:
       hmrc_corporate_tax_type: onshore_and_offshore_corporation_tax
     constraints:
@@ -940,7 +940,7 @@ record_sets:
     row_number: 8
     expected_row_header_column: A
     expected_row_header: Total onshore and offshore Corporation Tax
-    table_record_kind: detail
+    table_record_kind: subtotal
     filters:
       hmrc_corporate_tax_type: onshore_and_offshore_corporation_tax
     constraints:
