@@ -7654,6 +7654,29 @@
       "Unknown or missing": "Unknown or missing",
       "all": "Total"
     },
+    "dbt_bpe_employee_size_band": {
+      "1000_or_more": "1000 or more employees",
+      "100_to_199": "100 to 199 employees",
+      "10_to_19": "10 to 19 employees",
+      "200_to_249": "200 to 249 employees",
+      "20_to_49": "20 to 49 employees",
+      "250_to_499": "250 to 499 employees",
+      "2_to_4": "2 to 4 employees",
+      "500_to_999": "500 to 999 employees",
+      "50_to_99": "50 to 99 employees",
+      "5_to_9": "5 to 9 employees",
+      "all": "All",
+      "all_employers": "All employers",
+      "exactly_1": "1 employee",
+      "no_employees_registered": "With no employees (registered)",
+      "no_employees_unregistered": "With no employees (unregistered)"
+    },
+    "dbt_bpe_employer_status": {
+      "employer": "All employers"
+    },
+    "dbt_bpe_sector": {
+      "private_sector": "Private sector"
+    },
     "demographic_group": {
       "be1_female_0_17": "Brussels Capital Region female aged 0 to 17",
       "be1_female_18_64": "Brussels Capital Region female aged 18 to 64",
@@ -8198,6 +8221,9 @@
       "band_15000_20000": "Total income from GBP 15 000 to GBP 20 000",
       "band_20000_30000": "Total income from GBP 20 000 to GBP 30 000",
       "band_500000_1000000": "Total income from GBP 500 000 to GBP 1 000 000"
+    },
+    "hmrc_ct_liability_status": {
+      "positive": "Companies with more than £0 tax payable"
     },
     "household_income_band": {
       "all_dwellings": "All dwellings",
@@ -13208,6 +13234,28 @@
       "female": "Female",
       "male": "Male"
     },
+    "sic2007_industry": {
+      "section_a": "Agriculture, Forestry and Fishing",
+      "section_b": "Mining and Quarrying",
+      "section_c": "Manufacturing",
+      "section_d": "Electricity, Gas, Steam and Air Conditioning Supply",
+      "section_e": "Water supply; sewerage, waste management and remediation activities",
+      "section_f": "Construction",
+      "section_g": "Wholesale and retail trade; repair of motor vehicles and motorcycles",
+      "section_h": "Transportation and storage",
+      "section_i": "Accommodation and food service activities",
+      "section_j": "Information and communication",
+      "section_k": "Financial and insurance activities",
+      "section_l": "Real estate activities",
+      "section_m": "Professional, scientific and technical activities",
+      "section_n": "Administrative and support service activities",
+      "section_o": "Public administration and defence; compulsory social security",
+      "section_p": "Education",
+      "section_q": "Human health and social work activities",
+      "section_r": "Arts, entertainment and recreation",
+      "section_s": "Other service activities",
+      "section_t": "Activities of households as employers; undifferentiated goods- and services-producing activities of households for own use"
+    },
     "sic2007_section": {
       "A": "Agriculture, Forestry and Fishing",
       "B": "Mining and Quarrying",
@@ -13228,6 +13276,7 @@
       "Q": "Human health and social work activities",
       "R": "Arts, entertainment and recreation",
       "S": "Other service activities",
+      "T": "Activities of households as employers; undifferentiated goods- and services-producing activities of households for own use",
       "all": "All industries"
     },
     "sic2007_summary_category": {
@@ -13436,6 +13485,26 @@
       "Savings Credit only": "Savings Credit only",
       "all": "Total"
     },
+    "uk.firm.broad_industry_group": {
+      "01_03": "Agriculture, forestry & fishing",
+      "05_39": "Production",
+      "41_43": "Construction",
+      "45": "Motor trades",
+      "46": "Wholesale",
+      "47": "Retail",
+      "49_53": "Transport & Storage (inc. postal)",
+      "55_56": "Accommodation & food services",
+      "58_63": "Information & communication",
+      "64_66": "Finance & insurance",
+      "68": "Property",
+      "69_75": "Professional, scientific & technical",
+      "77_82": "Business administration & support services",
+      "84": "Public administration & defence",
+      "85": "Education",
+      "86_88": "Health",
+      "90_99": "Arts, entertainment, recreation & other services",
+      "all_industries": "All broad industry groups"
+    },
     "uk.firm.employment_band": {
       "0_4": "0_4",
       "100_249": "100_249",
@@ -13444,6 +13513,15 @@
       "250_plus": "250_plus",
       "50_99": "50_99",
       "5_9": "5_9"
+    },
+    "uk.firm.legal_status": {
+      "central_government": "Central Government",
+      "company": "Company (incl. Building Society)",
+      "local_authority": "Local Authority",
+      "non_profit": "Non-profit Body or Mutual Association",
+      "partnership": "Partnership",
+      "public_corporation": "Public Corporation/Nationalised Body",
+      "sole_proprietor": "Sole Proprietor"
     },
     "uk.firm.sic_code": {
       "00001": "1",
@@ -13537,9 +13615,14 @@
     },
     "uk.firm.turnover_band": {
       "0_49k": "0_49k",
+      "10000_49999k": "10000_49999k",
+      "1000_1999k": "1000_1999k",
       "1000_4999k": "1000_4999k",
       "100_249k": "100_249k",
+      "2000_4999k": "2000_4999k",
       "250_499k": "250_499k",
+      "50000k_plus": "50000k_plus",
+      "5000_9999k": "5000_9999k",
       "5000k_plus": "5000k_plus",
       "500_999k": "500_999k",
       "50_99k": "50_99k"
@@ -13717,6 +13800,33 @@
     },
     "voa.geography_row": {
       "unmatched": "Unmatched (properties not matched to a constituency)"
+    },
+    "voa_ndr_rateable_value_band": {
+      "0_to_999": "£0 - 999",
+      "1000000_and_over": "£1,000,000 and over",
+      "100000_to_249999": "£100,000 - 249,999",
+      "10000_to_12000": "£10,000 - 12,000",
+      "1000_to_1999": "£1,000 - 1,999",
+      "12001_to_13999": "£12,001 - 13,999",
+      "14000_to_15000": "£14,000 - 15,000",
+      "15001_to_19999": "£15,001 - 19,999",
+      "20000_to_24999": "£20,000 - 24,999",
+      "2000_to_3999": "£2,000 - 3,999",
+      "250000_to_499999": "£250,000 - 499,999",
+      "25000_to_49999": "£25,000 - 49,999",
+      "4000_to_6000": "£4,000 - 6,000",
+      "500000_to_999999": "£500,000 - 999,999",
+      "50000_to_50999": "£50,000 - 50,999",
+      "51000_to_99999": "£51,000 - 99,999",
+      "6001_to_7999": "£6,001 - 7,999",
+      "8000_to_9999": "£8,000 - 9,999",
+      "total": "All rateable value bands"
+    },
+    "voa_ndr_sector": {
+      "industry": "Industry",
+      "offices": "Offices",
+      "other": "Other",
+      "retail": "Retail"
     },
     "weekly_earnings_band": {
       "Less than £100": "Less than £100",

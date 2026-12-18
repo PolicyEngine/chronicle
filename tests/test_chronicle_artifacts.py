@@ -28,7 +28,12 @@ from chronicle.artifacts import (
     publish_derived_artifacts,
     publish_source_artifacts,
 )
-from chronicle.bundle import NZ_BUNDLE_SOURCE_PREFIXES, NZ_BUNDLE_SOURCES
+from chronicle.bundle import (
+    NZ_BUNDLE_SOURCE_PREFIXES,
+    NZ_BUNDLE_SOURCES,
+    UK_BUNDLE_SOURCE_PREFIXES,
+    UK_BUNDLE_SOURCES,
+)
 from chronicle.epoch import Epoch
 from chronicle.harness import main as harness_main
 from chronicle.r2_s3 import R2S3Error
@@ -38,6 +43,12 @@ from chronicle.source_package import load_source_package
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
 DESNZ_DATA_ROOT = REPOSITORY_ROOT / "db/data/desnz"
 MAX_TRACKED_FILE_SIZE_BYTES = 100 * 1024 * 1024
+# UK suite publishers whose raw files already sit under raw/<publisher>/, the legacy
+# US root. Do not add to this list: a new UK publisher goes in
+# R2_COUNTRY_PUBLISHERS["uk"], so that its files are keyed under raw/uk/.
+UK_LEGACY_ROOT_PUBLISHERS = frozenset(
+    {"dfc_ni", "dfe", "dfi_ni", "lps", "nithc", "ofgem", "orr"}
+)
 
 
 def test_build_r2_key_is_content_addressed():
@@ -196,6 +207,57 @@ def test_every_nz_suite_manifest_declares_its_default_canonical_raw_key():
     assert set(checked) == set(NZ_BUNDLE_SOURCE_PREFIXES)
     # G8-d3 adds PREFU 2026 (treasury/prefu26_economic_assumptions).
     assert checked.count("treasury") == 5
+
+
+def test_every_uk_suite_publisher_routes_to_raw_uk_except_the_legacy_seven():
+    """Every UK suite publisher is a UK R2 publisher, or one of seven by name.
+
+    publish-raw and verify-raw route a package to raw/uk by its publisher
+    directory. A UK publisher missing from the routing list would be keyed under
+    raw/<publisher>/ instead, as dbt's workbook was (chronicle#486).
+    """
+    uk_publishers = R2_COUNTRY_PUBLISHERS["uk"]
+    assert (
+        frozenset(UK_BUNDLE_SOURCE_PREFIXES) - uk_publishers
+        == UK_LEGACY_ROOT_PUBLISHERS
+    )
+
+    manifests = set()
+    for alias in UK_BUNDLE_SOURCES:
+        artifact = load_source_package(alias).artifact
+        manifests.add(
+            REPOSITORY_ROOT
+            / artifact.resource_package
+            / artifact.resource_directory
+            / artifact.manifest
+        )
+
+    legacy_seen = set()
+    dbt_keys = 0
+    for manifest_path in sorted(manifests):
+        publisher = manifest_path.relative_to(REPOSITORY_ROOT / "db/data").parts[0]
+        if publisher not in UK_LEGACY_ROOT_PUBLISHERS | {"dbt"}:
+            continue
+        manifest = yaml.safe_load(manifest_path.read_text())
+        for year, artifact in manifest["files"].items():
+            key = artifact["storage"]["r2"]["key"]
+            assert key == build_r2_key(
+                source_id=manifest["source_id"],
+                package_id=manifest["package_id"],
+                year=year,
+                sha256=artifact["sha256"],
+                filename=artifact["filename"],
+                package_path=manifest_path,
+            ), manifest_path
+            if publisher == "dbt":
+                assert key.startswith("raw/uk/dbt/")
+                dbt_keys += 1
+            else:
+                assert key.startswith(f"raw/{publisher}/")
+                legacy_seen.add(publisher)
+    # Each exception is a publisher with files under the legacy root today.
+    assert legacy_seen == UK_LEGACY_ROOT_PUBLISHERS
+    assert dbt_keys == 1
 
 
 def test_all_desnz_manifests_use_canonical_uk_r2_keys_and_pinned_bytes():

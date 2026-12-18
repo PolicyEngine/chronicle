@@ -43,6 +43,7 @@ R2_COUNTRY_PUBLISHERS = {
     "uk": frozenset(
         {
             "centax",
+            "dbt",
             "defra",
             "desnz",
             "dft",

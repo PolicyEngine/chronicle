@@ -1,0 +1,877 @@
+# ONS public sector employment reference table, June 2026 edition (released 15 September
+# 2026), Table 2: headcount by industry for March, June, September and December 2025, for
+# PolicyEngine/chronicle#483. Written by scripts/build_uk_firm_wave1_packages.py. A
+# sibling of ons-public-sector-employment-june-2026, which ports Table 1 of the same
+# workbook: it reads that package's pinned file through its manifest, so no file is added
+# and that package is unchanged.
+#
+# Eight industry series per quarter, 32 facts. Table 2's total column is series G7AU,
+# which the Table 1 package already ports, so it is left out here.
+schema_version: ledger.source_package.v1
+package_id: ons-public-sector-employment-by-industry-june-2026
+label: 'ONS public sector employment, June 2026 edition: March, June, September and December 2025 headcounts
+  by industry'
+dimension_labels:
+  ons.pse_industry: Reference date
+artifact:
+  source_name: ons
+  source_table: ONS public sector employment reference table, June 2026 edition, Table 2
+  resource_package: db
+  resource_directory: data/ons/public_sector_employment_june_2026
+  manifest: manifest.yaml
+  vintage: pse_june_2026_2026_09_15
+  extracted_at: '2026-12-14'
+  extraction_method: xlsx used-range cell parse of sheet 'Table 2'
+  parser: xlsx_used_range
+  artifact_year: 2026
+  sheets:
+  - Table 2
+record_sets:
+- record_set_id: ons.pse_june2026.table2.2025_03
+  provenance_class: survey_aggregate
+  survey_instrument: Quarterly Public Sector Employment Survey
+  assertion: observation
+  record_set_spec_id: ons.pse_june2026.table2.2025_03.v1
+  source_record_id_prefix: ons.pse_june2026.table2.2025_03
+  sheet_name: Table 2
+  period_type: month
+  period: 2025-03
+  period_coverage:
+    start_date: '2025-03-31'
+    end_date: '2025-03-31'
+    basis: calendar
+    source_period_label: Mar 2025
+    notes: 'Quarter-end headcount, thousands, seasonally adjusted, as the Public sector employment, UK:
+      June 2026 (released 15 September 2026) prints it.'
+  geography_id: K02000001
+  geography_level: country
+  geography_name: United Kingdom
+  geography_vintage: current
+  entity: person
+  entity_role: public_sector_employee
+  domain: public_sector_employment
+  groupby_dimension: ons.pse_industry
+  rows:
+  - value_id: '03_2025'
+    label: Mar 2025
+    ordinal: 0
+    row_number: 143
+    expected_row_header_column: A
+    expected_row_header: Mar 2025
+    table_record_kind: total
+    guard_cells:
+    - column: B
+      row: 8
+      expected_value: G7ER
+      label: series identifier
+    - column: A
+      row: 1
+      expected_value: 'Table 2: Public sector employment by industry; Headcount 1 2'
+      label: table title
+  measures:
+  - measure_id: construction
+    label: Public sector employment headcount, Construction, Mar 2025
+    ordinal: 0
+    column: B
+    source_column_id: construction
+    expected_column_header_row: 8
+    expected_column_header: G7ER
+    concept: ons.pse_headcount_construction
+    source_concept: ons.g7er
+    concept_relation: source_label
+    concept_authority: ons
+    concept_evidence_url: https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/publicsectorpersonnel/datasets/publicsectoremploymentreferencetable
+    concept_evidence_notes: 'Public sector employment, UK: June 2026 (released 15 September 2026), Table
+      2, Mar 2025, series G7ER. UK headcounts by industry in thousands, seasonally adjusted. Each series
+      is seasonally adjusted on its own, so the industries need not sum to the total public sector (footnote
+      7). England and Wales police headcounts are based on projections (footnote 4); HM Forces and the
+      National Health Service carry footnotes 3 and 5.'
+    unit: count
+    aggregation: sum
+    value_scale: 1000
+    expected_cell_type: number
+  - measure_id: hm_forces
+    label: Public sector employment headcount, HM Forces, Mar 2025
+    ordinal: 1
+    column: C
+    source_column_id: hm_forces
+    expected_column_header_row: 8
+    expected_column_header: G7EU
+    concept: ons.pse_headcount_hm_forces
+    source_concept: ons.g7eu
+    concept_relation: source_label
+    concept_authority: ons
+    concept_evidence_url: https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/publicsectorpersonnel/datasets/publicsectoremploymentreferencetable
+    concept_evidence_notes: 'Public sector employment, UK: June 2026 (released 15 September 2026), Table
+      2, Mar 2025, series G7EU. UK headcounts by industry in thousands, seasonally adjusted. Each series
+      is seasonally adjusted on its own, so the industries need not sum to the total public sector (footnote
+      7). England and Wales police headcounts are based on projections (footnote 4); HM Forces and the
+      National Health Service carry footnotes 3 and 5. Footnote 3: ''From June 2008 onwards March = 1
+      April, June = 1 July, September = 1 October, December = 1 January'', so this figure is at 1 April
+      2025, not the quarter end the period records.'
+    unit: count
+    aggregation: sum
+    value_scale: 1000
+    expected_cell_type: number
+  - measure_id: police
+    label: Public sector employment headcount, Police (including civilians), Mar 2025
+    ordinal: 2
+    column: D
+    source_column_id: police
+    expected_column_header_row: 8
+    expected_column_header: G7EX
+    concept: ons.pse_headcount_police
+    source_concept: ons.g7ex
+    concept_relation: source_label
+    concept_authority: ons
+    concept_evidence_url: https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/publicsectorpersonnel/datasets/publicsectoremploymentreferencetable
+    concept_evidence_notes: 'Public sector employment, UK: June 2026 (released 15 September 2026), Table
+      2, Mar 2025, series G7EX. UK headcounts by industry in thousands, seasonally adjusted. Each series
+      is seasonally adjusted on its own, so the industries need not sum to the total public sector (footnote
+      7). England and Wales police headcounts are based on projections (footnote 4); HM Forces and the
+      National Health Service carry footnotes 3 and 5.'
+    unit: count
+    aggregation: sum
+    value_scale: 1000
+    expected_cell_type: number
+  - measure_id: public_administration
+    label: Public sector employment headcount, Public administration, Mar 2025
+    ordinal: 3
+    column: E
+    source_column_id: public_administration
+    expected_column_header_row: 8
+    expected_column_header: G7F2
+    concept: ons.pse_headcount_public_administration
+    source_concept: ons.g7f2
+    concept_relation: source_label
+    concept_authority: ons
+    concept_evidence_url: https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/publicsectorpersonnel/datasets/publicsectoremploymentreferencetable
+    concept_evidence_notes: 'Public sector employment, UK: June 2026 (released 15 September 2026), Table
+      2, Mar 2025, series G7F2. UK headcounts by industry in thousands, seasonally adjusted. Each series
+      is seasonally adjusted on its own, so the industries need not sum to the total public sector (footnote
+      7). England and Wales police headcounts are based on projections (footnote 4); HM Forces and the
+      National Health Service carry footnotes 3 and 5.'
+    unit: count
+    aggregation: sum
+    value_scale: 1000
+    expected_cell_type: number
+  - measure_id: education
+    label: Public sector employment headcount, Education, Mar 2025
+    ordinal: 4
+    column: F
+    source_column_id: education
+    expected_column_header_row: 8
+    expected_column_header: G7F5
+    concept: ons.pse_headcount_education
+    source_concept: ons.g7f5
+    concept_relation: source_label
+    concept_authority: ons
+    concept_evidence_url: https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/publicsectorpersonnel/datasets/publicsectoremploymentreferencetable
+    concept_evidence_notes: 'Public sector employment, UK: June 2026 (released 15 September 2026), Table
+      2, Mar 2025, series G7F5. UK headcounts by industry in thousands, seasonally adjusted. Each series
+      is seasonally adjusted on its own, so the industries need not sum to the total public sector (footnote
+      7). England and Wales police headcounts are based on projections (footnote 4); HM Forces and the
+      National Health Service carry footnotes 3 and 5.'
+    unit: count
+    aggregation: sum
+    value_scale: 1000
+    expected_cell_type: number
+  - measure_id: national_health_service
+    label: Public sector employment headcount, National Health Service, Mar 2025
+    ordinal: 5
+    column: G
+    source_column_id: national_health_service
+    expected_column_header_row: 8
+    expected_column_header: G7FG
+    concept: ons.pse_headcount_national_health_service
+    source_concept: ons.g7fg
+    concept_relation: source_label
+    concept_authority: ons
+    concept_evidence_url: https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/publicsectorpersonnel/datasets/publicsectoremploymentreferencetable
+    concept_evidence_notes: 'Public sector employment, UK: June 2026 (released 15 September 2026), Table
+      2, Mar 2025, series G7FG. UK headcounts by industry in thousands, seasonally adjusted. Each series
+      is seasonally adjusted on its own, so the industries need not sum to the total public sector (footnote
+      7). England and Wales police headcounts are based on projections (footnote 4); HM Forces and the
+      National Health Service carry footnotes 3 and 5.'
+    unit: count
+    aggregation: sum
+    value_scale: 1000
+    expected_cell_type: number
+  - measure_id: other_health_and_social_work
+    label: Public sector employment headcount, Other health and social work, Mar 2025
+    ordinal: 6
+    column: H
+    source_column_id: other_health_and_social_work
+    expected_column_header_row: 8
+    expected_column_header: G7FJ
+    concept: ons.pse_headcount_other_health_and_social_work
+    source_concept: ons.g7fj
+    concept_relation: source_label
+    concept_authority: ons
+    concept_evidence_url: https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/publicsectorpersonnel/datasets/publicsectoremploymentreferencetable
+    concept_evidence_notes: 'Public sector employment, UK: June 2026 (released 15 September 2026), Table
+      2, Mar 2025, series G7FJ. UK headcounts by industry in thousands, seasonally adjusted. Each series
+      is seasonally adjusted on its own, so the industries need not sum to the total public sector (footnote
+      7). England and Wales police headcounts are based on projections (footnote 4); HM Forces and the
+      National Health Service carry footnotes 3 and 5.'
+    unit: count
+    aggregation: sum
+    value_scale: 1000
+    expected_cell_type: number
+  - measure_id: other_public_sector
+    label: Public sector employment headcount, Other public sector, Mar 2025
+    ordinal: 7
+    column: I
+    source_column_id: other_public_sector
+    expected_column_header_row: 8
+    expected_column_header: G7FM
+    concept: ons.pse_headcount_other_public_sector
+    source_concept: ons.g7fm
+    concept_relation: source_label
+    concept_authority: ons
+    concept_evidence_url: https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/publicsectorpersonnel/datasets/publicsectoremploymentreferencetable
+    concept_evidence_notes: 'Public sector employment, UK: June 2026 (released 15 September 2026), Table
+      2, Mar 2025, series G7FM. UK headcounts by industry in thousands, seasonally adjusted. Each series
+      is seasonally adjusted on its own, so the industries need not sum to the total public sector (footnote
+      7). England and Wales police headcounts are based on projections (footnote 4); HM Forces and the
+      National Health Service carry footnotes 3 and 5.'
+    unit: count
+    aggregation: sum
+    value_scale: 1000
+    expected_cell_type: number
+- record_set_id: ons.pse_june2026.table2.2025_06
+  provenance_class: survey_aggregate
+  survey_instrument: Quarterly Public Sector Employment Survey
+  assertion: observation
+  record_set_spec_id: ons.pse_june2026.table2.2025_06.v1
+  source_record_id_prefix: ons.pse_june2026.table2.2025_06
+  sheet_name: Table 2
+  period_type: month
+  period: 2025-06
+  period_coverage:
+    start_date: '2025-06-30'
+    end_date: '2025-06-30'
+    basis: calendar
+    source_period_label: Jun 2025 [r]
+    notes: 'Quarter-end headcount, thousands, seasonally adjusted, revised ([r]), as the Public sector
+      employment, UK: June 2026 (released 15 September 2026) prints it.'
+  geography_id: K02000001
+  geography_level: country
+  geography_name: United Kingdom
+  geography_vintage: current
+  entity: person
+  entity_role: public_sector_employee
+  domain: public_sector_employment
+  groupby_dimension: ons.pse_industry
+  rows:
+  - value_id: '06_2025'
+    label: Jun 2025
+    ordinal: 0
+    row_number: 144
+    expected_row_header_column: A
+    expected_row_header: Jun 2025 [r]
+    table_record_kind: total
+    guard_cells:
+    - column: B
+      row: 8
+      expected_value: G7ER
+      label: series identifier
+    - column: A
+      row: 1
+      expected_value: 'Table 2: Public sector employment by industry; Headcount 1 2'
+      label: table title
+  measures:
+  - measure_id: construction
+    label: Public sector employment headcount, Construction, Jun 2025
+    ordinal: 0
+    column: B
+    source_column_id: construction
+    expected_column_header_row: 8
+    expected_column_header: G7ER
+    concept: ons.pse_headcount_construction
+    source_concept: ons.g7er
+    concept_relation: source_label
+    concept_authority: ons
+    concept_evidence_url: https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/publicsectorpersonnel/datasets/publicsectoremploymentreferencetable
+    concept_evidence_notes: 'Public sector employment, UK: June 2026 (released 15 September 2026), Table
+      2, Jun 2025 [r], series G7ER. UK headcounts by industry in thousands, seasonally adjusted. Each
+      series is seasonally adjusted on its own, so the industries need not sum to the total public sector
+      (footnote 7). England and Wales police headcounts are based on projections (footnote 4); HM Forces
+      and the National Health Service carry footnotes 3 and 5.'
+    unit: count
+    aggregation: sum
+    value_scale: 1000
+    expected_cell_type: number
+  - measure_id: hm_forces
+    label: Public sector employment headcount, HM Forces, Jun 2025
+    ordinal: 1
+    column: C
+    source_column_id: hm_forces
+    expected_column_header_row: 8
+    expected_column_header: G7EU
+    concept: ons.pse_headcount_hm_forces
+    source_concept: ons.g7eu
+    concept_relation: source_label
+    concept_authority: ons
+    concept_evidence_url: https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/publicsectorpersonnel/datasets/publicsectoremploymentreferencetable
+    concept_evidence_notes: 'Public sector employment, UK: June 2026 (released 15 September 2026), Table
+      2, Jun 2025 [r], series G7EU. UK headcounts by industry in thousands, seasonally adjusted. Each
+      series is seasonally adjusted on its own, so the industries need not sum to the total public sector
+      (footnote 7). England and Wales police headcounts are based on projections (footnote 4); HM Forces
+      and the National Health Service carry footnotes 3 and 5. Footnote 3: ''From June 2008 onwards March
+      = 1 April, June = 1 July, September = 1 October, December = 1 January'', so this figure is at 1
+      July 2025, not the quarter end the period records.'
+    unit: count
+    aggregation: sum
+    value_scale: 1000
+    expected_cell_type: number
+  - measure_id: police
+    label: Public sector employment headcount, Police (including civilians), Jun 2025
+    ordinal: 2
+    column: D
+    source_column_id: police
+    expected_column_header_row: 8
+    expected_column_header: G7EX
+    concept: ons.pse_headcount_police
+    source_concept: ons.g7ex
+    concept_relation: source_label
+    concept_authority: ons
+    concept_evidence_url: https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/publicsectorpersonnel/datasets/publicsectoremploymentreferencetable
+    concept_evidence_notes: 'Public sector employment, UK: June 2026 (released 15 September 2026), Table
+      2, Jun 2025 [r], series G7EX. UK headcounts by industry in thousands, seasonally adjusted. Each
+      series is seasonally adjusted on its own, so the industries need not sum to the total public sector
+      (footnote 7). England and Wales police headcounts are based on projections (footnote 4); HM Forces
+      and the National Health Service carry footnotes 3 and 5.'
+    unit: count
+    aggregation: sum
+    value_scale: 1000
+    expected_cell_type: number
+  - measure_id: public_administration
+    label: Public sector employment headcount, Public administration, Jun 2025
+    ordinal: 3
+    column: E
+    source_column_id: public_administration
+    expected_column_header_row: 8
+    expected_column_header: G7F2
+    concept: ons.pse_headcount_public_administration
+    source_concept: ons.g7f2
+    concept_relation: source_label
+    concept_authority: ons
+    concept_evidence_url: https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/publicsectorpersonnel/datasets/publicsectoremploymentreferencetable
+    concept_evidence_notes: 'Public sector employment, UK: June 2026 (released 15 September 2026), Table
+      2, Jun 2025 [r], series G7F2. UK headcounts by industry in thousands, seasonally adjusted. Each
+      series is seasonally adjusted on its own, so the industries need not sum to the total public sector
+      (footnote 7). England and Wales police headcounts are based on projections (footnote 4); HM Forces
+      and the National Health Service carry footnotes 3 and 5.'
+    unit: count
+    aggregation: sum
+    value_scale: 1000
+    expected_cell_type: number
+  - measure_id: education
+    label: Public sector employment headcount, Education, Jun 2025
+    ordinal: 4
+    column: F
+    source_column_id: education
+    expected_column_header_row: 8
+    expected_column_header: G7F5
+    concept: ons.pse_headcount_education
+    source_concept: ons.g7f5
+    concept_relation: source_label
+    concept_authority: ons
+    concept_evidence_url: https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/publicsectorpersonnel/datasets/publicsectoremploymentreferencetable
+    concept_evidence_notes: 'Public sector employment, UK: June 2026 (released 15 September 2026), Table
+      2, Jun 2025 [r], series G7F5. UK headcounts by industry in thousands, seasonally adjusted. Each
+      series is seasonally adjusted on its own, so the industries need not sum to the total public sector
+      (footnote 7). England and Wales police headcounts are based on projections (footnote 4); HM Forces
+      and the National Health Service carry footnotes 3 and 5.'
+    unit: count
+    aggregation: sum
+    value_scale: 1000
+    expected_cell_type: number
+  - measure_id: national_health_service
+    label: Public sector employment headcount, National Health Service, Jun 2025
+    ordinal: 5
+    column: G
+    source_column_id: national_health_service
+    expected_column_header_row: 8
+    expected_column_header: G7FG
+    concept: ons.pse_headcount_national_health_service
+    source_concept: ons.g7fg
+    concept_relation: source_label
+    concept_authority: ons
+    concept_evidence_url: https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/publicsectorpersonnel/datasets/publicsectoremploymentreferencetable
+    concept_evidence_notes: 'Public sector employment, UK: June 2026 (released 15 September 2026), Table
+      2, Jun 2025 [r], series G7FG. UK headcounts by industry in thousands, seasonally adjusted. Each
+      series is seasonally adjusted on its own, so the industries need not sum to the total public sector
+      (footnote 7). England and Wales police headcounts are based on projections (footnote 4); HM Forces
+      and the National Health Service carry footnotes 3 and 5.'
+    unit: count
+    aggregation: sum
+    value_scale: 1000
+    expected_cell_type: number
+  - measure_id: other_health_and_social_work
+    label: Public sector employment headcount, Other health and social work, Jun 2025
+    ordinal: 6
+    column: H
+    source_column_id: other_health_and_social_work
+    expected_column_header_row: 8
+    expected_column_header: G7FJ
+    concept: ons.pse_headcount_other_health_and_social_work
+    source_concept: ons.g7fj
+    concept_relation: source_label
+    concept_authority: ons
+    concept_evidence_url: https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/publicsectorpersonnel/datasets/publicsectoremploymentreferencetable
+    concept_evidence_notes: 'Public sector employment, UK: June 2026 (released 15 September 2026), Table
+      2, Jun 2025 [r], series G7FJ. UK headcounts by industry in thousands, seasonally adjusted. Each
+      series is seasonally adjusted on its own, so the industries need not sum to the total public sector
+      (footnote 7). England and Wales police headcounts are based on projections (footnote 4); HM Forces
+      and the National Health Service carry footnotes 3 and 5.'
+    unit: count
+    aggregation: sum
+    value_scale: 1000
+    expected_cell_type: number
+  - measure_id: other_public_sector
+    label: Public sector employment headcount, Other public sector, Jun 2025
+    ordinal: 7
+    column: I
+    source_column_id: other_public_sector
+    expected_column_header_row: 8
+    expected_column_header: G7FM
+    concept: ons.pse_headcount_other_public_sector
+    source_concept: ons.g7fm
+    concept_relation: source_label
+    concept_authority: ons
+    concept_evidence_url: https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/publicsectorpersonnel/datasets/publicsectoremploymentreferencetable
+    concept_evidence_notes: 'Public sector employment, UK: June 2026 (released 15 September 2026), Table
+      2, Jun 2025 [r], series G7FM. UK headcounts by industry in thousands, seasonally adjusted. Each
+      series is seasonally adjusted on its own, so the industries need not sum to the total public sector
+      (footnote 7). England and Wales police headcounts are based on projections (footnote 4); HM Forces
+      and the National Health Service carry footnotes 3 and 5.'
+    unit: count
+    aggregation: sum
+    value_scale: 1000
+    expected_cell_type: number
+- record_set_id: ons.pse_june2026.table2.2025_09
+  provenance_class: survey_aggregate
+  survey_instrument: Quarterly Public Sector Employment Survey
+  assertion: observation
+  record_set_spec_id: ons.pse_june2026.table2.2025_09.v1
+  source_record_id_prefix: ons.pse_june2026.table2.2025_09
+  sheet_name: Table 2
+  period_type: month
+  period: 2025-09
+  period_coverage:
+    start_date: '2025-09-30'
+    end_date: '2025-09-30'
+    basis: calendar
+    source_period_label: Sep 2025
+    notes: 'Quarter-end headcount, thousands, seasonally adjusted, as the Public sector employment, UK:
+      June 2026 (released 15 September 2026) prints it.'
+  geography_id: K02000001
+  geography_level: country
+  geography_name: United Kingdom
+  geography_vintage: current
+  entity: person
+  entity_role: public_sector_employee
+  domain: public_sector_employment
+  groupby_dimension: ons.pse_industry
+  rows:
+  - value_id: 09_2025
+    label: Sep 2025
+    ordinal: 0
+    row_number: 145
+    expected_row_header_column: A
+    expected_row_header: Sep 2025
+    table_record_kind: total
+    guard_cells:
+    - column: B
+      row: 8
+      expected_value: G7ER
+      label: series identifier
+    - column: A
+      row: 1
+      expected_value: 'Table 2: Public sector employment by industry; Headcount 1 2'
+      label: table title
+  measures:
+  - measure_id: construction
+    label: Public sector employment headcount, Construction, Sep 2025
+    ordinal: 0
+    column: B
+    source_column_id: construction
+    expected_column_header_row: 8
+    expected_column_header: G7ER
+    concept: ons.pse_headcount_construction
+    source_concept: ons.g7er
+    concept_relation: source_label
+    concept_authority: ons
+    concept_evidence_url: https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/publicsectorpersonnel/datasets/publicsectoremploymentreferencetable
+    concept_evidence_notes: 'Public sector employment, UK: June 2026 (released 15 September 2026), Table
+      2, Sep 2025, series G7ER. UK headcounts by industry in thousands, seasonally adjusted. Each series
+      is seasonally adjusted on its own, so the industries need not sum to the total public sector (footnote
+      7). England and Wales police headcounts are based on projections (footnote 4); HM Forces and the
+      National Health Service carry footnotes 3 and 5.'
+    unit: count
+    aggregation: sum
+    value_scale: 1000
+    expected_cell_type: number
+  - measure_id: hm_forces
+    label: Public sector employment headcount, HM Forces, Sep 2025
+    ordinal: 1
+    column: C
+    source_column_id: hm_forces
+    expected_column_header_row: 8
+    expected_column_header: G7EU
+    concept: ons.pse_headcount_hm_forces
+    source_concept: ons.g7eu
+    concept_relation: source_label
+    concept_authority: ons
+    concept_evidence_url: https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/publicsectorpersonnel/datasets/publicsectoremploymentreferencetable
+    concept_evidence_notes: 'Public sector employment, UK: June 2026 (released 15 September 2026), Table
+      2, Sep 2025, series G7EU. UK headcounts by industry in thousands, seasonally adjusted. Each series
+      is seasonally adjusted on its own, so the industries need not sum to the total public sector (footnote
+      7). England and Wales police headcounts are based on projections (footnote 4); HM Forces and the
+      National Health Service carry footnotes 3 and 5. Footnote 3: ''From June 2008 onwards March = 1
+      April, June = 1 July, September = 1 October, December = 1 January'', so this figure is at 1 October
+      2025, not the quarter end the period records.'
+    unit: count
+    aggregation: sum
+    value_scale: 1000
+    expected_cell_type: number
+  - measure_id: police
+    label: Public sector employment headcount, Police (including civilians), Sep 2025
+    ordinal: 2
+    column: D
+    source_column_id: police
+    expected_column_header_row: 8
+    expected_column_header: G7EX
+    concept: ons.pse_headcount_police
+    source_concept: ons.g7ex
+    concept_relation: source_label
+    concept_authority: ons
+    concept_evidence_url: https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/publicsectorpersonnel/datasets/publicsectoremploymentreferencetable
+    concept_evidence_notes: 'Public sector employment, UK: June 2026 (released 15 September 2026), Table
+      2, Sep 2025, series G7EX. UK headcounts by industry in thousands, seasonally adjusted. Each series
+      is seasonally adjusted on its own, so the industries need not sum to the total public sector (footnote
+      7). England and Wales police headcounts are based on projections (footnote 4); HM Forces and the
+      National Health Service carry footnotes 3 and 5.'
+    unit: count
+    aggregation: sum
+    value_scale: 1000
+    expected_cell_type: number
+  - measure_id: public_administration
+    label: Public sector employment headcount, Public administration, Sep 2025
+    ordinal: 3
+    column: E
+    source_column_id: public_administration
+    expected_column_header_row: 8
+    expected_column_header: G7F2
+    concept: ons.pse_headcount_public_administration
+    source_concept: ons.g7f2
+    concept_relation: source_label
+    concept_authority: ons
+    concept_evidence_url: https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/publicsectorpersonnel/datasets/publicsectoremploymentreferencetable
+    concept_evidence_notes: 'Public sector employment, UK: June 2026 (released 15 September 2026), Table
+      2, Sep 2025, series G7F2. UK headcounts by industry in thousands, seasonally adjusted. Each series
+      is seasonally adjusted on its own, so the industries need not sum to the total public sector (footnote
+      7). England and Wales police headcounts are based on projections (footnote 4); HM Forces and the
+      National Health Service carry footnotes 3 and 5.'
+    unit: count
+    aggregation: sum
+    value_scale: 1000
+    expected_cell_type: number
+  - measure_id: education
+    label: Public sector employment headcount, Education, Sep 2025
+    ordinal: 4
+    column: F
+    source_column_id: education
+    expected_column_header_row: 8
+    expected_column_header: G7F5
+    concept: ons.pse_headcount_education
+    source_concept: ons.g7f5
+    concept_relation: source_label
+    concept_authority: ons
+    concept_evidence_url: https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/publicsectorpersonnel/datasets/publicsectoremploymentreferencetable
+    concept_evidence_notes: 'Public sector employment, UK: June 2026 (released 15 September 2026), Table
+      2, Sep 2025, series G7F5. UK headcounts by industry in thousands, seasonally adjusted. Each series
+      is seasonally adjusted on its own, so the industries need not sum to the total public sector (footnote
+      7). England and Wales police headcounts are based on projections (footnote 4); HM Forces and the
+      National Health Service carry footnotes 3 and 5.'
+    unit: count
+    aggregation: sum
+    value_scale: 1000
+    expected_cell_type: number
+  - measure_id: national_health_service
+    label: Public sector employment headcount, National Health Service, Sep 2025
+    ordinal: 5
+    column: G
+    source_column_id: national_health_service
+    expected_column_header_row: 8
+    expected_column_header: G7FG
+    concept: ons.pse_headcount_national_health_service
+    source_concept: ons.g7fg
+    concept_relation: source_label
+    concept_authority: ons
+    concept_evidence_url: https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/publicsectorpersonnel/datasets/publicsectoremploymentreferencetable
+    concept_evidence_notes: 'Public sector employment, UK: June 2026 (released 15 September 2026), Table
+      2, Sep 2025, series G7FG. UK headcounts by industry in thousands, seasonally adjusted. Each series
+      is seasonally adjusted on its own, so the industries need not sum to the total public sector (footnote
+      7). England and Wales police headcounts are based on projections (footnote 4); HM Forces and the
+      National Health Service carry footnotes 3 and 5.'
+    unit: count
+    aggregation: sum
+    value_scale: 1000
+    expected_cell_type: number
+  - measure_id: other_health_and_social_work
+    label: Public sector employment headcount, Other health and social work, Sep 2025
+    ordinal: 6
+    column: H
+    source_column_id: other_health_and_social_work
+    expected_column_header_row: 8
+    expected_column_header: G7FJ
+    concept: ons.pse_headcount_other_health_and_social_work
+    source_concept: ons.g7fj
+    concept_relation: source_label
+    concept_authority: ons
+    concept_evidence_url: https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/publicsectorpersonnel/datasets/publicsectoremploymentreferencetable
+    concept_evidence_notes: 'Public sector employment, UK: June 2026 (released 15 September 2026), Table
+      2, Sep 2025, series G7FJ. UK headcounts by industry in thousands, seasonally adjusted. Each series
+      is seasonally adjusted on its own, so the industries need not sum to the total public sector (footnote
+      7). England and Wales police headcounts are based on projections (footnote 4); HM Forces and the
+      National Health Service carry footnotes 3 and 5.'
+    unit: count
+    aggregation: sum
+    value_scale: 1000
+    expected_cell_type: number
+  - measure_id: other_public_sector
+    label: Public sector employment headcount, Other public sector, Sep 2025
+    ordinal: 7
+    column: I
+    source_column_id: other_public_sector
+    expected_column_header_row: 8
+    expected_column_header: G7FM
+    concept: ons.pse_headcount_other_public_sector
+    source_concept: ons.g7fm
+    concept_relation: source_label
+    concept_authority: ons
+    concept_evidence_url: https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/publicsectorpersonnel/datasets/publicsectoremploymentreferencetable
+    concept_evidence_notes: 'Public sector employment, UK: June 2026 (released 15 September 2026), Table
+      2, Sep 2025, series G7FM. UK headcounts by industry in thousands, seasonally adjusted. Each series
+      is seasonally adjusted on its own, so the industries need not sum to the total public sector (footnote
+      7). England and Wales police headcounts are based on projections (footnote 4); HM Forces and the
+      National Health Service carry footnotes 3 and 5.'
+    unit: count
+    aggregation: sum
+    value_scale: 1000
+    expected_cell_type: number
+- record_set_id: ons.pse_june2026.table2.2025_12
+  provenance_class: survey_aggregate
+  survey_instrument: Quarterly Public Sector Employment Survey
+  assertion: observation
+  record_set_spec_id: ons.pse_june2026.table2.2025_12.v1
+  source_record_id_prefix: ons.pse_june2026.table2.2025_12
+  sheet_name: Table 2
+  period_type: month
+  period: 2025-12
+  period_coverage:
+    start_date: '2025-12-31'
+    end_date: '2025-12-31'
+    basis: calendar
+    source_period_label: Dec 2025
+    notes: 'Quarter-end headcount, thousands, seasonally adjusted, as the Public sector employment, UK:
+      June 2026 (released 15 September 2026) prints it.'
+  geography_id: K02000001
+  geography_level: country
+  geography_name: United Kingdom
+  geography_vintage: current
+  entity: person
+  entity_role: public_sector_employee
+  domain: public_sector_employment
+  groupby_dimension: ons.pse_industry
+  rows:
+  - value_id: '12_2025'
+    label: Dec 2025
+    ordinal: 0
+    row_number: 146
+    expected_row_header_column: A
+    expected_row_header: Dec 2025
+    table_record_kind: total
+    guard_cells:
+    - column: B
+      row: 8
+      expected_value: G7ER
+      label: series identifier
+    - column: A
+      row: 1
+      expected_value: 'Table 2: Public sector employment by industry; Headcount 1 2'
+      label: table title
+  measures:
+  - measure_id: construction
+    label: Public sector employment headcount, Construction, Dec 2025
+    ordinal: 0
+    column: B
+    source_column_id: construction
+    expected_column_header_row: 8
+    expected_column_header: G7ER
+    concept: ons.pse_headcount_construction
+    source_concept: ons.g7er
+    concept_relation: source_label
+    concept_authority: ons
+    concept_evidence_url: https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/publicsectorpersonnel/datasets/publicsectoremploymentreferencetable
+    concept_evidence_notes: 'Public sector employment, UK: June 2026 (released 15 September 2026), Table
+      2, Dec 2025, series G7ER. UK headcounts by industry in thousands, seasonally adjusted. Each series
+      is seasonally adjusted on its own, so the industries need not sum to the total public sector (footnote
+      7). England and Wales police headcounts are based on projections (footnote 4); HM Forces and the
+      National Health Service carry footnotes 3 and 5.'
+    unit: count
+    aggregation: sum
+    value_scale: 1000
+    expected_cell_type: number
+  - measure_id: hm_forces
+    label: Public sector employment headcount, HM Forces, Dec 2025
+    ordinal: 1
+    column: C
+    source_column_id: hm_forces
+    expected_column_header_row: 8
+    expected_column_header: G7EU
+    concept: ons.pse_headcount_hm_forces
+    source_concept: ons.g7eu
+    concept_relation: source_label
+    concept_authority: ons
+    concept_evidence_url: https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/publicsectorpersonnel/datasets/publicsectoremploymentreferencetable
+    concept_evidence_notes: 'Public sector employment, UK: June 2026 (released 15 September 2026), Table
+      2, Dec 2025, series G7EU. UK headcounts by industry in thousands, seasonally adjusted. Each series
+      is seasonally adjusted on its own, so the industries need not sum to the total public sector (footnote
+      7). England and Wales police headcounts are based on projections (footnote 4); HM Forces and the
+      National Health Service carry footnotes 3 and 5. Footnote 3: ''From June 2008 onwards March = 1
+      April, June = 1 July, September = 1 October, December = 1 January'', so this figure is at 1 January
+      2026, not the quarter end the period records.'
+    unit: count
+    aggregation: sum
+    value_scale: 1000
+    expected_cell_type: number
+  - measure_id: police
+    label: Public sector employment headcount, Police (including civilians), Dec 2025
+    ordinal: 2
+    column: D
+    source_column_id: police
+    expected_column_header_row: 8
+    expected_column_header: G7EX
+    concept: ons.pse_headcount_police
+    source_concept: ons.g7ex
+    concept_relation: source_label
+    concept_authority: ons
+    concept_evidence_url: https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/publicsectorpersonnel/datasets/publicsectoremploymentreferencetable
+    concept_evidence_notes: 'Public sector employment, UK: June 2026 (released 15 September 2026), Table
+      2, Dec 2025, series G7EX. UK headcounts by industry in thousands, seasonally adjusted. Each series
+      is seasonally adjusted on its own, so the industries need not sum to the total public sector (footnote
+      7). England and Wales police headcounts are based on projections (footnote 4); HM Forces and the
+      National Health Service carry footnotes 3 and 5.'
+    unit: count
+    aggregation: sum
+    value_scale: 1000
+    expected_cell_type: number
+  - measure_id: public_administration
+    label: Public sector employment headcount, Public administration, Dec 2025
+    ordinal: 3
+    column: E
+    source_column_id: public_administration
+    expected_column_header_row: 8
+    expected_column_header: G7F2
+    concept: ons.pse_headcount_public_administration
+    source_concept: ons.g7f2
+    concept_relation: source_label
+    concept_authority: ons
+    concept_evidence_url: https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/publicsectorpersonnel/datasets/publicsectoremploymentreferencetable
+    concept_evidence_notes: 'Public sector employment, UK: June 2026 (released 15 September 2026), Table
+      2, Dec 2025, series G7F2. UK headcounts by industry in thousands, seasonally adjusted. Each series
+      is seasonally adjusted on its own, so the industries need not sum to the total public sector (footnote
+      7). England and Wales police headcounts are based on projections (footnote 4); HM Forces and the
+      National Health Service carry footnotes 3 and 5.'
+    unit: count
+    aggregation: sum
+    value_scale: 1000
+    expected_cell_type: number
+  - measure_id: education
+    label: Public sector employment headcount, Education, Dec 2025
+    ordinal: 4
+    column: F
+    source_column_id: education
+    expected_column_header_row: 8
+    expected_column_header: G7F5
+    concept: ons.pse_headcount_education
+    source_concept: ons.g7f5
+    concept_relation: source_label
+    concept_authority: ons
+    concept_evidence_url: https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/publicsectorpersonnel/datasets/publicsectoremploymentreferencetable
+    concept_evidence_notes: 'Public sector employment, UK: June 2026 (released 15 September 2026), Table
+      2, Dec 2025, series G7F5. UK headcounts by industry in thousands, seasonally adjusted. Each series
+      is seasonally adjusted on its own, so the industries need not sum to the total public sector (footnote
+      7). England and Wales police headcounts are based on projections (footnote 4); HM Forces and the
+      National Health Service carry footnotes 3 and 5.'
+    unit: count
+    aggregation: sum
+    value_scale: 1000
+    expected_cell_type: number
+  - measure_id: national_health_service
+    label: Public sector employment headcount, National Health Service, Dec 2025
+    ordinal: 5
+    column: G
+    source_column_id: national_health_service
+    expected_column_header_row: 8
+    expected_column_header: G7FG
+    concept: ons.pse_headcount_national_health_service
+    source_concept: ons.g7fg
+    concept_relation: source_label
+    concept_authority: ons
+    concept_evidence_url: https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/publicsectorpersonnel/datasets/publicsectoremploymentreferencetable
+    concept_evidence_notes: 'Public sector employment, UK: June 2026 (released 15 September 2026), Table
+      2, Dec 2025, series G7FG. UK headcounts by industry in thousands, seasonally adjusted. Each series
+      is seasonally adjusted on its own, so the industries need not sum to the total public sector (footnote
+      7). England and Wales police headcounts are based on projections (footnote 4); HM Forces and the
+      National Health Service carry footnotes 3 and 5.'
+    unit: count
+    aggregation: sum
+    value_scale: 1000
+    expected_cell_type: number
+  - measure_id: other_health_and_social_work
+    label: Public sector employment headcount, Other health and social work, Dec 2025
+    ordinal: 6
+    column: H
+    source_column_id: other_health_and_social_work
+    expected_column_header_row: 8
+    expected_column_header: G7FJ
+    concept: ons.pse_headcount_other_health_and_social_work
+    source_concept: ons.g7fj
+    concept_relation: source_label
+    concept_authority: ons
+    concept_evidence_url: https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/publicsectorpersonnel/datasets/publicsectoremploymentreferencetable
+    concept_evidence_notes: 'Public sector employment, UK: June 2026 (released 15 September 2026), Table
+      2, Dec 2025, series G7FJ. UK headcounts by industry in thousands, seasonally adjusted. Each series
+      is seasonally adjusted on its own, so the industries need not sum to the total public sector (footnote
+      7). England and Wales police headcounts are based on projections (footnote 4); HM Forces and the
+      National Health Service carry footnotes 3 and 5.'
+    unit: count
+    aggregation: sum
+    value_scale: 1000
+    expected_cell_type: number
+  - measure_id: other_public_sector
+    label: Public sector employment headcount, Other public sector, Dec 2025
+    ordinal: 7
+    column: I
+    source_column_id: other_public_sector
+    expected_column_header_row: 8
+    expected_column_header: G7FM
+    concept: ons.pse_headcount_other_public_sector
+    source_concept: ons.g7fm
+    concept_relation: source_label
+    concept_authority: ons
+    concept_evidence_url: https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/publicsectorpersonnel/datasets/publicsectoremploymentreferencetable
+    concept_evidence_notes: 'Public sector employment, UK: June 2026 (released 15 September 2026), Table
+      2, Dec 2025, series G7FM. UK headcounts by industry in thousands, seasonally adjusted. Each series
+      is seasonally adjusted on its own, so the industries need not sum to the total public sector (footnote
+      7). England and Wales police headcounts are based on projections (footnote 4); HM Forces and the
+      National Health Service carry footnotes 3 and 5.'
+    unit: count
+    aggregation: sum
+    value_scale: 1000
+    expected_cell_type: number
