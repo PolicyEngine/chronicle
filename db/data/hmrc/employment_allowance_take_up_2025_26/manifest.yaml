@@ -19,6 +19,12 @@ files:
     sha256: dd73d60ec61ae84c06d8690f196e0f83fa919500098719f019f5cd59901dde9f
     size_bytes: 36615
     fetched_at: '2026-12-17T09:43:12+00:00'
+    storage:
+      r2:
+        provider: r2
+        bucket: ledger-raw
+        key: raw/uk/hmrc/hmrc-employment-allowance-take-up-2025-26/2025/dd73d60ec61ae84c06d8690f196e0f83fa919500098719f019f5cd59901dde9f/Employment_Allowance_2025-2026.ods
+        uri: r2://ledger-raw/raw/uk/hmrc/hmrc-employment-allowance-take-up-2025-26/2025/dd73d60ec61ae84c06d8690f196e0f83fa919500098719f019f5cd59901dde9f/Employment_Allowance_2025-2026.ods
 registration_kind: source_facts
 provenance_notes: 'Downloaded from source_url on 17 December 2026 for this registration, at
   the approval of the maintainer, Vahid. No Microcosm fixture pins this edition: Microcosm''s
