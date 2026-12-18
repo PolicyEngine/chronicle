@@ -45,10 +45,12 @@ SPEC_2025 = "uk.local_geography.council_tax.levels_england.fy2025.v1"
 
 AREA_BAND_D = "mhclg.council_tax.average_band_d_billing_authority_area"
 TAX_BASE = "mhclg.council_tax.council_tax_base"
+BEFORE_COLLECTION = "mhclg.council_tax.band_d_equivalents_after_council_tax_reduction"
 INCLUDING = "mhclg.council_tax.average_band_d_including_precepts"
 EXCLUDING = "mhclg.council_tax.average_band_d_excluding_local_precepts"
 # Each concept's line, as Table 10 heads it before its year tag.
 LINES = {
+    BEFORE_COLLECTION: "4. Tax base (after council tax reduction scheme)",
     TAX_BASE: "7. Council tax base for council tax setting purposes",
     INCLUDING: (
         "8. Average (Band D 2 Adult equivalent) council tax (including Adult Social Care "
@@ -69,13 +71,12 @@ MAJOR_PRECEPTS = tuple(
     for kind in ("county or GLA", "police", "fire", "combined authority")
 )
 CURRENT, PREVIOUS = "(current year)", "(previous year)"
-# Lines 1 and 4 to 6, which neither package ports: the parts of line 7 and the council
-# tax requirement that line 7 sets.
+# Lines 1, 5 and 6, which neither package ports: the council tax requirement that line
+# 7 sets, and line 7's parts other than line 4.
 REQUIREMENT = (
     "1. Council Tax Requirement for billing authority including special expenses, local "
     "precepts and Adult Social Care Precept"
 )
-BASE_AFTER_REDUCTION = "4. Tax base (after council tax reduction scheme)"
 COLLECTION_RATE = "5. Estimated collection rate (%)"
 CLASS_O = "6. Tax base adjustment (contributions in lieu of Class O exempt dwellings)"
 
@@ -242,6 +243,37 @@ def test_every_record_set_reads_its_own_year(workbooks):
                 ), (package_id, record_set["record_set_id"], measure["measure_id"])
 
 
+def test_every_fact_is_its_published_cell(built, levels_2026, workbooks):
+    """Each fact of both packages is the cell under its measure's printed header.
+
+    The cell's row is found by the fact's own geography code, not by the packages'
+    coordinates, and every measure of every record set gives all 296 authorities.
+    """
+    _, facts_2025 = built
+    for package_id, facts in ((LEVELS_2025, facts_2025), (LEVELS_2026, levels_2026)):
+        package = yaml.safe_load(
+            (
+                ROOT
+                / "packages"
+                / SOURCE_PACKAGE_ALIASES[package_id]
+                / "source_package.yaml"
+            ).read_text(encoding="utf-8")
+        )
+        headers = {}
+        for record_set in package["record_sets"]:
+            for measure in record_set["measures"]:
+                key = (record_set["period"], measure["concept"])
+                headers[key] = measure["expected_column_header"]
+        workbook = workbooks[package_id]
+        read = Counter()
+        for fact in facts:
+            header = headers[(fact.period.value, fact.measure.concept)]
+            cell = workbook.column(header)[fact.geography.id]
+            assert fact.value == cell, fact.source_record_id
+            read[header] += 1
+        assert read == {header: AUTHORITIES for header in headers.values()}
+
+
 def test_line_17_is_the_published_cell(built, workbooks):
     _, facts = built
     line_17 = workbooks[LEVELS_2025].column(LINE_17)
@@ -271,7 +303,7 @@ def test_line_7_is_after_the_collection_rate(workbooks):
     """
     for workbook in workbooks.values():
         for year in (CURRENT, PREVIOUS):
-            base = workbook.column(f"{BASE_AFTER_REDUCTION} {year}")
+            base = workbook.column(f"{LINES[BEFORE_COLLECTION]} {year}")
             rate = workbook.column(f"{COLLECTION_RATE} {year}")
             class_o = workbook.column(f"{CLASS_O} {year}")
             line_7 = workbook.column(f"{LINES[TAX_BASE]} {year}")
@@ -299,7 +331,7 @@ def test_band_d_times_line_7_is_the_council_tax_requirement(workbooks):
 def test_2026_27_previous_year_columns_restate_the_2025_26_table(
     workbooks, levels_2026
 ):
-    """Lines 7 to 9 for 2025-26 are ported once, from the 2026-27 table.
+    """Lines 4 and 7 to 9 for 2025-26 are ported once, from the 2026-27 table.
 
     That table prints them as its previous year, and they equal the 2025-26 table's
     current-year columns in every row.
@@ -326,6 +358,7 @@ def test_one_selection_gives_each_authority_one_value_per_line(built, levels_202
     keys = Counter((fact.measure.concept, fact.geography.id) for fact in selected)
     assert set(keys.values()) == {1}
     assert Counter(concept for concept, _ in keys) == {
+        BEFORE_COLLECTION: AUTHORITIES,
         TAX_BASE: AUTHORITIES,
         INCLUDING: AUTHORITIES,
         EXCLUDING: AUTHORITIES,

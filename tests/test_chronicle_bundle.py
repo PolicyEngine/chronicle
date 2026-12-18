@@ -726,7 +726,12 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         # from the 2025-26 Table 10's line 17. Same concept, period, entity and
         # authorities, so of the counts here only the package and table counts
         # move.
-        "fact_count": 2426473,
+        # The 2026-27 Table 10 package then adds line 4, the tax base before the
+        # collection rate: 296 facts in each of fiscal 2025 and 2026, all
+        # dwelling, on the same authorities. Measured with the two Table 10
+        # packages at bundle year 2023: no new geography or period key, duplicate
+        # key or warning.
+        "fact_count": 2427065,
         # The same change adds 82,064 geography keys: 46,363 Scottish 2022
         # output areas (UV404), 35,673 LSOA-level keys from the DESNZ LSOA
         # workbooks (Scotland's data zones already exist), the 26 Northern
@@ -982,7 +987,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
             assert row["aggregate_fact_key"].startswith("ledger.aggregate_fact.v2:")
             assert row["semantic_fact_key"].startswith("ledger.semantic_fact.v2:")
     # The same count as the summary's and the coverage's fact_count pins.
-    assert row_count == 2426473
+    assert row_count == 2427065
     assert provenance_classes <= {
         "administrative",
         "census",
@@ -1041,7 +1046,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         "jct-tax-expenditures-2026",
         "ny-dtf-pit-summary-dataset-2",
     ]
-    assert coverage["fact_count"] == 2426473
+    assert coverage["fact_count"] == 2427065
     assert coverage["counts"]["by_source"] == {
         "bea": 446,
         "bfp_economic_outlook": 5,
@@ -1078,7 +1083,8 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         "kff": 52,
         "lps": 996,
         "mbie": 5663,
-        "mhclg": 220523,
+        # chronicle#498 adds 592: Table 10's line 4 for 2025-26 and 2026-27.
+        "mhclg": 221115,
         "msd": 304,
         "nbb_national_accounts": 1,
         "nisra": 29227,
@@ -3298,6 +3304,10 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         if year >= 2023:
             count += 2 * 23
         expected_period_counts[f"fiscal_year:{year}"] += count
+    # chronicle#498: Table 10's line 4 for England's 296 billing authorities, in
+    # 2025-26 and 2026-27.
+    expected_period_counts["fiscal_year:2025"] += 296
+    expected_period_counts["fiscal_year:2026"] += 296
     assert coverage["counts"]["by_period"] == expected_period_counts
     # country:NZ: 330 WFF (#209) + 5 national population (#211) + 27 Treasury
     # (#321) + 3,522 IRD I1 (#318) + 510 IRD I2 (#210) + 103 MSD (#319)
@@ -3582,7 +3592,8 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     # CT1 lines E5 and E1).
     assert coverage["counts"]["by_entity"] == {
         "benefit_unit": 33645,
-        "dwelling": 713401,
+        # chronicle#498 adds 592: Table 10's line 4 for 2025-26 and 2026-27.
+        "dwelling": 713993,
         "family": 2243,
         "firm": 1927,
         "government": 15935,

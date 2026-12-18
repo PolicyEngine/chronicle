@@ -1,7 +1,7 @@
 # MHCLG Council Tax levels set by local authorities in England 2026-27, Table 10
-# local authority level data: the council tax base and the average Band D
-# council tax for each of the 296 billing authorities, for the current and
-# previous year.
+# local authority level data: the council tax base (line 7), the tax base before
+# the collection rate (line 4) and the average Band D council tax for each of
+# the 296 billing authorities, for the current and previous year.
 #
 # This is one of the three publisher values the wave-3 coverage audit found
 # missing. policyengine-uk-data reads a published Band D per authority and
@@ -15,19 +15,22 @@
 # plus line 6 (contributions in lieu of class O exempt dwellings). Line 8, the
 # Band D, times line 7 is line 1, the council tax requirement: the amount to be
 # met from council tax, not the collectable debit. Wales's CT1 line E1 is before
-# the collection rate, and E5 is after it. Lines 1 and 4 to 6 are not ported.
+# the collection rate, and E5 is after it. Line 4 is ported too, as
+# mhclg.council_tax.band_d_equivalents_after_council_tax_reduction: like E1, it
+# is before the collection rate and the class O contribution; unlike E1, it is
+# after the council tax reduction scheme. Lines 1, 5 and 6 are not ported.
 # tests/test_source_uk_england_band_d_2025_26.py checks both identities in every
 # row, for both years; the technical notes, sections 5.12, 5.17 and 5.19, give
 # the same definitions.
 #
 # Two periods, one record set each: a period is not a measure. The worksheet
 # prints a previous-year and a current-year column for lines 1 to 9 only, and
-# this package ports lines 7 to 9 from both. Lines 16(a) to 16(d) and line 17,
-# the average Band D for the area of the billing authority with every precept,
-# are printed for the current year only (columns AH to AL), so the fy2025 record
-# set has no area Band D: 2025-26's line 17 is the current-year column of the
-# 2025-26 Table 10, in mhclg-council-tax-levels-england-2025-26. Split-year
-# labels store the opening year, so 2025-26 is fiscal_year 2025.
+# this package ports lines 4 and 7 to 9 from both. Lines 16(a) to 16(d) and
+# line 17, the average Band D for the area of the billing authority with every
+# precept, are printed for the current year only (columns AH to AL), so the
+# fy2025 record set has no area Band D: 2025-26's line 17 is the current-year
+# column of the 2025-26 Table 10, in mhclg-council-tax-levels-england-2025-26.
+# Split-year labels store the opening year, so 2025-26 is fiscal_year 2025.
 #
 # Excluded: the class-aggregate rows (England TE, inner and outer London
 # boroughs, metropolitan and shire districts, unitary authorities), which are
@@ -106,6 +109,17 @@ record_sets:
     expected_cell_type: number
     expected_column_header_row: 5
     expected_column_header: '9. Average (Band D 2 Adult equivalent) council tax (including Adult Social Care precept and excluding local precepts) (previous year)'
+  - measure_id: band_d_equivalents_after_council_tax_reduction
+    label: 'Tax base (after council tax reduction scheme)'
+    ordinal: 4
+    column: Q
+    source_column_id: band_d_equivalents_after_council_tax_reduction
+    concept: mhclg.council_tax.band_d_equivalents_after_council_tax_reduction
+    unit: count
+    aggregation: sum
+    expected_cell_type: number
+    expected_column_header_row: 5
+    expected_column_header: '4. Tax base (after council tax reduction scheme) (previous year)'
   rows:
   - value_id: e07000223
     label: 'Adur'
@@ -4903,6 +4917,17 @@ record_sets:
     expected_cell_type: number
     expected_column_header_row: 5
     expected_column_header: '17. Average (Band D 2 adult equivalent) council tax for area of the billing authority including both local and major precepts. (Lines 8+ 16(a) + 16(b) + 16(c) +16(d))'
+  - measure_id: band_d_equivalents_after_council_tax_reduction
+    label: 'Tax base (after council tax reduction scheme)'
+    ordinal: 4
+    column: R
+    source_column_id: band_d_equivalents_after_council_tax_reduction
+    concept: mhclg.council_tax.band_d_equivalents_after_council_tax_reduction
+    unit: count
+    aggregation: sum
+    expected_cell_type: number
+    expected_column_header_row: 5
+    expected_column_header: '4. Tax base (after council tax reduction scheme) (current year)'
   rows:
   - value_id: e07000223
     label: 'Adur'
