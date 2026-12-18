@@ -1,0 +1,2178 @@
+# HMRC Corporation Tax statistics 2026 (Accredited Official Statistics, published 24
+# September 2026), sheet 'Table_1B': Table 1B, onshore and offshore Corporation Tax
+# receipts by SIC section, financial years 2020-21 to 2025-26, for
+# PolicyEngine/chronicle#484. Written by scripts/build_uk_firm_wave2_ct_packages.py from
+# the workbook wave 1 pinned, which hmrc-corporation-tax-receipts-by-type-2026 shares.
+#
+# One record set per financial year of receipt (the sheet's title gives the years; it says
+# no more about them). Concept hmrc.corporate_tax_receipts with hmrc_corporate_tax_type:
+# onshore_and_offshore_corporation_tax, as the table's title ('Onshore and offshore CT
+# receipts payments by SIC section') limits it, GBP million ('Amounts are in £ millions',
+# A4), as stored: the sheet displays whole £ millions, but every cell stores more decimal
+# places, as in Table 1A. Rows A to M and P to T carry sic2007_section. 'Some SIC sections
+# have been combined to protect taxpayer confidentiality' (A3): the row 'N. Admin and
+# Support Services; O. Public Admin, Defence and Social Services' carries hmrc_ct_sector:
+# sections_n_and_o, and HMRC's row 'U. Overseas; Unclassified', which is not SIC section U
+# and is worded differently from the liability tables' 'U. Overseas; Unclassified, Dormant
+# and Non-trading', carries hmrc_ct_sector: overseas_unclassified. 120 facts (2020-21: 20,
+# 2021-22: 20, 2022-23: 20, 2023-24: 20, 2024-25: 20, 2025-26: 20).
+#
+# The Total row is not read: in every year it equals Table 1A's 'Total onshore and
+# offshore Corporation Tax' row, which hmrc-corporation-tax-receipts-by-type-2026 carries
+# (the generator checks this to within £1e-6 million; the stored floats differ in the
+# eleventh significant figure).
+schema_version: ledger.source_package.v1
+package_id: hmrc-corporation-tax-receipts-by-sic-section-2026
+label: 'HMRC Corporation Tax statistics 2026, Table 1B: onshore and offshore Corporation Tax receipts
+  by SIC section, 2020-21 to 2025-26'
+dimension_labels:
+  sic2007_section: SIC 2007 section
+  sic2007_industry: SIC 2007 industry
+  hmrc_ct_sector: HMRC Corporation Tax sector group
+  hmrc_corporate_tax_type: HMRC Corporate Tax type
+dimension_value_labels:
+  sic2007_section:
+    A: Agriculture, Forestry and Fishing
+    B: Mining and Quarrying
+    C: Manufacturing
+    D: Electricity, Gas, Steam and Air Conditioning Supply
+    E: Water supply; sewerage, waste management and remediation activities
+    F: Construction
+    G: Wholesale and retail trade; repair of motor vehicles and motorcycles
+    H: Transportation and storage
+    I: Accommodation and food service activities
+    J: Information and communication
+    K: Financial and insurance activities
+    L: Real estate activities
+    M: Professional, scientific and technical activities
+    P: Education
+    Q: Human health and social work activities
+    R: Arts, entertainment and recreation
+    S: Other service activities
+    T: Activities of households as employers; undifferentiated goods- and services-producing activities
+      of households for own use
+  hmrc_ct_sector:
+    sections_n_and_o: N. Admin and Support Services; O. Public Admin, Defence and Social Services (HMRC's
+      combined row in Table 1B)
+    overseas_unclassified: Overseas; unclassified (HMRC row U of Table 1B)
+  hmrc_corporate_tax_type:
+    onshore_and_offshore_corporation_tax: Total onshore and offshore Corporation Tax
+artifact:
+  source_name: hmrc
+  source_table: 'Corporation Tax statistics 2026, Table 1B: onshore and offshore Corporation Tax receipts
+    by SIC section'
+  resource_package: db
+  resource_directory: data/hmrc/corporation_tax_statistics_2026
+  manifest: manifest.yaml
+  vintage: corporation_tax_statistics_2026
+  extracted_at: '2026-12-17'
+  extraction_method: ods used-range cell parse of sheet 'Table_1B'
+  parser: ods_used_range
+  artifact_year: 2026
+record_sets:
+- record_set_id: hmrc.ct_statistics_2026.table1b.fy2020_21
+  provenance_class: administrative
+  assertion: observation
+  record_set_spec_id: hmrc.ct_statistics_2026.table1b.fy2020_21.v1
+  source_record_id_prefix: hmrc.ct_statistics_2026.table1b.fy2020_21
+  sheet_name: Table_1B
+  period_type: fiscal_year
+  period: 2020
+  period_coverage:
+    start_date: '2020-04-01'
+    end_date: '2021-03-31'
+    basis: fiscal
+    source_period_label: 2020-21
+    notes: Receipts in the financial year (1 April to 31 March) that heads the column. The sheet says
+      no more about the year than its title, 'Corporate Tax receipts by type, 2020-21 to 2025-26' (Table_1A
+      A1); all tables of the 2026 edition were updated in September 2026 (Cover sheet).
+  geography_id: K02000001
+  geography_level: country
+  geography_name: United Kingdom
+  geography_vintage: current
+  entity: firm
+  entity_role: company
+  domain: corporation_tax
+  groupby_dimension: sic2007_industry
+  shared_filters:
+    hmrc_corporate_tax_type: onshore_and_offshore_corporation_tax
+  shared_constraints:
+  - variable: hmrc_corporate_tax_type
+    operator: ==
+    value: onshore_and_offshore_corporation_tax
+    label: HMRC Corporate Tax type
+  rows:
+  - value_id: section_a
+    label: Agriculture, Forestry and Fishing
+    ordinal: 0
+    row_number: 6
+    expected_row_header_column: A
+    expected_row_header: A. Agriculture, Forestry and Fishing
+    table_record_kind: detail
+    filters:
+      sic2007_section: A
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: A
+      label: SIC 2007 section
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: Corporation Tax receipts by Standard Industrial Classification (SIC) section, 2020-21
+        to 2025-26
+      label: sheet title
+    - column: A
+      row: 3
+      expected_value: Some SIC sections have been combined to protect taxpayer confidentiality
+      label: combined sections
+    - column: A
+      row: 4
+      expected_value: Amounts are in £ millions
+      label: unit
+    - column: A
+      row: 5
+      expected_value: 'Table 1B: Onshore and offshore CT receipts payments by SIC section'
+      label: table title
+  - value_id: section_b
+    label: Mining and Quarrying
+    ordinal: 1
+    row_number: 7
+    expected_row_header_column: A
+    expected_row_header: B. Mining and Quarrying
+    table_record_kind: detail
+    filters:
+      sic2007_section: B
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: B
+      label: SIC 2007 section
+  - value_id: section_c
+    label: Manufacturing
+    ordinal: 2
+    row_number: 8
+    expected_row_header_column: A
+    expected_row_header: C. Manufacturing
+    table_record_kind: detail
+    filters:
+      sic2007_section: C
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: C
+      label: SIC 2007 section
+  - value_id: section_d
+    label: Electricity, Gas, Steam and Air Conditioning Supply
+    ordinal: 3
+    row_number: 9
+    expected_row_header_column: A
+    expected_row_header: D. Electricity, Gas, Steam and Air Conditioning
+    table_record_kind: detail
+    filters:
+      sic2007_section: D
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: D
+      label: SIC 2007 section
+  - value_id: section_e
+    label: Water supply; sewerage, waste management and remediation activities
+    ordinal: 4
+    row_number: 10
+    expected_row_header_column: A
+    expected_row_header: E. Water, Sewerage and Waste
+    table_record_kind: detail
+    filters:
+      sic2007_section: E
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: E
+      label: SIC 2007 section
+  - value_id: section_f
+    label: Construction
+    ordinal: 5
+    row_number: 11
+    expected_row_header_column: A
+    expected_row_header: F. Construction
+    table_record_kind: detail
+    filters:
+      sic2007_section: F
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: F
+      label: SIC 2007 section
+  - value_id: section_g
+    label: Wholesale and retail trade; repair of motor vehicles and motorcycles
+    ordinal: 6
+    row_number: 12
+    expected_row_header_column: A
+    expected_row_header: G. Wholesale and Retail Trade, Repairs
+    table_record_kind: detail
+    filters:
+      sic2007_section: G
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: G
+      label: SIC 2007 section
+  - value_id: section_h
+    label: Transportation and storage
+    ordinal: 7
+    row_number: 13
+    expected_row_header_column: A
+    expected_row_header: H. Transport and Storage
+    table_record_kind: detail
+    filters:
+      sic2007_section: H
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: H
+      label: SIC 2007 section
+  - value_id: section_i
+    label: Accommodation and food service activities
+    ordinal: 8
+    row_number: 14
+    expected_row_header_column: A
+    expected_row_header: I. Accommodation and Food
+    table_record_kind: detail
+    filters:
+      sic2007_section: I
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: I
+      label: SIC 2007 section
+  - value_id: section_j
+    label: Information and communication
+    ordinal: 9
+    row_number: 15
+    expected_row_header_column: A
+    expected_row_header: J. Information and Communication
+    table_record_kind: detail
+    filters:
+      sic2007_section: J
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: J
+      label: SIC 2007 section
+  - value_id: section_k
+    label: Financial and insurance activities
+    ordinal: 10
+    row_number: 16
+    expected_row_header_column: A
+    expected_row_header: K. Financial and Insurance
+    table_record_kind: detail
+    filters:
+      sic2007_section: K
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: K
+      label: SIC 2007 section
+  - value_id: section_l
+    label: Real estate activities
+    ordinal: 11
+    row_number: 17
+    expected_row_header_column: A
+    expected_row_header: L. Real Estate
+    table_record_kind: detail
+    filters:
+      sic2007_section: L
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: L
+      label: SIC 2007 section
+  - value_id: section_m
+    label: Professional, scientific and technical activities
+    ordinal: 12
+    row_number: 18
+    expected_row_header_column: A
+    expected_row_header: M. Professional, Scientific & Technical
+    table_record_kind: detail
+    filters:
+      sic2007_section: M
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: M
+      label: SIC 2007 section
+  - value_id: sections_n_and_o
+    label: N. Admin and Support Services; O. Public Admin, Defence and Social Services (HMRC's combined
+      row in Table 1B)
+    ordinal: 13
+    row_number: 19
+    expected_row_header_column: A
+    expected_row_header: N. Admin and Support Services; O. Public Admin, Defence and Social Services
+    table_record_kind: detail
+    filters:
+      hmrc_ct_sector: sections_n_and_o
+    constraints:
+    - variable: hmrc_ct_sector
+      operator: ==
+      value: sections_n_and_o
+      label: HMRC Corporation Tax sector group
+  - value_id: section_p
+    label: Education
+    ordinal: 14
+    row_number: 20
+    expected_row_header_column: A
+    expected_row_header: P. Education
+    table_record_kind: detail
+    filters:
+      sic2007_section: P
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: P
+      label: SIC 2007 section
+  - value_id: section_q
+    label: Human health and social work activities
+    ordinal: 15
+    row_number: 21
+    expected_row_header_column: A
+    expected_row_header: Q. Health and Social Work
+    table_record_kind: detail
+    filters:
+      sic2007_section: Q
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: Q
+      label: SIC 2007 section
+  - value_id: section_r
+    label: Arts, entertainment and recreation
+    ordinal: 16
+    row_number: 22
+    expected_row_header_column: A
+    expected_row_header: R. Arts, Entertainment and Recreation
+    table_record_kind: detail
+    filters:
+      sic2007_section: R
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: R
+      label: SIC 2007 section
+  - value_id: section_s
+    label: Other service activities
+    ordinal: 17
+    row_number: 23
+    expected_row_header_column: A
+    expected_row_header: S. Other services activities
+    table_record_kind: detail
+    filters:
+      sic2007_section: S
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: S
+      label: SIC 2007 section
+  - value_id: section_t
+    label: Activities of households as employers; undifferentiated goods- and services-producing activities
+      of households for own use
+    ordinal: 18
+    row_number: 24
+    expected_row_header_column: A
+    expected_row_header: T. Households
+    table_record_kind: detail
+    filters:
+      sic2007_section: T
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: T
+      label: SIC 2007 section
+  - value_id: overseas_unclassified
+    label: Overseas; unclassified (HMRC row U of Table 1B)
+    ordinal: 19
+    row_number: 25
+    expected_row_header_column: A
+    expected_row_header: U. Overseas; Unclassified
+    table_record_kind: detail
+    filters:
+      hmrc_ct_sector: overseas_unclassified
+    constraints:
+    - variable: hmrc_ct_sector
+      operator: ==
+      value: overseas_unclassified
+      label: HMRC Corporation Tax sector group
+  measures:
+  - measure_id: receipts
+    label: Onshore and offshore Corporation Tax receipts, 2020-21
+    ordinal: 0
+    column: B
+    source_column_id: receipts
+    expected_column_header_row: 5
+    expected_column_header: 2020-21
+    concept: hmrc.corporate_tax_receipts
+    source_concept: hmrc.corporate_tax_receipts
+    concept_relation: source_label
+    concept_authority: hmrc
+    concept_evidence_url: https://www.gov.uk/government/statistics/corporation-tax-statistics-2026
+    concept_evidence_notes: 'Table 1B (sheet ''Table_1B''), column B: onshore and offshore Corporation
+      Tax receipts by SIC section, ''Amounts are in £ millions'' (A4).'
+    unit: gbp
+    aggregation: sum
+    value_scale: 1000000
+    expected_cell_type: number
+- record_set_id: hmrc.ct_statistics_2026.table1b.fy2021_22
+  provenance_class: administrative
+  assertion: observation
+  record_set_spec_id: hmrc.ct_statistics_2026.table1b.fy2021_22.v1
+  source_record_id_prefix: hmrc.ct_statistics_2026.table1b.fy2021_22
+  sheet_name: Table_1B
+  period_type: fiscal_year
+  period: 2021
+  period_coverage:
+    start_date: '2021-04-01'
+    end_date: '2022-03-31'
+    basis: fiscal
+    source_period_label: 2021-22
+    notes: Receipts in the financial year (1 April to 31 March) that heads the column. The sheet says
+      no more about the year than its title, 'Corporate Tax receipts by type, 2020-21 to 2025-26' (Table_1A
+      A1); all tables of the 2026 edition were updated in September 2026 (Cover sheet).
+  geography_id: K02000001
+  geography_level: country
+  geography_name: United Kingdom
+  geography_vintage: current
+  entity: firm
+  entity_role: company
+  domain: corporation_tax
+  groupby_dimension: sic2007_industry
+  shared_filters:
+    hmrc_corporate_tax_type: onshore_and_offshore_corporation_tax
+  shared_constraints:
+  - variable: hmrc_corporate_tax_type
+    operator: ==
+    value: onshore_and_offshore_corporation_tax
+    label: HMRC Corporate Tax type
+  rows:
+  - value_id: section_a
+    label: Agriculture, Forestry and Fishing
+    ordinal: 0
+    row_number: 6
+    expected_row_header_column: A
+    expected_row_header: A. Agriculture, Forestry and Fishing
+    table_record_kind: detail
+    filters:
+      sic2007_section: A
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: A
+      label: SIC 2007 section
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: Corporation Tax receipts by Standard Industrial Classification (SIC) section, 2020-21
+        to 2025-26
+      label: sheet title
+    - column: A
+      row: 3
+      expected_value: Some SIC sections have been combined to protect taxpayer confidentiality
+      label: combined sections
+    - column: A
+      row: 4
+      expected_value: Amounts are in £ millions
+      label: unit
+    - column: A
+      row: 5
+      expected_value: 'Table 1B: Onshore and offshore CT receipts payments by SIC section'
+      label: table title
+  - value_id: section_b
+    label: Mining and Quarrying
+    ordinal: 1
+    row_number: 7
+    expected_row_header_column: A
+    expected_row_header: B. Mining and Quarrying
+    table_record_kind: detail
+    filters:
+      sic2007_section: B
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: B
+      label: SIC 2007 section
+  - value_id: section_c
+    label: Manufacturing
+    ordinal: 2
+    row_number: 8
+    expected_row_header_column: A
+    expected_row_header: C. Manufacturing
+    table_record_kind: detail
+    filters:
+      sic2007_section: C
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: C
+      label: SIC 2007 section
+  - value_id: section_d
+    label: Electricity, Gas, Steam and Air Conditioning Supply
+    ordinal: 3
+    row_number: 9
+    expected_row_header_column: A
+    expected_row_header: D. Electricity, Gas, Steam and Air Conditioning
+    table_record_kind: detail
+    filters:
+      sic2007_section: D
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: D
+      label: SIC 2007 section
+  - value_id: section_e
+    label: Water supply; sewerage, waste management and remediation activities
+    ordinal: 4
+    row_number: 10
+    expected_row_header_column: A
+    expected_row_header: E. Water, Sewerage and Waste
+    table_record_kind: detail
+    filters:
+      sic2007_section: E
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: E
+      label: SIC 2007 section
+  - value_id: section_f
+    label: Construction
+    ordinal: 5
+    row_number: 11
+    expected_row_header_column: A
+    expected_row_header: F. Construction
+    table_record_kind: detail
+    filters:
+      sic2007_section: F
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: F
+      label: SIC 2007 section
+  - value_id: section_g
+    label: Wholesale and retail trade; repair of motor vehicles and motorcycles
+    ordinal: 6
+    row_number: 12
+    expected_row_header_column: A
+    expected_row_header: G. Wholesale and Retail Trade, Repairs
+    table_record_kind: detail
+    filters:
+      sic2007_section: G
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: G
+      label: SIC 2007 section
+  - value_id: section_h
+    label: Transportation and storage
+    ordinal: 7
+    row_number: 13
+    expected_row_header_column: A
+    expected_row_header: H. Transport and Storage
+    table_record_kind: detail
+    filters:
+      sic2007_section: H
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: H
+      label: SIC 2007 section
+  - value_id: section_i
+    label: Accommodation and food service activities
+    ordinal: 8
+    row_number: 14
+    expected_row_header_column: A
+    expected_row_header: I. Accommodation and Food
+    table_record_kind: detail
+    filters:
+      sic2007_section: I
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: I
+      label: SIC 2007 section
+  - value_id: section_j
+    label: Information and communication
+    ordinal: 9
+    row_number: 15
+    expected_row_header_column: A
+    expected_row_header: J. Information and Communication
+    table_record_kind: detail
+    filters:
+      sic2007_section: J
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: J
+      label: SIC 2007 section
+  - value_id: section_k
+    label: Financial and insurance activities
+    ordinal: 10
+    row_number: 16
+    expected_row_header_column: A
+    expected_row_header: K. Financial and Insurance
+    table_record_kind: detail
+    filters:
+      sic2007_section: K
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: K
+      label: SIC 2007 section
+  - value_id: section_l
+    label: Real estate activities
+    ordinal: 11
+    row_number: 17
+    expected_row_header_column: A
+    expected_row_header: L. Real Estate
+    table_record_kind: detail
+    filters:
+      sic2007_section: L
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: L
+      label: SIC 2007 section
+  - value_id: section_m
+    label: Professional, scientific and technical activities
+    ordinal: 12
+    row_number: 18
+    expected_row_header_column: A
+    expected_row_header: M. Professional, Scientific & Technical
+    table_record_kind: detail
+    filters:
+      sic2007_section: M
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: M
+      label: SIC 2007 section
+  - value_id: sections_n_and_o
+    label: N. Admin and Support Services; O. Public Admin, Defence and Social Services (HMRC's combined
+      row in Table 1B)
+    ordinal: 13
+    row_number: 19
+    expected_row_header_column: A
+    expected_row_header: N. Admin and Support Services; O. Public Admin, Defence and Social Services
+    table_record_kind: detail
+    filters:
+      hmrc_ct_sector: sections_n_and_o
+    constraints:
+    - variable: hmrc_ct_sector
+      operator: ==
+      value: sections_n_and_o
+      label: HMRC Corporation Tax sector group
+  - value_id: section_p
+    label: Education
+    ordinal: 14
+    row_number: 20
+    expected_row_header_column: A
+    expected_row_header: P. Education
+    table_record_kind: detail
+    filters:
+      sic2007_section: P
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: P
+      label: SIC 2007 section
+  - value_id: section_q
+    label: Human health and social work activities
+    ordinal: 15
+    row_number: 21
+    expected_row_header_column: A
+    expected_row_header: Q. Health and Social Work
+    table_record_kind: detail
+    filters:
+      sic2007_section: Q
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: Q
+      label: SIC 2007 section
+  - value_id: section_r
+    label: Arts, entertainment and recreation
+    ordinal: 16
+    row_number: 22
+    expected_row_header_column: A
+    expected_row_header: R. Arts, Entertainment and Recreation
+    table_record_kind: detail
+    filters:
+      sic2007_section: R
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: R
+      label: SIC 2007 section
+  - value_id: section_s
+    label: Other service activities
+    ordinal: 17
+    row_number: 23
+    expected_row_header_column: A
+    expected_row_header: S. Other services activities
+    table_record_kind: detail
+    filters:
+      sic2007_section: S
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: S
+      label: SIC 2007 section
+  - value_id: section_t
+    label: Activities of households as employers; undifferentiated goods- and services-producing activities
+      of households for own use
+    ordinal: 18
+    row_number: 24
+    expected_row_header_column: A
+    expected_row_header: T. Households
+    table_record_kind: detail
+    filters:
+      sic2007_section: T
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: T
+      label: SIC 2007 section
+  - value_id: overseas_unclassified
+    label: Overseas; unclassified (HMRC row U of Table 1B)
+    ordinal: 19
+    row_number: 25
+    expected_row_header_column: A
+    expected_row_header: U. Overseas; Unclassified
+    table_record_kind: detail
+    filters:
+      hmrc_ct_sector: overseas_unclassified
+    constraints:
+    - variable: hmrc_ct_sector
+      operator: ==
+      value: overseas_unclassified
+      label: HMRC Corporation Tax sector group
+  measures:
+  - measure_id: receipts
+    label: Onshore and offshore Corporation Tax receipts, 2021-22
+    ordinal: 0
+    column: C
+    source_column_id: receipts
+    expected_column_header_row: 5
+    expected_column_header: 2021-22
+    concept: hmrc.corporate_tax_receipts
+    source_concept: hmrc.corporate_tax_receipts
+    concept_relation: source_label
+    concept_authority: hmrc
+    concept_evidence_url: https://www.gov.uk/government/statistics/corporation-tax-statistics-2026
+    concept_evidence_notes: 'Table 1B (sheet ''Table_1B''), column C: onshore and offshore Corporation
+      Tax receipts by SIC section, ''Amounts are in £ millions'' (A4).'
+    unit: gbp
+    aggregation: sum
+    value_scale: 1000000
+    expected_cell_type: number
+- record_set_id: hmrc.ct_statistics_2026.table1b.fy2022_23
+  provenance_class: administrative
+  assertion: observation
+  record_set_spec_id: hmrc.ct_statistics_2026.table1b.fy2022_23.v1
+  source_record_id_prefix: hmrc.ct_statistics_2026.table1b.fy2022_23
+  sheet_name: Table_1B
+  period_type: fiscal_year
+  period: 2022
+  period_coverage:
+    start_date: '2022-04-01'
+    end_date: '2023-03-31'
+    basis: fiscal
+    source_period_label: 2022-23
+    notes: Receipts in the financial year (1 April to 31 March) that heads the column. The sheet says
+      no more about the year than its title, 'Corporate Tax receipts by type, 2020-21 to 2025-26' (Table_1A
+      A1); all tables of the 2026 edition were updated in September 2026 (Cover sheet).
+  geography_id: K02000001
+  geography_level: country
+  geography_name: United Kingdom
+  geography_vintage: current
+  entity: firm
+  entity_role: company
+  domain: corporation_tax
+  groupby_dimension: sic2007_industry
+  shared_filters:
+    hmrc_corporate_tax_type: onshore_and_offshore_corporation_tax
+  shared_constraints:
+  - variable: hmrc_corporate_tax_type
+    operator: ==
+    value: onshore_and_offshore_corporation_tax
+    label: HMRC Corporate Tax type
+  rows:
+  - value_id: section_a
+    label: Agriculture, Forestry and Fishing
+    ordinal: 0
+    row_number: 6
+    expected_row_header_column: A
+    expected_row_header: A. Agriculture, Forestry and Fishing
+    table_record_kind: detail
+    filters:
+      sic2007_section: A
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: A
+      label: SIC 2007 section
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: Corporation Tax receipts by Standard Industrial Classification (SIC) section, 2020-21
+        to 2025-26
+      label: sheet title
+    - column: A
+      row: 3
+      expected_value: Some SIC sections have been combined to protect taxpayer confidentiality
+      label: combined sections
+    - column: A
+      row: 4
+      expected_value: Amounts are in £ millions
+      label: unit
+    - column: A
+      row: 5
+      expected_value: 'Table 1B: Onshore and offshore CT receipts payments by SIC section'
+      label: table title
+  - value_id: section_b
+    label: Mining and Quarrying
+    ordinal: 1
+    row_number: 7
+    expected_row_header_column: A
+    expected_row_header: B. Mining and Quarrying
+    table_record_kind: detail
+    filters:
+      sic2007_section: B
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: B
+      label: SIC 2007 section
+  - value_id: section_c
+    label: Manufacturing
+    ordinal: 2
+    row_number: 8
+    expected_row_header_column: A
+    expected_row_header: C. Manufacturing
+    table_record_kind: detail
+    filters:
+      sic2007_section: C
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: C
+      label: SIC 2007 section
+  - value_id: section_d
+    label: Electricity, Gas, Steam and Air Conditioning Supply
+    ordinal: 3
+    row_number: 9
+    expected_row_header_column: A
+    expected_row_header: D. Electricity, Gas, Steam and Air Conditioning
+    table_record_kind: detail
+    filters:
+      sic2007_section: D
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: D
+      label: SIC 2007 section
+  - value_id: section_e
+    label: Water supply; sewerage, waste management and remediation activities
+    ordinal: 4
+    row_number: 10
+    expected_row_header_column: A
+    expected_row_header: E. Water, Sewerage and Waste
+    table_record_kind: detail
+    filters:
+      sic2007_section: E
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: E
+      label: SIC 2007 section
+  - value_id: section_f
+    label: Construction
+    ordinal: 5
+    row_number: 11
+    expected_row_header_column: A
+    expected_row_header: F. Construction
+    table_record_kind: detail
+    filters:
+      sic2007_section: F
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: F
+      label: SIC 2007 section
+  - value_id: section_g
+    label: Wholesale and retail trade; repair of motor vehicles and motorcycles
+    ordinal: 6
+    row_number: 12
+    expected_row_header_column: A
+    expected_row_header: G. Wholesale and Retail Trade, Repairs
+    table_record_kind: detail
+    filters:
+      sic2007_section: G
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: G
+      label: SIC 2007 section
+  - value_id: section_h
+    label: Transportation and storage
+    ordinal: 7
+    row_number: 13
+    expected_row_header_column: A
+    expected_row_header: H. Transport and Storage
+    table_record_kind: detail
+    filters:
+      sic2007_section: H
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: H
+      label: SIC 2007 section
+  - value_id: section_i
+    label: Accommodation and food service activities
+    ordinal: 8
+    row_number: 14
+    expected_row_header_column: A
+    expected_row_header: I. Accommodation and Food
+    table_record_kind: detail
+    filters:
+      sic2007_section: I
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: I
+      label: SIC 2007 section
+  - value_id: section_j
+    label: Information and communication
+    ordinal: 9
+    row_number: 15
+    expected_row_header_column: A
+    expected_row_header: J. Information and Communication
+    table_record_kind: detail
+    filters:
+      sic2007_section: J
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: J
+      label: SIC 2007 section
+  - value_id: section_k
+    label: Financial and insurance activities
+    ordinal: 10
+    row_number: 16
+    expected_row_header_column: A
+    expected_row_header: K. Financial and Insurance
+    table_record_kind: detail
+    filters:
+      sic2007_section: K
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: K
+      label: SIC 2007 section
+  - value_id: section_l
+    label: Real estate activities
+    ordinal: 11
+    row_number: 17
+    expected_row_header_column: A
+    expected_row_header: L. Real Estate
+    table_record_kind: detail
+    filters:
+      sic2007_section: L
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: L
+      label: SIC 2007 section
+  - value_id: section_m
+    label: Professional, scientific and technical activities
+    ordinal: 12
+    row_number: 18
+    expected_row_header_column: A
+    expected_row_header: M. Professional, Scientific & Technical
+    table_record_kind: detail
+    filters:
+      sic2007_section: M
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: M
+      label: SIC 2007 section
+  - value_id: sections_n_and_o
+    label: N. Admin and Support Services; O. Public Admin, Defence and Social Services (HMRC's combined
+      row in Table 1B)
+    ordinal: 13
+    row_number: 19
+    expected_row_header_column: A
+    expected_row_header: N. Admin and Support Services; O. Public Admin, Defence and Social Services
+    table_record_kind: detail
+    filters:
+      hmrc_ct_sector: sections_n_and_o
+    constraints:
+    - variable: hmrc_ct_sector
+      operator: ==
+      value: sections_n_and_o
+      label: HMRC Corporation Tax sector group
+  - value_id: section_p
+    label: Education
+    ordinal: 14
+    row_number: 20
+    expected_row_header_column: A
+    expected_row_header: P. Education
+    table_record_kind: detail
+    filters:
+      sic2007_section: P
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: P
+      label: SIC 2007 section
+  - value_id: section_q
+    label: Human health and social work activities
+    ordinal: 15
+    row_number: 21
+    expected_row_header_column: A
+    expected_row_header: Q. Health and Social Work
+    table_record_kind: detail
+    filters:
+      sic2007_section: Q
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: Q
+      label: SIC 2007 section
+  - value_id: section_r
+    label: Arts, entertainment and recreation
+    ordinal: 16
+    row_number: 22
+    expected_row_header_column: A
+    expected_row_header: R. Arts, Entertainment and Recreation
+    table_record_kind: detail
+    filters:
+      sic2007_section: R
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: R
+      label: SIC 2007 section
+  - value_id: section_s
+    label: Other service activities
+    ordinal: 17
+    row_number: 23
+    expected_row_header_column: A
+    expected_row_header: S. Other services activities
+    table_record_kind: detail
+    filters:
+      sic2007_section: S
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: S
+      label: SIC 2007 section
+  - value_id: section_t
+    label: Activities of households as employers; undifferentiated goods- and services-producing activities
+      of households for own use
+    ordinal: 18
+    row_number: 24
+    expected_row_header_column: A
+    expected_row_header: T. Households
+    table_record_kind: detail
+    filters:
+      sic2007_section: T
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: T
+      label: SIC 2007 section
+  - value_id: overseas_unclassified
+    label: Overseas; unclassified (HMRC row U of Table 1B)
+    ordinal: 19
+    row_number: 25
+    expected_row_header_column: A
+    expected_row_header: U. Overseas; Unclassified
+    table_record_kind: detail
+    filters:
+      hmrc_ct_sector: overseas_unclassified
+    constraints:
+    - variable: hmrc_ct_sector
+      operator: ==
+      value: overseas_unclassified
+      label: HMRC Corporation Tax sector group
+  measures:
+  - measure_id: receipts
+    label: Onshore and offshore Corporation Tax receipts, 2022-23
+    ordinal: 0
+    column: D
+    source_column_id: receipts
+    expected_column_header_row: 5
+    expected_column_header: 2022-23
+    concept: hmrc.corporate_tax_receipts
+    source_concept: hmrc.corporate_tax_receipts
+    concept_relation: source_label
+    concept_authority: hmrc
+    concept_evidence_url: https://www.gov.uk/government/statistics/corporation-tax-statistics-2026
+    concept_evidence_notes: 'Table 1B (sheet ''Table_1B''), column D: onshore and offshore Corporation
+      Tax receipts by SIC section, ''Amounts are in £ millions'' (A4).'
+    unit: gbp
+    aggregation: sum
+    value_scale: 1000000
+    expected_cell_type: number
+- record_set_id: hmrc.ct_statistics_2026.table1b.fy2023_24
+  provenance_class: administrative
+  assertion: observation
+  record_set_spec_id: hmrc.ct_statistics_2026.table1b.fy2023_24.v1
+  source_record_id_prefix: hmrc.ct_statistics_2026.table1b.fy2023_24
+  sheet_name: Table_1B
+  period_type: fiscal_year
+  period: 2023
+  period_coverage:
+    start_date: '2023-04-01'
+    end_date: '2024-03-31'
+    basis: fiscal
+    source_period_label: 2023-24
+    notes: Receipts in the financial year (1 April to 31 March) that heads the column. The sheet says
+      no more about the year than its title, 'Corporate Tax receipts by type, 2020-21 to 2025-26' (Table_1A
+      A1); all tables of the 2026 edition were updated in September 2026 (Cover sheet).
+  geography_id: K02000001
+  geography_level: country
+  geography_name: United Kingdom
+  geography_vintage: current
+  entity: firm
+  entity_role: company
+  domain: corporation_tax
+  groupby_dimension: sic2007_industry
+  shared_filters:
+    hmrc_corporate_tax_type: onshore_and_offshore_corporation_tax
+  shared_constraints:
+  - variable: hmrc_corporate_tax_type
+    operator: ==
+    value: onshore_and_offshore_corporation_tax
+    label: HMRC Corporate Tax type
+  rows:
+  - value_id: section_a
+    label: Agriculture, Forestry and Fishing
+    ordinal: 0
+    row_number: 6
+    expected_row_header_column: A
+    expected_row_header: A. Agriculture, Forestry and Fishing
+    table_record_kind: detail
+    filters:
+      sic2007_section: A
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: A
+      label: SIC 2007 section
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: Corporation Tax receipts by Standard Industrial Classification (SIC) section, 2020-21
+        to 2025-26
+      label: sheet title
+    - column: A
+      row: 3
+      expected_value: Some SIC sections have been combined to protect taxpayer confidentiality
+      label: combined sections
+    - column: A
+      row: 4
+      expected_value: Amounts are in £ millions
+      label: unit
+    - column: A
+      row: 5
+      expected_value: 'Table 1B: Onshore and offshore CT receipts payments by SIC section'
+      label: table title
+  - value_id: section_b
+    label: Mining and Quarrying
+    ordinal: 1
+    row_number: 7
+    expected_row_header_column: A
+    expected_row_header: B. Mining and Quarrying
+    table_record_kind: detail
+    filters:
+      sic2007_section: B
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: B
+      label: SIC 2007 section
+  - value_id: section_c
+    label: Manufacturing
+    ordinal: 2
+    row_number: 8
+    expected_row_header_column: A
+    expected_row_header: C. Manufacturing
+    table_record_kind: detail
+    filters:
+      sic2007_section: C
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: C
+      label: SIC 2007 section
+  - value_id: section_d
+    label: Electricity, Gas, Steam and Air Conditioning Supply
+    ordinal: 3
+    row_number: 9
+    expected_row_header_column: A
+    expected_row_header: D. Electricity, Gas, Steam and Air Conditioning
+    table_record_kind: detail
+    filters:
+      sic2007_section: D
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: D
+      label: SIC 2007 section
+  - value_id: section_e
+    label: Water supply; sewerage, waste management and remediation activities
+    ordinal: 4
+    row_number: 10
+    expected_row_header_column: A
+    expected_row_header: E. Water, Sewerage and Waste
+    table_record_kind: detail
+    filters:
+      sic2007_section: E
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: E
+      label: SIC 2007 section
+  - value_id: section_f
+    label: Construction
+    ordinal: 5
+    row_number: 11
+    expected_row_header_column: A
+    expected_row_header: F. Construction
+    table_record_kind: detail
+    filters:
+      sic2007_section: F
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: F
+      label: SIC 2007 section
+  - value_id: section_g
+    label: Wholesale and retail trade; repair of motor vehicles and motorcycles
+    ordinal: 6
+    row_number: 12
+    expected_row_header_column: A
+    expected_row_header: G. Wholesale and Retail Trade, Repairs
+    table_record_kind: detail
+    filters:
+      sic2007_section: G
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: G
+      label: SIC 2007 section
+  - value_id: section_h
+    label: Transportation and storage
+    ordinal: 7
+    row_number: 13
+    expected_row_header_column: A
+    expected_row_header: H. Transport and Storage
+    table_record_kind: detail
+    filters:
+      sic2007_section: H
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: H
+      label: SIC 2007 section
+  - value_id: section_i
+    label: Accommodation and food service activities
+    ordinal: 8
+    row_number: 14
+    expected_row_header_column: A
+    expected_row_header: I. Accommodation and Food
+    table_record_kind: detail
+    filters:
+      sic2007_section: I
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: I
+      label: SIC 2007 section
+  - value_id: section_j
+    label: Information and communication
+    ordinal: 9
+    row_number: 15
+    expected_row_header_column: A
+    expected_row_header: J. Information and Communication
+    table_record_kind: detail
+    filters:
+      sic2007_section: J
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: J
+      label: SIC 2007 section
+  - value_id: section_k
+    label: Financial and insurance activities
+    ordinal: 10
+    row_number: 16
+    expected_row_header_column: A
+    expected_row_header: K. Financial and Insurance
+    table_record_kind: detail
+    filters:
+      sic2007_section: K
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: K
+      label: SIC 2007 section
+  - value_id: section_l
+    label: Real estate activities
+    ordinal: 11
+    row_number: 17
+    expected_row_header_column: A
+    expected_row_header: L. Real Estate
+    table_record_kind: detail
+    filters:
+      sic2007_section: L
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: L
+      label: SIC 2007 section
+  - value_id: section_m
+    label: Professional, scientific and technical activities
+    ordinal: 12
+    row_number: 18
+    expected_row_header_column: A
+    expected_row_header: M. Professional, Scientific & Technical
+    table_record_kind: detail
+    filters:
+      sic2007_section: M
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: M
+      label: SIC 2007 section
+  - value_id: sections_n_and_o
+    label: N. Admin and Support Services; O. Public Admin, Defence and Social Services (HMRC's combined
+      row in Table 1B)
+    ordinal: 13
+    row_number: 19
+    expected_row_header_column: A
+    expected_row_header: N. Admin and Support Services; O. Public Admin, Defence and Social Services
+    table_record_kind: detail
+    filters:
+      hmrc_ct_sector: sections_n_and_o
+    constraints:
+    - variable: hmrc_ct_sector
+      operator: ==
+      value: sections_n_and_o
+      label: HMRC Corporation Tax sector group
+  - value_id: section_p
+    label: Education
+    ordinal: 14
+    row_number: 20
+    expected_row_header_column: A
+    expected_row_header: P. Education
+    table_record_kind: detail
+    filters:
+      sic2007_section: P
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: P
+      label: SIC 2007 section
+  - value_id: section_q
+    label: Human health and social work activities
+    ordinal: 15
+    row_number: 21
+    expected_row_header_column: A
+    expected_row_header: Q. Health and Social Work
+    table_record_kind: detail
+    filters:
+      sic2007_section: Q
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: Q
+      label: SIC 2007 section
+  - value_id: section_r
+    label: Arts, entertainment and recreation
+    ordinal: 16
+    row_number: 22
+    expected_row_header_column: A
+    expected_row_header: R. Arts, Entertainment and Recreation
+    table_record_kind: detail
+    filters:
+      sic2007_section: R
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: R
+      label: SIC 2007 section
+  - value_id: section_s
+    label: Other service activities
+    ordinal: 17
+    row_number: 23
+    expected_row_header_column: A
+    expected_row_header: S. Other services activities
+    table_record_kind: detail
+    filters:
+      sic2007_section: S
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: S
+      label: SIC 2007 section
+  - value_id: section_t
+    label: Activities of households as employers; undifferentiated goods- and services-producing activities
+      of households for own use
+    ordinal: 18
+    row_number: 24
+    expected_row_header_column: A
+    expected_row_header: T. Households
+    table_record_kind: detail
+    filters:
+      sic2007_section: T
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: T
+      label: SIC 2007 section
+  - value_id: overseas_unclassified
+    label: Overseas; unclassified (HMRC row U of Table 1B)
+    ordinal: 19
+    row_number: 25
+    expected_row_header_column: A
+    expected_row_header: U. Overseas; Unclassified
+    table_record_kind: detail
+    filters:
+      hmrc_ct_sector: overseas_unclassified
+    constraints:
+    - variable: hmrc_ct_sector
+      operator: ==
+      value: overseas_unclassified
+      label: HMRC Corporation Tax sector group
+  measures:
+  - measure_id: receipts
+    label: Onshore and offshore Corporation Tax receipts, 2023-24
+    ordinal: 0
+    column: E
+    source_column_id: receipts
+    expected_column_header_row: 5
+    expected_column_header: 2023-24
+    concept: hmrc.corporate_tax_receipts
+    source_concept: hmrc.corporate_tax_receipts
+    concept_relation: source_label
+    concept_authority: hmrc
+    concept_evidence_url: https://www.gov.uk/government/statistics/corporation-tax-statistics-2026
+    concept_evidence_notes: 'Table 1B (sheet ''Table_1B''), column E: onshore and offshore Corporation
+      Tax receipts by SIC section, ''Amounts are in £ millions'' (A4).'
+    unit: gbp
+    aggregation: sum
+    value_scale: 1000000
+    expected_cell_type: number
+- record_set_id: hmrc.ct_statistics_2026.table1b.fy2024_25
+  provenance_class: administrative
+  assertion: observation
+  record_set_spec_id: hmrc.ct_statistics_2026.table1b.fy2024_25.v1
+  source_record_id_prefix: hmrc.ct_statistics_2026.table1b.fy2024_25
+  sheet_name: Table_1B
+  period_type: fiscal_year
+  period: 2024
+  period_coverage:
+    start_date: '2024-04-01'
+    end_date: '2025-03-31'
+    basis: fiscal
+    source_period_label: 2024-25
+    notes: Receipts in the financial year (1 April to 31 March) that heads the column. The sheet says
+      no more about the year than its title, 'Corporate Tax receipts by type, 2020-21 to 2025-26' (Table_1A
+      A1); all tables of the 2026 edition were updated in September 2026 (Cover sheet).
+  geography_id: K02000001
+  geography_level: country
+  geography_name: United Kingdom
+  geography_vintage: current
+  entity: firm
+  entity_role: company
+  domain: corporation_tax
+  groupby_dimension: sic2007_industry
+  shared_filters:
+    hmrc_corporate_tax_type: onshore_and_offshore_corporation_tax
+  shared_constraints:
+  - variable: hmrc_corporate_tax_type
+    operator: ==
+    value: onshore_and_offshore_corporation_tax
+    label: HMRC Corporate Tax type
+  rows:
+  - value_id: section_a
+    label: Agriculture, Forestry and Fishing
+    ordinal: 0
+    row_number: 6
+    expected_row_header_column: A
+    expected_row_header: A. Agriculture, Forestry and Fishing
+    table_record_kind: detail
+    filters:
+      sic2007_section: A
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: A
+      label: SIC 2007 section
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: Corporation Tax receipts by Standard Industrial Classification (SIC) section, 2020-21
+        to 2025-26
+      label: sheet title
+    - column: A
+      row: 3
+      expected_value: Some SIC sections have been combined to protect taxpayer confidentiality
+      label: combined sections
+    - column: A
+      row: 4
+      expected_value: Amounts are in £ millions
+      label: unit
+    - column: A
+      row: 5
+      expected_value: 'Table 1B: Onshore and offshore CT receipts payments by SIC section'
+      label: table title
+  - value_id: section_b
+    label: Mining and Quarrying
+    ordinal: 1
+    row_number: 7
+    expected_row_header_column: A
+    expected_row_header: B. Mining and Quarrying
+    table_record_kind: detail
+    filters:
+      sic2007_section: B
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: B
+      label: SIC 2007 section
+  - value_id: section_c
+    label: Manufacturing
+    ordinal: 2
+    row_number: 8
+    expected_row_header_column: A
+    expected_row_header: C. Manufacturing
+    table_record_kind: detail
+    filters:
+      sic2007_section: C
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: C
+      label: SIC 2007 section
+  - value_id: section_d
+    label: Electricity, Gas, Steam and Air Conditioning Supply
+    ordinal: 3
+    row_number: 9
+    expected_row_header_column: A
+    expected_row_header: D. Electricity, Gas, Steam and Air Conditioning
+    table_record_kind: detail
+    filters:
+      sic2007_section: D
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: D
+      label: SIC 2007 section
+  - value_id: section_e
+    label: Water supply; sewerage, waste management and remediation activities
+    ordinal: 4
+    row_number: 10
+    expected_row_header_column: A
+    expected_row_header: E. Water, Sewerage and Waste
+    table_record_kind: detail
+    filters:
+      sic2007_section: E
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: E
+      label: SIC 2007 section
+  - value_id: section_f
+    label: Construction
+    ordinal: 5
+    row_number: 11
+    expected_row_header_column: A
+    expected_row_header: F. Construction
+    table_record_kind: detail
+    filters:
+      sic2007_section: F
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: F
+      label: SIC 2007 section
+  - value_id: section_g
+    label: Wholesale and retail trade; repair of motor vehicles and motorcycles
+    ordinal: 6
+    row_number: 12
+    expected_row_header_column: A
+    expected_row_header: G. Wholesale and Retail Trade, Repairs
+    table_record_kind: detail
+    filters:
+      sic2007_section: G
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: G
+      label: SIC 2007 section
+  - value_id: section_h
+    label: Transportation and storage
+    ordinal: 7
+    row_number: 13
+    expected_row_header_column: A
+    expected_row_header: H. Transport and Storage
+    table_record_kind: detail
+    filters:
+      sic2007_section: H
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: H
+      label: SIC 2007 section
+  - value_id: section_i
+    label: Accommodation and food service activities
+    ordinal: 8
+    row_number: 14
+    expected_row_header_column: A
+    expected_row_header: I. Accommodation and Food
+    table_record_kind: detail
+    filters:
+      sic2007_section: I
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: I
+      label: SIC 2007 section
+  - value_id: section_j
+    label: Information and communication
+    ordinal: 9
+    row_number: 15
+    expected_row_header_column: A
+    expected_row_header: J. Information and Communication
+    table_record_kind: detail
+    filters:
+      sic2007_section: J
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: J
+      label: SIC 2007 section
+  - value_id: section_k
+    label: Financial and insurance activities
+    ordinal: 10
+    row_number: 16
+    expected_row_header_column: A
+    expected_row_header: K. Financial and Insurance
+    table_record_kind: detail
+    filters:
+      sic2007_section: K
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: K
+      label: SIC 2007 section
+  - value_id: section_l
+    label: Real estate activities
+    ordinal: 11
+    row_number: 17
+    expected_row_header_column: A
+    expected_row_header: L. Real Estate
+    table_record_kind: detail
+    filters:
+      sic2007_section: L
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: L
+      label: SIC 2007 section
+  - value_id: section_m
+    label: Professional, scientific and technical activities
+    ordinal: 12
+    row_number: 18
+    expected_row_header_column: A
+    expected_row_header: M. Professional, Scientific & Technical
+    table_record_kind: detail
+    filters:
+      sic2007_section: M
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: M
+      label: SIC 2007 section
+  - value_id: sections_n_and_o
+    label: N. Admin and Support Services; O. Public Admin, Defence and Social Services (HMRC's combined
+      row in Table 1B)
+    ordinal: 13
+    row_number: 19
+    expected_row_header_column: A
+    expected_row_header: N. Admin and Support Services; O. Public Admin, Defence and Social Services
+    table_record_kind: detail
+    filters:
+      hmrc_ct_sector: sections_n_and_o
+    constraints:
+    - variable: hmrc_ct_sector
+      operator: ==
+      value: sections_n_and_o
+      label: HMRC Corporation Tax sector group
+  - value_id: section_p
+    label: Education
+    ordinal: 14
+    row_number: 20
+    expected_row_header_column: A
+    expected_row_header: P. Education
+    table_record_kind: detail
+    filters:
+      sic2007_section: P
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: P
+      label: SIC 2007 section
+  - value_id: section_q
+    label: Human health and social work activities
+    ordinal: 15
+    row_number: 21
+    expected_row_header_column: A
+    expected_row_header: Q. Health and Social Work
+    table_record_kind: detail
+    filters:
+      sic2007_section: Q
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: Q
+      label: SIC 2007 section
+  - value_id: section_r
+    label: Arts, entertainment and recreation
+    ordinal: 16
+    row_number: 22
+    expected_row_header_column: A
+    expected_row_header: R. Arts, Entertainment and Recreation
+    table_record_kind: detail
+    filters:
+      sic2007_section: R
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: R
+      label: SIC 2007 section
+  - value_id: section_s
+    label: Other service activities
+    ordinal: 17
+    row_number: 23
+    expected_row_header_column: A
+    expected_row_header: S. Other services activities
+    table_record_kind: detail
+    filters:
+      sic2007_section: S
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: S
+      label: SIC 2007 section
+  - value_id: section_t
+    label: Activities of households as employers; undifferentiated goods- and services-producing activities
+      of households for own use
+    ordinal: 18
+    row_number: 24
+    expected_row_header_column: A
+    expected_row_header: T. Households
+    table_record_kind: detail
+    filters:
+      sic2007_section: T
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: T
+      label: SIC 2007 section
+  - value_id: overseas_unclassified
+    label: Overseas; unclassified (HMRC row U of Table 1B)
+    ordinal: 19
+    row_number: 25
+    expected_row_header_column: A
+    expected_row_header: U. Overseas; Unclassified
+    table_record_kind: detail
+    filters:
+      hmrc_ct_sector: overseas_unclassified
+    constraints:
+    - variable: hmrc_ct_sector
+      operator: ==
+      value: overseas_unclassified
+      label: HMRC Corporation Tax sector group
+  measures:
+  - measure_id: receipts
+    label: Onshore and offshore Corporation Tax receipts, 2024-25
+    ordinal: 0
+    column: F
+    source_column_id: receipts
+    expected_column_header_row: 5
+    expected_column_header: 2024-25
+    concept: hmrc.corporate_tax_receipts
+    source_concept: hmrc.corporate_tax_receipts
+    concept_relation: source_label
+    concept_authority: hmrc
+    concept_evidence_url: https://www.gov.uk/government/statistics/corporation-tax-statistics-2026
+    concept_evidence_notes: 'Table 1B (sheet ''Table_1B''), column F: onshore and offshore Corporation
+      Tax receipts by SIC section, ''Amounts are in £ millions'' (A4).'
+    unit: gbp
+    aggregation: sum
+    value_scale: 1000000
+    expected_cell_type: number
+- record_set_id: hmrc.ct_statistics_2026.table1b.fy2025_26
+  provenance_class: administrative
+  assertion: observation
+  record_set_spec_id: hmrc.ct_statistics_2026.table1b.fy2025_26.v1
+  source_record_id_prefix: hmrc.ct_statistics_2026.table1b.fy2025_26
+  sheet_name: Table_1B
+  period_type: fiscal_year
+  period: 2025
+  period_coverage:
+    start_date: '2025-04-01'
+    end_date: '2026-03-31'
+    basis: fiscal
+    source_period_label: 2025-26
+    notes: Receipts in the financial year (1 April to 31 March) that heads the column. The sheet says
+      no more about the year than its title, 'Corporate Tax receipts by type, 2020-21 to 2025-26' (Table_1A
+      A1); all tables of the 2026 edition were updated in September 2026 (Cover sheet).
+  geography_id: K02000001
+  geography_level: country
+  geography_name: United Kingdom
+  geography_vintage: current
+  entity: firm
+  entity_role: company
+  domain: corporation_tax
+  groupby_dimension: sic2007_industry
+  shared_filters:
+    hmrc_corporate_tax_type: onshore_and_offshore_corporation_tax
+  shared_constraints:
+  - variable: hmrc_corporate_tax_type
+    operator: ==
+    value: onshore_and_offshore_corporation_tax
+    label: HMRC Corporate Tax type
+  rows:
+  - value_id: section_a
+    label: Agriculture, Forestry and Fishing
+    ordinal: 0
+    row_number: 6
+    expected_row_header_column: A
+    expected_row_header: A. Agriculture, Forestry and Fishing
+    table_record_kind: detail
+    filters:
+      sic2007_section: A
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: A
+      label: SIC 2007 section
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: Corporation Tax receipts by Standard Industrial Classification (SIC) section, 2020-21
+        to 2025-26
+      label: sheet title
+    - column: A
+      row: 3
+      expected_value: Some SIC sections have been combined to protect taxpayer confidentiality
+      label: combined sections
+    - column: A
+      row: 4
+      expected_value: Amounts are in £ millions
+      label: unit
+    - column: A
+      row: 5
+      expected_value: 'Table 1B: Onshore and offshore CT receipts payments by SIC section'
+      label: table title
+  - value_id: section_b
+    label: Mining and Quarrying
+    ordinal: 1
+    row_number: 7
+    expected_row_header_column: A
+    expected_row_header: B. Mining and Quarrying
+    table_record_kind: detail
+    filters:
+      sic2007_section: B
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: B
+      label: SIC 2007 section
+  - value_id: section_c
+    label: Manufacturing
+    ordinal: 2
+    row_number: 8
+    expected_row_header_column: A
+    expected_row_header: C. Manufacturing
+    table_record_kind: detail
+    filters:
+      sic2007_section: C
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: C
+      label: SIC 2007 section
+  - value_id: section_d
+    label: Electricity, Gas, Steam and Air Conditioning Supply
+    ordinal: 3
+    row_number: 9
+    expected_row_header_column: A
+    expected_row_header: D. Electricity, Gas, Steam and Air Conditioning
+    table_record_kind: detail
+    filters:
+      sic2007_section: D
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: D
+      label: SIC 2007 section
+  - value_id: section_e
+    label: Water supply; sewerage, waste management and remediation activities
+    ordinal: 4
+    row_number: 10
+    expected_row_header_column: A
+    expected_row_header: E. Water, Sewerage and Waste
+    table_record_kind: detail
+    filters:
+      sic2007_section: E
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: E
+      label: SIC 2007 section
+  - value_id: section_f
+    label: Construction
+    ordinal: 5
+    row_number: 11
+    expected_row_header_column: A
+    expected_row_header: F. Construction
+    table_record_kind: detail
+    filters:
+      sic2007_section: F
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: F
+      label: SIC 2007 section
+  - value_id: section_g
+    label: Wholesale and retail trade; repair of motor vehicles and motorcycles
+    ordinal: 6
+    row_number: 12
+    expected_row_header_column: A
+    expected_row_header: G. Wholesale and Retail Trade, Repairs
+    table_record_kind: detail
+    filters:
+      sic2007_section: G
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: G
+      label: SIC 2007 section
+  - value_id: section_h
+    label: Transportation and storage
+    ordinal: 7
+    row_number: 13
+    expected_row_header_column: A
+    expected_row_header: H. Transport and Storage
+    table_record_kind: detail
+    filters:
+      sic2007_section: H
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: H
+      label: SIC 2007 section
+  - value_id: section_i
+    label: Accommodation and food service activities
+    ordinal: 8
+    row_number: 14
+    expected_row_header_column: A
+    expected_row_header: I. Accommodation and Food
+    table_record_kind: detail
+    filters:
+      sic2007_section: I
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: I
+      label: SIC 2007 section
+  - value_id: section_j
+    label: Information and communication
+    ordinal: 9
+    row_number: 15
+    expected_row_header_column: A
+    expected_row_header: J. Information and Communication
+    table_record_kind: detail
+    filters:
+      sic2007_section: J
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: J
+      label: SIC 2007 section
+  - value_id: section_k
+    label: Financial and insurance activities
+    ordinal: 10
+    row_number: 16
+    expected_row_header_column: A
+    expected_row_header: K. Financial and Insurance
+    table_record_kind: detail
+    filters:
+      sic2007_section: K
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: K
+      label: SIC 2007 section
+  - value_id: section_l
+    label: Real estate activities
+    ordinal: 11
+    row_number: 17
+    expected_row_header_column: A
+    expected_row_header: L. Real Estate
+    table_record_kind: detail
+    filters:
+      sic2007_section: L
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: L
+      label: SIC 2007 section
+  - value_id: section_m
+    label: Professional, scientific and technical activities
+    ordinal: 12
+    row_number: 18
+    expected_row_header_column: A
+    expected_row_header: M. Professional, Scientific & Technical
+    table_record_kind: detail
+    filters:
+      sic2007_section: M
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: M
+      label: SIC 2007 section
+  - value_id: sections_n_and_o
+    label: N. Admin and Support Services; O. Public Admin, Defence and Social Services (HMRC's combined
+      row in Table 1B)
+    ordinal: 13
+    row_number: 19
+    expected_row_header_column: A
+    expected_row_header: N. Admin and Support Services; O. Public Admin, Defence and Social Services
+    table_record_kind: detail
+    filters:
+      hmrc_ct_sector: sections_n_and_o
+    constraints:
+    - variable: hmrc_ct_sector
+      operator: ==
+      value: sections_n_and_o
+      label: HMRC Corporation Tax sector group
+  - value_id: section_p
+    label: Education
+    ordinal: 14
+    row_number: 20
+    expected_row_header_column: A
+    expected_row_header: P. Education
+    table_record_kind: detail
+    filters:
+      sic2007_section: P
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: P
+      label: SIC 2007 section
+  - value_id: section_q
+    label: Human health and social work activities
+    ordinal: 15
+    row_number: 21
+    expected_row_header_column: A
+    expected_row_header: Q. Health and Social Work
+    table_record_kind: detail
+    filters:
+      sic2007_section: Q
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: Q
+      label: SIC 2007 section
+  - value_id: section_r
+    label: Arts, entertainment and recreation
+    ordinal: 16
+    row_number: 22
+    expected_row_header_column: A
+    expected_row_header: R. Arts, Entertainment and Recreation
+    table_record_kind: detail
+    filters:
+      sic2007_section: R
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: R
+      label: SIC 2007 section
+  - value_id: section_s
+    label: Other service activities
+    ordinal: 17
+    row_number: 23
+    expected_row_header_column: A
+    expected_row_header: S. Other services activities
+    table_record_kind: detail
+    filters:
+      sic2007_section: S
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: S
+      label: SIC 2007 section
+  - value_id: section_t
+    label: Activities of households as employers; undifferentiated goods- and services-producing activities
+      of households for own use
+    ordinal: 18
+    row_number: 24
+    expected_row_header_column: A
+    expected_row_header: T. Households
+    table_record_kind: detail
+    filters:
+      sic2007_section: T
+    constraints:
+    - variable: sic2007_section
+      operator: ==
+      value: T
+      label: SIC 2007 section
+  - value_id: overseas_unclassified
+    label: Overseas; unclassified (HMRC row U of Table 1B)
+    ordinal: 19
+    row_number: 25
+    expected_row_header_column: A
+    expected_row_header: U. Overseas; Unclassified
+    table_record_kind: detail
+    filters:
+      hmrc_ct_sector: overseas_unclassified
+    constraints:
+    - variable: hmrc_ct_sector
+      operator: ==
+      value: overseas_unclassified
+      label: HMRC Corporation Tax sector group
+  measures:
+  - measure_id: receipts
+    label: Onshore and offshore Corporation Tax receipts, 2025-26
+    ordinal: 0
+    column: G
+    source_column_id: receipts
+    expected_column_header_row: 5
+    expected_column_header: 2025-26
+    concept: hmrc.corporate_tax_receipts
+    source_concept: hmrc.corporate_tax_receipts
+    concept_relation: source_label
+    concept_authority: hmrc
+    concept_evidence_url: https://www.gov.uk/government/statistics/corporation-tax-statistics-2026
+    concept_evidence_notes: 'Table 1B (sheet ''Table_1B''), column G: onshore and offshore Corporation
+      Tax receipts by SIC section, ''Amounts are in £ millions'' (A4).'
+    unit: gbp
+    aggregation: sum
+    value_scale: 1000000
+    expected_cell_type: number

@@ -1,0 +1,2821 @@
+# HMRC Corporation Tax statistics 2026 (Accredited Official Statistics, published 24
+# September 2026), sheet 'Tables_10A,B': Table 10A, total trading turnover by turnover
+# band, and Table 10B, the number of companies per turnover band, financial years 2019-20
+# to 2024-25, for PolicyEngine/chronicle#484. Written by
+# scripts/build_uk_firm_wave2_ct_packages.py from the workbook wave 1 pinned.
+#
+# One record set per table and financial year; each row is a turnover band as printed
+# ('Values of the bands are in £', A4) and carries hmrc_ct_turnover_band; 10B also prints
+# 'Unknown'. Table 10A's Total is its total-kind row. Concept hmrc.ct_trading_turnover,
+# GBP million: the only unit statement is A5, 'Table 10A presents the total tax liability
+# per turnover band in £ millions', which names the wrong measure (the table title and A3
+# say trading turnover) but gives the unit. The generator checks the reading: in every
+# year each band's figure in £ million over its Table 10B count falls inside the band.
+# Table 10A's band 0 row prints '-' in every year; the sheet gives no key for it, so it is
+# no fact. Companies are rounded to the nearest 5 (A3). HMRC labels the columns by
+# financial year (1 April to 31 March). 150 facts (2019-20: 25, 2020-21: 25, 2021-22: 25,
+# 2022-23: 25, 2023-24: 25, 2024-25: 25).
+#
+# Table 10B's Total is not read: it equals Table 9B's 'All companies who submitted a tax
+# return' in every year (the generator checks this), which
+# hmrc-corporation-tax-liability-bands-2026 carries.
+schema_version: ledger.source_package.v1
+package_id: hmrc-corporation-tax-turnover-bands-2026
+label: 'HMRC Corporation Tax statistics 2026, Tables 10A and 10B: trading turnover and number of companies
+  by turnover band, 2019-20 to 2024-25'
+dimension_labels:
+  hmrc_ct_turnover_band: Trading turnover band
+dimension_value_labels:
+  hmrc_ct_turnover_band:
+    zero: Turnover band 0 (£)
+    over_0_1000: Turnover band >0-1,000 (£)
+    over_1000_10000: Turnover band >1,000-10,000 (£)
+    over_10000_50000: Turnover band >10,000-50,000 (£)
+    over_50000_100000: Turnover band >50,000-100,000 (£)
+    over_100000_500000: Turnover band >100,000-500,000 (£)
+    over_500000_1m: Turnover band >500,000-1m (£)
+    over_1m_10m: Turnover band >1m-10m (£)
+    over_10m_50m: Turnover band >10m-50m (£)
+    over_50m_200m: Turnover band >50m-200m (£)
+    over_200m_1b: Turnover band >200m-1b (£)
+    over_1b: Turnover band >1b (£)
+    unknown: Turnover unknown
+artifact:
+  source_name: hmrc
+  source_table: 'Corporation Tax statistics 2026, Tables 10A and 10B: trading turnover and companies by
+    turnover band'
+  resource_package: db
+  resource_directory: data/hmrc/corporation_tax_statistics_2026
+  manifest: manifest.yaml
+  vintage: corporation_tax_statistics_2026
+  extracted_at: '2026-12-17'
+  extraction_method: ods used-range cell parse of sheet 'Tables_10A,B'
+  parser: ods_used_range
+  artifact_year: 2026
+record_sets:
+- record_set_id: hmrc.ct_statistics_2026.table10a.fy2019_20
+  provenance_class: administrative
+  assertion: observation
+  record_set_spec_id: hmrc.ct_statistics_2026.table10a.fy2019_20.v1
+  source_record_id_prefix: hmrc.ct_statistics_2026.table10a.fy2019_20
+  sheet_name: Tables_10A,B
+  period_type: fiscal_year
+  period: 2019
+  period_coverage:
+    start_date: '2019-04-01'
+    end_date: '2020-03-31'
+    basis: fiscal
+    source_period_label: 2019-20
+    notes: HMRC labels the column by financial year (1 April to 31 March); all tables of the 2026 edition
+      were updated in September 2026 (Cover sheet).
+  geography_id: K02000001
+  geography_level: country
+  geography_name: United Kingdom
+  geography_vintage: current
+  entity: firm
+  entity_role: company
+  domain: corporation_tax
+  groupby_dimension: hmrc_ct_turnover_band
+  rows:
+  - value_id: over_0_1000
+    label: Turnover band >0-1,000 (£)
+    ordinal: 1
+    row_number: 8
+    expected_row_header_column: A
+    expected_row_header: '>0-1,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_0_1000
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_0_1000
+      label: Trading turnover band
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: Trading turnover, by turnover band, 2019-20 to 2024-25
+      label: sheet title
+    - column: A
+      row: 3
+      expected_value: The first table presents the total trading turnover per turnover band, the second
+        table by the number of companies per turnover band rounded to the nearest 5
+      label: sheet description
+    - column: A
+      row: 4
+      expected_value: Values of the bands are in £
+      label: band units
+    - column: A
+      row: 5
+      expected_value: Table 10A presents the total tax liability per turnover band in £ millions
+      label: Table 10A note
+    - column: A
+      row: 6
+      expected_value: 'Table 10A: Total trading turnover by turnover band'
+      label: table title
+  - value_id: over_1000_10000
+    label: Turnover band >1,000-10,000 (£)
+    ordinal: 2
+    row_number: 9
+    expected_row_header_column: A
+    expected_row_header: '>1,000-10,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_1000_10000
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_1000_10000
+      label: Trading turnover band
+  - value_id: over_10000_50000
+    label: Turnover band >10,000-50,000 (£)
+    ordinal: 3
+    row_number: 10
+    expected_row_header_column: A
+    expected_row_header: '>10,000-50,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_10000_50000
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_10000_50000
+      label: Trading turnover band
+  - value_id: over_50000_100000
+    label: Turnover band >50,000-100,000 (£)
+    ordinal: 4
+    row_number: 11
+    expected_row_header_column: A
+    expected_row_header: '>50,000-100,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_50000_100000
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_50000_100000
+      label: Trading turnover band
+  - value_id: over_100000_500000
+    label: Turnover band >100,000-500,000 (£)
+    ordinal: 5
+    row_number: 12
+    expected_row_header_column: A
+    expected_row_header: '>100,000-500,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_100000_500000
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_100000_500000
+      label: Trading turnover band
+  - value_id: over_500000_1m
+    label: Turnover band >500,000-1m (£)
+    ordinal: 6
+    row_number: 13
+    expected_row_header_column: A
+    expected_row_header: '>500,000-1m'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_500000_1m
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_500000_1m
+      label: Trading turnover band
+  - value_id: over_1m_10m
+    label: Turnover band >1m-10m (£)
+    ordinal: 7
+    row_number: 14
+    expected_row_header_column: A
+    expected_row_header: '>1m-10m'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_1m_10m
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_1m_10m
+      label: Trading turnover band
+  - value_id: over_10m_50m
+    label: Turnover band >10m-50m (£)
+    ordinal: 8
+    row_number: 15
+    expected_row_header_column: A
+    expected_row_header: '>10m-50m'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_10m_50m
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_10m_50m
+      label: Trading turnover band
+  - value_id: over_50m_200m
+    label: Turnover band >50m-200m (£)
+    ordinal: 9
+    row_number: 16
+    expected_row_header_column: A
+    expected_row_header: '>50m-200m'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_50m_200m
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_50m_200m
+      label: Trading turnover band
+  - value_id: over_200m_1b
+    label: Turnover band >200m-1b (£)
+    ordinal: 10
+    row_number: 17
+    expected_row_header_column: A
+    expected_row_header: '>200m-1b'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_200m_1b
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_200m_1b
+      label: Trading turnover band
+  - value_id: over_1b
+    label: Turnover band >1b (£)
+    ordinal: 11
+    row_number: 18
+    expected_row_header_column: A
+    expected_row_header: '>1b'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_1b
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_1b
+      label: Trading turnover band
+  - value_id: total
+    label: All companies
+    ordinal: 12
+    row_number: 19
+    expected_row_header_column: A
+    expected_row_header: Total
+    table_record_kind: total
+  measures:
+  - measure_id: turnover
+    label: Total trading turnover, 2019-20
+    ordinal: 0
+    column: B
+    source_column_id: turnover
+    expected_column_header_row: 6
+    expected_column_header: 2019-20
+    concept: hmrc.ct_trading_turnover
+    source_concept: hmrc.ct_trading_turnover
+    concept_relation: source_label
+    concept_authority: hmrc
+    concept_evidence_url: https://www.gov.uk/government/statistics/corporation-tax-statistics-2026
+    concept_evidence_notes: 'Table 10A (sheet ''Tables_10A,B''), column B: total trading turnover by turnover
+      band, £ millions (A5). The band 0 row prints ''-'', which the sheet gives no key for, and is no
+      fact.'
+    unit: gbp
+    aggregation: sum
+    value_scale: 1000000
+    expected_cell_type: number
+- record_set_id: hmrc.ct_statistics_2026.table10b.fy2019_20
+  provenance_class: administrative
+  assertion: observation
+  record_set_spec_id: hmrc.ct_statistics_2026.table10b.fy2019_20.v1
+  source_record_id_prefix: hmrc.ct_statistics_2026.table10b.fy2019_20
+  sheet_name: Tables_10A,B
+  period_type: fiscal_year
+  period: 2019
+  period_coverage:
+    start_date: '2019-04-01'
+    end_date: '2020-03-31'
+    basis: fiscal
+    source_period_label: 2019-20
+    notes: HMRC labels the column by financial year (1 April to 31 March); all tables of the 2026 edition
+      were updated in September 2026 (Cover sheet).
+  geography_id: K02000001
+  geography_level: country
+  geography_name: United Kingdom
+  geography_vintage: current
+  entity: firm
+  entity_role: company
+  domain: corporation_tax
+  groupby_dimension: hmrc_ct_turnover_band
+  rows:
+  - value_id: zero
+    label: Turnover band 0 (£)
+    ordinal: 0
+    row_number: 21
+    expected_row_header_column: A
+    expected_row_header: 0
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: zero
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: zero
+      label: Trading turnover band
+    guard_cells:
+    - column: A
+      row: 3
+      expected_value: The first table presents the total trading turnover per turnover band, the second
+        table by the number of companies per turnover band rounded to the nearest 5
+      label: sheet description
+    - column: A
+      row: 20
+      expected_value: 'Table 10B: Number of companies per turnover band'
+      label: table title
+  - value_id: over_0_1000
+    label: Turnover band >0-1,000 (£)
+    ordinal: 1
+    row_number: 22
+    expected_row_header_column: A
+    expected_row_header: '>0-1,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_0_1000
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_0_1000
+      label: Trading turnover band
+  - value_id: over_1000_10000
+    label: Turnover band >1,000-10,000 (£)
+    ordinal: 2
+    row_number: 23
+    expected_row_header_column: A
+    expected_row_header: '>1,000-10,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_1000_10000
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_1000_10000
+      label: Trading turnover band
+  - value_id: over_10000_50000
+    label: Turnover band >10,000-50,000 (£)
+    ordinal: 3
+    row_number: 24
+    expected_row_header_column: A
+    expected_row_header: '>10,000-50,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_10000_50000
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_10000_50000
+      label: Trading turnover band
+  - value_id: over_50000_100000
+    label: Turnover band >50,000-100,000 (£)
+    ordinal: 4
+    row_number: 25
+    expected_row_header_column: A
+    expected_row_header: '>50,000-100,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_50000_100000
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_50000_100000
+      label: Trading turnover band
+  - value_id: over_100000_500000
+    label: Turnover band >100,000-500,000 (£)
+    ordinal: 5
+    row_number: 26
+    expected_row_header_column: A
+    expected_row_header: '>100,000-500,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_100000_500000
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_100000_500000
+      label: Trading turnover band
+  - value_id: over_500000_1m
+    label: Turnover band >500,000-1m (£)
+    ordinal: 6
+    row_number: 27
+    expected_row_header_column: A
+    expected_row_header: '>500,000-1m'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_500000_1m
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_500000_1m
+      label: Trading turnover band
+  - value_id: over_1m_10m
+    label: Turnover band >1m-10m (£)
+    ordinal: 7
+    row_number: 28
+    expected_row_header_column: A
+    expected_row_header: '>1m-10m'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_1m_10m
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_1m_10m
+      label: Trading turnover band
+  - value_id: over_10m_50m
+    label: Turnover band >10m-50m (£)
+    ordinal: 8
+    row_number: 29
+    expected_row_header_column: A
+    expected_row_header: '>10m-50m'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_10m_50m
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_10m_50m
+      label: Trading turnover band
+  - value_id: over_50m_200m
+    label: Turnover band >50m-200m (£)
+    ordinal: 9
+    row_number: 30
+    expected_row_header_column: A
+    expected_row_header: '>50m-200m'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_50m_200m
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_50m_200m
+      label: Trading turnover band
+  - value_id: over_200m_1b
+    label: Turnover band >200m-1b (£)
+    ordinal: 10
+    row_number: 31
+    expected_row_header_column: A
+    expected_row_header: '>200m-1b'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_200m_1b
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_200m_1b
+      label: Trading turnover band
+  - value_id: over_1b
+    label: Turnover band >1b (£)
+    ordinal: 11
+    row_number: 32
+    expected_row_header_column: A
+    expected_row_header: '>1b'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_1b
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_1b
+      label: Trading turnover band
+  - value_id: unknown
+    label: Turnover unknown
+    ordinal: 12
+    row_number: 33
+    expected_row_header_column: A
+    expected_row_header: Unknown
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: unknown
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: unknown
+      label: Trading turnover band
+  measures:
+  - measure_id: companies
+    label: Number of companies, 2019-20
+    ordinal: 0
+    column: B
+    source_column_id: companies
+    expected_column_header_row: 20
+    expected_column_header: 2019-20
+    concept: hmrc.ct_companies
+    source_concept: hmrc.ct_companies
+    concept_relation: source_label
+    concept_authority: hmrc
+    concept_evidence_url: https://www.gov.uk/government/statistics/corporation-tax-statistics-2026
+    concept_evidence_notes: 'Table 10B (sheet ''Tables_10A,B''), column B: companies per turnover band,
+      rounded to the nearest 5 (A3 of the sheet).'
+    unit: count
+    aggregation: sum
+    expected_cell_type: number
+- record_set_id: hmrc.ct_statistics_2026.table10a.fy2020_21
+  provenance_class: administrative
+  assertion: observation
+  record_set_spec_id: hmrc.ct_statistics_2026.table10a.fy2020_21.v1
+  source_record_id_prefix: hmrc.ct_statistics_2026.table10a.fy2020_21
+  sheet_name: Tables_10A,B
+  period_type: fiscal_year
+  period: 2020
+  period_coverage:
+    start_date: '2020-04-01'
+    end_date: '2021-03-31'
+    basis: fiscal
+    source_period_label: 2020-21
+    notes: HMRC labels the column by financial year (1 April to 31 March); all tables of the 2026 edition
+      were updated in September 2026 (Cover sheet).
+  geography_id: K02000001
+  geography_level: country
+  geography_name: United Kingdom
+  geography_vintage: current
+  entity: firm
+  entity_role: company
+  domain: corporation_tax
+  groupby_dimension: hmrc_ct_turnover_band
+  rows:
+  - value_id: over_0_1000
+    label: Turnover band >0-1,000 (£)
+    ordinal: 1
+    row_number: 8
+    expected_row_header_column: A
+    expected_row_header: '>0-1,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_0_1000
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_0_1000
+      label: Trading turnover band
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: Trading turnover, by turnover band, 2019-20 to 2024-25
+      label: sheet title
+    - column: A
+      row: 3
+      expected_value: The first table presents the total trading turnover per turnover band, the second
+        table by the number of companies per turnover band rounded to the nearest 5
+      label: sheet description
+    - column: A
+      row: 4
+      expected_value: Values of the bands are in £
+      label: band units
+    - column: A
+      row: 5
+      expected_value: Table 10A presents the total tax liability per turnover band in £ millions
+      label: Table 10A note
+    - column: A
+      row: 6
+      expected_value: 'Table 10A: Total trading turnover by turnover band'
+      label: table title
+  - value_id: over_1000_10000
+    label: Turnover band >1,000-10,000 (£)
+    ordinal: 2
+    row_number: 9
+    expected_row_header_column: A
+    expected_row_header: '>1,000-10,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_1000_10000
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_1000_10000
+      label: Trading turnover band
+  - value_id: over_10000_50000
+    label: Turnover band >10,000-50,000 (£)
+    ordinal: 3
+    row_number: 10
+    expected_row_header_column: A
+    expected_row_header: '>10,000-50,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_10000_50000
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_10000_50000
+      label: Trading turnover band
+  - value_id: over_50000_100000
+    label: Turnover band >50,000-100,000 (£)
+    ordinal: 4
+    row_number: 11
+    expected_row_header_column: A
+    expected_row_header: '>50,000-100,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_50000_100000
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_50000_100000
+      label: Trading turnover band
+  - value_id: over_100000_500000
+    label: Turnover band >100,000-500,000 (£)
+    ordinal: 5
+    row_number: 12
+    expected_row_header_column: A
+    expected_row_header: '>100,000-500,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_100000_500000
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_100000_500000
+      label: Trading turnover band
+  - value_id: over_500000_1m
+    label: Turnover band >500,000-1m (£)
+    ordinal: 6
+    row_number: 13
+    expected_row_header_column: A
+    expected_row_header: '>500,000-1m'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_500000_1m
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_500000_1m
+      label: Trading turnover band
+  - value_id: over_1m_10m
+    label: Turnover band >1m-10m (£)
+    ordinal: 7
+    row_number: 14
+    expected_row_header_column: A
+    expected_row_header: '>1m-10m'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_1m_10m
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_1m_10m
+      label: Trading turnover band
+  - value_id: over_10m_50m
+    label: Turnover band >10m-50m (£)
+    ordinal: 8
+    row_number: 15
+    expected_row_header_column: A
+    expected_row_header: '>10m-50m'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_10m_50m
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_10m_50m
+      label: Trading turnover band
+  - value_id: over_50m_200m
+    label: Turnover band >50m-200m (£)
+    ordinal: 9
+    row_number: 16
+    expected_row_header_column: A
+    expected_row_header: '>50m-200m'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_50m_200m
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_50m_200m
+      label: Trading turnover band
+  - value_id: over_200m_1b
+    label: Turnover band >200m-1b (£)
+    ordinal: 10
+    row_number: 17
+    expected_row_header_column: A
+    expected_row_header: '>200m-1b'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_200m_1b
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_200m_1b
+      label: Trading turnover band
+  - value_id: over_1b
+    label: Turnover band >1b (£)
+    ordinal: 11
+    row_number: 18
+    expected_row_header_column: A
+    expected_row_header: '>1b'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_1b
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_1b
+      label: Trading turnover band
+  - value_id: total
+    label: All companies
+    ordinal: 12
+    row_number: 19
+    expected_row_header_column: A
+    expected_row_header: Total
+    table_record_kind: total
+  measures:
+  - measure_id: turnover
+    label: Total trading turnover, 2020-21
+    ordinal: 0
+    column: C
+    source_column_id: turnover
+    expected_column_header_row: 6
+    expected_column_header: 2020-21
+    concept: hmrc.ct_trading_turnover
+    source_concept: hmrc.ct_trading_turnover
+    concept_relation: source_label
+    concept_authority: hmrc
+    concept_evidence_url: https://www.gov.uk/government/statistics/corporation-tax-statistics-2026
+    concept_evidence_notes: 'Table 10A (sheet ''Tables_10A,B''), column C: total trading turnover by turnover
+      band, £ millions (A5). The band 0 row prints ''-'', which the sheet gives no key for, and is no
+      fact.'
+    unit: gbp
+    aggregation: sum
+    value_scale: 1000000
+    expected_cell_type: number
+- record_set_id: hmrc.ct_statistics_2026.table10b.fy2020_21
+  provenance_class: administrative
+  assertion: observation
+  record_set_spec_id: hmrc.ct_statistics_2026.table10b.fy2020_21.v1
+  source_record_id_prefix: hmrc.ct_statistics_2026.table10b.fy2020_21
+  sheet_name: Tables_10A,B
+  period_type: fiscal_year
+  period: 2020
+  period_coverage:
+    start_date: '2020-04-01'
+    end_date: '2021-03-31'
+    basis: fiscal
+    source_period_label: 2020-21
+    notes: HMRC labels the column by financial year (1 April to 31 March); all tables of the 2026 edition
+      were updated in September 2026 (Cover sheet).
+  geography_id: K02000001
+  geography_level: country
+  geography_name: United Kingdom
+  geography_vintage: current
+  entity: firm
+  entity_role: company
+  domain: corporation_tax
+  groupby_dimension: hmrc_ct_turnover_band
+  rows:
+  - value_id: zero
+    label: Turnover band 0 (£)
+    ordinal: 0
+    row_number: 21
+    expected_row_header_column: A
+    expected_row_header: 0
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: zero
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: zero
+      label: Trading turnover band
+    guard_cells:
+    - column: A
+      row: 3
+      expected_value: The first table presents the total trading turnover per turnover band, the second
+        table by the number of companies per turnover band rounded to the nearest 5
+      label: sheet description
+    - column: A
+      row: 20
+      expected_value: 'Table 10B: Number of companies per turnover band'
+      label: table title
+  - value_id: over_0_1000
+    label: Turnover band >0-1,000 (£)
+    ordinal: 1
+    row_number: 22
+    expected_row_header_column: A
+    expected_row_header: '>0-1,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_0_1000
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_0_1000
+      label: Trading turnover band
+  - value_id: over_1000_10000
+    label: Turnover band >1,000-10,000 (£)
+    ordinal: 2
+    row_number: 23
+    expected_row_header_column: A
+    expected_row_header: '>1,000-10,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_1000_10000
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_1000_10000
+      label: Trading turnover band
+  - value_id: over_10000_50000
+    label: Turnover band >10,000-50,000 (£)
+    ordinal: 3
+    row_number: 24
+    expected_row_header_column: A
+    expected_row_header: '>10,000-50,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_10000_50000
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_10000_50000
+      label: Trading turnover band
+  - value_id: over_50000_100000
+    label: Turnover band >50,000-100,000 (£)
+    ordinal: 4
+    row_number: 25
+    expected_row_header_column: A
+    expected_row_header: '>50,000-100,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_50000_100000
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_50000_100000
+      label: Trading turnover band
+  - value_id: over_100000_500000
+    label: Turnover band >100,000-500,000 (£)
+    ordinal: 5
+    row_number: 26
+    expected_row_header_column: A
+    expected_row_header: '>100,000-500,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_100000_500000
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_100000_500000
+      label: Trading turnover band
+  - value_id: over_500000_1m
+    label: Turnover band >500,000-1m (£)
+    ordinal: 6
+    row_number: 27
+    expected_row_header_column: A
+    expected_row_header: '>500,000-1m'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_500000_1m
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_500000_1m
+      label: Trading turnover band
+  - value_id: over_1m_10m
+    label: Turnover band >1m-10m (£)
+    ordinal: 7
+    row_number: 28
+    expected_row_header_column: A
+    expected_row_header: '>1m-10m'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_1m_10m
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_1m_10m
+      label: Trading turnover band
+  - value_id: over_10m_50m
+    label: Turnover band >10m-50m (£)
+    ordinal: 8
+    row_number: 29
+    expected_row_header_column: A
+    expected_row_header: '>10m-50m'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_10m_50m
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_10m_50m
+      label: Trading turnover band
+  - value_id: over_50m_200m
+    label: Turnover band >50m-200m (£)
+    ordinal: 9
+    row_number: 30
+    expected_row_header_column: A
+    expected_row_header: '>50m-200m'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_50m_200m
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_50m_200m
+      label: Trading turnover band
+  - value_id: over_200m_1b
+    label: Turnover band >200m-1b (£)
+    ordinal: 10
+    row_number: 31
+    expected_row_header_column: A
+    expected_row_header: '>200m-1b'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_200m_1b
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_200m_1b
+      label: Trading turnover band
+  - value_id: over_1b
+    label: Turnover band >1b (£)
+    ordinal: 11
+    row_number: 32
+    expected_row_header_column: A
+    expected_row_header: '>1b'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_1b
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_1b
+      label: Trading turnover band
+  - value_id: unknown
+    label: Turnover unknown
+    ordinal: 12
+    row_number: 33
+    expected_row_header_column: A
+    expected_row_header: Unknown
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: unknown
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: unknown
+      label: Trading turnover band
+  measures:
+  - measure_id: companies
+    label: Number of companies, 2020-21
+    ordinal: 0
+    column: C
+    source_column_id: companies
+    expected_column_header_row: 20
+    expected_column_header: 2020-21
+    concept: hmrc.ct_companies
+    source_concept: hmrc.ct_companies
+    concept_relation: source_label
+    concept_authority: hmrc
+    concept_evidence_url: https://www.gov.uk/government/statistics/corporation-tax-statistics-2026
+    concept_evidence_notes: 'Table 10B (sheet ''Tables_10A,B''), column C: companies per turnover band,
+      rounded to the nearest 5 (A3 of the sheet).'
+    unit: count
+    aggregation: sum
+    expected_cell_type: number
+- record_set_id: hmrc.ct_statistics_2026.table10a.fy2021_22
+  provenance_class: administrative
+  assertion: observation
+  record_set_spec_id: hmrc.ct_statistics_2026.table10a.fy2021_22.v1
+  source_record_id_prefix: hmrc.ct_statistics_2026.table10a.fy2021_22
+  sheet_name: Tables_10A,B
+  period_type: fiscal_year
+  period: 2021
+  period_coverage:
+    start_date: '2021-04-01'
+    end_date: '2022-03-31'
+    basis: fiscal
+    source_period_label: 2021-22
+    notes: HMRC labels the column by financial year (1 April to 31 March); all tables of the 2026 edition
+      were updated in September 2026 (Cover sheet).
+  geography_id: K02000001
+  geography_level: country
+  geography_name: United Kingdom
+  geography_vintage: current
+  entity: firm
+  entity_role: company
+  domain: corporation_tax
+  groupby_dimension: hmrc_ct_turnover_band
+  rows:
+  - value_id: over_0_1000
+    label: Turnover band >0-1,000 (£)
+    ordinal: 1
+    row_number: 8
+    expected_row_header_column: A
+    expected_row_header: '>0-1,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_0_1000
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_0_1000
+      label: Trading turnover band
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: Trading turnover, by turnover band, 2019-20 to 2024-25
+      label: sheet title
+    - column: A
+      row: 3
+      expected_value: The first table presents the total trading turnover per turnover band, the second
+        table by the number of companies per turnover band rounded to the nearest 5
+      label: sheet description
+    - column: A
+      row: 4
+      expected_value: Values of the bands are in £
+      label: band units
+    - column: A
+      row: 5
+      expected_value: Table 10A presents the total tax liability per turnover band in £ millions
+      label: Table 10A note
+    - column: A
+      row: 6
+      expected_value: 'Table 10A: Total trading turnover by turnover band'
+      label: table title
+  - value_id: over_1000_10000
+    label: Turnover band >1,000-10,000 (£)
+    ordinal: 2
+    row_number: 9
+    expected_row_header_column: A
+    expected_row_header: '>1,000-10,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_1000_10000
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_1000_10000
+      label: Trading turnover band
+  - value_id: over_10000_50000
+    label: Turnover band >10,000-50,000 (£)
+    ordinal: 3
+    row_number: 10
+    expected_row_header_column: A
+    expected_row_header: '>10,000-50,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_10000_50000
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_10000_50000
+      label: Trading turnover band
+  - value_id: over_50000_100000
+    label: Turnover band >50,000-100,000 (£)
+    ordinal: 4
+    row_number: 11
+    expected_row_header_column: A
+    expected_row_header: '>50,000-100,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_50000_100000
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_50000_100000
+      label: Trading turnover band
+  - value_id: over_100000_500000
+    label: Turnover band >100,000-500,000 (£)
+    ordinal: 5
+    row_number: 12
+    expected_row_header_column: A
+    expected_row_header: '>100,000-500,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_100000_500000
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_100000_500000
+      label: Trading turnover band
+  - value_id: over_500000_1m
+    label: Turnover band >500,000-1m (£)
+    ordinal: 6
+    row_number: 13
+    expected_row_header_column: A
+    expected_row_header: '>500,000-1m'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_500000_1m
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_500000_1m
+      label: Trading turnover band
+  - value_id: over_1m_10m
+    label: Turnover band >1m-10m (£)
+    ordinal: 7
+    row_number: 14
+    expected_row_header_column: A
+    expected_row_header: '>1m-10m'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_1m_10m
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_1m_10m
+      label: Trading turnover band
+  - value_id: over_10m_50m
+    label: Turnover band >10m-50m (£)
+    ordinal: 8
+    row_number: 15
+    expected_row_header_column: A
+    expected_row_header: '>10m-50m'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_10m_50m
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_10m_50m
+      label: Trading turnover band
+  - value_id: over_50m_200m
+    label: Turnover band >50m-200m (£)
+    ordinal: 9
+    row_number: 16
+    expected_row_header_column: A
+    expected_row_header: '>50m-200m'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_50m_200m
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_50m_200m
+      label: Trading turnover band
+  - value_id: over_200m_1b
+    label: Turnover band >200m-1b (£)
+    ordinal: 10
+    row_number: 17
+    expected_row_header_column: A
+    expected_row_header: '>200m-1b'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_200m_1b
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_200m_1b
+      label: Trading turnover band
+  - value_id: over_1b
+    label: Turnover band >1b (£)
+    ordinal: 11
+    row_number: 18
+    expected_row_header_column: A
+    expected_row_header: '>1b'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_1b
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_1b
+      label: Trading turnover band
+  - value_id: total
+    label: All companies
+    ordinal: 12
+    row_number: 19
+    expected_row_header_column: A
+    expected_row_header: Total
+    table_record_kind: total
+  measures:
+  - measure_id: turnover
+    label: Total trading turnover, 2021-22
+    ordinal: 0
+    column: D
+    source_column_id: turnover
+    expected_column_header_row: 6
+    expected_column_header: 2021-22
+    concept: hmrc.ct_trading_turnover
+    source_concept: hmrc.ct_trading_turnover
+    concept_relation: source_label
+    concept_authority: hmrc
+    concept_evidence_url: https://www.gov.uk/government/statistics/corporation-tax-statistics-2026
+    concept_evidence_notes: 'Table 10A (sheet ''Tables_10A,B''), column D: total trading turnover by turnover
+      band, £ millions (A5). The band 0 row prints ''-'', which the sheet gives no key for, and is no
+      fact.'
+    unit: gbp
+    aggregation: sum
+    value_scale: 1000000
+    expected_cell_type: number
+- record_set_id: hmrc.ct_statistics_2026.table10b.fy2021_22
+  provenance_class: administrative
+  assertion: observation
+  record_set_spec_id: hmrc.ct_statistics_2026.table10b.fy2021_22.v1
+  source_record_id_prefix: hmrc.ct_statistics_2026.table10b.fy2021_22
+  sheet_name: Tables_10A,B
+  period_type: fiscal_year
+  period: 2021
+  period_coverage:
+    start_date: '2021-04-01'
+    end_date: '2022-03-31'
+    basis: fiscal
+    source_period_label: 2021-22
+    notes: HMRC labels the column by financial year (1 April to 31 March); all tables of the 2026 edition
+      were updated in September 2026 (Cover sheet).
+  geography_id: K02000001
+  geography_level: country
+  geography_name: United Kingdom
+  geography_vintage: current
+  entity: firm
+  entity_role: company
+  domain: corporation_tax
+  groupby_dimension: hmrc_ct_turnover_band
+  rows:
+  - value_id: zero
+    label: Turnover band 0 (£)
+    ordinal: 0
+    row_number: 21
+    expected_row_header_column: A
+    expected_row_header: 0
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: zero
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: zero
+      label: Trading turnover band
+    guard_cells:
+    - column: A
+      row: 3
+      expected_value: The first table presents the total trading turnover per turnover band, the second
+        table by the number of companies per turnover band rounded to the nearest 5
+      label: sheet description
+    - column: A
+      row: 20
+      expected_value: 'Table 10B: Number of companies per turnover band'
+      label: table title
+  - value_id: over_0_1000
+    label: Turnover band >0-1,000 (£)
+    ordinal: 1
+    row_number: 22
+    expected_row_header_column: A
+    expected_row_header: '>0-1,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_0_1000
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_0_1000
+      label: Trading turnover band
+  - value_id: over_1000_10000
+    label: Turnover band >1,000-10,000 (£)
+    ordinal: 2
+    row_number: 23
+    expected_row_header_column: A
+    expected_row_header: '>1,000-10,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_1000_10000
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_1000_10000
+      label: Trading turnover band
+  - value_id: over_10000_50000
+    label: Turnover band >10,000-50,000 (£)
+    ordinal: 3
+    row_number: 24
+    expected_row_header_column: A
+    expected_row_header: '>10,000-50,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_10000_50000
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_10000_50000
+      label: Trading turnover band
+  - value_id: over_50000_100000
+    label: Turnover band >50,000-100,000 (£)
+    ordinal: 4
+    row_number: 25
+    expected_row_header_column: A
+    expected_row_header: '>50,000-100,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_50000_100000
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_50000_100000
+      label: Trading turnover band
+  - value_id: over_100000_500000
+    label: Turnover band >100,000-500,000 (£)
+    ordinal: 5
+    row_number: 26
+    expected_row_header_column: A
+    expected_row_header: '>100,000-500,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_100000_500000
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_100000_500000
+      label: Trading turnover band
+  - value_id: over_500000_1m
+    label: Turnover band >500,000-1m (£)
+    ordinal: 6
+    row_number: 27
+    expected_row_header_column: A
+    expected_row_header: '>500,000-1m'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_500000_1m
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_500000_1m
+      label: Trading turnover band
+  - value_id: over_1m_10m
+    label: Turnover band >1m-10m (£)
+    ordinal: 7
+    row_number: 28
+    expected_row_header_column: A
+    expected_row_header: '>1m-10m'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_1m_10m
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_1m_10m
+      label: Trading turnover band
+  - value_id: over_10m_50m
+    label: Turnover band >10m-50m (£)
+    ordinal: 8
+    row_number: 29
+    expected_row_header_column: A
+    expected_row_header: '>10m-50m'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_10m_50m
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_10m_50m
+      label: Trading turnover band
+  - value_id: over_50m_200m
+    label: Turnover band >50m-200m (£)
+    ordinal: 9
+    row_number: 30
+    expected_row_header_column: A
+    expected_row_header: '>50m-200m'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_50m_200m
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_50m_200m
+      label: Trading turnover band
+  - value_id: over_200m_1b
+    label: Turnover band >200m-1b (£)
+    ordinal: 10
+    row_number: 31
+    expected_row_header_column: A
+    expected_row_header: '>200m-1b'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_200m_1b
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_200m_1b
+      label: Trading turnover band
+  - value_id: over_1b
+    label: Turnover band >1b (£)
+    ordinal: 11
+    row_number: 32
+    expected_row_header_column: A
+    expected_row_header: '>1b'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_1b
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_1b
+      label: Trading turnover band
+  - value_id: unknown
+    label: Turnover unknown
+    ordinal: 12
+    row_number: 33
+    expected_row_header_column: A
+    expected_row_header: Unknown
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: unknown
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: unknown
+      label: Trading turnover band
+  measures:
+  - measure_id: companies
+    label: Number of companies, 2021-22
+    ordinal: 0
+    column: D
+    source_column_id: companies
+    expected_column_header_row: 20
+    expected_column_header: 2021-22
+    concept: hmrc.ct_companies
+    source_concept: hmrc.ct_companies
+    concept_relation: source_label
+    concept_authority: hmrc
+    concept_evidence_url: https://www.gov.uk/government/statistics/corporation-tax-statistics-2026
+    concept_evidence_notes: 'Table 10B (sheet ''Tables_10A,B''), column D: companies per turnover band,
+      rounded to the nearest 5 (A3 of the sheet).'
+    unit: count
+    aggregation: sum
+    expected_cell_type: number
+- record_set_id: hmrc.ct_statistics_2026.table10a.fy2022_23
+  provenance_class: administrative
+  assertion: observation
+  record_set_spec_id: hmrc.ct_statistics_2026.table10a.fy2022_23.v1
+  source_record_id_prefix: hmrc.ct_statistics_2026.table10a.fy2022_23
+  sheet_name: Tables_10A,B
+  period_type: fiscal_year
+  period: 2022
+  period_coverage:
+    start_date: '2022-04-01'
+    end_date: '2023-03-31'
+    basis: fiscal
+    source_period_label: 2022-23
+    notes: HMRC labels the column by financial year (1 April to 31 March); all tables of the 2026 edition
+      were updated in September 2026 (Cover sheet).
+  geography_id: K02000001
+  geography_level: country
+  geography_name: United Kingdom
+  geography_vintage: current
+  entity: firm
+  entity_role: company
+  domain: corporation_tax
+  groupby_dimension: hmrc_ct_turnover_band
+  rows:
+  - value_id: over_0_1000
+    label: Turnover band >0-1,000 (£)
+    ordinal: 1
+    row_number: 8
+    expected_row_header_column: A
+    expected_row_header: '>0-1,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_0_1000
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_0_1000
+      label: Trading turnover band
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: Trading turnover, by turnover band, 2019-20 to 2024-25
+      label: sheet title
+    - column: A
+      row: 3
+      expected_value: The first table presents the total trading turnover per turnover band, the second
+        table by the number of companies per turnover band rounded to the nearest 5
+      label: sheet description
+    - column: A
+      row: 4
+      expected_value: Values of the bands are in £
+      label: band units
+    - column: A
+      row: 5
+      expected_value: Table 10A presents the total tax liability per turnover band in £ millions
+      label: Table 10A note
+    - column: A
+      row: 6
+      expected_value: 'Table 10A: Total trading turnover by turnover band'
+      label: table title
+  - value_id: over_1000_10000
+    label: Turnover band >1,000-10,000 (£)
+    ordinal: 2
+    row_number: 9
+    expected_row_header_column: A
+    expected_row_header: '>1,000-10,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_1000_10000
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_1000_10000
+      label: Trading turnover band
+  - value_id: over_10000_50000
+    label: Turnover band >10,000-50,000 (£)
+    ordinal: 3
+    row_number: 10
+    expected_row_header_column: A
+    expected_row_header: '>10,000-50,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_10000_50000
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_10000_50000
+      label: Trading turnover band
+  - value_id: over_50000_100000
+    label: Turnover band >50,000-100,000 (£)
+    ordinal: 4
+    row_number: 11
+    expected_row_header_column: A
+    expected_row_header: '>50,000-100,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_50000_100000
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_50000_100000
+      label: Trading turnover band
+  - value_id: over_100000_500000
+    label: Turnover band >100,000-500,000 (£)
+    ordinal: 5
+    row_number: 12
+    expected_row_header_column: A
+    expected_row_header: '>100,000-500,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_100000_500000
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_100000_500000
+      label: Trading turnover band
+  - value_id: over_500000_1m
+    label: Turnover band >500,000-1m (£)
+    ordinal: 6
+    row_number: 13
+    expected_row_header_column: A
+    expected_row_header: '>500,000-1m'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_500000_1m
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_500000_1m
+      label: Trading turnover band
+  - value_id: over_1m_10m
+    label: Turnover band >1m-10m (£)
+    ordinal: 7
+    row_number: 14
+    expected_row_header_column: A
+    expected_row_header: '>1m-10m'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_1m_10m
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_1m_10m
+      label: Trading turnover band
+  - value_id: over_10m_50m
+    label: Turnover band >10m-50m (£)
+    ordinal: 8
+    row_number: 15
+    expected_row_header_column: A
+    expected_row_header: '>10m-50m'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_10m_50m
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_10m_50m
+      label: Trading turnover band
+  - value_id: over_50m_200m
+    label: Turnover band >50m-200m (£)
+    ordinal: 9
+    row_number: 16
+    expected_row_header_column: A
+    expected_row_header: '>50m-200m'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_50m_200m
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_50m_200m
+      label: Trading turnover band
+  - value_id: over_200m_1b
+    label: Turnover band >200m-1b (£)
+    ordinal: 10
+    row_number: 17
+    expected_row_header_column: A
+    expected_row_header: '>200m-1b'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_200m_1b
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_200m_1b
+      label: Trading turnover band
+  - value_id: over_1b
+    label: Turnover band >1b (£)
+    ordinal: 11
+    row_number: 18
+    expected_row_header_column: A
+    expected_row_header: '>1b'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_1b
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_1b
+      label: Trading turnover band
+  - value_id: total
+    label: All companies
+    ordinal: 12
+    row_number: 19
+    expected_row_header_column: A
+    expected_row_header: Total
+    table_record_kind: total
+  measures:
+  - measure_id: turnover
+    label: Total trading turnover, 2022-23
+    ordinal: 0
+    column: E
+    source_column_id: turnover
+    expected_column_header_row: 6
+    expected_column_header: 2022-23
+    concept: hmrc.ct_trading_turnover
+    source_concept: hmrc.ct_trading_turnover
+    concept_relation: source_label
+    concept_authority: hmrc
+    concept_evidence_url: https://www.gov.uk/government/statistics/corporation-tax-statistics-2026
+    concept_evidence_notes: 'Table 10A (sheet ''Tables_10A,B''), column E: total trading turnover by turnover
+      band, £ millions (A5). The band 0 row prints ''-'', which the sheet gives no key for, and is no
+      fact.'
+    unit: gbp
+    aggregation: sum
+    value_scale: 1000000
+    expected_cell_type: number
+- record_set_id: hmrc.ct_statistics_2026.table10b.fy2022_23
+  provenance_class: administrative
+  assertion: observation
+  record_set_spec_id: hmrc.ct_statistics_2026.table10b.fy2022_23.v1
+  source_record_id_prefix: hmrc.ct_statistics_2026.table10b.fy2022_23
+  sheet_name: Tables_10A,B
+  period_type: fiscal_year
+  period: 2022
+  period_coverage:
+    start_date: '2022-04-01'
+    end_date: '2023-03-31'
+    basis: fiscal
+    source_period_label: 2022-23
+    notes: HMRC labels the column by financial year (1 April to 31 March); all tables of the 2026 edition
+      were updated in September 2026 (Cover sheet).
+  geography_id: K02000001
+  geography_level: country
+  geography_name: United Kingdom
+  geography_vintage: current
+  entity: firm
+  entity_role: company
+  domain: corporation_tax
+  groupby_dimension: hmrc_ct_turnover_band
+  rows:
+  - value_id: zero
+    label: Turnover band 0 (£)
+    ordinal: 0
+    row_number: 21
+    expected_row_header_column: A
+    expected_row_header: 0
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: zero
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: zero
+      label: Trading turnover band
+    guard_cells:
+    - column: A
+      row: 3
+      expected_value: The first table presents the total trading turnover per turnover band, the second
+        table by the number of companies per turnover band rounded to the nearest 5
+      label: sheet description
+    - column: A
+      row: 20
+      expected_value: 'Table 10B: Number of companies per turnover band'
+      label: table title
+  - value_id: over_0_1000
+    label: Turnover band >0-1,000 (£)
+    ordinal: 1
+    row_number: 22
+    expected_row_header_column: A
+    expected_row_header: '>0-1,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_0_1000
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_0_1000
+      label: Trading turnover band
+  - value_id: over_1000_10000
+    label: Turnover band >1,000-10,000 (£)
+    ordinal: 2
+    row_number: 23
+    expected_row_header_column: A
+    expected_row_header: '>1,000-10,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_1000_10000
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_1000_10000
+      label: Trading turnover band
+  - value_id: over_10000_50000
+    label: Turnover band >10,000-50,000 (£)
+    ordinal: 3
+    row_number: 24
+    expected_row_header_column: A
+    expected_row_header: '>10,000-50,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_10000_50000
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_10000_50000
+      label: Trading turnover band
+  - value_id: over_50000_100000
+    label: Turnover band >50,000-100,000 (£)
+    ordinal: 4
+    row_number: 25
+    expected_row_header_column: A
+    expected_row_header: '>50,000-100,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_50000_100000
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_50000_100000
+      label: Trading turnover band
+  - value_id: over_100000_500000
+    label: Turnover band >100,000-500,000 (£)
+    ordinal: 5
+    row_number: 26
+    expected_row_header_column: A
+    expected_row_header: '>100,000-500,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_100000_500000
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_100000_500000
+      label: Trading turnover band
+  - value_id: over_500000_1m
+    label: Turnover band >500,000-1m (£)
+    ordinal: 6
+    row_number: 27
+    expected_row_header_column: A
+    expected_row_header: '>500,000-1m'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_500000_1m
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_500000_1m
+      label: Trading turnover band
+  - value_id: over_1m_10m
+    label: Turnover band >1m-10m (£)
+    ordinal: 7
+    row_number: 28
+    expected_row_header_column: A
+    expected_row_header: '>1m-10m'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_1m_10m
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_1m_10m
+      label: Trading turnover band
+  - value_id: over_10m_50m
+    label: Turnover band >10m-50m (£)
+    ordinal: 8
+    row_number: 29
+    expected_row_header_column: A
+    expected_row_header: '>10m-50m'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_10m_50m
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_10m_50m
+      label: Trading turnover band
+  - value_id: over_50m_200m
+    label: Turnover band >50m-200m (£)
+    ordinal: 9
+    row_number: 30
+    expected_row_header_column: A
+    expected_row_header: '>50m-200m'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_50m_200m
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_50m_200m
+      label: Trading turnover band
+  - value_id: over_200m_1b
+    label: Turnover band >200m-1b (£)
+    ordinal: 10
+    row_number: 31
+    expected_row_header_column: A
+    expected_row_header: '>200m-1b'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_200m_1b
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_200m_1b
+      label: Trading turnover band
+  - value_id: over_1b
+    label: Turnover band >1b (£)
+    ordinal: 11
+    row_number: 32
+    expected_row_header_column: A
+    expected_row_header: '>1b'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_1b
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_1b
+      label: Trading turnover band
+  - value_id: unknown
+    label: Turnover unknown
+    ordinal: 12
+    row_number: 33
+    expected_row_header_column: A
+    expected_row_header: Unknown
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: unknown
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: unknown
+      label: Trading turnover band
+  measures:
+  - measure_id: companies
+    label: Number of companies, 2022-23
+    ordinal: 0
+    column: E
+    source_column_id: companies
+    expected_column_header_row: 20
+    expected_column_header: 2022-23
+    concept: hmrc.ct_companies
+    source_concept: hmrc.ct_companies
+    concept_relation: source_label
+    concept_authority: hmrc
+    concept_evidence_url: https://www.gov.uk/government/statistics/corporation-tax-statistics-2026
+    concept_evidence_notes: 'Table 10B (sheet ''Tables_10A,B''), column E: companies per turnover band,
+      rounded to the nearest 5 (A3 of the sheet).'
+    unit: count
+    aggregation: sum
+    expected_cell_type: number
+- record_set_id: hmrc.ct_statistics_2026.table10a.fy2023_24
+  provenance_class: administrative
+  assertion: observation
+  record_set_spec_id: hmrc.ct_statistics_2026.table10a.fy2023_24.v1
+  source_record_id_prefix: hmrc.ct_statistics_2026.table10a.fy2023_24
+  sheet_name: Tables_10A,B
+  period_type: fiscal_year
+  period: 2023
+  period_coverage:
+    start_date: '2023-04-01'
+    end_date: '2024-03-31'
+    basis: fiscal
+    source_period_label: 2023-24
+    notes: HMRC labels the column by financial year (1 April to 31 March); all tables of the 2026 edition
+      were updated in September 2026 (Cover sheet).
+  geography_id: K02000001
+  geography_level: country
+  geography_name: United Kingdom
+  geography_vintage: current
+  entity: firm
+  entity_role: company
+  domain: corporation_tax
+  groupby_dimension: hmrc_ct_turnover_band
+  rows:
+  - value_id: over_0_1000
+    label: Turnover band >0-1,000 (£)
+    ordinal: 1
+    row_number: 8
+    expected_row_header_column: A
+    expected_row_header: '>0-1,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_0_1000
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_0_1000
+      label: Trading turnover band
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: Trading turnover, by turnover band, 2019-20 to 2024-25
+      label: sheet title
+    - column: A
+      row: 3
+      expected_value: The first table presents the total trading turnover per turnover band, the second
+        table by the number of companies per turnover band rounded to the nearest 5
+      label: sheet description
+    - column: A
+      row: 4
+      expected_value: Values of the bands are in £
+      label: band units
+    - column: A
+      row: 5
+      expected_value: Table 10A presents the total tax liability per turnover band in £ millions
+      label: Table 10A note
+    - column: A
+      row: 6
+      expected_value: 'Table 10A: Total trading turnover by turnover band'
+      label: table title
+  - value_id: over_1000_10000
+    label: Turnover band >1,000-10,000 (£)
+    ordinal: 2
+    row_number: 9
+    expected_row_header_column: A
+    expected_row_header: '>1,000-10,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_1000_10000
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_1000_10000
+      label: Trading turnover band
+  - value_id: over_10000_50000
+    label: Turnover band >10,000-50,000 (£)
+    ordinal: 3
+    row_number: 10
+    expected_row_header_column: A
+    expected_row_header: '>10,000-50,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_10000_50000
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_10000_50000
+      label: Trading turnover band
+  - value_id: over_50000_100000
+    label: Turnover band >50,000-100,000 (£)
+    ordinal: 4
+    row_number: 11
+    expected_row_header_column: A
+    expected_row_header: '>50,000-100,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_50000_100000
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_50000_100000
+      label: Trading turnover band
+  - value_id: over_100000_500000
+    label: Turnover band >100,000-500,000 (£)
+    ordinal: 5
+    row_number: 12
+    expected_row_header_column: A
+    expected_row_header: '>100,000-500,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_100000_500000
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_100000_500000
+      label: Trading turnover band
+  - value_id: over_500000_1m
+    label: Turnover band >500,000-1m (£)
+    ordinal: 6
+    row_number: 13
+    expected_row_header_column: A
+    expected_row_header: '>500,000-1m'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_500000_1m
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_500000_1m
+      label: Trading turnover band
+  - value_id: over_1m_10m
+    label: Turnover band >1m-10m (£)
+    ordinal: 7
+    row_number: 14
+    expected_row_header_column: A
+    expected_row_header: '>1m-10m'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_1m_10m
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_1m_10m
+      label: Trading turnover band
+  - value_id: over_10m_50m
+    label: Turnover band >10m-50m (£)
+    ordinal: 8
+    row_number: 15
+    expected_row_header_column: A
+    expected_row_header: '>10m-50m'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_10m_50m
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_10m_50m
+      label: Trading turnover band
+  - value_id: over_50m_200m
+    label: Turnover band >50m-200m (£)
+    ordinal: 9
+    row_number: 16
+    expected_row_header_column: A
+    expected_row_header: '>50m-200m'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_50m_200m
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_50m_200m
+      label: Trading turnover band
+  - value_id: over_200m_1b
+    label: Turnover band >200m-1b (£)
+    ordinal: 10
+    row_number: 17
+    expected_row_header_column: A
+    expected_row_header: '>200m-1b'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_200m_1b
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_200m_1b
+      label: Trading turnover band
+  - value_id: over_1b
+    label: Turnover band >1b (£)
+    ordinal: 11
+    row_number: 18
+    expected_row_header_column: A
+    expected_row_header: '>1b'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_1b
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_1b
+      label: Trading turnover band
+  - value_id: total
+    label: All companies
+    ordinal: 12
+    row_number: 19
+    expected_row_header_column: A
+    expected_row_header: Total
+    table_record_kind: total
+  measures:
+  - measure_id: turnover
+    label: Total trading turnover, 2023-24
+    ordinal: 0
+    column: F
+    source_column_id: turnover
+    expected_column_header_row: 6
+    expected_column_header: 2023-24
+    concept: hmrc.ct_trading_turnover
+    source_concept: hmrc.ct_trading_turnover
+    concept_relation: source_label
+    concept_authority: hmrc
+    concept_evidence_url: https://www.gov.uk/government/statistics/corporation-tax-statistics-2026
+    concept_evidence_notes: 'Table 10A (sheet ''Tables_10A,B''), column F: total trading turnover by turnover
+      band, £ millions (A5). The band 0 row prints ''-'', which the sheet gives no key for, and is no
+      fact.'
+    unit: gbp
+    aggregation: sum
+    value_scale: 1000000
+    expected_cell_type: number
+- record_set_id: hmrc.ct_statistics_2026.table10b.fy2023_24
+  provenance_class: administrative
+  assertion: observation
+  record_set_spec_id: hmrc.ct_statistics_2026.table10b.fy2023_24.v1
+  source_record_id_prefix: hmrc.ct_statistics_2026.table10b.fy2023_24
+  sheet_name: Tables_10A,B
+  period_type: fiscal_year
+  period: 2023
+  period_coverage:
+    start_date: '2023-04-01'
+    end_date: '2024-03-31'
+    basis: fiscal
+    source_period_label: 2023-24
+    notes: HMRC labels the column by financial year (1 April to 31 March); all tables of the 2026 edition
+      were updated in September 2026 (Cover sheet).
+  geography_id: K02000001
+  geography_level: country
+  geography_name: United Kingdom
+  geography_vintage: current
+  entity: firm
+  entity_role: company
+  domain: corporation_tax
+  groupby_dimension: hmrc_ct_turnover_band
+  rows:
+  - value_id: zero
+    label: Turnover band 0 (£)
+    ordinal: 0
+    row_number: 21
+    expected_row_header_column: A
+    expected_row_header: 0
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: zero
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: zero
+      label: Trading turnover band
+    guard_cells:
+    - column: A
+      row: 3
+      expected_value: The first table presents the total trading turnover per turnover band, the second
+        table by the number of companies per turnover band rounded to the nearest 5
+      label: sheet description
+    - column: A
+      row: 20
+      expected_value: 'Table 10B: Number of companies per turnover band'
+      label: table title
+  - value_id: over_0_1000
+    label: Turnover band >0-1,000 (£)
+    ordinal: 1
+    row_number: 22
+    expected_row_header_column: A
+    expected_row_header: '>0-1,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_0_1000
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_0_1000
+      label: Trading turnover band
+  - value_id: over_1000_10000
+    label: Turnover band >1,000-10,000 (£)
+    ordinal: 2
+    row_number: 23
+    expected_row_header_column: A
+    expected_row_header: '>1,000-10,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_1000_10000
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_1000_10000
+      label: Trading turnover band
+  - value_id: over_10000_50000
+    label: Turnover band >10,000-50,000 (£)
+    ordinal: 3
+    row_number: 24
+    expected_row_header_column: A
+    expected_row_header: '>10,000-50,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_10000_50000
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_10000_50000
+      label: Trading turnover band
+  - value_id: over_50000_100000
+    label: Turnover band >50,000-100,000 (£)
+    ordinal: 4
+    row_number: 25
+    expected_row_header_column: A
+    expected_row_header: '>50,000-100,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_50000_100000
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_50000_100000
+      label: Trading turnover band
+  - value_id: over_100000_500000
+    label: Turnover band >100,000-500,000 (£)
+    ordinal: 5
+    row_number: 26
+    expected_row_header_column: A
+    expected_row_header: '>100,000-500,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_100000_500000
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_100000_500000
+      label: Trading turnover band
+  - value_id: over_500000_1m
+    label: Turnover band >500,000-1m (£)
+    ordinal: 6
+    row_number: 27
+    expected_row_header_column: A
+    expected_row_header: '>500,000-1m'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_500000_1m
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_500000_1m
+      label: Trading turnover band
+  - value_id: over_1m_10m
+    label: Turnover band >1m-10m (£)
+    ordinal: 7
+    row_number: 28
+    expected_row_header_column: A
+    expected_row_header: '>1m-10m'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_1m_10m
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_1m_10m
+      label: Trading turnover band
+  - value_id: over_10m_50m
+    label: Turnover band >10m-50m (£)
+    ordinal: 8
+    row_number: 29
+    expected_row_header_column: A
+    expected_row_header: '>10m-50m'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_10m_50m
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_10m_50m
+      label: Trading turnover band
+  - value_id: over_50m_200m
+    label: Turnover band >50m-200m (£)
+    ordinal: 9
+    row_number: 30
+    expected_row_header_column: A
+    expected_row_header: '>50m-200m'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_50m_200m
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_50m_200m
+      label: Trading turnover band
+  - value_id: over_200m_1b
+    label: Turnover band >200m-1b (£)
+    ordinal: 10
+    row_number: 31
+    expected_row_header_column: A
+    expected_row_header: '>200m-1b'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_200m_1b
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_200m_1b
+      label: Trading turnover band
+  - value_id: over_1b
+    label: Turnover band >1b (£)
+    ordinal: 11
+    row_number: 32
+    expected_row_header_column: A
+    expected_row_header: '>1b'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_1b
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_1b
+      label: Trading turnover band
+  - value_id: unknown
+    label: Turnover unknown
+    ordinal: 12
+    row_number: 33
+    expected_row_header_column: A
+    expected_row_header: Unknown
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: unknown
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: unknown
+      label: Trading turnover band
+  measures:
+  - measure_id: companies
+    label: Number of companies, 2023-24
+    ordinal: 0
+    column: F
+    source_column_id: companies
+    expected_column_header_row: 20
+    expected_column_header: 2023-24
+    concept: hmrc.ct_companies
+    source_concept: hmrc.ct_companies
+    concept_relation: source_label
+    concept_authority: hmrc
+    concept_evidence_url: https://www.gov.uk/government/statistics/corporation-tax-statistics-2026
+    concept_evidence_notes: 'Table 10B (sheet ''Tables_10A,B''), column F: companies per turnover band,
+      rounded to the nearest 5 (A3 of the sheet).'
+    unit: count
+    aggregation: sum
+    expected_cell_type: number
+- record_set_id: hmrc.ct_statistics_2026.table10a.fy2024_25
+  provenance_class: administrative
+  assertion: observation
+  record_set_spec_id: hmrc.ct_statistics_2026.table10a.fy2024_25.v1
+  source_record_id_prefix: hmrc.ct_statistics_2026.table10a.fy2024_25
+  sheet_name: Tables_10A,B
+  period_type: fiscal_year
+  period: 2024
+  period_coverage:
+    start_date: '2024-04-01'
+    end_date: '2025-03-31'
+    basis: fiscal
+    source_period_label: 2024-25
+    notes: HMRC labels the column by financial year (1 April to 31 March); all tables of the 2026 edition
+      were updated in September 2026 (Cover sheet).
+  geography_id: K02000001
+  geography_level: country
+  geography_name: United Kingdom
+  geography_vintage: current
+  entity: firm
+  entity_role: company
+  domain: corporation_tax
+  groupby_dimension: hmrc_ct_turnover_band
+  rows:
+  - value_id: over_0_1000
+    label: Turnover band >0-1,000 (£)
+    ordinal: 1
+    row_number: 8
+    expected_row_header_column: A
+    expected_row_header: '>0-1,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_0_1000
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_0_1000
+      label: Trading turnover band
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: Trading turnover, by turnover band, 2019-20 to 2024-25
+      label: sheet title
+    - column: A
+      row: 3
+      expected_value: The first table presents the total trading turnover per turnover band, the second
+        table by the number of companies per turnover band rounded to the nearest 5
+      label: sheet description
+    - column: A
+      row: 4
+      expected_value: Values of the bands are in £
+      label: band units
+    - column: A
+      row: 5
+      expected_value: Table 10A presents the total tax liability per turnover band in £ millions
+      label: Table 10A note
+    - column: A
+      row: 6
+      expected_value: 'Table 10A: Total trading turnover by turnover band'
+      label: table title
+  - value_id: over_1000_10000
+    label: Turnover band >1,000-10,000 (£)
+    ordinal: 2
+    row_number: 9
+    expected_row_header_column: A
+    expected_row_header: '>1,000-10,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_1000_10000
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_1000_10000
+      label: Trading turnover band
+  - value_id: over_10000_50000
+    label: Turnover band >10,000-50,000 (£)
+    ordinal: 3
+    row_number: 10
+    expected_row_header_column: A
+    expected_row_header: '>10,000-50,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_10000_50000
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_10000_50000
+      label: Trading turnover band
+  - value_id: over_50000_100000
+    label: Turnover band >50,000-100,000 (£)
+    ordinal: 4
+    row_number: 11
+    expected_row_header_column: A
+    expected_row_header: '>50,000-100,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_50000_100000
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_50000_100000
+      label: Trading turnover band
+  - value_id: over_100000_500000
+    label: Turnover band >100,000-500,000 (£)
+    ordinal: 5
+    row_number: 12
+    expected_row_header_column: A
+    expected_row_header: '>100,000-500,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_100000_500000
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_100000_500000
+      label: Trading turnover band
+  - value_id: over_500000_1m
+    label: Turnover band >500,000-1m (£)
+    ordinal: 6
+    row_number: 13
+    expected_row_header_column: A
+    expected_row_header: '>500,000-1m'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_500000_1m
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_500000_1m
+      label: Trading turnover band
+  - value_id: over_1m_10m
+    label: Turnover band >1m-10m (£)
+    ordinal: 7
+    row_number: 14
+    expected_row_header_column: A
+    expected_row_header: '>1m-10m'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_1m_10m
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_1m_10m
+      label: Trading turnover band
+  - value_id: over_10m_50m
+    label: Turnover band >10m-50m (£)
+    ordinal: 8
+    row_number: 15
+    expected_row_header_column: A
+    expected_row_header: '>10m-50m'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_10m_50m
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_10m_50m
+      label: Trading turnover band
+  - value_id: over_50m_200m
+    label: Turnover band >50m-200m (£)
+    ordinal: 9
+    row_number: 16
+    expected_row_header_column: A
+    expected_row_header: '>50m-200m'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_50m_200m
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_50m_200m
+      label: Trading turnover band
+  - value_id: over_200m_1b
+    label: Turnover band >200m-1b (£)
+    ordinal: 10
+    row_number: 17
+    expected_row_header_column: A
+    expected_row_header: '>200m-1b'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_200m_1b
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_200m_1b
+      label: Trading turnover band
+  - value_id: over_1b
+    label: Turnover band >1b (£)
+    ordinal: 11
+    row_number: 18
+    expected_row_header_column: A
+    expected_row_header: '>1b'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_1b
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_1b
+      label: Trading turnover band
+  - value_id: total
+    label: All companies
+    ordinal: 12
+    row_number: 19
+    expected_row_header_column: A
+    expected_row_header: Total
+    table_record_kind: total
+  measures:
+  - measure_id: turnover
+    label: Total trading turnover, 2024-25
+    ordinal: 0
+    column: G
+    source_column_id: turnover
+    expected_column_header_row: 6
+    expected_column_header: 2024-25
+    concept: hmrc.ct_trading_turnover
+    source_concept: hmrc.ct_trading_turnover
+    concept_relation: source_label
+    concept_authority: hmrc
+    concept_evidence_url: https://www.gov.uk/government/statistics/corporation-tax-statistics-2026
+    concept_evidence_notes: 'Table 10A (sheet ''Tables_10A,B''), column G: total trading turnover by turnover
+      band, £ millions (A5). The band 0 row prints ''-'', which the sheet gives no key for, and is no
+      fact.'
+    unit: gbp
+    aggregation: sum
+    value_scale: 1000000
+    expected_cell_type: number
+- record_set_id: hmrc.ct_statistics_2026.table10b.fy2024_25
+  provenance_class: administrative
+  assertion: observation
+  record_set_spec_id: hmrc.ct_statistics_2026.table10b.fy2024_25.v1
+  source_record_id_prefix: hmrc.ct_statistics_2026.table10b.fy2024_25
+  sheet_name: Tables_10A,B
+  period_type: fiscal_year
+  period: 2024
+  period_coverage:
+    start_date: '2024-04-01'
+    end_date: '2025-03-31'
+    basis: fiscal
+    source_period_label: 2024-25
+    notes: HMRC labels the column by financial year (1 April to 31 March); all tables of the 2026 edition
+      were updated in September 2026 (Cover sheet).
+  geography_id: K02000001
+  geography_level: country
+  geography_name: United Kingdom
+  geography_vintage: current
+  entity: firm
+  entity_role: company
+  domain: corporation_tax
+  groupby_dimension: hmrc_ct_turnover_band
+  rows:
+  - value_id: zero
+    label: Turnover band 0 (£)
+    ordinal: 0
+    row_number: 21
+    expected_row_header_column: A
+    expected_row_header: 0
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: zero
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: zero
+      label: Trading turnover band
+    guard_cells:
+    - column: A
+      row: 3
+      expected_value: The first table presents the total trading turnover per turnover band, the second
+        table by the number of companies per turnover band rounded to the nearest 5
+      label: sheet description
+    - column: A
+      row: 20
+      expected_value: 'Table 10B: Number of companies per turnover band'
+      label: table title
+  - value_id: over_0_1000
+    label: Turnover band >0-1,000 (£)
+    ordinal: 1
+    row_number: 22
+    expected_row_header_column: A
+    expected_row_header: '>0-1,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_0_1000
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_0_1000
+      label: Trading turnover band
+  - value_id: over_1000_10000
+    label: Turnover band >1,000-10,000 (£)
+    ordinal: 2
+    row_number: 23
+    expected_row_header_column: A
+    expected_row_header: '>1,000-10,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_1000_10000
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_1000_10000
+      label: Trading turnover band
+  - value_id: over_10000_50000
+    label: Turnover band >10,000-50,000 (£)
+    ordinal: 3
+    row_number: 24
+    expected_row_header_column: A
+    expected_row_header: '>10,000-50,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_10000_50000
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_10000_50000
+      label: Trading turnover band
+  - value_id: over_50000_100000
+    label: Turnover band >50,000-100,000 (£)
+    ordinal: 4
+    row_number: 25
+    expected_row_header_column: A
+    expected_row_header: '>50,000-100,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_50000_100000
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_50000_100000
+      label: Trading turnover band
+  - value_id: over_100000_500000
+    label: Turnover band >100,000-500,000 (£)
+    ordinal: 5
+    row_number: 26
+    expected_row_header_column: A
+    expected_row_header: '>100,000-500,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_100000_500000
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_100000_500000
+      label: Trading turnover band
+  - value_id: over_500000_1m
+    label: Turnover band >500,000-1m (£)
+    ordinal: 6
+    row_number: 27
+    expected_row_header_column: A
+    expected_row_header: '>500,000-1m'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_500000_1m
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_500000_1m
+      label: Trading turnover band
+  - value_id: over_1m_10m
+    label: Turnover band >1m-10m (£)
+    ordinal: 7
+    row_number: 28
+    expected_row_header_column: A
+    expected_row_header: '>1m-10m'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_1m_10m
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_1m_10m
+      label: Trading turnover band
+  - value_id: over_10m_50m
+    label: Turnover band >10m-50m (£)
+    ordinal: 8
+    row_number: 29
+    expected_row_header_column: A
+    expected_row_header: '>10m-50m'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_10m_50m
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_10m_50m
+      label: Trading turnover band
+  - value_id: over_50m_200m
+    label: Turnover band >50m-200m (£)
+    ordinal: 9
+    row_number: 30
+    expected_row_header_column: A
+    expected_row_header: '>50m-200m'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_50m_200m
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_50m_200m
+      label: Trading turnover band
+  - value_id: over_200m_1b
+    label: Turnover band >200m-1b (£)
+    ordinal: 10
+    row_number: 31
+    expected_row_header_column: A
+    expected_row_header: '>200m-1b'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_200m_1b
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_200m_1b
+      label: Trading turnover band
+  - value_id: over_1b
+    label: Turnover band >1b (£)
+    ordinal: 11
+    row_number: 32
+    expected_row_header_column: A
+    expected_row_header: '>1b'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: over_1b
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: over_1b
+      label: Trading turnover band
+  - value_id: unknown
+    label: Turnover unknown
+    ordinal: 12
+    row_number: 33
+    expected_row_header_column: A
+    expected_row_header: Unknown
+    table_record_kind: detail
+    filters:
+      hmrc_ct_turnover_band: unknown
+    constraints:
+    - variable: hmrc_ct_turnover_band
+      operator: ==
+      value: unknown
+      label: Trading turnover band
+  measures:
+  - measure_id: companies
+    label: Number of companies, 2024-25
+    ordinal: 0
+    column: G
+    source_column_id: companies
+    expected_column_header_row: 20
+    expected_column_header: 2024-25
+    concept: hmrc.ct_companies
+    source_concept: hmrc.ct_companies
+    concept_relation: source_label
+    concept_authority: hmrc
+    concept_evidence_url: https://www.gov.uk/government/statistics/corporation-tax-statistics-2026
+    concept_evidence_notes: 'Table 10B (sheet ''Tables_10A,B''), column G: companies per turnover band,
+      rounded to the nearest 5 (A3 of the sheet).'
+    unit: count
+    aggregation: sum
+    expected_cell_type: number

@@ -1,0 +1,1580 @@
+# HMRC Corporation Tax statistics 2026 (Accredited Official Statistics, published 24
+# September 2026), sheet 'Tables_14A,B': Table 14A, qualifying expenditure for capital
+# allowance claims by type (£ million), and Table 14B, the number of companies recording
+# qualifying expenditure, financial years 2019-20 to 2024-25, for
+# PolicyEngine/chronicle#484. Written by scripts/build_uk_firm_wave2_ct_packages.py from
+# the workbook wave 1 pinned. The expenditure companies recorded on their CT600 returns, a
+# breakdown of the tax base; none is an estimate of what an allowance costs.
+#
+# One record set per table and financial year; each row is an expenditure type as printed
+# and carries hmrc_ct_qualifying_expenditure_type. Concept
+# hmrc.ct_capital_allowances_qualifying_expenditure (Table 14A; its 'Total qualifying
+# expenditure' is the total-kind row) and hmrc.ct_companies (Table 14B, where the 'Total
+# qualifying expenditure' row, the companies recording any, carries
+# hmrc_ct_qualifying_expenditure_type: any). Amounts are in £ millions and companies are
+# rounded to the nearest 5 (A3). The sheet keys '[z] = not applicable, indicates the
+# allowance, or a box on the CT600, was not available in that year' (A4) but prints no [z]
+# in this edition; a [z] would be no fact. HMRC labels the columns by financial year (1
+# April to 31 March). 60 facts (2019-20: 10, 2020-21: 10, 2021-22: 10, 2022-23: 10,
+# 2023-24: 10, 2024-25: 10).
+schema_version: ledger.source_package.v1
+package_id: hmrc-corporation-tax-capital-allowances-qualifying-expenditure-2026
+label: 'HMRC Corporation Tax statistics 2026, Tables 14A and 14B: capital allowances qualifying expenditure,
+  and companies recording it, by type, 2019-20 to 2024-25'
+dimension_labels:
+  hmrc_ct_qualifying_expenditure_type: Capital allowances qualifying expenditure type
+dimension_value_labels:
+  hmrc_ct_qualifying_expenditure_type:
+    first_year_allowance_machinery_and_plant: Machinery and plant on which first year allowance is claimed
+    long_life_assets_and_integral_features: Machinery and plant on long-life assets and integral features
+    structures_and_buildings: Structures and buildings
+    other_machinery_and_plant: Other machinery and plant
+    any: Any qualifying expenditure (the 'Total qualifying expenditure' row of Table 14B)
+artifact:
+  source_name: hmrc
+  source_table: 'Corporation Tax statistics 2026, Tables 14A and 14B: capital allowances qualifying expenditure'
+  resource_package: db
+  resource_directory: data/hmrc/corporation_tax_statistics_2026
+  manifest: manifest.yaml
+  vintage: corporation_tax_statistics_2026
+  extracted_at: '2026-12-17'
+  extraction_method: ods used-range cell parse of sheet 'Tables_14A,B'
+  parser: ods_used_range
+  artifact_year: 2026
+record_sets:
+- record_set_id: hmrc.ct_statistics_2026.table14a.fy2019_20
+  provenance_class: administrative
+  assertion: observation
+  record_set_spec_id: hmrc.ct_statistics_2026.table14a.fy2019_20.v1
+  source_record_id_prefix: hmrc.ct_statistics_2026.table14a.fy2019_20
+  sheet_name: Tables_14A,B
+  period_type: fiscal_year
+  period: 2019
+  period_coverage:
+    start_date: '2019-04-01'
+    end_date: '2020-03-31'
+    basis: fiscal
+    source_period_label: 2019-20
+    notes: HMRC labels the column by financial year (1 April to 31 March); all tables of the 2026 edition
+      were updated in September 2026 (Cover sheet).
+  geography_id: K02000001
+  geography_level: country
+  geography_name: United Kingdom
+  geography_vintage: current
+  entity: firm
+  entity_role: company
+  domain: corporation_tax
+  groupby_dimension: hmrc_ct_qualifying_expenditure_type
+  rows:
+  - value_id: first_year_allowance_machinery_and_plant
+    label: Machinery and plant on which first year allowance is claimed
+    ordinal: 0
+    row_number: 6
+    expected_row_header_column: A
+    expected_row_header: Machinery and plant on which first year allowance is claimed
+    table_record_kind: detail
+    filters:
+      hmrc_ct_qualifying_expenditure_type: first_year_allowance_machinery_and_plant
+    constraints:
+    - variable: hmrc_ct_qualifying_expenditure_type
+      operator: ==
+      value: first_year_allowance_machinery_and_plant
+      label: Capital allowances qualifying expenditure type
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: Summary of capital allowances qualifying expenditure by year 2019-20 to 2024-25
+      label: sheet title
+    - column: A
+      row: 3
+      expected_value: The first table presents a breakdown of types of qualifying expenditure in £ millions,
+        the second table by the number of companies in each category rounded to the nearest 5
+      label: sheet description
+    - column: A
+      row: 4
+      expected_value: '[z] = not applicable, indicates the allowance, or a box on the CT600, was not available
+        in that year'
+      label: '[z] key'
+    - column: A
+      row: 5
+      expected_value: 'Table 14A: Qualifying expenditure for capital allowance claims'
+      label: table title
+  - value_id: long_life_assets_and_integral_features
+    label: Machinery and plant on long-life assets and integral features
+    ordinal: 1
+    row_number: 7
+    expected_row_header_column: A
+    expected_row_header: Machinery and plant on long-life assets and integral features
+    table_record_kind: detail
+    filters:
+      hmrc_ct_qualifying_expenditure_type: long_life_assets_and_integral_features
+    constraints:
+    - variable: hmrc_ct_qualifying_expenditure_type
+      operator: ==
+      value: long_life_assets_and_integral_features
+      label: Capital allowances qualifying expenditure type
+  - value_id: structures_and_buildings
+    label: Structures and buildings
+    ordinal: 2
+    row_number: 8
+    expected_row_header_column: A
+    expected_row_header: Structures and buildings
+    table_record_kind: detail
+    filters:
+      hmrc_ct_qualifying_expenditure_type: structures_and_buildings
+    constraints:
+    - variable: hmrc_ct_qualifying_expenditure_type
+      operator: ==
+      value: structures_and_buildings
+      label: Capital allowances qualifying expenditure type
+  - value_id: other_machinery_and_plant
+    label: Other machinery and plant
+    ordinal: 3
+    row_number: 9
+    expected_row_header_column: A
+    expected_row_header: Other machinery and plant
+    table_record_kind: detail
+    filters:
+      hmrc_ct_qualifying_expenditure_type: other_machinery_and_plant
+    constraints:
+    - variable: hmrc_ct_qualifying_expenditure_type
+      operator: ==
+      value: other_machinery_and_plant
+      label: Capital allowances qualifying expenditure type
+  - value_id: total
+    label: Total qualifying expenditure
+    ordinal: 4
+    row_number: 10
+    expected_row_header_column: A
+    expected_row_header: Total qualifying expenditure
+    table_record_kind: total
+  measures:
+  - measure_id: amount
+    label: Qualifying expenditure for capital allowance claims, 2019-20
+    ordinal: 0
+    column: B
+    source_column_id: amount
+    expected_column_header_row: 5
+    expected_column_header: 2019-20
+    concept: hmrc.ct_capital_allowances_qualifying_expenditure
+    source_concept: hmrc.ct_capital_allowances_qualifying_expenditure
+    concept_relation: source_label
+    concept_authority: hmrc
+    concept_evidence_url: https://www.gov.uk/government/statistics/corporation-tax-statistics-2026
+    concept_evidence_notes: Table 14A (sheet 'Tables_14A,B'), column B, £ millions (A3). A cell printed
+      [z] or [X] is no fact.
+    unit: gbp
+    aggregation: sum
+    value_scale: 1000000
+    expected_cell_type: number
+- record_set_id: hmrc.ct_statistics_2026.table14b.fy2019_20
+  provenance_class: administrative
+  assertion: observation
+  record_set_spec_id: hmrc.ct_statistics_2026.table14b.fy2019_20.v1
+  source_record_id_prefix: hmrc.ct_statistics_2026.table14b.fy2019_20
+  sheet_name: Tables_14A,B
+  period_type: fiscal_year
+  period: 2019
+  period_coverage:
+    start_date: '2019-04-01'
+    end_date: '2020-03-31'
+    basis: fiscal
+    source_period_label: 2019-20
+    notes: HMRC labels the column by financial year (1 April to 31 March); all tables of the 2026 edition
+      were updated in September 2026 (Cover sheet).
+  geography_id: K02000001
+  geography_level: country
+  geography_name: United Kingdom
+  geography_vintage: current
+  entity: firm
+  entity_role: company
+  domain: corporation_tax
+  groupby_dimension: hmrc_ct_qualifying_expenditure_type
+  rows:
+  - value_id: first_year_allowance_machinery_and_plant
+    label: Machinery and plant on which first year allowance is claimed
+    ordinal: 0
+    row_number: 12
+    expected_row_header_column: A
+    expected_row_header: Machinery and plant on which first year allowance is claimed
+    table_record_kind: detail
+    filters:
+      hmrc_ct_qualifying_expenditure_type: first_year_allowance_machinery_and_plant
+    constraints:
+    - variable: hmrc_ct_qualifying_expenditure_type
+      operator: ==
+      value: first_year_allowance_machinery_and_plant
+      label: Capital allowances qualifying expenditure type
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: Summary of capital allowances qualifying expenditure by year 2019-20 to 2024-25
+      label: sheet title
+    - column: A
+      row: 3
+      expected_value: The first table presents a breakdown of types of qualifying expenditure in £ millions,
+        the second table by the number of companies in each category rounded to the nearest 5
+      label: sheet description
+    - column: A
+      row: 4
+      expected_value: '[z] = not applicable, indicates the allowance, or a box on the CT600, was not available
+        in that year'
+      label: '[z] key'
+    - column: A
+      row: 11
+      expected_value: 'Table 14B: Number of companies recording qualifying expenditure'
+      label: table title
+  - value_id: long_life_assets_and_integral_features
+    label: Machinery and plant on long-life assets and integral features
+    ordinal: 1
+    row_number: 13
+    expected_row_header_column: A
+    expected_row_header: Machinery and plant on long-life assets and integral features
+    table_record_kind: detail
+    filters:
+      hmrc_ct_qualifying_expenditure_type: long_life_assets_and_integral_features
+    constraints:
+    - variable: hmrc_ct_qualifying_expenditure_type
+      operator: ==
+      value: long_life_assets_and_integral_features
+      label: Capital allowances qualifying expenditure type
+  - value_id: structures_and_buildings
+    label: Structures and buildings
+    ordinal: 2
+    row_number: 14
+    expected_row_header_column: A
+    expected_row_header: Structures and buildings
+    table_record_kind: detail
+    filters:
+      hmrc_ct_qualifying_expenditure_type: structures_and_buildings
+    constraints:
+    - variable: hmrc_ct_qualifying_expenditure_type
+      operator: ==
+      value: structures_and_buildings
+      label: Capital allowances qualifying expenditure type
+  - value_id: other_machinery_and_plant
+    label: Other machinery and plant
+    ordinal: 3
+    row_number: 15
+    expected_row_header_column: A
+    expected_row_header: Other machinery and plant
+    table_record_kind: detail
+    filters:
+      hmrc_ct_qualifying_expenditure_type: other_machinery_and_plant
+    constraints:
+    - variable: hmrc_ct_qualifying_expenditure_type
+      operator: ==
+      value: other_machinery_and_plant
+      label: Capital allowances qualifying expenditure type
+  - value_id: any
+    label: Any qualifying expenditure (the 'Total qualifying expenditure' row of Table 14B)
+    ordinal: 4
+    row_number: 16
+    expected_row_header_column: A
+    expected_row_header: Total qualifying expenditure
+    table_record_kind: total
+    filters:
+      hmrc_ct_qualifying_expenditure_type: any
+    constraints:
+    - variable: hmrc_ct_qualifying_expenditure_type
+      operator: ==
+      value: any
+      label: Capital allowances qualifying expenditure type
+  measures:
+  - measure_id: companies
+    label: Number of companies, 2019-20
+    ordinal: 0
+    column: B
+    source_column_id: companies
+    expected_column_header_row: 11
+    expected_column_header: 2019-20
+    concept: hmrc.ct_companies
+    source_concept: hmrc.ct_companies
+    concept_relation: source_label
+    concept_authority: hmrc
+    concept_evidence_url: https://www.gov.uk/government/statistics/corporation-tax-statistics-2026
+    concept_evidence_notes: 'Table 14B (sheet ''Tables_14A,B''), column B: companies in each category,
+      rounded to the nearest 5 (A3 of the sheet). A cell printed [z] or [X] is no fact.'
+    unit: count
+    aggregation: sum
+    expected_cell_type: number
+- record_set_id: hmrc.ct_statistics_2026.table14a.fy2020_21
+  provenance_class: administrative
+  assertion: observation
+  record_set_spec_id: hmrc.ct_statistics_2026.table14a.fy2020_21.v1
+  source_record_id_prefix: hmrc.ct_statistics_2026.table14a.fy2020_21
+  sheet_name: Tables_14A,B
+  period_type: fiscal_year
+  period: 2020
+  period_coverage:
+    start_date: '2020-04-01'
+    end_date: '2021-03-31'
+    basis: fiscal
+    source_period_label: 2020-21
+    notes: HMRC labels the column by financial year (1 April to 31 March); all tables of the 2026 edition
+      were updated in September 2026 (Cover sheet).
+  geography_id: K02000001
+  geography_level: country
+  geography_name: United Kingdom
+  geography_vintage: current
+  entity: firm
+  entity_role: company
+  domain: corporation_tax
+  groupby_dimension: hmrc_ct_qualifying_expenditure_type
+  rows:
+  - value_id: first_year_allowance_machinery_and_plant
+    label: Machinery and plant on which first year allowance is claimed
+    ordinal: 0
+    row_number: 6
+    expected_row_header_column: A
+    expected_row_header: Machinery and plant on which first year allowance is claimed
+    table_record_kind: detail
+    filters:
+      hmrc_ct_qualifying_expenditure_type: first_year_allowance_machinery_and_plant
+    constraints:
+    - variable: hmrc_ct_qualifying_expenditure_type
+      operator: ==
+      value: first_year_allowance_machinery_and_plant
+      label: Capital allowances qualifying expenditure type
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: Summary of capital allowances qualifying expenditure by year 2019-20 to 2024-25
+      label: sheet title
+    - column: A
+      row: 3
+      expected_value: The first table presents a breakdown of types of qualifying expenditure in £ millions,
+        the second table by the number of companies in each category rounded to the nearest 5
+      label: sheet description
+    - column: A
+      row: 4
+      expected_value: '[z] = not applicable, indicates the allowance, or a box on the CT600, was not available
+        in that year'
+      label: '[z] key'
+    - column: A
+      row: 5
+      expected_value: 'Table 14A: Qualifying expenditure for capital allowance claims'
+      label: table title
+  - value_id: long_life_assets_and_integral_features
+    label: Machinery and plant on long-life assets and integral features
+    ordinal: 1
+    row_number: 7
+    expected_row_header_column: A
+    expected_row_header: Machinery and plant on long-life assets and integral features
+    table_record_kind: detail
+    filters:
+      hmrc_ct_qualifying_expenditure_type: long_life_assets_and_integral_features
+    constraints:
+    - variable: hmrc_ct_qualifying_expenditure_type
+      operator: ==
+      value: long_life_assets_and_integral_features
+      label: Capital allowances qualifying expenditure type
+  - value_id: structures_and_buildings
+    label: Structures and buildings
+    ordinal: 2
+    row_number: 8
+    expected_row_header_column: A
+    expected_row_header: Structures and buildings
+    table_record_kind: detail
+    filters:
+      hmrc_ct_qualifying_expenditure_type: structures_and_buildings
+    constraints:
+    - variable: hmrc_ct_qualifying_expenditure_type
+      operator: ==
+      value: structures_and_buildings
+      label: Capital allowances qualifying expenditure type
+  - value_id: other_machinery_and_plant
+    label: Other machinery and plant
+    ordinal: 3
+    row_number: 9
+    expected_row_header_column: A
+    expected_row_header: Other machinery and plant
+    table_record_kind: detail
+    filters:
+      hmrc_ct_qualifying_expenditure_type: other_machinery_and_plant
+    constraints:
+    - variable: hmrc_ct_qualifying_expenditure_type
+      operator: ==
+      value: other_machinery_and_plant
+      label: Capital allowances qualifying expenditure type
+  - value_id: total
+    label: Total qualifying expenditure
+    ordinal: 4
+    row_number: 10
+    expected_row_header_column: A
+    expected_row_header: Total qualifying expenditure
+    table_record_kind: total
+  measures:
+  - measure_id: amount
+    label: Qualifying expenditure for capital allowance claims, 2020-21
+    ordinal: 0
+    column: C
+    source_column_id: amount
+    expected_column_header_row: 5
+    expected_column_header: 2020-21
+    concept: hmrc.ct_capital_allowances_qualifying_expenditure
+    source_concept: hmrc.ct_capital_allowances_qualifying_expenditure
+    concept_relation: source_label
+    concept_authority: hmrc
+    concept_evidence_url: https://www.gov.uk/government/statistics/corporation-tax-statistics-2026
+    concept_evidence_notes: Table 14A (sheet 'Tables_14A,B'), column C, £ millions (A3). A cell printed
+      [z] or [X] is no fact.
+    unit: gbp
+    aggregation: sum
+    value_scale: 1000000
+    expected_cell_type: number
+- record_set_id: hmrc.ct_statistics_2026.table14b.fy2020_21
+  provenance_class: administrative
+  assertion: observation
+  record_set_spec_id: hmrc.ct_statistics_2026.table14b.fy2020_21.v1
+  source_record_id_prefix: hmrc.ct_statistics_2026.table14b.fy2020_21
+  sheet_name: Tables_14A,B
+  period_type: fiscal_year
+  period: 2020
+  period_coverage:
+    start_date: '2020-04-01'
+    end_date: '2021-03-31'
+    basis: fiscal
+    source_period_label: 2020-21
+    notes: HMRC labels the column by financial year (1 April to 31 March); all tables of the 2026 edition
+      were updated in September 2026 (Cover sheet).
+  geography_id: K02000001
+  geography_level: country
+  geography_name: United Kingdom
+  geography_vintage: current
+  entity: firm
+  entity_role: company
+  domain: corporation_tax
+  groupby_dimension: hmrc_ct_qualifying_expenditure_type
+  rows:
+  - value_id: first_year_allowance_machinery_and_plant
+    label: Machinery and plant on which first year allowance is claimed
+    ordinal: 0
+    row_number: 12
+    expected_row_header_column: A
+    expected_row_header: Machinery and plant on which first year allowance is claimed
+    table_record_kind: detail
+    filters:
+      hmrc_ct_qualifying_expenditure_type: first_year_allowance_machinery_and_plant
+    constraints:
+    - variable: hmrc_ct_qualifying_expenditure_type
+      operator: ==
+      value: first_year_allowance_machinery_and_plant
+      label: Capital allowances qualifying expenditure type
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: Summary of capital allowances qualifying expenditure by year 2019-20 to 2024-25
+      label: sheet title
+    - column: A
+      row: 3
+      expected_value: The first table presents a breakdown of types of qualifying expenditure in £ millions,
+        the second table by the number of companies in each category rounded to the nearest 5
+      label: sheet description
+    - column: A
+      row: 4
+      expected_value: '[z] = not applicable, indicates the allowance, or a box on the CT600, was not available
+        in that year'
+      label: '[z] key'
+    - column: A
+      row: 11
+      expected_value: 'Table 14B: Number of companies recording qualifying expenditure'
+      label: table title
+  - value_id: long_life_assets_and_integral_features
+    label: Machinery and plant on long-life assets and integral features
+    ordinal: 1
+    row_number: 13
+    expected_row_header_column: A
+    expected_row_header: Machinery and plant on long-life assets and integral features
+    table_record_kind: detail
+    filters:
+      hmrc_ct_qualifying_expenditure_type: long_life_assets_and_integral_features
+    constraints:
+    - variable: hmrc_ct_qualifying_expenditure_type
+      operator: ==
+      value: long_life_assets_and_integral_features
+      label: Capital allowances qualifying expenditure type
+  - value_id: structures_and_buildings
+    label: Structures and buildings
+    ordinal: 2
+    row_number: 14
+    expected_row_header_column: A
+    expected_row_header: Structures and buildings
+    table_record_kind: detail
+    filters:
+      hmrc_ct_qualifying_expenditure_type: structures_and_buildings
+    constraints:
+    - variable: hmrc_ct_qualifying_expenditure_type
+      operator: ==
+      value: structures_and_buildings
+      label: Capital allowances qualifying expenditure type
+  - value_id: other_machinery_and_plant
+    label: Other machinery and plant
+    ordinal: 3
+    row_number: 15
+    expected_row_header_column: A
+    expected_row_header: Other machinery and plant
+    table_record_kind: detail
+    filters:
+      hmrc_ct_qualifying_expenditure_type: other_machinery_and_plant
+    constraints:
+    - variable: hmrc_ct_qualifying_expenditure_type
+      operator: ==
+      value: other_machinery_and_plant
+      label: Capital allowances qualifying expenditure type
+  - value_id: any
+    label: Any qualifying expenditure (the 'Total qualifying expenditure' row of Table 14B)
+    ordinal: 4
+    row_number: 16
+    expected_row_header_column: A
+    expected_row_header: Total qualifying expenditure
+    table_record_kind: total
+    filters:
+      hmrc_ct_qualifying_expenditure_type: any
+    constraints:
+    - variable: hmrc_ct_qualifying_expenditure_type
+      operator: ==
+      value: any
+      label: Capital allowances qualifying expenditure type
+  measures:
+  - measure_id: companies
+    label: Number of companies, 2020-21
+    ordinal: 0
+    column: C
+    source_column_id: companies
+    expected_column_header_row: 11
+    expected_column_header: 2020-21
+    concept: hmrc.ct_companies
+    source_concept: hmrc.ct_companies
+    concept_relation: source_label
+    concept_authority: hmrc
+    concept_evidence_url: https://www.gov.uk/government/statistics/corporation-tax-statistics-2026
+    concept_evidence_notes: 'Table 14B (sheet ''Tables_14A,B''), column C: companies in each category,
+      rounded to the nearest 5 (A3 of the sheet). A cell printed [z] or [X] is no fact.'
+    unit: count
+    aggregation: sum
+    expected_cell_type: number
+- record_set_id: hmrc.ct_statistics_2026.table14a.fy2021_22
+  provenance_class: administrative
+  assertion: observation
+  record_set_spec_id: hmrc.ct_statistics_2026.table14a.fy2021_22.v1
+  source_record_id_prefix: hmrc.ct_statistics_2026.table14a.fy2021_22
+  sheet_name: Tables_14A,B
+  period_type: fiscal_year
+  period: 2021
+  period_coverage:
+    start_date: '2021-04-01'
+    end_date: '2022-03-31'
+    basis: fiscal
+    source_period_label: 2021-22
+    notes: HMRC labels the column by financial year (1 April to 31 March); all tables of the 2026 edition
+      were updated in September 2026 (Cover sheet).
+  geography_id: K02000001
+  geography_level: country
+  geography_name: United Kingdom
+  geography_vintage: current
+  entity: firm
+  entity_role: company
+  domain: corporation_tax
+  groupby_dimension: hmrc_ct_qualifying_expenditure_type
+  rows:
+  - value_id: first_year_allowance_machinery_and_plant
+    label: Machinery and plant on which first year allowance is claimed
+    ordinal: 0
+    row_number: 6
+    expected_row_header_column: A
+    expected_row_header: Machinery and plant on which first year allowance is claimed
+    table_record_kind: detail
+    filters:
+      hmrc_ct_qualifying_expenditure_type: first_year_allowance_machinery_and_plant
+    constraints:
+    - variable: hmrc_ct_qualifying_expenditure_type
+      operator: ==
+      value: first_year_allowance_machinery_and_plant
+      label: Capital allowances qualifying expenditure type
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: Summary of capital allowances qualifying expenditure by year 2019-20 to 2024-25
+      label: sheet title
+    - column: A
+      row: 3
+      expected_value: The first table presents a breakdown of types of qualifying expenditure in £ millions,
+        the second table by the number of companies in each category rounded to the nearest 5
+      label: sheet description
+    - column: A
+      row: 4
+      expected_value: '[z] = not applicable, indicates the allowance, or a box on the CT600, was not available
+        in that year'
+      label: '[z] key'
+    - column: A
+      row: 5
+      expected_value: 'Table 14A: Qualifying expenditure for capital allowance claims'
+      label: table title
+  - value_id: long_life_assets_and_integral_features
+    label: Machinery and plant on long-life assets and integral features
+    ordinal: 1
+    row_number: 7
+    expected_row_header_column: A
+    expected_row_header: Machinery and plant on long-life assets and integral features
+    table_record_kind: detail
+    filters:
+      hmrc_ct_qualifying_expenditure_type: long_life_assets_and_integral_features
+    constraints:
+    - variable: hmrc_ct_qualifying_expenditure_type
+      operator: ==
+      value: long_life_assets_and_integral_features
+      label: Capital allowances qualifying expenditure type
+  - value_id: structures_and_buildings
+    label: Structures and buildings
+    ordinal: 2
+    row_number: 8
+    expected_row_header_column: A
+    expected_row_header: Structures and buildings
+    table_record_kind: detail
+    filters:
+      hmrc_ct_qualifying_expenditure_type: structures_and_buildings
+    constraints:
+    - variable: hmrc_ct_qualifying_expenditure_type
+      operator: ==
+      value: structures_and_buildings
+      label: Capital allowances qualifying expenditure type
+  - value_id: other_machinery_and_plant
+    label: Other machinery and plant
+    ordinal: 3
+    row_number: 9
+    expected_row_header_column: A
+    expected_row_header: Other machinery and plant
+    table_record_kind: detail
+    filters:
+      hmrc_ct_qualifying_expenditure_type: other_machinery_and_plant
+    constraints:
+    - variable: hmrc_ct_qualifying_expenditure_type
+      operator: ==
+      value: other_machinery_and_plant
+      label: Capital allowances qualifying expenditure type
+  - value_id: total
+    label: Total qualifying expenditure
+    ordinal: 4
+    row_number: 10
+    expected_row_header_column: A
+    expected_row_header: Total qualifying expenditure
+    table_record_kind: total
+  measures:
+  - measure_id: amount
+    label: Qualifying expenditure for capital allowance claims, 2021-22
+    ordinal: 0
+    column: D
+    source_column_id: amount
+    expected_column_header_row: 5
+    expected_column_header: 2021-22
+    concept: hmrc.ct_capital_allowances_qualifying_expenditure
+    source_concept: hmrc.ct_capital_allowances_qualifying_expenditure
+    concept_relation: source_label
+    concept_authority: hmrc
+    concept_evidence_url: https://www.gov.uk/government/statistics/corporation-tax-statistics-2026
+    concept_evidence_notes: Table 14A (sheet 'Tables_14A,B'), column D, £ millions (A3). A cell printed
+      [z] or [X] is no fact.
+    unit: gbp
+    aggregation: sum
+    value_scale: 1000000
+    expected_cell_type: number
+- record_set_id: hmrc.ct_statistics_2026.table14b.fy2021_22
+  provenance_class: administrative
+  assertion: observation
+  record_set_spec_id: hmrc.ct_statistics_2026.table14b.fy2021_22.v1
+  source_record_id_prefix: hmrc.ct_statistics_2026.table14b.fy2021_22
+  sheet_name: Tables_14A,B
+  period_type: fiscal_year
+  period: 2021
+  period_coverage:
+    start_date: '2021-04-01'
+    end_date: '2022-03-31'
+    basis: fiscal
+    source_period_label: 2021-22
+    notes: HMRC labels the column by financial year (1 April to 31 March); all tables of the 2026 edition
+      were updated in September 2026 (Cover sheet).
+  geography_id: K02000001
+  geography_level: country
+  geography_name: United Kingdom
+  geography_vintage: current
+  entity: firm
+  entity_role: company
+  domain: corporation_tax
+  groupby_dimension: hmrc_ct_qualifying_expenditure_type
+  rows:
+  - value_id: first_year_allowance_machinery_and_plant
+    label: Machinery and plant on which first year allowance is claimed
+    ordinal: 0
+    row_number: 12
+    expected_row_header_column: A
+    expected_row_header: Machinery and plant on which first year allowance is claimed
+    table_record_kind: detail
+    filters:
+      hmrc_ct_qualifying_expenditure_type: first_year_allowance_machinery_and_plant
+    constraints:
+    - variable: hmrc_ct_qualifying_expenditure_type
+      operator: ==
+      value: first_year_allowance_machinery_and_plant
+      label: Capital allowances qualifying expenditure type
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: Summary of capital allowances qualifying expenditure by year 2019-20 to 2024-25
+      label: sheet title
+    - column: A
+      row: 3
+      expected_value: The first table presents a breakdown of types of qualifying expenditure in £ millions,
+        the second table by the number of companies in each category rounded to the nearest 5
+      label: sheet description
+    - column: A
+      row: 4
+      expected_value: '[z] = not applicable, indicates the allowance, or a box on the CT600, was not available
+        in that year'
+      label: '[z] key'
+    - column: A
+      row: 11
+      expected_value: 'Table 14B: Number of companies recording qualifying expenditure'
+      label: table title
+  - value_id: long_life_assets_and_integral_features
+    label: Machinery and plant on long-life assets and integral features
+    ordinal: 1
+    row_number: 13
+    expected_row_header_column: A
+    expected_row_header: Machinery and plant on long-life assets and integral features
+    table_record_kind: detail
+    filters:
+      hmrc_ct_qualifying_expenditure_type: long_life_assets_and_integral_features
+    constraints:
+    - variable: hmrc_ct_qualifying_expenditure_type
+      operator: ==
+      value: long_life_assets_and_integral_features
+      label: Capital allowances qualifying expenditure type
+  - value_id: structures_and_buildings
+    label: Structures and buildings
+    ordinal: 2
+    row_number: 14
+    expected_row_header_column: A
+    expected_row_header: Structures and buildings
+    table_record_kind: detail
+    filters:
+      hmrc_ct_qualifying_expenditure_type: structures_and_buildings
+    constraints:
+    - variable: hmrc_ct_qualifying_expenditure_type
+      operator: ==
+      value: structures_and_buildings
+      label: Capital allowances qualifying expenditure type
+  - value_id: other_machinery_and_plant
+    label: Other machinery and plant
+    ordinal: 3
+    row_number: 15
+    expected_row_header_column: A
+    expected_row_header: Other machinery and plant
+    table_record_kind: detail
+    filters:
+      hmrc_ct_qualifying_expenditure_type: other_machinery_and_plant
+    constraints:
+    - variable: hmrc_ct_qualifying_expenditure_type
+      operator: ==
+      value: other_machinery_and_plant
+      label: Capital allowances qualifying expenditure type
+  - value_id: any
+    label: Any qualifying expenditure (the 'Total qualifying expenditure' row of Table 14B)
+    ordinal: 4
+    row_number: 16
+    expected_row_header_column: A
+    expected_row_header: Total qualifying expenditure
+    table_record_kind: total
+    filters:
+      hmrc_ct_qualifying_expenditure_type: any
+    constraints:
+    - variable: hmrc_ct_qualifying_expenditure_type
+      operator: ==
+      value: any
+      label: Capital allowances qualifying expenditure type
+  measures:
+  - measure_id: companies
+    label: Number of companies, 2021-22
+    ordinal: 0
+    column: D
+    source_column_id: companies
+    expected_column_header_row: 11
+    expected_column_header: 2021-22
+    concept: hmrc.ct_companies
+    source_concept: hmrc.ct_companies
+    concept_relation: source_label
+    concept_authority: hmrc
+    concept_evidence_url: https://www.gov.uk/government/statistics/corporation-tax-statistics-2026
+    concept_evidence_notes: 'Table 14B (sheet ''Tables_14A,B''), column D: companies in each category,
+      rounded to the nearest 5 (A3 of the sheet). A cell printed [z] or [X] is no fact.'
+    unit: count
+    aggregation: sum
+    expected_cell_type: number
+- record_set_id: hmrc.ct_statistics_2026.table14a.fy2022_23
+  provenance_class: administrative
+  assertion: observation
+  record_set_spec_id: hmrc.ct_statistics_2026.table14a.fy2022_23.v1
+  source_record_id_prefix: hmrc.ct_statistics_2026.table14a.fy2022_23
+  sheet_name: Tables_14A,B
+  period_type: fiscal_year
+  period: 2022
+  period_coverage:
+    start_date: '2022-04-01'
+    end_date: '2023-03-31'
+    basis: fiscal
+    source_period_label: 2022-23
+    notes: HMRC labels the column by financial year (1 April to 31 March); all tables of the 2026 edition
+      were updated in September 2026 (Cover sheet).
+  geography_id: K02000001
+  geography_level: country
+  geography_name: United Kingdom
+  geography_vintage: current
+  entity: firm
+  entity_role: company
+  domain: corporation_tax
+  groupby_dimension: hmrc_ct_qualifying_expenditure_type
+  rows:
+  - value_id: first_year_allowance_machinery_and_plant
+    label: Machinery and plant on which first year allowance is claimed
+    ordinal: 0
+    row_number: 6
+    expected_row_header_column: A
+    expected_row_header: Machinery and plant on which first year allowance is claimed
+    table_record_kind: detail
+    filters:
+      hmrc_ct_qualifying_expenditure_type: first_year_allowance_machinery_and_plant
+    constraints:
+    - variable: hmrc_ct_qualifying_expenditure_type
+      operator: ==
+      value: first_year_allowance_machinery_and_plant
+      label: Capital allowances qualifying expenditure type
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: Summary of capital allowances qualifying expenditure by year 2019-20 to 2024-25
+      label: sheet title
+    - column: A
+      row: 3
+      expected_value: The first table presents a breakdown of types of qualifying expenditure in £ millions,
+        the second table by the number of companies in each category rounded to the nearest 5
+      label: sheet description
+    - column: A
+      row: 4
+      expected_value: '[z] = not applicable, indicates the allowance, or a box on the CT600, was not available
+        in that year'
+      label: '[z] key'
+    - column: A
+      row: 5
+      expected_value: 'Table 14A: Qualifying expenditure for capital allowance claims'
+      label: table title
+  - value_id: long_life_assets_and_integral_features
+    label: Machinery and plant on long-life assets and integral features
+    ordinal: 1
+    row_number: 7
+    expected_row_header_column: A
+    expected_row_header: Machinery and plant on long-life assets and integral features
+    table_record_kind: detail
+    filters:
+      hmrc_ct_qualifying_expenditure_type: long_life_assets_and_integral_features
+    constraints:
+    - variable: hmrc_ct_qualifying_expenditure_type
+      operator: ==
+      value: long_life_assets_and_integral_features
+      label: Capital allowances qualifying expenditure type
+  - value_id: structures_and_buildings
+    label: Structures and buildings
+    ordinal: 2
+    row_number: 8
+    expected_row_header_column: A
+    expected_row_header: Structures and buildings
+    table_record_kind: detail
+    filters:
+      hmrc_ct_qualifying_expenditure_type: structures_and_buildings
+    constraints:
+    - variable: hmrc_ct_qualifying_expenditure_type
+      operator: ==
+      value: structures_and_buildings
+      label: Capital allowances qualifying expenditure type
+  - value_id: other_machinery_and_plant
+    label: Other machinery and plant
+    ordinal: 3
+    row_number: 9
+    expected_row_header_column: A
+    expected_row_header: Other machinery and plant
+    table_record_kind: detail
+    filters:
+      hmrc_ct_qualifying_expenditure_type: other_machinery_and_plant
+    constraints:
+    - variable: hmrc_ct_qualifying_expenditure_type
+      operator: ==
+      value: other_machinery_and_plant
+      label: Capital allowances qualifying expenditure type
+  - value_id: total
+    label: Total qualifying expenditure
+    ordinal: 4
+    row_number: 10
+    expected_row_header_column: A
+    expected_row_header: Total qualifying expenditure
+    table_record_kind: total
+  measures:
+  - measure_id: amount
+    label: Qualifying expenditure for capital allowance claims, 2022-23
+    ordinal: 0
+    column: E
+    source_column_id: amount
+    expected_column_header_row: 5
+    expected_column_header: 2022-23
+    concept: hmrc.ct_capital_allowances_qualifying_expenditure
+    source_concept: hmrc.ct_capital_allowances_qualifying_expenditure
+    concept_relation: source_label
+    concept_authority: hmrc
+    concept_evidence_url: https://www.gov.uk/government/statistics/corporation-tax-statistics-2026
+    concept_evidence_notes: Table 14A (sheet 'Tables_14A,B'), column E, £ millions (A3). A cell printed
+      [z] or [X] is no fact.
+    unit: gbp
+    aggregation: sum
+    value_scale: 1000000
+    expected_cell_type: number
+- record_set_id: hmrc.ct_statistics_2026.table14b.fy2022_23
+  provenance_class: administrative
+  assertion: observation
+  record_set_spec_id: hmrc.ct_statistics_2026.table14b.fy2022_23.v1
+  source_record_id_prefix: hmrc.ct_statistics_2026.table14b.fy2022_23
+  sheet_name: Tables_14A,B
+  period_type: fiscal_year
+  period: 2022
+  period_coverage:
+    start_date: '2022-04-01'
+    end_date: '2023-03-31'
+    basis: fiscal
+    source_period_label: 2022-23
+    notes: HMRC labels the column by financial year (1 April to 31 March); all tables of the 2026 edition
+      were updated in September 2026 (Cover sheet).
+  geography_id: K02000001
+  geography_level: country
+  geography_name: United Kingdom
+  geography_vintage: current
+  entity: firm
+  entity_role: company
+  domain: corporation_tax
+  groupby_dimension: hmrc_ct_qualifying_expenditure_type
+  rows:
+  - value_id: first_year_allowance_machinery_and_plant
+    label: Machinery and plant on which first year allowance is claimed
+    ordinal: 0
+    row_number: 12
+    expected_row_header_column: A
+    expected_row_header: Machinery and plant on which first year allowance is claimed
+    table_record_kind: detail
+    filters:
+      hmrc_ct_qualifying_expenditure_type: first_year_allowance_machinery_and_plant
+    constraints:
+    - variable: hmrc_ct_qualifying_expenditure_type
+      operator: ==
+      value: first_year_allowance_machinery_and_plant
+      label: Capital allowances qualifying expenditure type
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: Summary of capital allowances qualifying expenditure by year 2019-20 to 2024-25
+      label: sheet title
+    - column: A
+      row: 3
+      expected_value: The first table presents a breakdown of types of qualifying expenditure in £ millions,
+        the second table by the number of companies in each category rounded to the nearest 5
+      label: sheet description
+    - column: A
+      row: 4
+      expected_value: '[z] = not applicable, indicates the allowance, or a box on the CT600, was not available
+        in that year'
+      label: '[z] key'
+    - column: A
+      row: 11
+      expected_value: 'Table 14B: Number of companies recording qualifying expenditure'
+      label: table title
+  - value_id: long_life_assets_and_integral_features
+    label: Machinery and plant on long-life assets and integral features
+    ordinal: 1
+    row_number: 13
+    expected_row_header_column: A
+    expected_row_header: Machinery and plant on long-life assets and integral features
+    table_record_kind: detail
+    filters:
+      hmrc_ct_qualifying_expenditure_type: long_life_assets_and_integral_features
+    constraints:
+    - variable: hmrc_ct_qualifying_expenditure_type
+      operator: ==
+      value: long_life_assets_and_integral_features
+      label: Capital allowances qualifying expenditure type
+  - value_id: structures_and_buildings
+    label: Structures and buildings
+    ordinal: 2
+    row_number: 14
+    expected_row_header_column: A
+    expected_row_header: Structures and buildings
+    table_record_kind: detail
+    filters:
+      hmrc_ct_qualifying_expenditure_type: structures_and_buildings
+    constraints:
+    - variable: hmrc_ct_qualifying_expenditure_type
+      operator: ==
+      value: structures_and_buildings
+      label: Capital allowances qualifying expenditure type
+  - value_id: other_machinery_and_plant
+    label: Other machinery and plant
+    ordinal: 3
+    row_number: 15
+    expected_row_header_column: A
+    expected_row_header: Other machinery and plant
+    table_record_kind: detail
+    filters:
+      hmrc_ct_qualifying_expenditure_type: other_machinery_and_plant
+    constraints:
+    - variable: hmrc_ct_qualifying_expenditure_type
+      operator: ==
+      value: other_machinery_and_plant
+      label: Capital allowances qualifying expenditure type
+  - value_id: any
+    label: Any qualifying expenditure (the 'Total qualifying expenditure' row of Table 14B)
+    ordinal: 4
+    row_number: 16
+    expected_row_header_column: A
+    expected_row_header: Total qualifying expenditure
+    table_record_kind: total
+    filters:
+      hmrc_ct_qualifying_expenditure_type: any
+    constraints:
+    - variable: hmrc_ct_qualifying_expenditure_type
+      operator: ==
+      value: any
+      label: Capital allowances qualifying expenditure type
+  measures:
+  - measure_id: companies
+    label: Number of companies, 2022-23
+    ordinal: 0
+    column: E
+    source_column_id: companies
+    expected_column_header_row: 11
+    expected_column_header: 2022-23
+    concept: hmrc.ct_companies
+    source_concept: hmrc.ct_companies
+    concept_relation: source_label
+    concept_authority: hmrc
+    concept_evidence_url: https://www.gov.uk/government/statistics/corporation-tax-statistics-2026
+    concept_evidence_notes: 'Table 14B (sheet ''Tables_14A,B''), column E: companies in each category,
+      rounded to the nearest 5 (A3 of the sheet). A cell printed [z] or [X] is no fact.'
+    unit: count
+    aggregation: sum
+    expected_cell_type: number
+- record_set_id: hmrc.ct_statistics_2026.table14a.fy2023_24
+  provenance_class: administrative
+  assertion: observation
+  record_set_spec_id: hmrc.ct_statistics_2026.table14a.fy2023_24.v1
+  source_record_id_prefix: hmrc.ct_statistics_2026.table14a.fy2023_24
+  sheet_name: Tables_14A,B
+  period_type: fiscal_year
+  period: 2023
+  period_coverage:
+    start_date: '2023-04-01'
+    end_date: '2024-03-31'
+    basis: fiscal
+    source_period_label: 2023-24
+    notes: HMRC labels the column by financial year (1 April to 31 March); all tables of the 2026 edition
+      were updated in September 2026 (Cover sheet).
+  geography_id: K02000001
+  geography_level: country
+  geography_name: United Kingdom
+  geography_vintage: current
+  entity: firm
+  entity_role: company
+  domain: corporation_tax
+  groupby_dimension: hmrc_ct_qualifying_expenditure_type
+  rows:
+  - value_id: first_year_allowance_machinery_and_plant
+    label: Machinery and plant on which first year allowance is claimed
+    ordinal: 0
+    row_number: 6
+    expected_row_header_column: A
+    expected_row_header: Machinery and plant on which first year allowance is claimed
+    table_record_kind: detail
+    filters:
+      hmrc_ct_qualifying_expenditure_type: first_year_allowance_machinery_and_plant
+    constraints:
+    - variable: hmrc_ct_qualifying_expenditure_type
+      operator: ==
+      value: first_year_allowance_machinery_and_plant
+      label: Capital allowances qualifying expenditure type
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: Summary of capital allowances qualifying expenditure by year 2019-20 to 2024-25
+      label: sheet title
+    - column: A
+      row: 3
+      expected_value: The first table presents a breakdown of types of qualifying expenditure in £ millions,
+        the second table by the number of companies in each category rounded to the nearest 5
+      label: sheet description
+    - column: A
+      row: 4
+      expected_value: '[z] = not applicable, indicates the allowance, or a box on the CT600, was not available
+        in that year'
+      label: '[z] key'
+    - column: A
+      row: 5
+      expected_value: 'Table 14A: Qualifying expenditure for capital allowance claims'
+      label: table title
+  - value_id: long_life_assets_and_integral_features
+    label: Machinery and plant on long-life assets and integral features
+    ordinal: 1
+    row_number: 7
+    expected_row_header_column: A
+    expected_row_header: Machinery and plant on long-life assets and integral features
+    table_record_kind: detail
+    filters:
+      hmrc_ct_qualifying_expenditure_type: long_life_assets_and_integral_features
+    constraints:
+    - variable: hmrc_ct_qualifying_expenditure_type
+      operator: ==
+      value: long_life_assets_and_integral_features
+      label: Capital allowances qualifying expenditure type
+  - value_id: structures_and_buildings
+    label: Structures and buildings
+    ordinal: 2
+    row_number: 8
+    expected_row_header_column: A
+    expected_row_header: Structures and buildings
+    table_record_kind: detail
+    filters:
+      hmrc_ct_qualifying_expenditure_type: structures_and_buildings
+    constraints:
+    - variable: hmrc_ct_qualifying_expenditure_type
+      operator: ==
+      value: structures_and_buildings
+      label: Capital allowances qualifying expenditure type
+  - value_id: other_machinery_and_plant
+    label: Other machinery and plant
+    ordinal: 3
+    row_number: 9
+    expected_row_header_column: A
+    expected_row_header: Other machinery and plant
+    table_record_kind: detail
+    filters:
+      hmrc_ct_qualifying_expenditure_type: other_machinery_and_plant
+    constraints:
+    - variable: hmrc_ct_qualifying_expenditure_type
+      operator: ==
+      value: other_machinery_and_plant
+      label: Capital allowances qualifying expenditure type
+  - value_id: total
+    label: Total qualifying expenditure
+    ordinal: 4
+    row_number: 10
+    expected_row_header_column: A
+    expected_row_header: Total qualifying expenditure
+    table_record_kind: total
+  measures:
+  - measure_id: amount
+    label: Qualifying expenditure for capital allowance claims, 2023-24
+    ordinal: 0
+    column: F
+    source_column_id: amount
+    expected_column_header_row: 5
+    expected_column_header: 2023-24
+    concept: hmrc.ct_capital_allowances_qualifying_expenditure
+    source_concept: hmrc.ct_capital_allowances_qualifying_expenditure
+    concept_relation: source_label
+    concept_authority: hmrc
+    concept_evidence_url: https://www.gov.uk/government/statistics/corporation-tax-statistics-2026
+    concept_evidence_notes: Table 14A (sheet 'Tables_14A,B'), column F, £ millions (A3). A cell printed
+      [z] or [X] is no fact.
+    unit: gbp
+    aggregation: sum
+    value_scale: 1000000
+    expected_cell_type: number
+- record_set_id: hmrc.ct_statistics_2026.table14b.fy2023_24
+  provenance_class: administrative
+  assertion: observation
+  record_set_spec_id: hmrc.ct_statistics_2026.table14b.fy2023_24.v1
+  source_record_id_prefix: hmrc.ct_statistics_2026.table14b.fy2023_24
+  sheet_name: Tables_14A,B
+  period_type: fiscal_year
+  period: 2023
+  period_coverage:
+    start_date: '2023-04-01'
+    end_date: '2024-03-31'
+    basis: fiscal
+    source_period_label: 2023-24
+    notes: HMRC labels the column by financial year (1 April to 31 March); all tables of the 2026 edition
+      were updated in September 2026 (Cover sheet).
+  geography_id: K02000001
+  geography_level: country
+  geography_name: United Kingdom
+  geography_vintage: current
+  entity: firm
+  entity_role: company
+  domain: corporation_tax
+  groupby_dimension: hmrc_ct_qualifying_expenditure_type
+  rows:
+  - value_id: first_year_allowance_machinery_and_plant
+    label: Machinery and plant on which first year allowance is claimed
+    ordinal: 0
+    row_number: 12
+    expected_row_header_column: A
+    expected_row_header: Machinery and plant on which first year allowance is claimed
+    table_record_kind: detail
+    filters:
+      hmrc_ct_qualifying_expenditure_type: first_year_allowance_machinery_and_plant
+    constraints:
+    - variable: hmrc_ct_qualifying_expenditure_type
+      operator: ==
+      value: first_year_allowance_machinery_and_plant
+      label: Capital allowances qualifying expenditure type
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: Summary of capital allowances qualifying expenditure by year 2019-20 to 2024-25
+      label: sheet title
+    - column: A
+      row: 3
+      expected_value: The first table presents a breakdown of types of qualifying expenditure in £ millions,
+        the second table by the number of companies in each category rounded to the nearest 5
+      label: sheet description
+    - column: A
+      row: 4
+      expected_value: '[z] = not applicable, indicates the allowance, or a box on the CT600, was not available
+        in that year'
+      label: '[z] key'
+    - column: A
+      row: 11
+      expected_value: 'Table 14B: Number of companies recording qualifying expenditure'
+      label: table title
+  - value_id: long_life_assets_and_integral_features
+    label: Machinery and plant on long-life assets and integral features
+    ordinal: 1
+    row_number: 13
+    expected_row_header_column: A
+    expected_row_header: Machinery and plant on long-life assets and integral features
+    table_record_kind: detail
+    filters:
+      hmrc_ct_qualifying_expenditure_type: long_life_assets_and_integral_features
+    constraints:
+    - variable: hmrc_ct_qualifying_expenditure_type
+      operator: ==
+      value: long_life_assets_and_integral_features
+      label: Capital allowances qualifying expenditure type
+  - value_id: structures_and_buildings
+    label: Structures and buildings
+    ordinal: 2
+    row_number: 14
+    expected_row_header_column: A
+    expected_row_header: Structures and buildings
+    table_record_kind: detail
+    filters:
+      hmrc_ct_qualifying_expenditure_type: structures_and_buildings
+    constraints:
+    - variable: hmrc_ct_qualifying_expenditure_type
+      operator: ==
+      value: structures_and_buildings
+      label: Capital allowances qualifying expenditure type
+  - value_id: other_machinery_and_plant
+    label: Other machinery and plant
+    ordinal: 3
+    row_number: 15
+    expected_row_header_column: A
+    expected_row_header: Other machinery and plant
+    table_record_kind: detail
+    filters:
+      hmrc_ct_qualifying_expenditure_type: other_machinery_and_plant
+    constraints:
+    - variable: hmrc_ct_qualifying_expenditure_type
+      operator: ==
+      value: other_machinery_and_plant
+      label: Capital allowances qualifying expenditure type
+  - value_id: any
+    label: Any qualifying expenditure (the 'Total qualifying expenditure' row of Table 14B)
+    ordinal: 4
+    row_number: 16
+    expected_row_header_column: A
+    expected_row_header: Total qualifying expenditure
+    table_record_kind: total
+    filters:
+      hmrc_ct_qualifying_expenditure_type: any
+    constraints:
+    - variable: hmrc_ct_qualifying_expenditure_type
+      operator: ==
+      value: any
+      label: Capital allowances qualifying expenditure type
+  measures:
+  - measure_id: companies
+    label: Number of companies, 2023-24
+    ordinal: 0
+    column: F
+    source_column_id: companies
+    expected_column_header_row: 11
+    expected_column_header: 2023-24
+    concept: hmrc.ct_companies
+    source_concept: hmrc.ct_companies
+    concept_relation: source_label
+    concept_authority: hmrc
+    concept_evidence_url: https://www.gov.uk/government/statistics/corporation-tax-statistics-2026
+    concept_evidence_notes: 'Table 14B (sheet ''Tables_14A,B''), column F: companies in each category,
+      rounded to the nearest 5 (A3 of the sheet). A cell printed [z] or [X] is no fact.'
+    unit: count
+    aggregation: sum
+    expected_cell_type: number
+- record_set_id: hmrc.ct_statistics_2026.table14a.fy2024_25
+  provenance_class: administrative
+  assertion: observation
+  record_set_spec_id: hmrc.ct_statistics_2026.table14a.fy2024_25.v1
+  source_record_id_prefix: hmrc.ct_statistics_2026.table14a.fy2024_25
+  sheet_name: Tables_14A,B
+  period_type: fiscal_year
+  period: 2024
+  period_coverage:
+    start_date: '2024-04-01'
+    end_date: '2025-03-31'
+    basis: fiscal
+    source_period_label: 2024-25
+    notes: HMRC labels the column by financial year (1 April to 31 March); all tables of the 2026 edition
+      were updated in September 2026 (Cover sheet).
+  geography_id: K02000001
+  geography_level: country
+  geography_name: United Kingdom
+  geography_vintage: current
+  entity: firm
+  entity_role: company
+  domain: corporation_tax
+  groupby_dimension: hmrc_ct_qualifying_expenditure_type
+  rows:
+  - value_id: first_year_allowance_machinery_and_plant
+    label: Machinery and plant on which first year allowance is claimed
+    ordinal: 0
+    row_number: 6
+    expected_row_header_column: A
+    expected_row_header: Machinery and plant on which first year allowance is claimed
+    table_record_kind: detail
+    filters:
+      hmrc_ct_qualifying_expenditure_type: first_year_allowance_machinery_and_plant
+    constraints:
+    - variable: hmrc_ct_qualifying_expenditure_type
+      operator: ==
+      value: first_year_allowance_machinery_and_plant
+      label: Capital allowances qualifying expenditure type
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: Summary of capital allowances qualifying expenditure by year 2019-20 to 2024-25
+      label: sheet title
+    - column: A
+      row: 3
+      expected_value: The first table presents a breakdown of types of qualifying expenditure in £ millions,
+        the second table by the number of companies in each category rounded to the nearest 5
+      label: sheet description
+    - column: A
+      row: 4
+      expected_value: '[z] = not applicable, indicates the allowance, or a box on the CT600, was not available
+        in that year'
+      label: '[z] key'
+    - column: A
+      row: 5
+      expected_value: 'Table 14A: Qualifying expenditure for capital allowance claims'
+      label: table title
+  - value_id: long_life_assets_and_integral_features
+    label: Machinery and plant on long-life assets and integral features
+    ordinal: 1
+    row_number: 7
+    expected_row_header_column: A
+    expected_row_header: Machinery and plant on long-life assets and integral features
+    table_record_kind: detail
+    filters:
+      hmrc_ct_qualifying_expenditure_type: long_life_assets_and_integral_features
+    constraints:
+    - variable: hmrc_ct_qualifying_expenditure_type
+      operator: ==
+      value: long_life_assets_and_integral_features
+      label: Capital allowances qualifying expenditure type
+  - value_id: structures_and_buildings
+    label: Structures and buildings
+    ordinal: 2
+    row_number: 8
+    expected_row_header_column: A
+    expected_row_header: Structures and buildings
+    table_record_kind: detail
+    filters:
+      hmrc_ct_qualifying_expenditure_type: structures_and_buildings
+    constraints:
+    - variable: hmrc_ct_qualifying_expenditure_type
+      operator: ==
+      value: structures_and_buildings
+      label: Capital allowances qualifying expenditure type
+  - value_id: other_machinery_and_plant
+    label: Other machinery and plant
+    ordinal: 3
+    row_number: 9
+    expected_row_header_column: A
+    expected_row_header: Other machinery and plant
+    table_record_kind: detail
+    filters:
+      hmrc_ct_qualifying_expenditure_type: other_machinery_and_plant
+    constraints:
+    - variable: hmrc_ct_qualifying_expenditure_type
+      operator: ==
+      value: other_machinery_and_plant
+      label: Capital allowances qualifying expenditure type
+  - value_id: total
+    label: Total qualifying expenditure
+    ordinal: 4
+    row_number: 10
+    expected_row_header_column: A
+    expected_row_header: Total qualifying expenditure
+    table_record_kind: total
+  measures:
+  - measure_id: amount
+    label: Qualifying expenditure for capital allowance claims, 2024-25
+    ordinal: 0
+    column: G
+    source_column_id: amount
+    expected_column_header_row: 5
+    expected_column_header: 2024-25
+    concept: hmrc.ct_capital_allowances_qualifying_expenditure
+    source_concept: hmrc.ct_capital_allowances_qualifying_expenditure
+    concept_relation: source_label
+    concept_authority: hmrc
+    concept_evidence_url: https://www.gov.uk/government/statistics/corporation-tax-statistics-2026
+    concept_evidence_notes: Table 14A (sheet 'Tables_14A,B'), column G, £ millions (A3). A cell printed
+      [z] or [X] is no fact.
+    unit: gbp
+    aggregation: sum
+    value_scale: 1000000
+    expected_cell_type: number
+- record_set_id: hmrc.ct_statistics_2026.table14b.fy2024_25
+  provenance_class: administrative
+  assertion: observation
+  record_set_spec_id: hmrc.ct_statistics_2026.table14b.fy2024_25.v1
+  source_record_id_prefix: hmrc.ct_statistics_2026.table14b.fy2024_25
+  sheet_name: Tables_14A,B
+  period_type: fiscal_year
+  period: 2024
+  period_coverage:
+    start_date: '2024-04-01'
+    end_date: '2025-03-31'
+    basis: fiscal
+    source_period_label: 2024-25
+    notes: HMRC labels the column by financial year (1 April to 31 March); all tables of the 2026 edition
+      were updated in September 2026 (Cover sheet).
+  geography_id: K02000001
+  geography_level: country
+  geography_name: United Kingdom
+  geography_vintage: current
+  entity: firm
+  entity_role: company
+  domain: corporation_tax
+  groupby_dimension: hmrc_ct_qualifying_expenditure_type
+  rows:
+  - value_id: first_year_allowance_machinery_and_plant
+    label: Machinery and plant on which first year allowance is claimed
+    ordinal: 0
+    row_number: 12
+    expected_row_header_column: A
+    expected_row_header: Machinery and plant on which first year allowance is claimed
+    table_record_kind: detail
+    filters:
+      hmrc_ct_qualifying_expenditure_type: first_year_allowance_machinery_and_plant
+    constraints:
+    - variable: hmrc_ct_qualifying_expenditure_type
+      operator: ==
+      value: first_year_allowance_machinery_and_plant
+      label: Capital allowances qualifying expenditure type
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: Summary of capital allowances qualifying expenditure by year 2019-20 to 2024-25
+      label: sheet title
+    - column: A
+      row: 3
+      expected_value: The first table presents a breakdown of types of qualifying expenditure in £ millions,
+        the second table by the number of companies in each category rounded to the nearest 5
+      label: sheet description
+    - column: A
+      row: 4
+      expected_value: '[z] = not applicable, indicates the allowance, or a box on the CT600, was not available
+        in that year'
+      label: '[z] key'
+    - column: A
+      row: 11
+      expected_value: 'Table 14B: Number of companies recording qualifying expenditure'
+      label: table title
+  - value_id: long_life_assets_and_integral_features
+    label: Machinery and plant on long-life assets and integral features
+    ordinal: 1
+    row_number: 13
+    expected_row_header_column: A
+    expected_row_header: Machinery and plant on long-life assets and integral features
+    table_record_kind: detail
+    filters:
+      hmrc_ct_qualifying_expenditure_type: long_life_assets_and_integral_features
+    constraints:
+    - variable: hmrc_ct_qualifying_expenditure_type
+      operator: ==
+      value: long_life_assets_and_integral_features
+      label: Capital allowances qualifying expenditure type
+  - value_id: structures_and_buildings
+    label: Structures and buildings
+    ordinal: 2
+    row_number: 14
+    expected_row_header_column: A
+    expected_row_header: Structures and buildings
+    table_record_kind: detail
+    filters:
+      hmrc_ct_qualifying_expenditure_type: structures_and_buildings
+    constraints:
+    - variable: hmrc_ct_qualifying_expenditure_type
+      operator: ==
+      value: structures_and_buildings
+      label: Capital allowances qualifying expenditure type
+  - value_id: other_machinery_and_plant
+    label: Other machinery and plant
+    ordinal: 3
+    row_number: 15
+    expected_row_header_column: A
+    expected_row_header: Other machinery and plant
+    table_record_kind: detail
+    filters:
+      hmrc_ct_qualifying_expenditure_type: other_machinery_and_plant
+    constraints:
+    - variable: hmrc_ct_qualifying_expenditure_type
+      operator: ==
+      value: other_machinery_and_plant
+      label: Capital allowances qualifying expenditure type
+  - value_id: any
+    label: Any qualifying expenditure (the 'Total qualifying expenditure' row of Table 14B)
+    ordinal: 4
+    row_number: 16
+    expected_row_header_column: A
+    expected_row_header: Total qualifying expenditure
+    table_record_kind: total
+    filters:
+      hmrc_ct_qualifying_expenditure_type: any
+    constraints:
+    - variable: hmrc_ct_qualifying_expenditure_type
+      operator: ==
+      value: any
+      label: Capital allowances qualifying expenditure type
+  measures:
+  - measure_id: companies
+    label: Number of companies, 2024-25
+    ordinal: 0
+    column: G
+    source_column_id: companies
+    expected_column_header_row: 11
+    expected_column_header: 2024-25
+    concept: hmrc.ct_companies
+    source_concept: hmrc.ct_companies
+    concept_relation: source_label
+    concept_authority: hmrc
+    concept_evidence_url: https://www.gov.uk/government/statistics/corporation-tax-statistics-2026
+    concept_evidence_notes: 'Table 14B (sheet ''Tables_14A,B''), column G: companies in each category,
+      rounded to the nearest 5 (A3 of the sheet). A cell printed [z] or [X] is no fact.'
+    unit: count
+    aggregation: sum
+    expected_cell_type: number

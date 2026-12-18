@@ -1730,8 +1730,10 @@ def build_ea(grid: dict) -> dict[Path, str]:
             Newer edition: HMRC published 'Employment Allowance take-up: 2025 to 2026
             tax year estimate' on 30 June 2026. This package registers the 2024 to 2025
             edition the firm build pins, as an exception to Chronicle's rule of keeping
-            each period from the newest release; the newer file was not downloaded for
-            this wave. Replace this package with that edition when it is.
+            each period from the newest release. The 2025 to 2026 edition is registered
+            as hmrc-employment-allowance-take-up-2025-26 (PolicyEngine/chronicle#484) for
+            its new tax year only: every cell it reprints for the years here equals this
+            edition's (its generator checks this), so these facts stand.
 
             Counts are 'rounded to the nearest 1,000'; the percentage shares the sheets
             print beside them are not ported. Cases without sector, region or size
