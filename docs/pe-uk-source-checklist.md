@@ -728,6 +728,28 @@ caveats are in
 - Items 2 to 4 of #493 ask only for sources to be found and confirmed; nothing is packaged
   for them.
 
+## Beyond parity — England's area Band D and tax base by authority (chronicle#498)
+
+Published facts for the same check (PolicyEngine/microcosm#2116), which carries England's
+2025-26 net collectable debit to 2026-27 by each billing authority's area Band D times its
+tax base. Both come from MHCLG's Table 10.
+
+- **Area Band D**: line 17, which Table 10 prints for its own year only. 2025-26's is
+  `mhclg-council-tax-levels-england-2025-26` (296 facts), and 2026-27's is in
+  `mhclg-council-tax-levels-england-2026-27`. Line 17 is line 8, the billing authority's
+  Band D with the adult social care precept and parish precepts, plus lines 16(a) to
+  16(d), the county council or GLA, police, fire and combined authority precepts. So it
+  covers every precept on the bill. Line 8 alone leaves out the major precepts, and line
+  9 also leaves out parish precepts.
+- **Tax base**: line 7, the council tax base for council tax setting purposes, in
+  `mhclg-council-tax-levels-england-2026-27` for 2025-26 and 2026-27. Table 10 builds it
+  as line 4, the tax base after the council tax reduction scheme, times line 5, the
+  estimated collection rate, plus line 6, contributions in lieu of class O exempt
+  dwellings. So line 7 is after the collection rate, like Wales's CT1 line E5 and unlike
+  line E1, and line 8 times line 7 is line 1, the council tax requirement, not the
+  collectable debit. Unlike E1 and E5, line 4 is also after the council tax reduction
+  scheme. Lines 1 and 4 to 6 are not ported.
+
 ## Consumer contracts
 
 The UK national, local-geography, and firms selection contracts now live in

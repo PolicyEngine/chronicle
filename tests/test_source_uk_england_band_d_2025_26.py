@@ -69,6 +69,15 @@ MAJOR_PRECEPTS = tuple(
     for kind in ("county or GLA", "police", "fire", "combined authority")
 )
 CURRENT, PREVIOUS = "(current year)", "(previous year)"
+# Lines 1 and 4 to 6, which neither package ports: the parts of line 7 and the council
+# tax requirement that line 7 sets.
+REQUIREMENT = (
+    "1. Council Tax Requirement for billing authority including special expenses, local "
+    "precepts and Adult Social Care Precept"
+)
+BASE_AFTER_REDUCTION = "4. Tax base (after council tax reduction scheme)"
+COLLECTION_RATE = "5. Estimated collection rate (%)"
+CLASS_O = "6. Tax base adjustment (contributions in lieu of Class O exempt dwellings)"
 
 
 def _squash(text: object) -> str:
@@ -250,6 +259,41 @@ def test_line_17_is_line_8_plus_the_major_precepts(workbooks):
             parts += workbook.column(header)
         gap = (workbook.column(LINE_17) - parts).abs()
         assert gap.max() <= 1e-6
+
+
+def test_line_7_is_after_the_collection_rate(workbooks):
+    """Line 7 = line 4 x line 5 + line 6, in both workbooks, for both printed years.
+
+    Line 4 is the tax base after the council tax reduction scheme, line 5 the estimated
+    collection rate and line 6 the contributions in lieu of class O exempt dwellings.
+    Line 5 has four decimals, so the product is exact to line 4 x 0.00005; lines 6 and
+    7 are printed to two decimals.
+    """
+    for workbook in workbooks.values():
+        for year in (CURRENT, PREVIOUS):
+            base = workbook.column(f"{BASE_AFTER_REDUCTION} {year}")
+            rate = workbook.column(f"{COLLECTION_RATE} {year}")
+            class_o = workbook.column(f"{CLASS_O} {year}")
+            line_7 = workbook.column(f"{LINES[TAX_BASE]} {year}")
+            assert ((rate > 0.9) & (rate <= 1)).all()
+            assert ((rate * 1e4 - (rate * 1e4).round()).abs() <= 1e-6).all()
+            gap = (base * rate + class_o - line_7).abs()
+            assert (gap <= base * 0.00005 + 0.01).all(), gap.idxmax()
+
+
+def test_band_d_times_line_7_is_the_council_tax_requirement(workbooks):
+    """Line 1 = line 8 x line 7, in both workbooks, for both printed years.
+
+    So Band D times line 7 is what the authorities set council tax to raise, after the
+    collection rate, not the collectable debit.
+    """
+    for workbook in workbooks.values():
+        for year in (CURRENT, PREVIOUS):
+            band_d = workbook.column(f"{LINES[INCLUDING]} {year}")
+            line_7 = workbook.column(f"{LINES[TAX_BASE]} {year}")
+            requirement = workbook.column(f"{REQUIREMENT} {year}")
+            gap = (band_d * line_7 / requirement - 1).abs()
+            assert gap.max() <= 1e-4, gap.idxmax()
 
 
 def test_2026_27_previous_year_columns_restate_the_2025_26_table(
