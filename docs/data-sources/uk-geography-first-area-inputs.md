@@ -15,6 +15,11 @@ Every item is a **raw-only registration**, as for the atomic supports of
 - none has a `source_package.yaml`, an alias or a bundle entry;
 - no facts are emitted, so the consumer bundle does not change.
 
+The one exception came later.
+[chronicle#493](https://github.com/PolicyEngine/chronicle/issues/493) parses the StatsWales
+band D composition into facts, with the same pin
+([`uk-welsh-band-d-taxbase-facts-493.md`](uk-welsh-band-d-taxbase-facts-493.md)).
+
 A consumer references one by `{source_id, package_id, year, sha256, filename}`.
 Microcosm builds its area supports from these bytes.
 
@@ -218,6 +223,8 @@ external file references.
   - The export names each authority but carries no `W06` code, and its Wales row is named
     "Total Unitary Authorities".
   - The API regenerates the export, so the registration pins one fetch's bytes.
+  - chronicle#493 parses it into facts, as
+    `welshgov-band-d-council-tax-composition-1993-94-to-2026-27`.
 - Not registered: the April 2025 to March 2026 release. Its Table 2 gives the overall
   2024-25 band D, but not its elements, and the StatsWales export carries the same values.
 

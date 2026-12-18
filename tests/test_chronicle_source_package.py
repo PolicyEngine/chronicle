@@ -237,12 +237,14 @@ def test_record_set_measure_year_scope_preserves_legacy_layout(tmp_path):
     # apply to every year (29 -> 37 and 37 -> 45), so the TY2020 hash moved
     # from 22ed3e367531f2331f744623; the four tax-exempt interest and total
     # pensions measures (37 -> 41 and 45 -> 49) moved it from
-    # 2b1cfd3ae0882327e6c050ed. The eight year-scoped legs still leave
-    # TY2020's layout as it would be without them.
-    assert len(legacy_set.measures) == 41
-    assert len(current_set.measures) == 49
+    # 2b1cfd3ae0882327e6c050ed; the ten measures of chronicle#492
+    # (41 -> 51 and 49 -> 59) moved it from 796b6fad4f18da25132b4784. The
+    # eight year-scoped legs still leave TY2020's layout as it would be
+    # without them.
+    assert len(legacy_set.measures) == 51
+    assert len(current_set.measures) == 59
     assert legacy_record.layout is not None
-    assert legacy_record.layout.record_set_spec_hash == "796b6fad4f18da25132b4784"
+    assert legacy_record.layout.record_set_spec_hash == "c5045f2d80cb7842721680fd"
     payload = yaml.safe_load((package_path / "source_package.yaml").read_text())
     (record_set,) = payload["record_sets"]
     record_set["measures"] = [
@@ -1400,8 +1402,8 @@ def test_source_package_path_builds_valid_soi_table_1_4_facts():
 
     assert package.package_id == "soi-table-1-4"
     assert len(cells) == 8109
-    # 49 measures at 20 AGI rows.
-    assert len(facts) == 980
+    # 59 measures at 20 AGI rows.
+    assert len(facts) == 1180
     assert validate_facts(facts).valid
     assert facts[0].source.source_table == "Publication 1304 Table 1.4"
     assert facts[0].source.url == "https://www.irs.gov/pub/irs-soi/23in14ar.xls"
@@ -3434,9 +3436,9 @@ def test_census_pep_source_package_alias_validates_fixture_counts():
     assert report.valid
     assert report.counts == {
         "record_set_count": 1,
-        "row_count": 19,
+        "row_count": 20,
         "measure_count": 1,
-        "source_record_count": 19,
+        "source_record_count": 20,
         "source_region_count": 1,
     }
 
@@ -3447,11 +3449,48 @@ def test_census_pep_2025_national_source_package_validates_counts():
     assert report.valid
     assert report.counts == {
         "record_set_count": 1,
-        "row_count": 19,
+        "row_count": 20,
         "measure_count": 1,
-        "source_record_count": 19,
+        "source_record_count": 20,
         "source_region_count": 1,
     }
+
+
+def test_census_pep_national_age_0_row_reads_the_publishers_age_0_row():
+    """The age_0 row is the CSV's own AGE=0 cell, not a share of the 0-4 band."""
+    package = load_source_package("census-pep-2024-national-age-sex")
+    rows = package.build_source_rows(2024)
+    cells = package.build_source_cells(2024, source_rows=rows)
+    records = package.build_source_records(2024, cells=cells, source_rows=rows)
+    facts = package.build_facts(2024, cells=cells, source_rows=rows)
+    records_by_id = {record.source_record_id: record for record in records}
+    facts_by_id = {fact.source_record_id: fact for fact in facts}
+    prefix = "census_pep.cy2024.national_resident_population_age"
+    age_0 = f"{prefix}.age_0.population"
+    band = f"{prefix}.0_to_4.population"
+
+    # Read the publisher's file without the package parser.
+    source = (
+        Path(__file__).resolve().parents[1]
+        / "db/data/census/pep_2024_age_sex/nc-est2024-agesex-res.csv"
+    )
+    with source.open(newline="") as handle:
+        published = {
+            (int(row["SEX"]), int(row["AGE"])): int(row["POPESTIMATE2024"])
+            for row in csv.DictReader(handle)
+        }
+
+    assert validate_facts(facts).valid
+    assert len(facts) == 20
+    assert facts_by_id[age_0].value == published[(0, 0)] == 3_615_598
+    assert records_by_id[age_0].source_cell_addresses == ("H3", "H1", "A3")
+    assert {
+        (constraint.variable, constraint.operator, constraint.value)
+        for constraint in facts_by_id[age_0].constraints
+    } == {("age", ">=", 0), ("age", "<", 1)}
+    # The 0-4 band it sits inside is unchanged.
+    assert facts_by_id[band].value == sum(published[(0, age)] for age in range(5))
+    assert facts_by_id[band].value == 18_599_314
 
 
 def test_census_pep_state_source_package_alias_validates_fixture_counts():
@@ -4501,8 +4540,9 @@ def test_soi_congressional_district_2022_builds_all_return_facts():
     # 2's state package reads (chronicle#447 item 2.2) and 30 without one (item
     # 2.3); then 2 measures at 9 AGI classes for the 436 districts (item 2.1).
     # The totals no other package gives (chronicle#449): 36 measures at the 51
-    # states and 30 for the United States.
-    assert len(facts) == (107 + 2 * 9) * 436 + 36 * 51 + 30 == 56_366
+    # states and 26 for the United States (30 before Table 1.4 gave the state
+    # income tax refunds and student loan interest pairs, chronicle#492).
+    assert len(facts) == (107 + 2 * 9) * 436 + 36 * 51 + 26 == 56_362
     assert len(values_by_record) == len(facts)
     assert validate_source_rows(rows).valid
     assert validate_source_cells(cells).valid
@@ -4510,7 +4550,7 @@ def test_soi_congressional_district_2022_builds_all_return_facts():
     assert {
         level: sum(fact.geography.level == level for fact in facts)
         for level in {fact.geography.level for fact in facts}
-    } == {"congressional_district": 54_500, "state": 1_836, "country": 30}
+    } == {"congressional_district": 54_500, "state": 1_836, "country": 26}
     assert len({fact.geography.id for fact in facts}) == 436 + 51 + 1
     assert all(fact.source_row_keys for fact in facts)
     assert all(fact.source.raw_r2_uri for fact in facts)
@@ -4526,7 +4566,7 @@ def test_soi_congressional_district_2022_builds_all_return_facts():
 
     us_columns = columns("us")
     al_01_columns = columns("al_01")
-    assert len(us_columns) == 30
+    assert len(us_columns) == 26
     assert len(al_01_columns) == 107
     # US totals that another package gives (Historic Table 2, Publication 1304
     # or the state data): cells of the file's US row, as published, and no
@@ -4551,6 +4591,12 @@ def test_soi_congressional_district_2022_builds_all_return_facts():
         "home_mortgage_personal_seller_amount": ("A19500", 2_583_705),
         "deductible_points_amount": ("A19530", 1_014_806),
         "investment_interest_paid_amount": ("A19570", 19_977_693),
+        # Schedule 1 lines 1 and 21: Publication 1304 Table 1.4 gives them for
+        # the nation (chronicle#492).
+        "taxable_state_local_income_tax_refunds_returns": ("N00700", 2_970_020),
+        "taxable_state_local_income_tax_refunds_amount": ("A00700", 3_655_129),
+        "student_loan_interest_deduction_returns": ("N03210", 3_844_050),
+        "student_loan_interest_deduction_amount": ("A03210", 3_680_267),
     }
     for measure_id, (column, published) in us_file_cells.items():
         assert measure_id not in us_columns, measure_id

@@ -820,6 +820,11 @@ SOURCE_PACKAGE_ALIASES = {
     ),
     "isc-annual-census-2023": Path("isc/annual_census_2023"),
     "isc-annual-census-2024": Path("isc/annual_census_2024"),
+    # 2025-26's line 17, the area Band D, which the 2026-27 table prints for 2026-27
+    # only (PolicyEngine/microcosm#2116).
+    "mhclg-council-tax-levels-england-2025-26": Path(
+        "mhclg/council_tax_levels_england_2025_26"
+    ),
     "mhclg-council-tax-levels-england-2026-27": Path(
         "mhclg/council_tax_levels_england_2026_27"
     ),
@@ -1104,6 +1109,7 @@ SOURCE_PACKAGE_ALIASES = {
     "jct-obbba-revenue-estimates-2025": Path("jct/obbba_revenue_estimates_2025"),
     "jct-tax-expenditures-2024": Path("jct/tax_expenditures_2024"),
     "jct-tax-expenditures-2025": Path("jct/tax_expenditures_2025"),
+    "jct-tax-expenditures-2026": Path("jct/tax_expenditures_2026"),
     "ny-dtf-pit-summary-dataset-2": Path("ny_dtf/pit_summary_dataset_2"),
     "slc-student-loan-borrower-forecasts-england-2025": Path(
         "slc/student_loan_borrower_forecasts_england_2025"
@@ -1313,6 +1319,16 @@ SOURCE_PACKAGE_ALIASES = {
     "welshgov-council-tax-dwellings-2023-24-to-2026-27": Path(
         "welshgov/council_tax_dwellings_2023_24_to_2026_27"
     ),
+    # chronicle#493: Welsh band D and its elements by billing authority, every year
+    # StatsWales publishes, and the CT1 tax base for tax-setting purposes, for
+    # Microcosm's council tax check by authority (PolicyEngine/microcosm#2116).
+    "welshgov-band-d-council-tax-composition-1993-94-to-2026-27": Path(
+        "welshgov/band_d_council_tax_composition_1993_94_to_2026_27"
+    ),
+    "welshgov-council-tax-base-2023-24-to-2026-27": Path(
+        "welshgov/council_tax_base_2023_24_to_2026_27"
+    ),
+    # end chronicle#493
     "welshgov-transport-revenue-outturn-2024-25": Path(
         "welshgov/transport_revenue_outturn_2024_25"
     ),
