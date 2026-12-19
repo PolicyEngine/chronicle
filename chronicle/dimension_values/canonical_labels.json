@@ -3629,6 +3629,11 @@
     "amount_basis": {
       "actual": "Actual"
     },
+    "amount_type": {
+      "Actuals": "Actuals",
+      "Estimated Actual": "Estimated Actual",
+      "Main Estimates": "Main Estimates"
+    },
     "benefit_expense_component": {
       "Accommodation Assistance": "Accommodation Assistance",
       "Disability Assistance": "Disability Assistance",
@@ -8077,8 +8082,8 @@
       "utah": "Utah",
       "va": "Virginia",
       "vermont": "Vermont",
-      "virginia": "Virginia",
       "virgin_islands": "Virgin Islands",
+      "virginia": "Virginia",
       "vt": "Vermont",
       "wa": "Washington",
       "washington": "Washington",
@@ -12346,6 +12351,16 @@
       "Mobility Award - Standard": "Mobility Award - Standard",
       "Unknown or missing": "Unknown or missing",
       "all": "Total"
+    },
+    "msd_main_benefit_age_status": {
+      "working_age": "Working-age (18-64 years)"
+    },
+    "msd_main_benefit_type": {
+      "all_main_benefits": "All main benefits",
+      "jobseeker_support": "Jobseeker Support",
+      "other_main_benefits": "Other Main Benefits",
+      "sole_parent_support": "Sole Parent Support",
+      "supported_living_payment": "Supported Living Payment"
     },
     "msd_supplementary_assistance_type": {
       "accommodation_supplement": "Accommodation Supplement (AS)",

@@ -214,6 +214,9 @@ def test_build_bundle_dir_nz_suite_uses_curated_sources(tmp_path, fake_build_bun
     assert call["year"] == 2023
     assert "treasury-an24-01-fiscal-totals" in call["sources"]
     assert "treasury-estimates-of-appropriations-2026-27" in call["sources"]
+    assert "treasury-estimates-of-appropriations-2026-27-revenue" in call["sources"]
+    assert "msd-benefit-fact-sheets-regional-june-2026" in call["sources"]
+    assert "msd-benefit-fact-sheets-ta-june-2026" in call["sources"]
     assert "treasury-prefu26-economic-assumptions" in call["sources"]
     assert "stats-nz-qes-average-weekly-earnings-june-2025" in call["sources"]
     assert "stats-nz-qes-average-weekly-earnings-june-2026" in call["sources"]
@@ -731,7 +734,9 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         # dwelling, on the same authorities. Measured with the two Table 10
         # packages at bundle year 2023: no new geography or period key, duplicate
         # key or warning.
-        "fact_count": 2427065,
+        # Vote Revenue adds 24 NZ government expenses. The two MSD tables
+        # add 204 regional and 335 territorial authority recipient counts.
+        "fact_count": 2427628,
         # The same change adds 82,064 geography keys: 46,363 Scottish 2022
         # output areas (UV404), 35,673 LSOA-level keys from the DESNZ LSOA
         # workbooks (Scotland's data zones already exist), the 26 Northern
@@ -759,7 +764,8 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         # FNS's school meal tables add 4: statistical_scope:usda_fns:all_areas,
         # the state tables' TOTAL, which the national figures equal, and the
         # dod, dod_marines and dod_navy rows.
-        "geography_count": 103345,
+        # MSD's Other/Regional Council Unknown adds one statistical scope.
+        "geography_count": 103346,
         # And 12 period keys: HBAI's FYE 1995 and FYE 1996 (fiscal_year 1994,
         # 1995) and gas_year 2015 to 2024, the period type chronicle#356 adds.
         # chronicle#381 adds 12 more: HMRC's betting and gaming receipts from
@@ -934,7 +940,8 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         # chronicle#493 adds two: StatsWales's band D composition and the CT1
         # tax base.
         # MHCLG's 2025-26 Table 10 adds one, for 2025-26's area Band D.
-        "source_package_count": 573,
+        # NZ adds Vote Revenue and two MSD subnational packages.
+        "source_package_count": 576,
         # 1 semantic-duplicate warning, plus the publisher wording Chronicle
         # keeps as published: values two packages word differently, groupby
         # rows that drift inside one package (chronicle#265, #266), and the
@@ -987,14 +994,14 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
             assert row["aggregate_fact_key"].startswith("ledger.aggregate_fact.v2:")
             assert row["semantic_fact_key"].startswith("ledger.semantic_fact.v2:")
     # The same count as the summary's and the coverage's fact_count pins.
-    assert row_count == 2427065
+    assert row_count == 2427628
     assert provenance_classes <= {
         "administrative",
         "census",
         "model_output",
         "survey_aggregate",
     }
-    assert source_packages["source_package_count"] == 573
+    assert source_packages["source_package_count"] == 576
     # chronicle#449 adds jct-tax-expenditures-2025 (JCX-45-25, fiscal year
     # 2025), which has no artifact for 2023, like its predecessor. NY DTF's PIT
     # Summary Dataset 2 package has only a tax year 2024 artifact, and
@@ -1046,7 +1053,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         "jct-tax-expenditures-2026",
         "ny-dtf-pit-summary-dataset-2",
     ]
-    assert coverage["fact_count"] == 2427065
+    assert coverage["fact_count"] == 2427628
     assert coverage["counts"]["by_source"] == {
         "bea": 446,
         "bfp_economic_outlook": 5,
@@ -1085,7 +1092,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         "mbie": 5663,
         # chronicle#498 adds 592: Table 10's line 4 for 2025-26 and 2026-27.
         "mhclg": 221115,
-        "msd": 304,
+        "msd": 843,
         "nbb_national_accounts": 1,
         "nisra": 29227,
         "nithc": 8,
@@ -1111,7 +1118,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         "statbel_fiscal_income": 565,
         "statbel_fiscal_income_distribution": 14600,
         "statbel_population_structure": 3991,
-        "treasury": 146,
+        "treasury": 170,
         "stats_nz": 2060,
         "usda_fns": 1924,
         "usda_snap": 1068,
@@ -1152,7 +1159,8 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     # chronicle#493 adds one, the band D composition export; its tax base
     # package reads the CT1 export and keeps the CT1 package's table name.
     # MHCLG's 2025-26 Table 10 adds one.
-    assert len(table_counts) == 501
+    # NZ adds three tables across Treasury and MSD.
+    assert len(table_counts) == 504
     assert (
         table_counts[
             "hmrc:Benefits in kind statistics: July 2026, Tables 1 to 4: company car "
@@ -1283,6 +1291,13 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     )
     assert (
         table_counts[
+            "treasury:Expenditure - Budget 2026 Data from the Estimates of "
+            "Appropriations 2026/27, Vote Revenue"
+        ]
+        == 24
+    )
+    assert (
+        table_counts[
             "stats_nz:Subnational population estimates: At 30 June 2025 "
             "(provisional), Tables 1 and 3"
         ]
@@ -1302,6 +1317,18 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
             "msd:Quarterly Benefit Fact Sheets - National Benefit Tables, June 2026"
         ]
         == 77
+    )
+    assert (
+        table_counts[
+            "msd:Quarterly Benefit Fact Sheets - Regional Council Tables, June 2026"
+        ]
+        == 204
+    )
+    assert (
+        table_counts[
+            "msd:Quarterly Benefit Fact Sheets - Territorial Authority Tables, June 2026"
+        ]
+        == 335
     )
     assert (
         table_counts[
@@ -2416,6 +2443,10 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     # B4: three June 2026 count packages and actual FY2024/25 expenses.
     expected_period_counts["month:2026-06"] += 128
     expected_period_counts["fiscal_year:2024"] += 11
+    # MSD subnational recipient counts and Treasury's Vote Revenue expenses.
+    expected_period_counts["month:2026-06"] += 204 + 335
+    for fiscal_year in (2024, 2025, 2026):
+        expected_period_counts[f"fiscal_year:{fiscal_year}"] += 8
     # chronicle#210 I1: ending TY2024, from the September 2025 release.
     expected_period_counts["tax_year:2024"] += 3522
     # chronicle#210 I2: ending TY2026, from the August 2026 extraction.
@@ -3315,20 +3346,27 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     # + 1,413 Stats NZ household net worth + 16 B5 national census
     # + nine G8-d1 national weekly-rent facts + one G8-d4 ERP fact
     # + 33 G8-d3 earnings facts + 2 G8-x QES facts (2026-Q3)
-    # + 31 MSD June 2026 UCB/OB caregivers & Q2 2026 hardship assistance = 6,198.
-    assert coverage["counts"]["by_geography"]["country:NZ"] == 6198
+    # + 31 MSD June 2026 UCB/OB caregivers & Q2 2026 hardship assistance
+    # + 24 Budget 2026 Vote Revenue expenses = 6,222.
+    assert coverage["counts"]["by_geography"]["country:NZ"] == 6222
     for regional_council in (*range(1, 10), *range(12, 19)):
         assert (
-            coverage["counts"]["by_geography"][f"region:{regional_council:02d}"] == 31
+            coverage["counts"]["by_geography"][f"region:{regional_council:02d}"] == 43
         )
     assert coverage["counts"]["by_geography"]["region:99"] == 25
-    assert coverage["counts"]["by_geography"]["local_authority:nz-ta-054"] == 59
-    assert coverage["counts"]["by_geography"]["local_authority:nz-ta-057"] == 80
-    assert coverage["counts"]["by_geography"]["local_authority:nz-ta-066"] == 73
+    assert coverage["counts"]["by_geography"]["local_authority:nz-ta-054"] == 64
+    assert coverage["counts"]["by_geography"]["local_authority:nz-ta-057"] == 85
+    assert coverage["counts"]["by_geography"]["local_authority:nz-ta-066"] == 78
     assert coverage["counts"]["by_geography"]["local_authority:nz-ta-067"] == 1
     assert (
         coverage["counts"]["by_geography"]["statistical_scope:nz-msd-ta-other-unknown"]
-        == 2
+        == 7
+    )
+    assert (
+        coverage["counts"]["by_geography"][
+            "statistical_scope:nz-msd-regc-other-unknown"
+        ]
+        == 12
     )
     assert (
         coverage["counts"]["by_geography"]["statistical_scope:nz-mbie-location-na"]
@@ -3501,7 +3539,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     # Table 5.J1 adds statistical_scope:ssa:all_areas. HUD's Picture state file
     # adds 0400000US69 and statistical_scope:hud:state_missing.
     # FNS's school meal tables add four usda_fns scopes (see geography_count).
-    assert len(coverage["counts"]["by_geography"]) == 103345
+    assert len(coverage["counts"]["by_geography"]) == 103346
     # FNS's national NSLP and SBP figures equal the state tables' TOTAL
     # (states, DC, territories and DOD), so both sit at one scope: 714
     # national facts and the two TOTAL rows' 10.
@@ -3596,11 +3634,11 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         "dwelling": 713993,
         "family": 2243,
         "firm": 1927,
-        "government": 15935,
+        "government": 15959,
         "household": 747082,
         "institutional_sector": 10118,
         "pension_plan": 2,
-        "person": 737594,
+        "person": 738133,
         "return": 16087,
         "social_protection_scheme": 36,
         # chronicle#447 adds 30,222 district-file tax units: 7,200 (item 2.2),
