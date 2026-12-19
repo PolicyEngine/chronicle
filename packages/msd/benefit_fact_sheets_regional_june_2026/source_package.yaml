@@ -1,0 +1,650 @@
+# Only published counts are selected. National totals and percentages stay as source cells.
+# REGC2025 codes and geography names follow stats_nz/subnational_population_estimates_2025.
+# Each row keeps the exact MSD label, including the separate statistical scope.
+schema_version: ledger.source_package.v1
+package_id: msd-benefit-fact-sheets-regional-june-2026
+label: MSD working-age main benefit recipients by Regional Council, June 2026
+dimension_labels:
+  msd_main_benefit_regional_council: Regional Council
+  msd_main_benefit_type: Main benefit type
+  msd_main_benefit_age_status: Main benefit working-age status
+  msd_main_benefit_gender: Main benefit recipient gender
+  msd_main_benefit_age_group: Main benefit recipient age group
+dimension_value_labels:
+  msd_main_benefit_type:
+    jobseeker_support: Jobseeker Support
+    sole_parent_support: Sole Parent Support
+    supported_living_payment: Supported Living Payment
+    other_main_benefits: Other Main Benefits
+    all_main_benefits: All main benefits
+  msd_main_benefit_age_status:
+    working_age: Working-age (18-64 years)
+  msd_main_benefit_gender:
+    male: Male
+    female: Female
+    gender_diverse: Gender Diverse
+  msd_main_benefit_age_group:
+    '18_24': 18-24 years
+    '25_39': 25-39 years
+    '40_54': 40-54 years
+    '55_64': 55-64 years
+artifact:
+  source_name: msd
+  source_table: Quarterly Benefit Fact Sheets - Regional Council Tables, June 2026
+  resource_package: db
+  resource_directory: data/msd/benefit_fact_sheets_regional_june_2026
+  manifest: manifest.yaml
+  vintage: june_2026_quarter
+  extracted_at: '2026-12-19'
+  extraction_method: Direct June 2026 recipient counts from the used ranges of the selected summary worksheets
+  parser: xlsx_used_range
+  artifact_year: 2026
+  sheets:
+  - Contents and notes
+  - Summary Table - by benefit
+  - Summary Table - recipient ch
+record_sets:
+- record_set_id: msd_benefit_statistics.month2026_06.working_age_regional_by_benefit
+  record_set_spec_id: msd_benefit_statistics.working_age_regional_by_benefit.v1
+  source_record_id_prefix: msd_benefit_statistics.month2026_06.working_age_regional_by_benefit
+  provenance_class: administrative
+  assertion: observation
+  sheet_name: Summary Table - by benefit
+  period_type: month
+  period: 2026-06
+  period_coverage: &quarter_end
+    basis: calendar
+    source_period_label: Jun-26
+    start_date: '2026-06-30'
+    end_date: '2026-06-30'
+    notes: >-
+      The latest-quarter title and Jun-26 label imply a 30 June 2026 snapshot.
+      MSD randomly rounds counts to base 3 independently of its other releases
+      (Contents and notes!C35). Published totals are retained as printed.
+  geography_id: '02'
+  geography_level: region
+  geography_name: Auckland
+  geography_vintage: regc_2025
+  entity: person
+  entity_role: benefit_recipient
+  domain: benefit_recipients
+  groupby_dimension: msd_main_benefit_regional_council
+  shared_filters:
+    msd_main_benefit_age_status: working_age
+  shared_constraints:
+  - variable: msd_main_benefit_age_status
+    operator: ==
+    value: working_age
+    label: Working-age (18-64 years)
+  rows:
+  - <<: &benefit_row
+      expected_row_header_column: B
+      geography_level: region
+      geography_vintage: regc_2025
+      table_record_kind: total
+      guard_cells:
+      - column: B
+        row: 2
+        expected_value: Characteristics of working-age recipients of main benefits by Regional Council - latest quarter
+        label: table title
+      - column: C
+        row: 4
+        expected_value: Jun-26
+        label: publisher quarter label
+      - column: B
+        row: 5
+        expected_value: Regional Council
+        label: geography column
+      - column: C
+        row: 6
+        expected_value: Number
+        label: recipient count column
+      - column: E
+        row: 6
+        expected_value: Number
+        label: recipient count column
+      - column: G
+        row: 6
+        expected_value: Number
+        label: recipient count column
+      - column: I
+        row: 6
+        expected_value: Number
+        label: recipient count column
+      - column: K
+        row: 6
+        expected_value: Number
+        label: recipient count column
+    value_id: regc_02
+    label: Auckland Regional Council
+    ordinal: 0
+    row_number: 7
+    expected_row_header: Auckland Regional Council
+    geography_id: '02'
+    geography_name: Auckland
+  - <<: *benefit_row
+    value_id: regc_04
+    label: Bay of Plenty Regional Council
+    ordinal: 1
+    row_number: 8
+    expected_row_header: Bay of Plenty Regional Council
+    geography_id: '04'
+    geography_name: Bay of Plenty Region
+  - <<: *benefit_row
+    value_id: regc_13
+    label: Canterbury Regional Council
+    ordinal: 2
+    row_number: 9
+    expected_row_header: Canterbury Regional Council
+    geography_id: '13'
+    geography_name: Canterbury Region
+  - <<: *benefit_row
+    value_id: regc_05
+    label: Gisborne Regional Council
+    ordinal: 3
+    row_number: 10
+    expected_row_header: Gisborne Regional Council
+    geography_id: '05'
+    geography_name: Gisborne Region
+  - <<: *benefit_row
+    value_id: regc_06
+    label: Hawke's Bay Regional Council
+    ordinal: 4
+    row_number: 11
+    expected_row_header: Hawke's Bay Regional Council
+    geography_id: '06'
+    geography_name: Hawke's Bay Region
+  - <<: *benefit_row
+    value_id: regc_08
+    label: Manawatū-Whanganui Regional Council
+    ordinal: 5
+    row_number: 12
+    expected_row_header: Manawatū-Whanganui Regional Council
+    geography_id: '08'
+    geography_name: Manawatū-Whanganui Region
+  - <<: *benefit_row
+    value_id: regc_18
+    label: Marlborough Regional Council
+    ordinal: 6
+    row_number: 13
+    expected_row_header: Marlborough Regional Council
+    geography_id: '18'
+    geography_name: Marlborough Region
+  - <<: *benefit_row
+    value_id: regc_17
+    label: Nelson Regional Council
+    ordinal: 7
+    row_number: 14
+    expected_row_header: Nelson Regional Council
+    geography_id: '17'
+    geography_name: Nelson Region
+  - <<: *benefit_row
+    value_id: regc_01
+    label: Northland Regional Council
+    ordinal: 8
+    row_number: 15
+    expected_row_header: Northland Regional Council
+    geography_id: '01'
+    geography_name: Northland Region
+  - <<: *benefit_row
+    value_id: regc_14
+    label: Otago Regional Council
+    ordinal: 9
+    row_number: 16
+    expected_row_header: Otago Regional Council
+    geography_id: '14'
+    geography_name: Otago Region
+  - <<: *benefit_row
+    value_id: regc_15
+    label: Southland Regional Council
+    ordinal: 10
+    row_number: 17
+    expected_row_header: Southland Regional Council
+    geography_id: '15'
+    geography_name: Southland Region
+  - <<: *benefit_row
+    value_id: regc_07
+    label: Taranaki Regional Council
+    ordinal: 11
+    row_number: 18
+    expected_row_header: Taranaki Regional Council
+    geography_id: '07'
+    geography_name: Taranaki Region
+  - <<: *benefit_row
+    value_id: regc_16
+    label: Tasman Regional Council
+    ordinal: 12
+    row_number: 19
+    expected_row_header: Tasman Regional Council
+    geography_id: '16'
+    geography_name: Tasman Region
+  - <<: *benefit_row
+    value_id: regc_03
+    label: Waikato Regional Council
+    ordinal: 13
+    row_number: 20
+    expected_row_header: Waikato Regional Council
+    geography_id: '03'
+    geography_name: Waikato Region
+  - <<: *benefit_row
+    value_id: regc_09
+    label: Wellington Regional Council
+    ordinal: 14
+    row_number: 21
+    expected_row_header: Wellington Regional Council
+    geography_id: '09'
+    geography_name: Wellington Region
+  - <<: *benefit_row
+    value_id: regc_12
+    label: West Coast Regional Council
+    ordinal: 15
+    row_number: 22
+    expected_row_header: West Coast Regional Council
+    geography_id: '12'
+    geography_name: West Coast Region
+  - <<: *benefit_row
+    value_id: other_unknown
+    label: Other/Regional Council Unknown
+    ordinal: 16
+    row_number: 23
+    expected_row_header: Other/Regional Council Unknown
+    geography_id: nz-msd-regc-other-unknown
+    geography_name: Other/Regional Council Unknown
+    geography_level: statistical_scope
+    geography_vintage: msd_regc_other_unknown
+  measures:
+  - <<: &recipient_count
+      concept: msd.main_benefit_recipients
+      source_concept: msd.main_benefit_recipients
+      concept_relation: source_label
+      concept_authority: msd
+      concept_evidence_url: https://www.msd.govt.nz/documents/about-msd-and-our-work/publications-resources/statistics/benefit/2026/quarterly-benefit-fact-sheets-regional-council-tables-june-2026.xlsx
+      concept_evidence_notes: >-
+        MSD defines working age as 18-64 years (Contents and notes!C29). Other Main Benefits includes
+        Emergency Benefit and working-age Youth Payment and Young Parent Payment (B44).
+        MSD includes Chatham Islands in Other/Regional Council Unknown (C38 and B46).
+      unit: count
+      aggregation: sum
+      value_scale: 1
+      expected_cell_type: number
+    measure_id: jobseeker_support_recipients
+    label: Jobseeker Support recipients
+    ordinal: 0
+    column: C
+    source_column_id: jobseeker_support_recipients
+    expected_column_header_row: 5
+    expected_column_header: Jobseeker Support
+    filters:
+      msd_main_benefit_type: jobseeker_support
+    constraints:
+    - variable: msd_main_benefit_type
+      operator: ==
+      value: jobseeker_support
+      label: Jobseeker Support
+  - <<: *recipient_count
+    measure_id: sole_parent_support_recipients
+    label: Sole Parent Support recipients
+    ordinal: 1
+    column: E
+    source_column_id: sole_parent_support_recipients
+    expected_column_header_row: 5
+    expected_column_header: Sole Parent Support
+    filters:
+      msd_main_benefit_type: sole_parent_support
+    constraints:
+    - variable: msd_main_benefit_type
+      operator: ==
+      value: sole_parent_support
+      label: Sole Parent Support
+  - <<: *recipient_count
+    measure_id: supported_living_payment_recipients
+    label: Supported Living Payment recipients
+    ordinal: 2
+    column: G
+    source_column_id: supported_living_payment_recipients
+    expected_column_header_row: 5
+    expected_column_header: Supported Living Payment
+    filters:
+      msd_main_benefit_type: supported_living_payment
+    constraints:
+    - variable: msd_main_benefit_type
+      operator: ==
+      value: supported_living_payment
+      label: Supported Living Payment
+  - <<: *recipient_count
+    measure_id: other_main_benefits_recipients
+    label: Other Main Benefits recipients
+    ordinal: 3
+    column: I
+    source_column_id: other_main_benefits_recipients
+    expected_column_header_row: 5
+    expected_column_header: Other Main Benefits
+    filters:
+      msd_main_benefit_type: other_main_benefits
+    constraints:
+    - variable: msd_main_benefit_type
+      operator: ==
+      value: other_main_benefits
+      label: Other Main Benefits
+  - <<: *recipient_count
+    measure_id: all_main_benefits_recipients
+    label: All main benefits recipients
+    ordinal: 4
+    column: K
+    source_column_id: all_main_benefits_recipients
+    expected_column_header_row: 5
+    expected_column_header: Total
+    filters:
+      msd_main_benefit_type: all_main_benefits
+    constraints:
+    - variable: msd_main_benefit_type
+      operator: ==
+      value: all_main_benefits
+      label: All main benefits
+- record_set_id: msd_benefit_statistics.month2026_06.working_age_regional_recipient_characteristics
+  record_set_spec_id: msd_benefit_statistics.working_age_regional_recipient_characteristics.v1
+  source_record_id_prefix: msd_benefit_statistics.month2026_06.working_age_regional_recipient_characteristics
+  provenance_class: administrative
+  assertion: observation
+  sheet_name: Summary Table - recipient ch
+  period_type: month
+  period: 2026-06
+  period_coverage: *quarter_end
+  geography_id: '02'
+  geography_level: region
+  geography_name: Auckland
+  geography_vintage: regc_2025
+  entity: person
+  entity_role: benefit_recipient
+  domain: benefit_recipients
+  groupby_dimension: msd_main_benefit_regional_council
+  shared_filters:
+    msd_main_benefit_age_status: working_age
+    msd_main_benefit_type: all_main_benefits
+  shared_constraints:
+  - variable: msd_main_benefit_age_status
+    operator: ==
+    value: working_age
+    label: Working-age (18-64 years)
+  - variable: msd_main_benefit_type
+    operator: ==
+    value: all_main_benefits
+    label: All main benefits
+  rows:
+  - <<: &characteristics_row
+      expected_row_header_column: B
+      geography_level: region
+      geography_vintage: regc_2025
+      table_record_kind: total
+      guard_cells:
+      - column: B
+        row: 2
+        expected_value: ALL REGIONAL COUNCILS
+        label: regional scope
+      - column: B
+        row: 4
+        expected_value: Characteristics of working-age recipients of main benefits - latest quarter
+        label: table title
+      - column: C
+        row: 6
+        expected_value: Jun-26
+        label: publisher quarter label
+      - column: B
+        row: 8
+        expected_value: Regional Council
+        label: geography column
+      - column: E
+        row: 7
+        expected_value: Gender
+        label: gender axis
+      - column: H
+        row: 7
+        expected_value: Age group
+        label: age group axis
+      - column: T
+        row: 8
+        expected_value: Total All Main Benefits
+        label: all main benefits scope
+    value_id: regc_02
+    label: Auckland Regional Council
+    ordinal: 0
+    row_number: 9
+    expected_row_header: Auckland Regional Council
+    geography_id: '02'
+    geography_name: Auckland
+  - <<: *characteristics_row
+    value_id: regc_04
+    label: Bay of Plenty Regional Council
+    ordinal: 1
+    row_number: 10
+    expected_row_header: Bay of Plenty Regional Council
+    geography_id: '04'
+    geography_name: Bay of Plenty Region
+  - <<: *characteristics_row
+    value_id: regc_13
+    label: Canterbury Regional Council
+    ordinal: 2
+    row_number: 11
+    expected_row_header: Canterbury Regional Council
+    geography_id: '13'
+    geography_name: Canterbury Region
+  - <<: *characteristics_row
+    value_id: regc_05
+    label: Gisborne Regional Council
+    ordinal: 3
+    row_number: 12
+    expected_row_header: Gisborne Regional Council
+    geography_id: '05'
+    geography_name: Gisborne Region
+  - <<: *characteristics_row
+    value_id: regc_06
+    label: Hawke's Bay Regional Council
+    ordinal: 4
+    row_number: 13
+    expected_row_header: Hawke's Bay Regional Council
+    geography_id: '06'
+    geography_name: Hawke's Bay Region
+  - <<: *characteristics_row
+    value_id: regc_08
+    label: Manawatū-Whanganui Regional Council
+    ordinal: 5
+    row_number: 14
+    expected_row_header: Manawatū-Whanganui Regional Council
+    geography_id: '08'
+    geography_name: Manawatū-Whanganui Region
+  - <<: *characteristics_row
+    value_id: regc_18
+    label: Marlborough Regional Council
+    ordinal: 6
+    row_number: 15
+    expected_row_header: Marlborough Regional Council
+    geography_id: '18'
+    geography_name: Marlborough Region
+  - <<: *characteristics_row
+    value_id: regc_17
+    label: Nelson Regional Council
+    ordinal: 7
+    row_number: 16
+    expected_row_header: Nelson Regional Council
+    geography_id: '17'
+    geography_name: Nelson Region
+  - <<: *characteristics_row
+    value_id: regc_01
+    label: Northland Regional Council
+    ordinal: 8
+    row_number: 17
+    expected_row_header: Northland Regional Council
+    geography_id: '01'
+    geography_name: Northland Region
+  - <<: *characteristics_row
+    value_id: regc_14
+    label: Otago Regional Council
+    ordinal: 9
+    row_number: 18
+    expected_row_header: Otago Regional Council
+    geography_id: '14'
+    geography_name: Otago Region
+  - <<: *characteristics_row
+    value_id: regc_15
+    label: Southland Regional Council
+    ordinal: 10
+    row_number: 19
+    expected_row_header: Southland Regional Council
+    geography_id: '15'
+    geography_name: Southland Region
+  - <<: *characteristics_row
+    value_id: regc_07
+    label: Taranaki Regional Council
+    ordinal: 11
+    row_number: 20
+    expected_row_header: Taranaki Regional Council
+    geography_id: '07'
+    geography_name: Taranaki Region
+  - <<: *characteristics_row
+    value_id: regc_16
+    label: Tasman Regional Council
+    ordinal: 12
+    row_number: 21
+    expected_row_header: Tasman Regional Council
+    geography_id: '16'
+    geography_name: Tasman Region
+  - <<: *characteristics_row
+    value_id: regc_03
+    label: Waikato Regional Council
+    ordinal: 13
+    row_number: 22
+    expected_row_header: Waikato Regional Council
+    geography_id: '03'
+    geography_name: Waikato Region
+  - <<: *characteristics_row
+    value_id: regc_09
+    label: Wellington Regional Council
+    ordinal: 14
+    row_number: 23
+    expected_row_header: Wellington Regional Council
+    geography_id: '09'
+    geography_name: Wellington Region
+  - <<: *characteristics_row
+    value_id: regc_12
+    label: West Coast Regional Council
+    ordinal: 15
+    row_number: 24
+    expected_row_header: West Coast Regional Council
+    geography_id: '12'
+    geography_name: West Coast Region
+  - <<: *characteristics_row
+    value_id: other_unknown
+    label: Other/Regional Council Unknown
+    ordinal: 16
+    row_number: 25
+    expected_row_header: Other/Regional Council Unknown
+    geography_id: nz-msd-regc-other-unknown
+    geography_name: Other/Regional Council Unknown
+    geography_level: statistical_scope
+    geography_vintage: msd_regc_other_unknown
+  measures:
+  - <<: *recipient_count
+    measure_id: male_recipients
+    label: Main benefit recipients, Male
+    ordinal: 0
+    column: E
+    source_column_id: male_recipients
+    expected_column_header_row: 8
+    expected_column_header: Male
+    filters:
+      msd_main_benefit_gender: male
+    constraints:
+    - variable: msd_main_benefit_gender
+      operator: ==
+      value: male
+      label: Male
+  - <<: *recipient_count
+    measure_id: female_recipients
+    label: Main benefit recipients, Female
+    ordinal: 1
+    column: F
+    source_column_id: female_recipients
+    expected_column_header_row: 8
+    expected_column_header: Female
+    filters:
+      msd_main_benefit_gender: female
+    constraints:
+    - variable: msd_main_benefit_gender
+      operator: ==
+      value: female
+      label: Female
+  - <<: *recipient_count
+    measure_id: gender_diverse_recipients
+    label: Main benefit recipients, Gender Diverse
+    ordinal: 2
+    column: G
+    source_column_id: gender_diverse_recipients
+    expected_column_header_row: 8
+    expected_column_header: Gender Diverse
+    filters:
+      msd_main_benefit_gender: gender_diverse
+    constraints:
+    - variable: msd_main_benefit_gender
+      operator: ==
+      value: gender_diverse
+      label: Gender Diverse
+  - <<: *recipient_count
+    measure_id: age_18_24_recipients
+    label: Main benefit recipients, 18-24 years
+    ordinal: 3
+    column: H
+    source_column_id: age_18_24_recipients
+    expected_column_header_row: 8
+    expected_column_header: 18-24 years
+    filters:
+      msd_main_benefit_age_group: '18_24'
+    constraints:
+    - variable: msd_main_benefit_age_group
+      operator: ==
+      value: '18_24'
+      label: 18-24 years
+  - <<: *recipient_count
+    measure_id: age_25_39_recipients
+    label: Main benefit recipients, 25-39 years
+    ordinal: 4
+    column: I
+    source_column_id: age_25_39_recipients
+    expected_column_header_row: 8
+    expected_column_header: 25-39 years
+    filters:
+      msd_main_benefit_age_group: '25_39'
+    constraints:
+    - variable: msd_main_benefit_age_group
+      operator: ==
+      value: '25_39'
+      label: 25-39 years
+  - <<: *recipient_count
+    measure_id: age_40_54_recipients
+    label: Main benefit recipients, 40-54 years
+    ordinal: 5
+    column: J
+    source_column_id: age_40_54_recipients
+    expected_column_header_row: 8
+    expected_column_header: 40-54 years
+    filters:
+      msd_main_benefit_age_group: '40_54'
+    constraints:
+    - variable: msd_main_benefit_age_group
+      operator: ==
+      value: '40_54'
+      label: 40-54 years
+  - <<: *recipient_count
+    measure_id: age_55_64_recipients
+    label: Main benefit recipients, 55-64 years
+    ordinal: 6
+    column: K
+    source_column_id: age_55_64_recipients
+    expected_column_header_row: 8
+    expected_column_header: 55-64 years
+    filters:
+      msd_main_benefit_age_group: '55_64'
+    constraints:
+    - variable: msd_main_benefit_age_group
+      operator: ==
+      value: '55_64'
+      label: 55-64 years
