@@ -493,7 +493,9 @@ NZ_BUNDLE_SOURCES = (
     "mbie-tenancy-bond-rents-tla-2026",
     "msd-annual-report-benefit-expenses-2025",
     "msd-benefit-fact-sheets-national-june-2026",
+    "msd-benefit-fact-sheets-regional-june-2026",
     "msd-benefit-fact-sheets-supplementary-june-2026",
+    "msd-benefit-fact-sheets-ta-june-2026",
     "msd-nzs-vp-fact-sheet-june-2026",
     "stats-nz-census-2023-family-type",
     "stats-nz-census-2023-family-type-rc-01",
@@ -557,6 +559,7 @@ NZ_BUNDLE_SOURCES = (
     "stats-nz-subnational-population-ta-2025",
     "treasury-an24-01-fiscal-totals",
     "treasury-estimates-of-appropriations-2026-27",
+    "treasury-estimates-of-appropriations-2026-27-revenue",
     "treasury-prefu26-economic-assumptions",
 )
 # Every package under these publisher directories is a Belgian package: Statbel,

@@ -804,8 +804,14 @@ SOURCE_PACKAGE_ALIASES = {
     "msd-benefit-fact-sheets-national-june-2026": Path(
         "msd/benefit_fact_sheets_national_june_2026"
     ),
+    "msd-benefit-fact-sheets-regional-june-2026": Path(
+        "msd/benefit_fact_sheets_regional_june_2026"
+    ),
     "msd-benefit-fact-sheets-supplementary-june-2026": Path(
         "msd/benefit_fact_sheets_supplementary_june_2026"
+    ),
+    "msd-benefit-fact-sheets-ta-june-2026": Path(
+        "msd/benefit_fact_sheets_ta_june_2026"
     ),
     "msd-nzs-vp-fact-sheet-june-2026": Path("msd/nzs_vp_fact_sheet_june_2026"),
     "msd-annual-report-benefit-expenses-2025": Path(
@@ -817,6 +823,9 @@ SOURCE_PACKAGE_ALIASES = {
     "treasury-an24-01-fiscal-totals": Path("treasury/an24_01_fiscal_totals"),
     "treasury-estimates-of-appropriations-2026-27": Path(
         "treasury/estimates_of_appropriations_2026_27"
+    ),
+    "treasury-estimates-of-appropriations-2026-27-revenue": Path(
+        "treasury/estimates_of_appropriations_2026_27_revenue"
     ),
     "isc-annual-census-2023": Path("isc/annual_census_2023"),
     "isc-annual-census-2024": Path("isc/annual_census_2024"),

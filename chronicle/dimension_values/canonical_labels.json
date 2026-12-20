@@ -3629,6 +3629,11 @@
     "amount_basis": {
       "actual": "Actual"
     },
+    "amount_type": {
+      "Actuals": "Actuals",
+      "Estimated Actual": "Estimated Actual",
+      "Main Estimates": "Main Estimates"
+    },
     "ashe_industry_classification": {
       "not_classified": "Not classified"
     },
@@ -12403,6 +12408,22 @@
       "Mobility Award - Standard": "Mobility Award - Standard",
       "Unknown or missing": "Unknown or missing",
       "all": "Total"
+    },
+    "msd_main_benefit_age_group_source_label": {
+      "18-24 years": "18-24 years",
+      "25-39 years": "25-39 years",
+      "40-54 years": "40-54 years",
+      "55-64 years": "55-64 years"
+    },
+    "msd_main_benefit_age_status": {
+      "working_age": "Working-age (18-64 years)"
+    },
+    "msd_main_benefit_type": {
+      "all_main_benefits": "All main benefits",
+      "jobseeker_support": "Jobseeker Support",
+      "other_main_benefits_incl_youth_payment": "Other Main Benefits (incl. working-age YP/YPP)",
+      "sole_parent_support": "Sole Parent Support",
+      "supported_living_payment": "Supported Living Payment"
     },
     "msd_supplementary_assistance_type": {
       "accommodation_supplement": "Accommodation Supplement (AS)",
