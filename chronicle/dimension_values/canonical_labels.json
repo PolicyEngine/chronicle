@@ -12364,7 +12364,7 @@
     "msd_main_benefit_type": {
       "all_main_benefits": "All main benefits",
       "jobseeker_support": "Jobseeker Support",
-      "other_main_benefits": "Other Main Benefits",
+      "other_main_benefits_incl_youth_payment": "Other Main Benefits (incl. working-age YP/YPP)",
       "sole_parent_support": "Sole Parent Support",
       "supported_living_payment": "Supported Living Payment"
     },

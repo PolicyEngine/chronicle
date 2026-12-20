@@ -15,7 +15,7 @@ dimension_value_labels:
     jobseeker_support: Jobseeker Support
     sole_parent_support: Sole Parent Support
     supported_living_payment: Supported Living Payment
-    other_main_benefits: Other Main Benefits
+    other_main_benefits_incl_youth_payment: Other Main Benefits (incl. working-age YP/YPP)
     all_main_benefits: All main benefits
   msd_main_benefit_age_status:
     working_age: Working-age (18-64 years)
@@ -312,20 +312,20 @@ record_sets:
       value: supported_living_payment
       label: Supported Living Payment
   - <<: *recipient_count
-    measure_id: other_main_benefits_recipients
-    label: Other Main Benefits recipients
+    measure_id: other_main_benefits_incl_youth_payment_recipients
+    label: Other Main Benefits (incl. working-age YP/YPP) recipients
     ordinal: 3
     column: I
-    source_column_id: other_main_benefits_recipients
+    source_column_id: other_main_benefits_incl_youth_payment_recipients
     expected_column_header_row: 5
     expected_column_header: Other Main Benefits
     filters:
-      msd_main_benefit_type: other_main_benefits
+      msd_main_benefit_type: other_main_benefits_incl_youth_payment
     constraints:
     - variable: msd_main_benefit_type
       operator: ==
-      value: other_main_benefits
-      label: Other Main Benefits
+      value: other_main_benefits_incl_youth_payment
+      label: Other Main Benefits (incl. working-age YP/YPP)
   - <<: *recipient_count
     measure_id: all_main_benefits_recipients
     label: All main benefits recipients

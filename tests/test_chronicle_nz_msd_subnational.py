@@ -50,7 +50,7 @@ BENEFIT_COLUMNS = {
     "C": "jobseeker_support",
     "E": "sole_parent_support",
     "G": "supported_living_payment",
-    "I": "other_main_benefits",
+    "I": "other_main_benefits_incl_youth_payment",
     "K": "all_main_benefits",
 }
 GENDER_COLUMNS = {"E": "male", "F": "female", "G": "gender_diverse"}

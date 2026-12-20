@@ -287,7 +287,7 @@ folders:
     status: government
     notes: >-
       The Budget 2026 Estimates of Appropriations workbook on budget.govt.nz
-      covers both Vote Social Development and Vote Revenue.
+      covers both Vote Social Development and Vote Revenue. Separately,
       an24_01_fiscal_totals is fetched from the NZ Treasury Analytics &
       Insights GitHub organisation, a third-party host.
   ucl:
