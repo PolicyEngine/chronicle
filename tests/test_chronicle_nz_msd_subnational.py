@@ -54,7 +54,13 @@ BENEFIT_COLUMNS = {
     "K": "all_main_benefits",
 }
 GENDER_COLUMNS = {"E": "male", "F": "female", "G": "gender_diverse"}
-AGE_COLUMNS = {"H": "18_24", "I": "25_39", "J": "40_54", "K": "55_64"}
+AGE_DIMENSION = "msd_main_benefit_age_group_source_label"
+AGE_COLUMNS = {
+    "H": "18-24 years",
+    "I": "25-39 years",
+    "J": "40-54 years",
+    "K": "55-64 years",
+}
 
 
 @pytest.fixture(scope="module", params=ARTIFACTS)
@@ -181,8 +187,10 @@ def _expected_cells(scope, workbook):
                     filters["msd_main_benefit_type"] = category
                 else:
                     filters["msd_main_benefit_type"] = "all_main_benefits"
-                    axis = "gender" if column in GENDER_COLUMNS else "age_group"
-                    filters[f"msd_main_benefit_{axis}"] = category
+                    if column in AGE_COLUMNS:
+                        filters[AGE_DIMENSION] = category
+                    else:
+                        filters["msd_main_benefit_gender"] = category
                 expected[sheet, f"{column}{row}"] = label, value, filters
     return expected
 
@@ -229,6 +237,9 @@ def test_each_count_matches_its_publisher_cell_and_geography(scope, workbook, ce
         assert fact.value == by_address[key].raw_value == value
         assert build_source_cell_key(by_address[key]) in fact.source_cell_keys
         assert fact.filters == filters
+        assert {(c.variable, c.operator, c.value) for c in fact.constraints} == {
+            (dimension, "==", value) for dimension, value in filters.items()
+        }
         assert fact.layout.groupby_value_label == label
         _check_area(scope, fact.geography, label)
         assert fact.assertion == "observation"
@@ -249,6 +260,21 @@ def test_each_count_matches_its_publisher_cell_and_geography(scope, workbook, ce
         assert coverage.source_period_label == "Jun-26"
         assert coverage.start_date == coverage.end_date == "2026-06-30"
     assert not expected
+
+
+def test_regional_age_groups_match_national_source_labels():
+    regional = load_source_package(_alias("regional"))
+    national = load_source_package(_alias("national"))
+    assert (
+        regional.dimension_labels[AGE_DIMENSION]
+        == national.dimension_labels[AGE_DIMENSION]
+    )
+    for package in (regional, national):
+        assert {
+            spec.filters[AGE_DIMENSION]
+            for spec in package.build_source_record_specs(2026)
+            if AGE_DIMENSION in spec.filters
+        } == set(AGE_COLUMNS.values())
 
 
 def test_working_age_and_unknown_scope_evidence(scope, cells):

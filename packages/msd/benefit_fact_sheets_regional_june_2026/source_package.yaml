@@ -9,7 +9,7 @@ dimension_labels:
   msd_main_benefit_type: Main benefit type
   msd_main_benefit_age_status: Main benefit working-age status
   msd_main_benefit_gender: Main benefit recipient gender
-  msd_main_benefit_age_group: Main benefit recipient age group
+  msd_main_benefit_age_group_source_label: Published main-benefit recipient age group
 dimension_value_labels:
   msd_main_benefit_type:
     jobseeker_support: Jobseeker Support
@@ -23,11 +23,11 @@ dimension_value_labels:
     male: Male
     female: Female
     gender_diverse: Gender Diverse
-  msd_main_benefit_age_group:
-    '18_24': 18-24 years
-    '25_39': 25-39 years
-    '40_54': 40-54 years
-    '55_64': 55-64 years
+  msd_main_benefit_age_group_source_label:
+    18-24 years: 18-24 years
+    25-39 years: 25-39 years
+    40-54 years: 40-54 years
+    55-64 years: 55-64 years
 artifact:
   source_name: msd
   source_table: Quarterly Benefit Fact Sheets - Regional Council Tables, June 2026
@@ -597,11 +597,11 @@ record_sets:
     expected_column_header_row: 8
     expected_column_header: 18-24 years
     filters:
-      msd_main_benefit_age_group: '18_24'
+      msd_main_benefit_age_group_source_label: 18-24 years
     constraints:
-    - variable: msd_main_benefit_age_group
+    - variable: msd_main_benefit_age_group_source_label
       operator: ==
-      value: '18_24'
+      value: 18-24 years
       label: 18-24 years
   - <<: *recipient_count
     measure_id: age_25_39_recipients
@@ -612,11 +612,11 @@ record_sets:
     expected_column_header_row: 8
     expected_column_header: 25-39 years
     filters:
-      msd_main_benefit_age_group: '25_39'
+      msd_main_benefit_age_group_source_label: 25-39 years
     constraints:
-    - variable: msd_main_benefit_age_group
+    - variable: msd_main_benefit_age_group_source_label
       operator: ==
-      value: '25_39'
+      value: 25-39 years
       label: 25-39 years
   - <<: *recipient_count
     measure_id: age_40_54_recipients
@@ -627,11 +627,11 @@ record_sets:
     expected_column_header_row: 8
     expected_column_header: 40-54 years
     filters:
-      msd_main_benefit_age_group: '40_54'
+      msd_main_benefit_age_group_source_label: 40-54 years
     constraints:
-    - variable: msd_main_benefit_age_group
+    - variable: msd_main_benefit_age_group_source_label
       operator: ==
-      value: '40_54'
+      value: 40-54 years
       label: 40-54 years
   - <<: *recipient_count
     measure_id: age_55_64_recipients
@@ -642,9 +642,9 @@ record_sets:
     expected_column_header_row: 8
     expected_column_header: 55-64 years
     filters:
-      msd_main_benefit_age_group: '55_64'
+      msd_main_benefit_age_group_source_label: 55-64 years
     constraints:
-    - variable: msd_main_benefit_age_group
+    - variable: msd_main_benefit_age_group_source_label
       operator: ==
-      value: '55_64'
+      value: 55-64 years
       label: 55-64 years
