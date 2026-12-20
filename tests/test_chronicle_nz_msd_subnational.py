@@ -22,7 +22,6 @@ from chronicle.core import validate_facts
 from chronicle.source_package import (
     SOURCE_PACKAGE_ALIASES,
     load_source_package,
-    read_registered_artifact,
     validate_source_package,
 )
 from chronicle.sources import build_source_cell_key, validate_source_cells
@@ -91,9 +90,8 @@ def test_registered_msd_workbook(scope):
         filename=filename,
         package_path=path,
     )
-    assert key.startswith("raw/nz/msd/")
+    assert key == f"raw/nz/msd/{alias}/2026/{digest}/{filename}"
     assert entry["storage"] == {
-        "local": False,
         "r2": {
             "provider": "r2",
             "bucket": "ledger-raw",
@@ -105,11 +103,8 @@ def test_registered_msd_workbook(scope):
 
 @pytest.fixture(scope="module")
 def workbook(scope):
-    try:
-        content = read_registered_artifact(_manifest(scope), 2026)
-    except FileNotFoundError as error:
-        pytest.skip(f"R2-only source artifact unavailable: {error}")
-    _, digest, size = ARTIFACTS[scope]
+    filename, digest, size = ARTIFACTS[scope]
+    content = (_manifest(scope).parent / filename).read_bytes()
     assert (hashlib.sha256(content).hexdigest(), len(content)) == (digest, size)
     book = openpyxl.load_workbook(BytesIO(content), read_only=True, data_only=True)
     try:
@@ -266,7 +261,9 @@ def test_working_age_and_unknown_scope_evidence(scope, cells):
     assert "working-age Youth Payment/Young Parent Payment" in values[notes, other]
     assert "Chatham Islands" in values[notes, unknown]
     if scope == "ta":
-        assert "working-age recipients" in values["Summary Tables - by client t", "B2"]
+        assert values["Summary Tables - by client t", "B2"] == (
+            "Characteristics of working-age recipients of main benefits - latest quarter"
+        )
         assert values[BENEFITS, "B8"] == "Auckland Super City"
         assert values[BENEFITS, "I31"] == 0
 

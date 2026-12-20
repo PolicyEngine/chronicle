@@ -16,9 +16,6 @@ db/data/ons/nspl_*/NSPL_*.zip
 # are archived in R2 and fetched by sha256 from the publisher when a build needs them
 # (LEDGER_SOURCE_ARTIFACT_FETCH=1 in CI).
 db/data/desnz/lsoa_domestic_*_consumption_2024/LSOA_domestic_*_2010-2024.xlsx
-# MSD's subnational benefit tables are archived in R2 and fetched by SHA-256.
-db/data/msd/benefit_fact_sheets_regional_june_2026/*.xlsx
-db/data/msd/benefit_fact_sheets_ta_june_2026/*.xlsx
 # Raw-only registrations of chronicle#356 that no build parses and that are 9-15 MB:
 # the DESNZ MSOA workbooks and the ONS 2021 rural-urban workbook. R2 holds them.
 db/data/desnz/msoa_domestic_*_consumption_2010_2024/MSOA_domestic_*_2010-2024.xlsx

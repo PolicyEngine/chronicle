@@ -1,4 +1,6 @@
 # Only published counts are selected. National totals and percentages stay as source cells.
+# All facts come from Summary Table - by benefit. Row guards apply to that sheet only.
+# The workbook test checks Summary Tables - by client t!B2 for the working-age scope.
 # TA2025 codes and geography names follow msd/nzs_vp_fact_sheet_june_2026.
 # Each row keeps the exact MSD label, including the separate statistical scope.
 schema_version: ledger.source_package.v1
