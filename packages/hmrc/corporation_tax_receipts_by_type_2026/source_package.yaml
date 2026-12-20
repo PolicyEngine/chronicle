@@ -1,0 +1,1048 @@
+# HMRC Corporation Tax statistics 2026 (Accredited Official Statistics, published 24
+# September 2026), sheet 'Table_1A': Table 1A, Corporate Tax receipts by tax type,
+# financial years 2020-21 to 2025-26, for PolicyEngine/chronicle#484. Written by
+# scripts/build_uk_firm_wave2_ct_packages.py from the workbook wave 1 pinned
+# (db/data/hmrc/corporation_tax_statistics_2026).
+#
+# One record set per financial year. Each row is a tax as HMRC prints it and carries
+# hmrc_corporate_tax_type; 'All Corporate Taxes' is the total-kind row. 'Total onshore and
+# offshore Corporation Tax' is the sum of the onshore and offshore rows, so never sum
+# across hmrc_corporate_tax_type. Concept hmrc.corporate_tax_receipts, GBP million
+# ('Amounts in £ millions', A3), as stored: the sheet displays whole £ millions, but every
+# cell stores more decimal places (B6 stores 49,988.381475620568 and displays 49,988).
+# These are receipts, not the liabilities of Tables 2 to 11: the period is the financial
+# year of receipt, and the sheet says no more about it than its title ('Corporate Tax
+# receipts by type, 2020-21 to 2025-26'). 'Some cells in this table are empty to indicate
+# the tax or charge was not in operation that year' (A4): an empty cell is no fact. 47
+# facts (2020-21: 6, 2021-22: 6, 2022-23: 8, 2023-24: 9, 2024-25: 9, 2025-26: 9).
+#
+# The OBR's October 2026 EFO (obr-efo-receipts-october-2026, table 4.8, cash receipts)
+# prints 2025-26 outturn, in £ billion to three places, for the eight rows above 'All
+# Corporate Taxes'; each equals this sheet's 2025-26 cell to the nearest £ million (the
+# generator checks this). Both are kept: the OBR facts carry the OBR's concepts
+# (obr.cash_receipts.*) and the rounded £ billion figure, these carry HMRC's own cells, so
+# no semantic key is shared. Setting LEAVE_OUT_OBR_OVERLAP in the generator drops these
+# eight 2025-26 cells. Table 1B's Total row is this sheet's 'Total onshore and offshore
+# Corporation Tax' row and is read here only.
+schema_version: ledger.source_package.v1
+package_id: hmrc-corporation-tax-receipts-by-type-2026
+label: 'HMRC Corporation Tax statistics 2026, Table 1A: Corporate Tax receipts by tax type, 2020-21 to
+  2025-26'
+dimension_labels:
+  hmrc_corporate_tax_type: HMRC Corporate Tax type
+dimension_value_labels:
+  hmrc_corporate_tax_type:
+    onshore_corporation_tax: Onshore Corporation Tax (excluding Bank Levy, Bank Surcharge, RPDT and EGL)
+    offshore_corporation_tax: Offshore Corporation Tax (excluding Energy Profits Levy)
+    onshore_and_offshore_corporation_tax: Total onshore and offshore Corporation Tax
+    bank_levy: Bank Levy
+    bank_surcharge: Bank Surcharge
+    residential_property_developer_tax: Residential Property Developer Tax
+    energy_profits_levy: Energy Profits Levy
+    electricity_generator_levy: Electricity Generator Levy
+artifact:
+  source_name: hmrc
+  source_table: 'Corporation Tax statistics 2026, Table 1A: Corporate Tax receipts by tax type'
+  resource_package: db
+  resource_directory: data/hmrc/corporation_tax_statistics_2026
+  manifest: manifest.yaml
+  vintage: corporation_tax_statistics_2026
+  extracted_at: '2026-12-17'
+  extraction_method: ods used-range cell parse of sheet 'Table_1A'
+  parser: ods_used_range
+  artifact_year: 2026
+record_sets:
+- record_set_id: hmrc.ct_statistics_2026.table1a.fy2020_21
+  provenance_class: administrative
+  assertion: observation
+  record_set_spec_id: hmrc.ct_statistics_2026.table1a.fy2020_21.v1
+  source_record_id_prefix: hmrc.ct_statistics_2026.table1a.fy2020_21
+  sheet_name: Table_1A
+  period_type: fiscal_year
+  period: 2020
+  period_coverage:
+    start_date: '2020-04-01'
+    end_date: '2021-03-31'
+    basis: fiscal
+    source_period_label: 2020-21
+    notes: Receipts in the financial year (1 April to 31 March) that heads the column. The sheet says
+      no more about the year than its title, 'Corporate Tax receipts by type, 2020-21 to 2025-26' (Table_1A
+      A1); all tables of the 2026 edition were updated in September 2026 (Cover sheet).
+  geography_id: K02000001
+  geography_level: country
+  geography_name: United Kingdom
+  geography_vintage: current
+  entity: firm
+  entity_role: company
+  domain: corporation_tax
+  groupby_dimension: hmrc_corporate_tax_type
+  rows:
+  - value_id: onshore_corporation_tax
+    label: Onshore Corporation Tax (excluding Bank Levy, Bank Surcharge, RPDT and EGL)
+    ordinal: 0
+    row_number: 6
+    expected_row_header_column: A
+    expected_row_header: Onshore Corporation Tax (excluding BL, BS, RPDT, EGL)
+    table_record_kind: detail
+    filters:
+      hmrc_corporate_tax_type: onshore_corporation_tax
+    constraints:
+    - variable: hmrc_corporate_tax_type
+      operator: ==
+      value: onshore_corporation_tax
+      label: HMRC Corporate Tax type
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: Corporate Tax receipts by type, 2020-21 to 2025-26
+      label: sheet title
+    - column: A
+      row: 3
+      expected_value: Amounts in £ millions
+      label: unit
+    - column: A
+      row: 4
+      expected_value: Some cells in this table are empty to indicate the tax or charge was not in operation
+        that year
+      label: empty-cell key
+    - column: A
+      row: 5
+      expected_value: 'Table 1A: Corporate Tax receipts by tax type'
+      label: table title
+  - value_id: offshore_corporation_tax
+    label: Offshore Corporation Tax (excluding Energy Profits Levy)
+    ordinal: 1
+    row_number: 7
+    expected_row_header_column: A
+    expected_row_header: Offshore Corporation Tax (excluding EPL)
+    table_record_kind: detail
+    filters:
+      hmrc_corporate_tax_type: offshore_corporation_tax
+    constraints:
+    - variable: hmrc_corporate_tax_type
+      operator: ==
+      value: offshore_corporation_tax
+      label: HMRC Corporate Tax type
+  - value_id: onshore_and_offshore_corporation_tax
+    label: Total onshore and offshore Corporation Tax
+    ordinal: 2
+    row_number: 8
+    expected_row_header_column: A
+    expected_row_header: Total onshore and offshore Corporation Tax
+    table_record_kind: subtotal
+    filters:
+      hmrc_corporate_tax_type: onshore_and_offshore_corporation_tax
+    constraints:
+    - variable: hmrc_corporate_tax_type
+      operator: ==
+      value: onshore_and_offshore_corporation_tax
+      label: HMRC Corporate Tax type
+  - value_id: bank_levy
+    label: Bank Levy
+    ordinal: 3
+    row_number: 9
+    expected_row_header_column: A
+    expected_row_header: Bank Levy (BL)
+    table_record_kind: detail
+    filters:
+      hmrc_corporate_tax_type: bank_levy
+    constraints:
+    - variable: hmrc_corporate_tax_type
+      operator: ==
+      value: bank_levy
+      label: HMRC Corporate Tax type
+  - value_id: bank_surcharge
+    label: Bank Surcharge
+    ordinal: 4
+    row_number: 10
+    expected_row_header_column: A
+    expected_row_header: Bank Surcharge (BS)
+    table_record_kind: detail
+    filters:
+      hmrc_corporate_tax_type: bank_surcharge
+    constraints:
+    - variable: hmrc_corporate_tax_type
+      operator: ==
+      value: bank_surcharge
+      label: HMRC Corporate Tax type
+  - value_id: total
+    label: All Corporate Taxes
+    ordinal: 8
+    row_number: 14
+    expected_row_header_column: A
+    expected_row_header: All Corporate Taxes
+    table_record_kind: total
+  measures:
+  - measure_id: receipts
+    label: Corporate Tax receipts, 2020-21
+    ordinal: 0
+    column: B
+    source_column_id: receipts
+    expected_column_header_row: 5
+    expected_column_header: 2020-21
+    concept: hmrc.corporate_tax_receipts
+    source_concept: hmrc.corporate_tax_receipts
+    concept_relation: source_label
+    concept_authority: hmrc
+    concept_evidence_url: https://www.gov.uk/government/statistics/corporation-tax-statistics-2026
+    concept_evidence_notes: 'Table 1A (sheet ''Table_1A''), column B: Corporate Tax receipts by tax type,
+      ''Amounts in £ millions'' (A3). An empty cell means ''the tax or charge was not in operation that
+      year'' (A4) and is no fact.'
+    unit: gbp
+    aggregation: sum
+    value_scale: 1000000
+    expected_cell_type: number
+- record_set_id: hmrc.ct_statistics_2026.table1a.fy2021_22
+  provenance_class: administrative
+  assertion: observation
+  record_set_spec_id: hmrc.ct_statistics_2026.table1a.fy2021_22.v1
+  source_record_id_prefix: hmrc.ct_statistics_2026.table1a.fy2021_22
+  sheet_name: Table_1A
+  period_type: fiscal_year
+  period: 2021
+  period_coverage:
+    start_date: '2021-04-01'
+    end_date: '2022-03-31'
+    basis: fiscal
+    source_period_label: 2021-22
+    notes: Receipts in the financial year (1 April to 31 March) that heads the column. The sheet says
+      no more about the year than its title, 'Corporate Tax receipts by type, 2020-21 to 2025-26' (Table_1A
+      A1); all tables of the 2026 edition were updated in September 2026 (Cover sheet).
+  geography_id: K02000001
+  geography_level: country
+  geography_name: United Kingdom
+  geography_vintage: current
+  entity: firm
+  entity_role: company
+  domain: corporation_tax
+  groupby_dimension: hmrc_corporate_tax_type
+  rows:
+  - value_id: onshore_corporation_tax
+    label: Onshore Corporation Tax (excluding Bank Levy, Bank Surcharge, RPDT and EGL)
+    ordinal: 0
+    row_number: 6
+    expected_row_header_column: A
+    expected_row_header: Onshore Corporation Tax (excluding BL, BS, RPDT, EGL)
+    table_record_kind: detail
+    filters:
+      hmrc_corporate_tax_type: onshore_corporation_tax
+    constraints:
+    - variable: hmrc_corporate_tax_type
+      operator: ==
+      value: onshore_corporation_tax
+      label: HMRC Corporate Tax type
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: Corporate Tax receipts by type, 2020-21 to 2025-26
+      label: sheet title
+    - column: A
+      row: 3
+      expected_value: Amounts in £ millions
+      label: unit
+    - column: A
+      row: 4
+      expected_value: Some cells in this table are empty to indicate the tax or charge was not in operation
+        that year
+      label: empty-cell key
+    - column: A
+      row: 5
+      expected_value: 'Table 1A: Corporate Tax receipts by tax type'
+      label: table title
+  - value_id: offshore_corporation_tax
+    label: Offshore Corporation Tax (excluding Energy Profits Levy)
+    ordinal: 1
+    row_number: 7
+    expected_row_header_column: A
+    expected_row_header: Offshore Corporation Tax (excluding EPL)
+    table_record_kind: detail
+    filters:
+      hmrc_corporate_tax_type: offshore_corporation_tax
+    constraints:
+    - variable: hmrc_corporate_tax_type
+      operator: ==
+      value: offshore_corporation_tax
+      label: HMRC Corporate Tax type
+  - value_id: onshore_and_offshore_corporation_tax
+    label: Total onshore and offshore Corporation Tax
+    ordinal: 2
+    row_number: 8
+    expected_row_header_column: A
+    expected_row_header: Total onshore and offshore Corporation Tax
+    table_record_kind: subtotal
+    filters:
+      hmrc_corporate_tax_type: onshore_and_offshore_corporation_tax
+    constraints:
+    - variable: hmrc_corporate_tax_type
+      operator: ==
+      value: onshore_and_offshore_corporation_tax
+      label: HMRC Corporate Tax type
+  - value_id: bank_levy
+    label: Bank Levy
+    ordinal: 3
+    row_number: 9
+    expected_row_header_column: A
+    expected_row_header: Bank Levy (BL)
+    table_record_kind: detail
+    filters:
+      hmrc_corporate_tax_type: bank_levy
+    constraints:
+    - variable: hmrc_corporate_tax_type
+      operator: ==
+      value: bank_levy
+      label: HMRC Corporate Tax type
+  - value_id: bank_surcharge
+    label: Bank Surcharge
+    ordinal: 4
+    row_number: 10
+    expected_row_header_column: A
+    expected_row_header: Bank Surcharge (BS)
+    table_record_kind: detail
+    filters:
+      hmrc_corporate_tax_type: bank_surcharge
+    constraints:
+    - variable: hmrc_corporate_tax_type
+      operator: ==
+      value: bank_surcharge
+      label: HMRC Corporate Tax type
+  - value_id: total
+    label: All Corporate Taxes
+    ordinal: 8
+    row_number: 14
+    expected_row_header_column: A
+    expected_row_header: All Corporate Taxes
+    table_record_kind: total
+  measures:
+  - measure_id: receipts
+    label: Corporate Tax receipts, 2021-22
+    ordinal: 0
+    column: C
+    source_column_id: receipts
+    expected_column_header_row: 5
+    expected_column_header: 2021-22
+    concept: hmrc.corporate_tax_receipts
+    source_concept: hmrc.corporate_tax_receipts
+    concept_relation: source_label
+    concept_authority: hmrc
+    concept_evidence_url: https://www.gov.uk/government/statistics/corporation-tax-statistics-2026
+    concept_evidence_notes: 'Table 1A (sheet ''Table_1A''), column C: Corporate Tax receipts by tax type,
+      ''Amounts in £ millions'' (A3). An empty cell means ''the tax or charge was not in operation that
+      year'' (A4) and is no fact.'
+    unit: gbp
+    aggregation: sum
+    value_scale: 1000000
+    expected_cell_type: number
+- record_set_id: hmrc.ct_statistics_2026.table1a.fy2022_23
+  provenance_class: administrative
+  assertion: observation
+  record_set_spec_id: hmrc.ct_statistics_2026.table1a.fy2022_23.v1
+  source_record_id_prefix: hmrc.ct_statistics_2026.table1a.fy2022_23
+  sheet_name: Table_1A
+  period_type: fiscal_year
+  period: 2022
+  period_coverage:
+    start_date: '2022-04-01'
+    end_date: '2023-03-31'
+    basis: fiscal
+    source_period_label: 2022-23
+    notes: Receipts in the financial year (1 April to 31 March) that heads the column. The sheet says
+      no more about the year than its title, 'Corporate Tax receipts by type, 2020-21 to 2025-26' (Table_1A
+      A1); all tables of the 2026 edition were updated in September 2026 (Cover sheet).
+  geography_id: K02000001
+  geography_level: country
+  geography_name: United Kingdom
+  geography_vintage: current
+  entity: firm
+  entity_role: company
+  domain: corporation_tax
+  groupby_dimension: hmrc_corporate_tax_type
+  rows:
+  - value_id: onshore_corporation_tax
+    label: Onshore Corporation Tax (excluding Bank Levy, Bank Surcharge, RPDT and EGL)
+    ordinal: 0
+    row_number: 6
+    expected_row_header_column: A
+    expected_row_header: Onshore Corporation Tax (excluding BL, BS, RPDT, EGL)
+    table_record_kind: detail
+    filters:
+      hmrc_corporate_tax_type: onshore_corporation_tax
+    constraints:
+    - variable: hmrc_corporate_tax_type
+      operator: ==
+      value: onshore_corporation_tax
+      label: HMRC Corporate Tax type
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: Corporate Tax receipts by type, 2020-21 to 2025-26
+      label: sheet title
+    - column: A
+      row: 3
+      expected_value: Amounts in £ millions
+      label: unit
+    - column: A
+      row: 4
+      expected_value: Some cells in this table are empty to indicate the tax or charge was not in operation
+        that year
+      label: empty-cell key
+    - column: A
+      row: 5
+      expected_value: 'Table 1A: Corporate Tax receipts by tax type'
+      label: table title
+  - value_id: offshore_corporation_tax
+    label: Offshore Corporation Tax (excluding Energy Profits Levy)
+    ordinal: 1
+    row_number: 7
+    expected_row_header_column: A
+    expected_row_header: Offshore Corporation Tax (excluding EPL)
+    table_record_kind: detail
+    filters:
+      hmrc_corporate_tax_type: offshore_corporation_tax
+    constraints:
+    - variable: hmrc_corporate_tax_type
+      operator: ==
+      value: offshore_corporation_tax
+      label: HMRC Corporate Tax type
+  - value_id: onshore_and_offshore_corporation_tax
+    label: Total onshore and offshore Corporation Tax
+    ordinal: 2
+    row_number: 8
+    expected_row_header_column: A
+    expected_row_header: Total onshore and offshore Corporation Tax
+    table_record_kind: subtotal
+    filters:
+      hmrc_corporate_tax_type: onshore_and_offshore_corporation_tax
+    constraints:
+    - variable: hmrc_corporate_tax_type
+      operator: ==
+      value: onshore_and_offshore_corporation_tax
+      label: HMRC Corporate Tax type
+  - value_id: bank_levy
+    label: Bank Levy
+    ordinal: 3
+    row_number: 9
+    expected_row_header_column: A
+    expected_row_header: Bank Levy (BL)
+    table_record_kind: detail
+    filters:
+      hmrc_corporate_tax_type: bank_levy
+    constraints:
+    - variable: hmrc_corporate_tax_type
+      operator: ==
+      value: bank_levy
+      label: HMRC Corporate Tax type
+  - value_id: bank_surcharge
+    label: Bank Surcharge
+    ordinal: 4
+    row_number: 10
+    expected_row_header_column: A
+    expected_row_header: Bank Surcharge (BS)
+    table_record_kind: detail
+    filters:
+      hmrc_corporate_tax_type: bank_surcharge
+    constraints:
+    - variable: hmrc_corporate_tax_type
+      operator: ==
+      value: bank_surcharge
+      label: HMRC Corporate Tax type
+  - value_id: residential_property_developer_tax
+    label: Residential Property Developer Tax
+    ordinal: 5
+    row_number: 11
+    expected_row_header_column: A
+    expected_row_header: Residential Property Developer Tax (RPDT)
+    table_record_kind: detail
+    filters:
+      hmrc_corporate_tax_type: residential_property_developer_tax
+    constraints:
+    - variable: hmrc_corporate_tax_type
+      operator: ==
+      value: residential_property_developer_tax
+      label: HMRC Corporate Tax type
+  - value_id: energy_profits_levy
+    label: Energy Profits Levy
+    ordinal: 6
+    row_number: 12
+    expected_row_header_column: A
+    expected_row_header: Energy Profits Levy (EPL)
+    table_record_kind: detail
+    filters:
+      hmrc_corporate_tax_type: energy_profits_levy
+    constraints:
+    - variable: hmrc_corporate_tax_type
+      operator: ==
+      value: energy_profits_levy
+      label: HMRC Corporate Tax type
+  - value_id: total
+    label: All Corporate Taxes
+    ordinal: 8
+    row_number: 14
+    expected_row_header_column: A
+    expected_row_header: All Corporate Taxes
+    table_record_kind: total
+  measures:
+  - measure_id: receipts
+    label: Corporate Tax receipts, 2022-23
+    ordinal: 0
+    column: D
+    source_column_id: receipts
+    expected_column_header_row: 5
+    expected_column_header: 2022-23
+    concept: hmrc.corporate_tax_receipts
+    source_concept: hmrc.corporate_tax_receipts
+    concept_relation: source_label
+    concept_authority: hmrc
+    concept_evidence_url: https://www.gov.uk/government/statistics/corporation-tax-statistics-2026
+    concept_evidence_notes: 'Table 1A (sheet ''Table_1A''), column D: Corporate Tax receipts by tax type,
+      ''Amounts in £ millions'' (A3). An empty cell means ''the tax or charge was not in operation that
+      year'' (A4) and is no fact.'
+    unit: gbp
+    aggregation: sum
+    value_scale: 1000000
+    expected_cell_type: number
+- record_set_id: hmrc.ct_statistics_2026.table1a.fy2023_24
+  provenance_class: administrative
+  assertion: observation
+  record_set_spec_id: hmrc.ct_statistics_2026.table1a.fy2023_24.v1
+  source_record_id_prefix: hmrc.ct_statistics_2026.table1a.fy2023_24
+  sheet_name: Table_1A
+  period_type: fiscal_year
+  period: 2023
+  period_coverage:
+    start_date: '2023-04-01'
+    end_date: '2024-03-31'
+    basis: fiscal
+    source_period_label: 2023-24
+    notes: Receipts in the financial year (1 April to 31 March) that heads the column. The sheet says
+      no more about the year than its title, 'Corporate Tax receipts by type, 2020-21 to 2025-26' (Table_1A
+      A1); all tables of the 2026 edition were updated in September 2026 (Cover sheet).
+  geography_id: K02000001
+  geography_level: country
+  geography_name: United Kingdom
+  geography_vintage: current
+  entity: firm
+  entity_role: company
+  domain: corporation_tax
+  groupby_dimension: hmrc_corporate_tax_type
+  rows:
+  - value_id: onshore_corporation_tax
+    label: Onshore Corporation Tax (excluding Bank Levy, Bank Surcharge, RPDT and EGL)
+    ordinal: 0
+    row_number: 6
+    expected_row_header_column: A
+    expected_row_header: Onshore Corporation Tax (excluding BL, BS, RPDT, EGL)
+    table_record_kind: detail
+    filters:
+      hmrc_corporate_tax_type: onshore_corporation_tax
+    constraints:
+    - variable: hmrc_corporate_tax_type
+      operator: ==
+      value: onshore_corporation_tax
+      label: HMRC Corporate Tax type
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: Corporate Tax receipts by type, 2020-21 to 2025-26
+      label: sheet title
+    - column: A
+      row: 3
+      expected_value: Amounts in £ millions
+      label: unit
+    - column: A
+      row: 4
+      expected_value: Some cells in this table are empty to indicate the tax or charge was not in operation
+        that year
+      label: empty-cell key
+    - column: A
+      row: 5
+      expected_value: 'Table 1A: Corporate Tax receipts by tax type'
+      label: table title
+  - value_id: offshore_corporation_tax
+    label: Offshore Corporation Tax (excluding Energy Profits Levy)
+    ordinal: 1
+    row_number: 7
+    expected_row_header_column: A
+    expected_row_header: Offshore Corporation Tax (excluding EPL)
+    table_record_kind: detail
+    filters:
+      hmrc_corporate_tax_type: offshore_corporation_tax
+    constraints:
+    - variable: hmrc_corporate_tax_type
+      operator: ==
+      value: offshore_corporation_tax
+      label: HMRC Corporate Tax type
+  - value_id: onshore_and_offshore_corporation_tax
+    label: Total onshore and offshore Corporation Tax
+    ordinal: 2
+    row_number: 8
+    expected_row_header_column: A
+    expected_row_header: Total onshore and offshore Corporation Tax
+    table_record_kind: subtotal
+    filters:
+      hmrc_corporate_tax_type: onshore_and_offshore_corporation_tax
+    constraints:
+    - variable: hmrc_corporate_tax_type
+      operator: ==
+      value: onshore_and_offshore_corporation_tax
+      label: HMRC Corporate Tax type
+  - value_id: bank_levy
+    label: Bank Levy
+    ordinal: 3
+    row_number: 9
+    expected_row_header_column: A
+    expected_row_header: Bank Levy (BL)
+    table_record_kind: detail
+    filters:
+      hmrc_corporate_tax_type: bank_levy
+    constraints:
+    - variable: hmrc_corporate_tax_type
+      operator: ==
+      value: bank_levy
+      label: HMRC Corporate Tax type
+  - value_id: bank_surcharge
+    label: Bank Surcharge
+    ordinal: 4
+    row_number: 10
+    expected_row_header_column: A
+    expected_row_header: Bank Surcharge (BS)
+    table_record_kind: detail
+    filters:
+      hmrc_corporate_tax_type: bank_surcharge
+    constraints:
+    - variable: hmrc_corporate_tax_type
+      operator: ==
+      value: bank_surcharge
+      label: HMRC Corporate Tax type
+  - value_id: residential_property_developer_tax
+    label: Residential Property Developer Tax
+    ordinal: 5
+    row_number: 11
+    expected_row_header_column: A
+    expected_row_header: Residential Property Developer Tax (RPDT)
+    table_record_kind: detail
+    filters:
+      hmrc_corporate_tax_type: residential_property_developer_tax
+    constraints:
+    - variable: hmrc_corporate_tax_type
+      operator: ==
+      value: residential_property_developer_tax
+      label: HMRC Corporate Tax type
+  - value_id: energy_profits_levy
+    label: Energy Profits Levy
+    ordinal: 6
+    row_number: 12
+    expected_row_header_column: A
+    expected_row_header: Energy Profits Levy (EPL)
+    table_record_kind: detail
+    filters:
+      hmrc_corporate_tax_type: energy_profits_levy
+    constraints:
+    - variable: hmrc_corporate_tax_type
+      operator: ==
+      value: energy_profits_levy
+      label: HMRC Corporate Tax type
+  - value_id: electricity_generator_levy
+    label: Electricity Generator Levy
+    ordinal: 7
+    row_number: 13
+    expected_row_header_column: A
+    expected_row_header: Electricity Generator Levy (EGL)
+    table_record_kind: detail
+    filters:
+      hmrc_corporate_tax_type: electricity_generator_levy
+    constraints:
+    - variable: hmrc_corporate_tax_type
+      operator: ==
+      value: electricity_generator_levy
+      label: HMRC Corporate Tax type
+  - value_id: total
+    label: All Corporate Taxes
+    ordinal: 8
+    row_number: 14
+    expected_row_header_column: A
+    expected_row_header: All Corporate Taxes
+    table_record_kind: total
+  measures:
+  - measure_id: receipts
+    label: Corporate Tax receipts, 2023-24
+    ordinal: 0
+    column: E
+    source_column_id: receipts
+    expected_column_header_row: 5
+    expected_column_header: 2023-24
+    concept: hmrc.corporate_tax_receipts
+    source_concept: hmrc.corporate_tax_receipts
+    concept_relation: source_label
+    concept_authority: hmrc
+    concept_evidence_url: https://www.gov.uk/government/statistics/corporation-tax-statistics-2026
+    concept_evidence_notes: 'Table 1A (sheet ''Table_1A''), column E: Corporate Tax receipts by tax type,
+      ''Amounts in £ millions'' (A3). An empty cell means ''the tax or charge was not in operation that
+      year'' (A4) and is no fact.'
+    unit: gbp
+    aggregation: sum
+    value_scale: 1000000
+    expected_cell_type: number
+- record_set_id: hmrc.ct_statistics_2026.table1a.fy2024_25
+  provenance_class: administrative
+  assertion: observation
+  record_set_spec_id: hmrc.ct_statistics_2026.table1a.fy2024_25.v1
+  source_record_id_prefix: hmrc.ct_statistics_2026.table1a.fy2024_25
+  sheet_name: Table_1A
+  period_type: fiscal_year
+  period: 2024
+  period_coverage:
+    start_date: '2024-04-01'
+    end_date: '2025-03-31'
+    basis: fiscal
+    source_period_label: 2024-25
+    notes: Receipts in the financial year (1 April to 31 March) that heads the column. The sheet says
+      no more about the year than its title, 'Corporate Tax receipts by type, 2020-21 to 2025-26' (Table_1A
+      A1); all tables of the 2026 edition were updated in September 2026 (Cover sheet).
+  geography_id: K02000001
+  geography_level: country
+  geography_name: United Kingdom
+  geography_vintage: current
+  entity: firm
+  entity_role: company
+  domain: corporation_tax
+  groupby_dimension: hmrc_corporate_tax_type
+  rows:
+  - value_id: onshore_corporation_tax
+    label: Onshore Corporation Tax (excluding Bank Levy, Bank Surcharge, RPDT and EGL)
+    ordinal: 0
+    row_number: 6
+    expected_row_header_column: A
+    expected_row_header: Onshore Corporation Tax (excluding BL, BS, RPDT, EGL)
+    table_record_kind: detail
+    filters:
+      hmrc_corporate_tax_type: onshore_corporation_tax
+    constraints:
+    - variable: hmrc_corporate_tax_type
+      operator: ==
+      value: onshore_corporation_tax
+      label: HMRC Corporate Tax type
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: Corporate Tax receipts by type, 2020-21 to 2025-26
+      label: sheet title
+    - column: A
+      row: 3
+      expected_value: Amounts in £ millions
+      label: unit
+    - column: A
+      row: 4
+      expected_value: Some cells in this table are empty to indicate the tax or charge was not in operation
+        that year
+      label: empty-cell key
+    - column: A
+      row: 5
+      expected_value: 'Table 1A: Corporate Tax receipts by tax type'
+      label: table title
+  - value_id: offshore_corporation_tax
+    label: Offshore Corporation Tax (excluding Energy Profits Levy)
+    ordinal: 1
+    row_number: 7
+    expected_row_header_column: A
+    expected_row_header: Offshore Corporation Tax (excluding EPL)
+    table_record_kind: detail
+    filters:
+      hmrc_corporate_tax_type: offshore_corporation_tax
+    constraints:
+    - variable: hmrc_corporate_tax_type
+      operator: ==
+      value: offshore_corporation_tax
+      label: HMRC Corporate Tax type
+  - value_id: onshore_and_offshore_corporation_tax
+    label: Total onshore and offshore Corporation Tax
+    ordinal: 2
+    row_number: 8
+    expected_row_header_column: A
+    expected_row_header: Total onshore and offshore Corporation Tax
+    table_record_kind: subtotal
+    filters:
+      hmrc_corporate_tax_type: onshore_and_offshore_corporation_tax
+    constraints:
+    - variable: hmrc_corporate_tax_type
+      operator: ==
+      value: onshore_and_offshore_corporation_tax
+      label: HMRC Corporate Tax type
+  - value_id: bank_levy
+    label: Bank Levy
+    ordinal: 3
+    row_number: 9
+    expected_row_header_column: A
+    expected_row_header: Bank Levy (BL)
+    table_record_kind: detail
+    filters:
+      hmrc_corporate_tax_type: bank_levy
+    constraints:
+    - variable: hmrc_corporate_tax_type
+      operator: ==
+      value: bank_levy
+      label: HMRC Corporate Tax type
+  - value_id: bank_surcharge
+    label: Bank Surcharge
+    ordinal: 4
+    row_number: 10
+    expected_row_header_column: A
+    expected_row_header: Bank Surcharge (BS)
+    table_record_kind: detail
+    filters:
+      hmrc_corporate_tax_type: bank_surcharge
+    constraints:
+    - variable: hmrc_corporate_tax_type
+      operator: ==
+      value: bank_surcharge
+      label: HMRC Corporate Tax type
+  - value_id: residential_property_developer_tax
+    label: Residential Property Developer Tax
+    ordinal: 5
+    row_number: 11
+    expected_row_header_column: A
+    expected_row_header: Residential Property Developer Tax (RPDT)
+    table_record_kind: detail
+    filters:
+      hmrc_corporate_tax_type: residential_property_developer_tax
+    constraints:
+    - variable: hmrc_corporate_tax_type
+      operator: ==
+      value: residential_property_developer_tax
+      label: HMRC Corporate Tax type
+  - value_id: energy_profits_levy
+    label: Energy Profits Levy
+    ordinal: 6
+    row_number: 12
+    expected_row_header_column: A
+    expected_row_header: Energy Profits Levy (EPL)
+    table_record_kind: detail
+    filters:
+      hmrc_corporate_tax_type: energy_profits_levy
+    constraints:
+    - variable: hmrc_corporate_tax_type
+      operator: ==
+      value: energy_profits_levy
+      label: HMRC Corporate Tax type
+  - value_id: electricity_generator_levy
+    label: Electricity Generator Levy
+    ordinal: 7
+    row_number: 13
+    expected_row_header_column: A
+    expected_row_header: Electricity Generator Levy (EGL)
+    table_record_kind: detail
+    filters:
+      hmrc_corporate_tax_type: electricity_generator_levy
+    constraints:
+    - variable: hmrc_corporate_tax_type
+      operator: ==
+      value: electricity_generator_levy
+      label: HMRC Corporate Tax type
+  - value_id: total
+    label: All Corporate Taxes
+    ordinal: 8
+    row_number: 14
+    expected_row_header_column: A
+    expected_row_header: All Corporate Taxes
+    table_record_kind: total
+  measures:
+  - measure_id: receipts
+    label: Corporate Tax receipts, 2024-25
+    ordinal: 0
+    column: F
+    source_column_id: receipts
+    expected_column_header_row: 5
+    expected_column_header: 2024-25
+    concept: hmrc.corporate_tax_receipts
+    source_concept: hmrc.corporate_tax_receipts
+    concept_relation: source_label
+    concept_authority: hmrc
+    concept_evidence_url: https://www.gov.uk/government/statistics/corporation-tax-statistics-2026
+    concept_evidence_notes: 'Table 1A (sheet ''Table_1A''), column F: Corporate Tax receipts by tax type,
+      ''Amounts in £ millions'' (A3). An empty cell means ''the tax or charge was not in operation that
+      year'' (A4) and is no fact.'
+    unit: gbp
+    aggregation: sum
+    value_scale: 1000000
+    expected_cell_type: number
+- record_set_id: hmrc.ct_statistics_2026.table1a.fy2025_26
+  provenance_class: administrative
+  assertion: observation
+  record_set_spec_id: hmrc.ct_statistics_2026.table1a.fy2025_26.v1
+  source_record_id_prefix: hmrc.ct_statistics_2026.table1a.fy2025_26
+  sheet_name: Table_1A
+  period_type: fiscal_year
+  period: 2025
+  period_coverage:
+    start_date: '2025-04-01'
+    end_date: '2026-03-31'
+    basis: fiscal
+    source_period_label: 2025-26
+    notes: Receipts in the financial year (1 April to 31 March) that heads the column. The sheet says
+      no more about the year than its title, 'Corporate Tax receipts by type, 2020-21 to 2025-26' (Table_1A
+      A1); all tables of the 2026 edition were updated in September 2026 (Cover sheet).
+  geography_id: K02000001
+  geography_level: country
+  geography_name: United Kingdom
+  geography_vintage: current
+  entity: firm
+  entity_role: company
+  domain: corporation_tax
+  groupby_dimension: hmrc_corporate_tax_type
+  rows:
+  - value_id: onshore_corporation_tax
+    label: Onshore Corporation Tax (excluding Bank Levy, Bank Surcharge, RPDT and EGL)
+    ordinal: 0
+    row_number: 6
+    expected_row_header_column: A
+    expected_row_header: Onshore Corporation Tax (excluding BL, BS, RPDT, EGL)
+    table_record_kind: detail
+    filters:
+      hmrc_corporate_tax_type: onshore_corporation_tax
+    constraints:
+    - variable: hmrc_corporate_tax_type
+      operator: ==
+      value: onshore_corporation_tax
+      label: HMRC Corporate Tax type
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: Corporate Tax receipts by type, 2020-21 to 2025-26
+      label: sheet title
+    - column: A
+      row: 3
+      expected_value: Amounts in £ millions
+      label: unit
+    - column: A
+      row: 4
+      expected_value: Some cells in this table are empty to indicate the tax or charge was not in operation
+        that year
+      label: empty-cell key
+    - column: A
+      row: 5
+      expected_value: 'Table 1A: Corporate Tax receipts by tax type'
+      label: table title
+  - value_id: offshore_corporation_tax
+    label: Offshore Corporation Tax (excluding Energy Profits Levy)
+    ordinal: 1
+    row_number: 7
+    expected_row_header_column: A
+    expected_row_header: Offshore Corporation Tax (excluding EPL)
+    table_record_kind: detail
+    filters:
+      hmrc_corporate_tax_type: offshore_corporation_tax
+    constraints:
+    - variable: hmrc_corporate_tax_type
+      operator: ==
+      value: offshore_corporation_tax
+      label: HMRC Corporate Tax type
+  - value_id: onshore_and_offshore_corporation_tax
+    label: Total onshore and offshore Corporation Tax
+    ordinal: 2
+    row_number: 8
+    expected_row_header_column: A
+    expected_row_header: Total onshore and offshore Corporation Tax
+    table_record_kind: subtotal
+    filters:
+      hmrc_corporate_tax_type: onshore_and_offshore_corporation_tax
+    constraints:
+    - variable: hmrc_corporate_tax_type
+      operator: ==
+      value: onshore_and_offshore_corporation_tax
+      label: HMRC Corporate Tax type
+  - value_id: bank_levy
+    label: Bank Levy
+    ordinal: 3
+    row_number: 9
+    expected_row_header_column: A
+    expected_row_header: Bank Levy (BL)
+    table_record_kind: detail
+    filters:
+      hmrc_corporate_tax_type: bank_levy
+    constraints:
+    - variable: hmrc_corporate_tax_type
+      operator: ==
+      value: bank_levy
+      label: HMRC Corporate Tax type
+  - value_id: bank_surcharge
+    label: Bank Surcharge
+    ordinal: 4
+    row_number: 10
+    expected_row_header_column: A
+    expected_row_header: Bank Surcharge (BS)
+    table_record_kind: detail
+    filters:
+      hmrc_corporate_tax_type: bank_surcharge
+    constraints:
+    - variable: hmrc_corporate_tax_type
+      operator: ==
+      value: bank_surcharge
+      label: HMRC Corporate Tax type
+  - value_id: residential_property_developer_tax
+    label: Residential Property Developer Tax
+    ordinal: 5
+    row_number: 11
+    expected_row_header_column: A
+    expected_row_header: Residential Property Developer Tax (RPDT)
+    table_record_kind: detail
+    filters:
+      hmrc_corporate_tax_type: residential_property_developer_tax
+    constraints:
+    - variable: hmrc_corporate_tax_type
+      operator: ==
+      value: residential_property_developer_tax
+      label: HMRC Corporate Tax type
+  - value_id: energy_profits_levy
+    label: Energy Profits Levy
+    ordinal: 6
+    row_number: 12
+    expected_row_header_column: A
+    expected_row_header: Energy Profits Levy (EPL)
+    table_record_kind: detail
+    filters:
+      hmrc_corporate_tax_type: energy_profits_levy
+    constraints:
+    - variable: hmrc_corporate_tax_type
+      operator: ==
+      value: energy_profits_levy
+      label: HMRC Corporate Tax type
+  - value_id: electricity_generator_levy
+    label: Electricity Generator Levy
+    ordinal: 7
+    row_number: 13
+    expected_row_header_column: A
+    expected_row_header: Electricity Generator Levy (EGL)
+    table_record_kind: detail
+    filters:
+      hmrc_corporate_tax_type: electricity_generator_levy
+    constraints:
+    - variable: hmrc_corporate_tax_type
+      operator: ==
+      value: electricity_generator_levy
+      label: HMRC Corporate Tax type
+  - value_id: total
+    label: All Corporate Taxes
+    ordinal: 8
+    row_number: 14
+    expected_row_header_column: A
+    expected_row_header: All Corporate Taxes
+    table_record_kind: total
+  measures:
+  - measure_id: receipts
+    label: Corporate Tax receipts, 2025-26
+    ordinal: 0
+    column: G
+    source_column_id: receipts
+    expected_column_header_row: 5
+    expected_column_header: 2025-26
+    concept: hmrc.corporate_tax_receipts
+    source_concept: hmrc.corporate_tax_receipts
+    concept_relation: source_label
+    concept_authority: hmrc
+    concept_evidence_url: https://www.gov.uk/government/statistics/corporation-tax-statistics-2026
+    concept_evidence_notes: 'Table 1A (sheet ''Table_1A''), column G: Corporate Tax receipts by tax type,
+      ''Amounts in £ millions'' (A3). An empty cell means ''the tax or charge was not in operation that
+      year'' (A4) and is no fact.'
+    unit: gbp
+    aggregation: sum
+    value_scale: 1000000
+    expected_cell_type: number
