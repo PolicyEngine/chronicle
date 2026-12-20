@@ -2,14 +2,19 @@ source_id: treasury
 package_id: treasury-estimates-of-appropriations-2026-27
 dataset: estimates_of_appropriations_2026_27
 source_page: https://www.budget.govt.nz/budget/2026/estimates/data.htm
-table: Expenditure - Budget 2026 Data from the Estimates of Appropriations 2026/27, Vote Social Development
+table: Expenditure - Budget 2026 Data from the Estimates of Appropriations 2026/27, Vote Social Development and Vote Revenue
 published_at: '2026-05-28'
 license: CC BY 4.0
 license_url: https://www.budget.govt.nz/about/copyright.htm
 attribution: The Crown (New Zealand Treasury); written attribution, no reproduction of emblems, logos
   or Coat of Arms.
 license_evidence: Workbook Intro!A13:A14; hub also verified the copyright page on 2026-10-10.
-notes: The XLSX alone supplies facts. The PDF is scope/conditions evidence only. The hub published
+notes: >-
+  The XLSX supplies all Benefits or Related Expenses for Vote Social Development
+  (years ended June 2022–2027) and Vote Revenue (years ended June 2025–2027),
+  plus Vote Revenue's KiwiSaver employee and employer contributions under
+  Non-Departmental Other Expenses for the same three years. The PDF documents
+  scope and conditions for Vote Social Development only. The hub published
   both objects to their declared R2 keys and verified each by SHA-256 on 2026-10-10.
 files:
   scope_evidence:

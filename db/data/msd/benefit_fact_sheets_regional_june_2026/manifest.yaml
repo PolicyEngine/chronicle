@@ -1,0 +1,23 @@
+source_id: msd
+package_id: msd-benefit-fact-sheets-regional-june-2026
+dataset: msd_benefit_fact_sheets_regional_june_2026
+source_page: https://www.msd.govt.nz/about-msd-and-our-work/publications-resources/statistics/benefit/archive-2026.html
+table: Quarterly Benefit Fact Sheets - Regional Council Tables, June 2026
+license: CC BY 4.0
+license_url: https://www.msd.govt.nz/about-msd-and-our-work/tools/copyright-statement.html
+attribution: Ministry of Social Development, New Zealand
+license_evidence: MSD's website copyright statement covers the published data. The workbook states no separate licence.
+notes: June 2026 is the reference quarter. Neither the workbook nor the archive gives a publication date.
+files:
+  2026:
+    filename: quarterly-benefit-fact-sheets-regional-council-tables-june-2026.xlsx
+    source_url: https://www.msd.govt.nz/documents/about-msd-and-our-work/publications-resources/statistics/benefit/2026/quarterly-benefit-fact-sheets-regional-council-tables-june-2026.xlsx
+    sha256: 9d40cf7a9076f99adf575d0b1921226c3e5be1624ce2969f5ab591b834e38ff5
+    size_bytes: 297226
+    fetched_at: '2026-12-19T23:29:54Z'
+    storage:
+      r2:
+        provider: r2
+        bucket: ledger-raw
+        key: raw/nz/msd/msd-benefit-fact-sheets-regional-june-2026/2026/9d40cf7a9076f99adf575d0b1921226c3e5be1624ce2969f5ab591b834e38ff5/quarterly-benefit-fact-sheets-regional-council-tables-june-2026.xlsx
+        uri: r2://ledger-raw/raw/nz/msd/msd-benefit-fact-sheets-regional-june-2026/2026/9d40cf7a9076f99adf575d0b1921226c3e5be1624ce2969f5ab591b834e38ff5/quarterly-benefit-fact-sheets-regional-council-tables-june-2026.xlsx

@@ -1,0 +1,736 @@
+# Only published counts are selected. National totals and percentages stay as source cells.
+# All facts come from Summary Table - by benefit. Row guards apply to that sheet only.
+# The workbook test checks Summary Tables - by client t!B2 for the working-age scope.
+# TA2025 codes and geography names follow msd/nzs_vp_fact_sheet_june_2026.
+# Each row keeps the exact MSD label, including the separate statistical scope.
+schema_version: ledger.source_package.v1
+package_id: msd-benefit-fact-sheets-ta-june-2026
+label: MSD working-age main benefit recipients by Territorial Authority, June 2026
+dimension_labels:
+  msd_main_benefit_territorial_authority: Territorial Authority
+  msd_main_benefit_type: Main benefit type
+  msd_main_benefit_age_status: Main benefit working-age status
+dimension_value_labels:
+  msd_main_benefit_type:
+    jobseeker_support: Jobseeker Support
+    sole_parent_support: Sole Parent Support
+    supported_living_payment: Supported Living Payment
+    other_main_benefits_incl_youth_payment: Other Main Benefits (incl. working-age YP/YPP)
+    all_main_benefits: All main benefits
+  msd_main_benefit_age_status:
+    working_age: Working-age (18-64 years)
+artifact:
+  source_name: msd
+  source_table: Quarterly Benefit Fact Sheets - Territorial Authority Tables, June 2026
+  resource_package: db
+  resource_directory: data/msd/benefit_fact_sheets_ta_june_2026
+  manifest: manifest.yaml
+  vintage: june_2026_quarter
+  extracted_at: '2026-12-19'
+  extraction_method: Direct June 2026 recipient counts from the used ranges of the selected summary worksheet
+  parser: xlsx_used_range
+  artifact_year: 2026
+  sheets:
+  - Contents and notes
+  - Summary Table - by benefit
+  - Summary Tables - by client t
+record_sets:
+- record_set_id: msd_benefit_statistics.month2026_06.working_age_ta_by_benefit
+  record_set_spec_id: msd_benefit_statistics.working_age_ta_by_benefit.v1
+  source_record_id_prefix: msd_benefit_statistics.month2026_06.working_age_ta_by_benefit
+  provenance_class: administrative
+  assertion: observation
+  sheet_name: Summary Table - by benefit
+  period_type: month
+  period: 2026-06
+  period_coverage:
+    basis: calendar
+    source_period_label: Jun-26
+    start_date: '2026-06-30'
+    end_date: '2026-06-30'
+    notes: >-
+      The latest-quarter title and Jun-26 label imply a 30 June 2026 snapshot.
+      MSD randomly rounds counts to base 3 independently of its other releases
+      (Contents and notes!C17). Published totals are retained as printed.
+  geography_id: nz-ta-063
+  geography_level: local_authority
+  geography_name: Ashburton District
+  geography_vintage: ta_2025
+  entity: person
+  entity_role: benefit_recipient
+  domain: benefit_recipients
+  groupby_dimension: msd_main_benefit_territorial_authority
+  shared_filters:
+    msd_main_benefit_age_status: working_age
+  shared_constraints:
+  - variable: msd_main_benefit_age_status
+    operator: ==
+    value: working_age
+    label: Working-age (18-64 years)
+  rows:
+  - <<: &benefit_row
+      expected_row_header_column: B
+      geography_level: local_authority
+      geography_vintage: ta_2025
+      table_record_kind: total
+      guard_cells:
+      - column: B
+        row: 2
+        expected_value: Territorial Authorities by benefit type - latest quarter
+        label: table title
+      - column: C
+        row: 4
+        expected_value: Jun-26
+        label: publisher quarter label
+      - column: B
+        row: 5
+        expected_value: Territorial Authority
+        label: geography column
+      - column: C
+        row: 6
+        expected_value: Number
+        label: recipient count column
+      - column: E
+        row: 6
+        expected_value: Number
+        label: recipient count column
+      - column: G
+        row: 6
+        expected_value: Number
+        label: recipient count column
+      - column: I
+        row: 6
+        expected_value: Number
+        label: recipient count column
+      - column: K
+        row: 6
+        expected_value: Number
+        label: recipient count column
+    value_id: nz-ta-063
+    label: Ashburton District
+    ordinal: 0
+    row_number: 7
+    expected_row_header: Ashburton District
+    geography_id: nz-ta-063
+    geography_name: Ashburton District
+  - <<: *benefit_row
+    value_id: nz-ta-076
+    label: Auckland Super City
+    ordinal: 1
+    row_number: 8
+    expected_row_header: Auckland Super City
+    geography_id: nz-ta-076
+    geography_name: Auckland
+  - <<: *benefit_row
+    value_id: nz-ta-055
+    label: Buller District
+    ordinal: 2
+    row_number: 9
+    expected_row_header: Buller District
+    geography_id: nz-ta-055
+    geography_name: Buller District
+  - <<: *benefit_row
+    value_id: nz-ta-049
+    label: Carterton District
+    ordinal: 3
+    row_number: 10
+    expected_row_header: Carterton District
+    geography_id: nz-ta-049
+    geography_name: Carterton District
+  - <<: *benefit_row
+    value_id: nz-ta-032
+    label: Central Hawke's Bay District
+    ordinal: 4
+    row_number: 11
+    expected_row_header: Central Hawke's Bay District
+    geography_id: nz-ta-032
+    geography_name: Central Hawke's Bay District
+  - <<: *benefit_row
+    value_id: nz-ta-069
+    label: Central Otago District
+    ordinal: 5
+    row_number: 12
+    expected_row_header: Central Otago District
+    geography_id: nz-ta-069
+    geography_name: Central Otago District
+  - <<: *benefit_row
+    value_id: nz-ta-060
+    label: Christchurch City
+    ordinal: 6
+    row_number: 13
+    expected_row_header: Christchurch City
+    geography_id: nz-ta-060
+    geography_name: Christchurch City
+  - <<: *benefit_row
+    value_id: nz-ta-072
+    label: Clutha District
+    ordinal: 7
+    row_number: 14
+    expected_row_header: Clutha District
+    geography_id: nz-ta-072
+    geography_name: Clutha District
+  - <<: *benefit_row
+    value_id: nz-ta-071
+    label: Dunedin City
+    ordinal: 8
+    row_number: 15
+    expected_row_header: Dunedin City
+    geography_id: nz-ta-071
+    geography_name: Dunedin City
+  - <<: *benefit_row
+    value_id: nz-ta-001
+    label: Far North District
+    ordinal: 9
+    row_number: 16
+    expected_row_header: Far North District
+    geography_id: nz-ta-001
+    geography_name: Far North District
+  - <<: *benefit_row
+    value_id: nz-ta-028
+    label: Gisborne District
+    ordinal: 10
+    row_number: 17
+    expected_row_header: Gisborne District
+    geography_id: nz-ta-028
+    geography_name: Gisborne District
+  - <<: *benefit_row
+    value_id: nz-ta-074
+    label: Gore District
+    ordinal: 11
+    row_number: 18
+    expected_row_header: Gore District
+    geography_id: nz-ta-074
+    geography_name: Gore District
+  - <<: *benefit_row
+    value_id: nz-ta-056
+    label: Grey District
+    ordinal: 12
+    row_number: 19
+    expected_row_header: Grey District
+    geography_id: nz-ta-056
+    geography_name: Grey District
+  - <<: *benefit_row
+    value_id: nz-ta-016
+    label: Hamilton City
+    ordinal: 13
+    row_number: 20
+    expected_row_header: Hamilton City
+    geography_id: nz-ta-016
+    geography_name: Hamilton City
+  - <<: *benefit_row
+    value_id: nz-ta-030
+    label: Hastings District
+    ordinal: 14
+    row_number: 21
+    expected_row_header: Hastings District
+    geography_id: nz-ta-030
+    geography_name: Hastings District
+  - <<: *benefit_row
+    value_id: nz-ta-012
+    label: Hauraki District
+    ordinal: 15
+    row_number: 22
+    expected_row_header: Hauraki District
+    geography_id: nz-ta-012
+    geography_name: Hauraki District
+  - <<: *benefit_row
+    value_id: nz-ta-042
+    label: Horowhenua District
+    ordinal: 16
+    row_number: 23
+    expected_row_header: Horowhenua District
+    geography_id: nz-ta-042
+    geography_name: Horowhenua District
+  - <<: *benefit_row
+    value_id: nz-ta-058
+    label: Hurunui District
+    ordinal: 17
+    row_number: 24
+    expected_row_header: Hurunui District
+    geography_id: nz-ta-058
+    geography_name: Hurunui District
+  - <<: *benefit_row
+    value_id: nz-ta-075
+    label: Invercargill City
+    ordinal: 18
+    row_number: 25
+    expected_row_header: Invercargill City
+    geography_id: nz-ta-075
+    geography_name: Invercargill City
+  - <<: *benefit_row
+    value_id: nz-ta-054
+    label: Kaikōura District
+    ordinal: 19
+    row_number: 26
+    expected_row_header: Kaikōura District
+    geography_id: nz-ta-054
+    geography_name: Kaikoura District
+  - <<: *benefit_row
+    value_id: nz-ta-003
+    label: Kaipara District
+    ordinal: 20
+    row_number: 27
+    expected_row_header: Kaipara District
+    geography_id: nz-ta-003
+    geography_name: Kaipara District
+  - <<: *benefit_row
+    value_id: nz-ta-043
+    label: Kāpiti Coast District
+    ordinal: 21
+    row_number: 28
+    expected_row_header: Kāpiti Coast District
+    geography_id: nz-ta-043
+    geography_name: Kapiti Coast District
+  - <<: *benefit_row
+    value_id: nz-ta-026
+    label: Kawerau District
+    ordinal: 22
+    row_number: 29
+    expected_row_header: Kawerau District
+    geography_id: nz-ta-026
+    geography_name: Kawerau District
+  - <<: *benefit_row
+    value_id: nz-ta-046
+    label: Lower Hutt City
+    ordinal: 23
+    row_number: 30
+    expected_row_header: Lower Hutt City
+    geography_id: nz-ta-046
+    geography_name: Lower Hutt City
+  - <<: *benefit_row
+    value_id: nz-ta-065
+    label: Mackenzie District
+    ordinal: 24
+    row_number: 31
+    expected_row_header: Mackenzie District
+    geography_id: nz-ta-065
+    geography_name: Mackenzie District
+  - <<: *benefit_row
+    value_id: nz-ta-039
+    label: Manawatū District
+    ordinal: 25
+    row_number: 32
+    expected_row_header: Manawatū District
+    geography_id: nz-ta-039
+    geography_name: Manawatu District
+  - <<: *benefit_row
+    value_id: nz-ta-053
+    label: Marlborough District
+    ordinal: 26
+    row_number: 33
+    expected_row_header: Marlborough District
+    geography_id: nz-ta-053
+    geography_name: Marlborough District
+  - <<: *benefit_row
+    value_id: nz-ta-048
+    label: Masterton District
+    ordinal: 27
+    row_number: 34
+    expected_row_header: Masterton District
+    geography_id: nz-ta-048
+    geography_name: Masterton District
+  - <<: *benefit_row
+    value_id: nz-ta-015
+    label: Matamata-Piako District
+    ordinal: 28
+    row_number: 35
+    expected_row_header: Matamata-Piako District
+    geography_id: nz-ta-015
+    geography_name: Matamata-Piako District
+  - <<: *benefit_row
+    value_id: nz-ta-031
+    label: Napier City
+    ordinal: 29
+    row_number: 36
+    expected_row_header: Napier City
+    geography_id: nz-ta-031
+    geography_name: Napier City
+  - <<: *benefit_row
+    value_id: nz-ta-052
+    label: Nelson City
+    ordinal: 30
+    row_number: 37
+    expected_row_header: Nelson City
+    geography_id: nz-ta-052
+    geography_name: Nelson City
+  - <<: *benefit_row
+    value_id: nz-ta-033
+    label: New Plymouth District
+    ordinal: 31
+    row_number: 38
+    expected_row_header: New Plymouth District
+    geography_id: nz-ta-033
+    geography_name: New Plymouth District
+  - <<: *benefit_row
+    value_id: nz-ta-027
+    label: Ōpōtiki District
+    ordinal: 32
+    row_number: 39
+    expected_row_header: Ōpōtiki District
+    geography_id: nz-ta-027
+    geography_name: Ōpōtiki District
+  - <<: *benefit_row
+    value_id: nz-ta-018
+    label: Ōtorohanga District
+    ordinal: 33
+    row_number: 40
+    expected_row_header: Ōtorohanga District
+    geography_id: nz-ta-018
+    geography_name: Ōtorohanga District
+  - <<: *benefit_row
+    value_id: nz-ta-040
+    label: Palmerston North City
+    ordinal: 34
+    row_number: 41
+    expected_row_header: Palmerston North City
+    geography_id: nz-ta-040
+    geography_name: Palmerston North City
+  - <<: *benefit_row
+    value_id: nz-ta-044
+    label: Porirua City
+    ordinal: 35
+    row_number: 42
+    expected_row_header: Porirua City
+    geography_id: nz-ta-044
+    geography_name: Porirua City
+  - <<: *benefit_row
+    value_id: nz-ta-070
+    label: Queenstown-Lakes District
+    ordinal: 36
+    row_number: 43
+    expected_row_header: Queenstown-Lakes District
+    geography_id: nz-ta-070
+    geography_name: Queenstown-Lakes District
+  - <<: *benefit_row
+    value_id: nz-ta-038
+    label: Rangitikei District
+    ordinal: 37
+    row_number: 44
+    expected_row_header: Rangitikei District
+    geography_id: nz-ta-038
+    geography_name: Rangitikei District
+  - <<: *benefit_row
+    value_id: nz-ta-024
+    label: Rotorua District
+    ordinal: 38
+    row_number: 45
+    expected_row_header: Rotorua District
+    geography_id: nz-ta-024
+    geography_name: Rotorua District
+  - <<: *benefit_row
+    value_id: nz-ta-036
+    label: Ruapehu District
+    ordinal: 39
+    row_number: 46
+    expected_row_header: Ruapehu District
+    geography_id: nz-ta-036
+    geography_name: Ruapehu District
+  - <<: *benefit_row
+    value_id: nz-ta-062
+    label: Selwyn District
+    ordinal: 40
+    row_number: 47
+    expected_row_header: Selwyn District
+    geography_id: nz-ta-062
+    geography_name: Selwyn District
+  - <<: *benefit_row
+    value_id: nz-ta-035
+    label: South Taranaki District
+    ordinal: 41
+    row_number: 48
+    expected_row_header: South Taranaki District
+    geography_id: nz-ta-035
+    geography_name: South Taranaki District
+  - <<: *benefit_row
+    value_id: nz-ta-019
+    label: South Waikato District
+    ordinal: 42
+    row_number: 49
+    expected_row_header: South Waikato District
+    geography_id: nz-ta-019
+    geography_name: South Waikato District
+  - <<: *benefit_row
+    value_id: nz-ta-050
+    label: South Wairarapa District
+    ordinal: 43
+    row_number: 50
+    expected_row_header: South Wairarapa District
+    geography_id: nz-ta-050
+    geography_name: South Wairarapa District
+  - <<: *benefit_row
+    value_id: nz-ta-073
+    label: Southland District
+    ordinal: 44
+    row_number: 51
+    expected_row_header: Southland District
+    geography_id: nz-ta-073
+    geography_name: Southland District
+  - <<: *benefit_row
+    value_id: nz-ta-034
+    label: Stratford District
+    ordinal: 45
+    row_number: 52
+    expected_row_header: Stratford District
+    geography_id: nz-ta-034
+    geography_name: Stratford District
+  - <<: *benefit_row
+    value_id: nz-ta-041
+    label: Tararua District
+    ordinal: 46
+    row_number: 53
+    expected_row_header: Tararua District
+    geography_id: nz-ta-041
+    geography_name: Tararua District
+  - <<: *benefit_row
+    value_id: nz-ta-051
+    label: Tasman District
+    ordinal: 47
+    row_number: 54
+    expected_row_header: Tasman District
+    geography_id: nz-ta-051
+    geography_name: Tasman District
+  - <<: *benefit_row
+    value_id: nz-ta-021
+    label: Taupō District
+    ordinal: 48
+    row_number: 55
+    expected_row_header: Taupō District
+    geography_id: nz-ta-021
+    geography_name: Taupo District
+  - <<: *benefit_row
+    value_id: nz-ta-023
+    label: Tauranga City
+    ordinal: 49
+    row_number: 56
+    expected_row_header: Tauranga City
+    geography_id: nz-ta-023
+    geography_name: Tauranga City
+  - <<: *benefit_row
+    value_id: nz-ta-011
+    label: Thames-Coromandel District
+    ordinal: 50
+    row_number: 57
+    expected_row_header: Thames-Coromandel District
+    geography_id: nz-ta-011
+    geography_name: Thames-Coromandel District
+  - <<: *benefit_row
+    value_id: nz-ta-064
+    label: Timaru District
+    ordinal: 51
+    row_number: 58
+    expected_row_header: Timaru District
+    geography_id: nz-ta-064
+    geography_name: Timaru District
+  - <<: *benefit_row
+    value_id: nz-ta-045
+    label: Upper Hutt City
+    ordinal: 52
+    row_number: 59
+    expected_row_header: Upper Hutt City
+    geography_id: nz-ta-045
+    geography_name: Upper Hutt City
+  - <<: *benefit_row
+    value_id: nz-ta-013
+    label: Waikato District
+    ordinal: 53
+    row_number: 60
+    expected_row_header: Waikato District
+    geography_id: nz-ta-013
+    geography_name: Waikato District
+  - <<: *benefit_row
+    value_id: nz-ta-059
+    label: Waimakariri District
+    ordinal: 54
+    row_number: 61
+    expected_row_header: Waimakariri District
+    geography_id: nz-ta-059
+    geography_name: Waimakariri District
+  - <<: *benefit_row
+    value_id: nz-ta-066
+    label: Waimate District
+    ordinal: 55
+    row_number: 62
+    expected_row_header: Waimate District
+    geography_id: nz-ta-066
+    geography_name: Waimate District
+  - <<: *benefit_row
+    value_id: nz-ta-017
+    label: Waipā District
+    ordinal: 56
+    row_number: 63
+    expected_row_header: Waipā District
+    geography_id: nz-ta-017
+    geography_name: Waipa District
+  - <<: *benefit_row
+    value_id: nz-ta-029
+    label: Wairoa District
+    ordinal: 57
+    row_number: 64
+    expected_row_header: Wairoa District
+    geography_id: nz-ta-029
+    geography_name: Wairoa District
+  - <<: *benefit_row
+    value_id: nz-ta-068
+    label: Waitaki District
+    ordinal: 58
+    row_number: 65
+    expected_row_header: Waitaki District
+    geography_id: nz-ta-068
+    geography_name: Waitaki District
+  - <<: *benefit_row
+    value_id: nz-ta-020
+    label: Waitomo District
+    ordinal: 59
+    row_number: 66
+    expected_row_header: Waitomo District
+    geography_id: nz-ta-020
+    geography_name: Waitomo District
+  - <<: *benefit_row
+    value_id: nz-ta-047
+    label: Wellington City
+    ordinal: 60
+    row_number: 67
+    expected_row_header: Wellington City
+    geography_id: nz-ta-047
+    geography_name: Wellington City
+  - <<: *benefit_row
+    value_id: nz-ta-022
+    label: Western Bay Of Plenty District
+    ordinal: 61
+    row_number: 68
+    expected_row_header: Western Bay Of Plenty District
+    geography_id: nz-ta-022
+    geography_name: Western Bay of Plenty District
+  - <<: *benefit_row
+    value_id: nz-ta-057
+    label: Westland District
+    ordinal: 62
+    row_number: 69
+    expected_row_header: Westland District
+    geography_id: nz-ta-057
+    geography_name: Westland District
+  - <<: *benefit_row
+    value_id: nz-ta-025
+    label: Whakatāne District
+    ordinal: 63
+    row_number: 70
+    expected_row_header: Whakatāne District
+    geography_id: nz-ta-025
+    geography_name: Whakatane District
+  - <<: *benefit_row
+    value_id: nz-ta-037
+    label: Whanganui District
+    ordinal: 64
+    row_number: 71
+    expected_row_header: Whanganui District
+    geography_id: nz-ta-037
+    geography_name: Whanganui District
+  - <<: *benefit_row
+    value_id: nz-ta-002
+    label: Whangārei District
+    ordinal: 65
+    row_number: 72
+    expected_row_header: Whangārei District
+    geography_id: nz-ta-002
+    geography_name: Whangarei District
+  - <<: *benefit_row
+    value_id: other_unknown
+    label: Other/Unknown
+    ordinal: 66
+    row_number: 73
+    expected_row_header: Other/Unknown
+    geography_id: nz-msd-ta-other-unknown
+    geography_name: Other/Unknown
+    geography_level: statistical_scope
+    geography_vintage: msd_ta_other_unknown
+  measures:
+  - <<: &recipient_count
+      concept: msd.main_benefit_recipients
+      source_concept: msd.main_benefit_recipients
+      concept_relation: source_label
+      concept_authority: msd
+      concept_evidence_url: https://www.msd.govt.nz/documents/about-msd-and-our-work/publications-resources/statistics/benefit/2026/quarterly-benefit-fact-sheets-ta-tables-june-2026.xlsx
+      concept_evidence_notes: >-
+        Summary Tables - by client t!B2 identifies the population as working-age recipients
+        of main benefits. MSD defines working age as 18-64 years (Contents and notes!C11).
+        Other Main Benefits includes Emergency Benefit and working-age Youth Payment and
+        Young Parent Payment (B31). Other/Unknown includes Chatham Islands, Area Outside
+        Territorial Authorities and Unknown Territorial Authority (C22).
+      unit: count
+      aggregation: sum
+      value_scale: 1
+      expected_cell_type: number
+    measure_id: jobseeker_support_recipients
+    label: Jobseeker Support recipients
+    ordinal: 0
+    column: C
+    source_column_id: jobseeker_support_recipients
+    expected_column_header_row: 5
+    expected_column_header: Jobseeker Support
+    filters:
+      msd_main_benefit_type: jobseeker_support
+    constraints:
+    - variable: msd_main_benefit_type
+      operator: ==
+      value: jobseeker_support
+      label: Jobseeker Support
+  - <<: *recipient_count
+    measure_id: sole_parent_support_recipients
+    label: Sole Parent Support recipients
+    ordinal: 1
+    column: E
+    source_column_id: sole_parent_support_recipients
+    expected_column_header_row: 5
+    expected_column_header: Sole Parent Support
+    filters:
+      msd_main_benefit_type: sole_parent_support
+    constraints:
+    - variable: msd_main_benefit_type
+      operator: ==
+      value: sole_parent_support
+      label: Sole Parent Support
+  - <<: *recipient_count
+    measure_id: supported_living_payment_recipients
+    label: Supported Living Payment recipients
+    ordinal: 2
+    column: G
+    source_column_id: supported_living_payment_recipients
+    expected_column_header_row: 5
+    expected_column_header: Supported Living Payment
+    filters:
+      msd_main_benefit_type: supported_living_payment
+    constraints:
+    - variable: msd_main_benefit_type
+      operator: ==
+      value: supported_living_payment
+      label: Supported Living Payment
+  - <<: *recipient_count
+    measure_id: other_main_benefits_incl_youth_payment_recipients
+    label: Other Main Benefits (incl. working-age YP/YPP) recipients
+    ordinal: 3
+    column: I
+    source_column_id: other_main_benefits_incl_youth_payment_recipients
+    expected_column_header_row: 5
+    expected_column_header: Other Main Benefits
+    filters:
+      msd_main_benefit_type: other_main_benefits_incl_youth_payment
+    constraints:
+    - variable: msd_main_benefit_type
+      operator: ==
+      value: other_main_benefits_incl_youth_payment
+      label: Other Main Benefits (incl. working-age YP/YPP)
+  - <<: *recipient_count
+    measure_id: all_main_benefits_recipients
+    label: All main benefits recipients
+    ordinal: 4
+    column: K
+    source_column_id: all_main_benefits_recipients
+    expected_column_header_row: 5
+    expected_column_header: Total
+    filters:
+      msd_main_benefit_type: all_main_benefits
+    constraints:
+    - variable: msd_main_benefit_type
+      operator: ==
+      value: all_main_benefits
+      label: All main benefits
