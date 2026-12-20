@@ -173,6 +173,9 @@ folders:
   msd:
     publisher: Ministry of Social Development (New Zealand)
     status: government
+    notes: >-
+      MSD publishes the June 2026 Benefit Fact Sheets for regional councils
+      and territorial authorities on its own website.
   nbb:
     publisher: National Bank of Belgium
     status: edge_case
@@ -283,6 +286,8 @@ folders:
     publisher: The Treasury (New Zealand)
     status: government
     notes: >-
+      The Budget 2026 Estimates of Appropriations workbook on budget.govt.nz
+      covers both Vote Social Development and Vote Revenue. Separately,
       an24_01_fiscal_totals is fetched from the NZ Treasury Analytics &
       Insights GitHub organisation, a third-party host.
   ucl:
