@@ -6229,6 +6229,364 @@ def test_enrichment_is_planned_exactly_when_the_grammar_admits_it(
     assert bsc.registry_agreement_problems(catalog, staged) == []
 
 
+# --- handed-over keys at the docket call site (2026-10-18) -------------------
+#
+# Finding L2 of the chronicle#360 round-2 review (pre-existing). When a
+# catalog row carried a UUID other than its key's binding, resolve_uuid
+# planned the gated remint (revive the key if retired, then supersede it to
+# the row's UUID) even when the key was retired and had handed its lineage
+# over through a succeeds event. The grammar refuses to revive such a key,
+# so staging rejected the plan before any write. A docket entry that gains
+# a country reaches this: it re-keys a geography-free placeholder row onto
+# the country key. An unused row UUID can start a new lineage there.
+
+LINEAGE = "agency.lineage"
+RECLAIM_NOTE = "identity re-established after its lineage was handed over"
+_B = {"concept": LINEAGE, "geography": US_UNDECLARED, "entity": None}
+_E = {"concept": LINEAGE, "geography": US_UNDECLARED, "entity": ECONOMY}
+_US_ENTRY = {"series": LINEAGE, "cadence": "monthly",
+             "extras": {"country": "US", "targetUnit": "percent"}}
+
+
+def _b_handed_to_e() -> list[dict]:
+    """The reviewer's repro: B minted on U1, retired, succeeded by E."""
+    return [
+        dict(_B, uuid=U1),
+        dict(_B, uuid=U1, retired=True, note=CHAIN_NOTE),
+        dict(_E, uuid=U1, succeeds=_B),
+    ]
+
+
+def test_a_curated_row_uuid_reclaims_a_handed_over_key(
+    tmp_path: pathlib.Path,
+) -> None:
+    # The catalog holds a geography-free docket row carrying a hand-edited,
+    # unregistered U2, and the docket entry gains country US, so the row
+    # re-keys onto B. Base planned revive B + supersede B -> U2, and staging
+    # refused both ("revives a consumed lineage", then "share uuid").
+    # U2 starts B's new lineage through a reclaim, which needs no
+    # ceremony because no live binding changes.
+    events = _b_handed_to_e()
+    registry = _registry(tmp_path, events)
+    assert not registry.is_live(_key(_B)) and _key(_B) in registry.consumed
+    assert _owner(registry, U2) is None
+    catalog, plan = _build(
+        tmp_path, [], existing={"series": [_docket_row(LINEAGE, U2, None)]},
+        registry_entries=events, docket={"series": [_US_ENTRY]},
+    )
+    (row,) = catalog["series"]
+    assert (_key(row), row["uuid"], row["status"]) == (
+        _key(_B), U2, "docket-only"
+    )
+    assert plan["enrich_retires"] == plan["revives"] == plan["supersedes"] == []
+    assert [bsc.UuidRegistry.render_entry(e) for e in plan["mints"]] == [
+        bsc.UuidRegistry.render_entry(
+            dict(_B, uuid=U2, reclaimed=True, note=RECLAIM_NOTE)
+        )
+    ]
+    # E has no row in this synthetic catalog, so its live binding is the
+    # one gated event, as on base.
+    assert [(_key(e), e["uuid"]) for e in plan["retire_pending"]] == [
+        (_key(_E), U1)
+    ]
+    for event in plan["retire_pending"]:
+        event["note"] = "synthetic gate approval"
+    staged = registry.stage(_plan_events(plan))
+    assert staged.is_live(_key(_B)) and staged.binding(_key(_B)) == U2
+    assert _key(_B) not in staged.consumed  # an ordinary lineage again
+    assert staged.binding(_key(_E)) == U1  # U1 stays with its lineage
+    assert bsc.registry_agreement_problems(catalog, staged) == []
+
+
+def test_a_handed_over_key_reclaims_the_row_uuid_through_main(
+    tmp_path: pathlib.Path,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    # The same move end to end, with E's observation withdrawn (E retired)
+    # so nothing else changes: main writes exactly the reclaim without
+    # --allow-remint, --check passes, and a rerun is byte-idempotent.
+    events = _b_handed_to_e() + [
+        dict(_E, uuid=U1, retired=True, note="observation withdrawn upstream"),
+    ]
+    argv = _repo(tmp_path, [], seed={"series": [_US_ENTRY]})
+    _registry(tmp_path, events)
+    (tmp_path / "catalog.json").write_text(
+        json.dumps({"series": [_docket_row(LINEAGE, U2, None)]}) + "\n",
+        encoding="utf-8",
+    )
+    assert bsc.main(argv + ["--check"]) == 1  # the reclaim is unrecorded
+    assert "identities missing from the registry" in capsys.readouterr().err
+    assert bsc.main(argv) == 0
+    assert bsc.main(argv + ["--check"]) == 0
+    assert [
+        (_key(e), e["uuid"], _event_kind(e), e.get("note"))
+        for e in _registry_lines(tmp_path)[len(events):]
+    ] == [(_key(_B), U2, "reclaimed", RECLAIM_NOTE)]
+    (row,) = json.loads((tmp_path / "catalog.json").read_text())["series"]
+    assert (_key(row), row["uuid"], row["status"]) == (
+        _key(_B), U2, "docket-only"
+    )
+    snapshot = (
+        (tmp_path / "catalog.json").read_bytes(),
+        (tmp_path / "registry.jsonl").read_bytes(),
+    )
+    assert bsc.main(argv) == 0
+    assert (
+        (tmp_path / "catalog.json").read_bytes(),
+        (tmp_path / "registry.jsonl").read_bytes(),
+    ) == snapshot
+
+
+def test_a_curated_alias_reclaim_can_enrich_on_first_print(
+    tmp_path: pathlib.Path,
+) -> None:
+    events = _b_handed_to_e() + [
+        dict(_E, uuid=U1, retired=True, note="observation withdrawn upstream"),
+    ]
+    argv = _repo(tmp_path, [], seed={"series": [_US_ENTRY]})
+    _registry(tmp_path, events)
+    catalog_path = tmp_path / "catalog.json"
+    prior = dict(_docket_row("agency.elsewhere", U2, None),
+                 aliases=[LINEAGE, "agency.other_spelling"])
+    catalog_path.write_text(json.dumps({"series": [prior]}) + "\n")
+
+    assert bsc.main(argv) == 0
+    catalog = json.loads(catalog_path.read_text())
+    (row,) = catalog["series"]
+    assert (_key(row), row["uuid"]) == (_key(_B), U2)
+    assert row["aliases"] == ["agency.other_spelling"]
+    assert catalog["ambiguous_aliases"] == []
+
+    # Match the reclaimed placeholder by its canonical concept at a finer
+    # identity, as the first observation does.
+    (tmp_path / "obs.jsonl").write_text(json.dumps(_row(LINEAGE)) + "\n")
+    assert bsc.main(argv) == 0
+    assert bsc.main(argv + ["--check"]) == 0
+    (row,) = json.loads(catalog_path.read_text())["series"]
+    assert (row["status"], row["uuid"]) == ("observed", U2)
+    assert [(_event_kind(e), e["uuid"])
+            for e in _registry_lines(tmp_path)[len(events):]] == [
+        ("reclaimed", U2), ("retired", U2), ("succeeds", U2),
+    ]
+
+
+def test_a_handed_over_key_can_succeed_an_eligible_placeholder(
+    tmp_path: pathlib.Path,
+) -> None:
+    predecessor = _mint(LINEAGE, U2)
+    events = _b_handed_to_e() + [
+        dict(_E, uuid=U1, retired=True, note="observation withdrawn upstream"),
+        predecessor,
+    ]
+    catalog, plan = _build(
+        tmp_path, [], existing={"series": [_docket_row(LINEAGE, U2, None)]},
+        registry_entries=events, docket={"series": [_US_ENTRY]},
+    )
+    planned = _plan_events(plan)
+    assert [(_key(e), _event_kind(e), e["uuid"]) for e in planned] == [
+        (_key(predecessor), "retired", U2), (_key(_B), "succeeds", U2),
+    ]
+    staged = _registry(tmp_path, events).stage(planned)
+    assert _key(_B) in staged.consumed
+    assert staged.binding(_key(_E)) == U1
+    assert bsc.registry_agreement_problems(catalog, staged) == []
+
+
+def test_a_registered_row_uuid_never_reclaims_a_handed_over_key(
+    tmp_path: pathlib.Path,
+) -> None:
+    # A reclaim needs a UUID new to the registry. When the row carries one
+    # the registry already knows (here U3, B's own uuid before a curated
+    # remint), the builder refuses at plan time naming the cause, with or
+    # without --allow-remint, and leaves both artifacts untouched. Base
+    # refused too, but blamed a supersede. The remedy the refusal names
+    # works: delete the row, and the builder reclaims B on a fresh UUID.
+    bystander = _row("bls.cps.unemployment_rate")
+    argv = _repo(tmp_path, [bystander], seed={"series": []})
+    assert bsc.main(argv) == 0
+    events = _registry_lines(tmp_path) + [
+        dict(_B, uuid=U3),
+        dict(_B, uuid=U1, supersedes=U3,
+             note="curated remint of the placeholder"),
+        dict(_B, uuid=U1, retired=True, note=CHAIN_NOTE),
+        dict(_E, uuid=U1, succeeds=_B),
+        dict(_E, uuid=U1, retired=True, note="observation withdrawn upstream"),
+    ]
+    _registry(tmp_path, events)
+    catalog = json.loads((tmp_path / "catalog.json").read_text())
+    catalog["series"].append(_docket_row(LINEAGE, U3, None))
+    (tmp_path / "catalog.json").write_text(
+        json.dumps(catalog, indent=2) + "\n", encoding="utf-8"
+    )
+    (tmp_path / "seed.json").write_text(
+        json.dumps({"series": [_US_ENTRY]}), encoding="utf-8"
+    )
+    catalog_before = (tmp_path / "catalog.json").read_bytes()
+    registry_before = (tmp_path / "registry.jsonl").read_bytes()
+    for flags in ([], ["--allow-remint", "--remint-note", "curated"]):
+        with pytest.raises(
+            SystemExit, match="a reclaimed identity is a NEW series"
+        ) as refused:
+            bsc.main(argv + flags)
+        assert "handed its lineage over" in str(refused.value)
+        assert (tmp_path / "catalog.json").read_bytes() == catalog_before
+        assert (tmp_path / "registry.jsonl").read_bytes() == registry_before
+
+    catalog["series"] = [r for r in catalog["series"] if r["concept"] != LINEAGE]
+    (tmp_path / "catalog.json").write_text(
+        json.dumps(catalog, indent=2) + "\n", encoding="utf-8"
+    )
+    assert bsc.main(argv) == 0
+    assert bsc.main(argv + ["--check"]) == 0
+    (reclaim,) = _registry_lines(tmp_path)[len(events):]
+    assert (_key(reclaim), _event_kind(reclaim)) == (_key(_B), "reclaimed")
+    assert reclaim["uuid"] not in {U1, U3}
+    (row,) = [
+        r for r in json.loads((tmp_path / "catalog.json").read_text())["series"]
+        if r["concept"] == LINEAGE
+    ]
+    assert (_key(row), row["uuid"]) == (_key(_B), reclaim["uuid"])
+
+
+def _docket_identity(country: str | None) -> dict:
+    """The identity a docket entry for _GEN_CONCEPT keys its row under."""
+    geography = (
+        None if country is None
+        else bsc._identity_geography(bsc.COUNTRY_GEOGRAPHY[country])
+    )
+    return {"concept": _GEN_CONCEPT, "geography": geography, "entity": None}
+
+
+@settings(
+    max_examples=400,
+    deadline=None,
+    suppress_health_check=[HealthCheck.function_scoped_fixture],
+)
+@given(data=st.data())
+def test_docket_enrichment_is_planned_exactly_when_the_grammar_admits_it(
+    tmp_path_factory: pytest.TempPathFactory, data: st.DataObject
+) -> None:
+    """The differential above, at the docket call site.
+
+    A docket entry keys its row by its own name and country. This arm
+    covers a placeholder re-keyed onto a retired, consumed key (finding
+    L2) and a placeholder matched through a curated alias. Sample admitted
+    histories, single existing rows carrying registered or unregistered
+    UUIDs, and entries declaring no country, US or GB. A hop is planned
+    exactly when the grammar admits it, every plan stages and agrees with
+    the catalog, a refusal is a plan-time diagnostic, and without a hop the
+    row takes its key's binding or a UUID new to the registry.
+    """
+    tmp_path = tmp_path_factory.mktemp("docket-differential")
+    registry = _generated_registry(data)
+    # A docket hop starts from the live geography-free placeholder. When
+    # the history lacks one, sometimes mint it (a move the grammar checks).
+    root = _docket_identity(None)
+    unused = [u for u in _GEN_UUIDS if _owner(registry, u) is None]
+    if _key(root) not in registry.latest and unused and data.draw(
+        st.booleans(), label="mint the geography-free placeholder"
+    ):
+        registry = registry.stage(
+            [dict(root, uuid=data.draw(st.sampled_from(unused)))]
+        )
+    (tmp_path / "registry.jsonl").write_bytes(registry.raw)
+
+    def handed_over(key: tuple[str, str, str]) -> bool:
+        return key in registry.consumed and not registry.is_live(key)
+
+    # Entries whose key handed over and retired are weighted up most, then
+    # entries whose key a hop could land on (unbound or retired).
+    countries = []
+    for option in (None, "US", "GB"):
+        key = _key(_docket_identity(option))
+        weight = 9 if handed_over(key) else 2 if registry.is_live(key) else 4
+        countries += [option] * weight
+    country = data.draw(st.sampled_from(countries), label="country")
+    target = _docket_identity(country)
+    target_key = _key(target)
+    row_concept = data.draw(
+        st.sampled_from([_GEN_CONCEPT] * 4 + [_GEN_OTHER]), label="row concept"
+    )
+    placeholders = [
+        e for e in registry.latest.values()
+        if e["concept"] == row_concept and e["entity"] is None
+    ]
+    live = [e for e in placeholders if not e.get("retired")]
+    unused = [u for u in _GEN_UUIDS if _owner(registry, u) is None]
+    candidates = (
+        [(e["geography"], e["uuid"]) for e in live] * 8
+        + [(e["geography"], e["uuid"]) for e in live
+           if _key(e) in registry.consumed] * 16
+        # The live geography-free placeholder, which a country hands over.
+        + [(None, e["uuid"]) for e in live if e["geography"] is None] * 16
+        + [(e["geography"], e["uuid"]) for e in placeholders] * 2
+        # A hand-edited UUID the registry never met, on a row the entry
+        # re-keys (geography-free) or keeps where it is.
+        + [(g, u) for g in (None, target["geography"]) for u in unused] * 4
+        + [(g, u) for g in _PLACEHOLDER_GEOS for u in _GEN_UUIDS]
+    )
+    geography, row_uuid = data.draw(st.sampled_from(candidates))
+    placeholder = {"concept": row_concept, "geography": geography,
+                   "entity": None}
+    retire = dict(placeholder, uuid=row_uuid, retired=True, note=CHAIN_NOTE)
+    succeed = dict(target, uuid=row_uuid, succeeds=placeholder)
+    try:
+        registry.stage([retire, succeed])
+        admitted = True
+    except SystemExit:
+        admitted = False
+    if handed_over(target_key) and row_uuid != registry.binding(target_key):
+        hypothesis_event(
+            "entry key handed over; row uuid "
+            + ("unregistered" if _owner(registry, row_uuid) is None
+               else "registered")
+        )
+    hypothesis_event(f"admitted={admitted}")
+    row = _docket_row(row_concept, row_uuid, geography)
+    if row_concept != _GEN_CONCEPT:
+        row["aliases"] = [_GEN_CONCEPT]
+    extras = {"targetUnit": "percent"}
+    if country is not None:
+        extras["country"] = country
+    entry = {"series": _GEN_CONCEPT, "cadence": "monthly", "extras": extras}
+    try:
+        catalog, plan = _build(
+            tmp_path, [], existing={"series": [row]},
+            docket={"series": [entry]},
+        )
+    except SystemExit as exc:
+        assert not admitted, exc
+        assert any(
+            diagnostic in str(exc)
+            for diagnostic in (
+                "explicit ceremony",
+                "superseding UUIDs must be new",
+                "a reclaimed identity is a NEW series",
+                "hands over at most once",
+                "never crosses concepts",
+            )
+        ), exc
+        return
+    hop = [e for e in plan["mints"] if "succeeds" in e]
+    assert bool(hop) == admitted
+    (built,) = catalog["series"]
+    assert _key(built) == target_key
+    if admitted:
+        assert built["uuid"] == row_uuid
+        assert [
+            bsc.UuidRegistry.render_entry(e)
+            for e in plan["enrich_retires"] + hop
+        ] == [bsc.UuidRegistry.render_entry(e) for e in (retire, succeed)]
+    else:
+        assert built["uuid"] == registry.binding(target_key) or (
+            _owner(registry, built["uuid"]) is None
+        )
+    for event in plan["supersedes"] + plan["retire_pending"]:
+        event["note"] = "generated ceremony"
+    staged = registry.stage(_plan_events(plan))
+    assert bsc.registry_agreement_problems(catalog, staged) == []
+
+
 def test_a_malformed_event_kind_is_reported_not_raised() -> None:
     series = [{"uuid": _anchor_uuid(0), "concept": "a.series",
                "geography": _ANCHOR_FULL_GEOS[0], "entity": _ANCHOR_ENTITIES[0]}]
