@@ -1,0 +1,31 @@
+source_id: dbt
+package_id: dbt-business-population-estimates-2025
+dataset: dbt_dbt-business-population-estimates-2025
+source_page: https://www.gov.uk/government/statistics/business-population-estimates-2025
+table: 'Business population estimates for the UK and regions 2025: detailed tables (published
+  2 October 2025)'
+license: Open Government Licence v3.0
+license_url: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+attribution: 'Source: Department for Business and Trade, Business population estimates 2025.
+  Contains public sector information licensed under the Open Government Licence v3.0.'
+license_evidence: 'The GOV.UK publication page (https://www.gov.uk/government/statistics/business-population-estimates-2025)
+  states: ''All content is available under the Open Government Licence v3.0, except where
+  otherwise stated.'''
+license_verified_at: '2026-12-14'
+files:
+  2025:
+    filename: BPE_2025_detailed_tables.xlsx
+    source_url: https://assets.publishing.service.gov.uk/media/68dbccc9c487360cc70c9f4e/BPE_2025_detailed_tables.xlsx
+    sha256: 223790dfd61d41d5866b747f2ea24535cef0db754ee261ae9a2d88bba9f478d7
+    size_bytes: 634622
+    fetched_at: '2026-12-14T10:10:49+00:00'
+    storage:
+      r2:
+        provider: r2
+        bucket: ledger-raw
+        key: raw/uk/dbt/dbt-business-population-estimates-2025/2025/223790dfd61d41d5866b747f2ea24535cef0db754ee261ae9a2d88bba9f478d7/BPE_2025_detailed_tables.xlsx
+        uri: r2://ledger-raw/raw/uk/dbt/dbt-business-population-estimates-2025/2025/223790dfd61d41d5866b747f2ea24535cef0db754ee261ae9a2d88bba9f478d7/BPE_2025_detailed_tables.xlsx
+registration_kind: source_facts
+provenance_notes: Downloaded from source_url on 14 December 2026 for this registration; the
+  sha256 and size match the pin in Microcosm's UK firm fixture firm_bpe_2025, whose provenance
+  records the same link.

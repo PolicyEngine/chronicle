@@ -201,7 +201,7 @@ def test_uk_bundle_drift_message_is_unchanged(monkeypatch):
 
     assert str(excinfo.value) == (
         "UK_BUNDLE_SOURCES drifted from UK-prefixed SOURCE_PACKAGE_ALIASES: "
-        "missing=['desnz-energy-trends-domestic-electricity-2026'], "
+        "missing=['dbt-bpe-2025-table-1'], "
         "extra=['zz-planted-uk-package']"
     )
 

@@ -1460,6 +1460,50 @@ SOURCE_PACKAGE_ALIASES = {
     "ons-uk-business-firm-sector-targets-2025": Path(
         "ons/uk_business_firm_sector_targets_2025"
     ),
+    # PolicyEngine/chronicle#483, UK firm sources wave 1.
+    "ons-uk-business-legal-status-industry-employment-2025": Path(
+        "ons/uk_business_legal_status_industry_employment_2025"
+    ),
+    "ons-uk-business-legal-status-industry-turnover-2025": Path(
+        "ons/uk_business_legal_status_industry_turnover_2025"
+    ),
+    "ons-uk-business-legal-status-region-turnover-2025": Path(
+        "ons/uk_business_legal_status_region_turnover_2025"
+    ),
+    "ons-supply-use-industry-accounts-margins-2024": Path(
+        "ons/supply_use_industry_accounts_margins_2024"
+    ),
+    "ons-public-sector-employment-by-industry-june-2026": Path(
+        "ons/public_sector_employment_by_industry_june_2026"
+    ),
+    "ons-ashe-pay-by-employer-size-2003-2015": Path(
+        "ons/ashe_pay_by_employer_size_2003_2015"
+    ),
+    # PolicyEngine/chronicle#483, UK firm sources wave 1: the downloaded files.
+    "dbt-bpe-2025-table-1": Path("dbt/bpe_2025_table1_private_sector_size"),
+    "dbt-bpe-2025-table-2": Path("dbt/bpe_2025_table2_whole_economy_size"),
+    "dbt-bpe-2025-table-3": Path("dbt/bpe_2025_table3_legal_status_size"),
+    "dbt-bpe-2025-table-5": Path("dbt/bpe_2025_table5_industry_size"),
+    "hmrc-corporation-tax-liability-bands-2026": Path(
+        "hmrc/corporation_tax_liability_bands_2026"
+    ),
+    "hmrc-corporation-tax-sic-sections-2026": Path(
+        "hmrc/corporation_tax_sic_sections_2026"
+    ),
+    "hmrc-rd-tax-credits-2026": Path("hmrc/rd_tax_credits_2026"),
+    "hmrc-employment-allowance-take-up-2024-25": Path(
+        "hmrc/employment_allowance_take_up_2024_25"
+    ),
+    "ons-ashe-table4-annual-pay-gross-2025-revised": Path(
+        "ons/ashe_table4_annual_pay_gross_2025_revised"
+    ),
+    "voa-ndr-rv-bands-sector-england-wales-2026": Path(
+        "voa/ndr_rv_bands_sector_england_wales_2026"
+    ),
+    "voa-ndr-rv-bands-sector-england-2026": Path(
+        "voa/ndr_rv_bands_sector_england_2026"
+    ),
+    "voa-ndr-rv-bands-sector-wales-2026": Path("voa/ndr_rv_bands_sector_wales_2026"),
     "usda-fns-nslp-national-monthly": Path("usda_fns/nslp_national_monthly"),
     "usda-fns-nslp-state-cash-payments": Path("usda_fns/nslp_state_cash_payments"),
     "usda-fns-sbp-national-monthly": Path("usda_fns/sbp_national_monthly"),

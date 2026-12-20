@@ -1,0 +1,3152 @@
+# HMRC Corporation Tax statistics 2026 (Accredited Official Statistics, published 24
+# September 2026), sheet 'Tables_9A,B': Table 9A, total Corporation Tax liability per
+# liability band, and Table 9B, the number of companies per band, financial years 2019-20
+# to 2024-25, for PolicyEngine/chronicle#483. Written by
+# scripts/build_uk_firm_wave1b_packages.py from the pinned workbook, which
+# hmrc-corporation-tax-sic-sections-2026 shares.
+#
+# One record set per table and financial year. Each row is a liability band as printed
+# (the bands are in £, A4); Table 9B also prints the band 0, the companies with more than
+# £0 tax payable (filter hmrc_ct_liability_status: positive) and all companies who
+# submitted a tax return (the total row). Table 9A's total is the total-kind row of its
+# record sets. 180 facts.
+#
+# Liability is GBP million as published: Table 9A states no unit, and its total equals
+# Table 6A's, which is in £ millions, in every year (checked by the generator). Company
+# counts are rounded to the nearest 5 (A3). The two totals Tables 6A and 6B repeat are
+# read here once. The firm build reads the 2024-25 column; every printed year is
+# registered.
+schema_version: ledger.source_package.v1
+package_id: hmrc-corporation-tax-liability-bands-2026
+label: 'HMRC Corporation Tax statistics 2026, Tables 9A and 9B: tax liability and number of companies
+  by liability band, 2019-20 to 2024-25'
+dimension_labels:
+  hmrc_ct_liability_band: Corporation Tax liability band
+  hmrc_ct_liability_status: Corporation Tax liability status
+dimension_value_labels:
+  hmrc_ct_liability_band:
+    zero: Liability band 0 (£)
+    over_0_100: Liability band >0-100 (£)
+    over_100_500: Liability band >100-500 (£)
+    over_500_1000: Liability band >500-1,000 (£)
+    over_1000_5000: Liability band >1,000-5,000 (£)
+    over_5000_10000: Liability band >5,000-10,000 (£)
+    over_10000_50000: Liability band >10,000-50,000 (£)
+    over_50000_100000: Liability band >50,000-100,000 (£)
+    over_100000_500000: Liability band >100,000-500,000 (£)
+    over_500000_1m: Liability band >500,000-1m (£)
+    over_1m_5m: Liability band >1m-5m (£)
+    over_5m_10m: Liability band >5m-10m (£)
+    over_10m_50m: Liability band >10m-50m (£)
+    over_50m: Liability band >50m (£)
+  hmrc_ct_liability_status:
+    positive: Companies with more than £0 tax payable
+artifact:
+  source_name: hmrc
+  source_table: 'Corporation Tax statistics 2026, Tables 9A and 9B: tax liability and companies by liability
+    band'
+  resource_package: db
+  resource_directory: data/hmrc/corporation_tax_statistics_2026
+  manifest: manifest.yaml
+  vintage: corporation_tax_statistics_2026
+  extracted_at: '2026-12-14'
+  extraction_method: ods used-range cell parse of sheet 'Tables_9A,B'
+  parser: ods_used_range
+  artifact_year: 2026
+record_sets:
+- record_set_id: hmrc.ct_statistics_2026.table9a.fy2019_20
+  provenance_class: administrative
+  assertion: observation
+  record_set_spec_id: hmrc.ct_statistics_2026.table9a.fy2019_20.v1
+  source_record_id_prefix: hmrc.ct_statistics_2026.table9a.fy2019_20
+  sheet_name: Tables_9A,B
+  period_type: fiscal_year
+  period: 2019
+  period_coverage:
+    start_date: '2019-04-01'
+    end_date: '2020-03-31'
+    basis: fiscal
+    source_period_label: 2019-20
+    notes: HMRC labels the column by financial year (1 April to 31 March); all tables of the 2026 edition
+      were updated in September 2026 (Cover sheet).
+  geography_id: K02000001
+  geography_level: country
+  geography_name: United Kingdom
+  geography_vintage: current
+  entity: firm
+  entity_role: company
+  domain: corporation_tax
+  groupby_dimension: hmrc_ct_liability_band
+  rows:
+  - value_id: over_0_100
+    label: Liability band >0-100 (£)
+    ordinal: 0
+    row_number: 6
+    expected_row_header_column: A
+    expected_row_header: '>0-100'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_0_100
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_0_100
+      label: Corporation Tax liability band
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: Tax liability by band, 2019-20 to 2024-25
+      label: sheet title
+    - column: A
+      row: 4
+      expected_value: Values of the bands are in £
+      label: band units
+    - column: A
+      row: 5
+      expected_value: 'Table 9A: Total tax liability per band'
+      label: table title
+  - value_id: over_100_500
+    label: Liability band >100-500 (£)
+    ordinal: 1
+    row_number: 7
+    expected_row_header_column: A
+    expected_row_header: '>100-500'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_100_500
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_100_500
+      label: Corporation Tax liability band
+  - value_id: over_500_1000
+    label: Liability band >500-1,000 (£)
+    ordinal: 2
+    row_number: 8
+    expected_row_header_column: A
+    expected_row_header: '>500-1,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_500_1000
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_500_1000
+      label: Corporation Tax liability band
+  - value_id: over_1000_5000
+    label: Liability band >1,000-5,000 (£)
+    ordinal: 3
+    row_number: 9
+    expected_row_header_column: A
+    expected_row_header: '>1,000-5,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_1000_5000
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_1000_5000
+      label: Corporation Tax liability band
+  - value_id: over_5000_10000
+    label: Liability band >5,000-10,000 (£)
+    ordinal: 4
+    row_number: 10
+    expected_row_header_column: A
+    expected_row_header: '>5,000-10,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_5000_10000
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_5000_10000
+      label: Corporation Tax liability band
+  - value_id: over_10000_50000
+    label: Liability band >10,000-50,000 (£)
+    ordinal: 5
+    row_number: 11
+    expected_row_header_column: A
+    expected_row_header: '>10,000-50,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_10000_50000
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_10000_50000
+      label: Corporation Tax liability band
+  - value_id: over_50000_100000
+    label: Liability band >50,000-100,000 (£)
+    ordinal: 6
+    row_number: 12
+    expected_row_header_column: A
+    expected_row_header: '>50,000-100,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_50000_100000
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_50000_100000
+      label: Corporation Tax liability band
+  - value_id: over_100000_500000
+    label: Liability band >100,000-500,000 (£)
+    ordinal: 7
+    row_number: 13
+    expected_row_header_column: A
+    expected_row_header: '>100,000-500,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_100000_500000
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_100000_500000
+      label: Corporation Tax liability band
+  - value_id: over_500000_1m
+    label: Liability band >500,000-1m (£)
+    ordinal: 8
+    row_number: 14
+    expected_row_header_column: A
+    expected_row_header: '>500,000-1m'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_500000_1m
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_500000_1m
+      label: Corporation Tax liability band
+  - value_id: over_1m_5m
+    label: Liability band >1m-5m (£)
+    ordinal: 9
+    row_number: 15
+    expected_row_header_column: A
+    expected_row_header: '>1m-5m'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_1m_5m
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_1m_5m
+      label: Corporation Tax liability band
+  - value_id: over_5m_10m
+    label: Liability band >5m-10m (£)
+    ordinal: 10
+    row_number: 16
+    expected_row_header_column: A
+    expected_row_header: '>5m-10m'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_5m_10m
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_5m_10m
+      label: Corporation Tax liability band
+  - value_id: over_10m_50m
+    label: Liability band >10m-50m (£)
+    ordinal: 11
+    row_number: 17
+    expected_row_header_column: A
+    expected_row_header: '>10m-50m'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_10m_50m
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_10m_50m
+      label: Corporation Tax liability band
+  - value_id: over_50m
+    label: Liability band >50m (£)
+    ordinal: 12
+    row_number: 18
+    expected_row_header_column: A
+    expected_row_header: '>50m'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_50m
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_50m
+      label: Corporation Tax liability band
+  - value_id: total
+    label: All companies
+    ordinal: 13
+    row_number: 19
+    expected_row_header_column: A
+    expected_row_header: Total
+    table_record_kind: total
+  measures:
+  - measure_id: liability
+    label: Corporation Tax liability, 2019-20
+    ordinal: 0
+    column: B
+    source_column_id: liability
+    expected_column_header_row: 5
+    expected_column_header: 2019-20
+    concept: hmrc.ct_liability
+    source_concept: hmrc.ct_liability
+    concept_relation: source_label
+    concept_authority: hmrc
+    concept_evidence_url: https://www.gov.uk/government/statistics/corporation-tax-statistics-2026
+    concept_evidence_notes: 'The tables'' ''tax liability'' is onshore and offshore Corporation Tax: each
+      year''s Table 9A and Table 6A totals equal Table 2A''s ''Total onshore and offshore Corporation
+      Tax'' row, and Table 9B''s ''Companies with > £0 tax payable'' row equals Table 2B''s (sheet Tables_2A,B,
+      rows 8 and 18; the generator checks both). Tables 2A and 6A are ''in £ millions'' (A3 of each sheet);
+      Table 9A itself states only that ''Values of the bands are in £'' (A4).'
+    unit: gbp
+    aggregation: sum
+    value_scale: 1000000
+    expected_cell_type: number
+- record_set_id: hmrc.ct_statistics_2026.table9b.fy2019_20
+  provenance_class: administrative
+  assertion: observation
+  record_set_spec_id: hmrc.ct_statistics_2026.table9b.fy2019_20.v1
+  source_record_id_prefix: hmrc.ct_statistics_2026.table9b.fy2019_20
+  sheet_name: Tables_9A,B
+  period_type: fiscal_year
+  period: 2019
+  period_coverage:
+    start_date: '2019-04-01'
+    end_date: '2020-03-31'
+    basis: fiscal
+    source_period_label: 2019-20
+    notes: HMRC labels the column by financial year (1 April to 31 March); all tables of the 2026 edition
+      were updated in September 2026 (Cover sheet).
+  geography_id: K02000001
+  geography_level: country
+  geography_name: United Kingdom
+  geography_vintage: current
+  entity: firm
+  entity_role: company
+  domain: corporation_tax
+  groupby_dimension: hmrc_ct_liability_band
+  rows:
+  - value_id: zero
+    label: Liability band 0 (£)
+    ordinal: 0
+    row_number: 21
+    expected_row_header_column: A
+    expected_row_header: '0'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: zero
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: zero
+      label: Corporation Tax liability band
+    guard_cells:
+    - column: A
+      row: 3
+      expected_value: The first table presents the total tax liability per band, the second table by the
+        number of companies per band rounded to the nearest 5
+      label: sheet description
+    - column: A
+      row: 20
+      expected_value: 'Table 9B: Number of companies per band'
+      label: table title
+  - value_id: over_0_100
+    label: Liability band >0-100 (£)
+    ordinal: 1
+    row_number: 22
+    expected_row_header_column: A
+    expected_row_header: '>0-100'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_0_100
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_0_100
+      label: Corporation Tax liability band
+  - value_id: over_100_500
+    label: Liability band >100-500 (£)
+    ordinal: 2
+    row_number: 23
+    expected_row_header_column: A
+    expected_row_header: '>100-500'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_100_500
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_100_500
+      label: Corporation Tax liability band
+  - value_id: over_500_1000
+    label: Liability band >500-1,000 (£)
+    ordinal: 3
+    row_number: 24
+    expected_row_header_column: A
+    expected_row_header: '>500-1,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_500_1000
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_500_1000
+      label: Corporation Tax liability band
+  - value_id: over_1000_5000
+    label: Liability band >1,000-5,000 (£)
+    ordinal: 4
+    row_number: 25
+    expected_row_header_column: A
+    expected_row_header: '>1,000-5,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_1000_5000
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_1000_5000
+      label: Corporation Tax liability band
+  - value_id: over_5000_10000
+    label: Liability band >5,000-10,000 (£)
+    ordinal: 5
+    row_number: 26
+    expected_row_header_column: A
+    expected_row_header: '>5,000-10,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_5000_10000
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_5000_10000
+      label: Corporation Tax liability band
+  - value_id: over_10000_50000
+    label: Liability band >10,000-50,000 (£)
+    ordinal: 6
+    row_number: 27
+    expected_row_header_column: A
+    expected_row_header: '>10,000-50,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_10000_50000
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_10000_50000
+      label: Corporation Tax liability band
+  - value_id: over_50000_100000
+    label: Liability band >50,000-100,000 (£)
+    ordinal: 7
+    row_number: 28
+    expected_row_header_column: A
+    expected_row_header: '>50,000-100,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_50000_100000
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_50000_100000
+      label: Corporation Tax liability band
+  - value_id: over_100000_500000
+    label: Liability band >100,000-500,000 (£)
+    ordinal: 8
+    row_number: 29
+    expected_row_header_column: A
+    expected_row_header: '>100,000-500,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_100000_500000
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_100000_500000
+      label: Corporation Tax liability band
+  - value_id: over_500000_1m
+    label: Liability band >500,000-1m (£)
+    ordinal: 9
+    row_number: 30
+    expected_row_header_column: A
+    expected_row_header: '>500,000-1m'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_500000_1m
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_500000_1m
+      label: Corporation Tax liability band
+  - value_id: over_1m_5m
+    label: Liability band >1m-5m (£)
+    ordinal: 10
+    row_number: 31
+    expected_row_header_column: A
+    expected_row_header: '>1m-5m'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_1m_5m
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_1m_5m
+      label: Corporation Tax liability band
+  - value_id: over_5m_10m
+    label: Liability band >5m-10m (£)
+    ordinal: 11
+    row_number: 32
+    expected_row_header_column: A
+    expected_row_header: '>5m-10m'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_5m_10m
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_5m_10m
+      label: Corporation Tax liability band
+  - value_id: over_10m_50m
+    label: Liability band >10m-50m (£)
+    ordinal: 12
+    row_number: 33
+    expected_row_header_column: A
+    expected_row_header: '>10m-50m'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_10m_50m
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_10m_50m
+      label: Corporation Tax liability band
+  - value_id: over_50m
+    label: Liability band >50m (£)
+    ordinal: 13
+    row_number: 34
+    expected_row_header_column: A
+    expected_row_header: '>50m'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_50m
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_50m
+      label: Corporation Tax liability band
+  - value_id: positive
+    label: Companies with more than £0 tax payable
+    ordinal: 14
+    row_number: 35
+    expected_row_header_column: A
+    expected_row_header: Companies with > £0 tax payable
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_status: positive
+    constraints:
+    - variable: hmrc_ct_liability_status
+      operator: ==
+      value: positive
+      label: Corporation Tax liability status
+  - value_id: total
+    label: All companies
+    ordinal: 15
+    row_number: 36
+    expected_row_header_column: A
+    expected_row_header: All companies who submitted a tax return
+    table_record_kind: total
+  measures:
+  - measure_id: companies
+    label: Number of companies, 2019-20
+    ordinal: 0
+    column: B
+    source_column_id: companies
+    expected_column_header_row: 20
+    expected_column_header: 2019-20
+    concept: hmrc.ct_companies
+    source_concept: hmrc.ct_companies
+    concept_relation: source_label
+    concept_authority: hmrc
+    concept_evidence_url: https://www.gov.uk/government/statistics/corporation-tax-statistics-2026
+    concept_evidence_notes: Companies, 'rounded to the nearest 5' (A3 of the sheet).
+    unit: count
+    aggregation: sum
+    expected_cell_type: number
+- record_set_id: hmrc.ct_statistics_2026.table9a.fy2020_21
+  provenance_class: administrative
+  assertion: observation
+  record_set_spec_id: hmrc.ct_statistics_2026.table9a.fy2020_21.v1
+  source_record_id_prefix: hmrc.ct_statistics_2026.table9a.fy2020_21
+  sheet_name: Tables_9A,B
+  period_type: fiscal_year
+  period: 2020
+  period_coverage:
+    start_date: '2020-04-01'
+    end_date: '2021-03-31'
+    basis: fiscal
+    source_period_label: 2020-21
+    notes: HMRC labels the column by financial year (1 April to 31 March); all tables of the 2026 edition
+      were updated in September 2026 (Cover sheet).
+  geography_id: K02000001
+  geography_level: country
+  geography_name: United Kingdom
+  geography_vintage: current
+  entity: firm
+  entity_role: company
+  domain: corporation_tax
+  groupby_dimension: hmrc_ct_liability_band
+  rows:
+  - value_id: over_0_100
+    label: Liability band >0-100 (£)
+    ordinal: 0
+    row_number: 6
+    expected_row_header_column: A
+    expected_row_header: '>0-100'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_0_100
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_0_100
+      label: Corporation Tax liability band
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: Tax liability by band, 2019-20 to 2024-25
+      label: sheet title
+    - column: A
+      row: 4
+      expected_value: Values of the bands are in £
+      label: band units
+    - column: A
+      row: 5
+      expected_value: 'Table 9A: Total tax liability per band'
+      label: table title
+  - value_id: over_100_500
+    label: Liability band >100-500 (£)
+    ordinal: 1
+    row_number: 7
+    expected_row_header_column: A
+    expected_row_header: '>100-500'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_100_500
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_100_500
+      label: Corporation Tax liability band
+  - value_id: over_500_1000
+    label: Liability band >500-1,000 (£)
+    ordinal: 2
+    row_number: 8
+    expected_row_header_column: A
+    expected_row_header: '>500-1,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_500_1000
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_500_1000
+      label: Corporation Tax liability band
+  - value_id: over_1000_5000
+    label: Liability band >1,000-5,000 (£)
+    ordinal: 3
+    row_number: 9
+    expected_row_header_column: A
+    expected_row_header: '>1,000-5,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_1000_5000
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_1000_5000
+      label: Corporation Tax liability band
+  - value_id: over_5000_10000
+    label: Liability band >5,000-10,000 (£)
+    ordinal: 4
+    row_number: 10
+    expected_row_header_column: A
+    expected_row_header: '>5,000-10,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_5000_10000
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_5000_10000
+      label: Corporation Tax liability band
+  - value_id: over_10000_50000
+    label: Liability band >10,000-50,000 (£)
+    ordinal: 5
+    row_number: 11
+    expected_row_header_column: A
+    expected_row_header: '>10,000-50,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_10000_50000
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_10000_50000
+      label: Corporation Tax liability band
+  - value_id: over_50000_100000
+    label: Liability band >50,000-100,000 (£)
+    ordinal: 6
+    row_number: 12
+    expected_row_header_column: A
+    expected_row_header: '>50,000-100,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_50000_100000
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_50000_100000
+      label: Corporation Tax liability band
+  - value_id: over_100000_500000
+    label: Liability band >100,000-500,000 (£)
+    ordinal: 7
+    row_number: 13
+    expected_row_header_column: A
+    expected_row_header: '>100,000-500,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_100000_500000
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_100000_500000
+      label: Corporation Tax liability band
+  - value_id: over_500000_1m
+    label: Liability band >500,000-1m (£)
+    ordinal: 8
+    row_number: 14
+    expected_row_header_column: A
+    expected_row_header: '>500,000-1m'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_500000_1m
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_500000_1m
+      label: Corporation Tax liability band
+  - value_id: over_1m_5m
+    label: Liability band >1m-5m (£)
+    ordinal: 9
+    row_number: 15
+    expected_row_header_column: A
+    expected_row_header: '>1m-5m'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_1m_5m
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_1m_5m
+      label: Corporation Tax liability band
+  - value_id: over_5m_10m
+    label: Liability band >5m-10m (£)
+    ordinal: 10
+    row_number: 16
+    expected_row_header_column: A
+    expected_row_header: '>5m-10m'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_5m_10m
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_5m_10m
+      label: Corporation Tax liability band
+  - value_id: over_10m_50m
+    label: Liability band >10m-50m (£)
+    ordinal: 11
+    row_number: 17
+    expected_row_header_column: A
+    expected_row_header: '>10m-50m'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_10m_50m
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_10m_50m
+      label: Corporation Tax liability band
+  - value_id: over_50m
+    label: Liability band >50m (£)
+    ordinal: 12
+    row_number: 18
+    expected_row_header_column: A
+    expected_row_header: '>50m'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_50m
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_50m
+      label: Corporation Tax liability band
+  - value_id: total
+    label: All companies
+    ordinal: 13
+    row_number: 19
+    expected_row_header_column: A
+    expected_row_header: Total
+    table_record_kind: total
+  measures:
+  - measure_id: liability
+    label: Corporation Tax liability, 2020-21
+    ordinal: 0
+    column: C
+    source_column_id: liability
+    expected_column_header_row: 5
+    expected_column_header: 2020-21
+    concept: hmrc.ct_liability
+    source_concept: hmrc.ct_liability
+    concept_relation: source_label
+    concept_authority: hmrc
+    concept_evidence_url: https://www.gov.uk/government/statistics/corporation-tax-statistics-2026
+    concept_evidence_notes: 'The tables'' ''tax liability'' is onshore and offshore Corporation Tax: each
+      year''s Table 9A and Table 6A totals equal Table 2A''s ''Total onshore and offshore Corporation
+      Tax'' row, and Table 9B''s ''Companies with > £0 tax payable'' row equals Table 2B''s (sheet Tables_2A,B,
+      rows 8 and 18; the generator checks both). Tables 2A and 6A are ''in £ millions'' (A3 of each sheet);
+      Table 9A itself states only that ''Values of the bands are in £'' (A4).'
+    unit: gbp
+    aggregation: sum
+    value_scale: 1000000
+    expected_cell_type: number
+- record_set_id: hmrc.ct_statistics_2026.table9b.fy2020_21
+  provenance_class: administrative
+  assertion: observation
+  record_set_spec_id: hmrc.ct_statistics_2026.table9b.fy2020_21.v1
+  source_record_id_prefix: hmrc.ct_statistics_2026.table9b.fy2020_21
+  sheet_name: Tables_9A,B
+  period_type: fiscal_year
+  period: 2020
+  period_coverage:
+    start_date: '2020-04-01'
+    end_date: '2021-03-31'
+    basis: fiscal
+    source_period_label: 2020-21
+    notes: HMRC labels the column by financial year (1 April to 31 March); all tables of the 2026 edition
+      were updated in September 2026 (Cover sheet).
+  geography_id: K02000001
+  geography_level: country
+  geography_name: United Kingdom
+  geography_vintage: current
+  entity: firm
+  entity_role: company
+  domain: corporation_tax
+  groupby_dimension: hmrc_ct_liability_band
+  rows:
+  - value_id: zero
+    label: Liability band 0 (£)
+    ordinal: 0
+    row_number: 21
+    expected_row_header_column: A
+    expected_row_header: '0'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: zero
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: zero
+      label: Corporation Tax liability band
+    guard_cells:
+    - column: A
+      row: 3
+      expected_value: The first table presents the total tax liability per band, the second table by the
+        number of companies per band rounded to the nearest 5
+      label: sheet description
+    - column: A
+      row: 20
+      expected_value: 'Table 9B: Number of companies per band'
+      label: table title
+  - value_id: over_0_100
+    label: Liability band >0-100 (£)
+    ordinal: 1
+    row_number: 22
+    expected_row_header_column: A
+    expected_row_header: '>0-100'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_0_100
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_0_100
+      label: Corporation Tax liability band
+  - value_id: over_100_500
+    label: Liability band >100-500 (£)
+    ordinal: 2
+    row_number: 23
+    expected_row_header_column: A
+    expected_row_header: '>100-500'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_100_500
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_100_500
+      label: Corporation Tax liability band
+  - value_id: over_500_1000
+    label: Liability band >500-1,000 (£)
+    ordinal: 3
+    row_number: 24
+    expected_row_header_column: A
+    expected_row_header: '>500-1,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_500_1000
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_500_1000
+      label: Corporation Tax liability band
+  - value_id: over_1000_5000
+    label: Liability band >1,000-5,000 (£)
+    ordinal: 4
+    row_number: 25
+    expected_row_header_column: A
+    expected_row_header: '>1,000-5,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_1000_5000
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_1000_5000
+      label: Corporation Tax liability band
+  - value_id: over_5000_10000
+    label: Liability band >5,000-10,000 (£)
+    ordinal: 5
+    row_number: 26
+    expected_row_header_column: A
+    expected_row_header: '>5,000-10,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_5000_10000
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_5000_10000
+      label: Corporation Tax liability band
+  - value_id: over_10000_50000
+    label: Liability band >10,000-50,000 (£)
+    ordinal: 6
+    row_number: 27
+    expected_row_header_column: A
+    expected_row_header: '>10,000-50,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_10000_50000
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_10000_50000
+      label: Corporation Tax liability band
+  - value_id: over_50000_100000
+    label: Liability band >50,000-100,000 (£)
+    ordinal: 7
+    row_number: 28
+    expected_row_header_column: A
+    expected_row_header: '>50,000-100,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_50000_100000
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_50000_100000
+      label: Corporation Tax liability band
+  - value_id: over_100000_500000
+    label: Liability band >100,000-500,000 (£)
+    ordinal: 8
+    row_number: 29
+    expected_row_header_column: A
+    expected_row_header: '>100,000-500,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_100000_500000
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_100000_500000
+      label: Corporation Tax liability band
+  - value_id: over_500000_1m
+    label: Liability band >500,000-1m (£)
+    ordinal: 9
+    row_number: 30
+    expected_row_header_column: A
+    expected_row_header: '>500,000-1m'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_500000_1m
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_500000_1m
+      label: Corporation Tax liability band
+  - value_id: over_1m_5m
+    label: Liability band >1m-5m (£)
+    ordinal: 10
+    row_number: 31
+    expected_row_header_column: A
+    expected_row_header: '>1m-5m'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_1m_5m
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_1m_5m
+      label: Corporation Tax liability band
+  - value_id: over_5m_10m
+    label: Liability band >5m-10m (£)
+    ordinal: 11
+    row_number: 32
+    expected_row_header_column: A
+    expected_row_header: '>5m-10m'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_5m_10m
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_5m_10m
+      label: Corporation Tax liability band
+  - value_id: over_10m_50m
+    label: Liability band >10m-50m (£)
+    ordinal: 12
+    row_number: 33
+    expected_row_header_column: A
+    expected_row_header: '>10m-50m'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_10m_50m
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_10m_50m
+      label: Corporation Tax liability band
+  - value_id: over_50m
+    label: Liability band >50m (£)
+    ordinal: 13
+    row_number: 34
+    expected_row_header_column: A
+    expected_row_header: '>50m'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_50m
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_50m
+      label: Corporation Tax liability band
+  - value_id: positive
+    label: Companies with more than £0 tax payable
+    ordinal: 14
+    row_number: 35
+    expected_row_header_column: A
+    expected_row_header: Companies with > £0 tax payable
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_status: positive
+    constraints:
+    - variable: hmrc_ct_liability_status
+      operator: ==
+      value: positive
+      label: Corporation Tax liability status
+  - value_id: total
+    label: All companies
+    ordinal: 15
+    row_number: 36
+    expected_row_header_column: A
+    expected_row_header: All companies who submitted a tax return
+    table_record_kind: total
+  measures:
+  - measure_id: companies
+    label: Number of companies, 2020-21
+    ordinal: 0
+    column: C
+    source_column_id: companies
+    expected_column_header_row: 20
+    expected_column_header: 2020-21
+    concept: hmrc.ct_companies
+    source_concept: hmrc.ct_companies
+    concept_relation: source_label
+    concept_authority: hmrc
+    concept_evidence_url: https://www.gov.uk/government/statistics/corporation-tax-statistics-2026
+    concept_evidence_notes: Companies, 'rounded to the nearest 5' (A3 of the sheet).
+    unit: count
+    aggregation: sum
+    expected_cell_type: number
+- record_set_id: hmrc.ct_statistics_2026.table9a.fy2021_22
+  provenance_class: administrative
+  assertion: observation
+  record_set_spec_id: hmrc.ct_statistics_2026.table9a.fy2021_22.v1
+  source_record_id_prefix: hmrc.ct_statistics_2026.table9a.fy2021_22
+  sheet_name: Tables_9A,B
+  period_type: fiscal_year
+  period: 2021
+  period_coverage:
+    start_date: '2021-04-01'
+    end_date: '2022-03-31'
+    basis: fiscal
+    source_period_label: 2021-22
+    notes: HMRC labels the column by financial year (1 April to 31 March); all tables of the 2026 edition
+      were updated in September 2026 (Cover sheet).
+  geography_id: K02000001
+  geography_level: country
+  geography_name: United Kingdom
+  geography_vintage: current
+  entity: firm
+  entity_role: company
+  domain: corporation_tax
+  groupby_dimension: hmrc_ct_liability_band
+  rows:
+  - value_id: over_0_100
+    label: Liability band >0-100 (£)
+    ordinal: 0
+    row_number: 6
+    expected_row_header_column: A
+    expected_row_header: '>0-100'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_0_100
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_0_100
+      label: Corporation Tax liability band
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: Tax liability by band, 2019-20 to 2024-25
+      label: sheet title
+    - column: A
+      row: 4
+      expected_value: Values of the bands are in £
+      label: band units
+    - column: A
+      row: 5
+      expected_value: 'Table 9A: Total tax liability per band'
+      label: table title
+  - value_id: over_100_500
+    label: Liability band >100-500 (£)
+    ordinal: 1
+    row_number: 7
+    expected_row_header_column: A
+    expected_row_header: '>100-500'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_100_500
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_100_500
+      label: Corporation Tax liability band
+  - value_id: over_500_1000
+    label: Liability band >500-1,000 (£)
+    ordinal: 2
+    row_number: 8
+    expected_row_header_column: A
+    expected_row_header: '>500-1,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_500_1000
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_500_1000
+      label: Corporation Tax liability band
+  - value_id: over_1000_5000
+    label: Liability band >1,000-5,000 (£)
+    ordinal: 3
+    row_number: 9
+    expected_row_header_column: A
+    expected_row_header: '>1,000-5,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_1000_5000
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_1000_5000
+      label: Corporation Tax liability band
+  - value_id: over_5000_10000
+    label: Liability band >5,000-10,000 (£)
+    ordinal: 4
+    row_number: 10
+    expected_row_header_column: A
+    expected_row_header: '>5,000-10,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_5000_10000
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_5000_10000
+      label: Corporation Tax liability band
+  - value_id: over_10000_50000
+    label: Liability band >10,000-50,000 (£)
+    ordinal: 5
+    row_number: 11
+    expected_row_header_column: A
+    expected_row_header: '>10,000-50,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_10000_50000
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_10000_50000
+      label: Corporation Tax liability band
+  - value_id: over_50000_100000
+    label: Liability band >50,000-100,000 (£)
+    ordinal: 6
+    row_number: 12
+    expected_row_header_column: A
+    expected_row_header: '>50,000-100,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_50000_100000
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_50000_100000
+      label: Corporation Tax liability band
+  - value_id: over_100000_500000
+    label: Liability band >100,000-500,000 (£)
+    ordinal: 7
+    row_number: 13
+    expected_row_header_column: A
+    expected_row_header: '>100,000-500,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_100000_500000
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_100000_500000
+      label: Corporation Tax liability band
+  - value_id: over_500000_1m
+    label: Liability band >500,000-1m (£)
+    ordinal: 8
+    row_number: 14
+    expected_row_header_column: A
+    expected_row_header: '>500,000-1m'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_500000_1m
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_500000_1m
+      label: Corporation Tax liability band
+  - value_id: over_1m_5m
+    label: Liability band >1m-5m (£)
+    ordinal: 9
+    row_number: 15
+    expected_row_header_column: A
+    expected_row_header: '>1m-5m'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_1m_5m
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_1m_5m
+      label: Corporation Tax liability band
+  - value_id: over_5m_10m
+    label: Liability band >5m-10m (£)
+    ordinal: 10
+    row_number: 16
+    expected_row_header_column: A
+    expected_row_header: '>5m-10m'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_5m_10m
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_5m_10m
+      label: Corporation Tax liability band
+  - value_id: over_10m_50m
+    label: Liability band >10m-50m (£)
+    ordinal: 11
+    row_number: 17
+    expected_row_header_column: A
+    expected_row_header: '>10m-50m'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_10m_50m
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_10m_50m
+      label: Corporation Tax liability band
+  - value_id: over_50m
+    label: Liability band >50m (£)
+    ordinal: 12
+    row_number: 18
+    expected_row_header_column: A
+    expected_row_header: '>50m'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_50m
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_50m
+      label: Corporation Tax liability band
+  - value_id: total
+    label: All companies
+    ordinal: 13
+    row_number: 19
+    expected_row_header_column: A
+    expected_row_header: Total
+    table_record_kind: total
+  measures:
+  - measure_id: liability
+    label: Corporation Tax liability, 2021-22
+    ordinal: 0
+    column: D
+    source_column_id: liability
+    expected_column_header_row: 5
+    expected_column_header: 2021-22
+    concept: hmrc.ct_liability
+    source_concept: hmrc.ct_liability
+    concept_relation: source_label
+    concept_authority: hmrc
+    concept_evidence_url: https://www.gov.uk/government/statistics/corporation-tax-statistics-2026
+    concept_evidence_notes: 'The tables'' ''tax liability'' is onshore and offshore Corporation Tax: each
+      year''s Table 9A and Table 6A totals equal Table 2A''s ''Total onshore and offshore Corporation
+      Tax'' row, and Table 9B''s ''Companies with > £0 tax payable'' row equals Table 2B''s (sheet Tables_2A,B,
+      rows 8 and 18; the generator checks both). Tables 2A and 6A are ''in £ millions'' (A3 of each sheet);
+      Table 9A itself states only that ''Values of the bands are in £'' (A4).'
+    unit: gbp
+    aggregation: sum
+    value_scale: 1000000
+    expected_cell_type: number
+- record_set_id: hmrc.ct_statistics_2026.table9b.fy2021_22
+  provenance_class: administrative
+  assertion: observation
+  record_set_spec_id: hmrc.ct_statistics_2026.table9b.fy2021_22.v1
+  source_record_id_prefix: hmrc.ct_statistics_2026.table9b.fy2021_22
+  sheet_name: Tables_9A,B
+  period_type: fiscal_year
+  period: 2021
+  period_coverage:
+    start_date: '2021-04-01'
+    end_date: '2022-03-31'
+    basis: fiscal
+    source_period_label: 2021-22
+    notes: HMRC labels the column by financial year (1 April to 31 March); all tables of the 2026 edition
+      were updated in September 2026 (Cover sheet).
+  geography_id: K02000001
+  geography_level: country
+  geography_name: United Kingdom
+  geography_vintage: current
+  entity: firm
+  entity_role: company
+  domain: corporation_tax
+  groupby_dimension: hmrc_ct_liability_band
+  rows:
+  - value_id: zero
+    label: Liability band 0 (£)
+    ordinal: 0
+    row_number: 21
+    expected_row_header_column: A
+    expected_row_header: '0'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: zero
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: zero
+      label: Corporation Tax liability band
+    guard_cells:
+    - column: A
+      row: 3
+      expected_value: The first table presents the total tax liability per band, the second table by the
+        number of companies per band rounded to the nearest 5
+      label: sheet description
+    - column: A
+      row: 20
+      expected_value: 'Table 9B: Number of companies per band'
+      label: table title
+  - value_id: over_0_100
+    label: Liability band >0-100 (£)
+    ordinal: 1
+    row_number: 22
+    expected_row_header_column: A
+    expected_row_header: '>0-100'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_0_100
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_0_100
+      label: Corporation Tax liability band
+  - value_id: over_100_500
+    label: Liability band >100-500 (£)
+    ordinal: 2
+    row_number: 23
+    expected_row_header_column: A
+    expected_row_header: '>100-500'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_100_500
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_100_500
+      label: Corporation Tax liability band
+  - value_id: over_500_1000
+    label: Liability band >500-1,000 (£)
+    ordinal: 3
+    row_number: 24
+    expected_row_header_column: A
+    expected_row_header: '>500-1,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_500_1000
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_500_1000
+      label: Corporation Tax liability band
+  - value_id: over_1000_5000
+    label: Liability band >1,000-5,000 (£)
+    ordinal: 4
+    row_number: 25
+    expected_row_header_column: A
+    expected_row_header: '>1,000-5,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_1000_5000
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_1000_5000
+      label: Corporation Tax liability band
+  - value_id: over_5000_10000
+    label: Liability band >5,000-10,000 (£)
+    ordinal: 5
+    row_number: 26
+    expected_row_header_column: A
+    expected_row_header: '>5,000-10,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_5000_10000
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_5000_10000
+      label: Corporation Tax liability band
+  - value_id: over_10000_50000
+    label: Liability band >10,000-50,000 (£)
+    ordinal: 6
+    row_number: 27
+    expected_row_header_column: A
+    expected_row_header: '>10,000-50,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_10000_50000
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_10000_50000
+      label: Corporation Tax liability band
+  - value_id: over_50000_100000
+    label: Liability band >50,000-100,000 (£)
+    ordinal: 7
+    row_number: 28
+    expected_row_header_column: A
+    expected_row_header: '>50,000-100,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_50000_100000
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_50000_100000
+      label: Corporation Tax liability band
+  - value_id: over_100000_500000
+    label: Liability band >100,000-500,000 (£)
+    ordinal: 8
+    row_number: 29
+    expected_row_header_column: A
+    expected_row_header: '>100,000-500,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_100000_500000
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_100000_500000
+      label: Corporation Tax liability band
+  - value_id: over_500000_1m
+    label: Liability band >500,000-1m (£)
+    ordinal: 9
+    row_number: 30
+    expected_row_header_column: A
+    expected_row_header: '>500,000-1m'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_500000_1m
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_500000_1m
+      label: Corporation Tax liability band
+  - value_id: over_1m_5m
+    label: Liability band >1m-5m (£)
+    ordinal: 10
+    row_number: 31
+    expected_row_header_column: A
+    expected_row_header: '>1m-5m'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_1m_5m
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_1m_5m
+      label: Corporation Tax liability band
+  - value_id: over_5m_10m
+    label: Liability band >5m-10m (£)
+    ordinal: 11
+    row_number: 32
+    expected_row_header_column: A
+    expected_row_header: '>5m-10m'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_5m_10m
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_5m_10m
+      label: Corporation Tax liability band
+  - value_id: over_10m_50m
+    label: Liability band >10m-50m (£)
+    ordinal: 12
+    row_number: 33
+    expected_row_header_column: A
+    expected_row_header: '>10m-50m'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_10m_50m
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_10m_50m
+      label: Corporation Tax liability band
+  - value_id: over_50m
+    label: Liability band >50m (£)
+    ordinal: 13
+    row_number: 34
+    expected_row_header_column: A
+    expected_row_header: '>50m'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_50m
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_50m
+      label: Corporation Tax liability band
+  - value_id: positive
+    label: Companies with more than £0 tax payable
+    ordinal: 14
+    row_number: 35
+    expected_row_header_column: A
+    expected_row_header: Companies with > £0 tax payable
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_status: positive
+    constraints:
+    - variable: hmrc_ct_liability_status
+      operator: ==
+      value: positive
+      label: Corporation Tax liability status
+  - value_id: total
+    label: All companies
+    ordinal: 15
+    row_number: 36
+    expected_row_header_column: A
+    expected_row_header: All companies who submitted a tax return
+    table_record_kind: total
+  measures:
+  - measure_id: companies
+    label: Number of companies, 2021-22
+    ordinal: 0
+    column: D
+    source_column_id: companies
+    expected_column_header_row: 20
+    expected_column_header: 2021-22
+    concept: hmrc.ct_companies
+    source_concept: hmrc.ct_companies
+    concept_relation: source_label
+    concept_authority: hmrc
+    concept_evidence_url: https://www.gov.uk/government/statistics/corporation-tax-statistics-2026
+    concept_evidence_notes: Companies, 'rounded to the nearest 5' (A3 of the sheet).
+    unit: count
+    aggregation: sum
+    expected_cell_type: number
+- record_set_id: hmrc.ct_statistics_2026.table9a.fy2022_23
+  provenance_class: administrative
+  assertion: observation
+  record_set_spec_id: hmrc.ct_statistics_2026.table9a.fy2022_23.v1
+  source_record_id_prefix: hmrc.ct_statistics_2026.table9a.fy2022_23
+  sheet_name: Tables_9A,B
+  period_type: fiscal_year
+  period: 2022
+  period_coverage:
+    start_date: '2022-04-01'
+    end_date: '2023-03-31'
+    basis: fiscal
+    source_period_label: 2022-23
+    notes: HMRC labels the column by financial year (1 April to 31 March); all tables of the 2026 edition
+      were updated in September 2026 (Cover sheet).
+  geography_id: K02000001
+  geography_level: country
+  geography_name: United Kingdom
+  geography_vintage: current
+  entity: firm
+  entity_role: company
+  domain: corporation_tax
+  groupby_dimension: hmrc_ct_liability_band
+  rows:
+  - value_id: over_0_100
+    label: Liability band >0-100 (£)
+    ordinal: 0
+    row_number: 6
+    expected_row_header_column: A
+    expected_row_header: '>0-100'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_0_100
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_0_100
+      label: Corporation Tax liability band
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: Tax liability by band, 2019-20 to 2024-25
+      label: sheet title
+    - column: A
+      row: 4
+      expected_value: Values of the bands are in £
+      label: band units
+    - column: A
+      row: 5
+      expected_value: 'Table 9A: Total tax liability per band'
+      label: table title
+  - value_id: over_100_500
+    label: Liability band >100-500 (£)
+    ordinal: 1
+    row_number: 7
+    expected_row_header_column: A
+    expected_row_header: '>100-500'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_100_500
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_100_500
+      label: Corporation Tax liability band
+  - value_id: over_500_1000
+    label: Liability band >500-1,000 (£)
+    ordinal: 2
+    row_number: 8
+    expected_row_header_column: A
+    expected_row_header: '>500-1,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_500_1000
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_500_1000
+      label: Corporation Tax liability band
+  - value_id: over_1000_5000
+    label: Liability band >1,000-5,000 (£)
+    ordinal: 3
+    row_number: 9
+    expected_row_header_column: A
+    expected_row_header: '>1,000-5,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_1000_5000
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_1000_5000
+      label: Corporation Tax liability band
+  - value_id: over_5000_10000
+    label: Liability band >5,000-10,000 (£)
+    ordinal: 4
+    row_number: 10
+    expected_row_header_column: A
+    expected_row_header: '>5,000-10,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_5000_10000
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_5000_10000
+      label: Corporation Tax liability band
+  - value_id: over_10000_50000
+    label: Liability band >10,000-50,000 (£)
+    ordinal: 5
+    row_number: 11
+    expected_row_header_column: A
+    expected_row_header: '>10,000-50,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_10000_50000
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_10000_50000
+      label: Corporation Tax liability band
+  - value_id: over_50000_100000
+    label: Liability band >50,000-100,000 (£)
+    ordinal: 6
+    row_number: 12
+    expected_row_header_column: A
+    expected_row_header: '>50,000-100,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_50000_100000
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_50000_100000
+      label: Corporation Tax liability band
+  - value_id: over_100000_500000
+    label: Liability band >100,000-500,000 (£)
+    ordinal: 7
+    row_number: 13
+    expected_row_header_column: A
+    expected_row_header: '>100,000-500,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_100000_500000
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_100000_500000
+      label: Corporation Tax liability band
+  - value_id: over_500000_1m
+    label: Liability band >500,000-1m (£)
+    ordinal: 8
+    row_number: 14
+    expected_row_header_column: A
+    expected_row_header: '>500,000-1m'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_500000_1m
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_500000_1m
+      label: Corporation Tax liability band
+  - value_id: over_1m_5m
+    label: Liability band >1m-5m (£)
+    ordinal: 9
+    row_number: 15
+    expected_row_header_column: A
+    expected_row_header: '>1m-5m'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_1m_5m
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_1m_5m
+      label: Corporation Tax liability band
+  - value_id: over_5m_10m
+    label: Liability band >5m-10m (£)
+    ordinal: 10
+    row_number: 16
+    expected_row_header_column: A
+    expected_row_header: '>5m-10m'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_5m_10m
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_5m_10m
+      label: Corporation Tax liability band
+  - value_id: over_10m_50m
+    label: Liability band >10m-50m (£)
+    ordinal: 11
+    row_number: 17
+    expected_row_header_column: A
+    expected_row_header: '>10m-50m'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_10m_50m
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_10m_50m
+      label: Corporation Tax liability band
+  - value_id: over_50m
+    label: Liability band >50m (£)
+    ordinal: 12
+    row_number: 18
+    expected_row_header_column: A
+    expected_row_header: '>50m'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_50m
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_50m
+      label: Corporation Tax liability band
+  - value_id: total
+    label: All companies
+    ordinal: 13
+    row_number: 19
+    expected_row_header_column: A
+    expected_row_header: Total
+    table_record_kind: total
+  measures:
+  - measure_id: liability
+    label: Corporation Tax liability, 2022-23
+    ordinal: 0
+    column: E
+    source_column_id: liability
+    expected_column_header_row: 5
+    expected_column_header: 2022-23
+    concept: hmrc.ct_liability
+    source_concept: hmrc.ct_liability
+    concept_relation: source_label
+    concept_authority: hmrc
+    concept_evidence_url: https://www.gov.uk/government/statistics/corporation-tax-statistics-2026
+    concept_evidence_notes: 'The tables'' ''tax liability'' is onshore and offshore Corporation Tax: each
+      year''s Table 9A and Table 6A totals equal Table 2A''s ''Total onshore and offshore Corporation
+      Tax'' row, and Table 9B''s ''Companies with > £0 tax payable'' row equals Table 2B''s (sheet Tables_2A,B,
+      rows 8 and 18; the generator checks both). Tables 2A and 6A are ''in £ millions'' (A3 of each sheet);
+      Table 9A itself states only that ''Values of the bands are in £'' (A4).'
+    unit: gbp
+    aggregation: sum
+    value_scale: 1000000
+    expected_cell_type: number
+- record_set_id: hmrc.ct_statistics_2026.table9b.fy2022_23
+  provenance_class: administrative
+  assertion: observation
+  record_set_spec_id: hmrc.ct_statistics_2026.table9b.fy2022_23.v1
+  source_record_id_prefix: hmrc.ct_statistics_2026.table9b.fy2022_23
+  sheet_name: Tables_9A,B
+  period_type: fiscal_year
+  period: 2022
+  period_coverage:
+    start_date: '2022-04-01'
+    end_date: '2023-03-31'
+    basis: fiscal
+    source_period_label: 2022-23
+    notes: HMRC labels the column by financial year (1 April to 31 March); all tables of the 2026 edition
+      were updated in September 2026 (Cover sheet).
+  geography_id: K02000001
+  geography_level: country
+  geography_name: United Kingdom
+  geography_vintage: current
+  entity: firm
+  entity_role: company
+  domain: corporation_tax
+  groupby_dimension: hmrc_ct_liability_band
+  rows:
+  - value_id: zero
+    label: Liability band 0 (£)
+    ordinal: 0
+    row_number: 21
+    expected_row_header_column: A
+    expected_row_header: '0'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: zero
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: zero
+      label: Corporation Tax liability band
+    guard_cells:
+    - column: A
+      row: 3
+      expected_value: The first table presents the total tax liability per band, the second table by the
+        number of companies per band rounded to the nearest 5
+      label: sheet description
+    - column: A
+      row: 20
+      expected_value: 'Table 9B: Number of companies per band'
+      label: table title
+  - value_id: over_0_100
+    label: Liability band >0-100 (£)
+    ordinal: 1
+    row_number: 22
+    expected_row_header_column: A
+    expected_row_header: '>0-100'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_0_100
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_0_100
+      label: Corporation Tax liability band
+  - value_id: over_100_500
+    label: Liability band >100-500 (£)
+    ordinal: 2
+    row_number: 23
+    expected_row_header_column: A
+    expected_row_header: '>100-500'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_100_500
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_100_500
+      label: Corporation Tax liability band
+  - value_id: over_500_1000
+    label: Liability band >500-1,000 (£)
+    ordinal: 3
+    row_number: 24
+    expected_row_header_column: A
+    expected_row_header: '>500-1,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_500_1000
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_500_1000
+      label: Corporation Tax liability band
+  - value_id: over_1000_5000
+    label: Liability band >1,000-5,000 (£)
+    ordinal: 4
+    row_number: 25
+    expected_row_header_column: A
+    expected_row_header: '>1,000-5,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_1000_5000
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_1000_5000
+      label: Corporation Tax liability band
+  - value_id: over_5000_10000
+    label: Liability band >5,000-10,000 (£)
+    ordinal: 5
+    row_number: 26
+    expected_row_header_column: A
+    expected_row_header: '>5,000-10,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_5000_10000
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_5000_10000
+      label: Corporation Tax liability band
+  - value_id: over_10000_50000
+    label: Liability band >10,000-50,000 (£)
+    ordinal: 6
+    row_number: 27
+    expected_row_header_column: A
+    expected_row_header: '>10,000-50,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_10000_50000
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_10000_50000
+      label: Corporation Tax liability band
+  - value_id: over_50000_100000
+    label: Liability band >50,000-100,000 (£)
+    ordinal: 7
+    row_number: 28
+    expected_row_header_column: A
+    expected_row_header: '>50,000-100,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_50000_100000
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_50000_100000
+      label: Corporation Tax liability band
+  - value_id: over_100000_500000
+    label: Liability band >100,000-500,000 (£)
+    ordinal: 8
+    row_number: 29
+    expected_row_header_column: A
+    expected_row_header: '>100,000-500,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_100000_500000
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_100000_500000
+      label: Corporation Tax liability band
+  - value_id: over_500000_1m
+    label: Liability band >500,000-1m (£)
+    ordinal: 9
+    row_number: 30
+    expected_row_header_column: A
+    expected_row_header: '>500,000-1m'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_500000_1m
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_500000_1m
+      label: Corporation Tax liability band
+  - value_id: over_1m_5m
+    label: Liability band >1m-5m (£)
+    ordinal: 10
+    row_number: 31
+    expected_row_header_column: A
+    expected_row_header: '>1m-5m'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_1m_5m
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_1m_5m
+      label: Corporation Tax liability band
+  - value_id: over_5m_10m
+    label: Liability band >5m-10m (£)
+    ordinal: 11
+    row_number: 32
+    expected_row_header_column: A
+    expected_row_header: '>5m-10m'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_5m_10m
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_5m_10m
+      label: Corporation Tax liability band
+  - value_id: over_10m_50m
+    label: Liability band >10m-50m (£)
+    ordinal: 12
+    row_number: 33
+    expected_row_header_column: A
+    expected_row_header: '>10m-50m'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_10m_50m
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_10m_50m
+      label: Corporation Tax liability band
+  - value_id: over_50m
+    label: Liability band >50m (£)
+    ordinal: 13
+    row_number: 34
+    expected_row_header_column: A
+    expected_row_header: '>50m'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_50m
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_50m
+      label: Corporation Tax liability band
+  - value_id: positive
+    label: Companies with more than £0 tax payable
+    ordinal: 14
+    row_number: 35
+    expected_row_header_column: A
+    expected_row_header: Companies with > £0 tax payable
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_status: positive
+    constraints:
+    - variable: hmrc_ct_liability_status
+      operator: ==
+      value: positive
+      label: Corporation Tax liability status
+  - value_id: total
+    label: All companies
+    ordinal: 15
+    row_number: 36
+    expected_row_header_column: A
+    expected_row_header: All companies who submitted a tax return
+    table_record_kind: total
+  measures:
+  - measure_id: companies
+    label: Number of companies, 2022-23
+    ordinal: 0
+    column: E
+    source_column_id: companies
+    expected_column_header_row: 20
+    expected_column_header: 2022-23
+    concept: hmrc.ct_companies
+    source_concept: hmrc.ct_companies
+    concept_relation: source_label
+    concept_authority: hmrc
+    concept_evidence_url: https://www.gov.uk/government/statistics/corporation-tax-statistics-2026
+    concept_evidence_notes: Companies, 'rounded to the nearest 5' (A3 of the sheet).
+    unit: count
+    aggregation: sum
+    expected_cell_type: number
+- record_set_id: hmrc.ct_statistics_2026.table9a.fy2023_24
+  provenance_class: administrative
+  assertion: observation
+  record_set_spec_id: hmrc.ct_statistics_2026.table9a.fy2023_24.v1
+  source_record_id_prefix: hmrc.ct_statistics_2026.table9a.fy2023_24
+  sheet_name: Tables_9A,B
+  period_type: fiscal_year
+  period: 2023
+  period_coverage:
+    start_date: '2023-04-01'
+    end_date: '2024-03-31'
+    basis: fiscal
+    source_period_label: 2023-24
+    notes: HMRC labels the column by financial year (1 April to 31 March); all tables of the 2026 edition
+      were updated in September 2026 (Cover sheet).
+  geography_id: K02000001
+  geography_level: country
+  geography_name: United Kingdom
+  geography_vintage: current
+  entity: firm
+  entity_role: company
+  domain: corporation_tax
+  groupby_dimension: hmrc_ct_liability_band
+  rows:
+  - value_id: over_0_100
+    label: Liability band >0-100 (£)
+    ordinal: 0
+    row_number: 6
+    expected_row_header_column: A
+    expected_row_header: '>0-100'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_0_100
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_0_100
+      label: Corporation Tax liability band
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: Tax liability by band, 2019-20 to 2024-25
+      label: sheet title
+    - column: A
+      row: 4
+      expected_value: Values of the bands are in £
+      label: band units
+    - column: A
+      row: 5
+      expected_value: 'Table 9A: Total tax liability per band'
+      label: table title
+  - value_id: over_100_500
+    label: Liability band >100-500 (£)
+    ordinal: 1
+    row_number: 7
+    expected_row_header_column: A
+    expected_row_header: '>100-500'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_100_500
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_100_500
+      label: Corporation Tax liability band
+  - value_id: over_500_1000
+    label: Liability band >500-1,000 (£)
+    ordinal: 2
+    row_number: 8
+    expected_row_header_column: A
+    expected_row_header: '>500-1,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_500_1000
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_500_1000
+      label: Corporation Tax liability band
+  - value_id: over_1000_5000
+    label: Liability band >1,000-5,000 (£)
+    ordinal: 3
+    row_number: 9
+    expected_row_header_column: A
+    expected_row_header: '>1,000-5,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_1000_5000
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_1000_5000
+      label: Corporation Tax liability band
+  - value_id: over_5000_10000
+    label: Liability band >5,000-10,000 (£)
+    ordinal: 4
+    row_number: 10
+    expected_row_header_column: A
+    expected_row_header: '>5,000-10,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_5000_10000
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_5000_10000
+      label: Corporation Tax liability band
+  - value_id: over_10000_50000
+    label: Liability band >10,000-50,000 (£)
+    ordinal: 5
+    row_number: 11
+    expected_row_header_column: A
+    expected_row_header: '>10,000-50,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_10000_50000
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_10000_50000
+      label: Corporation Tax liability band
+  - value_id: over_50000_100000
+    label: Liability band >50,000-100,000 (£)
+    ordinal: 6
+    row_number: 12
+    expected_row_header_column: A
+    expected_row_header: '>50,000-100,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_50000_100000
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_50000_100000
+      label: Corporation Tax liability band
+  - value_id: over_100000_500000
+    label: Liability band >100,000-500,000 (£)
+    ordinal: 7
+    row_number: 13
+    expected_row_header_column: A
+    expected_row_header: '>100,000-500,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_100000_500000
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_100000_500000
+      label: Corporation Tax liability band
+  - value_id: over_500000_1m
+    label: Liability band >500,000-1m (£)
+    ordinal: 8
+    row_number: 14
+    expected_row_header_column: A
+    expected_row_header: '>500,000-1m'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_500000_1m
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_500000_1m
+      label: Corporation Tax liability band
+  - value_id: over_1m_5m
+    label: Liability band >1m-5m (£)
+    ordinal: 9
+    row_number: 15
+    expected_row_header_column: A
+    expected_row_header: '>1m-5m'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_1m_5m
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_1m_5m
+      label: Corporation Tax liability band
+  - value_id: over_5m_10m
+    label: Liability band >5m-10m (£)
+    ordinal: 10
+    row_number: 16
+    expected_row_header_column: A
+    expected_row_header: '>5m-10m'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_5m_10m
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_5m_10m
+      label: Corporation Tax liability band
+  - value_id: over_10m_50m
+    label: Liability band >10m-50m (£)
+    ordinal: 11
+    row_number: 17
+    expected_row_header_column: A
+    expected_row_header: '>10m-50m'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_10m_50m
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_10m_50m
+      label: Corporation Tax liability band
+  - value_id: over_50m
+    label: Liability band >50m (£)
+    ordinal: 12
+    row_number: 18
+    expected_row_header_column: A
+    expected_row_header: '>50m'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_50m
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_50m
+      label: Corporation Tax liability band
+  - value_id: total
+    label: All companies
+    ordinal: 13
+    row_number: 19
+    expected_row_header_column: A
+    expected_row_header: Total
+    table_record_kind: total
+  measures:
+  - measure_id: liability
+    label: Corporation Tax liability, 2023-24
+    ordinal: 0
+    column: F
+    source_column_id: liability
+    expected_column_header_row: 5
+    expected_column_header: 2023-24
+    concept: hmrc.ct_liability
+    source_concept: hmrc.ct_liability
+    concept_relation: source_label
+    concept_authority: hmrc
+    concept_evidence_url: https://www.gov.uk/government/statistics/corporation-tax-statistics-2026
+    concept_evidence_notes: 'The tables'' ''tax liability'' is onshore and offshore Corporation Tax: each
+      year''s Table 9A and Table 6A totals equal Table 2A''s ''Total onshore and offshore Corporation
+      Tax'' row, and Table 9B''s ''Companies with > £0 tax payable'' row equals Table 2B''s (sheet Tables_2A,B,
+      rows 8 and 18; the generator checks both). Tables 2A and 6A are ''in £ millions'' (A3 of each sheet);
+      Table 9A itself states only that ''Values of the bands are in £'' (A4).'
+    unit: gbp
+    aggregation: sum
+    value_scale: 1000000
+    expected_cell_type: number
+- record_set_id: hmrc.ct_statistics_2026.table9b.fy2023_24
+  provenance_class: administrative
+  assertion: observation
+  record_set_spec_id: hmrc.ct_statistics_2026.table9b.fy2023_24.v1
+  source_record_id_prefix: hmrc.ct_statistics_2026.table9b.fy2023_24
+  sheet_name: Tables_9A,B
+  period_type: fiscal_year
+  period: 2023
+  period_coverage:
+    start_date: '2023-04-01'
+    end_date: '2024-03-31'
+    basis: fiscal
+    source_period_label: 2023-24
+    notes: HMRC labels the column by financial year (1 April to 31 March); all tables of the 2026 edition
+      were updated in September 2026 (Cover sheet).
+  geography_id: K02000001
+  geography_level: country
+  geography_name: United Kingdom
+  geography_vintage: current
+  entity: firm
+  entity_role: company
+  domain: corporation_tax
+  groupby_dimension: hmrc_ct_liability_band
+  rows:
+  - value_id: zero
+    label: Liability band 0 (£)
+    ordinal: 0
+    row_number: 21
+    expected_row_header_column: A
+    expected_row_header: '0'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: zero
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: zero
+      label: Corporation Tax liability band
+    guard_cells:
+    - column: A
+      row: 3
+      expected_value: The first table presents the total tax liability per band, the second table by the
+        number of companies per band rounded to the nearest 5
+      label: sheet description
+    - column: A
+      row: 20
+      expected_value: 'Table 9B: Number of companies per band'
+      label: table title
+  - value_id: over_0_100
+    label: Liability band >0-100 (£)
+    ordinal: 1
+    row_number: 22
+    expected_row_header_column: A
+    expected_row_header: '>0-100'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_0_100
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_0_100
+      label: Corporation Tax liability band
+  - value_id: over_100_500
+    label: Liability band >100-500 (£)
+    ordinal: 2
+    row_number: 23
+    expected_row_header_column: A
+    expected_row_header: '>100-500'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_100_500
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_100_500
+      label: Corporation Tax liability band
+  - value_id: over_500_1000
+    label: Liability band >500-1,000 (£)
+    ordinal: 3
+    row_number: 24
+    expected_row_header_column: A
+    expected_row_header: '>500-1,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_500_1000
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_500_1000
+      label: Corporation Tax liability band
+  - value_id: over_1000_5000
+    label: Liability band >1,000-5,000 (£)
+    ordinal: 4
+    row_number: 25
+    expected_row_header_column: A
+    expected_row_header: '>1,000-5,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_1000_5000
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_1000_5000
+      label: Corporation Tax liability band
+  - value_id: over_5000_10000
+    label: Liability band >5,000-10,000 (£)
+    ordinal: 5
+    row_number: 26
+    expected_row_header_column: A
+    expected_row_header: '>5,000-10,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_5000_10000
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_5000_10000
+      label: Corporation Tax liability band
+  - value_id: over_10000_50000
+    label: Liability band >10,000-50,000 (£)
+    ordinal: 6
+    row_number: 27
+    expected_row_header_column: A
+    expected_row_header: '>10,000-50,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_10000_50000
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_10000_50000
+      label: Corporation Tax liability band
+  - value_id: over_50000_100000
+    label: Liability band >50,000-100,000 (£)
+    ordinal: 7
+    row_number: 28
+    expected_row_header_column: A
+    expected_row_header: '>50,000-100,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_50000_100000
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_50000_100000
+      label: Corporation Tax liability band
+  - value_id: over_100000_500000
+    label: Liability band >100,000-500,000 (£)
+    ordinal: 8
+    row_number: 29
+    expected_row_header_column: A
+    expected_row_header: '>100,000-500,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_100000_500000
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_100000_500000
+      label: Corporation Tax liability band
+  - value_id: over_500000_1m
+    label: Liability band >500,000-1m (£)
+    ordinal: 9
+    row_number: 30
+    expected_row_header_column: A
+    expected_row_header: '>500,000-1m'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_500000_1m
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_500000_1m
+      label: Corporation Tax liability band
+  - value_id: over_1m_5m
+    label: Liability band >1m-5m (£)
+    ordinal: 10
+    row_number: 31
+    expected_row_header_column: A
+    expected_row_header: '>1m-5m'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_1m_5m
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_1m_5m
+      label: Corporation Tax liability band
+  - value_id: over_5m_10m
+    label: Liability band >5m-10m (£)
+    ordinal: 11
+    row_number: 32
+    expected_row_header_column: A
+    expected_row_header: '>5m-10m'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_5m_10m
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_5m_10m
+      label: Corporation Tax liability band
+  - value_id: over_10m_50m
+    label: Liability band >10m-50m (£)
+    ordinal: 12
+    row_number: 33
+    expected_row_header_column: A
+    expected_row_header: '>10m-50m'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_10m_50m
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_10m_50m
+      label: Corporation Tax liability band
+  - value_id: over_50m
+    label: Liability band >50m (£)
+    ordinal: 13
+    row_number: 34
+    expected_row_header_column: A
+    expected_row_header: '>50m'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_50m
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_50m
+      label: Corporation Tax liability band
+  - value_id: positive
+    label: Companies with more than £0 tax payable
+    ordinal: 14
+    row_number: 35
+    expected_row_header_column: A
+    expected_row_header: Companies with > £0 tax payable
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_status: positive
+    constraints:
+    - variable: hmrc_ct_liability_status
+      operator: ==
+      value: positive
+      label: Corporation Tax liability status
+  - value_id: total
+    label: All companies
+    ordinal: 15
+    row_number: 36
+    expected_row_header_column: A
+    expected_row_header: All companies who submitted a tax return
+    table_record_kind: total
+  measures:
+  - measure_id: companies
+    label: Number of companies, 2023-24
+    ordinal: 0
+    column: F
+    source_column_id: companies
+    expected_column_header_row: 20
+    expected_column_header: 2023-24
+    concept: hmrc.ct_companies
+    source_concept: hmrc.ct_companies
+    concept_relation: source_label
+    concept_authority: hmrc
+    concept_evidence_url: https://www.gov.uk/government/statistics/corporation-tax-statistics-2026
+    concept_evidence_notes: Companies, 'rounded to the nearest 5' (A3 of the sheet).
+    unit: count
+    aggregation: sum
+    expected_cell_type: number
+- record_set_id: hmrc.ct_statistics_2026.table9a.fy2024_25
+  provenance_class: administrative
+  assertion: observation
+  record_set_spec_id: hmrc.ct_statistics_2026.table9a.fy2024_25.v1
+  source_record_id_prefix: hmrc.ct_statistics_2026.table9a.fy2024_25
+  sheet_name: Tables_9A,B
+  period_type: fiscal_year
+  period: 2024
+  period_coverage:
+    start_date: '2024-04-01'
+    end_date: '2025-03-31'
+    basis: fiscal
+    source_period_label: 2024-25
+    notes: HMRC labels the column by financial year (1 April to 31 March); all tables of the 2026 edition
+      were updated in September 2026 (Cover sheet).
+  geography_id: K02000001
+  geography_level: country
+  geography_name: United Kingdom
+  geography_vintage: current
+  entity: firm
+  entity_role: company
+  domain: corporation_tax
+  groupby_dimension: hmrc_ct_liability_band
+  rows:
+  - value_id: over_0_100
+    label: Liability band >0-100 (£)
+    ordinal: 0
+    row_number: 6
+    expected_row_header_column: A
+    expected_row_header: '>0-100'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_0_100
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_0_100
+      label: Corporation Tax liability band
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: Tax liability by band, 2019-20 to 2024-25
+      label: sheet title
+    - column: A
+      row: 4
+      expected_value: Values of the bands are in £
+      label: band units
+    - column: A
+      row: 5
+      expected_value: 'Table 9A: Total tax liability per band'
+      label: table title
+  - value_id: over_100_500
+    label: Liability band >100-500 (£)
+    ordinal: 1
+    row_number: 7
+    expected_row_header_column: A
+    expected_row_header: '>100-500'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_100_500
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_100_500
+      label: Corporation Tax liability band
+  - value_id: over_500_1000
+    label: Liability band >500-1,000 (£)
+    ordinal: 2
+    row_number: 8
+    expected_row_header_column: A
+    expected_row_header: '>500-1,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_500_1000
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_500_1000
+      label: Corporation Tax liability band
+  - value_id: over_1000_5000
+    label: Liability band >1,000-5,000 (£)
+    ordinal: 3
+    row_number: 9
+    expected_row_header_column: A
+    expected_row_header: '>1,000-5,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_1000_5000
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_1000_5000
+      label: Corporation Tax liability band
+  - value_id: over_5000_10000
+    label: Liability band >5,000-10,000 (£)
+    ordinal: 4
+    row_number: 10
+    expected_row_header_column: A
+    expected_row_header: '>5,000-10,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_5000_10000
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_5000_10000
+      label: Corporation Tax liability band
+  - value_id: over_10000_50000
+    label: Liability band >10,000-50,000 (£)
+    ordinal: 5
+    row_number: 11
+    expected_row_header_column: A
+    expected_row_header: '>10,000-50,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_10000_50000
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_10000_50000
+      label: Corporation Tax liability band
+  - value_id: over_50000_100000
+    label: Liability band >50,000-100,000 (£)
+    ordinal: 6
+    row_number: 12
+    expected_row_header_column: A
+    expected_row_header: '>50,000-100,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_50000_100000
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_50000_100000
+      label: Corporation Tax liability band
+  - value_id: over_100000_500000
+    label: Liability band >100,000-500,000 (£)
+    ordinal: 7
+    row_number: 13
+    expected_row_header_column: A
+    expected_row_header: '>100,000-500,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_100000_500000
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_100000_500000
+      label: Corporation Tax liability band
+  - value_id: over_500000_1m
+    label: Liability band >500,000-1m (£)
+    ordinal: 8
+    row_number: 14
+    expected_row_header_column: A
+    expected_row_header: '>500,000-1m'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_500000_1m
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_500000_1m
+      label: Corporation Tax liability band
+  - value_id: over_1m_5m
+    label: Liability band >1m-5m (£)
+    ordinal: 9
+    row_number: 15
+    expected_row_header_column: A
+    expected_row_header: '>1m-5m'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_1m_5m
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_1m_5m
+      label: Corporation Tax liability band
+  - value_id: over_5m_10m
+    label: Liability band >5m-10m (£)
+    ordinal: 10
+    row_number: 16
+    expected_row_header_column: A
+    expected_row_header: '>5m-10m'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_5m_10m
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_5m_10m
+      label: Corporation Tax liability band
+  - value_id: over_10m_50m
+    label: Liability band >10m-50m (£)
+    ordinal: 11
+    row_number: 17
+    expected_row_header_column: A
+    expected_row_header: '>10m-50m'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_10m_50m
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_10m_50m
+      label: Corporation Tax liability band
+  - value_id: over_50m
+    label: Liability band >50m (£)
+    ordinal: 12
+    row_number: 18
+    expected_row_header_column: A
+    expected_row_header: '>50m'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_50m
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_50m
+      label: Corporation Tax liability band
+  - value_id: total
+    label: All companies
+    ordinal: 13
+    row_number: 19
+    expected_row_header_column: A
+    expected_row_header: Total
+    table_record_kind: total
+  measures:
+  - measure_id: liability
+    label: Corporation Tax liability, 2024-25
+    ordinal: 0
+    column: G
+    source_column_id: liability
+    expected_column_header_row: 5
+    expected_column_header: 2024-25
+    concept: hmrc.ct_liability
+    source_concept: hmrc.ct_liability
+    concept_relation: source_label
+    concept_authority: hmrc
+    concept_evidence_url: https://www.gov.uk/government/statistics/corporation-tax-statistics-2026
+    concept_evidence_notes: 'The tables'' ''tax liability'' is onshore and offshore Corporation Tax: each
+      year''s Table 9A and Table 6A totals equal Table 2A''s ''Total onshore and offshore Corporation
+      Tax'' row, and Table 9B''s ''Companies with > £0 tax payable'' row equals Table 2B''s (sheet Tables_2A,B,
+      rows 8 and 18; the generator checks both). Tables 2A and 6A are ''in £ millions'' (A3 of each sheet);
+      Table 9A itself states only that ''Values of the bands are in £'' (A4).'
+    unit: gbp
+    aggregation: sum
+    value_scale: 1000000
+    expected_cell_type: number
+- record_set_id: hmrc.ct_statistics_2026.table9b.fy2024_25
+  provenance_class: administrative
+  assertion: observation
+  record_set_spec_id: hmrc.ct_statistics_2026.table9b.fy2024_25.v1
+  source_record_id_prefix: hmrc.ct_statistics_2026.table9b.fy2024_25
+  sheet_name: Tables_9A,B
+  period_type: fiscal_year
+  period: 2024
+  period_coverage:
+    start_date: '2024-04-01'
+    end_date: '2025-03-31'
+    basis: fiscal
+    source_period_label: 2024-25
+    notes: HMRC labels the column by financial year (1 April to 31 March); all tables of the 2026 edition
+      were updated in September 2026 (Cover sheet).
+  geography_id: K02000001
+  geography_level: country
+  geography_name: United Kingdom
+  geography_vintage: current
+  entity: firm
+  entity_role: company
+  domain: corporation_tax
+  groupby_dimension: hmrc_ct_liability_band
+  rows:
+  - value_id: zero
+    label: Liability band 0 (£)
+    ordinal: 0
+    row_number: 21
+    expected_row_header_column: A
+    expected_row_header: '0'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: zero
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: zero
+      label: Corporation Tax liability band
+    guard_cells:
+    - column: A
+      row: 3
+      expected_value: The first table presents the total tax liability per band, the second table by the
+        number of companies per band rounded to the nearest 5
+      label: sheet description
+    - column: A
+      row: 20
+      expected_value: 'Table 9B: Number of companies per band'
+      label: table title
+  - value_id: over_0_100
+    label: Liability band >0-100 (£)
+    ordinal: 1
+    row_number: 22
+    expected_row_header_column: A
+    expected_row_header: '>0-100'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_0_100
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_0_100
+      label: Corporation Tax liability band
+  - value_id: over_100_500
+    label: Liability band >100-500 (£)
+    ordinal: 2
+    row_number: 23
+    expected_row_header_column: A
+    expected_row_header: '>100-500'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_100_500
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_100_500
+      label: Corporation Tax liability band
+  - value_id: over_500_1000
+    label: Liability band >500-1,000 (£)
+    ordinal: 3
+    row_number: 24
+    expected_row_header_column: A
+    expected_row_header: '>500-1,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_500_1000
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_500_1000
+      label: Corporation Tax liability band
+  - value_id: over_1000_5000
+    label: Liability band >1,000-5,000 (£)
+    ordinal: 4
+    row_number: 25
+    expected_row_header_column: A
+    expected_row_header: '>1,000-5,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_1000_5000
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_1000_5000
+      label: Corporation Tax liability band
+  - value_id: over_5000_10000
+    label: Liability band >5,000-10,000 (£)
+    ordinal: 5
+    row_number: 26
+    expected_row_header_column: A
+    expected_row_header: '>5,000-10,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_5000_10000
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_5000_10000
+      label: Corporation Tax liability band
+  - value_id: over_10000_50000
+    label: Liability band >10,000-50,000 (£)
+    ordinal: 6
+    row_number: 27
+    expected_row_header_column: A
+    expected_row_header: '>10,000-50,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_10000_50000
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_10000_50000
+      label: Corporation Tax liability band
+  - value_id: over_50000_100000
+    label: Liability band >50,000-100,000 (£)
+    ordinal: 7
+    row_number: 28
+    expected_row_header_column: A
+    expected_row_header: '>50,000-100,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_50000_100000
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_50000_100000
+      label: Corporation Tax liability band
+  - value_id: over_100000_500000
+    label: Liability band >100,000-500,000 (£)
+    ordinal: 8
+    row_number: 29
+    expected_row_header_column: A
+    expected_row_header: '>100,000-500,000'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_100000_500000
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_100000_500000
+      label: Corporation Tax liability band
+  - value_id: over_500000_1m
+    label: Liability band >500,000-1m (£)
+    ordinal: 9
+    row_number: 30
+    expected_row_header_column: A
+    expected_row_header: '>500,000-1m'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_500000_1m
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_500000_1m
+      label: Corporation Tax liability band
+  - value_id: over_1m_5m
+    label: Liability band >1m-5m (£)
+    ordinal: 10
+    row_number: 31
+    expected_row_header_column: A
+    expected_row_header: '>1m-5m'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_1m_5m
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_1m_5m
+      label: Corporation Tax liability band
+  - value_id: over_5m_10m
+    label: Liability band >5m-10m (£)
+    ordinal: 11
+    row_number: 32
+    expected_row_header_column: A
+    expected_row_header: '>5m-10m'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_5m_10m
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_5m_10m
+      label: Corporation Tax liability band
+  - value_id: over_10m_50m
+    label: Liability band >10m-50m (£)
+    ordinal: 12
+    row_number: 33
+    expected_row_header_column: A
+    expected_row_header: '>10m-50m'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_10m_50m
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_10m_50m
+      label: Corporation Tax liability band
+  - value_id: over_50m
+    label: Liability band >50m (£)
+    ordinal: 13
+    row_number: 34
+    expected_row_header_column: A
+    expected_row_header: '>50m'
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_band: over_50m
+    constraints:
+    - variable: hmrc_ct_liability_band
+      operator: ==
+      value: over_50m
+      label: Corporation Tax liability band
+  - value_id: positive
+    label: Companies with more than £0 tax payable
+    ordinal: 14
+    row_number: 35
+    expected_row_header_column: A
+    expected_row_header: Companies with > £0 tax payable
+    table_record_kind: detail
+    filters:
+      hmrc_ct_liability_status: positive
+    constraints:
+    - variable: hmrc_ct_liability_status
+      operator: ==
+      value: positive
+      label: Corporation Tax liability status
+  - value_id: total
+    label: All companies
+    ordinal: 15
+    row_number: 36
+    expected_row_header_column: A
+    expected_row_header: All companies who submitted a tax return
+    table_record_kind: total
+  measures:
+  - measure_id: companies
+    label: Number of companies, 2024-25
+    ordinal: 0
+    column: G
+    source_column_id: companies
+    expected_column_header_row: 20
+    expected_column_header: 2024-25
+    concept: hmrc.ct_companies
+    source_concept: hmrc.ct_companies
+    concept_relation: source_label
+    concept_authority: hmrc
+    concept_evidence_url: https://www.gov.uk/government/statistics/corporation-tax-statistics-2026
+    concept_evidence_notes: Companies, 'rounded to the nearest 5' (A3 of the sheet).
+    unit: count
+    aggregation: sum
+    expected_cell_type: number

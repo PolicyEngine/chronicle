@@ -1,0 +1,30 @@
+source_id: ons
+package_id: ons-ashe-table4-2025-revised
+dataset: ons_ons-ashe-table4-2025-revised
+source_page: https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/industry2digitsicashetable4
+table: 'ASHE Table 4: earnings and hours worked, industry by two-digit SIC, 2025 revised'
+license: Open Government Licence v3.0
+license_url: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+attribution: 'Source: Office for National Statistics, Annual Survey of Hours and Earnings,
+  Table 4, 2025 revised. Contains public sector information licensed under the Open Government
+  Licence v3.0.'
+license_evidence: 'ONS pages state: ''All content is available under the Open Government Licence
+  v3.0, except where otherwise stated.'' (dataset page https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/industry2digitsicashetable4)'
+license_verified_at: '2026-12-14'
+files:
+  2025:
+    filename: ashetable42025revised.zip
+    source_url: https://www.ons.gov.uk/file?uri=/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/industry2digitsicashetable4/2025revised/ashetable42025revised.zip
+    sha256: df87c313d1cb40bf499f1ec001076bcb9c9884c6443d76b186f09e84ff614bc3
+    size_bytes: 2961773
+    fetched_at: '2026-12-14T10:10:50+00:00'
+    storage:
+      r2:
+        provider: r2
+        bucket: ledger-raw
+        key: raw/uk/ons/ons-ashe-table4-2025-revised/2025/df87c313d1cb40bf499f1ec001076bcb9c9884c6443d76b186f09e84ff614bc3/ashetable42025revised.zip
+        uri: r2://ledger-raw/raw/uk/ons/ons-ashe-table4-2025-revised/2025/df87c313d1cb40bf499f1ec001076bcb9c9884c6443d76b186f09e84ff614bc3/ashetable42025revised.zip
+registration_kind: source_facts
+provenance_notes: Downloaded from source_url on 14 December 2026 for this registration; the
+  sha256 and size match the pin in Microcosm's UK firm fixture firm_paybill_2024, whose provenance
+  records the same link.

@@ -1,0 +1,31 @@
+source_id: hmrc
+package_id: hmrc-employment-allowance-take-up-2024-25
+dataset: hmrc_hmrc-employment-allowance-take-up-2024-25
+source_page: https://www.gov.uk/government/statistics/employment-allowance-take-up-2024-to-2025-tax-year-estimate
+table: 'Employment Allowance take-up: 2024 to 2025 tax year estimate (published 25 June 2025)'
+license: Open Government Licence v3.0
+license_url: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+attribution: 'Source: HM Revenue and Customs, Employment Allowance take-up statistics, 2024
+  to 2025 tax year. Contains public sector information licensed under the Open Government
+  Licence v3.0.'
+license_evidence: 'The GOV.UK publication page (https://www.gov.uk/government/statistics/employment-allowance-take-up-2024-to-2025-tax-year-estimate)
+  states: ''All content is available under the Open Government Licence v3.0, except where
+  otherwise stated.'''
+license_verified_at: '2026-12-14'
+files:
+  2024:
+    filename: Employment_Allowance_2024-2025.ods
+    source_url: https://assets.publishing.service.gov.uk/media/684bf34372e2ed81c079700c/Employment_Allowance_2024-2025.ods
+    sha256: 3848abed310515a0882c5f59a34b0b5e2f350155965f22ff3b173b55a0ceaaf0
+    size_bytes: 32709
+    fetched_at: '2026-12-14T10:10:50+00:00'
+    storage:
+      r2:
+        provider: r2
+        bucket: ledger-raw
+        key: raw/uk/hmrc/hmrc-employment-allowance-take-up-2024-25/2024/3848abed310515a0882c5f59a34b0b5e2f350155965f22ff3b173b55a0ceaaf0/Employment_Allowance_2024-2025.ods
+        uri: r2://ledger-raw/raw/uk/hmrc/hmrc-employment-allowance-take-up-2024-25/2024/3848abed310515a0882c5f59a34b0b5e2f350155965f22ff3b173b55a0ceaaf0/Employment_Allowance_2024-2025.ods
+registration_kind: source_facts
+provenance_notes: Downloaded from source_url on 14 December 2026 for this registration; the
+  sha256 and size match the pin in Microcosm's UK firm fixture firm_employment_allowance_takeup_2024_25,
+  whose provenance records the same link.

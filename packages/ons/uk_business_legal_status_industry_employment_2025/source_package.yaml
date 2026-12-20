@@ -1,0 +1,4326 @@
+# ONS, UK business: activity, size and location 2025 (published 24 September 2025), Table
+# 12: the number of VAT and/or PAYE based enterprises by legal status, broad industry
+# group and employment size band, for PolicyEngine/chronicle#483. Written by
+# scripts/build_uk_firm_wave1_packages.py from the pinned workbook, which
+# ons-uk-business-legal-status-industry-employment-2025,
+# ons-uk-business-legal-status-industry-turnover-2025 and
+# ons-uk-business-legal-status-region-turnover-2025 share.
+#
+# One record set per legal status block of the sheet (the seven statuses and the Total
+# block, which carries no legal status filter). Each row is a broad industry group, or the
+# Total row; each measure a size band column or the block's Total column. 1152 facts.
+#
+# Tables 12, 13 and 15 overlap. Each block's Total column counts the same enterprises as
+# Table 13's Total column; 24 of its 144 cells differ from Table 13's, by at most 5. Note
+# 7: "Totals across tables may differ by minor amounts due to the disclosure control
+# methods used." Chronicle keeps every printed cell and does not reconcile them; the
+# semantic keys of the overlapping cells repeat across the three packages, and a consumer
+# chooses one table for each use.
+#
+# VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business
+# Register. Counts are control rounded to base 5 (the table's Units line); values may be
+# rounded down to zero, so zeros are not necessarily true zeros, and totals across tables
+# may differ by minor amounts due to the disclosure control methods used (note 7).
+# Employment is mainly from the Business Register Employment Survey; for the smallest
+# units it is PAYE jobs or employment imputed from VAT turnover (note 5). The packages
+# ons-uk-business-firm-targets-2025 and ons-uk-business-firm-sector-targets-2025 (Tables 8
+# and 3, read from this workbook) carry other tables of the same edition.
+schema_version: ledger.source_package.v1
+package_id: ons-uk-business-legal-status-industry-employment-2025
+label: 'ONS UK business: activity, size and location 2025, Table 12: enterprises by legal status, broad
+  industry group and employment size band'
+dimension_labels:
+  uk.firm.legal_status: Legal status
+  uk.firm.employment_band: Employment band
+  uk.firm.broad_industry_group: Broad industry group
+dimension_value_labels:
+  uk.firm.legal_status:
+    company: Company (incl. Building Society)
+    sole_proprietor: Sole Proprietor
+    partnership: Partnership
+    public_corporation: Public Corporation/Nationalised Body
+    central_government: Central Government
+    local_authority: Local Authority
+    non_profit: Non-profit Body or Mutual Association
+  uk.firm.broad_industry_group:
+    '01_03': Agriculture, forestry & fishing
+    05_39: Production
+    '41_43': Construction
+    '45': Motor trades
+    '46': Wholesale
+    '47': Retail
+    '49_53': Transport & Storage (inc. postal)
+    '55_56': Accommodation & food services
+    '58_63': Information & communication
+    '64_66': Finance & insurance
+    '68': Property
+    '69_75': Professional, scientific & technical
+    '77_82': Business administration & support services
+    '84': Public administration & defence
+    '85': Education
+    '86_88': Health
+    '90_99': Arts, entertainment, recreation & other services
+artifact:
+  source_name: ons
+  source_table: 'UK business: activity, size and location 2025, Table 12: number of VAT and/or PAYE based
+    enterprises by legal status, broad industry group and employment size band'
+  resource_package: db
+  resource_directory: data/ons/uk_business_2025
+  manifest: manifest.yaml
+  vintage: uk_business_2025
+  extracted_at: '2026-12-14'
+  extraction_method: xlsx used-range cell parse of sheet 'Table 12'
+  parser: xlsx_used_range
+  artifact_year: 2025
+  sheets:
+  - Table 12
+record_sets:
+- record_set_id: ons.uk_business_2025.table12.company
+  provenance_class: administrative
+  assertion: observation
+  record_set_spec_id: ons.uk_business_2025.table12.company.v1
+  source_record_id_prefix: ons.uk_business_2025.table12.company
+  sheet_name: Table 12
+  period_type: calendar_year
+  period: 2025
+  period_coverage:
+    basis: calendar
+    source_period_label: '2025'
+    notes: A snapshot of the Inter-Departmental Business Register for the 2025 edition, published 24 September
+      2025; the workbook does not state the snapshot date. Turnover for most traders relates to the financial
+      year 2023/2024 (note 4).
+  geography_id: K02000001
+  geography_level: country
+  geography_name: United Kingdom
+  geography_vintage: current
+  entity: firm
+  entity_role: enterprise
+  domain: uk_business_enterprises
+  groupby_dimension: uk.firm.broad_industry_group
+  shared_filters:
+    uk.firm.legal_status: company
+  shared_constraints:
+  - variable: uk.firm.legal_status
+    operator: ==
+    value: company
+    label: Legal status
+  rows:
+  - value_id: '01_03'
+    label: Agriculture, forestry & fishing
+    ordinal: 0
+    row_number: 6
+    expected_row_header_column: A
+    expected_row_header: '01-03 : Agriculture, forestry & fishing'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '01_03'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '01_03'
+      label: Broad industry group
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: 'Table 12 - Number of VAT and/or PAYE based enterprises by legal status, broad industry
+        group and employment sizebands [note 1] [note 2] [note 3] [note 5] [note 6] [note 7]  '
+      label: table title
+    - column: A
+      row: 3
+      expected_value: 'Units: Counts (control rounded to base 5)'
+      label: units
+    - column: B
+      row: 4
+      expected_value: 1 - Company (incl. Building Society)
+      label: legal status
+  - value_id: 05_39
+    label: Production
+    ordinal: 1
+    row_number: 7
+    expected_row_header_column: A
+    expected_row_header: '05-39 : Production'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: 05_39
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: 05_39
+      label: Broad industry group
+  - value_id: '41_43'
+    label: Construction
+    ordinal: 2
+    row_number: 8
+    expected_row_header_column: A
+    expected_row_header: '41-43 : Construction'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '41_43'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '41_43'
+      label: Broad industry group
+  - value_id: '45'
+    label: Motor trades
+    ordinal: 3
+    row_number: 9
+    expected_row_header_column: A
+    expected_row_header: '45 : Motor trades'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '45'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '45'
+      label: Broad industry group
+  - value_id: '46'
+    label: Wholesale
+    ordinal: 4
+    row_number: 10
+    expected_row_header_column: A
+    expected_row_header: '46 : Wholesale'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '46'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '46'
+      label: Broad industry group
+  - value_id: '47'
+    label: Retail
+    ordinal: 5
+    row_number: 11
+    expected_row_header_column: A
+    expected_row_header: '47 : Retail'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '47'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '47'
+      label: Broad industry group
+  - value_id: '49_53'
+    label: Transport & Storage (inc. postal)
+    ordinal: 6
+    row_number: 12
+    expected_row_header_column: A
+    expected_row_header: '49-53 : Transport & Storage (inc. postal)'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '49_53'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '49_53'
+      label: Broad industry group
+  - value_id: '55_56'
+    label: Accommodation & food services
+    ordinal: 7
+    row_number: 13
+    expected_row_header_column: A
+    expected_row_header: '55-56 : Accommodation & food services'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '55_56'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '55_56'
+      label: Broad industry group
+  - value_id: '58_63'
+    label: Information & communication
+    ordinal: 8
+    row_number: 14
+    expected_row_header_column: A
+    expected_row_header: '58-63 : Information & communication'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '58_63'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '58_63'
+      label: Broad industry group
+  - value_id: '64_66'
+    label: Finance & insurance
+    ordinal: 9
+    row_number: 15
+    expected_row_header_column: A
+    expected_row_header: '64-66 : Finance & insurance'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '64_66'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '64_66'
+      label: Broad industry group
+  - value_id: '68'
+    label: Property
+    ordinal: 10
+    row_number: 16
+    expected_row_header_column: A
+    expected_row_header: '68 : Property'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '68'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '68'
+      label: Broad industry group
+  - value_id: '69_75'
+    label: Professional, scientific & technical
+    ordinal: 11
+    row_number: 17
+    expected_row_header_column: A
+    expected_row_header: '69-75 : Professional, scientific & technical'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '69_75'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '69_75'
+      label: Broad industry group
+  - value_id: '77_82'
+    label: Business administration & support services
+    ordinal: 12
+    row_number: 18
+    expected_row_header_column: A
+    expected_row_header: '77-82 : Business administration & support services'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '77_82'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '77_82'
+      label: Broad industry group
+  - value_id: '84'
+    label: Public administration & defence
+    ordinal: 13
+    row_number: 19
+    expected_row_header_column: A
+    expected_row_header: '84 : Public administration & defence'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '84'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '84'
+      label: Broad industry group
+  - value_id: '85'
+    label: Education
+    ordinal: 14
+    row_number: 20
+    expected_row_header_column: A
+    expected_row_header: '85 : Education'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '85'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '85'
+      label: Broad industry group
+  - value_id: '86_88'
+    label: Health
+    ordinal: 15
+    row_number: 21
+    expected_row_header_column: A
+    expected_row_header: '86-88 : Health'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '86_88'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '86_88'
+      label: Broad industry group
+  - value_id: '90_99'
+    label: Arts, entertainment, recreation & other services
+    ordinal: 16
+    row_number: 22
+    expected_row_header_column: A
+    expected_row_header: '90-99 : Arts, entertainment, recreation & other services'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '90_99'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '90_99'
+      label: Broad industry group
+  - value_id: all_industries
+    label: All broad industry groups
+    ordinal: 17
+    row_number: 23
+    expected_row_header_column: A
+    expected_row_header: Total
+    table_record_kind: total
+  measures:
+  - measure_id: band_0_4
+    label: Enterprises, Company (incl. Building Society), 0-4 employment
+    ordinal: 0
+    column: B
+    source_column_id: band_0_4
+    source_column_dimensions:
+      uk.firm.employment_band: '0_4'
+    expected_column_header_row: 5
+    expected_column_header: 0-4
+    concept: ons.idbr_enterprise_count
+    source_concept: ons.idbr_enterprise_count
+    concept_relation: source_label
+    concept_authority: ons
+    concept_evidence_url: https://www.ons.gov.uk/businessindustryandtrade/business/activitysizeandlocation/datasets/ukbusinessactivitysizeandlocation
+    concept_evidence_notes: 'UK business: activity, size and location 2025, Table 12 (legal status, broad
+      industry group and employment size band), column B: block ''1 - Company (incl. Building Society)'',
+      band ''0-4''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business
+      Register. Counts are control rounded to base 5 (the table''s Units line); values may be rounded
+      down to zero, so zeros are not necessarily true zeros, and totals across tables may differ by minor
+      amounts due to the disclosure control methods used (note 7). Employment is mainly from the Business
+      Register Employment Survey; for the smallest units it is PAYE jobs or employment imputed from VAT
+      turnover (note 5).'
+    unit: count
+    aggregation: sum
+    filters:
+      uk.firm.employment_band: '0_4'
+    constraints:
+    - variable: uk.firm.employment_band
+      operator: ==
+      value: '0_4'
+      label: Employment band
+    expected_cell_type: number
+  - measure_id: band_5_9
+    label: Enterprises, Company (incl. Building Society), 5-9 employment
+    ordinal: 1
+    column: C
+    source_column_id: band_5_9
+    source_column_dimensions:
+      uk.firm.employment_band: '5_9'
+    expected_column_header_row: 5
+    expected_column_header: 5-9
+    concept: ons.idbr_enterprise_count
+    source_concept: ons.idbr_enterprise_count
+    concept_relation: source_label
+    concept_authority: ons
+    concept_evidence_url: https://www.ons.gov.uk/businessindustryandtrade/business/activitysizeandlocation/datasets/ukbusinessactivitysizeandlocation
+    concept_evidence_notes: 'UK business: activity, size and location 2025, Table 12 (legal status, broad
+      industry group and employment size band), column C: block ''1 - Company (incl. Building Society)'',
+      band ''5-9''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business
+      Register. Counts are control rounded to base 5 (the table''s Units line); values may be rounded
+      down to zero, so zeros are not necessarily true zeros, and totals across tables may differ by minor
+      amounts due to the disclosure control methods used (note 7). Employment is mainly from the Business
+      Register Employment Survey; for the smallest units it is PAYE jobs or employment imputed from VAT
+      turnover (note 5).'
+    unit: count
+    aggregation: sum
+    filters:
+      uk.firm.employment_band: '5_9'
+    constraints:
+    - variable: uk.firm.employment_band
+      operator: ==
+      value: '5_9'
+      label: Employment band
+    expected_cell_type: number
+  - measure_id: band_10_19
+    label: Enterprises, Company (incl. Building Society), 10-19 employment
+    ordinal: 2
+    column: D
+    source_column_id: band_10_19
+    source_column_dimensions:
+      uk.firm.employment_band: '10_19'
+    expected_column_header_row: 5
+    expected_column_header: 10-19
+    concept: ons.idbr_enterprise_count
+    source_concept: ons.idbr_enterprise_count
+    concept_relation: source_label
+    concept_authority: ons
+    concept_evidence_url: https://www.ons.gov.uk/businessindustryandtrade/business/activitysizeandlocation/datasets/ukbusinessactivitysizeandlocation
+    concept_evidence_notes: 'UK business: activity, size and location 2025, Table 12 (legal status, broad
+      industry group and employment size band), column D: block ''1 - Company (incl. Building Society)'',
+      band ''10-19''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business
+      Register. Counts are control rounded to base 5 (the table''s Units line); values may be rounded
+      down to zero, so zeros are not necessarily true zeros, and totals across tables may differ by minor
+      amounts due to the disclosure control methods used (note 7). Employment is mainly from the Business
+      Register Employment Survey; for the smallest units it is PAYE jobs or employment imputed from VAT
+      turnover (note 5).'
+    unit: count
+    aggregation: sum
+    filters:
+      uk.firm.employment_band: '10_19'
+    constraints:
+    - variable: uk.firm.employment_band
+      operator: ==
+      value: '10_19'
+      label: Employment band
+    expected_cell_type: number
+  - measure_id: band_20_49
+    label: Enterprises, Company (incl. Building Society), 20-49 employment
+    ordinal: 3
+    column: E
+    source_column_id: band_20_49
+    source_column_dimensions:
+      uk.firm.employment_band: '20_49'
+    expected_column_header_row: 5
+    expected_column_header: 20-49
+    concept: ons.idbr_enterprise_count
+    source_concept: ons.idbr_enterprise_count
+    concept_relation: source_label
+    concept_authority: ons
+    concept_evidence_url: https://www.ons.gov.uk/businessindustryandtrade/business/activitysizeandlocation/datasets/ukbusinessactivitysizeandlocation
+    concept_evidence_notes: 'UK business: activity, size and location 2025, Table 12 (legal status, broad
+      industry group and employment size band), column E: block ''1 - Company (incl. Building Society)'',
+      band ''20-49''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business
+      Register. Counts are control rounded to base 5 (the table''s Units line); values may be rounded
+      down to zero, so zeros are not necessarily true zeros, and totals across tables may differ by minor
+      amounts due to the disclosure control methods used (note 7). Employment is mainly from the Business
+      Register Employment Survey; for the smallest units it is PAYE jobs or employment imputed from VAT
+      turnover (note 5).'
+    unit: count
+    aggregation: sum
+    filters:
+      uk.firm.employment_band: '20_49'
+    constraints:
+    - variable: uk.firm.employment_band
+      operator: ==
+      value: '20_49'
+      label: Employment band
+    expected_cell_type: number
+  - measure_id: band_50_99
+    label: Enterprises, Company (incl. Building Society), 50-99 employment
+    ordinal: 4
+    column: F
+    source_column_id: band_50_99
+    source_column_dimensions:
+      uk.firm.employment_band: '50_99'
+    expected_column_header_row: 5
+    expected_column_header: 50-99
+    concept: ons.idbr_enterprise_count
+    source_concept: ons.idbr_enterprise_count
+    concept_relation: source_label
+    concept_authority: ons
+    concept_evidence_url: https://www.ons.gov.uk/businessindustryandtrade/business/activitysizeandlocation/datasets/ukbusinessactivitysizeandlocation
+    concept_evidence_notes: 'UK business: activity, size and location 2025, Table 12 (legal status, broad
+      industry group and employment size band), column F: block ''1 - Company (incl. Building Society)'',
+      band ''50-99''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business
+      Register. Counts are control rounded to base 5 (the table''s Units line); values may be rounded
+      down to zero, so zeros are not necessarily true zeros, and totals across tables may differ by minor
+      amounts due to the disclosure control methods used (note 7). Employment is mainly from the Business
+      Register Employment Survey; for the smallest units it is PAYE jobs or employment imputed from VAT
+      turnover (note 5).'
+    unit: count
+    aggregation: sum
+    filters:
+      uk.firm.employment_band: '50_99'
+    constraints:
+    - variable: uk.firm.employment_band
+      operator: ==
+      value: '50_99'
+      label: Employment band
+    expected_cell_type: number
+  - measure_id: band_100_249
+    label: Enterprises, Company (incl. Building Society), 100-249 employment
+    ordinal: 5
+    column: G
+    source_column_id: band_100_249
+    source_column_dimensions:
+      uk.firm.employment_band: '100_249'
+    expected_column_header_row: 5
+    expected_column_header: 100-249
+    concept: ons.idbr_enterprise_count
+    source_concept: ons.idbr_enterprise_count
+    concept_relation: source_label
+    concept_authority: ons
+    concept_evidence_url: https://www.ons.gov.uk/businessindustryandtrade/business/activitysizeandlocation/datasets/ukbusinessactivitysizeandlocation
+    concept_evidence_notes: 'UK business: activity, size and location 2025, Table 12 (legal status, broad
+      industry group and employment size band), column G: block ''1 - Company (incl. Building Society)'',
+      band ''100-249''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business
+      Register. Counts are control rounded to base 5 (the table''s Units line); values may be rounded
+      down to zero, so zeros are not necessarily true zeros, and totals across tables may differ by minor
+      amounts due to the disclosure control methods used (note 7). Employment is mainly from the Business
+      Register Employment Survey; for the smallest units it is PAYE jobs or employment imputed from VAT
+      turnover (note 5).'
+    unit: count
+    aggregation: sum
+    filters:
+      uk.firm.employment_band: '100_249'
+    constraints:
+    - variable: uk.firm.employment_band
+      operator: ==
+      value: '100_249'
+      label: Employment band
+    expected_cell_type: number
+  - measure_id: band_250_plus
+    label: Enterprises, Company (incl. Building Society), 250+ employment
+    ordinal: 6
+    column: H
+    source_column_id: band_250_plus
+    source_column_dimensions:
+      uk.firm.employment_band: 250_plus
+    expected_column_header_row: 5
+    expected_column_header: 250+
+    concept: ons.idbr_enterprise_count
+    source_concept: ons.idbr_enterprise_count
+    concept_relation: source_label
+    concept_authority: ons
+    concept_evidence_url: https://www.ons.gov.uk/businessindustryandtrade/business/activitysizeandlocation/datasets/ukbusinessactivitysizeandlocation
+    concept_evidence_notes: 'UK business: activity, size and location 2025, Table 12 (legal status, broad
+      industry group and employment size band), column H: block ''1 - Company (incl. Building Society)'',
+      band ''250+''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business
+      Register. Counts are control rounded to base 5 (the table''s Units line); values may be rounded
+      down to zero, so zeros are not necessarily true zeros, and totals across tables may differ by minor
+      amounts due to the disclosure control methods used (note 7). Employment is mainly from the Business
+      Register Employment Survey; for the smallest units it is PAYE jobs or employment imputed from VAT
+      turnover (note 5).'
+    unit: count
+    aggregation: sum
+    filters:
+      uk.firm.employment_band: 250_plus
+    constraints:
+    - variable: uk.firm.employment_band
+      operator: ==
+      value: 250_plus
+      label: Employment band
+    expected_cell_type: number
+  - measure_id: total
+    label: Enterprises, Company (incl. Building Society), all size bands
+    ordinal: 7
+    column: I
+    source_column_id: total
+    expected_column_header_row: 5
+    expected_column_header: Total
+    concept: ons.idbr_enterprise_count
+    source_concept: ons.idbr_enterprise_count
+    concept_relation: source_label
+    concept_authority: ons
+    concept_evidence_url: https://www.ons.gov.uk/businessindustryandtrade/business/activitysizeandlocation/datasets/ukbusinessactivitysizeandlocation
+    concept_evidence_notes: 'UK business: activity, size and location 2025, Table 12 (legal status, broad
+      industry group and employment size band), column I: block ''1 - Company (incl. Building Society)'',
+      band ''Total''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business
+      Register. Counts are control rounded to base 5 (the table''s Units line); values may be rounded
+      down to zero, so zeros are not necessarily true zeros, and totals across tables may differ by minor
+      amounts due to the disclosure control methods used (note 7). Employment is mainly from the Business
+      Register Employment Survey; for the smallest units it is PAYE jobs or employment imputed from VAT
+      turnover (note 5).'
+    unit: count
+    aggregation: sum
+    expected_cell_type: number
+- record_set_id: ons.uk_business_2025.table12.sole_proprietor
+  provenance_class: administrative
+  assertion: observation
+  record_set_spec_id: ons.uk_business_2025.table12.sole_proprietor.v1
+  source_record_id_prefix: ons.uk_business_2025.table12.sole_proprietor
+  sheet_name: Table 12
+  period_type: calendar_year
+  period: 2025
+  period_coverage:
+    basis: calendar
+    source_period_label: '2025'
+    notes: A snapshot of the Inter-Departmental Business Register for the 2025 edition, published 24 September
+      2025; the workbook does not state the snapshot date. Turnover for most traders relates to the financial
+      year 2023/2024 (note 4).
+  geography_id: K02000001
+  geography_level: country
+  geography_name: United Kingdom
+  geography_vintage: current
+  entity: firm
+  entity_role: enterprise
+  domain: uk_business_enterprises
+  groupby_dimension: uk.firm.broad_industry_group
+  shared_filters:
+    uk.firm.legal_status: sole_proprietor
+  shared_constraints:
+  - variable: uk.firm.legal_status
+    operator: ==
+    value: sole_proprietor
+    label: Legal status
+  rows:
+  - value_id: '01_03'
+    label: Agriculture, forestry & fishing
+    ordinal: 0
+    row_number: 6
+    expected_row_header_column: A
+    expected_row_header: '01-03 : Agriculture, forestry & fishing'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '01_03'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '01_03'
+      label: Broad industry group
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: 'Table 12 - Number of VAT and/or PAYE based enterprises by legal status, broad industry
+        group and employment sizebands [note 1] [note 2] [note 3] [note 5] [note 6] [note 7]  '
+      label: table title
+    - column: A
+      row: 3
+      expected_value: 'Units: Counts (control rounded to base 5)'
+      label: units
+    - column: J
+      row: 4
+      expected_value: 2 - Sole Proprietor
+      label: legal status
+  - value_id: 05_39
+    label: Production
+    ordinal: 1
+    row_number: 7
+    expected_row_header_column: A
+    expected_row_header: '05-39 : Production'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: 05_39
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: 05_39
+      label: Broad industry group
+  - value_id: '41_43'
+    label: Construction
+    ordinal: 2
+    row_number: 8
+    expected_row_header_column: A
+    expected_row_header: '41-43 : Construction'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '41_43'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '41_43'
+      label: Broad industry group
+  - value_id: '45'
+    label: Motor trades
+    ordinal: 3
+    row_number: 9
+    expected_row_header_column: A
+    expected_row_header: '45 : Motor trades'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '45'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '45'
+      label: Broad industry group
+  - value_id: '46'
+    label: Wholesale
+    ordinal: 4
+    row_number: 10
+    expected_row_header_column: A
+    expected_row_header: '46 : Wholesale'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '46'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '46'
+      label: Broad industry group
+  - value_id: '47'
+    label: Retail
+    ordinal: 5
+    row_number: 11
+    expected_row_header_column: A
+    expected_row_header: '47 : Retail'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '47'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '47'
+      label: Broad industry group
+  - value_id: '49_53'
+    label: Transport & Storage (inc. postal)
+    ordinal: 6
+    row_number: 12
+    expected_row_header_column: A
+    expected_row_header: '49-53 : Transport & Storage (inc. postal)'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '49_53'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '49_53'
+      label: Broad industry group
+  - value_id: '55_56'
+    label: Accommodation & food services
+    ordinal: 7
+    row_number: 13
+    expected_row_header_column: A
+    expected_row_header: '55-56 : Accommodation & food services'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '55_56'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '55_56'
+      label: Broad industry group
+  - value_id: '58_63'
+    label: Information & communication
+    ordinal: 8
+    row_number: 14
+    expected_row_header_column: A
+    expected_row_header: '58-63 : Information & communication'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '58_63'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '58_63'
+      label: Broad industry group
+  - value_id: '64_66'
+    label: Finance & insurance
+    ordinal: 9
+    row_number: 15
+    expected_row_header_column: A
+    expected_row_header: '64-66 : Finance & insurance'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '64_66'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '64_66'
+      label: Broad industry group
+  - value_id: '68'
+    label: Property
+    ordinal: 10
+    row_number: 16
+    expected_row_header_column: A
+    expected_row_header: '68 : Property'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '68'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '68'
+      label: Broad industry group
+  - value_id: '69_75'
+    label: Professional, scientific & technical
+    ordinal: 11
+    row_number: 17
+    expected_row_header_column: A
+    expected_row_header: '69-75 : Professional, scientific & technical'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '69_75'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '69_75'
+      label: Broad industry group
+  - value_id: '77_82'
+    label: Business administration & support services
+    ordinal: 12
+    row_number: 18
+    expected_row_header_column: A
+    expected_row_header: '77-82 : Business administration & support services'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '77_82'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '77_82'
+      label: Broad industry group
+  - value_id: '84'
+    label: Public administration & defence
+    ordinal: 13
+    row_number: 19
+    expected_row_header_column: A
+    expected_row_header: '84 : Public administration & defence'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '84'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '84'
+      label: Broad industry group
+  - value_id: '85'
+    label: Education
+    ordinal: 14
+    row_number: 20
+    expected_row_header_column: A
+    expected_row_header: '85 : Education'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '85'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '85'
+      label: Broad industry group
+  - value_id: '86_88'
+    label: Health
+    ordinal: 15
+    row_number: 21
+    expected_row_header_column: A
+    expected_row_header: '86-88 : Health'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '86_88'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '86_88'
+      label: Broad industry group
+  - value_id: '90_99'
+    label: Arts, entertainment, recreation & other services
+    ordinal: 16
+    row_number: 22
+    expected_row_header_column: A
+    expected_row_header: '90-99 : Arts, entertainment, recreation & other services'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '90_99'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '90_99'
+      label: Broad industry group
+  - value_id: all_industries
+    label: All broad industry groups
+    ordinal: 17
+    row_number: 23
+    expected_row_header_column: A
+    expected_row_header: Total
+    table_record_kind: total
+  measures:
+  - measure_id: band_0_4
+    label: Enterprises, Sole Proprietor, 0-4 employment
+    ordinal: 0
+    column: J
+    source_column_id: band_0_4
+    source_column_dimensions:
+      uk.firm.employment_band: '0_4'
+    expected_column_header_row: 5
+    expected_column_header: 0-4
+    concept: ons.idbr_enterprise_count
+    source_concept: ons.idbr_enterprise_count
+    concept_relation: source_label
+    concept_authority: ons
+    concept_evidence_url: https://www.ons.gov.uk/businessindustryandtrade/business/activitysizeandlocation/datasets/ukbusinessactivitysizeandlocation
+    concept_evidence_notes: 'UK business: activity, size and location 2025, Table 12 (legal status, broad
+      industry group and employment size band), column J: block ''2 - Sole Proprietor'', band ''0-4''.
+      VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
+      are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Employment is mainly from the Business Register Employment
+      Survey; for the smallest units it is PAYE jobs or employment imputed from VAT turnover (note 5).'
+    unit: count
+    aggregation: sum
+    filters:
+      uk.firm.employment_band: '0_4'
+    constraints:
+    - variable: uk.firm.employment_band
+      operator: ==
+      value: '0_4'
+      label: Employment band
+    expected_cell_type: number
+  - measure_id: band_5_9
+    label: Enterprises, Sole Proprietor, 5-9 employment
+    ordinal: 1
+    column: K
+    source_column_id: band_5_9
+    source_column_dimensions:
+      uk.firm.employment_band: '5_9'
+    expected_column_header_row: 5
+    expected_column_header: 5-9
+    concept: ons.idbr_enterprise_count
+    source_concept: ons.idbr_enterprise_count
+    concept_relation: source_label
+    concept_authority: ons
+    concept_evidence_url: https://www.ons.gov.uk/businessindustryandtrade/business/activitysizeandlocation/datasets/ukbusinessactivitysizeandlocation
+    concept_evidence_notes: 'UK business: activity, size and location 2025, Table 12 (legal status, broad
+      industry group and employment size band), column K: block ''2 - Sole Proprietor'', band ''5-9''.
+      VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
+      are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Employment is mainly from the Business Register Employment
+      Survey; for the smallest units it is PAYE jobs or employment imputed from VAT turnover (note 5).'
+    unit: count
+    aggregation: sum
+    filters:
+      uk.firm.employment_band: '5_9'
+    constraints:
+    - variable: uk.firm.employment_band
+      operator: ==
+      value: '5_9'
+      label: Employment band
+    expected_cell_type: number
+  - measure_id: band_10_19
+    label: Enterprises, Sole Proprietor, 10-19 employment
+    ordinal: 2
+    column: L
+    source_column_id: band_10_19
+    source_column_dimensions:
+      uk.firm.employment_band: '10_19'
+    expected_column_header_row: 5
+    expected_column_header: 10-19
+    concept: ons.idbr_enterprise_count
+    source_concept: ons.idbr_enterprise_count
+    concept_relation: source_label
+    concept_authority: ons
+    concept_evidence_url: https://www.ons.gov.uk/businessindustryandtrade/business/activitysizeandlocation/datasets/ukbusinessactivitysizeandlocation
+    concept_evidence_notes: 'UK business: activity, size and location 2025, Table 12 (legal status, broad
+      industry group and employment size band), column L: block ''2 - Sole Proprietor'', band ''10-19''.
+      VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
+      are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Employment is mainly from the Business Register Employment
+      Survey; for the smallest units it is PAYE jobs or employment imputed from VAT turnover (note 5).'
+    unit: count
+    aggregation: sum
+    filters:
+      uk.firm.employment_band: '10_19'
+    constraints:
+    - variable: uk.firm.employment_band
+      operator: ==
+      value: '10_19'
+      label: Employment band
+    expected_cell_type: number
+  - measure_id: band_20_49
+    label: Enterprises, Sole Proprietor, 20-49 employment
+    ordinal: 3
+    column: M
+    source_column_id: band_20_49
+    source_column_dimensions:
+      uk.firm.employment_band: '20_49'
+    expected_column_header_row: 5
+    expected_column_header: 20-49
+    concept: ons.idbr_enterprise_count
+    source_concept: ons.idbr_enterprise_count
+    concept_relation: source_label
+    concept_authority: ons
+    concept_evidence_url: https://www.ons.gov.uk/businessindustryandtrade/business/activitysizeandlocation/datasets/ukbusinessactivitysizeandlocation
+    concept_evidence_notes: 'UK business: activity, size and location 2025, Table 12 (legal status, broad
+      industry group and employment size band), column M: block ''2 - Sole Proprietor'', band ''20-49''.
+      VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
+      are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Employment is mainly from the Business Register Employment
+      Survey; for the smallest units it is PAYE jobs or employment imputed from VAT turnover (note 5).'
+    unit: count
+    aggregation: sum
+    filters:
+      uk.firm.employment_band: '20_49'
+    constraints:
+    - variable: uk.firm.employment_band
+      operator: ==
+      value: '20_49'
+      label: Employment band
+    expected_cell_type: number
+  - measure_id: band_50_99
+    label: Enterprises, Sole Proprietor, 50-99 employment
+    ordinal: 4
+    column: N
+    source_column_id: band_50_99
+    source_column_dimensions:
+      uk.firm.employment_band: '50_99'
+    expected_column_header_row: 5
+    expected_column_header: 50-99
+    concept: ons.idbr_enterprise_count
+    source_concept: ons.idbr_enterprise_count
+    concept_relation: source_label
+    concept_authority: ons
+    concept_evidence_url: https://www.ons.gov.uk/businessindustryandtrade/business/activitysizeandlocation/datasets/ukbusinessactivitysizeandlocation
+    concept_evidence_notes: 'UK business: activity, size and location 2025, Table 12 (legal status, broad
+      industry group and employment size band), column N: block ''2 - Sole Proprietor'', band ''50-99''.
+      VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
+      are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Employment is mainly from the Business Register Employment
+      Survey; for the smallest units it is PAYE jobs or employment imputed from VAT turnover (note 5).'
+    unit: count
+    aggregation: sum
+    filters:
+      uk.firm.employment_band: '50_99'
+    constraints:
+    - variable: uk.firm.employment_band
+      operator: ==
+      value: '50_99'
+      label: Employment band
+    expected_cell_type: number
+  - measure_id: band_100_249
+    label: Enterprises, Sole Proprietor, 100-249 employment
+    ordinal: 5
+    column: O
+    source_column_id: band_100_249
+    source_column_dimensions:
+      uk.firm.employment_band: '100_249'
+    expected_column_header_row: 5
+    expected_column_header: 100-249
+    concept: ons.idbr_enterprise_count
+    source_concept: ons.idbr_enterprise_count
+    concept_relation: source_label
+    concept_authority: ons
+    concept_evidence_url: https://www.ons.gov.uk/businessindustryandtrade/business/activitysizeandlocation/datasets/ukbusinessactivitysizeandlocation
+    concept_evidence_notes: 'UK business: activity, size and location 2025, Table 12 (legal status, broad
+      industry group and employment size band), column O: block ''2 - Sole Proprietor'', band ''100-249''.
+      VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
+      are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Employment is mainly from the Business Register Employment
+      Survey; for the smallest units it is PAYE jobs or employment imputed from VAT turnover (note 5).'
+    unit: count
+    aggregation: sum
+    filters:
+      uk.firm.employment_band: '100_249'
+    constraints:
+    - variable: uk.firm.employment_band
+      operator: ==
+      value: '100_249'
+      label: Employment band
+    expected_cell_type: number
+  - measure_id: band_250_plus
+    label: Enterprises, Sole Proprietor, 250+ employment
+    ordinal: 6
+    column: P
+    source_column_id: band_250_plus
+    source_column_dimensions:
+      uk.firm.employment_band: 250_plus
+    expected_column_header_row: 5
+    expected_column_header: 250+
+    concept: ons.idbr_enterprise_count
+    source_concept: ons.idbr_enterprise_count
+    concept_relation: source_label
+    concept_authority: ons
+    concept_evidence_url: https://www.ons.gov.uk/businessindustryandtrade/business/activitysizeandlocation/datasets/ukbusinessactivitysizeandlocation
+    concept_evidence_notes: 'UK business: activity, size and location 2025, Table 12 (legal status, broad
+      industry group and employment size band), column P: block ''2 - Sole Proprietor'', band ''250+''.
+      VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
+      are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Employment is mainly from the Business Register Employment
+      Survey; for the smallest units it is PAYE jobs or employment imputed from VAT turnover (note 5).'
+    unit: count
+    aggregation: sum
+    filters:
+      uk.firm.employment_band: 250_plus
+    constraints:
+    - variable: uk.firm.employment_band
+      operator: ==
+      value: 250_plus
+      label: Employment band
+    expected_cell_type: number
+  - measure_id: total
+    label: Enterprises, Sole Proprietor, all size bands
+    ordinal: 7
+    column: Q
+    source_column_id: total
+    expected_column_header_row: 5
+    expected_column_header: Total
+    concept: ons.idbr_enterprise_count
+    source_concept: ons.idbr_enterprise_count
+    concept_relation: source_label
+    concept_authority: ons
+    concept_evidence_url: https://www.ons.gov.uk/businessindustryandtrade/business/activitysizeandlocation/datasets/ukbusinessactivitysizeandlocation
+    concept_evidence_notes: 'UK business: activity, size and location 2025, Table 12 (legal status, broad
+      industry group and employment size band), column Q: block ''2 - Sole Proprietor'', band ''Total''.
+      VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
+      are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Employment is mainly from the Business Register Employment
+      Survey; for the smallest units it is PAYE jobs or employment imputed from VAT turnover (note 5).'
+    unit: count
+    aggregation: sum
+    expected_cell_type: number
+- record_set_id: ons.uk_business_2025.table12.partnership
+  provenance_class: administrative
+  assertion: observation
+  record_set_spec_id: ons.uk_business_2025.table12.partnership.v1
+  source_record_id_prefix: ons.uk_business_2025.table12.partnership
+  sheet_name: Table 12
+  period_type: calendar_year
+  period: 2025
+  period_coverage:
+    basis: calendar
+    source_period_label: '2025'
+    notes: A snapshot of the Inter-Departmental Business Register for the 2025 edition, published 24 September
+      2025; the workbook does not state the snapshot date. Turnover for most traders relates to the financial
+      year 2023/2024 (note 4).
+  geography_id: K02000001
+  geography_level: country
+  geography_name: United Kingdom
+  geography_vintage: current
+  entity: firm
+  entity_role: enterprise
+  domain: uk_business_enterprises
+  groupby_dimension: uk.firm.broad_industry_group
+  shared_filters:
+    uk.firm.legal_status: partnership
+  shared_constraints:
+  - variable: uk.firm.legal_status
+    operator: ==
+    value: partnership
+    label: Legal status
+  rows:
+  - value_id: '01_03'
+    label: Agriculture, forestry & fishing
+    ordinal: 0
+    row_number: 6
+    expected_row_header_column: A
+    expected_row_header: '01-03 : Agriculture, forestry & fishing'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '01_03'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '01_03'
+      label: Broad industry group
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: 'Table 12 - Number of VAT and/or PAYE based enterprises by legal status, broad industry
+        group and employment sizebands [note 1] [note 2] [note 3] [note 5] [note 6] [note 7]  '
+      label: table title
+    - column: A
+      row: 3
+      expected_value: 'Units: Counts (control rounded to base 5)'
+      label: units
+    - column: R
+      row: 4
+      expected_value: 3 - Partnership
+      label: legal status
+  - value_id: 05_39
+    label: Production
+    ordinal: 1
+    row_number: 7
+    expected_row_header_column: A
+    expected_row_header: '05-39 : Production'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: 05_39
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: 05_39
+      label: Broad industry group
+  - value_id: '41_43'
+    label: Construction
+    ordinal: 2
+    row_number: 8
+    expected_row_header_column: A
+    expected_row_header: '41-43 : Construction'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '41_43'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '41_43'
+      label: Broad industry group
+  - value_id: '45'
+    label: Motor trades
+    ordinal: 3
+    row_number: 9
+    expected_row_header_column: A
+    expected_row_header: '45 : Motor trades'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '45'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '45'
+      label: Broad industry group
+  - value_id: '46'
+    label: Wholesale
+    ordinal: 4
+    row_number: 10
+    expected_row_header_column: A
+    expected_row_header: '46 : Wholesale'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '46'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '46'
+      label: Broad industry group
+  - value_id: '47'
+    label: Retail
+    ordinal: 5
+    row_number: 11
+    expected_row_header_column: A
+    expected_row_header: '47 : Retail'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '47'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '47'
+      label: Broad industry group
+  - value_id: '49_53'
+    label: Transport & Storage (inc. postal)
+    ordinal: 6
+    row_number: 12
+    expected_row_header_column: A
+    expected_row_header: '49-53 : Transport & Storage (inc. postal)'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '49_53'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '49_53'
+      label: Broad industry group
+  - value_id: '55_56'
+    label: Accommodation & food services
+    ordinal: 7
+    row_number: 13
+    expected_row_header_column: A
+    expected_row_header: '55-56 : Accommodation & food services'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '55_56'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '55_56'
+      label: Broad industry group
+  - value_id: '58_63'
+    label: Information & communication
+    ordinal: 8
+    row_number: 14
+    expected_row_header_column: A
+    expected_row_header: '58-63 : Information & communication'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '58_63'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '58_63'
+      label: Broad industry group
+  - value_id: '64_66'
+    label: Finance & insurance
+    ordinal: 9
+    row_number: 15
+    expected_row_header_column: A
+    expected_row_header: '64-66 : Finance & insurance'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '64_66'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '64_66'
+      label: Broad industry group
+  - value_id: '68'
+    label: Property
+    ordinal: 10
+    row_number: 16
+    expected_row_header_column: A
+    expected_row_header: '68 : Property'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '68'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '68'
+      label: Broad industry group
+  - value_id: '69_75'
+    label: Professional, scientific & technical
+    ordinal: 11
+    row_number: 17
+    expected_row_header_column: A
+    expected_row_header: '69-75 : Professional, scientific & technical'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '69_75'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '69_75'
+      label: Broad industry group
+  - value_id: '77_82'
+    label: Business administration & support services
+    ordinal: 12
+    row_number: 18
+    expected_row_header_column: A
+    expected_row_header: '77-82 : Business administration & support services'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '77_82'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '77_82'
+      label: Broad industry group
+  - value_id: '84'
+    label: Public administration & defence
+    ordinal: 13
+    row_number: 19
+    expected_row_header_column: A
+    expected_row_header: '84 : Public administration & defence'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '84'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '84'
+      label: Broad industry group
+  - value_id: '85'
+    label: Education
+    ordinal: 14
+    row_number: 20
+    expected_row_header_column: A
+    expected_row_header: '85 : Education'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '85'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '85'
+      label: Broad industry group
+  - value_id: '86_88'
+    label: Health
+    ordinal: 15
+    row_number: 21
+    expected_row_header_column: A
+    expected_row_header: '86-88 : Health'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '86_88'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '86_88'
+      label: Broad industry group
+  - value_id: '90_99'
+    label: Arts, entertainment, recreation & other services
+    ordinal: 16
+    row_number: 22
+    expected_row_header_column: A
+    expected_row_header: '90-99 : Arts, entertainment, recreation & other services'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '90_99'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '90_99'
+      label: Broad industry group
+  - value_id: all_industries
+    label: All broad industry groups
+    ordinal: 17
+    row_number: 23
+    expected_row_header_column: A
+    expected_row_header: Total
+    table_record_kind: total
+  measures:
+  - measure_id: band_0_4
+    label: Enterprises, Partnership, 0-4 employment
+    ordinal: 0
+    column: R
+    source_column_id: band_0_4
+    source_column_dimensions:
+      uk.firm.employment_band: '0_4'
+    expected_column_header_row: 5
+    expected_column_header: 0-4
+    concept: ons.idbr_enterprise_count
+    source_concept: ons.idbr_enterprise_count
+    concept_relation: source_label
+    concept_authority: ons
+    concept_evidence_url: https://www.ons.gov.uk/businessindustryandtrade/business/activitysizeandlocation/datasets/ukbusinessactivitysizeandlocation
+    concept_evidence_notes: 'UK business: activity, size and location 2025, Table 12 (legal status, broad
+      industry group and employment size band), column R: block ''3 - Partnership'', band ''0-4''. VAT
+      and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
+      are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Employment is mainly from the Business Register Employment
+      Survey; for the smallest units it is PAYE jobs or employment imputed from VAT turnover (note 5).'
+    unit: count
+    aggregation: sum
+    filters:
+      uk.firm.employment_band: '0_4'
+    constraints:
+    - variable: uk.firm.employment_band
+      operator: ==
+      value: '0_4'
+      label: Employment band
+    expected_cell_type: number
+  - measure_id: band_5_9
+    label: Enterprises, Partnership, 5-9 employment
+    ordinal: 1
+    column: S
+    source_column_id: band_5_9
+    source_column_dimensions:
+      uk.firm.employment_band: '5_9'
+    expected_column_header_row: 5
+    expected_column_header: 5-9
+    concept: ons.idbr_enterprise_count
+    source_concept: ons.idbr_enterprise_count
+    concept_relation: source_label
+    concept_authority: ons
+    concept_evidence_url: https://www.ons.gov.uk/businessindustryandtrade/business/activitysizeandlocation/datasets/ukbusinessactivitysizeandlocation
+    concept_evidence_notes: 'UK business: activity, size and location 2025, Table 12 (legal status, broad
+      industry group and employment size band), column S: block ''3 - Partnership'', band ''5-9''. VAT
+      and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
+      are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Employment is mainly from the Business Register Employment
+      Survey; for the smallest units it is PAYE jobs or employment imputed from VAT turnover (note 5).'
+    unit: count
+    aggregation: sum
+    filters:
+      uk.firm.employment_band: '5_9'
+    constraints:
+    - variable: uk.firm.employment_band
+      operator: ==
+      value: '5_9'
+      label: Employment band
+    expected_cell_type: number
+  - measure_id: band_10_19
+    label: Enterprises, Partnership, 10-19 employment
+    ordinal: 2
+    column: T
+    source_column_id: band_10_19
+    source_column_dimensions:
+      uk.firm.employment_band: '10_19'
+    expected_column_header_row: 5
+    expected_column_header: 10-19
+    concept: ons.idbr_enterprise_count
+    source_concept: ons.idbr_enterprise_count
+    concept_relation: source_label
+    concept_authority: ons
+    concept_evidence_url: https://www.ons.gov.uk/businessindustryandtrade/business/activitysizeandlocation/datasets/ukbusinessactivitysizeandlocation
+    concept_evidence_notes: 'UK business: activity, size and location 2025, Table 12 (legal status, broad
+      industry group and employment size band), column T: block ''3 - Partnership'', band ''10-19''. VAT
+      and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
+      are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Employment is mainly from the Business Register Employment
+      Survey; for the smallest units it is PAYE jobs or employment imputed from VAT turnover (note 5).'
+    unit: count
+    aggregation: sum
+    filters:
+      uk.firm.employment_band: '10_19'
+    constraints:
+    - variable: uk.firm.employment_band
+      operator: ==
+      value: '10_19'
+      label: Employment band
+    expected_cell_type: number
+  - measure_id: band_20_49
+    label: Enterprises, Partnership, 20-49 employment
+    ordinal: 3
+    column: U
+    source_column_id: band_20_49
+    source_column_dimensions:
+      uk.firm.employment_band: '20_49'
+    expected_column_header_row: 5
+    expected_column_header: 20-49
+    concept: ons.idbr_enterprise_count
+    source_concept: ons.idbr_enterprise_count
+    concept_relation: source_label
+    concept_authority: ons
+    concept_evidence_url: https://www.ons.gov.uk/businessindustryandtrade/business/activitysizeandlocation/datasets/ukbusinessactivitysizeandlocation
+    concept_evidence_notes: 'UK business: activity, size and location 2025, Table 12 (legal status, broad
+      industry group and employment size band), column U: block ''3 - Partnership'', band ''20-49''. VAT
+      and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
+      are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Employment is mainly from the Business Register Employment
+      Survey; for the smallest units it is PAYE jobs or employment imputed from VAT turnover (note 5).'
+    unit: count
+    aggregation: sum
+    filters:
+      uk.firm.employment_band: '20_49'
+    constraints:
+    - variable: uk.firm.employment_band
+      operator: ==
+      value: '20_49'
+      label: Employment band
+    expected_cell_type: number
+  - measure_id: band_50_99
+    label: Enterprises, Partnership, 50-99 employment
+    ordinal: 4
+    column: V
+    source_column_id: band_50_99
+    source_column_dimensions:
+      uk.firm.employment_band: '50_99'
+    expected_column_header_row: 5
+    expected_column_header: 50-99
+    concept: ons.idbr_enterprise_count
+    source_concept: ons.idbr_enterprise_count
+    concept_relation: source_label
+    concept_authority: ons
+    concept_evidence_url: https://www.ons.gov.uk/businessindustryandtrade/business/activitysizeandlocation/datasets/ukbusinessactivitysizeandlocation
+    concept_evidence_notes: 'UK business: activity, size and location 2025, Table 12 (legal status, broad
+      industry group and employment size band), column V: block ''3 - Partnership'', band ''50-99''. VAT
+      and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
+      are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Employment is mainly from the Business Register Employment
+      Survey; for the smallest units it is PAYE jobs or employment imputed from VAT turnover (note 5).'
+    unit: count
+    aggregation: sum
+    filters:
+      uk.firm.employment_band: '50_99'
+    constraints:
+    - variable: uk.firm.employment_band
+      operator: ==
+      value: '50_99'
+      label: Employment band
+    expected_cell_type: number
+  - measure_id: band_100_249
+    label: Enterprises, Partnership, 100-249 employment
+    ordinal: 5
+    column: W
+    source_column_id: band_100_249
+    source_column_dimensions:
+      uk.firm.employment_band: '100_249'
+    expected_column_header_row: 5
+    expected_column_header: 100-249
+    concept: ons.idbr_enterprise_count
+    source_concept: ons.idbr_enterprise_count
+    concept_relation: source_label
+    concept_authority: ons
+    concept_evidence_url: https://www.ons.gov.uk/businessindustryandtrade/business/activitysizeandlocation/datasets/ukbusinessactivitysizeandlocation
+    concept_evidence_notes: 'UK business: activity, size and location 2025, Table 12 (legal status, broad
+      industry group and employment size band), column W: block ''3 - Partnership'', band ''100-249''.
+      VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
+      are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Employment is mainly from the Business Register Employment
+      Survey; for the smallest units it is PAYE jobs or employment imputed from VAT turnover (note 5).'
+    unit: count
+    aggregation: sum
+    filters:
+      uk.firm.employment_band: '100_249'
+    constraints:
+    - variable: uk.firm.employment_band
+      operator: ==
+      value: '100_249'
+      label: Employment band
+    expected_cell_type: number
+  - measure_id: band_250_plus
+    label: Enterprises, Partnership, 250+ employment
+    ordinal: 6
+    column: X
+    source_column_id: band_250_plus
+    source_column_dimensions:
+      uk.firm.employment_band: 250_plus
+    expected_column_header_row: 5
+    expected_column_header: 250+
+    concept: ons.idbr_enterprise_count
+    source_concept: ons.idbr_enterprise_count
+    concept_relation: source_label
+    concept_authority: ons
+    concept_evidence_url: https://www.ons.gov.uk/businessindustryandtrade/business/activitysizeandlocation/datasets/ukbusinessactivitysizeandlocation
+    concept_evidence_notes: 'UK business: activity, size and location 2025, Table 12 (legal status, broad
+      industry group and employment size band), column X: block ''3 - Partnership'', band ''250+''. VAT
+      and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
+      are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Employment is mainly from the Business Register Employment
+      Survey; for the smallest units it is PAYE jobs or employment imputed from VAT turnover (note 5).'
+    unit: count
+    aggregation: sum
+    filters:
+      uk.firm.employment_band: 250_plus
+    constraints:
+    - variable: uk.firm.employment_band
+      operator: ==
+      value: 250_plus
+      label: Employment band
+    expected_cell_type: number
+  - measure_id: total
+    label: Enterprises, Partnership, all size bands
+    ordinal: 7
+    column: Y
+    source_column_id: total
+    expected_column_header_row: 5
+    expected_column_header: Total
+    concept: ons.idbr_enterprise_count
+    source_concept: ons.idbr_enterprise_count
+    concept_relation: source_label
+    concept_authority: ons
+    concept_evidence_url: https://www.ons.gov.uk/businessindustryandtrade/business/activitysizeandlocation/datasets/ukbusinessactivitysizeandlocation
+    concept_evidence_notes: 'UK business: activity, size and location 2025, Table 12 (legal status, broad
+      industry group and employment size band), column Y: block ''3 - Partnership'', band ''Total''. VAT
+      and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
+      are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Employment is mainly from the Business Register Employment
+      Survey; for the smallest units it is PAYE jobs or employment imputed from VAT turnover (note 5).'
+    unit: count
+    aggregation: sum
+    expected_cell_type: number
+- record_set_id: ons.uk_business_2025.table12.public_corporation
+  provenance_class: administrative
+  assertion: observation
+  record_set_spec_id: ons.uk_business_2025.table12.public_corporation.v1
+  source_record_id_prefix: ons.uk_business_2025.table12.public_corporation
+  sheet_name: Table 12
+  period_type: calendar_year
+  period: 2025
+  period_coverage:
+    basis: calendar
+    source_period_label: '2025'
+    notes: A snapshot of the Inter-Departmental Business Register for the 2025 edition, published 24 September
+      2025; the workbook does not state the snapshot date. Turnover for most traders relates to the financial
+      year 2023/2024 (note 4).
+  geography_id: K02000001
+  geography_level: country
+  geography_name: United Kingdom
+  geography_vintage: current
+  entity: firm
+  entity_role: enterprise
+  domain: uk_business_enterprises
+  groupby_dimension: uk.firm.broad_industry_group
+  shared_filters:
+    uk.firm.legal_status: public_corporation
+  shared_constraints:
+  - variable: uk.firm.legal_status
+    operator: ==
+    value: public_corporation
+    label: Legal status
+  rows:
+  - value_id: '01_03'
+    label: Agriculture, forestry & fishing
+    ordinal: 0
+    row_number: 6
+    expected_row_header_column: A
+    expected_row_header: '01-03 : Agriculture, forestry & fishing'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '01_03'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '01_03'
+      label: Broad industry group
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: 'Table 12 - Number of VAT and/or PAYE based enterprises by legal status, broad industry
+        group and employment sizebands [note 1] [note 2] [note 3] [note 5] [note 6] [note 7]  '
+      label: table title
+    - column: A
+      row: 3
+      expected_value: 'Units: Counts (control rounded to base 5)'
+      label: units
+    - column: Z
+      row: 4
+      expected_value: 4 - Public Corporation/Nationalised Body
+      label: legal status
+  - value_id: 05_39
+    label: Production
+    ordinal: 1
+    row_number: 7
+    expected_row_header_column: A
+    expected_row_header: '05-39 : Production'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: 05_39
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: 05_39
+      label: Broad industry group
+  - value_id: '41_43'
+    label: Construction
+    ordinal: 2
+    row_number: 8
+    expected_row_header_column: A
+    expected_row_header: '41-43 : Construction'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '41_43'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '41_43'
+      label: Broad industry group
+  - value_id: '45'
+    label: Motor trades
+    ordinal: 3
+    row_number: 9
+    expected_row_header_column: A
+    expected_row_header: '45 : Motor trades'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '45'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '45'
+      label: Broad industry group
+  - value_id: '46'
+    label: Wholesale
+    ordinal: 4
+    row_number: 10
+    expected_row_header_column: A
+    expected_row_header: '46 : Wholesale'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '46'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '46'
+      label: Broad industry group
+  - value_id: '47'
+    label: Retail
+    ordinal: 5
+    row_number: 11
+    expected_row_header_column: A
+    expected_row_header: '47 : Retail'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '47'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '47'
+      label: Broad industry group
+  - value_id: '49_53'
+    label: Transport & Storage (inc. postal)
+    ordinal: 6
+    row_number: 12
+    expected_row_header_column: A
+    expected_row_header: '49-53 : Transport & Storage (inc. postal)'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '49_53'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '49_53'
+      label: Broad industry group
+  - value_id: '55_56'
+    label: Accommodation & food services
+    ordinal: 7
+    row_number: 13
+    expected_row_header_column: A
+    expected_row_header: '55-56 : Accommodation & food services'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '55_56'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '55_56'
+      label: Broad industry group
+  - value_id: '58_63'
+    label: Information & communication
+    ordinal: 8
+    row_number: 14
+    expected_row_header_column: A
+    expected_row_header: '58-63 : Information & communication'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '58_63'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '58_63'
+      label: Broad industry group
+  - value_id: '64_66'
+    label: Finance & insurance
+    ordinal: 9
+    row_number: 15
+    expected_row_header_column: A
+    expected_row_header: '64-66 : Finance & insurance'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '64_66'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '64_66'
+      label: Broad industry group
+  - value_id: '68'
+    label: Property
+    ordinal: 10
+    row_number: 16
+    expected_row_header_column: A
+    expected_row_header: '68 : Property'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '68'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '68'
+      label: Broad industry group
+  - value_id: '69_75'
+    label: Professional, scientific & technical
+    ordinal: 11
+    row_number: 17
+    expected_row_header_column: A
+    expected_row_header: '69-75 : Professional, scientific & technical'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '69_75'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '69_75'
+      label: Broad industry group
+  - value_id: '77_82'
+    label: Business administration & support services
+    ordinal: 12
+    row_number: 18
+    expected_row_header_column: A
+    expected_row_header: '77-82 : Business administration & support services'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '77_82'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '77_82'
+      label: Broad industry group
+  - value_id: '84'
+    label: Public administration & defence
+    ordinal: 13
+    row_number: 19
+    expected_row_header_column: A
+    expected_row_header: '84 : Public administration & defence'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '84'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '84'
+      label: Broad industry group
+  - value_id: '85'
+    label: Education
+    ordinal: 14
+    row_number: 20
+    expected_row_header_column: A
+    expected_row_header: '85 : Education'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '85'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '85'
+      label: Broad industry group
+  - value_id: '86_88'
+    label: Health
+    ordinal: 15
+    row_number: 21
+    expected_row_header_column: A
+    expected_row_header: '86-88 : Health'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '86_88'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '86_88'
+      label: Broad industry group
+  - value_id: '90_99'
+    label: Arts, entertainment, recreation & other services
+    ordinal: 16
+    row_number: 22
+    expected_row_header_column: A
+    expected_row_header: '90-99 : Arts, entertainment, recreation & other services'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '90_99'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '90_99'
+      label: Broad industry group
+  - value_id: all_industries
+    label: All broad industry groups
+    ordinal: 17
+    row_number: 23
+    expected_row_header_column: A
+    expected_row_header: Total
+    table_record_kind: total
+  measures:
+  - measure_id: band_0_4
+    label: Enterprises, Public Corporation/Nationalised Body, 0-4 employment
+    ordinal: 0
+    column: Z
+    source_column_id: band_0_4
+    source_column_dimensions:
+      uk.firm.employment_band: '0_4'
+    expected_column_header_row: 5
+    expected_column_header: 0-4
+    concept: ons.idbr_enterprise_count
+    source_concept: ons.idbr_enterprise_count
+    concept_relation: source_label
+    concept_authority: ons
+    concept_evidence_url: https://www.ons.gov.uk/businessindustryandtrade/business/activitysizeandlocation/datasets/ukbusinessactivitysizeandlocation
+    concept_evidence_notes: 'UK business: activity, size and location 2025, Table 12 (legal status, broad
+      industry group and employment size band), column Z: block ''4 - Public Corporation/Nationalised
+      Body'', band ''0-4''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental
+      Business Register. Counts are control rounded to base 5 (the table''s Units line); values may be
+      rounded down to zero, so zeros are not necessarily true zeros, and totals across tables may differ
+      by minor amounts due to the disclosure control methods used (note 7). Employment is mainly from
+      the Business Register Employment Survey; for the smallest units it is PAYE jobs or employment imputed
+      from VAT turnover (note 5).'
+    unit: count
+    aggregation: sum
+    filters:
+      uk.firm.employment_band: '0_4'
+    constraints:
+    - variable: uk.firm.employment_band
+      operator: ==
+      value: '0_4'
+      label: Employment band
+    expected_cell_type: number
+  - measure_id: band_5_9
+    label: Enterprises, Public Corporation/Nationalised Body, 5-9 employment
+    ordinal: 1
+    column: AA
+    source_column_id: band_5_9
+    source_column_dimensions:
+      uk.firm.employment_band: '5_9'
+    expected_column_header_row: 5
+    expected_column_header: 5-9
+    concept: ons.idbr_enterprise_count
+    source_concept: ons.idbr_enterprise_count
+    concept_relation: source_label
+    concept_authority: ons
+    concept_evidence_url: https://www.ons.gov.uk/businessindustryandtrade/business/activitysizeandlocation/datasets/ukbusinessactivitysizeandlocation
+    concept_evidence_notes: 'UK business: activity, size and location 2025, Table 12 (legal status, broad
+      industry group and employment size band), column AA: block ''4 - Public Corporation/Nationalised
+      Body'', band ''5-9''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental
+      Business Register. Counts are control rounded to base 5 (the table''s Units line); values may be
+      rounded down to zero, so zeros are not necessarily true zeros, and totals across tables may differ
+      by minor amounts due to the disclosure control methods used (note 7). Employment is mainly from
+      the Business Register Employment Survey; for the smallest units it is PAYE jobs or employment imputed
+      from VAT turnover (note 5).'
+    unit: count
+    aggregation: sum
+    filters:
+      uk.firm.employment_band: '5_9'
+    constraints:
+    - variable: uk.firm.employment_band
+      operator: ==
+      value: '5_9'
+      label: Employment band
+    expected_cell_type: number
+  - measure_id: band_10_19
+    label: Enterprises, Public Corporation/Nationalised Body, 10-19 employment
+    ordinal: 2
+    column: AB
+    source_column_id: band_10_19
+    source_column_dimensions:
+      uk.firm.employment_band: '10_19'
+    expected_column_header_row: 5
+    expected_column_header: 10-19
+    concept: ons.idbr_enterprise_count
+    source_concept: ons.idbr_enterprise_count
+    concept_relation: source_label
+    concept_authority: ons
+    concept_evidence_url: https://www.ons.gov.uk/businessindustryandtrade/business/activitysizeandlocation/datasets/ukbusinessactivitysizeandlocation
+    concept_evidence_notes: 'UK business: activity, size and location 2025, Table 12 (legal status, broad
+      industry group and employment size band), column AB: block ''4 - Public Corporation/Nationalised
+      Body'', band ''10-19''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental
+      Business Register. Counts are control rounded to base 5 (the table''s Units line); values may be
+      rounded down to zero, so zeros are not necessarily true zeros, and totals across tables may differ
+      by minor amounts due to the disclosure control methods used (note 7). Employment is mainly from
+      the Business Register Employment Survey; for the smallest units it is PAYE jobs or employment imputed
+      from VAT turnover (note 5).'
+    unit: count
+    aggregation: sum
+    filters:
+      uk.firm.employment_band: '10_19'
+    constraints:
+    - variable: uk.firm.employment_band
+      operator: ==
+      value: '10_19'
+      label: Employment band
+    expected_cell_type: number
+  - measure_id: band_20_49
+    label: Enterprises, Public Corporation/Nationalised Body, 20-49 employment
+    ordinal: 3
+    column: AC
+    source_column_id: band_20_49
+    source_column_dimensions:
+      uk.firm.employment_band: '20_49'
+    expected_column_header_row: 5
+    expected_column_header: 20-49
+    concept: ons.idbr_enterprise_count
+    source_concept: ons.idbr_enterprise_count
+    concept_relation: source_label
+    concept_authority: ons
+    concept_evidence_url: https://www.ons.gov.uk/businessindustryandtrade/business/activitysizeandlocation/datasets/ukbusinessactivitysizeandlocation
+    concept_evidence_notes: 'UK business: activity, size and location 2025, Table 12 (legal status, broad
+      industry group and employment size band), column AC: block ''4 - Public Corporation/Nationalised
+      Body'', band ''20-49''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental
+      Business Register. Counts are control rounded to base 5 (the table''s Units line); values may be
+      rounded down to zero, so zeros are not necessarily true zeros, and totals across tables may differ
+      by minor amounts due to the disclosure control methods used (note 7). Employment is mainly from
+      the Business Register Employment Survey; for the smallest units it is PAYE jobs or employment imputed
+      from VAT turnover (note 5).'
+    unit: count
+    aggregation: sum
+    filters:
+      uk.firm.employment_band: '20_49'
+    constraints:
+    - variable: uk.firm.employment_band
+      operator: ==
+      value: '20_49'
+      label: Employment band
+    expected_cell_type: number
+  - measure_id: band_50_99
+    label: Enterprises, Public Corporation/Nationalised Body, 50-99 employment
+    ordinal: 4
+    column: AD
+    source_column_id: band_50_99
+    source_column_dimensions:
+      uk.firm.employment_band: '50_99'
+    expected_column_header_row: 5
+    expected_column_header: 50-99
+    concept: ons.idbr_enterprise_count
+    source_concept: ons.idbr_enterprise_count
+    concept_relation: source_label
+    concept_authority: ons
+    concept_evidence_url: https://www.ons.gov.uk/businessindustryandtrade/business/activitysizeandlocation/datasets/ukbusinessactivitysizeandlocation
+    concept_evidence_notes: 'UK business: activity, size and location 2025, Table 12 (legal status, broad
+      industry group and employment size band), column AD: block ''4 - Public Corporation/Nationalised
+      Body'', band ''50-99''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental
+      Business Register. Counts are control rounded to base 5 (the table''s Units line); values may be
+      rounded down to zero, so zeros are not necessarily true zeros, and totals across tables may differ
+      by minor amounts due to the disclosure control methods used (note 7). Employment is mainly from
+      the Business Register Employment Survey; for the smallest units it is PAYE jobs or employment imputed
+      from VAT turnover (note 5).'
+    unit: count
+    aggregation: sum
+    filters:
+      uk.firm.employment_band: '50_99'
+    constraints:
+    - variable: uk.firm.employment_band
+      operator: ==
+      value: '50_99'
+      label: Employment band
+    expected_cell_type: number
+  - measure_id: band_100_249
+    label: Enterprises, Public Corporation/Nationalised Body, 100-249 employment
+    ordinal: 5
+    column: AE
+    source_column_id: band_100_249
+    source_column_dimensions:
+      uk.firm.employment_band: '100_249'
+    expected_column_header_row: 5
+    expected_column_header: 100-249
+    concept: ons.idbr_enterprise_count
+    source_concept: ons.idbr_enterprise_count
+    concept_relation: source_label
+    concept_authority: ons
+    concept_evidence_url: https://www.ons.gov.uk/businessindustryandtrade/business/activitysizeandlocation/datasets/ukbusinessactivitysizeandlocation
+    concept_evidence_notes: 'UK business: activity, size and location 2025, Table 12 (legal status, broad
+      industry group and employment size band), column AE: block ''4 - Public Corporation/Nationalised
+      Body'', band ''100-249''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental
+      Business Register. Counts are control rounded to base 5 (the table''s Units line); values may be
+      rounded down to zero, so zeros are not necessarily true zeros, and totals across tables may differ
+      by minor amounts due to the disclosure control methods used (note 7). Employment is mainly from
+      the Business Register Employment Survey; for the smallest units it is PAYE jobs or employment imputed
+      from VAT turnover (note 5).'
+    unit: count
+    aggregation: sum
+    filters:
+      uk.firm.employment_band: '100_249'
+    constraints:
+    - variable: uk.firm.employment_band
+      operator: ==
+      value: '100_249'
+      label: Employment band
+    expected_cell_type: number
+  - measure_id: band_250_plus
+    label: Enterprises, Public Corporation/Nationalised Body, 250+ employment
+    ordinal: 6
+    column: AF
+    source_column_id: band_250_plus
+    source_column_dimensions:
+      uk.firm.employment_band: 250_plus
+    expected_column_header_row: 5
+    expected_column_header: 250+
+    concept: ons.idbr_enterprise_count
+    source_concept: ons.idbr_enterprise_count
+    concept_relation: source_label
+    concept_authority: ons
+    concept_evidence_url: https://www.ons.gov.uk/businessindustryandtrade/business/activitysizeandlocation/datasets/ukbusinessactivitysizeandlocation
+    concept_evidence_notes: 'UK business: activity, size and location 2025, Table 12 (legal status, broad
+      industry group and employment size band), column AF: block ''4 - Public Corporation/Nationalised
+      Body'', band ''250+''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental
+      Business Register. Counts are control rounded to base 5 (the table''s Units line); values may be
+      rounded down to zero, so zeros are not necessarily true zeros, and totals across tables may differ
+      by minor amounts due to the disclosure control methods used (note 7). Employment is mainly from
+      the Business Register Employment Survey; for the smallest units it is PAYE jobs or employment imputed
+      from VAT turnover (note 5).'
+    unit: count
+    aggregation: sum
+    filters:
+      uk.firm.employment_band: 250_plus
+    constraints:
+    - variable: uk.firm.employment_band
+      operator: ==
+      value: 250_plus
+      label: Employment band
+    expected_cell_type: number
+  - measure_id: total
+    label: Enterprises, Public Corporation/Nationalised Body, all size bands
+    ordinal: 7
+    column: AG
+    source_column_id: total
+    expected_column_header_row: 5
+    expected_column_header: Total
+    concept: ons.idbr_enterprise_count
+    source_concept: ons.idbr_enterprise_count
+    concept_relation: source_label
+    concept_authority: ons
+    concept_evidence_url: https://www.ons.gov.uk/businessindustryandtrade/business/activitysizeandlocation/datasets/ukbusinessactivitysizeandlocation
+    concept_evidence_notes: 'UK business: activity, size and location 2025, Table 12 (legal status, broad
+      industry group and employment size band), column AG: block ''4 - Public Corporation/Nationalised
+      Body'', band ''Total''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental
+      Business Register. Counts are control rounded to base 5 (the table''s Units line); values may be
+      rounded down to zero, so zeros are not necessarily true zeros, and totals across tables may differ
+      by minor amounts due to the disclosure control methods used (note 7). Employment is mainly from
+      the Business Register Employment Survey; for the smallest units it is PAYE jobs or employment imputed
+      from VAT turnover (note 5).'
+    unit: count
+    aggregation: sum
+    expected_cell_type: number
+- record_set_id: ons.uk_business_2025.table12.central_government
+  provenance_class: administrative
+  assertion: observation
+  record_set_spec_id: ons.uk_business_2025.table12.central_government.v1
+  source_record_id_prefix: ons.uk_business_2025.table12.central_government
+  sheet_name: Table 12
+  period_type: calendar_year
+  period: 2025
+  period_coverage:
+    basis: calendar
+    source_period_label: '2025'
+    notes: A snapshot of the Inter-Departmental Business Register for the 2025 edition, published 24 September
+      2025; the workbook does not state the snapshot date. Turnover for most traders relates to the financial
+      year 2023/2024 (note 4).
+  geography_id: K02000001
+  geography_level: country
+  geography_name: United Kingdom
+  geography_vintage: current
+  entity: firm
+  entity_role: enterprise
+  domain: uk_business_enterprises
+  groupby_dimension: uk.firm.broad_industry_group
+  shared_filters:
+    uk.firm.legal_status: central_government
+  shared_constraints:
+  - variable: uk.firm.legal_status
+    operator: ==
+    value: central_government
+    label: Legal status
+  rows:
+  - value_id: '01_03'
+    label: Agriculture, forestry & fishing
+    ordinal: 0
+    row_number: 6
+    expected_row_header_column: A
+    expected_row_header: '01-03 : Agriculture, forestry & fishing'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '01_03'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '01_03'
+      label: Broad industry group
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: 'Table 12 - Number of VAT and/or PAYE based enterprises by legal status, broad industry
+        group and employment sizebands [note 1] [note 2] [note 3] [note 5] [note 6] [note 7]  '
+      label: table title
+    - column: A
+      row: 3
+      expected_value: 'Units: Counts (control rounded to base 5)'
+      label: units
+    - column: AH
+      row: 4
+      expected_value: 5 - Central Government
+      label: legal status
+  - value_id: 05_39
+    label: Production
+    ordinal: 1
+    row_number: 7
+    expected_row_header_column: A
+    expected_row_header: '05-39 : Production'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: 05_39
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: 05_39
+      label: Broad industry group
+  - value_id: '41_43'
+    label: Construction
+    ordinal: 2
+    row_number: 8
+    expected_row_header_column: A
+    expected_row_header: '41-43 : Construction'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '41_43'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '41_43'
+      label: Broad industry group
+  - value_id: '45'
+    label: Motor trades
+    ordinal: 3
+    row_number: 9
+    expected_row_header_column: A
+    expected_row_header: '45 : Motor trades'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '45'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '45'
+      label: Broad industry group
+  - value_id: '46'
+    label: Wholesale
+    ordinal: 4
+    row_number: 10
+    expected_row_header_column: A
+    expected_row_header: '46 : Wholesale'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '46'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '46'
+      label: Broad industry group
+  - value_id: '47'
+    label: Retail
+    ordinal: 5
+    row_number: 11
+    expected_row_header_column: A
+    expected_row_header: '47 : Retail'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '47'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '47'
+      label: Broad industry group
+  - value_id: '49_53'
+    label: Transport & Storage (inc. postal)
+    ordinal: 6
+    row_number: 12
+    expected_row_header_column: A
+    expected_row_header: '49-53 : Transport & Storage (inc. postal)'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '49_53'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '49_53'
+      label: Broad industry group
+  - value_id: '55_56'
+    label: Accommodation & food services
+    ordinal: 7
+    row_number: 13
+    expected_row_header_column: A
+    expected_row_header: '55-56 : Accommodation & food services'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '55_56'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '55_56'
+      label: Broad industry group
+  - value_id: '58_63'
+    label: Information & communication
+    ordinal: 8
+    row_number: 14
+    expected_row_header_column: A
+    expected_row_header: '58-63 : Information & communication'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '58_63'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '58_63'
+      label: Broad industry group
+  - value_id: '64_66'
+    label: Finance & insurance
+    ordinal: 9
+    row_number: 15
+    expected_row_header_column: A
+    expected_row_header: '64-66 : Finance & insurance'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '64_66'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '64_66'
+      label: Broad industry group
+  - value_id: '68'
+    label: Property
+    ordinal: 10
+    row_number: 16
+    expected_row_header_column: A
+    expected_row_header: '68 : Property'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '68'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '68'
+      label: Broad industry group
+  - value_id: '69_75'
+    label: Professional, scientific & technical
+    ordinal: 11
+    row_number: 17
+    expected_row_header_column: A
+    expected_row_header: '69-75 : Professional, scientific & technical'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '69_75'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '69_75'
+      label: Broad industry group
+  - value_id: '77_82'
+    label: Business administration & support services
+    ordinal: 12
+    row_number: 18
+    expected_row_header_column: A
+    expected_row_header: '77-82 : Business administration & support services'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '77_82'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '77_82'
+      label: Broad industry group
+  - value_id: '84'
+    label: Public administration & defence
+    ordinal: 13
+    row_number: 19
+    expected_row_header_column: A
+    expected_row_header: '84 : Public administration & defence'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '84'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '84'
+      label: Broad industry group
+  - value_id: '85'
+    label: Education
+    ordinal: 14
+    row_number: 20
+    expected_row_header_column: A
+    expected_row_header: '85 : Education'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '85'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '85'
+      label: Broad industry group
+  - value_id: '86_88'
+    label: Health
+    ordinal: 15
+    row_number: 21
+    expected_row_header_column: A
+    expected_row_header: '86-88 : Health'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '86_88'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '86_88'
+      label: Broad industry group
+  - value_id: '90_99'
+    label: Arts, entertainment, recreation & other services
+    ordinal: 16
+    row_number: 22
+    expected_row_header_column: A
+    expected_row_header: '90-99 : Arts, entertainment, recreation & other services'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '90_99'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '90_99'
+      label: Broad industry group
+  - value_id: all_industries
+    label: All broad industry groups
+    ordinal: 17
+    row_number: 23
+    expected_row_header_column: A
+    expected_row_header: Total
+    table_record_kind: total
+  measures:
+  - measure_id: band_0_4
+    label: Enterprises, Central Government, 0-4 employment
+    ordinal: 0
+    column: AH
+    source_column_id: band_0_4
+    source_column_dimensions:
+      uk.firm.employment_band: '0_4'
+    expected_column_header_row: 5
+    expected_column_header: 0-4
+    concept: ons.idbr_enterprise_count
+    source_concept: ons.idbr_enterprise_count
+    concept_relation: source_label
+    concept_authority: ons
+    concept_evidence_url: https://www.ons.gov.uk/businessindustryandtrade/business/activitysizeandlocation/datasets/ukbusinessactivitysizeandlocation
+    concept_evidence_notes: 'UK business: activity, size and location 2025, Table 12 (legal status, broad
+      industry group and employment size band), column AH: block ''5 - Central Government'', band ''0-4''.
+      VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
+      are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Employment is mainly from the Business Register Employment
+      Survey; for the smallest units it is PAYE jobs or employment imputed from VAT turnover (note 5).'
+    unit: count
+    aggregation: sum
+    filters:
+      uk.firm.employment_band: '0_4'
+    constraints:
+    - variable: uk.firm.employment_band
+      operator: ==
+      value: '0_4'
+      label: Employment band
+    expected_cell_type: number
+  - measure_id: band_5_9
+    label: Enterprises, Central Government, 5-9 employment
+    ordinal: 1
+    column: AI
+    source_column_id: band_5_9
+    source_column_dimensions:
+      uk.firm.employment_band: '5_9'
+    expected_column_header_row: 5
+    expected_column_header: 5-9
+    concept: ons.idbr_enterprise_count
+    source_concept: ons.idbr_enterprise_count
+    concept_relation: source_label
+    concept_authority: ons
+    concept_evidence_url: https://www.ons.gov.uk/businessindustryandtrade/business/activitysizeandlocation/datasets/ukbusinessactivitysizeandlocation
+    concept_evidence_notes: 'UK business: activity, size and location 2025, Table 12 (legal status, broad
+      industry group and employment size band), column AI: block ''5 - Central Government'', band ''5-9''.
+      VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
+      are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Employment is mainly from the Business Register Employment
+      Survey; for the smallest units it is PAYE jobs or employment imputed from VAT turnover (note 5).'
+    unit: count
+    aggregation: sum
+    filters:
+      uk.firm.employment_band: '5_9'
+    constraints:
+    - variable: uk.firm.employment_band
+      operator: ==
+      value: '5_9'
+      label: Employment band
+    expected_cell_type: number
+  - measure_id: band_10_19
+    label: Enterprises, Central Government, 10-19 employment
+    ordinal: 2
+    column: AJ
+    source_column_id: band_10_19
+    source_column_dimensions:
+      uk.firm.employment_band: '10_19'
+    expected_column_header_row: 5
+    expected_column_header: 10-19
+    concept: ons.idbr_enterprise_count
+    source_concept: ons.idbr_enterprise_count
+    concept_relation: source_label
+    concept_authority: ons
+    concept_evidence_url: https://www.ons.gov.uk/businessindustryandtrade/business/activitysizeandlocation/datasets/ukbusinessactivitysizeandlocation
+    concept_evidence_notes: 'UK business: activity, size and location 2025, Table 12 (legal status, broad
+      industry group and employment size band), column AJ: block ''5 - Central Government'', band ''10-19''.
+      VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
+      are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Employment is mainly from the Business Register Employment
+      Survey; for the smallest units it is PAYE jobs or employment imputed from VAT turnover (note 5).'
+    unit: count
+    aggregation: sum
+    filters:
+      uk.firm.employment_band: '10_19'
+    constraints:
+    - variable: uk.firm.employment_band
+      operator: ==
+      value: '10_19'
+      label: Employment band
+    expected_cell_type: number
+  - measure_id: band_20_49
+    label: Enterprises, Central Government, 20-49 employment
+    ordinal: 3
+    column: AK
+    source_column_id: band_20_49
+    source_column_dimensions:
+      uk.firm.employment_band: '20_49'
+    expected_column_header_row: 5
+    expected_column_header: 20-49
+    concept: ons.idbr_enterprise_count
+    source_concept: ons.idbr_enterprise_count
+    concept_relation: source_label
+    concept_authority: ons
+    concept_evidence_url: https://www.ons.gov.uk/businessindustryandtrade/business/activitysizeandlocation/datasets/ukbusinessactivitysizeandlocation
+    concept_evidence_notes: 'UK business: activity, size and location 2025, Table 12 (legal status, broad
+      industry group and employment size band), column AK: block ''5 - Central Government'', band ''20-49''.
+      VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
+      are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Employment is mainly from the Business Register Employment
+      Survey; for the smallest units it is PAYE jobs or employment imputed from VAT turnover (note 5).'
+    unit: count
+    aggregation: sum
+    filters:
+      uk.firm.employment_band: '20_49'
+    constraints:
+    - variable: uk.firm.employment_band
+      operator: ==
+      value: '20_49'
+      label: Employment band
+    expected_cell_type: number
+  - measure_id: band_50_99
+    label: Enterprises, Central Government, 50-99 employment
+    ordinal: 4
+    column: AL
+    source_column_id: band_50_99
+    source_column_dimensions:
+      uk.firm.employment_band: '50_99'
+    expected_column_header_row: 5
+    expected_column_header: 50-99
+    concept: ons.idbr_enterprise_count
+    source_concept: ons.idbr_enterprise_count
+    concept_relation: source_label
+    concept_authority: ons
+    concept_evidence_url: https://www.ons.gov.uk/businessindustryandtrade/business/activitysizeandlocation/datasets/ukbusinessactivitysizeandlocation
+    concept_evidence_notes: 'UK business: activity, size and location 2025, Table 12 (legal status, broad
+      industry group and employment size band), column AL: block ''5 - Central Government'', band ''50-99''.
+      VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
+      are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Employment is mainly from the Business Register Employment
+      Survey; for the smallest units it is PAYE jobs or employment imputed from VAT turnover (note 5).'
+    unit: count
+    aggregation: sum
+    filters:
+      uk.firm.employment_band: '50_99'
+    constraints:
+    - variable: uk.firm.employment_band
+      operator: ==
+      value: '50_99'
+      label: Employment band
+    expected_cell_type: number
+  - measure_id: band_100_249
+    label: Enterprises, Central Government, 100-249 employment
+    ordinal: 5
+    column: AM
+    source_column_id: band_100_249
+    source_column_dimensions:
+      uk.firm.employment_band: '100_249'
+    expected_column_header_row: 5
+    expected_column_header: 100-249
+    concept: ons.idbr_enterprise_count
+    source_concept: ons.idbr_enterprise_count
+    concept_relation: source_label
+    concept_authority: ons
+    concept_evidence_url: https://www.ons.gov.uk/businessindustryandtrade/business/activitysizeandlocation/datasets/ukbusinessactivitysizeandlocation
+    concept_evidence_notes: 'UK business: activity, size and location 2025, Table 12 (legal status, broad
+      industry group and employment size band), column AM: block ''5 - Central Government'', band ''100-249''.
+      VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
+      are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Employment is mainly from the Business Register Employment
+      Survey; for the smallest units it is PAYE jobs or employment imputed from VAT turnover (note 5).'
+    unit: count
+    aggregation: sum
+    filters:
+      uk.firm.employment_band: '100_249'
+    constraints:
+    - variable: uk.firm.employment_band
+      operator: ==
+      value: '100_249'
+      label: Employment band
+    expected_cell_type: number
+  - measure_id: band_250_plus
+    label: Enterprises, Central Government, 250+ employment
+    ordinal: 6
+    column: AN
+    source_column_id: band_250_plus
+    source_column_dimensions:
+      uk.firm.employment_band: 250_plus
+    expected_column_header_row: 5
+    expected_column_header: 250+
+    concept: ons.idbr_enterprise_count
+    source_concept: ons.idbr_enterprise_count
+    concept_relation: source_label
+    concept_authority: ons
+    concept_evidence_url: https://www.ons.gov.uk/businessindustryandtrade/business/activitysizeandlocation/datasets/ukbusinessactivitysizeandlocation
+    concept_evidence_notes: 'UK business: activity, size and location 2025, Table 12 (legal status, broad
+      industry group and employment size band), column AN: block ''5 - Central Government'', band ''250+''.
+      VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
+      are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Employment is mainly from the Business Register Employment
+      Survey; for the smallest units it is PAYE jobs or employment imputed from VAT turnover (note 5).'
+    unit: count
+    aggregation: sum
+    filters:
+      uk.firm.employment_band: 250_plus
+    constraints:
+    - variable: uk.firm.employment_band
+      operator: ==
+      value: 250_plus
+      label: Employment band
+    expected_cell_type: number
+  - measure_id: total
+    label: Enterprises, Central Government, all size bands
+    ordinal: 7
+    column: AO
+    source_column_id: total
+    expected_column_header_row: 5
+    expected_column_header: Total
+    concept: ons.idbr_enterprise_count
+    source_concept: ons.idbr_enterprise_count
+    concept_relation: source_label
+    concept_authority: ons
+    concept_evidence_url: https://www.ons.gov.uk/businessindustryandtrade/business/activitysizeandlocation/datasets/ukbusinessactivitysizeandlocation
+    concept_evidence_notes: 'UK business: activity, size and location 2025, Table 12 (legal status, broad
+      industry group and employment size band), column AO: block ''5 - Central Government'', band ''Total''.
+      VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
+      are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Employment is mainly from the Business Register Employment
+      Survey; for the smallest units it is PAYE jobs or employment imputed from VAT turnover (note 5).'
+    unit: count
+    aggregation: sum
+    expected_cell_type: number
+- record_set_id: ons.uk_business_2025.table12.local_authority
+  provenance_class: administrative
+  assertion: observation
+  record_set_spec_id: ons.uk_business_2025.table12.local_authority.v1
+  source_record_id_prefix: ons.uk_business_2025.table12.local_authority
+  sheet_name: Table 12
+  period_type: calendar_year
+  period: 2025
+  period_coverage:
+    basis: calendar
+    source_period_label: '2025'
+    notes: A snapshot of the Inter-Departmental Business Register for the 2025 edition, published 24 September
+      2025; the workbook does not state the snapshot date. Turnover for most traders relates to the financial
+      year 2023/2024 (note 4).
+  geography_id: K02000001
+  geography_level: country
+  geography_name: United Kingdom
+  geography_vintage: current
+  entity: firm
+  entity_role: enterprise
+  domain: uk_business_enterprises
+  groupby_dimension: uk.firm.broad_industry_group
+  shared_filters:
+    uk.firm.legal_status: local_authority
+  shared_constraints:
+  - variable: uk.firm.legal_status
+    operator: ==
+    value: local_authority
+    label: Legal status
+  rows:
+  - value_id: '01_03'
+    label: Agriculture, forestry & fishing
+    ordinal: 0
+    row_number: 6
+    expected_row_header_column: A
+    expected_row_header: '01-03 : Agriculture, forestry & fishing'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '01_03'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '01_03'
+      label: Broad industry group
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: 'Table 12 - Number of VAT and/or PAYE based enterprises by legal status, broad industry
+        group and employment sizebands [note 1] [note 2] [note 3] [note 5] [note 6] [note 7]  '
+      label: table title
+    - column: A
+      row: 3
+      expected_value: 'Units: Counts (control rounded to base 5)'
+      label: units
+    - column: AP
+      row: 4
+      expected_value: 6 - Local Authority
+      label: legal status
+  - value_id: 05_39
+    label: Production
+    ordinal: 1
+    row_number: 7
+    expected_row_header_column: A
+    expected_row_header: '05-39 : Production'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: 05_39
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: 05_39
+      label: Broad industry group
+  - value_id: '41_43'
+    label: Construction
+    ordinal: 2
+    row_number: 8
+    expected_row_header_column: A
+    expected_row_header: '41-43 : Construction'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '41_43'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '41_43'
+      label: Broad industry group
+  - value_id: '45'
+    label: Motor trades
+    ordinal: 3
+    row_number: 9
+    expected_row_header_column: A
+    expected_row_header: '45 : Motor trades'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '45'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '45'
+      label: Broad industry group
+  - value_id: '46'
+    label: Wholesale
+    ordinal: 4
+    row_number: 10
+    expected_row_header_column: A
+    expected_row_header: '46 : Wholesale'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '46'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '46'
+      label: Broad industry group
+  - value_id: '47'
+    label: Retail
+    ordinal: 5
+    row_number: 11
+    expected_row_header_column: A
+    expected_row_header: '47 : Retail'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '47'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '47'
+      label: Broad industry group
+  - value_id: '49_53'
+    label: Transport & Storage (inc. postal)
+    ordinal: 6
+    row_number: 12
+    expected_row_header_column: A
+    expected_row_header: '49-53 : Transport & Storage (inc. postal)'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '49_53'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '49_53'
+      label: Broad industry group
+  - value_id: '55_56'
+    label: Accommodation & food services
+    ordinal: 7
+    row_number: 13
+    expected_row_header_column: A
+    expected_row_header: '55-56 : Accommodation & food services'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '55_56'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '55_56'
+      label: Broad industry group
+  - value_id: '58_63'
+    label: Information & communication
+    ordinal: 8
+    row_number: 14
+    expected_row_header_column: A
+    expected_row_header: '58-63 : Information & communication'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '58_63'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '58_63'
+      label: Broad industry group
+  - value_id: '64_66'
+    label: Finance & insurance
+    ordinal: 9
+    row_number: 15
+    expected_row_header_column: A
+    expected_row_header: '64-66 : Finance & insurance'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '64_66'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '64_66'
+      label: Broad industry group
+  - value_id: '68'
+    label: Property
+    ordinal: 10
+    row_number: 16
+    expected_row_header_column: A
+    expected_row_header: '68 : Property'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '68'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '68'
+      label: Broad industry group
+  - value_id: '69_75'
+    label: Professional, scientific & technical
+    ordinal: 11
+    row_number: 17
+    expected_row_header_column: A
+    expected_row_header: '69-75 : Professional, scientific & technical'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '69_75'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '69_75'
+      label: Broad industry group
+  - value_id: '77_82'
+    label: Business administration & support services
+    ordinal: 12
+    row_number: 18
+    expected_row_header_column: A
+    expected_row_header: '77-82 : Business administration & support services'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '77_82'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '77_82'
+      label: Broad industry group
+  - value_id: '84'
+    label: Public administration & defence
+    ordinal: 13
+    row_number: 19
+    expected_row_header_column: A
+    expected_row_header: '84 : Public administration & defence'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '84'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '84'
+      label: Broad industry group
+  - value_id: '85'
+    label: Education
+    ordinal: 14
+    row_number: 20
+    expected_row_header_column: A
+    expected_row_header: '85 : Education'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '85'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '85'
+      label: Broad industry group
+  - value_id: '86_88'
+    label: Health
+    ordinal: 15
+    row_number: 21
+    expected_row_header_column: A
+    expected_row_header: '86-88 : Health'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '86_88'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '86_88'
+      label: Broad industry group
+  - value_id: '90_99'
+    label: Arts, entertainment, recreation & other services
+    ordinal: 16
+    row_number: 22
+    expected_row_header_column: A
+    expected_row_header: '90-99 : Arts, entertainment, recreation & other services'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '90_99'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '90_99'
+      label: Broad industry group
+  - value_id: all_industries
+    label: All broad industry groups
+    ordinal: 17
+    row_number: 23
+    expected_row_header_column: A
+    expected_row_header: Total
+    table_record_kind: total
+  measures:
+  - measure_id: band_0_4
+    label: Enterprises, Local Authority, 0-4 employment
+    ordinal: 0
+    column: AP
+    source_column_id: band_0_4
+    source_column_dimensions:
+      uk.firm.employment_band: '0_4'
+    expected_column_header_row: 5
+    expected_column_header: 0-4
+    concept: ons.idbr_enterprise_count
+    source_concept: ons.idbr_enterprise_count
+    concept_relation: source_label
+    concept_authority: ons
+    concept_evidence_url: https://www.ons.gov.uk/businessindustryandtrade/business/activitysizeandlocation/datasets/ukbusinessactivitysizeandlocation
+    concept_evidence_notes: 'UK business: activity, size and location 2025, Table 12 (legal status, broad
+      industry group and employment size band), column AP: block ''6 - Local Authority'', band ''0-4''.
+      VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
+      are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Employment is mainly from the Business Register Employment
+      Survey; for the smallest units it is PAYE jobs or employment imputed from VAT turnover (note 5).'
+    unit: count
+    aggregation: sum
+    filters:
+      uk.firm.employment_band: '0_4'
+    constraints:
+    - variable: uk.firm.employment_band
+      operator: ==
+      value: '0_4'
+      label: Employment band
+    expected_cell_type: number
+  - measure_id: band_5_9
+    label: Enterprises, Local Authority, 5-9 employment
+    ordinal: 1
+    column: AQ
+    source_column_id: band_5_9
+    source_column_dimensions:
+      uk.firm.employment_band: '5_9'
+    expected_column_header_row: 5
+    expected_column_header: 5-9
+    concept: ons.idbr_enterprise_count
+    source_concept: ons.idbr_enterprise_count
+    concept_relation: source_label
+    concept_authority: ons
+    concept_evidence_url: https://www.ons.gov.uk/businessindustryandtrade/business/activitysizeandlocation/datasets/ukbusinessactivitysizeandlocation
+    concept_evidence_notes: 'UK business: activity, size and location 2025, Table 12 (legal status, broad
+      industry group and employment size band), column AQ: block ''6 - Local Authority'', band ''5-9''.
+      VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
+      are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Employment is mainly from the Business Register Employment
+      Survey; for the smallest units it is PAYE jobs or employment imputed from VAT turnover (note 5).'
+    unit: count
+    aggregation: sum
+    filters:
+      uk.firm.employment_band: '5_9'
+    constraints:
+    - variable: uk.firm.employment_band
+      operator: ==
+      value: '5_9'
+      label: Employment band
+    expected_cell_type: number
+  - measure_id: band_10_19
+    label: Enterprises, Local Authority, 10-19 employment
+    ordinal: 2
+    column: AR
+    source_column_id: band_10_19
+    source_column_dimensions:
+      uk.firm.employment_band: '10_19'
+    expected_column_header_row: 5
+    expected_column_header: 10-19
+    concept: ons.idbr_enterprise_count
+    source_concept: ons.idbr_enterprise_count
+    concept_relation: source_label
+    concept_authority: ons
+    concept_evidence_url: https://www.ons.gov.uk/businessindustryandtrade/business/activitysizeandlocation/datasets/ukbusinessactivitysizeandlocation
+    concept_evidence_notes: 'UK business: activity, size and location 2025, Table 12 (legal status, broad
+      industry group and employment size band), column AR: block ''6 - Local Authority'', band ''10-19''.
+      VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
+      are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Employment is mainly from the Business Register Employment
+      Survey; for the smallest units it is PAYE jobs or employment imputed from VAT turnover (note 5).'
+    unit: count
+    aggregation: sum
+    filters:
+      uk.firm.employment_band: '10_19'
+    constraints:
+    - variable: uk.firm.employment_band
+      operator: ==
+      value: '10_19'
+      label: Employment band
+    expected_cell_type: number
+  - measure_id: band_20_49
+    label: Enterprises, Local Authority, 20-49 employment
+    ordinal: 3
+    column: AS
+    source_column_id: band_20_49
+    source_column_dimensions:
+      uk.firm.employment_band: '20_49'
+    expected_column_header_row: 5
+    expected_column_header: 20-49
+    concept: ons.idbr_enterprise_count
+    source_concept: ons.idbr_enterprise_count
+    concept_relation: source_label
+    concept_authority: ons
+    concept_evidence_url: https://www.ons.gov.uk/businessindustryandtrade/business/activitysizeandlocation/datasets/ukbusinessactivitysizeandlocation
+    concept_evidence_notes: 'UK business: activity, size and location 2025, Table 12 (legal status, broad
+      industry group and employment size band), column AS: block ''6 - Local Authority'', band ''20-49''.
+      VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
+      are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Employment is mainly from the Business Register Employment
+      Survey; for the smallest units it is PAYE jobs or employment imputed from VAT turnover (note 5).'
+    unit: count
+    aggregation: sum
+    filters:
+      uk.firm.employment_band: '20_49'
+    constraints:
+    - variable: uk.firm.employment_band
+      operator: ==
+      value: '20_49'
+      label: Employment band
+    expected_cell_type: number
+  - measure_id: band_50_99
+    label: Enterprises, Local Authority, 50-99 employment
+    ordinal: 4
+    column: AT
+    source_column_id: band_50_99
+    source_column_dimensions:
+      uk.firm.employment_band: '50_99'
+    expected_column_header_row: 5
+    expected_column_header: 50-99
+    concept: ons.idbr_enterprise_count
+    source_concept: ons.idbr_enterprise_count
+    concept_relation: source_label
+    concept_authority: ons
+    concept_evidence_url: https://www.ons.gov.uk/businessindustryandtrade/business/activitysizeandlocation/datasets/ukbusinessactivitysizeandlocation
+    concept_evidence_notes: 'UK business: activity, size and location 2025, Table 12 (legal status, broad
+      industry group and employment size band), column AT: block ''6 - Local Authority'', band ''50-99''.
+      VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
+      are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Employment is mainly from the Business Register Employment
+      Survey; for the smallest units it is PAYE jobs or employment imputed from VAT turnover (note 5).'
+    unit: count
+    aggregation: sum
+    filters:
+      uk.firm.employment_band: '50_99'
+    constraints:
+    - variable: uk.firm.employment_band
+      operator: ==
+      value: '50_99'
+      label: Employment band
+    expected_cell_type: number
+  - measure_id: band_100_249
+    label: Enterprises, Local Authority, 100-249 employment
+    ordinal: 5
+    column: AU
+    source_column_id: band_100_249
+    source_column_dimensions:
+      uk.firm.employment_band: '100_249'
+    expected_column_header_row: 5
+    expected_column_header: 100-249
+    concept: ons.idbr_enterprise_count
+    source_concept: ons.idbr_enterprise_count
+    concept_relation: source_label
+    concept_authority: ons
+    concept_evidence_url: https://www.ons.gov.uk/businessindustryandtrade/business/activitysizeandlocation/datasets/ukbusinessactivitysizeandlocation
+    concept_evidence_notes: 'UK business: activity, size and location 2025, Table 12 (legal status, broad
+      industry group and employment size band), column AU: block ''6 - Local Authority'', band ''100-249''.
+      VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
+      are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Employment is mainly from the Business Register Employment
+      Survey; for the smallest units it is PAYE jobs or employment imputed from VAT turnover (note 5).'
+    unit: count
+    aggregation: sum
+    filters:
+      uk.firm.employment_band: '100_249'
+    constraints:
+    - variable: uk.firm.employment_band
+      operator: ==
+      value: '100_249'
+      label: Employment band
+    expected_cell_type: number
+  - measure_id: band_250_plus
+    label: Enterprises, Local Authority, 250+ employment
+    ordinal: 6
+    column: AV
+    source_column_id: band_250_plus
+    source_column_dimensions:
+      uk.firm.employment_band: 250_plus
+    expected_column_header_row: 5
+    expected_column_header: 250+
+    concept: ons.idbr_enterprise_count
+    source_concept: ons.idbr_enterprise_count
+    concept_relation: source_label
+    concept_authority: ons
+    concept_evidence_url: https://www.ons.gov.uk/businessindustryandtrade/business/activitysizeandlocation/datasets/ukbusinessactivitysizeandlocation
+    concept_evidence_notes: 'UK business: activity, size and location 2025, Table 12 (legal status, broad
+      industry group and employment size band), column AV: block ''6 - Local Authority'', band ''250+''.
+      VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
+      are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Employment is mainly from the Business Register Employment
+      Survey; for the smallest units it is PAYE jobs or employment imputed from VAT turnover (note 5).'
+    unit: count
+    aggregation: sum
+    filters:
+      uk.firm.employment_band: 250_plus
+    constraints:
+    - variable: uk.firm.employment_band
+      operator: ==
+      value: 250_plus
+      label: Employment band
+    expected_cell_type: number
+  - measure_id: total
+    label: Enterprises, Local Authority, all size bands
+    ordinal: 7
+    column: AW
+    source_column_id: total
+    expected_column_header_row: 5
+    expected_column_header: Total
+    concept: ons.idbr_enterprise_count
+    source_concept: ons.idbr_enterprise_count
+    concept_relation: source_label
+    concept_authority: ons
+    concept_evidence_url: https://www.ons.gov.uk/businessindustryandtrade/business/activitysizeandlocation/datasets/ukbusinessactivitysizeandlocation
+    concept_evidence_notes: 'UK business: activity, size and location 2025, Table 12 (legal status, broad
+      industry group and employment size band), column AW: block ''6 - Local Authority'', band ''Total''.
+      VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts
+      are control rounded to base 5 (the table''s Units line); values may be rounded down to zero, so
+      zeros are not necessarily true zeros, and totals across tables may differ by minor amounts due to
+      the disclosure control methods used (note 7). Employment is mainly from the Business Register Employment
+      Survey; for the smallest units it is PAYE jobs or employment imputed from VAT turnover (note 5).'
+    unit: count
+    aggregation: sum
+    expected_cell_type: number
+- record_set_id: ons.uk_business_2025.table12.non_profit
+  provenance_class: administrative
+  assertion: observation
+  record_set_spec_id: ons.uk_business_2025.table12.non_profit.v1
+  source_record_id_prefix: ons.uk_business_2025.table12.non_profit
+  sheet_name: Table 12
+  period_type: calendar_year
+  period: 2025
+  period_coverage:
+    basis: calendar
+    source_period_label: '2025'
+    notes: A snapshot of the Inter-Departmental Business Register for the 2025 edition, published 24 September
+      2025; the workbook does not state the snapshot date. Turnover for most traders relates to the financial
+      year 2023/2024 (note 4).
+  geography_id: K02000001
+  geography_level: country
+  geography_name: United Kingdom
+  geography_vintage: current
+  entity: firm
+  entity_role: enterprise
+  domain: uk_business_enterprises
+  groupby_dimension: uk.firm.broad_industry_group
+  shared_filters:
+    uk.firm.legal_status: non_profit
+  shared_constraints:
+  - variable: uk.firm.legal_status
+    operator: ==
+    value: non_profit
+    label: Legal status
+  rows:
+  - value_id: '01_03'
+    label: Agriculture, forestry & fishing
+    ordinal: 0
+    row_number: 6
+    expected_row_header_column: A
+    expected_row_header: '01-03 : Agriculture, forestry & fishing'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '01_03'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '01_03'
+      label: Broad industry group
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: 'Table 12 - Number of VAT and/or PAYE based enterprises by legal status, broad industry
+        group and employment sizebands [note 1] [note 2] [note 3] [note 5] [note 6] [note 7]  '
+      label: table title
+    - column: A
+      row: 3
+      expected_value: 'Units: Counts (control rounded to base 5)'
+      label: units
+    - column: AX
+      row: 4
+      expected_value: 7 - Non-profit Body or Mutual Association
+      label: legal status
+  - value_id: 05_39
+    label: Production
+    ordinal: 1
+    row_number: 7
+    expected_row_header_column: A
+    expected_row_header: '05-39 : Production'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: 05_39
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: 05_39
+      label: Broad industry group
+  - value_id: '41_43'
+    label: Construction
+    ordinal: 2
+    row_number: 8
+    expected_row_header_column: A
+    expected_row_header: '41-43 : Construction'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '41_43'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '41_43'
+      label: Broad industry group
+  - value_id: '45'
+    label: Motor trades
+    ordinal: 3
+    row_number: 9
+    expected_row_header_column: A
+    expected_row_header: '45 : Motor trades'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '45'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '45'
+      label: Broad industry group
+  - value_id: '46'
+    label: Wholesale
+    ordinal: 4
+    row_number: 10
+    expected_row_header_column: A
+    expected_row_header: '46 : Wholesale'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '46'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '46'
+      label: Broad industry group
+  - value_id: '47'
+    label: Retail
+    ordinal: 5
+    row_number: 11
+    expected_row_header_column: A
+    expected_row_header: '47 : Retail'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '47'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '47'
+      label: Broad industry group
+  - value_id: '49_53'
+    label: Transport & Storage (inc. postal)
+    ordinal: 6
+    row_number: 12
+    expected_row_header_column: A
+    expected_row_header: '49-53 : Transport & Storage (inc. postal)'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '49_53'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '49_53'
+      label: Broad industry group
+  - value_id: '55_56'
+    label: Accommodation & food services
+    ordinal: 7
+    row_number: 13
+    expected_row_header_column: A
+    expected_row_header: '55-56 : Accommodation & food services'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '55_56'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '55_56'
+      label: Broad industry group
+  - value_id: '58_63'
+    label: Information & communication
+    ordinal: 8
+    row_number: 14
+    expected_row_header_column: A
+    expected_row_header: '58-63 : Information & communication'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '58_63'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '58_63'
+      label: Broad industry group
+  - value_id: '64_66'
+    label: Finance & insurance
+    ordinal: 9
+    row_number: 15
+    expected_row_header_column: A
+    expected_row_header: '64-66 : Finance & insurance'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '64_66'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '64_66'
+      label: Broad industry group
+  - value_id: '68'
+    label: Property
+    ordinal: 10
+    row_number: 16
+    expected_row_header_column: A
+    expected_row_header: '68 : Property'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '68'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '68'
+      label: Broad industry group
+  - value_id: '69_75'
+    label: Professional, scientific & technical
+    ordinal: 11
+    row_number: 17
+    expected_row_header_column: A
+    expected_row_header: '69-75 : Professional, scientific & technical'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '69_75'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '69_75'
+      label: Broad industry group
+  - value_id: '77_82'
+    label: Business administration & support services
+    ordinal: 12
+    row_number: 18
+    expected_row_header_column: A
+    expected_row_header: '77-82 : Business administration & support services'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '77_82'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '77_82'
+      label: Broad industry group
+  - value_id: '84'
+    label: Public administration & defence
+    ordinal: 13
+    row_number: 19
+    expected_row_header_column: A
+    expected_row_header: '84 : Public administration & defence'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '84'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '84'
+      label: Broad industry group
+  - value_id: '85'
+    label: Education
+    ordinal: 14
+    row_number: 20
+    expected_row_header_column: A
+    expected_row_header: '85 : Education'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '85'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '85'
+      label: Broad industry group
+  - value_id: '86_88'
+    label: Health
+    ordinal: 15
+    row_number: 21
+    expected_row_header_column: A
+    expected_row_header: '86-88 : Health'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '86_88'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '86_88'
+      label: Broad industry group
+  - value_id: '90_99'
+    label: Arts, entertainment, recreation & other services
+    ordinal: 16
+    row_number: 22
+    expected_row_header_column: A
+    expected_row_header: '90-99 : Arts, entertainment, recreation & other services'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '90_99'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '90_99'
+      label: Broad industry group
+  - value_id: all_industries
+    label: All broad industry groups
+    ordinal: 17
+    row_number: 23
+    expected_row_header_column: A
+    expected_row_header: Total
+    table_record_kind: total
+  measures:
+  - measure_id: band_0_4
+    label: Enterprises, Non-profit Body or Mutual Association, 0-4 employment
+    ordinal: 0
+    column: AX
+    source_column_id: band_0_4
+    source_column_dimensions:
+      uk.firm.employment_band: '0_4'
+    expected_column_header_row: 5
+    expected_column_header: 0-4
+    concept: ons.idbr_enterprise_count
+    source_concept: ons.idbr_enterprise_count
+    concept_relation: source_label
+    concept_authority: ons
+    concept_evidence_url: https://www.ons.gov.uk/businessindustryandtrade/business/activitysizeandlocation/datasets/ukbusinessactivitysizeandlocation
+    concept_evidence_notes: 'UK business: activity, size and location 2025, Table 12 (legal status, broad
+      industry group and employment size band), column AX: block ''7 - Non-profit Body or Mutual Association'',
+      band ''0-4''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business
+      Register. Counts are control rounded to base 5 (the table''s Units line); values may be rounded
+      down to zero, so zeros are not necessarily true zeros, and totals across tables may differ by minor
+      amounts due to the disclosure control methods used (note 7). Employment is mainly from the Business
+      Register Employment Survey; for the smallest units it is PAYE jobs or employment imputed from VAT
+      turnover (note 5).'
+    unit: count
+    aggregation: sum
+    filters:
+      uk.firm.employment_band: '0_4'
+    constraints:
+    - variable: uk.firm.employment_band
+      operator: ==
+      value: '0_4'
+      label: Employment band
+    expected_cell_type: number
+  - measure_id: band_5_9
+    label: Enterprises, Non-profit Body or Mutual Association, 5-9 employment
+    ordinal: 1
+    column: AY
+    source_column_id: band_5_9
+    source_column_dimensions:
+      uk.firm.employment_band: '5_9'
+    expected_column_header_row: 5
+    expected_column_header: 5-9
+    concept: ons.idbr_enterprise_count
+    source_concept: ons.idbr_enterprise_count
+    concept_relation: source_label
+    concept_authority: ons
+    concept_evidence_url: https://www.ons.gov.uk/businessindustryandtrade/business/activitysizeandlocation/datasets/ukbusinessactivitysizeandlocation
+    concept_evidence_notes: 'UK business: activity, size and location 2025, Table 12 (legal status, broad
+      industry group and employment size band), column AY: block ''7 - Non-profit Body or Mutual Association'',
+      band ''5-9''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business
+      Register. Counts are control rounded to base 5 (the table''s Units line); values may be rounded
+      down to zero, so zeros are not necessarily true zeros, and totals across tables may differ by minor
+      amounts due to the disclosure control methods used (note 7). Employment is mainly from the Business
+      Register Employment Survey; for the smallest units it is PAYE jobs or employment imputed from VAT
+      turnover (note 5).'
+    unit: count
+    aggregation: sum
+    filters:
+      uk.firm.employment_band: '5_9'
+    constraints:
+    - variable: uk.firm.employment_band
+      operator: ==
+      value: '5_9'
+      label: Employment band
+    expected_cell_type: number
+  - measure_id: band_10_19
+    label: Enterprises, Non-profit Body or Mutual Association, 10-19 employment
+    ordinal: 2
+    column: AZ
+    source_column_id: band_10_19
+    source_column_dimensions:
+      uk.firm.employment_band: '10_19'
+    expected_column_header_row: 5
+    expected_column_header: 10-19
+    concept: ons.idbr_enterprise_count
+    source_concept: ons.idbr_enterprise_count
+    concept_relation: source_label
+    concept_authority: ons
+    concept_evidence_url: https://www.ons.gov.uk/businessindustryandtrade/business/activitysizeandlocation/datasets/ukbusinessactivitysizeandlocation
+    concept_evidence_notes: 'UK business: activity, size and location 2025, Table 12 (legal status, broad
+      industry group and employment size band), column AZ: block ''7 - Non-profit Body or Mutual Association'',
+      band ''10-19''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business
+      Register. Counts are control rounded to base 5 (the table''s Units line); values may be rounded
+      down to zero, so zeros are not necessarily true zeros, and totals across tables may differ by minor
+      amounts due to the disclosure control methods used (note 7). Employment is mainly from the Business
+      Register Employment Survey; for the smallest units it is PAYE jobs or employment imputed from VAT
+      turnover (note 5).'
+    unit: count
+    aggregation: sum
+    filters:
+      uk.firm.employment_band: '10_19'
+    constraints:
+    - variable: uk.firm.employment_band
+      operator: ==
+      value: '10_19'
+      label: Employment band
+    expected_cell_type: number
+  - measure_id: band_20_49
+    label: Enterprises, Non-profit Body or Mutual Association, 20-49 employment
+    ordinal: 3
+    column: BA
+    source_column_id: band_20_49
+    source_column_dimensions:
+      uk.firm.employment_band: '20_49'
+    expected_column_header_row: 5
+    expected_column_header: 20-49
+    concept: ons.idbr_enterprise_count
+    source_concept: ons.idbr_enterprise_count
+    concept_relation: source_label
+    concept_authority: ons
+    concept_evidence_url: https://www.ons.gov.uk/businessindustryandtrade/business/activitysizeandlocation/datasets/ukbusinessactivitysizeandlocation
+    concept_evidence_notes: 'UK business: activity, size and location 2025, Table 12 (legal status, broad
+      industry group and employment size band), column BA: block ''7 - Non-profit Body or Mutual Association'',
+      band ''20-49''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business
+      Register. Counts are control rounded to base 5 (the table''s Units line); values may be rounded
+      down to zero, so zeros are not necessarily true zeros, and totals across tables may differ by minor
+      amounts due to the disclosure control methods used (note 7). Employment is mainly from the Business
+      Register Employment Survey; for the smallest units it is PAYE jobs or employment imputed from VAT
+      turnover (note 5).'
+    unit: count
+    aggregation: sum
+    filters:
+      uk.firm.employment_band: '20_49'
+    constraints:
+    - variable: uk.firm.employment_band
+      operator: ==
+      value: '20_49'
+      label: Employment band
+    expected_cell_type: number
+  - measure_id: band_50_99
+    label: Enterprises, Non-profit Body or Mutual Association, 50-99 employment
+    ordinal: 4
+    column: BB
+    source_column_id: band_50_99
+    source_column_dimensions:
+      uk.firm.employment_band: '50_99'
+    expected_column_header_row: 5
+    expected_column_header: 50-99
+    concept: ons.idbr_enterprise_count
+    source_concept: ons.idbr_enterprise_count
+    concept_relation: source_label
+    concept_authority: ons
+    concept_evidence_url: https://www.ons.gov.uk/businessindustryandtrade/business/activitysizeandlocation/datasets/ukbusinessactivitysizeandlocation
+    concept_evidence_notes: 'UK business: activity, size and location 2025, Table 12 (legal status, broad
+      industry group and employment size band), column BB: block ''7 - Non-profit Body or Mutual Association'',
+      band ''50-99''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business
+      Register. Counts are control rounded to base 5 (the table''s Units line); values may be rounded
+      down to zero, so zeros are not necessarily true zeros, and totals across tables may differ by minor
+      amounts due to the disclosure control methods used (note 7). Employment is mainly from the Business
+      Register Employment Survey; for the smallest units it is PAYE jobs or employment imputed from VAT
+      turnover (note 5).'
+    unit: count
+    aggregation: sum
+    filters:
+      uk.firm.employment_band: '50_99'
+    constraints:
+    - variable: uk.firm.employment_band
+      operator: ==
+      value: '50_99'
+      label: Employment band
+    expected_cell_type: number
+  - measure_id: band_100_249
+    label: Enterprises, Non-profit Body or Mutual Association, 100-249 employment
+    ordinal: 5
+    column: BC
+    source_column_id: band_100_249
+    source_column_dimensions:
+      uk.firm.employment_band: '100_249'
+    expected_column_header_row: 5
+    expected_column_header: 100-249
+    concept: ons.idbr_enterprise_count
+    source_concept: ons.idbr_enterprise_count
+    concept_relation: source_label
+    concept_authority: ons
+    concept_evidence_url: https://www.ons.gov.uk/businessindustryandtrade/business/activitysizeandlocation/datasets/ukbusinessactivitysizeandlocation
+    concept_evidence_notes: 'UK business: activity, size and location 2025, Table 12 (legal status, broad
+      industry group and employment size band), column BC: block ''7 - Non-profit Body or Mutual Association'',
+      band ''100-249''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business
+      Register. Counts are control rounded to base 5 (the table''s Units line); values may be rounded
+      down to zero, so zeros are not necessarily true zeros, and totals across tables may differ by minor
+      amounts due to the disclosure control methods used (note 7). Employment is mainly from the Business
+      Register Employment Survey; for the smallest units it is PAYE jobs or employment imputed from VAT
+      turnover (note 5).'
+    unit: count
+    aggregation: sum
+    filters:
+      uk.firm.employment_band: '100_249'
+    constraints:
+    - variable: uk.firm.employment_band
+      operator: ==
+      value: '100_249'
+      label: Employment band
+    expected_cell_type: number
+  - measure_id: band_250_plus
+    label: Enterprises, Non-profit Body or Mutual Association, 250+ employment
+    ordinal: 6
+    column: BD
+    source_column_id: band_250_plus
+    source_column_dimensions:
+      uk.firm.employment_band: 250_plus
+    expected_column_header_row: 5
+    expected_column_header: 250+
+    concept: ons.idbr_enterprise_count
+    source_concept: ons.idbr_enterprise_count
+    concept_relation: source_label
+    concept_authority: ons
+    concept_evidence_url: https://www.ons.gov.uk/businessindustryandtrade/business/activitysizeandlocation/datasets/ukbusinessactivitysizeandlocation
+    concept_evidence_notes: 'UK business: activity, size and location 2025, Table 12 (legal status, broad
+      industry group and employment size band), column BD: block ''7 - Non-profit Body or Mutual Association'',
+      band ''250+''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business
+      Register. Counts are control rounded to base 5 (the table''s Units line); values may be rounded
+      down to zero, so zeros are not necessarily true zeros, and totals across tables may differ by minor
+      amounts due to the disclosure control methods used (note 7). Employment is mainly from the Business
+      Register Employment Survey; for the smallest units it is PAYE jobs or employment imputed from VAT
+      turnover (note 5).'
+    unit: count
+    aggregation: sum
+    filters:
+      uk.firm.employment_band: 250_plus
+    constraints:
+    - variable: uk.firm.employment_band
+      operator: ==
+      value: 250_plus
+      label: Employment band
+    expected_cell_type: number
+  - measure_id: total
+    label: Enterprises, Non-profit Body or Mutual Association, all size bands
+    ordinal: 7
+    column: BE
+    source_column_id: total
+    expected_column_header_row: 5
+    expected_column_header: Total
+    concept: ons.idbr_enterprise_count
+    source_concept: ons.idbr_enterprise_count
+    concept_relation: source_label
+    concept_authority: ons
+    concept_evidence_url: https://www.ons.gov.uk/businessindustryandtrade/business/activitysizeandlocation/datasets/ukbusinessactivitysizeandlocation
+    concept_evidence_notes: 'UK business: activity, size and location 2025, Table 12 (legal status, broad
+      industry group and employment size band), column BE: block ''7 - Non-profit Body or Mutual Association'',
+      band ''Total''. VAT and/or PAYE based enterprises on a snapshot of the Inter-Departmental Business
+      Register. Counts are control rounded to base 5 (the table''s Units line); values may be rounded
+      down to zero, so zeros are not necessarily true zeros, and totals across tables may differ by minor
+      amounts due to the disclosure control methods used (note 7). Employment is mainly from the Business
+      Register Employment Survey; for the smallest units it is PAYE jobs or employment imputed from VAT
+      turnover (note 5).'
+    unit: count
+    aggregation: sum
+    expected_cell_type: number
+- record_set_id: ons.uk_business_2025.table12.all_legal_statuses
+  provenance_class: administrative
+  assertion: observation
+  record_set_spec_id: ons.uk_business_2025.table12.all_legal_statuses.v1
+  source_record_id_prefix: ons.uk_business_2025.table12.all_legal_statuses
+  sheet_name: Table 12
+  period_type: calendar_year
+  period: 2025
+  period_coverage:
+    basis: calendar
+    source_period_label: '2025'
+    notes: A snapshot of the Inter-Departmental Business Register for the 2025 edition, published 24 September
+      2025; the workbook does not state the snapshot date. Turnover for most traders relates to the financial
+      year 2023/2024 (note 4).
+  geography_id: K02000001
+  geography_level: country
+  geography_name: United Kingdom
+  geography_vintage: current
+  entity: firm
+  entity_role: enterprise
+  domain: uk_business_enterprises
+  groupby_dimension: uk.firm.broad_industry_group
+  rows:
+  - value_id: '01_03'
+    label: Agriculture, forestry & fishing
+    ordinal: 0
+    row_number: 6
+    expected_row_header_column: A
+    expected_row_header: '01-03 : Agriculture, forestry & fishing'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '01_03'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '01_03'
+      label: Broad industry group
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: 'Table 12 - Number of VAT and/or PAYE based enterprises by legal status, broad industry
+        group and employment sizebands [note 1] [note 2] [note 3] [note 5] [note 6] [note 7]  '
+      label: table title
+    - column: A
+      row: 3
+      expected_value: 'Units: Counts (control rounded to base 5)'
+      label: units
+    - column: BF
+      row: 4
+      expected_value: Total
+      label: legal status
+  - value_id: 05_39
+    label: Production
+    ordinal: 1
+    row_number: 7
+    expected_row_header_column: A
+    expected_row_header: '05-39 : Production'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: 05_39
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: 05_39
+      label: Broad industry group
+  - value_id: '41_43'
+    label: Construction
+    ordinal: 2
+    row_number: 8
+    expected_row_header_column: A
+    expected_row_header: '41-43 : Construction'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '41_43'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '41_43'
+      label: Broad industry group
+  - value_id: '45'
+    label: Motor trades
+    ordinal: 3
+    row_number: 9
+    expected_row_header_column: A
+    expected_row_header: '45 : Motor trades'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '45'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '45'
+      label: Broad industry group
+  - value_id: '46'
+    label: Wholesale
+    ordinal: 4
+    row_number: 10
+    expected_row_header_column: A
+    expected_row_header: '46 : Wholesale'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '46'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '46'
+      label: Broad industry group
+  - value_id: '47'
+    label: Retail
+    ordinal: 5
+    row_number: 11
+    expected_row_header_column: A
+    expected_row_header: '47 : Retail'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '47'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '47'
+      label: Broad industry group
+  - value_id: '49_53'
+    label: Transport & Storage (inc. postal)
+    ordinal: 6
+    row_number: 12
+    expected_row_header_column: A
+    expected_row_header: '49-53 : Transport & Storage (inc. postal)'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '49_53'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '49_53'
+      label: Broad industry group
+  - value_id: '55_56'
+    label: Accommodation & food services
+    ordinal: 7
+    row_number: 13
+    expected_row_header_column: A
+    expected_row_header: '55-56 : Accommodation & food services'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '55_56'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '55_56'
+      label: Broad industry group
+  - value_id: '58_63'
+    label: Information & communication
+    ordinal: 8
+    row_number: 14
+    expected_row_header_column: A
+    expected_row_header: '58-63 : Information & communication'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '58_63'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '58_63'
+      label: Broad industry group
+  - value_id: '64_66'
+    label: Finance & insurance
+    ordinal: 9
+    row_number: 15
+    expected_row_header_column: A
+    expected_row_header: '64-66 : Finance & insurance'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '64_66'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '64_66'
+      label: Broad industry group
+  - value_id: '68'
+    label: Property
+    ordinal: 10
+    row_number: 16
+    expected_row_header_column: A
+    expected_row_header: '68 : Property'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '68'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '68'
+      label: Broad industry group
+  - value_id: '69_75'
+    label: Professional, scientific & technical
+    ordinal: 11
+    row_number: 17
+    expected_row_header_column: A
+    expected_row_header: '69-75 : Professional, scientific & technical'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '69_75'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '69_75'
+      label: Broad industry group
+  - value_id: '77_82'
+    label: Business administration & support services
+    ordinal: 12
+    row_number: 18
+    expected_row_header_column: A
+    expected_row_header: '77-82 : Business administration & support services'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '77_82'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '77_82'
+      label: Broad industry group
+  - value_id: '84'
+    label: Public administration & defence
+    ordinal: 13
+    row_number: 19
+    expected_row_header_column: A
+    expected_row_header: '84 : Public administration & defence'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '84'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '84'
+      label: Broad industry group
+  - value_id: '85'
+    label: Education
+    ordinal: 14
+    row_number: 20
+    expected_row_header_column: A
+    expected_row_header: '85 : Education'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '85'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '85'
+      label: Broad industry group
+  - value_id: '86_88'
+    label: Health
+    ordinal: 15
+    row_number: 21
+    expected_row_header_column: A
+    expected_row_header: '86-88 : Health'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '86_88'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '86_88'
+      label: Broad industry group
+  - value_id: '90_99'
+    label: Arts, entertainment, recreation & other services
+    ordinal: 16
+    row_number: 22
+    expected_row_header_column: A
+    expected_row_header: '90-99 : Arts, entertainment, recreation & other services'
+    table_record_kind: detail
+    filters:
+      uk.firm.broad_industry_group: '90_99'
+    constraints:
+    - variable: uk.firm.broad_industry_group
+      operator: ==
+      value: '90_99'
+      label: Broad industry group
+  - value_id: all_industries
+    label: All broad industry groups
+    ordinal: 17
+    row_number: 23
+    expected_row_header_column: A
+    expected_row_header: Total
+    table_record_kind: total
+  measures:
+  - measure_id: band_0_4
+    label: Enterprises, all legal statuses, 0-4 employment
+    ordinal: 0
+    column: BF
+    source_column_id: band_0_4
+    source_column_dimensions:
+      uk.firm.employment_band: '0_4'
+    expected_column_header_row: 5
+    expected_column_header: 0-4
+    concept: ons.idbr_enterprise_count
+    source_concept: ons.idbr_enterprise_count
+    concept_relation: source_label
+    concept_authority: ons
+    concept_evidence_url: https://www.ons.gov.uk/businessindustryandtrade/business/activitysizeandlocation/datasets/ukbusinessactivitysizeandlocation
+    concept_evidence_notes: 'UK business: activity, size and location 2025, Table 12 (legal status, broad
+      industry group and employment size band), column BF: block ''Total'', band ''0-4''. VAT and/or PAYE
+      based enterprises on a snapshot of the Inter-Departmental Business Register. Counts are control
+      rounded to base 5 (the table''s Units line); values may be rounded down to zero, so zeros are not
+      necessarily true zeros, and totals across tables may differ by minor amounts due to the disclosure
+      control methods used (note 7). Employment is mainly from the Business Register Employment Survey;
+      for the smallest units it is PAYE jobs or employment imputed from VAT turnover (note 5).'
+    unit: count
+    aggregation: sum
+    filters:
+      uk.firm.employment_band: '0_4'
+    constraints:
+    - variable: uk.firm.employment_band
+      operator: ==
+      value: '0_4'
+      label: Employment band
+    expected_cell_type: number
+  - measure_id: band_5_9
+    label: Enterprises, all legal statuses, 5-9 employment
+    ordinal: 1
+    column: BG
+    source_column_id: band_5_9
+    source_column_dimensions:
+      uk.firm.employment_band: '5_9'
+    expected_column_header_row: 5
+    expected_column_header: 5-9
+    concept: ons.idbr_enterprise_count
+    source_concept: ons.idbr_enterprise_count
+    concept_relation: source_label
+    concept_authority: ons
+    concept_evidence_url: https://www.ons.gov.uk/businessindustryandtrade/business/activitysizeandlocation/datasets/ukbusinessactivitysizeandlocation
+    concept_evidence_notes: 'UK business: activity, size and location 2025, Table 12 (legal status, broad
+      industry group and employment size band), column BG: block ''Total'', band ''5-9''. VAT and/or PAYE
+      based enterprises on a snapshot of the Inter-Departmental Business Register. Counts are control
+      rounded to base 5 (the table''s Units line); values may be rounded down to zero, so zeros are not
+      necessarily true zeros, and totals across tables may differ by minor amounts due to the disclosure
+      control methods used (note 7). Employment is mainly from the Business Register Employment Survey;
+      for the smallest units it is PAYE jobs or employment imputed from VAT turnover (note 5).'
+    unit: count
+    aggregation: sum
+    filters:
+      uk.firm.employment_band: '5_9'
+    constraints:
+    - variable: uk.firm.employment_band
+      operator: ==
+      value: '5_9'
+      label: Employment band
+    expected_cell_type: number
+  - measure_id: band_10_19
+    label: Enterprises, all legal statuses, 10-19 employment
+    ordinal: 2
+    column: BH
+    source_column_id: band_10_19
+    source_column_dimensions:
+      uk.firm.employment_band: '10_19'
+    expected_column_header_row: 5
+    expected_column_header: 10-19
+    concept: ons.idbr_enterprise_count
+    source_concept: ons.idbr_enterprise_count
+    concept_relation: source_label
+    concept_authority: ons
+    concept_evidence_url: https://www.ons.gov.uk/businessindustryandtrade/business/activitysizeandlocation/datasets/ukbusinessactivitysizeandlocation
+    concept_evidence_notes: 'UK business: activity, size and location 2025, Table 12 (legal status, broad
+      industry group and employment size band), column BH: block ''Total'', band ''10-19''. VAT and/or
+      PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts are control
+      rounded to base 5 (the table''s Units line); values may be rounded down to zero, so zeros are not
+      necessarily true zeros, and totals across tables may differ by minor amounts due to the disclosure
+      control methods used (note 7). Employment is mainly from the Business Register Employment Survey;
+      for the smallest units it is PAYE jobs or employment imputed from VAT turnover (note 5).'
+    unit: count
+    aggregation: sum
+    filters:
+      uk.firm.employment_band: '10_19'
+    constraints:
+    - variable: uk.firm.employment_band
+      operator: ==
+      value: '10_19'
+      label: Employment band
+    expected_cell_type: number
+  - measure_id: band_20_49
+    label: Enterprises, all legal statuses, 20-49 employment
+    ordinal: 3
+    column: BI
+    source_column_id: band_20_49
+    source_column_dimensions:
+      uk.firm.employment_band: '20_49'
+    expected_column_header_row: 5
+    expected_column_header: 20-49
+    concept: ons.idbr_enterprise_count
+    source_concept: ons.idbr_enterprise_count
+    concept_relation: source_label
+    concept_authority: ons
+    concept_evidence_url: https://www.ons.gov.uk/businessindustryandtrade/business/activitysizeandlocation/datasets/ukbusinessactivitysizeandlocation
+    concept_evidence_notes: 'UK business: activity, size and location 2025, Table 12 (legal status, broad
+      industry group and employment size band), column BI: block ''Total'', band ''20-49''. VAT and/or
+      PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts are control
+      rounded to base 5 (the table''s Units line); values may be rounded down to zero, so zeros are not
+      necessarily true zeros, and totals across tables may differ by minor amounts due to the disclosure
+      control methods used (note 7). Employment is mainly from the Business Register Employment Survey;
+      for the smallest units it is PAYE jobs or employment imputed from VAT turnover (note 5).'
+    unit: count
+    aggregation: sum
+    filters:
+      uk.firm.employment_band: '20_49'
+    constraints:
+    - variable: uk.firm.employment_band
+      operator: ==
+      value: '20_49'
+      label: Employment band
+    expected_cell_type: number
+  - measure_id: band_50_99
+    label: Enterprises, all legal statuses, 50-99 employment
+    ordinal: 4
+    column: BJ
+    source_column_id: band_50_99
+    source_column_dimensions:
+      uk.firm.employment_band: '50_99'
+    expected_column_header_row: 5
+    expected_column_header: 50-99
+    concept: ons.idbr_enterprise_count
+    source_concept: ons.idbr_enterprise_count
+    concept_relation: source_label
+    concept_authority: ons
+    concept_evidence_url: https://www.ons.gov.uk/businessindustryandtrade/business/activitysizeandlocation/datasets/ukbusinessactivitysizeandlocation
+    concept_evidence_notes: 'UK business: activity, size and location 2025, Table 12 (legal status, broad
+      industry group and employment size band), column BJ: block ''Total'', band ''50-99''. VAT and/or
+      PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts are control
+      rounded to base 5 (the table''s Units line); values may be rounded down to zero, so zeros are not
+      necessarily true zeros, and totals across tables may differ by minor amounts due to the disclosure
+      control methods used (note 7). Employment is mainly from the Business Register Employment Survey;
+      for the smallest units it is PAYE jobs or employment imputed from VAT turnover (note 5).'
+    unit: count
+    aggregation: sum
+    filters:
+      uk.firm.employment_band: '50_99'
+    constraints:
+    - variable: uk.firm.employment_band
+      operator: ==
+      value: '50_99'
+      label: Employment band
+    expected_cell_type: number
+  - measure_id: band_100_249
+    label: Enterprises, all legal statuses, 100-249 employment
+    ordinal: 5
+    column: BK
+    source_column_id: band_100_249
+    source_column_dimensions:
+      uk.firm.employment_band: '100_249'
+    expected_column_header_row: 5
+    expected_column_header: 100-249
+    concept: ons.idbr_enterprise_count
+    source_concept: ons.idbr_enterprise_count
+    concept_relation: source_label
+    concept_authority: ons
+    concept_evidence_url: https://www.ons.gov.uk/businessindustryandtrade/business/activitysizeandlocation/datasets/ukbusinessactivitysizeandlocation
+    concept_evidence_notes: 'UK business: activity, size and location 2025, Table 12 (legal status, broad
+      industry group and employment size band), column BK: block ''Total'', band ''100-249''. VAT and/or
+      PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts are control
+      rounded to base 5 (the table''s Units line); values may be rounded down to zero, so zeros are not
+      necessarily true zeros, and totals across tables may differ by minor amounts due to the disclosure
+      control methods used (note 7). Employment is mainly from the Business Register Employment Survey;
+      for the smallest units it is PAYE jobs or employment imputed from VAT turnover (note 5).'
+    unit: count
+    aggregation: sum
+    filters:
+      uk.firm.employment_band: '100_249'
+    constraints:
+    - variable: uk.firm.employment_band
+      operator: ==
+      value: '100_249'
+      label: Employment band
+    expected_cell_type: number
+  - measure_id: band_250_plus
+    label: Enterprises, all legal statuses, 250+ employment
+    ordinal: 6
+    column: BL
+    source_column_id: band_250_plus
+    source_column_dimensions:
+      uk.firm.employment_band: 250_plus
+    expected_column_header_row: 5
+    expected_column_header: 250+
+    concept: ons.idbr_enterprise_count
+    source_concept: ons.idbr_enterprise_count
+    concept_relation: source_label
+    concept_authority: ons
+    concept_evidence_url: https://www.ons.gov.uk/businessindustryandtrade/business/activitysizeandlocation/datasets/ukbusinessactivitysizeandlocation
+    concept_evidence_notes: 'UK business: activity, size and location 2025, Table 12 (legal status, broad
+      industry group and employment size band), column BL: block ''Total'', band ''250+''. VAT and/or
+      PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts are control
+      rounded to base 5 (the table''s Units line); values may be rounded down to zero, so zeros are not
+      necessarily true zeros, and totals across tables may differ by minor amounts due to the disclosure
+      control methods used (note 7). Employment is mainly from the Business Register Employment Survey;
+      for the smallest units it is PAYE jobs or employment imputed from VAT turnover (note 5).'
+    unit: count
+    aggregation: sum
+    filters:
+      uk.firm.employment_band: 250_plus
+    constraints:
+    - variable: uk.firm.employment_band
+      operator: ==
+      value: 250_plus
+      label: Employment band
+    expected_cell_type: number
+  - measure_id: total
+    label: Enterprises, all legal statuses, all size bands
+    ordinal: 7
+    column: BM
+    source_column_id: total
+    expected_column_header_row: 5
+    expected_column_header: Total
+    concept: ons.idbr_enterprise_count
+    source_concept: ons.idbr_enterprise_count
+    concept_relation: source_label
+    concept_authority: ons
+    concept_evidence_url: https://www.ons.gov.uk/businessindustryandtrade/business/activitysizeandlocation/datasets/ukbusinessactivitysizeandlocation
+    concept_evidence_notes: 'UK business: activity, size and location 2025, Table 12 (legal status, broad
+      industry group and employment size band), column BM: block ''Total'', band ''Total''. VAT and/or
+      PAYE based enterprises on a snapshot of the Inter-Departmental Business Register. Counts are control
+      rounded to base 5 (the table''s Units line); values may be rounded down to zero, so zeros are not
+      necessarily true zeros, and totals across tables may differ by minor amounts due to the disclosure
+      control methods used (note 7). Employment is mainly from the Business Register Employment Survey;
+      for the smallest units it is PAYE jobs or employment imputed from VAT turnover (note 5).'
+    unit: count
+    aggregation: sum
+    expected_cell_type: number

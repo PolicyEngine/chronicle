@@ -62,6 +62,9 @@ folders:
   cms_nhe:
     publisher: Centers for Medicare & Medicaid Services
     status: government
+  dbt:
+    publisher: Department for Business and Trade
+    status: government
   defra:
     publisher: Department for Environment, Food & Rural Affairs
     status: government
