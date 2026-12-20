@@ -37,8 +37,10 @@ YEARS = {
     2027: ("Main Estimates", "source_projection"),
 }
 APPROPRIATIONS = {
+    427: ("Child Support Payments", (1493, 1502, 1511)),
     428: ("Family Tax Credit", (1494, 1503, 1512)),
     8761: ("In-Work Tax Credit", (1497, 1505, 1514)),
+    9118: ("KiwiSaver: Interest", (1498, 1506, 1515)),
     12196: ("Best Start Tax Credit", (1500, 1509, 1518)),
     3377: ("Minimum Family Tax Credit", (1496, 1504, 1513)),
     13907: ("FamilyBoost Tax Credit", (1501, 1510, 1519)),
@@ -81,9 +83,9 @@ def test_vote_revenue_validation_and_shared_workbook():
     report = validate_source_package(PACKAGE, year=2026)
     assert report.valid and not report.warnings, report.to_dict()
     assert report.counts["record_set_count"] == 6
-    assert report.counts["source_record_count"] == 24
+    assert report.counts["source_record_count"] == 30
     assert len(_rows()) == 6451
-    assert len(_cells()) == 17 * 25
+    assert len(_cells()) == 17 * 31
     assert validate_source_rows(_rows()).valid
     assert validate_source_cells(_cells()).valid
     assert validate_facts(_facts()).valid
@@ -101,9 +103,9 @@ def test_vote_revenue_validation_and_shared_workbook():
     assert _dimension_label_reports(ALIAS, exported) == ([], [])
     coverage = build_bundle_coverage(exported)
     assert coverage["counts"]["by_period"] == {
-        "fiscal_year:2024": 8,
-        "fiscal_year:2025": 8,
-        "fiscal_year:2026": 8,
+        "fiscal_year:2024": 10,
+        "fiscal_year:2025": 10,
+        "fiscal_year:2026": 10,
     }
     assert coverage["duplicates"] == {
         "aggregate_fact_keys": [],
@@ -118,6 +120,14 @@ def test_vote_revenue_every_fact_matches_one_physical_amount_and_scope():
         sheet = dict(enumerate(workbook["Raw Data"].values, start=1))
     finally:
         workbook.close()
+    # Verify completeness and worksheet order independently of the pinned rows.
+    assert _package().artifact.selected_rows == tuple(
+        {"Vote": row[1], "App ID": row[2], "Year": row[11], "Amount Type": row[12]}
+        for row in sheet.values()
+        if row[1] == "Revenue"
+        and row[11] in YEARS
+        and (row[7] == "Benefits or Related Expenses" or row[2] == 12717)
+    )
     physical_rows = {row.row_number: row for row in _rows()}
     cells = {cell.address: cell for cell in _cells()}
     specs = {
@@ -127,7 +137,7 @@ def test_vote_revenue_every_fact_matches_one_physical_amount_and_scope():
     facts = {
         (fact.layout.groupby_value_label, fact.period.value): fact for fact in _facts()
     }
-    assert len(facts) == len(_facts()) == 24
+    assert len(facts) == len(_facts()) == 30
     for app_id, (name, numbers) in APPROPRIATIONS.items():
         for year, number in zip(YEARS, numbers, strict=True):
             amount_type, assertion = YEARS[year]
@@ -159,12 +169,16 @@ def test_vote_revenue_every_fact_matches_one_physical_amount_and_scope():
 
             if app_id == 12717:
                 assert row[7] == "Non-Departmental Other Expenses"
+                assert fact.entity.role == "contribution_paying_government"
+                assert fact.domain == "government_expenditure"
                 assert (
                     fact.measure.concept == "treasury.non_departmental_other_expenses"
                 )
                 dimension = "other_expense_component"
             else:
                 assert row[7] == "Benefits or Related Expenses"
+                assert fact.entity.role == "benefit_paying_government"
+                assert fact.domain == "social_benefit_expenditure"
                 assert fact.measure.concept == "treasury.benefits_or_related_expenses"
                 dimension = "benefit_expense_component"
             assert fact.filters == {dimension: name, "amount_type": amount_type}

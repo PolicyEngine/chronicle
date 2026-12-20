@@ -1,6 +1,14 @@
 # The Crown (New Zealand Treasury), Budget 2026, CC BY 4.0. The workbook
-# is shared with Vote Social Development. Compact row numbers below follow
-# selected_rows in worksheet order and retain the original source row keys.
+# is shared with Vote Social Development. We include every Vote Revenue
+# Benefits or Related Expenses row for the years ended June 2025–2027.
+# Treasury lists App ID 12717 (KiwiSaver: Employee and Employer Contributions)
+# separately under Non-Departmental Other Expenses. This pass-through pays
+# member and employer contributions to scheme providers. Its entity_role
+# (contribution_paying_government) and domain (government_expenditure) describe
+# the Crown's role in disbursing those funds, distinct from Crown-funded
+# benefits such as the KiwiSaver tax credit (App ID 10078).
+# Compact row numbers follow selected_rows in worksheet order and retain the
+# original source row keys.
 schema_version: ledger.source_package.v1
 package_id: treasury-estimates-of-appropriations-2026-27-revenue
 label: Treasury Budget 2026 Vote Revenue appropriations, years ended 30 June 2025–2027
@@ -11,10 +19,12 @@ dimension_labels:
   amount_type: Amount Type
 dimension_value_labels:
   benefit_expense_component:
+    Child Support Payments: Child Support Payments
     Family Tax Credit: Family Tax Credit
     'KiwiSaver: Tax Credit, Contribution and Residual Entitlement': 'KiwiSaver: Tax Credit, Contribution and Residual Entitlement'
     Minimum Family Tax Credit: Minimum Family Tax Credit
     In-Work Tax Credit: In-Work Tax Credit
+    'KiwiSaver: Interest': 'KiwiSaver: Interest'
     Paid Parental Leave Payments: Paid Parental Leave Payments
     Best Start Tax Credit: Best Start Tax Credit
     FamilyBoost Tax Credit: FamilyBoost Tax Credit
@@ -32,28 +42,40 @@ artifact:
   manifest: manifest.yaml
   vintage: budget_2026
   extracted_at: '2026-12-19'
-  extraction_method: Full Raw Data worksheet rows with selected expenditure cells in column K
+  extraction_method: >-
+    Preserve full Raw Data rows and select column K for every Vote Revenue
+    Benefits or Related Expenses row for 2025–2027. Separately select App ID
+    12717 (KiwiSaver: Employee and Employer Contributions), a pass-through
+    under Non-Departmental Other Expenses. The contribution_paying_government
+    role and government_expenditure domain describe payments of member and
+    employer contributions to providers, distinct from Crown-funded benefits.
   parser: xlsx_table_full_rows
   artifact_year: 2026
   sheet_name: Raw Data
   selected_rows:
+  - {Vote: Revenue, App ID: 427, Year: 2025, Amount Type: Actuals}
   - {Vote: Revenue, App ID: 428, Year: 2025, Amount Type: Actuals}
   - {Vote: Revenue, App ID: 10078, Year: 2025, Amount Type: Actuals}
   - {Vote: Revenue, App ID: 3377, Year: 2025, Amount Type: Actuals}
   - {Vote: Revenue, App ID: 8761, Year: 2025, Amount Type: Actuals}
+  - {Vote: Revenue, App ID: 9118, Year: 2025, Amount Type: Actuals}
   - {Vote: Revenue, App ID: 11062, Year: 2025, Amount Type: Actuals}
   - {Vote: Revenue, App ID: 12196, Year: 2025, Amount Type: Actuals}
   - {Vote: Revenue, App ID: 13907, Year: 2025, Amount Type: Actuals}
+  - {Vote: Revenue, App ID: 427, Year: 2026, Amount Type: Estimated Actual}
   - {Vote: Revenue, App ID: 428, Year: 2026, Amount Type: Estimated Actual}
   - {Vote: Revenue, App ID: 3377, Year: 2026, Amount Type: Estimated Actual}
   - {Vote: Revenue, App ID: 8761, Year: 2026, Amount Type: Estimated Actual}
+  - {Vote: Revenue, App ID: 9118, Year: 2026, Amount Type: Estimated Actual}
   - {Vote: Revenue, App ID: 10078, Year: 2026, Amount Type: Estimated Actual}
   - {Vote: Revenue, App ID: 11062, Year: 2026, Amount Type: Estimated Actual}
   - {Vote: Revenue, App ID: 12196, Year: 2026, Amount Type: Estimated Actual}
   - {Vote: Revenue, App ID: 13907, Year: 2026, Amount Type: Estimated Actual}
+  - {Vote: Revenue, App ID: 427, Year: 2027, Amount Type: Main Estimates}
   - {Vote: Revenue, App ID: 428, Year: 2027, Amount Type: Main Estimates}
   - {Vote: Revenue, App ID: 3377, Year: 2027, Amount Type: Main Estimates}
   - {Vote: Revenue, App ID: 8761, Year: 2027, Amount Type: Main Estimates}
+  - {Vote: Revenue, App ID: 9118, Year: 2027, Amount Type: Main Estimates}
   - {Vote: Revenue, App ID: 10078, Year: 2027, Amount Type: Main Estimates}
   - {Vote: Revenue, App ID: 11062, Year: 2027, Amount Type: Main Estimates}
   - {Vote: Revenue, App ID: 12196, Year: 2027, Amount Type: Main Estimates}
@@ -62,8 +84,6 @@ artifact:
   - {Vote: Revenue, App ID: 12717, Year: 2026, Amount Type: Estimated Actual}
   - {Vote: Revenue, App ID: 12717, Year: 2027, Amount Type: Main Estimates}
 
-# App ID 12717 is under Non-Departmental Other Expenses. Keep those
-# contributions separate from KiwiSaver tax credits (App ID 10078).
 record_sets:
 - &benefits_set
   record_set_id: treasury.estimates.revenue.benefits.fy2024
@@ -115,6 +135,43 @@ record_sets:
     expected_cell_type: number
     value_scale: 1000
   rows:
+  - &app_427
+    value_id: child_support_payments
+    label: &name_427 Child Support Payments
+    expected_row_header_column: E
+    expected_row_header: *name_427
+    table_record_kind: detail
+    filters:
+      benefit_expense_component: *name_427
+    constraints:
+    - variable: benefit_expense_component
+      operator: '=='
+      value: *name_427
+      label: *name_427
+    row_number: 2
+    ordinal: 0
+    source_row_dimensions:
+      benefit_expense_component: *name_427
+      amount_type: Actuals
+    guard_cells:
+    - &header_B {column: B, row: 1, expected_value: Vote, label: Vote header}
+    - &header_C {column: C, row: 1, expected_value: App ID, label: App ID header}
+    - &header_E {column: E, row: 1, expected_value: Appropriation Name, label: Appropriation Name header}
+    - &header_H {column: H, row: 1, expected_value: Appropriation or Category Type, label: Appropriation or Category Type header}
+    - &header_L {column: L, row: 1, expected_value: Year, label: Year header}
+    - &header_M {column: M, row: 1, expected_value: Amount Type, label: Amount Type header}
+    - &header_O {column: O, row: 1, expected_value: Current Scope, label: Current Scope header}
+    - &vote {column: B, expected_value: Revenue, label: selected Vote}
+    - {column: C, expected_value: 427, label: appropriation App ID}
+    - &benefits_type {column: H, expected_value: Benefits or Related Expenses, label: appropriation type}
+    - &year_2025 {column: L, expected_value: 2025, label: publisher ending year}
+    - &status_2025 {column: M, expected_value: Actuals, label: publisher Amount Type}
+    - &scope_427
+      column: O
+      label: publisher Current Scope
+      expected_value: >-
+        This appropriation is limited to Child Support payments made to eligible
+        receiving carers incurred under section 140(2) of the Child Support Act 1991.
   - &app_428
     value_id: family_tax_credit
     label: &name_428 Family Tax Credit
@@ -128,24 +185,24 @@ record_sets:
       operator: '=='
       value: *name_428
       label: *name_428
-    row_number: 2
-    ordinal: 0
+    row_number: 3
+    ordinal: 1
     source_row_dimensions:
       benefit_expense_component: *name_428
       amount_type: Actuals
     guard_cells:
-    - &header_B {column: B, row: 1, expected_value: Vote, label: Vote header}
-    - &header_C {column: C, row: 1, expected_value: App ID, label: App ID header}
-    - &header_E {column: E, row: 1, expected_value: Appropriation Name, label: Appropriation Name header}
-    - &header_H {column: H, row: 1, expected_value: Appropriation or Category Type, label: Appropriation or Category Type header}
-    - &header_L {column: L, row: 1, expected_value: Year, label: Year header}
-    - &header_M {column: M, row: 1, expected_value: Amount Type, label: Amount Type header}
-    - &header_O {column: O, row: 1, expected_value: Current Scope, label: Current Scope header}
-    - &vote {column: B, expected_value: Revenue, label: selected Vote}
+    - *header_B
+    - *header_C
+    - *header_E
+    - *header_H
+    - *header_L
+    - *header_M
+    - *header_O
+    - *vote
     - {column: C, expected_value: 428, label: appropriation App ID}
-    - &benefits_type {column: H, expected_value: Benefits or Related Expenses, label: appropriation type}
-    - &year_2025 {column: L, expected_value: 2025, label: publisher ending year}
-    - &status_2025 {column: M, expected_value: Actuals, label: publisher Amount Type}
+    - *benefits_type
+    - *year_2025
+    - *status_2025
     - &scope_428
       column: O
       label: publisher Current Scope
@@ -166,8 +223,8 @@ record_sets:
       operator: '=='
       value: *name_10078
       label: *name_10078
-    row_number: 3
-    ordinal: 1
+    row_number: 4
+    ordinal: 2
     source_row_dimensions:
       benefit_expense_component: *name_10078
       amount_type: Actuals
@@ -204,8 +261,8 @@ record_sets:
       operator: '=='
       value: *name_3377
       label: *name_3377
-    row_number: 4
-    ordinal: 2
+    row_number: 5
+    ordinal: 3
     source_row_dimensions:
       benefit_expense_component: *name_3377
       amount_type: Actuals
@@ -242,8 +299,8 @@ record_sets:
       operator: '=='
       value: *name_8761
       label: *name_8761
-    row_number: 5
-    ordinal: 3
+    row_number: 6
+    ordinal: 4
     source_row_dimensions:
       benefit_expense_component: *name_8761
       amount_type: Actuals
@@ -266,6 +323,43 @@ record_sets:
       expected_value: >-
         This appropriation is limited to In-Work Tax Credit payments made to eligible low to
         middle income families under section 185 of the Tax Administration Act 1994.
+  - &app_9118
+    value_id: kiwisaver_interest
+    label: &name_9118 'KiwiSaver: Interest'
+    expected_row_header_column: E
+    expected_row_header: *name_9118
+    table_record_kind: detail
+    filters:
+      benefit_expense_component: *name_9118
+    constraints:
+    - variable: benefit_expense_component
+      operator: '=='
+      value: *name_9118
+      label: *name_9118
+    row_number: 7
+    ordinal: 5
+    source_row_dimensions:
+      benefit_expense_component: *name_9118
+      amount_type: Actuals
+    guard_cells:
+    - *header_B
+    - *header_C
+    - *header_E
+    - *header_H
+    - *header_L
+    - *header_M
+    - *header_O
+    - *vote
+    - {column: C, expected_value: 9118, label: appropriation App ID}
+    - *benefits_type
+    - *year_2025
+    - *status_2025
+    - &scope_9118
+      column: O
+      label: publisher Current Scope
+      expected_value: >-
+        This appropriation is limited to interest on KiwiSaver contributions as set out
+        in the KiwiSaver Act 2006.
   - &app_11062
     value_id: paid_parental_leave_payments
     label: &name_11062 Paid Parental Leave Payments
@@ -279,8 +373,8 @@ record_sets:
       operator: '=='
       value: *name_11062
       label: *name_11062
-    row_number: 6
-    ordinal: 4
+    row_number: 8
+    ordinal: 6
     source_row_dimensions:
       benefit_expense_component: *name_11062
       amount_type: Actuals
@@ -316,8 +410,8 @@ record_sets:
       operator: '=='
       value: *name_12196
       label: *name_12196
-    row_number: 7
-    ordinal: 5
+    row_number: 9
+    ordinal: 7
     source_row_dimensions:
       benefit_expense_component: *name_12196
       amount_type: Actuals
@@ -353,8 +447,8 @@ record_sets:
       operator: '=='
       value: *name_13907
       label: *name_13907
-    row_number: 8
-    ordinal: 6
+    row_number: 10
+    ordinal: 8
     source_row_dimensions:
       benefit_expense_component: *name_13907
       amount_type: Actuals
@@ -396,9 +490,29 @@ record_sets:
   shared_constraints: &constraints_2026
   - {variable: amount_type, operator: '==', value: Estimated Actual, label: Estimated Actual}
   rows:
-  - <<: *app_428
-    row_number: 9
+  - <<: *app_427
+    row_number: 11
     ordinal: 0
+    source_row_dimensions:
+      benefit_expense_component: *name_427
+      amount_type: Estimated Actual
+    guard_cells:
+    - *header_B
+    - *header_C
+    - *header_E
+    - *header_H
+    - *header_L
+    - *header_M
+    - *header_O
+    - *vote
+    - {column: C, expected_value: 427, label: appropriation App ID}
+    - *benefits_type
+    - &year_2026 {column: L, expected_value: 2026, label: publisher ending year}
+    - &status_2026 {column: M, expected_value: Estimated Actual, label: publisher Amount Type}
+    - *scope_427
+  - <<: *app_428
+    row_number: 12
+    ordinal: 1
     source_row_dimensions:
       benefit_expense_component: *name_428
       amount_type: Estimated Actual
@@ -413,12 +527,12 @@ record_sets:
     - *vote
     - {column: C, expected_value: 428, label: appropriation App ID}
     - *benefits_type
-    - &year_2026 {column: L, expected_value: 2026, label: publisher ending year}
-    - &status_2026 {column: M, expected_value: Estimated Actual, label: publisher Amount Type}
+    - *year_2026
+    - *status_2026
     - *scope_428
   - <<: *app_3377
-    row_number: 10
-    ordinal: 1
+    row_number: 13
+    ordinal: 2
     source_row_dimensions:
       benefit_expense_component: *name_3377
       amount_type: Estimated Actual
@@ -437,8 +551,8 @@ record_sets:
     - *status_2026
     - *scope_3377
   - <<: *app_8761
-    row_number: 11
-    ordinal: 2
+    row_number: 14
+    ordinal: 3
     source_row_dimensions:
       benefit_expense_component: *name_8761
       amount_type: Estimated Actual
@@ -456,9 +570,29 @@ record_sets:
     - *year_2026
     - *status_2026
     - *scope_8761
+  - <<: *app_9118
+    row_number: 15
+    ordinal: 4
+    source_row_dimensions:
+      benefit_expense_component: *name_9118
+      amount_type: Estimated Actual
+    guard_cells:
+    - *header_B
+    - *header_C
+    - *header_E
+    - *header_H
+    - *header_L
+    - *header_M
+    - *header_O
+    - *vote
+    - {column: C, expected_value: 9118, label: appropriation App ID}
+    - *benefits_type
+    - *year_2026
+    - *status_2026
+    - *scope_9118
   - <<: *app_10078
-    row_number: 12
-    ordinal: 3
+    row_number: 16
+    ordinal: 5
     source_row_dimensions:
       benefit_expense_component: *name_10078
       amount_type: Estimated Actual
@@ -477,8 +611,8 @@ record_sets:
     - *status_2026
     - *scope_10078
   - <<: *app_11062
-    row_number: 13
-    ordinal: 4
+    row_number: 17
+    ordinal: 6
     source_row_dimensions:
       benefit_expense_component: *name_11062
       amount_type: Estimated Actual
@@ -497,8 +631,8 @@ record_sets:
     - *status_2026
     - *scope_11062
   - <<: *app_12196
-    row_number: 14
-    ordinal: 5
+    row_number: 18
+    ordinal: 7
     source_row_dimensions:
       benefit_expense_component: *name_12196
       amount_type: Estimated Actual
@@ -517,8 +651,8 @@ record_sets:
     - *status_2026
     - *scope_12196
   - <<: *app_13907
-    row_number: 15
-    ordinal: 6
+    row_number: 19
+    ordinal: 8
     source_row_dimensions:
       benefit_expense_component: *name_13907
       amount_type: Estimated Actual
@@ -555,9 +689,29 @@ record_sets:
   shared_constraints: &constraints_2027
   - {variable: amount_type, operator: '==', value: Main Estimates, label: Main Estimates}
   rows:
-  - <<: *app_428
-    row_number: 16
+  - <<: *app_427
+    row_number: 20
     ordinal: 0
+    source_row_dimensions:
+      benefit_expense_component: *name_427
+      amount_type: Main Estimates
+    guard_cells:
+    - *header_B
+    - *header_C
+    - *header_E
+    - *header_H
+    - *header_L
+    - *header_M
+    - *header_O
+    - *vote
+    - {column: C, expected_value: 427, label: appropriation App ID}
+    - *benefits_type
+    - &year_2027 {column: L, expected_value: 2027, label: publisher ending year}
+    - &status_2027 {column: M, expected_value: Main Estimates, label: publisher Amount Type}
+    - *scope_427
+  - <<: *app_428
+    row_number: 21
+    ordinal: 1
     source_row_dimensions:
       benefit_expense_component: *name_428
       amount_type: Main Estimates
@@ -572,12 +726,12 @@ record_sets:
     - *vote
     - {column: C, expected_value: 428, label: appropriation App ID}
     - *benefits_type
-    - &year_2027 {column: L, expected_value: 2027, label: publisher ending year}
-    - &status_2027 {column: M, expected_value: Main Estimates, label: publisher Amount Type}
+    - *year_2027
+    - *status_2027
     - *scope_428
   - <<: *app_3377
-    row_number: 17
-    ordinal: 1
+    row_number: 22
+    ordinal: 2
     source_row_dimensions:
       benefit_expense_component: *name_3377
       amount_type: Main Estimates
@@ -596,8 +750,8 @@ record_sets:
     - *status_2027
     - *scope_3377
   - <<: *app_8761
-    row_number: 18
-    ordinal: 2
+    row_number: 23
+    ordinal: 3
     source_row_dimensions:
       benefit_expense_component: *name_8761
       amount_type: Main Estimates
@@ -615,9 +769,29 @@ record_sets:
     - *year_2027
     - *status_2027
     - *scope_8761
+  - <<: *app_9118
+    row_number: 24
+    ordinal: 4
+    source_row_dimensions:
+      benefit_expense_component: *name_9118
+      amount_type: Main Estimates
+    guard_cells:
+    - *header_B
+    - *header_C
+    - *header_E
+    - *header_H
+    - *header_L
+    - *header_M
+    - *header_O
+    - *vote
+    - {column: C, expected_value: 9118, label: appropriation App ID}
+    - *benefits_type
+    - *year_2027
+    - *status_2027
+    - *scope_9118
   - <<: *app_10078
-    row_number: 19
-    ordinal: 3
+    row_number: 25
+    ordinal: 5
     source_row_dimensions:
       benefit_expense_component: *name_10078
       amount_type: Main Estimates
@@ -636,8 +810,8 @@ record_sets:
     - *status_2027
     - *scope_10078
   - <<: *app_11062
-    row_number: 20
-    ordinal: 4
+    row_number: 26
+    ordinal: 6
     source_row_dimensions:
       benefit_expense_component: *name_11062
       amount_type: Main Estimates
@@ -656,8 +830,8 @@ record_sets:
     - *status_2027
     - *scope_11062
   - <<: *app_12196
-    row_number: 21
-    ordinal: 5
+    row_number: 27
+    ordinal: 7
     source_row_dimensions:
       benefit_expense_component: *name_12196
       amount_type: Main Estimates
@@ -676,8 +850,8 @@ record_sets:
     - *status_2027
     - *scope_12196
   - <<: *app_13907
-    row_number: 22
-    ordinal: 6
+    row_number: 28
+    ordinal: 8
     source_row_dimensions:
       benefit_expense_component: *name_13907
       amount_type: Main Estimates
@@ -752,7 +926,7 @@ record_sets:
       operator: '=='
       value: *name_12717
       label: *name_12717
-    row_number: 23
+    row_number: 29
     ordinal: 0
     source_row_dimensions:
       other_expense_component: *name_12717
@@ -789,7 +963,7 @@ record_sets:
   shared_constraints: *constraints_2026
   rows:
   - <<: *app_12717
-    row_number: 24
+    row_number: 30
     ordinal: 0
     source_row_dimensions:
       other_expense_component: *name_12717
@@ -821,7 +995,7 @@ record_sets:
   shared_constraints: *constraints_2027
   rows:
   - <<: *app_12717
-    row_number: 25
+    row_number: 31
     ordinal: 0
     source_row_dimensions:
       other_expense_component: *name_12717

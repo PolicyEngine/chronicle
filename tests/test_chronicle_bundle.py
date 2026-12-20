@@ -734,9 +734,9 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         # dwelling, on the same authorities. Measured with the two Table 10
         # packages at bundle year 2023: no new geography or period key, duplicate
         # key or warning.
-        # Vote Revenue adds 24 NZ government expenses. The two MSD tables
+        # Vote Revenue adds 30 NZ government expenses. The two MSD tables
         # add 204 regional and 335 territorial authority recipient counts.
-        "fact_count": 2427628,
+        "fact_count": 2427634,
         # The same change adds 82,064 geography keys: 46,363 Scottish 2022
         # output areas (UV404), 35,673 LSOA-level keys from the DESNZ LSOA
         # workbooks (Scotland's data zones already exist), the 26 Northern
@@ -994,7 +994,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
             assert row["aggregate_fact_key"].startswith("ledger.aggregate_fact.v2:")
             assert row["semantic_fact_key"].startswith("ledger.semantic_fact.v2:")
     # The same count as the summary's and the coverage's fact_count pins.
-    assert row_count == 2427628
+    assert row_count == 2427634
     assert provenance_classes <= {
         "administrative",
         "census",
@@ -1053,7 +1053,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         "jct-tax-expenditures-2026",
         "ny-dtf-pit-summary-dataset-2",
     ]
-    assert coverage["fact_count"] == 2427628
+    assert coverage["fact_count"] == 2427634
     assert coverage["counts"]["by_source"] == {
         "bea": 446,
         "bfp_economic_outlook": 5,
@@ -1118,7 +1118,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         "statbel_fiscal_income": 565,
         "statbel_fiscal_income_distribution": 14600,
         "statbel_population_structure": 3991,
-        "treasury": 170,
+        "treasury": 176,
         "stats_nz": 2060,
         "usda_fns": 1924,
         "usda_snap": 1068,
@@ -1294,7 +1294,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
             "treasury:Expenditure - Budget 2026 Data from the Estimates of "
             "Appropriations 2026/27, Vote Revenue"
         ]
-        == 24
+        == 30
     )
     assert (
         table_counts[
@@ -2446,7 +2446,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     # MSD subnational recipient counts and Treasury's Vote Revenue expenses.
     expected_period_counts["month:2026-06"] += 204 + 335
     for fiscal_year in (2024, 2025, 2026):
-        expected_period_counts[f"fiscal_year:{fiscal_year}"] += 8
+        expected_period_counts[f"fiscal_year:{fiscal_year}"] += 10
     # chronicle#210 I1: ending TY2024, from the September 2025 release.
     expected_period_counts["tax_year:2024"] += 3522
     # chronicle#210 I2: ending TY2026, from the August 2026 extraction.
@@ -3347,8 +3347,8 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     # + nine G8-d1 national weekly-rent facts + one G8-d4 ERP fact
     # + 33 G8-d3 earnings facts + 2 G8-x QES facts (2026-Q3)
     # + 31 MSD June 2026 UCB/OB caregivers & Q2 2026 hardship assistance
-    # + 24 Budget 2026 Vote Revenue expenses = 6,222.
-    assert coverage["counts"]["by_geography"]["country:NZ"] == 6222
+    # + 30 Budget 2026 Vote Revenue expenses = 6,228.
+    assert coverage["counts"]["by_geography"]["country:NZ"] == 6228
     for regional_council in (*range(1, 10), *range(12, 19)):
         assert (
             coverage["counts"]["by_geography"][f"region:{regional_council:02d}"] == 43
@@ -3634,7 +3634,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         "dwelling": 713993,
         "family": 2243,
         "firm": 1927,
-        "government": 15959,
+        "government": 15965,
         "household": 747082,
         "institutional_sector": 10118,
         "pension_plan": 2,
