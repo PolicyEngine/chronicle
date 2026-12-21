@@ -20,11 +20,14 @@
 # Ported: the Wales row's 2023-24 and 2024-25 totals, one record set per year
 # because a period is not a measure; 2023-24 also appears in the previous
 # report, where the same value is printed, so a consumer selecting that year
-# pins the source_table. Excluded: the '% change' column (publisher-labelled
-# arithmetic over the two totals) and the 22 authority rows (wave-3
-# local-geography scope). The caseload tables (annex workbook) are counts and
-# out of scope. Split-year labels store the opening year: 2024-25 is
-# fiscal_year 2024.
+# pins the source_table. The 22 billing authority rows of both years, keyed by
+# ONS code, were added for PolicyEngine/chronicle#502 in the record sets at the
+# end; they sum to the Wales row up to the rounding of each row to GBP
+# thousand (2023-24 exactly, 2024-25 GBP 1 thousand above it), and the
+# 2025-26 report prints the same 2024-25 values. Excluded: the '% change'
+# column (publisher-labelled arithmetic over the two totals). The caseload
+# tables (annex workbook) are counts and out of scope. Split-year labels store
+# the opening year: 2024-25 is fiscal_year 2024.
 #
 # gov.wales 403s a plain fetch (a bare Mozilla user agent included); the PDF
 # was retrieved with a full browser user agent and Accept headers and is
@@ -32,7 +35,7 @@
 schema_version: ledger.source_package.v1
 package_id: welshgov-ctrs-annual-report-2024-25
 label: 'Welsh Government Council Tax Reduction Scheme annual report 2024-25: total value of
-  CTRS awards, Wales, 2023-24 and 2024-25'
+  CTRS awards, Wales and its 22 billing authorities, 2023-24 and 2024-25'
 dimension_labels:
   'welshgov.geography_row': 'Geography'
 artifact:
@@ -162,6 +165,1183 @@ record_sets:
       \ row ('Wales 301,121 322,938 7.2'), column 'Total 2024-25 (\xA3 thousand)', number\
       \ text '322,938'. The report describes the figure as the estimated total value of reductions\
       \ provided through the CTRS (source: Datatank Connect). GBP thousands (value_scale 1000)."
+    unit: gbp
+    aggregation: sum
+    expected_cell_type: number
+    value_scale: 1000
+# Record sets below: scripts/build_uk_council_tax_support_packages.py (PolicyEngine/chronicle#502).
+- record_set_id: welshgov.ctrs_report_2024_25.table_2.total_value_of_awards.billing_authorities.fy2023
+  provenance_class: administrative
+  record_set_spec_id: welshgov.ctrs_report_2024_25.table_2.total_value_of_awards.billing_authorities.fy2023.v1
+  source_record_id_prefix: welshgov.ctrs_report_2024_25.table_2.total_value_of_awards.billing_authorities.fy2023
+  sheet_name: document_numbers
+  period_type: fiscal_year
+  period: 2023
+  geography_id: W92000004
+  geography_level: country
+  geography_name: Wales
+  geography_vintage: current
+  entity: government
+  entity_role: billing_authority
+  domain: council_tax_reduction
+  groupby_dimension: welshgov.geography_row
+  rows:
+  - value_id: w06000001_isle_of_anglesey
+    label: Isle of Anglesey
+    ordinal: 0
+    row_number: 162
+    expected_row_header_column: C
+    expected_row_header: Isle of Anglesey 6,264 6,617 5.6
+    geography_id: W06000001
+    geography_level: local_authority
+    geography_name: Isle of Anglesey
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - column: A
+      expected_value: 4
+      label: PDF page number
+    - column: B
+      expected_value: 23
+      label: PDF extracted line number
+    - column: D
+      expected_value: 6,264
+      label: source number text
+    - column: C
+      row: 157
+      expected_value: 'Table 2: Total value of CTRS awards in Wales'
+      label: table title line
+  - value_id: w06000002_gwynedd
+    label: Gwynedd
+    ordinal: 1
+    row_number: 165
+    expected_row_header_column: C
+    expected_row_header: Gwynedd 9,692 10,502 8.4
+    geography_id: W06000002
+    geography_level: local_authority
+    geography_name: Gwynedd
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - column: A
+      expected_value: 4
+      label: PDF page number
+    - column: B
+      expected_value: 24
+      label: PDF extracted line number
+    - column: D
+      expected_value: 9,692
+      label: source number text
+    - column: C
+      row: 157
+      expected_value: 'Table 2: Total value of CTRS awards in Wales'
+      label: table title line
+  - value_id: w06000003_conwy
+    label: Conwy
+    ordinal: 2
+    row_number: 168
+    expected_row_header_column: C
+    expected_row_header: Conwy 11,706 12,785 9.2
+    geography_id: W06000003
+    geography_level: local_authority
+    geography_name: Conwy
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - column: A
+      expected_value: 4
+      label: PDF page number
+    - column: B
+      expected_value: 25
+      label: PDF extracted line number
+    - column: D
+      expected_value: 11,706
+      label: source number text
+    - column: C
+      row: 157
+      expected_value: 'Table 2: Total value of CTRS awards in Wales'
+      label: table title line
+  - value_id: w06000004_denbighshire
+    label: Denbighshire
+    ordinal: 3
+    row_number: 171
+    expected_row_header_column: C
+    expected_row_header: Denbighshire 10,724 11,627 8.4
+    geography_id: W06000004
+    geography_level: local_authority
+    geography_name: Denbighshire
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - column: A
+      expected_value: 4
+      label: PDF page number
+    - column: B
+      expected_value: 26
+      label: PDF extracted line number
+    - column: D
+      expected_value: 10,724
+      label: source number text
+    - column: C
+      row: 157
+      expected_value: 'Table 2: Total value of CTRS awards in Wales'
+      label: table title line
+  - value_id: w06000005_flintshire
+    label: Flintshire
+    ordinal: 4
+    row_number: 174
+    expected_row_header_column: C
+    expected_row_header: Flintshire 12,275 13,227 7.8
+    geography_id: W06000005
+    geography_level: local_authority
+    geography_name: Flintshire
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - column: A
+      expected_value: 4
+      label: PDF page number
+    - column: B
+      expected_value: 27
+      label: PDF extracted line number
+    - column: D
+      expected_value: 12,275
+      label: source number text
+    - column: C
+      row: 157
+      expected_value: 'Table 2: Total value of CTRS awards in Wales'
+      label: table title line
+  - value_id: w06000006_wrexham
+    label: Wrexham
+    ordinal: 5
+    row_number: 177
+    expected_row_header_column: C
+    expected_row_header: Wrexham 12,433 13,460 8.3
+    geography_id: W06000006
+    geography_level: local_authority
+    geography_name: Wrexham
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - column: A
+      expected_value: 4
+      label: PDF page number
+    - column: B
+      expected_value: 28
+      label: PDF extracted line number
+    - column: D
+      expected_value: 12,433
+      label: source number text
+    - column: C
+      row: 157
+      expected_value: 'Table 2: Total value of CTRS awards in Wales'
+      label: table title line
+  - value_id: w06000023_powys
+    label: Powys
+    ordinal: 6
+    row_number: 180
+    expected_row_header_column: C
+    expected_row_header: Powys 11,146 12,201 9.5
+    geography_id: W06000023
+    geography_level: local_authority
+    geography_name: Powys
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - column: A
+      expected_value: 4
+      label: PDF page number
+    - column: B
+      expected_value: 29
+      label: PDF extracted line number
+    - column: D
+      expected_value: 11,146
+      label: source number text
+    - column: C
+      row: 157
+      expected_value: 'Table 2: Total value of CTRS awards in Wales'
+      label: table title line
+  - value_id: w06000008_ceredigion
+    label: Ceredigion
+    ordinal: 7
+    row_number: 183
+    expected_row_header_column: C
+    expected_row_header: Ceredigion 6,414 7,054 10.0
+    geography_id: W06000008
+    geography_level: local_authority
+    geography_name: Ceredigion
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - column: A
+      expected_value: 4
+      label: PDF page number
+    - column: B
+      expected_value: 30
+      label: PDF extracted line number
+    - column: D
+      expected_value: 6,414
+      label: source number text
+    - column: C
+      row: 157
+      expected_value: 'Table 2: Total value of CTRS awards in Wales'
+      label: table title line
+  - value_id: w06000009_pembrokeshire
+    label: Pembrokeshire
+    ordinal: 8
+    row_number: 186
+    expected_row_header_column: C
+    expected_row_header: Pembrokeshire 9,819 11,063 12.7
+    geography_id: W06000009
+    geography_level: local_authority
+    geography_name: Pembrokeshire
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - column: A
+      expected_value: 4
+      label: PDF page number
+    - column: B
+      expected_value: 31
+      label: PDF extracted line number
+    - column: D
+      expected_value: 9,819
+      label: source number text
+    - column: C
+      row: 157
+      expected_value: 'Table 2: Total value of CTRS awards in Wales'
+      label: table title line
+  - value_id: w06000010_carmarthenshire
+    label: Carmarthenshire
+    ordinal: 9
+    row_number: 189
+    expected_row_header_column: C
+    expected_row_header: Carmarthenshire 18,103 19,494 7.7
+    geography_id: W06000010
+    geography_level: local_authority
+    geography_name: Carmarthenshire
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - column: A
+      expected_value: 4
+      label: PDF page number
+    - column: B
+      expected_value: 32
+      label: PDF extracted line number
+    - column: D
+      expected_value: 18,103
+      label: source number text
+    - column: C
+      row: 157
+      expected_value: 'Table 2: Total value of CTRS awards in Wales'
+      label: table title line
+  - value_id: w06000011_swansea
+    label: Swansea
+    ordinal: 10
+    row_number: 192
+    expected_row_header_column: C
+    expected_row_header: Swansea 23,812 25,323 6.3
+    geography_id: W06000011
+    geography_level: local_authority
+    geography_name: Swansea
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - column: A
+      expected_value: 4
+      label: PDF page number
+    - column: B
+      expected_value: 33
+      label: PDF extracted line number
+    - column: D
+      expected_value: 23,812
+      label: source number text
+    - column: C
+      row: 157
+      expected_value: 'Table 2: Total value of CTRS awards in Wales'
+      label: table title line
+  - value_id: w06000012_neath_port_talbot
+    label: Neath Port Talbot
+    ordinal: 11
+    row_number: 195
+    expected_row_header_column: C
+    expected_row_header: Neath Port Talbot 18,636 20,174 8.3
+    geography_id: W06000012
+    geography_level: local_authority
+    geography_name: Neath Port Talbot
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - column: A
+      expected_value: 4
+      label: PDF page number
+    - column: B
+      expected_value: 34
+      label: PDF extracted line number
+    - column: D
+      expected_value: 18,636
+      label: source number text
+    - column: C
+      row: 157
+      expected_value: 'Table 2: Total value of CTRS awards in Wales'
+      label: table title line
+  - value_id: w06000013_bridgend
+    label: Bridgend
+    ordinal: 12
+    row_number: 198
+    expected_row_header_column: C
+    expected_row_header: Bridgend 15,450 16,524 7.0
+    geography_id: W06000013
+    geography_level: local_authority
+    geography_name: Bridgend
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - column: A
+      expected_value: 4
+      label: PDF page number
+    - column: B
+      expected_value: 35
+      label: PDF extracted line number
+    - column: D
+      expected_value: 15,450
+      label: source number text
+    - column: C
+      row: 157
+      expected_value: 'Table 2: Total value of CTRS awards in Wales'
+      label: table title line
+  - value_id: w06000014_vale_of_glamorgan
+    label: Vale of Glamorgan
+    ordinal: 13
+    row_number: 201
+    expected_row_header_column: C
+    expected_row_header: Vale of Glamorgan 11,394 12,233 7.4
+    geography_id: W06000014
+    geography_level: local_authority
+    geography_name: Vale of Glamorgan
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - column: A
+      expected_value: 4
+      label: PDF page number
+    - column: B
+      expected_value: 36
+      label: PDF extracted line number
+    - column: D
+      expected_value: 11,394
+      label: source number text
+    - column: C
+      row: 157
+      expected_value: 'Table 2: Total value of CTRS awards in Wales'
+      label: table title line
+  - value_id: w06000016_rhondda_cynon_taf
+    label: Rhondda Cynon Taf
+    ordinal: 14
+    row_number: 204
+    expected_row_header_column: C
+    expected_row_header: Rhondda Cynon Taf 25,233 26,665 5.7
+    geography_id: W06000016
+    geography_level: local_authority
+    geography_name: Rhondda Cynon Taf
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - column: A
+      expected_value: 4
+      label: PDF page number
+    - column: B
+      expected_value: 37
+      label: PDF extracted line number
+    - column: D
+      expected_value: 25,233
+      label: source number text
+    - column: C
+      row: 157
+      expected_value: 'Table 2: Total value of CTRS awards in Wales'
+      label: table title line
+  - value_id: w06000024_merthyr_tydfil
+    label: Merthyr Tydfil
+    ordinal: 15
+    row_number: 207
+    expected_row_header_column: C
+    expected_row_header: Merthyr Tydfil 6,753 7,326 8.5
+    geography_id: W06000024
+    geography_level: local_authority
+    geography_name: Merthyr Tydfil
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - column: A
+      expected_value: 4
+      label: PDF page number
+    - column: B
+      expected_value: 38
+      label: PDF extracted line number
+    - column: D
+      expected_value: 6,753
+      label: source number text
+    - column: C
+      row: 157
+      expected_value: 'Table 2: Total value of CTRS awards in Wales'
+      label: table title line
+  - value_id: w06000018_caerphilly
+    label: Caerphilly
+    ordinal: 16
+    row_number: 210
+    expected_row_header_column: C
+    expected_row_header: Caerphilly 16,318 17,545 7.5
+    geography_id: W06000018
+    geography_level: local_authority
+    geography_name: Caerphilly
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - column: A
+      expected_value: 4
+      label: PDF page number
+    - column: B
+      expected_value: 39
+      label: PDF extracted line number
+    - column: D
+      expected_value: 16,318
+      label: source number text
+    - column: C
+      row: 157
+      expected_value: 'Table 2: Total value of CTRS awards in Wales'
+      label: table title line
+  - value_id: w06000019_blaenau_gwent
+    label: Blaenau Gwent
+    ordinal: 17
+    row_number: 213
+    expected_row_header_column: C
+    expected_row_header: Blaenau Gwent 9,712 10,274 5.8
+    geography_id: W06000019
+    geography_level: local_authority
+    geography_name: Blaenau Gwent
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - column: A
+      expected_value: 4
+      label: PDF page number
+    - column: B
+      expected_value: 40
+      label: PDF extracted line number
+    - column: D
+      expected_value: 9,712
+      label: source number text
+    - column: C
+      row: 157
+      expected_value: 'Table 2: Total value of CTRS awards in Wales'
+      label: table title line
+  - value_id: w06000020_torfaen
+    label: Torfaen
+    ordinal: 18
+    row_number: 216
+    expected_row_header_column: C
+    expected_row_header: Torfaen 10,264 10,588 3.2
+    geography_id: W06000020
+    geography_level: local_authority
+    geography_name: Torfaen
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - column: A
+      expected_value: 4
+      label: PDF page number
+    - column: B
+      expected_value: 41
+      label: PDF extracted line number
+    - column: D
+      expected_value: 10,264
+      label: source number text
+    - column: C
+      row: 157
+      expected_value: 'Table 2: Total value of CTRS awards in Wales'
+      label: table title line
+  - value_id: w06000021_monmouthshire
+    label: Monmouthshire
+    ordinal: 19
+    row_number: 219
+    expected_row_header_column: C
+    expected_row_header: Monmouthshire 7,389 7,822 5.9
+    geography_id: W06000021
+    geography_level: local_authority
+    geography_name: Monmouthshire
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - column: A
+      expected_value: 4
+      label: PDF page number
+    - column: B
+      expected_value: 42
+      label: PDF extracted line number
+    - column: D
+      expected_value: 7,389
+      label: source number text
+    - column: C
+      row: 157
+      expected_value: 'Table 2: Total value of CTRS awards in Wales'
+      label: table title line
+  - value_id: w06000022_newport
+    label: Newport
+    ordinal: 20
+    row_number: 222
+    expected_row_header_column: C
+    expected_row_header: Newport 13,055 14,214 8.9
+    geography_id: W06000022
+    geography_level: local_authority
+    geography_name: Newport
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - column: A
+      expected_value: 4
+      label: PDF page number
+    - column: B
+      expected_value: 43
+      label: PDF extracted line number
+    - column: D
+      expected_value: 13,055
+      label: source number text
+    - column: C
+      row: 157
+      expected_value: 'Table 2: Total value of CTRS awards in Wales'
+      label: table title line
+  - value_id: w06000015_cardiff
+    label: Cardiff
+    ordinal: 21
+    row_number: 225
+    expected_row_header_column: C
+    expected_row_header: Cardiff 34,529 36,221 4.9
+    geography_id: W06000015
+    geography_level: local_authority
+    geography_name: Cardiff
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - column: A
+      expected_value: 4
+      label: PDF page number
+    - column: B
+      expected_value: 44
+      label: PDF extracted line number
+    - column: D
+      expected_value: 34,529
+      label: source number text
+    - column: C
+      row: 157
+      expected_value: 'Table 2: Total value of CTRS awards in Wales'
+      label: table title line
+  measures:
+  - measure_id: total_value_of_awards
+    label: Total value of CTRS awards, billing authority, 2023-24 (GBP thousands)
+    ordinal: 0
+    column: E
+    source_column_id: total_value_of_awards
+    expected_column_header_row: 1
+    expected_column_header: numeric_value
+    concept: welshgov.council_tax_reduction.total_value_of_awards
+    source_concept: welshgov.council_tax_reduction.total_value_of_awards
+    concept_relation: source_label
+    concept_authority: welshgov
+    concept_evidence_url: https://www.gov.wales/council-tax-reduction-scheme-annual-report-2024-2025
+    concept_evidence_notes: 'Welsh Government, Council Tax Reduction Scheme: annual report 2024 to 2025
+      (PDF), page 4, ''Table 2: Total value of CTRS awards in Wales'', the 22 billing authority rows (each
+      line prints the authority, its two totals and the % change), column ''Total 2023-24 (£ thousand)''.
+      The report describes the figure as the estimated total value of reductions provided through the
+      CTRS (source: Datatank Connect). GBP thousands (value_scale 1000).'
+    unit: gbp
+    aggregation: sum
+    expected_cell_type: number
+    value_scale: 1000
+- record_set_id: welshgov.ctrs_report_2024_25.table_2.total_value_of_awards.billing_authorities.fy2024
+  provenance_class: administrative
+  record_set_spec_id: welshgov.ctrs_report_2024_25.table_2.total_value_of_awards.billing_authorities.fy2024.v1
+  source_record_id_prefix: welshgov.ctrs_report_2024_25.table_2.total_value_of_awards.billing_authorities.fy2024
+  sheet_name: document_numbers
+  period_type: fiscal_year
+  period: 2024
+  geography_id: W92000004
+  geography_level: country
+  geography_name: Wales
+  geography_vintage: current
+  entity: government
+  entity_role: billing_authority
+  domain: council_tax_reduction
+  groupby_dimension: welshgov.geography_row
+  rows:
+  - value_id: w06000001_isle_of_anglesey
+    label: Isle of Anglesey
+    ordinal: 0
+    row_number: 163
+    expected_row_header_column: C
+    expected_row_header: Isle of Anglesey 6,264 6,617 5.6
+    geography_id: W06000001
+    geography_level: local_authority
+    geography_name: Isle of Anglesey
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - column: A
+      expected_value: 4
+      label: PDF page number
+    - column: B
+      expected_value: 23
+      label: PDF extracted line number
+    - column: D
+      expected_value: 6,617
+      label: source number text
+    - column: C
+      row: 157
+      expected_value: 'Table 2: Total value of CTRS awards in Wales'
+      label: table title line
+  - value_id: w06000002_gwynedd
+    label: Gwynedd
+    ordinal: 1
+    row_number: 166
+    expected_row_header_column: C
+    expected_row_header: Gwynedd 9,692 10,502 8.4
+    geography_id: W06000002
+    geography_level: local_authority
+    geography_name: Gwynedd
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - column: A
+      expected_value: 4
+      label: PDF page number
+    - column: B
+      expected_value: 24
+      label: PDF extracted line number
+    - column: D
+      expected_value: 10,502
+      label: source number text
+    - column: C
+      row: 157
+      expected_value: 'Table 2: Total value of CTRS awards in Wales'
+      label: table title line
+  - value_id: w06000003_conwy
+    label: Conwy
+    ordinal: 2
+    row_number: 169
+    expected_row_header_column: C
+    expected_row_header: Conwy 11,706 12,785 9.2
+    geography_id: W06000003
+    geography_level: local_authority
+    geography_name: Conwy
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - column: A
+      expected_value: 4
+      label: PDF page number
+    - column: B
+      expected_value: 25
+      label: PDF extracted line number
+    - column: D
+      expected_value: 12,785
+      label: source number text
+    - column: C
+      row: 157
+      expected_value: 'Table 2: Total value of CTRS awards in Wales'
+      label: table title line
+  - value_id: w06000004_denbighshire
+    label: Denbighshire
+    ordinal: 3
+    row_number: 172
+    expected_row_header_column: C
+    expected_row_header: Denbighshire 10,724 11,627 8.4
+    geography_id: W06000004
+    geography_level: local_authority
+    geography_name: Denbighshire
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - column: A
+      expected_value: 4
+      label: PDF page number
+    - column: B
+      expected_value: 26
+      label: PDF extracted line number
+    - column: D
+      expected_value: 11,627
+      label: source number text
+    - column: C
+      row: 157
+      expected_value: 'Table 2: Total value of CTRS awards in Wales'
+      label: table title line
+  - value_id: w06000005_flintshire
+    label: Flintshire
+    ordinal: 4
+    row_number: 175
+    expected_row_header_column: C
+    expected_row_header: Flintshire 12,275 13,227 7.8
+    geography_id: W06000005
+    geography_level: local_authority
+    geography_name: Flintshire
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - column: A
+      expected_value: 4
+      label: PDF page number
+    - column: B
+      expected_value: 27
+      label: PDF extracted line number
+    - column: D
+      expected_value: 13,227
+      label: source number text
+    - column: C
+      row: 157
+      expected_value: 'Table 2: Total value of CTRS awards in Wales'
+      label: table title line
+  - value_id: w06000006_wrexham
+    label: Wrexham
+    ordinal: 5
+    row_number: 178
+    expected_row_header_column: C
+    expected_row_header: Wrexham 12,433 13,460 8.3
+    geography_id: W06000006
+    geography_level: local_authority
+    geography_name: Wrexham
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - column: A
+      expected_value: 4
+      label: PDF page number
+    - column: B
+      expected_value: 28
+      label: PDF extracted line number
+    - column: D
+      expected_value: 13,460
+      label: source number text
+    - column: C
+      row: 157
+      expected_value: 'Table 2: Total value of CTRS awards in Wales'
+      label: table title line
+  - value_id: w06000023_powys
+    label: Powys
+    ordinal: 6
+    row_number: 181
+    expected_row_header_column: C
+    expected_row_header: Powys 11,146 12,201 9.5
+    geography_id: W06000023
+    geography_level: local_authority
+    geography_name: Powys
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - column: A
+      expected_value: 4
+      label: PDF page number
+    - column: B
+      expected_value: 29
+      label: PDF extracted line number
+    - column: D
+      expected_value: 12,201
+      label: source number text
+    - column: C
+      row: 157
+      expected_value: 'Table 2: Total value of CTRS awards in Wales'
+      label: table title line
+  - value_id: w06000008_ceredigion
+    label: Ceredigion
+    ordinal: 7
+    row_number: 184
+    expected_row_header_column: C
+    expected_row_header: Ceredigion 6,414 7,054 10.0
+    geography_id: W06000008
+    geography_level: local_authority
+    geography_name: Ceredigion
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - column: A
+      expected_value: 4
+      label: PDF page number
+    - column: B
+      expected_value: 30
+      label: PDF extracted line number
+    - column: D
+      expected_value: 7,054
+      label: source number text
+    - column: C
+      row: 157
+      expected_value: 'Table 2: Total value of CTRS awards in Wales'
+      label: table title line
+  - value_id: w06000009_pembrokeshire
+    label: Pembrokeshire
+    ordinal: 8
+    row_number: 187
+    expected_row_header_column: C
+    expected_row_header: Pembrokeshire 9,819 11,063 12.7
+    geography_id: W06000009
+    geography_level: local_authority
+    geography_name: Pembrokeshire
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - column: A
+      expected_value: 4
+      label: PDF page number
+    - column: B
+      expected_value: 31
+      label: PDF extracted line number
+    - column: D
+      expected_value: 11,063
+      label: source number text
+    - column: C
+      row: 157
+      expected_value: 'Table 2: Total value of CTRS awards in Wales'
+      label: table title line
+  - value_id: w06000010_carmarthenshire
+    label: Carmarthenshire
+    ordinal: 9
+    row_number: 190
+    expected_row_header_column: C
+    expected_row_header: Carmarthenshire 18,103 19,494 7.7
+    geography_id: W06000010
+    geography_level: local_authority
+    geography_name: Carmarthenshire
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - column: A
+      expected_value: 4
+      label: PDF page number
+    - column: B
+      expected_value: 32
+      label: PDF extracted line number
+    - column: D
+      expected_value: 19,494
+      label: source number text
+    - column: C
+      row: 157
+      expected_value: 'Table 2: Total value of CTRS awards in Wales'
+      label: table title line
+  - value_id: w06000011_swansea
+    label: Swansea
+    ordinal: 10
+    row_number: 193
+    expected_row_header_column: C
+    expected_row_header: Swansea 23,812 25,323 6.3
+    geography_id: W06000011
+    geography_level: local_authority
+    geography_name: Swansea
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - column: A
+      expected_value: 4
+      label: PDF page number
+    - column: B
+      expected_value: 33
+      label: PDF extracted line number
+    - column: D
+      expected_value: 25,323
+      label: source number text
+    - column: C
+      row: 157
+      expected_value: 'Table 2: Total value of CTRS awards in Wales'
+      label: table title line
+  - value_id: w06000012_neath_port_talbot
+    label: Neath Port Talbot
+    ordinal: 11
+    row_number: 196
+    expected_row_header_column: C
+    expected_row_header: Neath Port Talbot 18,636 20,174 8.3
+    geography_id: W06000012
+    geography_level: local_authority
+    geography_name: Neath Port Talbot
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - column: A
+      expected_value: 4
+      label: PDF page number
+    - column: B
+      expected_value: 34
+      label: PDF extracted line number
+    - column: D
+      expected_value: 20,174
+      label: source number text
+    - column: C
+      row: 157
+      expected_value: 'Table 2: Total value of CTRS awards in Wales'
+      label: table title line
+  - value_id: w06000013_bridgend
+    label: Bridgend
+    ordinal: 12
+    row_number: 199
+    expected_row_header_column: C
+    expected_row_header: Bridgend 15,450 16,524 7.0
+    geography_id: W06000013
+    geography_level: local_authority
+    geography_name: Bridgend
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - column: A
+      expected_value: 4
+      label: PDF page number
+    - column: B
+      expected_value: 35
+      label: PDF extracted line number
+    - column: D
+      expected_value: 16,524
+      label: source number text
+    - column: C
+      row: 157
+      expected_value: 'Table 2: Total value of CTRS awards in Wales'
+      label: table title line
+  - value_id: w06000014_vale_of_glamorgan
+    label: Vale of Glamorgan
+    ordinal: 13
+    row_number: 202
+    expected_row_header_column: C
+    expected_row_header: Vale of Glamorgan 11,394 12,233 7.4
+    geography_id: W06000014
+    geography_level: local_authority
+    geography_name: Vale of Glamorgan
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - column: A
+      expected_value: 4
+      label: PDF page number
+    - column: B
+      expected_value: 36
+      label: PDF extracted line number
+    - column: D
+      expected_value: 12,233
+      label: source number text
+    - column: C
+      row: 157
+      expected_value: 'Table 2: Total value of CTRS awards in Wales'
+      label: table title line
+  - value_id: w06000016_rhondda_cynon_taf
+    label: Rhondda Cynon Taf
+    ordinal: 14
+    row_number: 205
+    expected_row_header_column: C
+    expected_row_header: Rhondda Cynon Taf 25,233 26,665 5.7
+    geography_id: W06000016
+    geography_level: local_authority
+    geography_name: Rhondda Cynon Taf
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - column: A
+      expected_value: 4
+      label: PDF page number
+    - column: B
+      expected_value: 37
+      label: PDF extracted line number
+    - column: D
+      expected_value: 26,665
+      label: source number text
+    - column: C
+      row: 157
+      expected_value: 'Table 2: Total value of CTRS awards in Wales'
+      label: table title line
+  - value_id: w06000024_merthyr_tydfil
+    label: Merthyr Tydfil
+    ordinal: 15
+    row_number: 208
+    expected_row_header_column: C
+    expected_row_header: Merthyr Tydfil 6,753 7,326 8.5
+    geography_id: W06000024
+    geography_level: local_authority
+    geography_name: Merthyr Tydfil
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - column: A
+      expected_value: 4
+      label: PDF page number
+    - column: B
+      expected_value: 38
+      label: PDF extracted line number
+    - column: D
+      expected_value: 7,326
+      label: source number text
+    - column: C
+      row: 157
+      expected_value: 'Table 2: Total value of CTRS awards in Wales'
+      label: table title line
+  - value_id: w06000018_caerphilly
+    label: Caerphilly
+    ordinal: 16
+    row_number: 211
+    expected_row_header_column: C
+    expected_row_header: Caerphilly 16,318 17,545 7.5
+    geography_id: W06000018
+    geography_level: local_authority
+    geography_name: Caerphilly
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - column: A
+      expected_value: 4
+      label: PDF page number
+    - column: B
+      expected_value: 39
+      label: PDF extracted line number
+    - column: D
+      expected_value: 17,545
+      label: source number text
+    - column: C
+      row: 157
+      expected_value: 'Table 2: Total value of CTRS awards in Wales'
+      label: table title line
+  - value_id: w06000019_blaenau_gwent
+    label: Blaenau Gwent
+    ordinal: 17
+    row_number: 214
+    expected_row_header_column: C
+    expected_row_header: Blaenau Gwent 9,712 10,274 5.8
+    geography_id: W06000019
+    geography_level: local_authority
+    geography_name: Blaenau Gwent
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - column: A
+      expected_value: 4
+      label: PDF page number
+    - column: B
+      expected_value: 40
+      label: PDF extracted line number
+    - column: D
+      expected_value: 10,274
+      label: source number text
+    - column: C
+      row: 157
+      expected_value: 'Table 2: Total value of CTRS awards in Wales'
+      label: table title line
+  - value_id: w06000020_torfaen
+    label: Torfaen
+    ordinal: 18
+    row_number: 217
+    expected_row_header_column: C
+    expected_row_header: Torfaen 10,264 10,588 3.2
+    geography_id: W06000020
+    geography_level: local_authority
+    geography_name: Torfaen
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - column: A
+      expected_value: 4
+      label: PDF page number
+    - column: B
+      expected_value: 41
+      label: PDF extracted line number
+    - column: D
+      expected_value: 10,588
+      label: source number text
+    - column: C
+      row: 157
+      expected_value: 'Table 2: Total value of CTRS awards in Wales'
+      label: table title line
+  - value_id: w06000021_monmouthshire
+    label: Monmouthshire
+    ordinal: 19
+    row_number: 220
+    expected_row_header_column: C
+    expected_row_header: Monmouthshire 7,389 7,822 5.9
+    geography_id: W06000021
+    geography_level: local_authority
+    geography_name: Monmouthshire
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - column: A
+      expected_value: 4
+      label: PDF page number
+    - column: B
+      expected_value: 42
+      label: PDF extracted line number
+    - column: D
+      expected_value: 7,822
+      label: source number text
+    - column: C
+      row: 157
+      expected_value: 'Table 2: Total value of CTRS awards in Wales'
+      label: table title line
+  - value_id: w06000022_newport
+    label: Newport
+    ordinal: 20
+    row_number: 223
+    expected_row_header_column: C
+    expected_row_header: Newport 13,055 14,214 8.9
+    geography_id: W06000022
+    geography_level: local_authority
+    geography_name: Newport
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - column: A
+      expected_value: 4
+      label: PDF page number
+    - column: B
+      expected_value: 43
+      label: PDF extracted line number
+    - column: D
+      expected_value: 14,214
+      label: source number text
+    - column: C
+      row: 157
+      expected_value: 'Table 2: Total value of CTRS awards in Wales'
+      label: table title line
+  - value_id: w06000015_cardiff
+    label: Cardiff
+    ordinal: 21
+    row_number: 226
+    expected_row_header_column: C
+    expected_row_header: Cardiff 34,529 36,221 4.9
+    geography_id: W06000015
+    geography_level: local_authority
+    geography_name: Cardiff
+    geography_vintage: lad_2023
+    table_record_kind: total
+    guard_cells:
+    - column: A
+      expected_value: 4
+      label: PDF page number
+    - column: B
+      expected_value: 44
+      label: PDF extracted line number
+    - column: D
+      expected_value: 36,221
+      label: source number text
+    - column: C
+      row: 157
+      expected_value: 'Table 2: Total value of CTRS awards in Wales'
+      label: table title line
+  measures:
+  - measure_id: total_value_of_awards
+    label: Total value of CTRS awards, billing authority, 2024-25 (GBP thousands)
+    ordinal: 0
+    column: E
+    source_column_id: total_value_of_awards
+    expected_column_header_row: 1
+    expected_column_header: numeric_value
+    concept: welshgov.council_tax_reduction.total_value_of_awards
+    source_concept: welshgov.council_tax_reduction.total_value_of_awards
+    concept_relation: source_label
+    concept_authority: welshgov
+    concept_evidence_url: https://www.gov.wales/council-tax-reduction-scheme-annual-report-2024-2025
+    concept_evidence_notes: 'Welsh Government, Council Tax Reduction Scheme: annual report 2024 to 2025
+      (PDF), page 4, ''Table 2: Total value of CTRS awards in Wales'', the 22 billing authority rows (each
+      line prints the authority, its two totals and the % change), column ''Total 2024-25 (£ thousand)''.
+      The report describes the figure as the estimated total value of reductions provided through the
+      CTRS (source: Datatank Connect). GBP thousands (value_scale 1000).'
     unit: gbp
     aggregation: sum
     expected_cell_type: number

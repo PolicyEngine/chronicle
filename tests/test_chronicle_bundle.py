@@ -751,7 +751,13 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         # from its First Time Buyer Relief data, by month of 2024/25 and
         # 2025/26. Measured the same way: no new geography key, duplicate key
         # or warning.
-        "fact_count": 2430595,
+        # chronicle#502 adds 53,548: MHCLG's council tax support worksheet in the
+        # three Council Taxbase editions (17,820 each: Tables 3.01 to 3.03 and
+        # 3.05 to 3.07) and the 22 Welsh billing authority rows of both CTRS
+        # reports (88). Measured with small bundles at bundle year 2023: no new
+        # geography or period key and no new warning; 22 new duplicate keys (see
+        # below).
+        "fact_count": 2484143,
         # The same change adds 82,064 geography keys: 46,363 Scottish 2022
         # output areas (UV404), 35,673 LSOA-level keys from the DESNZ LSOA
         # workbooks (Scotland's data zones already exist), the 26 Northern
@@ -884,7 +890,10 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         # 690 have the same values. Table 7's 98 and Table 2e's 2024 Q2 to 2025
         # Q1 (four) differ, because the new edition rounds them to the nearest
         # 100; Chronicle keeps each edition as printed.
-        "semantic_duplicate_key_count": 3384,
+        # chronicle#502: both Welsh CTRS reports print 2024-25, so its 22 billing
+        # authority facts share keys across the two reports, as the Wales row's
+        # do; the values are the same.
+        "semantic_duplicate_key_count": 3406,
         # chronicle#310's six FSA portfolio packages (FY2026 files) and the
         # ACS 2024 S1501 state package have no 2023 artifact, so the 2023
         # bundle skips them (10 -> 17); no fact or key count moves.
@@ -966,7 +975,9 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         # chronicle#501 adds HMRC's 2025-26 stamp tax edition, the WRA's
         # residential LTT and Revenue Scotland's annual LBTT statistics, monthly
         # LBTT statistics and First Time Buyer Relief data.
-        "source_package_count": 581,
+        # chronicle#502 adds the council tax support packages of the 2023, 2024
+        # and 2025 Council Taxbase editions.
+        "source_package_count": 584,
         # 1 semantic-duplicate warning, plus the publisher wording Chronicle
         # keeps as published: values two packages word differently, groupby
         # rows that drift inside one package (chronicle#265, #266), and the
@@ -1019,14 +1030,14 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
             assert row["aggregate_fact_key"].startswith("ledger.aggregate_fact.v2:")
             assert row["semantic_fact_key"].startswith("ledger.semantic_fact.v2:")
     # The same count as the summary's and the coverage's fact_count pins.
-    assert row_count == 2430595
+    assert row_count == 2484143
     assert provenance_classes <= {
         "administrative",
         "census",
         "model_output",
         "survey_aggregate",
     }
-    assert source_packages["source_package_count"] == 581
+    assert source_packages["source_package_count"] == 584
     # chronicle#449 adds jct-tax-expenditures-2025 (JCX-45-25, fiscal year
     # 2025), which has no artifact for 2023, like its predecessor. NY DTF's PIT
     # Summary Dataset 2 package has only a tax year 2024 artifact, and
@@ -1078,7 +1089,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         "jct-tax-expenditures-2026",
         "ny-dtf-pit-summary-dataset-2",
     ]
-    assert coverage["fact_count"] == 2430595
+    assert coverage["fact_count"] == 2484143
     assert coverage["counts"]["by_source"] == {
         "bea": 446,
         "bfp_economic_outlook": 5,
@@ -1116,7 +1127,9 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         "lps": 996,
         "mbie": 5663,
         # chronicle#498 adds 592: Table 10's line 4 for 2025-26 and 2026-27.
-        "mhclg": 221115,
+        # chronicle#502 adds 53,460: the council tax support worksheet of the three
+        # Council Taxbase editions.
+        "mhclg": 274575,
         "msd": 843,
         "nbb_national_accounts": 1,
         "nisra": 29227,
@@ -1149,7 +1162,8 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         "usda_fns": 1924,
         "usda_snap": 1068,
         "voa": 225589,
-        "welshgov": 13032,
+        # chronicle#502 adds 88: the CTRS reports' 22 billing authority rows.
+        "welshgov": 13120,
         "wra": 691,
     }
     table_counts = coverage["counts"]["by_source_table"]
@@ -1189,7 +1203,9 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     # NZ adds three tables across Treasury and MSD.
     # chronicle#501 adds one: the 2025-26 stamp tax edition's tables. Item 2
     # adds the WRA's CSV and item 3 Revenue Scotland's three files.
-    assert len(table_counts) == 509
+    # chronicle#502 adds three: the council tax support worksheet of each Council
+    # Taxbase edition.
+    assert len(table_counts) == 512
     assert (
         table_counts[
             "hmrc:Benefits in kind statistics: July 2026, Tables 1 to 4: company car "
@@ -1609,14 +1625,14 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
             "welshgov:Council Tax Reduction Scheme: annual report 2024 to 2025, "
             "Table 2 total value of CTRS awards in Wales"
         ]
-        == 2
+        == 46
     )
     assert (
         table_counts[
             "welshgov:Council Tax Reduction Scheme: annual report 2025 to 2026, "
             "Table 2 total value of CTRS awards in Wales"
         ]
-        == 2
+        == 46
     )
     assert (
         table_counts[
@@ -3398,6 +3414,16 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         expected_period_counts[key] = expected_period_counts.get(key, 0) + (
             3 if index < 12 else 3 + 17
         )
+    # chronicle#502: MHCLG's council tax support worksheet, Tables 3.01 to 3.03
+    # for the fiscal year and Tables 3.05 to 3.07 at the CTB count month (8,910
+    # facts each in the 2023, 2024 and 2025 editions), and the Welsh CTRS
+    # reports' 22 billing authority rows for 2023-24 and 2024-25, and for
+    # 2024-25 and 2025-26.
+    for year in (2023, 2024, 2025):
+        expected_period_counts[f"fiscal_year:{year}"] += 8910
+        expected_period_counts[f"month:{year}-10"] += 8910
+    for year in (2023, 2024, 2024, 2025):
+        expected_period_counts[f"fiscal_year:{year}"] += 22
     assert coverage["counts"]["by_period"] == expected_period_counts
     # country:NZ: 330 WFF (#209) + 5 national population (#211) + 27 Treasury
     # (#321) + 3,522 IRD I1 (#318) + 510 IRD I2 (#210) + 103 MSD (#319)
@@ -3570,8 +3596,9 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     # 4,238 and the PIP cases packages England's 7,095 (chronicle#420). The final
     # report's Table 2 adds its England-only health and education costs (2,
     # chronicle#442). HMRC's 2025-26 stamp tax edition adds 64, as the 2024-25
-    # edition did (chronicle#501).
-    assert coverage["counts"]["by_geography"]["country:E92000001"] == 23584
+    # edition did (chronicle#501). chronicle#502's council tax support packages
+    # add 180, 60 in each edition.
+    assert coverage["counts"]["by_geography"]["country:E92000001"] == 23764
     # Great Britain gains HBAI's FYE 1995-2002 rows (32), Move to UC (80), the
     # table 4.9 lines DWP counts over Great Britain (56) and BUS04 (2): +170.
     # chronicle#381's 1,435 Gambling Commission facts, the National Lottery's
@@ -3691,13 +3718,16 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     # chronicle#501 adds 1,496 returns (HMRC's 2025-26 stamp tax edition), 691
     # (the WRA's residential LTT) and 774 (Revenue Scotland's LBTT: 498
     # annual, 204 monthly and 72 on First-Time Buyer Relief).
+    # chronicle#502 adds 26,730 dwellings (MHCLG's Tables 3.05 to 3.07 in three
+    # editions) and 26,818 government facts (Tables 3.01 to 3.03, 26,730, and the
+    # Welsh CTRS reports' billing authority rows, 88).
     assert coverage["counts"]["by_entity"] == {
         "benefit_unit": 33645,
         # chronicle#498 adds 592: Table 10's line 4 for 2025-26 and 2026-27.
-        "dwelling": 713993,
+        "dwelling": 740723,
         "family": 2243,
         "firm": 1927,
-        "government": 15965,
+        "government": 42783,
         "household": 747082,
         "institutional_sector": 10118,
         "pension_plan": 2,
@@ -3722,7 +3752,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     }
     assert not coverage["duplicates"]["aggregate_fact_keys"]
     # The same count as the summary's semantic_duplicate_key_count pin.
-    assert len(coverage["duplicates"]["semantic_fact_keys"]) == 3384
+    assert len(coverage["duplicates"]["semantic_fact_keys"]) == 3406
     assert Counter(warning["code"] for warning in summary["warnings"]) == {
         "conflicting_geography_name_across_packages": 91,
         "duplicate_semantic_fact_key": 1,

@@ -352,8 +352,11 @@ def test_welshgov_council_tax_collection_total_wales_row(
 )
 def test_welshgov_ctrs_annual_report_total_value_of_awards(alias, year, values):
     facts = _facts(alias, year)
-    # Table 2 'Total value of CTRS awards in Wales', Wales row, two fiscal
-    # years, read from the publisher PDF through the pdf_text_numbers parser.
+    # Table 2 'Total value of CTRS awards in Wales', Wales row and the 22
+    # billing authority rows (PolicyEngine/chronicle#502), two fiscal years,
+    # read from the publisher PDF through the pdf_text_numbers parser.
+    assert len(facts) == 2 * 23
+    facts = [fact for fact in facts if fact.geography.id == "W92000004"]
     assert len(facts) == 2
     _assert_shape(facts, geography_id="W92000004", period_type="fiscal_year")
     assert {fact.measure.concept for fact in facts} == {

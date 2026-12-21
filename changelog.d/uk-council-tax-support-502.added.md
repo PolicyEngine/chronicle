@@ -1,0 +1,4 @@
+Add council tax support by billing authority in England and Wales, for Microcosm's council tax check (PolicyEngine/microcosm#2116):
+
+- MHCLG's Council Taxbase 2023, 2024 and 2025 (`mhclg-council-taxbase-support-england-2023`, `-2024` and `-2025`), Council Tax Support Data worksheet: the council tax foregone through council tax support for pensioners, for working age people and in total (Tables 3.01 to 3.03, GBP), and the same as reductions in the council tax base (Tables 3.05 to 3.07, dwelling equivalents), by band, for England and its 296 billing authorities. The packages read the workbooks that the CTB line packages pin, which do not change.
+- The 22 billing authority rows of Table 2, total value of CTRS awards, in both Welsh Government Council Tax Reduction Scheme annual reports (`welshgov-ctrs-annual-report-2024-25` and `-2025-26`).

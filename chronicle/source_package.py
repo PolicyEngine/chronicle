@@ -862,6 +862,16 @@ SOURCE_PACKAGE_ALIASES = {
     "mhclg-council-taxbase-england-2023": Path("mhclg/council_taxbase_england_2023"),
     "mhclg-council-taxbase-england-2024": Path("mhclg/council_taxbase_england_2024"),
     "mhclg-council-taxbase-england-2025": Path("mhclg/council_taxbase_england_2025"),
+    # chronicle#502: the Council Tax Support Data worksheet of the same three workbooks.
+    "mhclg-council-taxbase-support-england-2023": Path(
+        "mhclg/council_taxbase_support_england_2023"
+    ),
+    "mhclg-council-taxbase-support-england-2024": Path(
+        "mhclg/council_taxbase_support_england_2024"
+    ),
+    "mhclg-council-taxbase-support-england-2025": Path(
+        "mhclg/council_taxbase_support_england_2025"
+    ),
     "mhclg-ehs-weekly-housing-costs-2023-24": Path(
         "mhclg/ehs_weekly_housing_costs_2023_24"
     ),
