@@ -92,3 +92,76 @@ as duplicate keys. 690 have the same value. The 102 that differ are Table 7's 98
 Six Table 7 cells round below 50 in the new edition and are `[X]`, so they give no fact.
 Chronicle keeps each edition as printed. Microcosm's compile selects the latest vintage of
 each target shape (chronicle#449).
+
+## 2. Welsh Revenue Authority: residential Land Transaction Tax on StatsWales
+
+| Package | Facts | File | Publisher, release | sha256 |
+|---|---|---|---|---|
+| `wra-residential-ltt-by-transaction-value-2018-19-to-2025-26` | 691 | `statswales_ltt_residential_by_transaction_value.csv` | Welsh Revenue Authority, [Residential Land Transaction Tax statistics, by transaction type, transaction value, measure and effective date](https://stats.gov.wales/en-GB/87f35981-6ca5-40fc-a312-e47bf638a104) (StatsWales, revision 16, published 20 November 2026) | `ae473a57…` |
+
+- The file is the whole dataset as the StatsWales API exports it to CSV. The API makes
+  the export again for each request, so the manifest pins the bytes of one download.
+- `scripts/build_uk_501_packages.py` writes the package. It asserts the header, that each
+  year, band, type and measure has one row, the markers, and the parity rules below.
+- `tests/test_source_uk_501_wales.py` re-reads the CSV and finds each fact's row from the
+  fact's own measure, year, band and type, not from the package's coordinates.
+- Licence: Open Government Licence v3.0. The dataset page links to the GOV.WALES copyright
+  statement, which releases its content under that licence.
+- The WRA is a non-ministerial department of the Welsh Government, so
+  `docs/source-publishers.yaml` lists `wra` as `government`.
+
+### What is ported
+
+- **Years:** the eight complete financial years, 2018-19 to 2025-26 (`fy2018` to
+  `fy2025`). 2026-27 (April to October 2026 in revision 16) and the quarters and months are
+  not ported. The CSV labels 2026-27 without the 'to date' suffix the page describes.
+- **Transaction value:** the seven bands and the 'Residential total'
+  (`ltt_transaction_value_band`; the total has no band filter).
+- **Transaction type:** residential (no filter), main rate residential and higher rates
+  residential (`ltt_transaction_type`). For tax due only, StatsWales splits the higher
+  rates tax into the revenue from the main rate and from the higher rate
+  (`ltt_higher_rates_tax_part`).
+- **Measures:** transactions (`wra.ltt.transactions`, rounded to 10), tax due
+  (`wra.ltt.tax_due`, GBP, rounded to £0.1 million) and property value taxed
+  (`wra.ltt.property_value_taxed`, GBP, rounded to £1 million).
+- **Record sets:** `wra.ltt_residential.fy{year}.{type}.{measure}`, one for each year,
+  type and measure (88), each with the eight value rows.
+
+### Markers
+
+The CSV does not print `[c]`, `[k]` and `[r]`. It writes the markers as words in a Notes
+column. Every financial-year cell of 2018-19 to 2025-26 is 'Revised' (`[r]`). Each row of
+the package guards its Notes cell, and each measure's evidence notes state the marker.
+
+Thirteen of these cells print no value: four 'Confidential, Revised' (`[c]`) and nine 'Low
+Figure, Revised' (`[k]`). They give no fact. Ten are the main rate tax due, or the revenue
+from the main rate, in the two bands up to £225,000. Three are the main rate transactions,
+tax and value over £1.5 million in 2020-21.
+
+### Time basis
+
+The financial year of the transaction's effective date (when the tax becomes due, usually
+completion). Revision 16 holds the returns received by the close of Monday 16 November
+2026. StatsWales revises earlier periods every month and schedules the next update for 23
+December 2026.
+
+### Parity
+
+For each year, measure and type, the seven bands add to the 'Residential total', within
+rounding (n rounded parts may miss their total by n + 1 half units): 77 checks. Main rate
+and higher rates add to residential (182 checks), and the two parts of the higher rates
+tax add to it (61 checks). In 24 more checks a part is withheld, and the printed parts
+fall short of the total.
+
+StatsWales's figures for 2024-25: 50,260 transactions and £249.3 million tax due (£153.0
+million main rate, £96.4 million higher rates, of which £24.0 million is revenue from the
+main rate and £72.4 million from the higher rate). For 2025-26: 53,580 transactions and
+£291.9 million.
+
+### Agent acceptance of financial-year labels
+
+The CSV's Period column prints the financial year as '2024-25'. Agent acceptance matched a
+row's period only to the fact's period value or to an exact snapshot date, so it rejected
+these rows. `chronicle/suite.py` now also accepts a label 'YYYY-YY' for a fiscal-year fact
+when the year opens in YYYY, the closing year follows it, and the fact records that label
+as its source period label. `tests/test_source_uk_501_wales.py` tests the rule.

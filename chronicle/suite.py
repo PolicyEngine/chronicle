@@ -1360,9 +1360,15 @@ def _declared_constraint_evidenced(
 
 
 def _period_matches_source_row(fact: AggregateFact, value: Any) -> bool:
-    """Match a publisher date only to its exact recorded snapshot coverage."""
+    """Match a publisher date only to its exact recorded snapshot coverage.
+
+    A financial-year label such as '2024-25' matches only the fiscal year it opens,
+    and only when the fact records that label as its source period label.
+    """
     if _values_equal(value, fact.period.value):
         return True
+    if fact.period.type == "fiscal_year" and isinstance(value, str):
+        return _fiscal_year_label_matches(fact, value)
     if fact.period.type != "calendar_year" or not isinstance(value, str):
         return False
     if re.fullmatch(r"\d{2}/\d{2}/\d{4}", value):
@@ -1381,6 +1387,20 @@ def _period_matches_source_row(fact: AggregateFact, value: Any) -> bool:
         and coverage is not None
         and coverage.start_date == snapshot.isoformat()
         and coverage.end_date == snapshot.isoformat()
+    )
+
+
+def _fiscal_year_label_matches(fact: AggregateFact, value: str) -> bool:
+    match = re.fullmatch(r"(\d{4})-(\d{2})", value)
+    if match is None:
+        return False
+    opening, closing = int(match.group(1)), int(match.group(2))
+    coverage = fact.period_coverage
+    return (
+        closing == (opening + 1) % 100
+        and _values_equal(opening, fact.period.value)
+        and coverage is not None
+        and coverage.source_period_label == value
     )
 
 

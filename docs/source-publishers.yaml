@@ -313,3 +313,10 @@ folders:
     notes: >-
       brma_boundaries_2012 is fetched from University of Edinburgh DataShare,
       a third-party host.
+  wra:
+    publisher: Welsh Revenue Authority
+    status: government
+    notes: >-
+      A non-ministerial department of the Welsh Government, which collects
+      Land Transaction Tax. It publishes its official statistics on StatsWales,
+      the Welsh Government's statistics site.

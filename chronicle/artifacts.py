@@ -62,6 +62,7 @@ R2_COUNTRY_PUBLISHERS = {
             "ucl",
             "voa",
             "welshgov",
+            "wra",
         }
     ),
 }

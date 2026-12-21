@@ -766,6 +766,11 @@ contracts, parity checks and caveats are in
   edition prints, 2025-26 and 2024-25. The 2024-25 package does not change; where the two
   editions print 2024-25 differently (Table 7 and Table 2e's last four quarters, now
   rounded), Chronicle keeps both.
+- **Wales** (`wra-residential-ltt-by-transaction-value-2018-19-to-2025-26`, 691 facts):
+  the Welsh Revenue Authority's residential Land Transaction Tax statistics on StatsWales
+  (revision 16, 20 November 2026), by transaction value band and transaction type, for the
+  financial years 2018-19 to 2025-26 by effective date. StatsWales's 'Revised' marker is
+  guarded on every row; the 13 cells it withholds give no fact.
 
 ## Consumer contracts
 

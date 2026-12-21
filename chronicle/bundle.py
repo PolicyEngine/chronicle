@@ -68,6 +68,7 @@ UK_BUNDLE_SOURCE_PREFIXES = (
     "slc",
     "voa",
     "welshgov",
+    "wra",
 )
 UK_BUNDLE_SOURCES = (
     "desnz-energy-trends-domestic-electricity-2026",
@@ -439,6 +440,7 @@ UK_BUNDLE_SOURCES = (
     "welshgov-household-estimates-mid2024",
     "welshgov-household-projections-2022-based",
     "welshgov-transport-revenue-outturn-2024-25",
+    "wra-residential-ltt-by-transaction-value-2018-19-to-2025-26",
 )
 # Every package under these publisher directories is a New Zealand package:
 # Inland Revenue, MBIE, MSD, Stats NZ and the New Zealand Treasury. "treasury"

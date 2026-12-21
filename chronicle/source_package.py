@@ -584,6 +584,9 @@ SOURCE_PACKAGE_ALIASES = {
     # chronicle#501: home purchase statistics for the three UK tax areas, for
     # Microcosm's property_purchases stage (PolicyEngine/microcosm#2225).
     "hmrc-stamp-tax-statistics-2025-26": Path("hmrc/stamp_tax_statistics_2025_26"),
+    "wra-residential-ltt-by-transaction-value-2018-19-to-2025-26": Path(
+        "wra/residential_ltt_by_transaction_value_2018_19_to_2025_26"
+    ),
     # end chronicle#501
     # chronicle#356: Northern Ireland and small-area domestic energy, and DfT bus
     # operating revenue by country (the MSOA energy workbooks and the rural-urban
