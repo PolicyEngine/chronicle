@@ -364,6 +364,10 @@ less the net LBTT declared due, set to £0 when below £0 and to £600 when abov
 Claims whose cost is £0 are left out (note 2). Claims are rounded to the nearest 10 and
 money to the nearest £1,000.
 
+The cost in the months of 2024/25 adds to £9.837 million. Table 6.3 of the annual
+workbook, as at 31 May 2025, prints £9.9 million. The gap is larger than the
+rounding of the two files, so no test compares them.
+
 ## 6. A table by the buyer's age
 
 Neither devolved publisher has one. None of the 15 LTT datasets on StatsWales is by age,
@@ -382,14 +386,17 @@ The amendment to `docs/adr-chronicle-facts-only.md` has a row for "A government'
 estimates of the effect of a tax provision or a policy change", which covers relief
 costs. These facts fall in it:
 
-- HMRC's Table 9a amounts relieved by First Time Buyers' Relief (section 1);
-- Revenue Scotland's revenue forgone to reliefs, Tables 6.1 to 6.3 of the annual workbook
-  (section 3);
-- the estimated cost of First-Time Buyer Relief (section 5).
+- HMRC's amounts relieved by First Time Buyers' Relief, which HMRC estimates: Table 2e by
+  quarter (31 facts) and Table 9a, with the average amount (48) (section 1);
+- Revenue Scotland's estimated revenue forgone to reliefs, Tables 6.1 to 6.3 of the
+  annual workbook (130 facts; section 3);
+- the estimated cost of First-Time Buyer Relief (24 facts; section 5).
 
 Each follows the row's proposed treatment: it is kept, with the government body that
-published the estimate (HMRC or Revenue Scotland) as publisher. No other row applies.
-StatsWales is the Welsh Government's own site, not a third-party host.
+published the estimate (HMRC or Revenue Scotland) as publisher. The counts of claims and
+returns beside them are records, not estimates. HMRC's property values are estimates of a
+value, not of what a provision costs. No other row applies: StatsWales is the Welsh
+Government's own site, and Revenue Scotland publishes its three files on its own site.
 
 ## Follow-ups
 
