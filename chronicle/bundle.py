@@ -197,6 +197,7 @@ UK_BUNDLE_SOURCES = (
     "hmrc-spi-income-by-area-2023-24",
     "hmrc-spi-income-by-region-2023-24",
     "hmrc-stamp-tax-statistics-2024-25",
+    "hmrc-stamp-tax-statistics-2025-26",
     "hmrc-tax-free-childcare-march-2026",
     "hmrc-tobacco-bulletin-july-2026",
     "hmrc-vat-firm-sector-targets-2024-25",

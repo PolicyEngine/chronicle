@@ -153,9 +153,12 @@ def test_new_tables_add_the_pinned_facts(new_facts):
 
 def test_generator_reproduces_the_committed_package(tmp_path):
     generator = runpy.run_path(str(ROOT / "scripts/build_uk_1095_port_packages.py"))
-    build = generator["build_stamps"]
-    build.__globals__["STAMPS_PACKAGE"] = tmp_path
-    build()
+    (edition,) = [
+        edition
+        for edition in generator["STAMP_EDITIONS"]
+        if edition.package_id == PACKAGE_ID
+    ]
+    generator["build_stamps"](edition, tmp_path)
     assert (tmp_path / "source_package.yaml").read_text(encoding="utf-8") == (
         PACKAGE_DIR / "source_package.yaml"
     ).read_text(encoding="utf-8")

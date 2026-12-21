@@ -581,6 +581,10 @@ SOURCE_PACKAGE_ALIASES = {
         "dwp/mtuc_households_legacy_benefit_move_status_july_2022_june_2026"
     ),
     # end chronicle#357
+    # chronicle#501: home purchase statistics for the three UK tax areas, for
+    # Microcosm's property_purchases stage (PolicyEngine/microcosm#2225).
+    "hmrc-stamp-tax-statistics-2025-26": Path("hmrc/stamp_tax_statistics_2025_26"),
+    # end chronicle#501
     # chronicle#356: Northern Ireland and small-area domestic energy, and DfT bus
     # operating revenue by country (the MSOA energy workbooks and the rural-urban
     # lookups are raw-only registrations, not packages).

@@ -1,0 +1,18 @@
+source_id: hmrc
+package_id: hmrc-stamp-tax-statistics-2025-26
+dataset: hmrc_hmrc-stamp-tax-statistics-2025-26
+source_page: https://www.gov.uk/government/statistics/uk-stamp-tax-statistics
+table: UK Stamp Tax Statistics 2025 to 2026 - Tables
+files:
+  2026:
+    filename: Annual_Stamps_2025_26.ods
+    source_url: https://assets.publishing.service.gov.uk/media/6b19494a03ce23c9c0f8b26c/Annual_Stamps_2025_26.ods
+    sha256: 184ea68c86b28a20fb3faf56f49f7d177ff5049cc702a4a8a0727876ddc311ad
+    size_bytes: 400057
+    fetched_at: '2026-12-21T12:32:44+00:00'
+registration_kind: source_facts
+provenance_notes: 'HMRC Annual Stamp Tax Statistics 2025 to 2026, the tables workbook
+  (ODS) linked from the statistics page, which GOV.UK last updated on 11 December 2026
+  (the file was last modified on 9 December 2026). It carries 2025-26 and 2024-25.
+  Licence: Open Government Licence v3.0. Parsed for chronicle#501 item 1
+  (packages/hmrc/stamp_tax_statistics_2025_26). Not yet uploaded to R2.'

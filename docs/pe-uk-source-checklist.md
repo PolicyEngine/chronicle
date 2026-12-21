@@ -753,6 +753,20 @@ tax base. Both come from MHCLG's Table 10.
   lines are after the council tax reduction scheme, as England's net collectable debit
   is. Lines 1, 5 and 6 are not ported.
 
+## Beyond parity — UK home purchase facts (chronicle#501)
+
+Published facts for Microcosm's `property_purchases` stage (PolicyEngine/microcosm#2225):
+home purchases, first purchases and the tax on them, for the three UK tax areas. Field
+contracts, parity checks and caveats are in
+[`docs/data-sources/uk-home-purchase-facts-501.md`](data-sources/uk-home-purchase-facts-501.md).
+
+- **England and Northern Ireland** (`hmrc-stamp-tax-statistics-2025-26`, 1,496 facts):
+  HMRC's Annual Stamp Tax Statistics 2025 to 2026, Tables 2e, 3a, 5a, 6b, 7, 8a, 8b, 9a
+  and 9d, in the layout of `hmrc-stamp-tax-statistics-2024-25` and for both years the
+  edition prints, 2025-26 and 2024-25. The 2024-25 package does not change; where the two
+  editions print 2024-25 differently (Table 7 and Table 2e's last four quarters, now
+  rounded), Chronicle keeps both.
+
 ## Consumer contracts
 
 The UK national, local-geography, and firms selection contracts now live in
