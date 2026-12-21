@@ -2,7 +2,8 @@ source_id: revenue_scotland
 package_id: revenue-scotland-lbtt-first-time-buyer-relief-2026-09
 dataset: revenue_scotland_revenue-scotland-lbtt-first-time-buyer-relief-2026-09
 source_page: https://revenue.scot/news-publications/publications/statistics/land-buildings-transaction-tax-statistics-0
-table: LBTT First Time Buyer Relief data - September 2026 (Revenue Scotland, 19 October 2026)
+table: LBTT First Time Buyer Relief data - September 2026 (Revenue Scotland, 19 October
+  2026)
 publisher: Revenue Scotland (a non-ministerial office of the Scottish Administration)
 license: Open Government Licence v3.0
 license_url: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
@@ -21,11 +22,16 @@ files:
     sha256: 2eeb929d51253b1c3244e0eba6d86cf3467f404a4810d80f5dd3c2d0f26c831f
     size_bytes: 15128
     fetched_at: '2026-12-21T12:32:46+00:00'
+    storage:
+      r2:
+        provider: r2
+        bucket: ledger-raw
+        key: raw/uk/revenue_scotland/revenue-scotland-lbtt-first-time-buyer-relief-2026-09/2026/2eeb929d51253b1c3244e0eba6d86cf3467f404a4810d80f5dd3c2d0f26c831f/lbtt_first_time_buyer_relief_data_september_2026.xlsx
+        uri: r2://ledger-raw/raw/uk/revenue_scotland/revenue-scotland-lbtt-first-time-buyer-relief-2026-09/2026/2eeb929d51253b1c3244e0eba6d86cf3467f404a4810d80f5dd3c2d0f26c831f/lbtt_first_time_buyer_relief_data_september_2026.xlsx
 registration_kind: source_facts
-provenance_notes: 'Revenue Scotland''s LBTT First Time Buyer Relief data for September
-  2026, which the LBTT statistics page lists under ''Data requests'' (published 19 October
-  2026 at the Scottish Government''s request, for monitoring; data extracted 7 October
+provenance_notes: Revenue Scotland's LBTT First Time Buyer Relief data for September
+  2026, which the LBTT statistics page lists under 'Data requests' (published 19 October
+  2026 at the Scottish Government's request, for monitoring; data extracted 7 October
   2026). Claims for First-Time Buyer Relief, their estimated cost and the LBTT excluding
   ADS declared due on them, by month of submission, from July 2018 to September 2026,
   without August 2020 to March 2021. Parsed for chronicle#501 item 3 (packages/revenue_scotland/lbtt_first_time_buyer_relief_2026_09).
-  Not yet uploaded to R2.'

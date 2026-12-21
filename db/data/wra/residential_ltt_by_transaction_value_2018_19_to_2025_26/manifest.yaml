@@ -2,18 +2,19 @@ source_id: wra
 package_id: wra-residential-ltt-by-transaction-value-2018-19-to-2025-26
 dataset: wra_wra-residential-ltt-by-transaction-value-2018-19-to-2025-26
 source_page: https://stats.gov.wales/en-GB/87f35981-6ca5-40fc-a312-e47bf638a104/start
-table: Residential Land Transaction Tax statistics, by transaction type, transaction value, measure and effective date (StatsWales, Welsh Revenue Authority)
+table: Residential Land Transaction Tax statistics, by transaction type, transaction
+  value, measure and effective date (StatsWales, Welsh Revenue Authority)
 publisher: Welsh Revenue Authority (a non-ministerial department of the Welsh Government)
 license: Open Government Licence v3.0
 license_url: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
 attribution: 'Source: Welsh Revenue Authority, Residential Land Transaction Tax statistics
-  by transaction type, transaction value, measure and effective date (StatsWales, revision
-  16, 20 November 2026). Contains public sector information licensed under the Open
-  Government Licence v3.0.'
-license_evidence: 'The StatsWales dataset page links to the GOV.WALES copyright statement
+  by transaction type, transaction value, measure and effective date (StatsWales,
+  revision 16, 20 November 2026). Contains public sector information licensed under
+  the Open Government Licence v3.0.'
+license_evidence: The StatsWales dataset page links to the GOV.WALES copyright statement
   (https://www.gov.wales/copyright-statement), which releases the content under the
-  Open Government Licence version 3.0 unless stated otherwise; the page states no other
-  terms.'
+  Open Government Licence version 3.0 unless stated otherwise; the page states no
+  other terms.
 license_verified_at: '2026-12-21'
 files:
   2026:
@@ -22,14 +23,19 @@ files:
     sha256: ae473a5754951bf23a47b6dd982c784a997b06cee1a7f636d84528f11deac064
     size_bytes: 1333557
     fetched_at: '2026-12-21T12:32:45+00:00'
+    storage:
+      r2:
+        provider: r2
+        bucket: ledger-raw
+        key: raw/uk/wra/wra-residential-ltt-by-transaction-value-2018-19-to-2025-26/2026/ae473a5754951bf23a47b6dd982c784a997b06cee1a7f636d84528f11deac064/statswales_ltt_residential_by_transaction_value.csv
+        uri: r2://ledger-raw/raw/uk/wra/wra-residential-ltt-by-transaction-value-2018-19-to-2025-26/2026/ae473a5754951bf23a47b6dd982c784a997b06cee1a7f636d84528f11deac064/statswales_ltt_residential_by_transaction_value.csv
 registration_kind: source_facts
 provenance_notes: 'StatsWales ''Residential Land Transaction Tax statistics, by transaction
-  type, transaction value, measure and effective date'' (Welsh Revenue Authority, accredited
-  official statistics from LTT returns), the whole dataset as one CSV export from the
-  StatsWales API: revision 16, published 20 November 2026 (first published 29 September
-  2025; StatsWales schedules the next update for 23 December 2026). Financial years,
-  quarters and months from April 2018 by effective date; the markers are words in a
-  Notes column. The API regenerates the export, so this registration pins the bytes
-  of one fetch. Licence: Open Government Licence v3.0 (the dataset page links to the
-  GOV.WALES copyright statement). Parsed for chronicle#501 item 2 (packages/wra/residential_ltt_by_transaction_value_2018_19_to_2025_26).
-  Not yet uploaded to R2.'
+  type, transaction value, measure and effective date'' (Welsh Revenue Authority,
+  accredited official statistics from LTT returns), the whole dataset as one CSV export
+  from the StatsWales API: revision 16, published 20 November 2026 (first published
+  29 September 2025; StatsWales schedules the next update for 23 December 2026). Financial
+  years, quarters and months from April 2018 by effective date; the markers are words
+  in a Notes column. The API regenerates the export, so this registration pins the
+  bytes of one fetch. Licence: Open Government Licence v3.0 (the dataset page links
+  to the GOV.WALES copyright statement). Parsed for chronicle#501 item 2 (packages/wra/residential_ltt_by_transaction_value_2018_19_to_2025_26).'
