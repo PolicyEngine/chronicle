@@ -1831,8 +1831,8 @@ def build_lbtt() -> str:
     the non-residential and lease tables (4.1 to 5.4); the local authority tables (7.1
     to 7.8); and the charts. No table gives the buyer's age.
 
-    Time basis: {RS_TIME_BASIS} HMRC's and the WRA's statistics count transactions by
-    their effective date instead. Each year is stored by its opening year (2024/25 is
+    Time basis: {RS_TIME_BASIS} The WRA's statistics count transactions by their
+    effective date instead. Each year is stored by its opening year (2024/25 is
     fiscal_year 2024).
 
     Quirks: Table 2.2 prints 103,390 for 2017/18's total returns, where its bands add to

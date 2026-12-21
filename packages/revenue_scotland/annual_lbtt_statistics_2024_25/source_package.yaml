@@ -22,9 +22,9 @@
 #
 # Time basis: Returns Revenue Scotland received in the financial year (by the date the
 # return was received, not the transaction's effective date) and the tax declared due on
-# them, as at 31 May 2025, when the data were extracted (Contents notes 1 and 2). HMRC's
-# and the WRA's statistics count transactions by their effective date instead. Each year
-# is stored by its opening year (2024/25 is fiscal_year 2024).
+# them, as at 31 May 2025, when the data were extracted (Contents notes 1 and 2). The
+# WRA's statistics count transactions by their effective date instead. Each year is stored
+# by its opening year (2024/25 is fiscal_year 2024).
 #
 # Quirks: Table 2.2 prints 103,390 for 2017/18's total returns, where its bands add to
 # 103,920 and Tables 1.2 and 3.2 print 103,930 (column L is not ported); the Contents

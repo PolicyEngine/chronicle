@@ -223,7 +223,7 @@ Dwelling Supplement (ADS), which began on 1 April 2016.
 ### Time basis
 
 Returns received in the financial year, by the date Revenue Scotland received each
-return, and the tax declared due on them, as at 31 May 2025. HMRC and the WRA count
+return, and the tax declared due on them, as at 31 May 2025. The WRA counts
 transactions by their effective date. The ADS reclaimed and the repayment claims count
 claims received up to 31 May 2025. Later claims revise them, mainly for 2023/24 and
 2024/25.
