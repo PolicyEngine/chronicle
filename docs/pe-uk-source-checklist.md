@@ -776,6 +776,15 @@ contracts, parity checks and caveats are in
   2024/25 by the date the return was received: LBTT and returns by type of transaction and
   by residential band, the Additional Dwelling Supplement and reliefs. No annual edition
   for 2025/26 exists yet.
+- **Scotland, 2025/26 by month** (`revenue-scotland-monthly-lbtt-statistics-2026-11`, 204
+  facts): Revenue Scotland's LBTT monthly statistics for November 2026, Tables 2 and 3,
+  for each month of 2025/26 (provisional): residential returns and LBTT excluding ADS by
+  residential band, and the Additional Dwelling Supplement on all returns.
+- **Scotland, First-Time Buyer Relief by month**
+  (`revenue-scotland-lbtt-first-time-buyer-relief-2026-09`, 72 facts): Revenue Scotland's
+  First Time Buyer Relief data for September 2026, for each month of 2024/25 and 2025/26:
+  the claims, which the annual workbook does not count, their estimated cost and the LBTT
+  excluding ADS declared due on them.
 - Neither devolved publisher has a table by the buyer's age.
 
 ## Consumer contracts

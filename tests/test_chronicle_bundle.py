@@ -745,8 +745,13 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         # 2025-26 (StatsWales). Item 3 adds 498 Scottish returns: Revenue
         # Scotland's Annual LBTT Statistics 2024/25, Tables 1.1 to 3.3 and 6.1 to
         # 6.3, 2015/16 to 2024/25. Measured with small bundles at bundle year
-        # 2023: no new geography key, duplicate key or warning.
-        "fact_count": 2430319,
+        # 2023: no new geography key, duplicate key or warning. For 2025/26,
+        # which no annual edition covers yet, item 3 adds 204 more: Revenue
+        # Scotland's monthly LBTT statistics, Tables 2 and 3, by month; and 72
+        # from its First Time Buyer Relief data, by month of 2024/25 and
+        # 2025/26. Measured the same way: no new geography key, duplicate key
+        # or warning.
+        "fact_count": 2430595,
         # The same change adds 82,064 geography keys: 46,363 Scottish 2022
         # output areas (UV404), 35,673 LSOA-level keys from the DESNZ LSOA
         # workbooks (Scotland's data zones already exist), the 26 Northern
@@ -959,8 +964,9 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         # MHCLG's 2025-26 Table 10 adds one, for 2025-26's area Band D.
         # NZ adds Vote Revenue and two MSD subnational packages.
         # chronicle#501 adds HMRC's 2025-26 stamp tax edition, the WRA's
-        # residential LTT and Revenue Scotland's annual LBTT statistics.
-        "source_package_count": 579,
+        # residential LTT and Revenue Scotland's annual LBTT statistics, monthly
+        # LBTT statistics and First Time Buyer Relief data.
+        "source_package_count": 581,
         # 1 semantic-duplicate warning, plus the publisher wording Chronicle
         # keeps as published: values two packages word differently, groupby
         # rows that drift inside one package (chronicle#265, #266), and the
@@ -1013,14 +1019,14 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
             assert row["aggregate_fact_key"].startswith("ledger.aggregate_fact.v2:")
             assert row["semantic_fact_key"].startswith("ledger.semantic_fact.v2:")
     # The same count as the summary's and the coverage's fact_count pins.
-    assert row_count == 2430319
+    assert row_count == 2430595
     assert provenance_classes <= {
         "administrative",
         "census",
         "model_output",
         "survey_aggregate",
     }
-    assert source_packages["source_package_count"] == 579
+    assert source_packages["source_package_count"] == 581
     # chronicle#449 adds jct-tax-expenditures-2025 (JCX-45-25, fiscal year
     # 2025), which has no artifact for 2023, like its predecessor. NY DTF's PIT
     # Summary Dataset 2 package has only a tax year 2024 artifact, and
@@ -1072,7 +1078,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         "jct-tax-expenditures-2026",
         "ny-dtf-pit-summary-dataset-2",
     ]
-    assert coverage["fact_count"] == 2430319
+    assert coverage["fact_count"] == 2430595
     assert coverage["counts"]["by_source"] == {
         "bea": 446,
         "bfp_economic_outlook": 5,
@@ -1124,7 +1130,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         "opgroeien_groeipakket": 11,
         "orr": 99,
         "ostbelgien_kindergeld": 35,
-        "revenue_scotland": 498,
+        "revenue_scotland": 774,
         "ros": 168,
         "rsz_annual_wages_key_figures": 252,
         "rsz_employment_daily_wage_class": 34629,
@@ -1182,8 +1188,8 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     # MHCLG's 2025-26 Table 10 adds one.
     # NZ adds three tables across Treasury and MSD.
     # chronicle#501 adds one: the 2025-26 stamp tax edition's tables. Item 2
-    # adds the WRA's CSV and item 3 Revenue Scotland's workbook.
-    assert len(table_counts) == 507
+    # adds the WRA's CSV and item 3 Revenue Scotland's three files.
+    assert len(table_counts) == 509
     assert (
         table_counts[
             "hmrc:Benefits in kind statistics: July 2026, Tables 1 to 4: company car "
@@ -3383,6 +3389,15 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         expected_period_counts[f"fiscal_year:{year}"] += (
             41 if year == 2015 else 50 if year < 2018 else 51
         )
+    # And by month: First-Time Buyer Relief's three measures in each month of
+    # 2024/25 and 2025/26, and in 2025/26 the monthly release's 17 (Table 2's
+    # 12 and Table 3's 5).
+    for index in range(24):
+        year, month = divmod(2024 * 12 + 3 + index, 12)
+        key = f"month:{year}-{month + 1:02d}"
+        expected_period_counts[key] = expected_period_counts.get(key, 0) + (
+            3 if index < 12 else 3 + 17
+        )
     assert coverage["counts"]["by_period"] == expected_period_counts
     # country:NZ: 330 WFF (#209) + 5 national population (#211) + 27 Treasury
     # (#321) + 3,522 IRD I1 (#318) + 510 IRD I2 (#210) + 103 MSD (#319)
@@ -3674,7 +3689,8 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     # chronicle#493 adds 3,154 dwellings (StatsWales's band D composition and
     # CT1 lines E5 and E1).
     # chronicle#501 adds 1,496 returns (HMRC's 2025-26 stamp tax edition), 691
-    # (the WRA's residential LTT) and 498 (Revenue Scotland's LBTT).
+    # (the WRA's residential LTT) and 774 (Revenue Scotland's LBTT: 498
+    # annual, 204 monthly and 72 on First-Time Buyer Relief).
     assert coverage["counts"]["by_entity"] == {
         "benefit_unit": 33645,
         # chronicle#498 adds 592: Table 10's line 4 for 2025-26 and 2026-27.
@@ -3686,7 +3702,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         "institutional_sector": 10118,
         "pension_plan": 2,
         "person": 738133,
-        "return": 18772,
+        "return": 19048,
         "social_protection_scheme": 36,
         # chronicle#447 adds 30,222 district-file tax units: 7,200 (item 2.2),
         # 8,622 (item 2.1) and 14,400 (item 2.3).

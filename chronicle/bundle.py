@@ -395,6 +395,8 @@ UK_BUNDLE_SOURCES = (
     "orr-rail-fares-7180-2026",
     "orr-rail-finance-7223-2024-25",
     "revenue-scotland-annual-lbtt-statistics-2024-25",
+    "revenue-scotland-lbtt-first-time-buyer-relief-2026-09",
+    "revenue-scotland-monthly-lbtt-statistics-2026-11",
     "ros-property-market-report-2025-26",
     "scotgov-adp-caseload-july-2026",
     "scotgov-band-d-council-tax-rates-2026-27",

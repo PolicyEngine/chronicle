@@ -3,9 +3,9 @@
 [chronicle#501](https://github.com/PolicyEngine/chronicle/issues/501) asks for the home
 purchase statistics of the three UK tax areas, for Microcosm's `property_purchases` stage
 (PolicyEngine/microcosm#2225): the purchase rate and the first purchase share of owner
-households, and a check of expected SDLT, LBTT and LTT after the solve. Each section below
-is one package. The statistics are official aggregates under the Open Government Licence
-v3.0; no microdata is read or stored.
+households, and a check of expected SDLT, LBTT and LTT after the solve. Sections 1 to 5
+are one package each. The statistics are aggregates that government bodies publish under
+the Open Government Licence v3.0; no microdata is read or stored.
 
 ## 1. HMRC Annual Stamp Tax Statistics 2025 to 2026
 
@@ -260,36 +260,142 @@ restates (66 checks), except the 2017/18 total of Table 2.2.
 
 ### 2025-26
 
-On 21 December 2026 Revenue Scotland had no annual edition for 2025/26. These releases
-hold 2025-26 figures. None is ported yet:
+On 21 December 2026 Revenue Scotland had no annual edition for 2025/26. Three releases
+hold 2025-26 figures. Sections 4 and 5 port the months of 2025/26 from the first and
+the third:
 
-- The monthly LBTT statistics (November 2026). Table 2 gives residential returns and LBTT
-  excluding ADS by the five bands, month by month from April 2015, with 2025-26
-  provisional. Table 3 gives ADS by month. It has no reliefs and no annual totals. The next
-  release is on 8 January 2027.
+- The monthly LBTT statistics (November 2026), section 4.
 - 'LBTT Forecasting Data – July 2026' (the SFC 2025-26 Q4 tables). Table 7(i) gives
   submissions by £5,000 band, 7(ii) first-time buyer claimants, Table 11 the financial year
   of the effective date, Table 5 ADS by quarter and Table 9 first-time buyer relief by
-  month.
-- The LBTT First Time Buyer Relief data (September 2026): claims and relief by month, in
-  £ thousand.
+  month. Not ported.
+- The LBTT First Time Buyer Relief data (September 2026), section 5.
 
-## 4. A table by the buyer's age
+## 4. Revenue Scotland: LBTT monthly statistics, November 2026
+
+| Package | Facts | File | Publisher, release | sha256 |
+|---|---|---|---|---|
+| `revenue-scotland-monthly-lbtt-statistics-2026-11` | 204 | `monthly_lbtt_statistics_november_2026.ods` (published as 'Monthly LBTT Statistics - November 2026.ods') | Revenue Scotland, [LBTT monthly statistics: November 2026](https://revenue.scot/news-publications/publications/statistics/land-buildings-transaction-tax-statistics/monthly-land-buildings-transaction-tax-lbtt/land-buildings-transaction-tax-lbtt-monthly-4) (official statistics, published in December 2026; the file was saved on 9 December 2026) | `d1ab2322…` |
+
+- The generator asserts every title, note, header and month label it reads, the P on
+  each ported month and the parity rules below.
+- `tests/test_source_uk_501_scotland_monthly.py` re-reads the file with pandas' ODF
+  reader. Each fact must be the cell in its month's row and under its header.
+- Licence: the Contents sheet says 'Crown Copyright. Released under the Open Government
+  Licence.' The revenue.scot footer names the Open Government Licence v3.0.
+
+### What is ported
+
+Each month of 2025/26, April 2025 to March 2026:
+
+| Table | Content | Facts |
+|---|---|---|
+| 2 | Residential conveyance returns received and LBTT excluding ADS, by residential LBTT band and for all bands (without leases) | 144 |
+| 3 | ADS: returns with ADS declared due, gross ADS, returns with a claim for repayment, the repayment claimed and net ADS | 60 |
+
+- **Record sets:** `revenue_scotland.lbtt_monthly_2026_11.table_{2,3}.m{year}_{month}`,
+  one for each table and month.
+- **Periods:** `month` ('2025-04'). The source period label is the printed month
+  without its status ('Apr-25'). Each row's header guard keeps the printed 'Apr-25 P'.
+- **Concepts, bands and dimensions:** those of the annual package. Table 3's facts have
+  no type of transaction, because Table 3 covers ADS on all returns (below).
+- **Not ported:** Table 3's column G, the percentage of residential returns with ADS
+  declared due; Table 1, all notifiable transactions; Tables 4 and 5, non-residential
+  transactions and leases; the months before April 2025, which the annual workbook gives
+  by year, and from April 2026; and the rates and bands.
+
+### Time basis and revisions
+
+Returns received in the month, by the date Revenue Scotland received each return, and
+the tax declared due on them, the same basis as the annual workbook. The release marks
+each month from December 2024 P: provisional for two years and revised every month
+(note 7). ADS repayments are counted in the month the ADS was due, not the month of the
+claim (note 10), so the repayment claimed in 2025/26 can grow as claims arrive, and net
+ADS can fall. The release for December 2026 is due on 8 January 2027.
+
+### Coverage of Table 3
+
+In each ported month, Table 3's net ADS equals Table 1's net ADS liabilities,
+residential and non-residential, and note 4 says a small amount of ADS falls on
+non-residential returns. So Table 3 covers ADS on all returns. The annual workbook's
+Table 3.1 covers residential conveyances only.
+
+### Parity
+
+In each month, the five bands add to Table 2's totals, for returns and for tax (24
+checks); gross ADS is the repayment claimed plus net ADS, and Table 1's residential and
+non-residential ADS add to Table 3's net ADS (24 checks); and Table 3's net ADS equals
+Table 1's (12 checks). April 2025: 8,080 residential returns; £38.5 million LBTT
+excluding ADS; gross ADS of £23.6 million on 1,610 returns; net ADS of £15.0 million.
+
+## 5. Revenue Scotland: LBTT First Time Buyer Relief data, September 2026
+
+| Package | Facts | File | Publisher, release | sha256 |
+|---|---|---|---|---|
+| `revenue-scotland-lbtt-first-time-buyer-relief-2026-09` | 72 | `lbtt_first_time_buyer_relief_data_september_2026.xlsx` (published as 'First Time Buyer Relief data - September 2026.xlsx') | Revenue Scotland, [LBTT statistics page](https://revenue.scot/news-publications/publications/statistics/land-buildings-transaction-tax-statistics-0), under 'Data requests' (published on 19 October 2026 at the Scottish Government's request; data extracted on 7 October 2026) | `2eeb929d…` |
+
+- The annual workbook gives the relief's cost but no count of claims. This file counts
+  the claims month by month. It is ported for 2024/25 and 2025/26, the two years
+  Microcosm reads.
+- The generator asserts the title, headers, notes and month labels it reads.
+  `tests/test_source_uk_501_scotland_monthly.py` re-reads the file with openpyxl.
+- Licence: the file states none. The revenue.scot footer names the Open Government
+  Licence v3.0.
+
+### What is ported
+
+Each month from April 2024 to March 2026 (24 record sets,
+`revenue_scotland.lbtt_ftb_relief_2026_09.m{year}_{month}`):
+
+- the claims for First-Time Buyer Relief: `revenue_scotland.lbtt.returns` for
+  residential conveyances with `lbtt_relief_type: first_time_buyer_relief`;
+- their estimated cost: `revenue_scotland.lbtt.relief_revenue_forgone`, the concept of
+  the annual Table 6.3, with the same relief type;
+- the LBTT excluding ADS declared due on them: `revenue_scotland.lbtt.tax_declared_due`.
+
+Not ported: July 2018 to March 2024, and April to September 2026. The file has no data
+for August 2020 to March 2021 (note 5).
+
+### Time basis and the estimate
+
+Claims in the returns submitted in the month, residential conveyances only, as at 7
+October 2026. The cost is an estimate: the gross LBTT due on the total consideration
+less the net LBTT declared due, set to £0 when below £0 and to £600 when above (note 1).
+Claims whose cost is £0 are left out (note 2). Claims are rounded to the nearest 10 and
+money to the nearest £1,000.
+
+## 6. A table by the buyer's age
 
 Neither devolved publisher has one. None of the 15 LTT datasets on StatsWales is by age,
-and Revenue Scotland's annual workbook has no age table. Microcosm keeps the age pattern of
-HMRC's Table 7.
+and none of Revenue Scotland's three files has an age table. Microcosm keeps the age
+pattern of HMRC's Table 7.
 
-## 5. Routing
+## 7. Routing
 
 `wra` and `revenue_scotland` are in `UK_BUNDLE_SOURCE_PREFIXES` (`chronicle/bundle.py`)
 and in `R2_COUNTRY_PUBLISHERS["uk"]` (`chronicle/artifacts.py`). Their raw files go to R2
 under `raw/uk/wra/…` and `raw/uk/revenue_scotland/…`.
+
+## 8. Rows of the 2026-10-21 amendment
+
+The amendment to `docs/adr-chronicle-facts-only.md` has a row for "A government's
+estimates of the effect of a tax provision or a policy change", which covers relief
+costs. These facts fall in it:
+
+- HMRC's Table 9a amounts relieved by First Time Buyers' Relief (section 1);
+- Revenue Scotland's revenue forgone to reliefs, Tables 6.1 to 6.3 of the annual workbook
+  (section 3);
+- the estimated cost of First-Time Buyer Relief (section 5).
+
+Each follows the row's proposed treatment: it is kept, with the government body that
+published the estimate (HMRC or Revenue Scotland) as publisher. No other row applies.
+StatsWales is the Welsh Government's own site, not a third-party host.
 
 ## Follow-ups
 
 - The WRA's LTT by local authority
   ([01f31768](https://stats.gov.wales/en-GB/01f31768-1255-47be-8233-0f0e31c3d1c8)) and
   Revenue Scotland's local authority Tables 7.1 to 7.8, if Microcosm wants local checks.
-- A 2025-26 source for Scotland, from one of the releases above or the annual edition when
-  Revenue Scotland publishes it.
+- Revenue Scotland's annual LBTT statistics for 2025/26, when published: they give the
+  year that sections 4 and 5 give by month, with the reliefs.
+- A later monthly release, to re-pin the provisional months of 2025/26.

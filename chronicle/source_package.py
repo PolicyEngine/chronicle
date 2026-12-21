@@ -587,6 +587,12 @@ SOURCE_PACKAGE_ALIASES = {
     "revenue-scotland-annual-lbtt-statistics-2024-25": Path(
         "revenue_scotland/annual_lbtt_statistics_2024_25"
     ),
+    "revenue-scotland-lbtt-first-time-buyer-relief-2026-09": Path(
+        "revenue_scotland/lbtt_first_time_buyer_relief_2026_09"
+    ),
+    "revenue-scotland-monthly-lbtt-statistics-2026-11": Path(
+        "revenue_scotland/monthly_lbtt_statistics_2026_11"
+    ),
     "wra-residential-ltt-by-transaction-value-2018-19-to-2025-26": Path(
         "wra/residential_ltt_by_transaction_value_2018_19_to_2025_26"
     ),

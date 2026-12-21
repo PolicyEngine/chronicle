@@ -22,11 +22,19 @@ at England and Northern Ireland (item 1 is in scripts/build_uk_1095_port_package
   Buildings Transaction Tax statistics, 2015-16 to 2024-25: tax declared due and
   returns by transaction type, residential returns and tax by LBTT band, the
   Additional Dwelling Supplement and reliefs.
+- revenue-scotland-monthly-lbtt-statistics-2026-11: Revenue Scotland's monthly LBTT
+  statistics for November 2026, for the months of 2025-26, which no annual edition
+  covers yet: residential returns and tax by LBTT band, and the Additional Dwelling
+  Supplement.
+- revenue-scotland-lbtt-first-time-buyer-relief-2026-09: Revenue Scotland's First Time
+  Buyer Relief data for September 2026, for the months of 2024-25 and 2025-26: the
+  claims, their estimated cost and the tax declared due on them.
 """
 
 from __future__ import annotations
 
 import argparse
+import calendar
 import hashlib
 import textwrap
 from dataclasses import dataclass
@@ -35,7 +43,11 @@ from pathlib import Path
 import yaml
 from openpyxl.utils import get_column_letter
 
-from chronicle.sources.cells import SourceArtifactMetadata, source_cells_from_xlsx
+from chronicle.sources.cells import (
+    SourceArtifactMetadata,
+    source_cells_from_ods,
+    source_cells_from_xlsx,
+)
 from chronicle.sources.rows import (
     source_cells_from_source_rows,
     source_rows_from_delimited_text,
@@ -1577,13 +1589,28 @@ def check_lbtt_parity(cells: dict) -> dict[str, int]:
 
 def lbtt_measure(table: LbttTable, column: LbttColumn, year: int, ordinal: int) -> dict:
     label = rs_label(year)
-    filters = dict(column.filters)
-    concept = f"revenue_scotland.lbtt.{column.concept}"
     notes = (
         f"{RS_RELEASE}, {table.sheet}, column {column.column} "
         f"('{one_line(column.header)}'), {label}. {CONCEPT_NOTES[column.concept]} "
         f"{RS_TIME_BASIS} {RS_ROUNDING}"
     )
+    return measure_spec(
+        column, label, ordinal, table.header_row, RS_PAGE, notes, 1_000_000
+    )
+
+
+def measure_spec(
+    column: LbttColumn,
+    label: str,
+    ordinal: int,
+    header_row: int,
+    evidence_url: str,
+    notes: str,
+    money_scale: int,
+) -> dict:
+    """One Revenue Scotland column as a measure; money printed in units of money_scale."""
+    filters = dict(column.filters)
+    concept = f"revenue_scotland.lbtt.{column.concept}"
     spec = {
         "measure_id": column.measure_id,
         "label": f"{column.label}, {label}",
@@ -1595,13 +1622,13 @@ def lbtt_measure(table: LbttTable, column: LbttColumn, year: int, ordinal: int) 
         spec["source_column_dimensions"] = filters
     spec.update(
         {
-            "expected_column_header_row": table.header_row,
+            "expected_column_header_row": header_row,
             "expected_column_header": column.header,
             "concept": concept,
             "source_concept": concept,
             "concept_relation": "source_label",
             "concept_authority": "revenue_scotland",
-            "concept_evidence_url": RS_PAGE,
+            "concept_evidence_url": evidence_url,
             "concept_evidence_notes": notes,
             "unit": column.unit,
             "aggregation": "share" if column.unit == "share" else "sum",
@@ -1612,9 +1639,10 @@ def lbtt_measure(table: LbttTable, column: LbttColumn, year: int, ordinal: int) 
         spec["constraints"] = [constraint(key, value) for key, value in filters.items()]
     spec["expected_cell_type"] = "number"
     if column.unit == "gbp":
-        # Excel keeps binary noise in two cells (Table 1.1's 2015/16 total is
-        # 415.90000000000003); rounding to the pound restores the printed value.
-        spec["value_scale"] = 1_000_000
+        # Excel keeps binary noise in two cells of the annual workbook (Table 1.1's
+        # 2015/16 total is 415.90000000000003), and GBP 0.1 million times a million
+        # is not exact; rounding to the pound restores the printed value.
+        spec["value_scale"] = money_scale
         spec["round_to"] = 1
     return spec
 
@@ -1861,7 +1889,809 @@ def build_lbtt() -> str:
     return render(header, payload)
 
 
-BUILDERS = {WRA_DIR: build_ltt, RS_DIR: build_lbtt}
+# ---------------------------------------------------------------- Scotland: 2025/26
+
+# On 21 December 2026 Revenue Scotland had published no annual LBTT statistics for
+# 2025/26 (issue item 3b). The months of 2025/26 come from the monthly release. The
+# First-Time Buyer Relief claims, which the annual workbook does not count, come from
+# the relief data file, for 2024/25 and 2025/26.
+
+MONTH_NAME = (
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December",
+)
+MONTH_ABBR = tuple(name[:3] for name in MONTH_NAME)  # the monthly release's
+
+
+def month_range(
+    first: tuple[int, int], last: tuple[int, int]
+) -> tuple[tuple[int, int], ...]:
+    """Each (year, month) from first to last, both included."""
+    start, stop = first[0] * 12 + first[1] - 1, last[0] * 12 + last[1] - 1
+    return tuple((index // 12, index % 12 + 1) for index in range(start, stop + 1))
+
+
+@dataclass(frozen=True)
+class MonthlyRelease:
+    package_id: str
+    directory: str
+    record_prefix: str
+    page: str
+    release: str
+    vintage: str
+    months: tuple[tuple[int, int], ...]
+    money_scale: int  # money is printed in GBP million or GBP thousand
+    concept_notes: dict[str, str]
+    time_basis: str
+    rounding: str
+    period_notes: str
+
+
+@dataclass(frozen=True)
+class MonthlyTable:
+    sheet: str
+    slug: str
+    title: str  # cell A1
+    applies: str  # cell A2: the notes that apply to the table
+    first_month: tuple[int, int]  # the month in the first row
+    columns: tuple[LbttColumn, ...]
+    # Columns printed but not ported: {column: why}.
+    skipped: tuple[tuple[str, str], ...] = ()
+    coverage: str = ""  # what the table covers, added to each measure's notes
+
+
+RSM = MonthlyRelease(
+    package_id="revenue-scotland-monthly-lbtt-statistics-2026-11",
+    directory="revenue_scotland/monthly_lbtt_statistics_2026_11",
+    record_prefix="revenue_scotland.lbtt_monthly_2026_11",
+    page=(
+        "https://revenue.scot/news-publications/publications/statistics/"
+        "land-buildings-transaction-tax-statistics/"
+        "monthly-land-buildings-transaction-tax-lbtt/"
+        "land-buildings-transaction-tax-lbtt-monthly-4"
+    ),
+    release=(
+        "Revenue Scotland, Land and Buildings Transaction Tax (LBTT) monthly "
+        "statistics, November 2026 (official statistics, published in December 2026)"
+    ),
+    vintage="monthly_lbtt_statistics_2026_11",
+    months=month_range((2025, 4), (2026, 3)),  # 2025/26
+    money_scale=1_000_000,
+    concept_notes={
+        "returns": "LBTT returns received in the month, less returns later voided "
+        "(note 1).",
+        "tax_declared_due": "The total self-reported tax due on the returns received "
+        "in the month (note 2).",
+        "ads_gross_declared_due": "Gross ADS marked as due in the returns received in "
+        "the month (note 9).",
+        "ads_reclaimed": "The repayment of ADS claimed, by the month the ADS was "
+        "originally due, not the month of the claim (note 10), so later claims "
+        "revise it.",
+        "ads_repayment_claims": "Returns with a claim for repayment of ADS, by the "
+        "month the ADS was originally due, not the month of the claim (note 10), so "
+        "later claims revise it.",
+    },
+    time_basis=(
+        "Returns Revenue Scotland received in the month (by the date the return was "
+        "received, not the transaction's effective date: notes 1 and 2 and the Dates "
+        "note) and the tax declared due on them, as in the November 2026 release. The "
+        "release marks each month of 2025/26 P: provisional for two years and revised "
+        "monthly (note 7)."
+    ),
+    rounding=(
+        "Returns to the nearest 10 and tax to the nearest GBP 0.1 million (Contents), "
+        "so parts need not add to totals."
+    ),
+    period_notes=(
+        "Returns received in the month, by the date Revenue Scotland received each "
+        "return, as in the November 2026 release, which marks the month P "
+        "(provisional; note 7)."
+    ),
+)
+RSM_HEADER_ROW, RSM_FIRST_ROW = 4, 5
+RSM_LAST_MONTH = (2026, 11)
+MONTHLY_BANDS = (
+    "Up to £145,000",
+    "£145,001 to £250,000",
+    "£250,001 to £325,000",
+    "£325,001 to £750,000",
+    "Over £750,000",
+)
+# Cells of the Contents and Notes sheets that the notes above cite: the start of each.
+RSM_CITED = {
+    ("Contents", "A1"): "Revenue Scotland - Land and Buildings Transactions Tax "
+    "monthly statistics, November 2026",
+    ("Contents", "A3"): "All figures are rounded to the nearest 10 transactions or "
+    "£0.1 million.",
+    ("Contents", "A19"): "Crown Copyright. Released under the Open Government Licence.",
+    ("Notes", "B4"): "Number of returns refers to returns received during the stated "
+    "month. This excludes returns which were subsequently voided.",
+    ("Notes", "B5"): "Tax liability figures are the total self-reported tax due (£ "
+    "millions) on returns originally received during the stated month.",
+    (
+        "Notes",
+        "B7",
+    ): "Although ADS predominantly applies to Residential transactions, a "
+    "small amount of ADS tax liabilities appears under Non-Residential",
+    (
+        "Notes",
+        "B10",
+    ): "In all tables, data marked P is provisional for 2 years, subject "
+    "to monthly revisions",
+    (
+        "Notes",
+        "B11",
+    ): "In table 3, the count of returns received with ADS marked as due "
+    "includes a small number where the ADS amount is zero.",
+    ("Notes", "B12"): "In table 3, Gross ADS Liabilities refers to gross ADS marked as "
+    "due in returns received during the stated month.",
+    (
+        "Notes",
+        "B13",
+    ): "In table 3, returns where ADS has been reclaimed are reported by "
+    "the month that the ADS was originally due, not the month the reclaim was made.",
+    ("Notes", "B19"): "Data in this release are drawn from Revenue Scotland's tax "
+    "administration systems and classified by the date on which returns were received.",
+}
+# Table 1's columns that the parity checks read, not ported.
+RSM_TABLE_1 = {
+    "D": "Residential ADS Liabilities",
+    "H": "Non-Residential ADS Liabilities",
+    "L": "Net ADS Liabilities",
+}
+
+
+def monthly_band_columns() -> tuple[LbttColumn, ...]:
+    """Table 2's columns B to K: returns, then tax, for each of the five bands."""
+    columns: list[LbttColumn] = []
+    for index, (printed, (value_id, band_label)) in enumerate(
+        zip(MONTHLY_BANDS, LBTT_BANDS, strict=True)
+    ):
+        band = ("lbtt_residential_band", value_id)
+        columns += [
+            LbttColumn(
+                get_column_letter(2 + 2 * index),
+                f"({printed}) Returns Received",
+                f"returns_{value_id}",
+                "returns",
+                f"Residential conveyance returns received, {band_label}",
+                "count",
+                (RES, band),
+            ),
+            LbttColumn(
+                get_column_letter(3 + 2 * index),
+                f"({printed}) Tax Liabilities Excluding ADS",
+                f"tax_declared_due_{value_id}",
+                "tax_declared_due",
+                f"Residential LBTT excluding ADS, {band_label}",
+                "gbp",
+                (RES, EXCL, band),
+            ),
+        ]
+    return tuple(columns)
+
+
+MONTHLY_TABLES = (
+    MonthlyTable(
+        "Table_2",
+        "table_2",
+        "Table 2: Notifiable Residential Transactions, excluding Leases",
+        "[note 1], [note 2], [note 3]and [note 7] in the notes tab apply to this table",
+        (2015, 4),
+        (
+            *monthly_band_columns(),
+            LbttColumn(
+                "L",
+                "Total Returns Received",
+                "returns_all_bands",
+                "returns",
+                "Residential conveyance returns received, all bands",
+                "count",
+                (RES,),
+            ),
+            LbttColumn(
+                "M",
+                "Total Tax Liabilities Excluding ADS",
+                "tax_declared_due_all_bands",
+                "tax_declared_due",
+                "Residential LBTT excluding ADS, all bands",
+                "gbp",
+                (RES, EXCL),
+            ),
+        ),
+        coverage=" Table 2 counts residential conveyances, without leases.",
+    ),
+    MonthlyTable(
+        "Table_3",
+        "table_3",
+        "Table 3: Additional Dwelling Supplement",
+        "[note 1], [note 2], [note 7], [note 8], [note 9] and [note 10] in the notes "
+        "tab apply to this table",
+        (2016, 4),
+        (
+            LbttColumn(
+                "B",
+                "Returns received where ADS was declared due",
+                "ads_declared_due",
+                "returns",
+                "LBTT returns received with ADS declared due",
+                "count",
+                (ADS_DUE,),
+            ),
+            LbttColumn(
+                "C",
+                "Gross ADS Liabilities",
+                "ads_gross_declared_due",
+                "ads_gross_declared_due",
+                "Gross ADS declared due",
+                "gbp",
+            ),
+            LbttColumn(
+                "D",
+                "Returns received where repayment of ADS has been claimed",
+                "ads_repayment_claims",
+                "ads_repayment_claims",
+                "Returns received where repayment of ADS has been claimed",
+                "count",
+            ),
+            LbttColumn(
+                "E",
+                "Repayment claimed of ADS paid",
+                "ads_reclaimed",
+                "ads_reclaimed",
+                "Repayment claimed of ADS paid",
+                "gbp",
+            ),
+            LbttColumn(
+                "F",
+                "Net ADS Liabilities",
+                "net_ads",
+                "tax_declared_due",
+                "Net ADS",
+                "gbp",
+                (NET_ADS,),
+            ),
+        ),
+        (
+            (
+                "G",
+                "the percentage of residential returns received with ADS declared due",
+            ),
+        ),
+        coverage=(
+            " Table 3 covers ADS on all returns: in each ported month its net ADS equals "
+            "Table 1's net ADS liabilities, residential and non-residential (generator "
+            "check), and note 4 says a small amount of ADS falls on non-residential "
+            "returns. The annual workbook's Table 3.1 covers residential conveyances "
+            "only."
+        ),
+    ),
+)
+
+FTB_FILTER = ("lbtt_relief_type", "first_time_buyer_relief")
+FTB = MonthlyRelease(
+    package_id="revenue-scotland-lbtt-first-time-buyer-relief-2026-09",
+    directory="revenue_scotland/lbtt_first_time_buyer_relief_2026_09",
+    record_prefix="revenue_scotland.lbtt_ftb_relief_2026_09",
+    page=(
+        "https://revenue.scot/news-publications/publications/statistics/"
+        "land-buildings-transaction-tax-statistics-0"
+    ),
+    release=(
+        "Revenue Scotland, LBTT First Time Buyer Relief data - September 2026 "
+        "(published on 19 October 2026 under 'Data requests', at the Scottish "
+        "Government's request; data extracted on 7 October 2026)"
+    ),
+    vintage="lbtt_first_time_buyer_relief_2026_09_2026_10_19",
+    months=month_range((2024, 4), (2026, 3)),  # 2024/25 and 2025/26
+    money_scale=1_000,
+    concept_notes={
+        "returns": "Returns submitted in the month that claim First-Time Buyer "
+        "Relief, less those whose estimated cost is GBP 0 (note 2).",
+        "relief_revenue_forgone": "The relief's estimated cost: the gross LBTT due on "
+        "the total consideration less the net LBTT declared due, set to GBP 0 when "
+        "below GBP 0 and to GBP 600 when above GBP 600 (note 1).",
+        "tax_declared_due": "The LBTT excluding ADS declared due on the returns that "
+        "claim the relief.",
+    },
+    time_basis=(
+        "Returns submitted in the month (column A, 'Month of submission'), residential "
+        "conveyances only (note 6), as at 7 October 2026, when the data were "
+        "extracted (note 7)."
+    ),
+    rounding="Claims to the nearest 10 (note 3) and GBP to the nearest 1,000 (note 4).",
+    period_notes=(
+        "Returns submitted in the month, as at 7 October 2026, when the data were "
+        "extracted."
+    ),
+)
+FTB_SHEET = "FTB relief - monthly"
+FTB_TITLE = "LBTT : Number of claims for first-time buyer relief by total consideration"
+FTB_HEADER_ROW = 2
+FTB_COLUMNS = (
+    LbttColumn(
+        "B",
+        "Number of claims for\nfirst-time buyer relief2, 3",
+        "claims",
+        "returns",
+        "Residential conveyance returns claiming First-Time Buyer Relief",
+        "count",
+        (RES, FTB_FILTER),
+    ),
+    LbttColumn(
+        "C",
+        "Estimated1, 4 cost\n(£ thousands)",
+        "estimated_cost",
+        "relief_revenue_forgone",
+        "Estimated cost of First-Time Buyer Relief",
+        "gbp",
+        (FTB_FILTER,),
+    ),
+    LbttColumn(
+        "D",
+        "LBTT excluding ADS declared due4 \n(£ thousands)",
+        "tax_declared_due",
+        "tax_declared_due",
+        "LBTT excluding ADS declared due on the returns claiming First-Time Buyer "
+        "Relief",
+        "gbp",
+        (RES, EXCL, FTB_FILTER),
+    ),
+)
+# The relief was not counted for August 2020 to March 2021 (note 5).
+FTB_GAP = ("A28", "2020/08 to 2021/035")
+# The notes the package cites, by row (column A), each on one line.
+FTB_NOTES = {
+    97: "1) Estimated as the gross LBTT due based on the total consideration minus the "
+    "net LBTT declared due.",
+    98: "When this is less than £0 then the cost is set to £0 and when it is greater "
+    "than £600 then the cost is set to £600.",
+    99: "2) Transactions where the estimated cost equals £0 are excluded.",
+    100: "3) Rounded to the nearest ten transactions.",
+    101: "4) Rounded to the nearest £1,000.",
+    103: "6) Data includes only residential conveyances.",
+    104: "7) Data extracted on 7 October 2026.",
+}
+
+
+def monthly_label(year: int, month: int) -> str:
+    """The monthly release's label for a month, without its status: 'Apr-25'."""
+    return f"{MONTH_ABBR[month - 1]}-{year % 100:02d}"
+
+
+def ftb_label(year: int, month: int) -> str:
+    return f"{year}/{month:02d}"
+
+
+def month_name(year: int, month: int) -> str:
+    """The month dimension's label, one for both packages: 'April 2025'."""
+    return f"{MONTH_NAME[month - 1]} {year}"
+
+
+def rsm_row(table: MonthlyTable, year: int, month: int) -> int:
+    first_year, first_month = table.first_month
+    return RSM_FIRST_ROW + (year - first_year) * 12 + month - first_month
+
+
+def month_dimensions(
+    columns: tuple[LbttColumn, ...], months: tuple[tuple[int, int], ...]
+) -> tuple[dict, dict]:
+    """Labels for the month dimension and for each filter value the columns use."""
+    used: dict[str, set[str]] = {}
+    for column in columns:
+        for key, value in column.filters:
+            used.setdefault(key, set()).add(value)
+    keys = [key for key in LBTT_DIMENSION_LABELS if key in used]
+    labels = {"revenue_scotland.lbtt_month": "Month"}
+    labels.update({key: LBTT_DIMENSION_LABELS[key] for key in keys})
+    values = {
+        "revenue_scotland.lbtt_month": {
+            f"{year}_{month:02d}": month_name(year, month) for year, month in months
+        }
+    }
+    values.update(
+        {
+            key: {
+                value_id: printed
+                for value_id, printed in LBTT_DIMENSION_VALUE_LABELS[key].items()
+                if value_id in used[key]
+            }
+            for key in keys
+        }
+    )
+    return labels, values
+
+
+def month_record_set(
+    release: MonthlyRelease,
+    slug: str | None,
+    sheet: str,
+    month: tuple[int, int],
+    printed: str,
+    period_label: str,
+    row_number: int,
+    measures: list[dict],
+    guards: list[Flow],
+) -> dict:
+    """One record set per table and month: the month's row, with each column."""
+    year, number = month
+    record_set_id = ".".join(
+        part for part in (release.record_prefix, slug, f"m{year}_{number:02d}") if part
+    )
+    last_day = calendar.monthrange(year, number)[1]
+    return {
+        "record_set_id": record_set_id,
+        "provenance_class": "administrative",
+        "assertion": "observation",
+        "record_set_spec_id": f"{record_set_id}.v1",
+        "source_record_id_prefix": record_set_id,
+        "sheet_name": sheet,
+        "period_type": "month",
+        "period": f"{year}-{number:02d}",
+        "period_coverage": {
+            "start_date": f"{year}-{number:02d}-01",
+            "end_date": f"{year}-{number:02d}-{last_day:02d}",
+            "basis": "calendar",
+            "source_period_label": period_label,
+            "notes": release.period_notes,
+        },
+        **SCOTLAND,
+        "entity": "return",
+        "entity_role": "lbtt_return",
+        "domain": "land_and_buildings_transaction_tax",
+        "groupby_dimension": "revenue_scotland.lbtt_month",
+        "measures": measures,
+        "rows": [
+            {
+                "value_id": f"{year}_{number:02d}",
+                "label": month_name(year, number),
+                "ordinal": 0,
+                "row_number": row_number,
+                "expected_row_header_column": "A",
+                "expected_row_header": printed,
+                "table_record_kind": "total",
+                "guard_cells": guards,
+            }
+        ],
+    }
+
+
+def month_measure(
+    release: MonthlyRelease,
+    sheet: str,
+    header_row: int,
+    column: LbttColumn,
+    month: tuple[int, int],
+    printed: str,
+    ordinal: int,
+    coverage: str = "",
+) -> dict:
+    zero = (
+        " The count includes a small number of returns whose ADS is zero (note 8)."
+        if ADS_DUE in column.filters
+        else ""
+    )
+    notes = (
+        f"{release.release}, {sheet}, column {column.column} "
+        f"('{one_line(column.header)}'), row '{printed}'. "
+        f"{release.concept_notes[column.concept]}{zero}{coverage} "
+        f"{release.time_basis} {release.rounding}"
+    )
+    return measure_spec(
+        column,
+        month_name(*month),
+        ordinal,
+        header_row,
+        release.page,
+        notes,
+        release.money_scale,
+    )
+
+
+def check_monthly_shape(cells: dict) -> None:
+    """Titles, notes, headers and months are where the package reads them, every
+    ported month is provisional (P), and the tables end in November 2026."""
+    for key, text in RSM_CITED.items():
+        assert one_line(str(cells.get(key))).startswith(text), key
+    for column, header in RSM_TABLE_1.items():
+        assert cells.get(("Table_1", f"{column}{RSM_HEADER_ROW}")) == header
+    for table in MONTHLY_TABLES:
+        sheet = table.sheet
+        assert cells.get((sheet, "A1")) == table.title, sheet
+        assert cells.get((sheet, "A2")) == table.applies, sheet
+        assert cells.get((sheet, f"A{RSM_HEADER_ROW}")) == "Month", sheet
+        for column in table.columns:
+            header = cells.get((sheet, f"{column.column}{RSM_HEADER_ROW}"))
+            assert header == column.header, (sheet, column.column, header)
+        for column, _ in table.skipped:
+            assert cells.get((sheet, f"{column}{RSM_HEADER_ROW}")), (sheet, column)
+        for year, month in RSM.months:
+            row = rsm_row(table, year, month)
+            printed = f"{monthly_label(year, month)} P"
+            assert cells.get((sheet, f"A{row}")) == printed, (sheet, row)
+            for column in table.columns:
+                value = cells.get((sheet, f"{column.column}{row}"))
+                assert is_number(value), (sheet, column.column, row, value)
+        last = rsm_row(table, *RSM_LAST_MONTH)
+        assert cells.get((sheet, f"A{last}")) == f"{monthly_label(*RSM_LAST_MONTH)} P"
+        assert cells.get((sheet, f"A{last + 1}")) is None, sheet
+
+
+def check_monthly_parity(cells: dict) -> dict[str, int]:
+    """In each ported month: the bands add to Table 2's totals; gross ADS less the
+    repayment claimed is net ADS; and Table 3's net ADS is Table 1's, residential
+    plus non-residential. Each printed value is rounded, so n parts and their total
+    can differ by up to (n + 1) half units."""
+    counts = {"bands": 0, "parts": 0, "restated": 0}
+    table_2, table_3 = MONTHLY_TABLES
+
+    def close(kind: str, total: float, parts: list, unit: float) -> None:
+        bound = (len(parts) + 1) * unit / 2 + 1e-9
+        assert abs(sum(parts) - total) <= bound, (kind, total, parts)
+        counts[kind] += 1
+
+    for year, month in RSM.months:
+        row_2, row_3 = rsm_row(table_2, year, month), rsm_row(table_3, year, month)
+        t1 = {c: cells[("Table_1", f"{c}{row_2}")] for c in "ADHL"}
+        t2 = {c: cells[("Table_2", f"{c}{row_2}")] for c in "BCDEFGHIJKLM"}
+        t3 = {c: cells[("Table_3", f"{c}{row_3}")] for c in "BCDEF"}
+        assert t1["A"] == f"{monthly_label(year, month)} P"
+        close("bands", t2["L"], [t2[c] for c in "BDFHJ"], 10)
+        close("bands", t2["M"], [t2[c] for c in "CEGIK"], 0.1)
+        close("parts", t3["C"], [t3["E"], t3["F"]], 0.1)
+        close("parts", t3["F"], [t1["D"], t1["H"]], 0.1)
+        assert abs(t3["F"] - t1["L"]) < 1e-6, (year, month)
+        counts["restated"] += 1
+    return counts
+
+
+def build_lbtt_monthly() -> str:
+    entry, content = pinned(RSM.directory)
+    parsed = source_cells_from_ods(content, metadata(entry["filename"]))
+    cells = {(cell.sheet_name, cell.address): cell.raw_value for cell in parsed}
+    check_monthly_shape(cells)
+    parity = check_monthly_parity(cells)
+    record_sets = []
+    for table in MONTHLY_TABLES:
+        guards = [
+            guard("A", 1, table.title, "table title"),
+            guard("A", 2, table.applies, "notes that apply"),
+        ]
+        for year, month in RSM.months:
+            label = monthly_label(year, month)
+            measures = [
+                month_measure(
+                    RSM,
+                    table.sheet,
+                    RSM_HEADER_ROW,
+                    column,
+                    (year, month),
+                    f"{label} P",
+                    ordinal,
+                    table.coverage,
+                )
+                for ordinal, column in enumerate(table.columns)
+            ]
+            record_sets.append(
+                month_record_set(
+                    RSM,
+                    table.slug,
+                    table.sheet,
+                    (year, month),
+                    f"{label} P",
+                    label,
+                    rsm_row(table, year, month),
+                    measures,
+                    guards,
+                )
+            )
+    facts = sum(len(rs["rows"]) * len(rs["measures"]) for rs in record_sets)
+    columns = tuple(column for table in MONTHLY_TABLES for column in table.columns)
+    labels, values = month_dimensions(columns, RSM.months)
+    payload = {
+        "schema_version": "ledger.source_package.v1",
+        "package_id": RSM.package_id,
+        "label": (
+            "Revenue Scotland LBTT monthly statistics, November 2026: residential "
+            "returns received and LBTT excluding ADS by residential LBTT band, and the "
+            "Additional Dwelling Supplement, April 2025 to March 2026"
+        ),
+        "dimension_labels": labels,
+        "dimension_value_labels": values,
+        "artifact": {
+            "source_name": "revenue_scotland",
+            "source_table": "LBTT monthly statistics, November 2026: Tables 2 and 3",
+            "resource_package": "db",
+            "resource_directory": f"data/{RSM.directory}",
+            "manifest": "manifest.yaml",
+            "vintage": RSM.vintage,
+            "extracted_at": EXTRACTED_AT,
+            "extraction_method": (
+                f"ODS used-range cell parse ({entry['publisher_filename']})"
+            ),
+            "parser": "ods_used_range",
+            "artifact_year": 2026,
+        },
+        "record_sets": record_sets,
+    }
+    april = {table.sheet: rsm_row(table, 2025, 4) for table in MONTHLY_TABLES}
+
+    def cell(sheet: str, column: str) -> float:
+        return cells[(sheet, f"{column}{april[sheet]}")]
+
+    header = f"""
+    {RSM.release} ({RSM.page}), for {ISSUE} item 3 (Microcosm's property_purchases
+    stage, PolicyEngine/microcosm#2225). Written by {SCRIPT}. On 21 December 2026
+    Revenue Scotland had published no annual LBTT statistics for 2025/26, so this
+    release gives the months of 2025/26.
+
+    Ported, for each month of 2025/26 (April 2025 to March 2026): Table 2, residential
+    conveyance returns received and LBTT excluding ADS, by residential LBTT band and in
+    all; and Table 3, the Additional Dwelling Supplement: returns with ADS declared due,
+    gross ADS, returns with a claim for repayment, the repayment claimed and net ADS.
+    Not ported: Table 3's column G, {MONTHLY_TABLES[1].skipped[0][1]}; Table 1, all
+    notifiable transactions; Tables 4 and 5, non-residential transactions and leases;
+    the other months (April 2015 to March 2025, which the annual workbook gives by year,
+    and April to November 2026); and the rates and bands. No table gives the buyer's
+    age.
+
+    Time basis: {RSM.time_basis} Each month is a month period ('2025-04'); its source
+    period label is the printed label without the P ('Apr-25'), which each row's
+    header guard keeps.
+
+    Coverage:{MONTHLY_TABLES[1].coverage}
+
+    Parity, asserted by the generator and the tests, in each month: the five bands add
+    to Table 2's totals, for returns and for tax ({parity["bands"]} checks); gross ADS
+    less the repayment claimed is net ADS, and Table 1's residential and non-residential
+    ADS add to it ({parity["parts"]} checks); and Table 3's net ADS equals Table 1's
+    ({parity["restated"]} checks). April 2025: {cell("Table_2", "L"):,} residential
+    returns, GBP {cell("Table_2", "M"):.1f} million LBTT excluding ADS, gross ADS GBP
+    {cell("Table_3", "C"):.1f} million on {cell("Table_3", "B"):,} returns, net ADS GBP
+    {cell("Table_3", "F"):.1f} million. {facts:,} facts.
+    """
+    return render(header, payload)
+
+
+def check_ftb_shape(cells: dict) -> dict[tuple[int, int], int]:
+    """The title, headers and notes are where the package reads them; returns the
+    row of each ported month, which run on without a gap."""
+    sheet = FTB_SHEET
+    assert cells.get((sheet, "A1")) == FTB_TITLE
+    assert cells.get((sheet, f"A{FTB_HEADER_ROW}")) == "Month of submission"
+    for column in FTB_COLUMNS:
+        header = cells.get((sheet, f"{column.column}{FTB_HEADER_ROW}"))
+        assert header == column.header, (column.column, header)
+    assert cells.get((sheet, FTB_GAP[0])) == FTB_GAP[1]
+    for row, text in FTB_NOTES.items():
+        assert one_line(str(cells.get((sheet, f"A{row}")))) == text, row
+    labels = {
+        cells.get((sheet, f"A{row}")): row for row in range(FTB_HEADER_ROW + 1, 96)
+    }
+    rows = {}
+    for year, month in FTB.months:
+        row = labels[ftb_label(year, month)]
+        for column in FTB_COLUMNS:
+            value = cells.get((sheet, f"{column.column}{row}"))
+            assert is_number(value), (column.column, row, value)
+        rows[(year, month)] = row
+    first = rows[FTB.months[0]]
+    assert list(rows.values()) == list(range(first, first + len(rows)))
+    return rows
+
+
+def build_ftb() -> str:
+    entry, content = pinned(FTB.directory)
+    parsed = source_cells_from_xlsx(content, metadata(entry["filename"]))
+    cells = {(cell.sheet_name, cell.address): cell.raw_value for cell in parsed}
+    rows = check_ftb_shape(cells)
+    guards = [
+        guard("A", 1, FTB_TITLE, "table title"),
+        guard("A", 104, cells[(FTB_SHEET, "A104")], "data extraction note"),
+    ]
+    record_sets = []
+    for year, month in FTB.months:
+        label = ftb_label(year, month)
+        measures = [
+            month_measure(
+                FTB, FTB_SHEET, FTB_HEADER_ROW, column, (year, month), label, ordinal
+            )
+            for ordinal, column in enumerate(FTB_COLUMNS)
+        ]
+        record_sets.append(
+            month_record_set(
+                FTB,
+                None,
+                FTB_SHEET,
+                (year, month),
+                label,
+                label,
+                rows[(year, month)],
+                measures,
+                guards,
+            )
+        )
+    facts = sum(len(rs["rows"]) * len(rs["measures"]) for rs in record_sets)
+    labels, values = month_dimensions(FTB_COLUMNS, FTB.months)
+    payload = {
+        "schema_version": "ledger.source_package.v1",
+        "package_id": FTB.package_id,
+        "label": (
+            "Revenue Scotland LBTT First Time Buyer Relief data, September 2026: claims "
+            "for First-Time Buyer Relief, their estimated cost and the LBTT excluding "
+            "ADS declared due on them, by month of submission, April 2024 to March 2026"
+        ),
+        "dimension_labels": labels,
+        "dimension_value_labels": values,
+        "artifact": {
+            "source_name": "revenue_scotland",
+            "source_table": "LBTT First Time Buyer Relief data, September 2026",
+            "resource_package": "db",
+            "resource_directory": f"data/{FTB.directory}",
+            "manifest": "manifest.yaml",
+            "vintage": FTB.vintage,
+            "extracted_at": EXTRACTED_AT,
+            "extraction_method": (
+                f"xlsx used-range cell parse ({entry['publisher_filename']})"
+            ),
+            "parser": "xlsx_used_range",
+            "sheets": [FTB_SHEET],
+            "sheet_name": FTB_SHEET,
+            "artifact_year": 2026,
+        },
+        "record_sets": record_sets,
+    }
+    april = rows[(2024, 4)]
+
+    def cell(column: str) -> int:
+        return cells[(FTB_SHEET, f"{column}{april}")]
+
+    header = f"""
+    {FTB.release} ({FTB.page}), for {ISSUE} item 3 (Microcosm's property_purchases
+    stage, PolicyEngine/microcosm#2225). Written by {SCRIPT}. Revenue Scotland's annual
+    LBTT workbook gives the cost of First-Time Buyer Relief but no count of claims; this
+    file counts them, month by month.
+
+    Ported, for each month of 2024/25 and 2025/26 (April 2024 to March 2026): the claims
+    for First-Time Buyer Relief, their estimated cost and the LBTT excluding ADS
+    declared due on the returns that claim it. Not ported: the months from July 2018 to
+    March 2024 (no data for August 2020 to March 2021, note 5) and from April to
+    September 2026.
+
+    Time basis: {FTB.time_basis} Revenue Scotland's LBTT statistics count returns by
+    the date it received them.
+
+    Estimate: the cost is the gross LBTT due on the total consideration less the net
+    LBTT declared due, set to GBP 0 when below GBP 0 and to GBP 600 when above (note 1),
+    and claims whose cost is GBP 0 are left out (note 2). The cost is a government's
+    estimate of what a tax relief costs. The 2026-10-21 amendment to
+    docs/adr-chronicle-facts-only.md lists such estimates in a row ("A government's
+    estimates of the effect of a tax provision or a policy change"), whose proposed
+    treatment keeps them, with the body that published them (here Revenue Scotland) as
+    publisher.
+
+    April 2024: {cell("B"):,} claims, estimated cost GBP {cell("C"):,} thousand, LBTT
+    excluding ADS GBP {cell("D"):,} thousand. {facts:,} facts.
+    """
+    return render(header, payload)
+
+
+BUILDERS = {
+    WRA_DIR: build_ltt,
+    RS_DIR: build_lbtt,
+    RSM.directory: build_lbtt_monthly,
+    FTB.directory: build_ftb,
+}
 
 
 def main() -> int:
