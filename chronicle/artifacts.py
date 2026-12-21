@@ -56,6 +56,7 @@ R2_COUNTRY_PUBLISHERS = {
             "nrs",
             "obr",
             "ons",
+            "revenue_scotland",
             "ros",
             "scotgov",
             "slc",

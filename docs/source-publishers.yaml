@@ -229,6 +229,13 @@ folders:
     publisher: Ministerium der Deutschsprachigen Gemeinschaft (Belgium)
     status: government
     notes: Published through Ostbelgien Statistik (ostbelgienstatistik.be).
+  revenue_scotland:
+    publisher: Revenue Scotland
+    status: government
+    notes: >-
+      A non-ministerial office of the Scottish Administration, like Registers
+      of Scotland (ros), which collects the devolved Scottish taxes and
+      publishes their official statistics.
   ros:
     publisher: Registers of Scotland
     status: government

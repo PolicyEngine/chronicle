@@ -771,6 +771,12 @@ contracts, parity checks and caveats are in
   (revision 16, 20 November 2026), by transaction value band and transaction type, for the
   financial years 2018-19 to 2025-26 by effective date. StatsWales's 'Revised' marker is
   guarded on every row; the 13 cells it withholds give no fact.
+- **Scotland** (`revenue-scotland-annual-lbtt-statistics-2024-25`, 498 facts): Revenue
+  Scotland's Annual LBTT Statistics 2024/25, Tables 1.1 to 3.3 and 6.1 to 6.3, 2015/16 to
+  2024/25 by the date the return was received: LBTT and returns by type of transaction and
+  by residential band, the Additional Dwelling Supplement and reliefs. No annual edition
+  for 2025/26 exists yet.
+- Neither devolved publisher has a table by the buyer's age.
 
 ## Consumer contracts
 
