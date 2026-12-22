@@ -14,7 +14,10 @@ from urllib.parse import parse_qs, urlsplit
 import pytest
 import yaml
 
-from chronicle.consumer_contract import validate_consumer_fact_contract
+from chronicle.consumer_contract import (
+    consumer_fact_rows,
+    validate_consumer_fact_contract,
+)
 from chronicle.core import validate_facts
 from chronicle.source_package import (
     SOURCE_PACKAGE_ALIASES,
@@ -535,6 +538,23 @@ def test_eurostat_2025_tax_vintage_adds_only_new_coordinates():
         "2025": "p",
     }
     assert {fact.assertion for fact in new_facts} == {"observation"}
+
+
+def test_a_eurostat_row_name_is_not_the_value_its_fact_measures():
+    """The rule ``SourceRecordLayout`` states, on published facts (microcosm#2280)."""
+    facts = _package_outputs("eurostat-gov-10a-taxag-2025")[3]
+    rows = [
+        row
+        for row in consumer_fact_rows(facts)
+        if row["layout"]["groupby_value_id"] == "d51a_c1_be"
+    ]
+
+    assert sorted(row["period"]["value"] for row in rows) == [2022, 2023, 2024, 2025]
+    for row in rows:
+        assert row["layout"]["groupby_dimension"] == "na_item"
+        assert row["layout"]["source_row_id"] == "d51a_c1_be"
+        assert row["dimensions"]["na_item"] == "D51A_C1"
+        assert set(row["dimension_value_labels"]["na_item"]) == {"D51A_C1"}
 
 
 def test_eurostat_2024_esspros_vintage_excludes_overlapping_2023_facts():

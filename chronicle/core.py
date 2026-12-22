@@ -230,6 +230,12 @@ class SourceRecordLayout:
 
     These fields help humans and tools reconstitute compact source tables from
     atomic facts. They are intentionally excluded from stable fact keys.
+
+    ``groupby_value_id`` is the row's own name, and a record set copies it to
+    ``source_row_id`` unless the package's row sets one. When the fact's filters
+    (``dimensions`` in a consumer row) carry ``groupby_dimension``, the value
+    there is what the fact measures: ``D51A_C1``, for the row ``d51a_c1_be``.
+    The row's name counts as the value only when the fact has none.
     """
 
     record_set_id: str | None = None

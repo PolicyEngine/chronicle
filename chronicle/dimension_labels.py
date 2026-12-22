@@ -447,24 +447,26 @@ class DimensionLabelIssue:
 def dimension_label_issues(
     rows: Iterable[Mapping[str, Any]],
 ) -> list[DimensionLabelIssue]:
-    """Check consumer-fact rows the way Microcosm's calibration hierarchy reads them.
+    """Check that consumer-fact rows label what Microcosm's hierarchy reads.
 
     Each row's dimensions (its ``dimensions`` plus ``layout.groupby_dimension``
-    folded in at ``layout.groupby_value_id`` when absent) each need exactly one
+    folded in at ``layout.groupby_value_id`` when absent, the rule
+    :class:`~chronicle.core.SourceRecordLayout` gives) each need exactly one
     non-empty label, read from ``dimension_labels`` or, for the groupby
     dimension, ``layout.groupby_dimension_label``; each value likewise, from
     ``dimension_value_labels`` or, for the groupby value,
-    ``layout.groupby_value_label``. Across *rows*, every dimension id and every
-    value must carry a single label (chronicle#376). A value labelled two ways
-    that only ever appears as a groupby value is reported as
-    ``conflicting_groupby_value_label`` (including the row value of a groupby
-    axis that is also a filter, whose own value the row names and the filter
-    does not), and any other as ``conflicting_dimension_value_label``. Facts a
-    package builds take the register's label for every value it lists, so
-    either code means a value the register does not list, labelled two ways
-    by the package's rows or declarations; both are errors. Issues are
-    aggregated per dimension or value, with a fact count and an example fact
-    key.
+    ``layout.groupby_value_label``. A row's name that differs from the value in
+    ``dimensions`` may go unlabelled here, though Microcosm needs its label
+    where a target takes that name (microcosm#2253). Across *rows*, every
+    dimension id and every value must carry a single label (chronicle#376). A
+    value labelled two ways that only ever appears as a groupby value is
+    reported as ``conflicting_groupby_value_label`` (including a row's name
+    where ``dimensions`` gives another value), and any other as
+    ``conflicting_dimension_value_label``. Facts a package builds take the
+    register's label for every value it lists, so either code means a value the
+    register does not list, labelled two ways by the package's rows or
+    declarations; both are errors. Issues are aggregated per dimension or value,
+    with a fact count and an example fact key.
     """
     missing: dict[tuple[str, str, str | None], list[Any]] = {}
     row_conflicts: dict[tuple[str, str | None], set[str]] = defaultdict(set)
