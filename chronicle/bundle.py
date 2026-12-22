@@ -63,11 +63,13 @@ UK_BUNDLE_SOURCE_PREFIXES = (
     "ofgem",
     "ons",
     "orr",
+    "revenue_scotland",
     "ros",
     "scotgov",
     "slc",
     "voa",
     "welshgov",
+    "wra",
 )
 UK_BUNDLE_SOURCES = (
     "desnz-energy-trends-domestic-electricity-2026",
@@ -197,6 +199,7 @@ UK_BUNDLE_SOURCES = (
     "hmrc-spi-income-by-area-2023-24",
     "hmrc-spi-income-by-region-2023-24",
     "hmrc-stamp-tax-statistics-2024-25",
+    "hmrc-stamp-tax-statistics-2025-26",
     "hmrc-tax-free-childcare-march-2026",
     "hmrc-tobacco-bulletin-july-2026",
     "hmrc-vat-firm-sector-targets-2024-25",
@@ -219,6 +222,9 @@ UK_BUNDLE_SOURCES = (
     "mhclg-council-taxbase-england-2023",
     "mhclg-council-taxbase-england-2024",
     "mhclg-council-taxbase-england-2025",
+    "mhclg-council-taxbase-support-england-2023",
+    "mhclg-council-taxbase-support-england-2024",
+    "mhclg-council-taxbase-support-england-2025",
     "mhclg-ehs-weekly-housing-costs-2023-24",
     "mhclg-epc-d3-domestic-2026-q3",
     "mhclg-land-value-estimates-2023",
@@ -391,6 +397,9 @@ UK_BUNDLE_SOURCES = (
     "orr-government-support-7271-2024-25",
     "orr-rail-fares-7180-2026",
     "orr-rail-finance-7223-2024-25",
+    "revenue-scotland-annual-lbtt-statistics-2024-25",
+    "revenue-scotland-lbtt-first-time-buyer-relief-2026-09",
+    "revenue-scotland-monthly-lbtt-statistics-2026-11",
     "ros-property-market-report-2025-26",
     "scotgov-adp-caseload-july-2026",
     "scotgov-band-d-council-tax-rates-2026-27",
@@ -438,6 +447,7 @@ UK_BUNDLE_SOURCES = (
     "welshgov-household-estimates-mid2024",
     "welshgov-household-projections-2022-based",
     "welshgov-transport-revenue-outturn-2024-25",
+    "wra-residential-ltt-by-transaction-value-2018-19-to-2025-26",
 )
 # Every package under these publisher directories is a New Zealand package:
 # Inland Revenue, MBIE, MSD, Stats NZ and the New Zealand Treasury. "treasury"

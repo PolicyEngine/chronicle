@@ -152,14 +152,16 @@ comment.
 | Scottish Government Council Tax Collection Statistics 2025-26 and 2024-25, publication tables, Figure 1 (CTRR: net amount billed after CTR, excluding water and sewerage; amount received; uncollected; percentage received, by year billed 1999-00 onwards) | `scotgov-council-tax-collection-2025-26` (108), `scotgov-council-tax-collection-2024-25` (104) | 212 | Two vintages of the same table: each year row is restated as at the later 31 March, so 1999-00 to 2024-25 appear in both with different values (`duplicate_semantic_fact_key` warnings by design); consumers pin `source_table`. Scotland row only; per-authority rows on the other worksheets are wave-3 scope. |
 | Scottish Local Government Finance Statistics 2024-25, publication tables: Table 2.11 (CTR funding from SG, final total reduction in liability), Table 2.8 (council tax income after CTR), Table 2.6 (the same income 2020-21 to 2023-24), Chart 2.7 (potential yield by band: billed estimate, CTR, single person discount, exemptions, other discounts, gross), Table 2.10 (average bill before/after CTR 2020-21 to 2024-25) | `scotgov-slgfs-council-tax-2024-25` | 167 | The GBP 389m Scottish CTR cost (Table 2.11, GBP 389,010 thousand) and the GBP 390.3m CTRR-based estimate (Chart 2.7) are both ported. The collection statistics' own page attributes its Figure 9 to this chart. The 32 council rows of Tables 2.8 and 2.11 were added by chronicle#408 (96 facts). |
 | Welsh Government Council tax collection rates 2025-26 and 2024-25, Table 2 (arrears brought forward, prior-year debits/credits, arrears collected and written off, in-year net collectable debit excluding CTRS, amount collected, written off) | `welshgov-council-tax-collection-2025-26` (161), `welshgov-council-tax-collection-2024-25` (161) | 322 | The Total Wales row and, since chronicle#408, the 22 authority rows. Table 1 (percentage rates, including a revised previous-year rate and a memo assumed rate) is outside the amounts-only packages. gov.wales 403s plain fetches (browser headers). |
-| Welsh Government Council Tax Reduction Scheme annual reports 2025-26 and 2024-25 (PDF), Table 2 total value of CTRS awards in Wales, GBP thousand | `welshgov-ctrs-annual-report-2025-26` (2), `welshgov-ctrs-annual-report-2024-25` (2) | 4 | The Welsh CTRS cost: 2023-24 GBP 301,121 thousand, 2024-25 GBP 322,938 thousand (printed in both reports, so consumers selecting 2024-25 pin `source_table`), 2025-26 GBP 347,393 thousand. Publisher PDF parsed with `pdf_text_numbers` (LIHEAP/ISC/PIP precedent). The annex workbooks carry caseloads only. |
-| MHCLG Council Tax levels set by local authorities in England 2025-26, Tables 1-9 (re-issued 22 April 2026 with 2021-22 to 2025-26 revised), Table 1 England summary 2021-22 to 2025-26 (requirement excluding/including parish precepts, parish precepts, taxbase, average Band D) | `mhclg-council-tax-levels-england-summary-2025-26` | 30 | The GBP 44.1bn requirement and 19.3m Band D taxbase. England's LCTS is a taxbase deduction; no LCTS cost in GBP is printed in the workbook, so none is ported. |
+| Welsh Government Council Tax Reduction Scheme annual reports 2025-26 and 2024-25 (PDF), Table 2 total value of CTRS awards in Wales, GBP thousand | `welshgov-ctrs-annual-report-2025-26` (46), `welshgov-ctrs-annual-report-2024-25` (46) | 92 | The Welsh CTRS cost: 2023-24 GBP 301,121 thousand, 2024-25 GBP 322,938 thousand (printed in both reports, so consumers selecting 2024-25 pin `source_table`), 2025-26 GBP 347,393 thousand. Since chronicle#502, also the 22 billing authority rows of both years (88 facts). Publisher PDF parsed with `pdf_text_numbers` (LIHEAP/ISC/PIP precedent). The annex workbooks carry caseloads only. |
+| MHCLG Council Tax levels set by local authorities in England 2025-26, Tables 1-9 (re-issued 22 April 2026 with 2021-22 to 2025-26 revised), Table 1 England summary 2021-22 to 2025-26 (requirement excluding/including parish precepts, parish precepts, taxbase, average Band D) | `mhclg-council-tax-levels-england-summary-2025-26` | 30 | The GBP 44.1bn requirement and 19.3m Band D taxbase. England's LCTS is a taxbase deduction; this workbook prints no LCTS cost in GBP. The Council Taxbase workbooks do (Tables 3.01 to 3.03), and chronicle#502 ports them (see below). |
 | MHCLG Collection rates for council tax and non-domestic rates in England 2025-26 (re-issued 31 July 2026 for Kensington & Chelsea), Table 5 (council tax net collectable debit and amount collected in year, 2021-22 to 2025-26) | `mhclg-council-tax-collection-england-2025-26` | 10 | The England counterpart of the Scottish net billed and Welsh net collectable debit. The 2024-25 release repeats these values for 2021-22 to 2024-25 and adds only 2020-21; Tables 1 (receipts irrespective of year) and 2 (rates by class) are not ported. |
 
-Not ported, no publisher measure found: an England LCTS cost in GBP (MHCLG
-publishes the taxbase deduction, not an amount; not found in the levels or
-taxbase releases checked). Scotland's and Wales's per-authority rows and the
-Welsh rate tables are cheap follow-ups inside the pinned artifacts.
+An England LCTS cost in GBP was listed here as not published. It is: the
+Council Tax Support Data worksheet of each Council Taxbase workbook prints the
+council tax foregone through council tax support (Tables 3.01 to 3.03), by
+band, for England and each billing authority. chronicle#502 ports it with the
+tax base reductions (Tables 3.05 to 3.07); see the section on that PR below.
+The Welsh rate tables are a cheap follow-up inside the pinned artifacts.
 
 Activation in Microcosm is a separate change. The held ids
 `obr.council_tax_{england,scotland,wales}` and `obr.domestic_rates` select
@@ -752,6 +754,60 @@ tax base. Both come from MHCLG's Table 10.
   collection rate and the class O contribution, like line E1. Unlike E1 and E5, both
   lines are after the council tax reduction scheme, as England's net collectable debit
   is. Lines 1, 5 and 6 are not ported.
+
+## Beyond parity — UK home purchase facts (chronicle#501)
+
+Published facts for Microcosm's `property_purchases` stage (PolicyEngine/microcosm#2225):
+home purchases, first purchases and the tax on them, for the three UK tax areas. Field
+contracts, parity checks and caveats are in
+[`docs/data-sources/uk-home-purchase-facts-501.md`](data-sources/uk-home-purchase-facts-501.md).
+
+- **England and Northern Ireland** (`hmrc-stamp-tax-statistics-2025-26`, 1,496 facts):
+  HMRC's Annual Stamp Tax Statistics 2025 to 2026, Tables 2e, 3a, 5a, 6b, 7, 8a, 8b, 9a
+  and 9d, in the layout of `hmrc-stamp-tax-statistics-2024-25` and for both years the
+  edition prints, 2025-26 and 2024-25. The 2024-25 package does not change; where the two
+  editions print 2024-25 differently (Table 7 and Table 2e's last four quarters, now
+  rounded), Chronicle keeps both.
+- **Wales** (`wra-residential-ltt-by-transaction-value-2018-19-to-2025-26`, 691 facts):
+  the Welsh Revenue Authority's residential Land Transaction Tax statistics on StatsWales
+  (revision 16, 20 November 2026), by transaction value band and transaction type, for the
+  financial years 2018-19 to 2025-26 by effective date. StatsWales's 'Revised' marker is
+  guarded on every row; the 13 cells it withholds give no fact.
+- **Scotland** (`revenue-scotland-annual-lbtt-statistics-2024-25`, 498 facts): Revenue
+  Scotland's Annual LBTT Statistics 2024/25, Tables 1.1 to 3.3 and 6.1 to 6.3, 2015/16 to
+  2024/25 by the date the return was received: LBTT and returns by type of transaction and
+  by residential band, the Additional Dwelling Supplement and reliefs. No annual edition
+  for 2025/26 exists yet.
+- **Scotland, 2025/26 by month** (`revenue-scotland-monthly-lbtt-statistics-2026-11`, 204
+  facts): Revenue Scotland's LBTT monthly statistics for November 2026, Tables 2 and 3,
+  for each month of 2025/26 (provisional): residential returns and LBTT excluding ADS by
+  residential band, and the Additional Dwelling Supplement on all returns.
+- **Scotland, First-Time Buyer Relief by month**
+  (`revenue-scotland-lbtt-first-time-buyer-relief-2026-09`, 72 facts): Revenue Scotland's
+  First Time Buyer Relief data for September 2026, for each month of 2024/25 and 2025/26:
+  the claims, which the annual workbook does not count, their estimated cost and the LBTT
+  excluding ADS declared due on them.
+- Neither devolved publisher has a table by the buyer's age.
+
+## Beyond parity — UK council tax support by authority (chronicle#502)
+
+Published facts for Microcosm's council tax check (PolicyEngine/microcosm#2116, reading 5
+on PolicyEngine/microcosm#2123), which needs to separate bills from reductions by
+authority in England and Wales. Field contracts, checks and caveats are in
+[`docs/data-sources/uk-council-tax-support-502.md`](data-sources/uk-council-tax-support-502.md).
+Both sources were already pinned; no raw file is added.
+
+- **England** (`mhclg-council-taxbase-support-england-{2023,2024,2025}`, 17,820 facts
+  each): the Council Tax Support Data worksheet of the Council Taxbase workbooks that
+  `mhclg-council-taxbase-england-{2023,2024,2025}` pin. Tables 3.01 to 3.03, the council
+  tax foregone through council tax support for pensioners, for working age people and in
+  total (GBP, for the fiscal year the form prints), and Tables 3.05 to 3.07, the same as
+  reductions in the tax base (dwelling equivalents, at the CTB count month), by band and
+  in total, for England and its 296 billing authorities, keyed by ONS code. The CTB line
+  packages do not change.
+- **Wales** (`welshgov-ctrs-annual-report-2024-25` and `-2025-26`, 44 more facts each):
+  the 22 billing authority rows of Table 2, total value of CTRS awards, for both years
+  each report prints, keyed by ONS code as the Welsh collection packages' rows are.
 
 ## Consumer contracts
 

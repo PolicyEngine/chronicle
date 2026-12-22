@@ -229,6 +229,13 @@ folders:
     publisher: Ministerium der Deutschsprachigen Gemeinschaft (Belgium)
     status: government
     notes: Published through Ostbelgien Statistik (ostbelgienstatistik.be).
+  revenue_scotland:
+    publisher: Revenue Scotland
+    status: government
+    notes: >-
+      A non-ministerial office of the Scottish Administration, like Registers
+      of Scotland (ros), which collects the devolved Scottish taxes and
+      publishes their official statistics.
   ros:
     publisher: Registers of Scotland
     status: government
@@ -313,3 +320,10 @@ folders:
     notes: >-
       brma_boundaries_2012 is fetched from University of Edinburgh DataShare,
       a third-party host.
+  wra:
+    publisher: Welsh Revenue Authority
+    status: government
+    notes: >-
+      A non-ministerial department of the Welsh Government, which collects
+      Land Transaction Tax. It publishes its official statistics on StatsWales,
+      the Welsh Government's statistics site.

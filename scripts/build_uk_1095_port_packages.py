@@ -8,6 +8,10 @@ under ``db/data``, nothing downloaded and no fact built:
   2025 (the 11 March 2026 corrected tables), Tables 6b, 8a and 8b for both
   financial years the workbook carries, and for PolicyEngine/chronicle#408 item 5
   Tables 7, 3a, 5a, 9a and 9d for both years and the quarterly Table 2e.
+- ``hmrc-stamp-tax-statistics-2025-26``: the 2025 to 2026 edition of the same
+  statistics, the same tables for both years it carries, for
+  PolicyEngine/chronicle#501 item 1. Every way the two editions differ is a field
+  of ``StampEdition``; ``STAMP_EDITIONS`` sets them.
 - the OBR EFO March 2026 receipts package's sheet 3.7 lines, the EFO's only
   breakdown of SDLT receipts (by property type and rate, not by buyer).
 - ``dwp-hbai-summary-fye2025``: Households Below Average Income, the FYE 2025
@@ -24,6 +28,7 @@ drifting.
 from __future__ import annotations
 
 import re
+from dataclasses import dataclass
 from pathlib import Path
 
 import yaml
@@ -107,12 +112,9 @@ def artifact_meta(path: Path) -> SourceArtifactMetadata:
 
 # ----------------------------------------------------------------- HMRC stamps
 
-STAMPS_PACKAGE = ROOT / "packages/hmrc/stamp_tax_statistics_2024_25"
-STAMPS_DATA = ROOT / "db/data/hmrc/stamp_tax_statistics_2024_25"
-STAMPS_ODS = "Annual_Stamps_2024_25_correction.ods"
-STAMPS_PREFIX = "hmrc.stamp_taxes_2024_25"
+# Each edition's package, workbook and layout are a StampEdition (STAMP_EDITIONS,
+# at the end of this section); the code below is shared by every edition.
 STAMPS_URL = "https://www.gov.uk/government/statistics/uk-stamp-tax-statistics"
-STAMPS_YEARS = ((2024, "2024-25"), (2023, "2023-24"))
 
 ENGLAND_AND_NI = {
     "geography_id": "hmrc:england_and_northern_ireland",
@@ -328,13 +330,28 @@ AGE_BANDS = tuple(
 AGE_COLUMNS = "BCDEFGHIJKLMNOP"
 FTBR_LIABILITY = {"exempt": "Exempt transactions", "liable": "Liable transactions"}
 CORPORATE_IN_BANDS = "included_in_price_bands"
-EDITION = "HMRC Annual Stamp Tax Statistics 2024 to 2025 (corrected 11 March 2026)"
 FTBR_2022_THRESHOLDS = (
     "In most cases exempt transactions correspond to purchases below £425,000 and "
     "liable transactions to claims for properties valued between £425,000 and "
     "£625,000 (sheet notes), the thresholds in force from 23 September 2022 to 31 March "
     "2025 (Table 2e notes)."
 )
+FTBR_2025_THRESHOLDS = (
+    "In most cases exempt transactions correspond to purchases below £300,000 and "
+    "liable transactions to claims for properties valued between £300,000 and "
+    "£500,000 (sheet notes), the thresholds in force from 1 April 2025 (Table 2e "
+    "notes)."
+)
+
+
+def ftbr_thresholds(opening_year: int) -> str:
+    """The relief's thresholds for a financial year's 9a and 9d claims (sheet notes).
+
+    Both years of the 2024-25 edition fall under the thresholds of 23 September 2022
+    to 31 March 2025; 2025-26 under those from 1 April 2025.
+    """
+    assert 2023 <= opening_year <= 2025, opening_year
+    return FTBR_2025_THRESHOLDS if opening_year == 2025 else FTBR_2022_THRESHOLDS
 
 
 def is_number(value: object) -> bool:
@@ -494,7 +511,7 @@ def printed_record_sets(
     return record_sets
 
 
-def stamp_table_7(cells, opening_year, label) -> list[dict]:
+def stamp_table_7(cells, edition, opening_year, label) -> list[dict]:
     """Individuals' residential purchases by the first-listed purchaser's age band."""
     sheet = f"Table_7_({label})"
     grid = sheet_grid(cells, sheet)
@@ -508,27 +525,29 @@ def stamp_table_7(cells, opening_year, label) -> list[dict]:
         "nearest 1%."
     )
     assert grid[(8, "A")] == "Price bands"
-    suffix = " transactions" if opening_year == 2023 else ""
+    suffix = edition.table_7_header_suffix.get(opening_year, "")
+    unrounded = opening_year in edition.table_7_unrounded_years
     all_ages = grid[(8, "Q")]
     assert all_ages == f"All ages{suffix}", all_ages
     rows = stamp_band_rows(grid, BANDS_8, 9)
-    # 'All ages' (column Q) restates Table 8a's individuals: exactly in 2023-24, and
-    # to 8a's rounding in 2024-25, where it is also the exact sum of the age columns.
+    # 'All ages' (column Q) restates Table 8a's individuals, exactly or to 8a's
+    # rounding; where the sheet prints unrounded counts it is also the exact sum of
+    # the age columns.
     table_8a = sheet_grid(cells, f"Table_8a_({label})")
     for offset in range(len(rows)):
         printed, restated = grid[(9 + offset, "Q")], table_8a[(8 + offset, "B")]
         assert abs(printed - restated) <= 50, (sheet, offset, printed, restated)
-        if opening_year == 2024:
+        if unrounded:
             assert printed == sum(grid[(9 + offset, c)] for c in AGE_COLUMNS)
     notes = (
-        f"{EDITION}, {sheet} (row 8 header '{{header}}'): residential SDLT "
+        f"{edition.citation}, {sheet} (row 8 header '{{header}}'): residential SDLT "
         "transactions purchased by individuals at £40,000 or above, by the age of the "
         "first-listed purchaser ('Ages are based on the first listed purchaser'). The "
         "sheet notes 'Transactions are rounded to the nearest 100'"
         + (
             "; this sheet prints unrounded counts, including counts under 50 that "
             "its [X] note would withhold, and they are stored as printed. "
-            if opening_year == 2024
+            if unrounded
             else ". "
         )
         + "[X] cells (fewer than 50 transactions or not available) emit no fact."
@@ -554,7 +573,7 @@ def stamp_table_7(cells, opening_year, label) -> list[dict]:
     for measure in measures:
         assert grid[(8, measure["column"])] == measure["expected_column_header"]
     return printed_record_sets(
-        f"{STAMPS_PREFIX}.table_7.individuals.fy{opening_year}",
+        f"{edition.prefix}.table_7.individuals.fy{opening_year}",
         rows,
         measures,
         grid,
@@ -578,7 +597,7 @@ def stamp_table_7(cells, opening_year, label) -> list[dict]:
     )
 
 
-def stamp_table_3a(cells, opening_year, label) -> list[dict]:
+def stamp_table_3a(cells, edition, opening_year, label) -> list[dict]:
     """Transactions, property value and receipts by property type and area."""
     sheet = f"Table_3a_({label})"
     grid = sheet_grid(cells, sheet)
@@ -589,7 +608,7 @@ def stamp_table_3a(cells, opening_year, label) -> list[dict]:
     ), title
     assert grid[(4, "A")] == (
         "Property values and receipts are shown in millions and rounded to the nearest "
-        "£5 million."
+        "£5 million." + edition.table_3a_transactions_note
     )
     table_8 = {
         table: sheet_grid(cells, f"Table_{table}_({label})") for table in ("8a", "8b")
@@ -647,12 +666,18 @@ def stamp_table_3a(cells, opening_year, label) -> list[dict]:
                     6,
                     concept,
                     unit,
-                    f"{EDITION}, {sheet}, column {column} ('{header}'): SDLT "
+                    f"{edition.citation}, {sheet}, column {column} ('{header}'): SDLT "
                     "transactions at £40,000 or above, estimated property value and net "
                     "receipts by property type, by country and within England, region "
                     "(sheet note). Property values and receipts are in millions, rounded "
-                    "to the nearest £5 million; the sheet states no rounding for "
-                    "transactions and they are stored as printed. 'All countries' is "
+                    "to the nearest £5 million; "
+                    + (
+                        "transactions to the nearest 100. "
+                        if edition.table_3a_transactions_note
+                        else "the sheet states no rounding for transactions and they "
+                        "are stored as printed. "
+                    )
+                    + "'All countries' is "
                     "England and Northern Ireland, where SDLT applies; its residential "
                     "and non-residential cells restate Tables 8a and 8b's all-buyer "
                     "totals and are not ported again.",
@@ -668,7 +693,7 @@ def stamp_table_3a(cells, opening_year, label) -> list[dict]:
         ] + rows[0].get("guard_cells", [])
         record_sets.append(
             stamp_record_set(
-                f"{STAMPS_PREFIX}.table_3a.{property_type or 'all_property_types'}"
+                f"{edition.prefix}.table_3a.{property_type or 'all_property_types'}"
                 f".fy{opening_year}",
                 sheet,
                 opening_year,
@@ -686,17 +711,20 @@ def stamp_table_3a(cells, opening_year, label) -> list[dict]:
     return record_sets
 
 
-def stamp_table_5a(cells, opening_year, label) -> list[dict]:
+def stamp_table_5a(cells, edition, opening_year, label) -> list[dict]:
     """Residential SDLT by price band and area; the bands include corporate bodies
     paying the flat rate, which Table 8a reports on a row of its own."""
     sheet = f"Table_5a_({label})"
     grid = sheet_grid(cells, sheet)
     title = grid[(1, "A")]
-    # The 2024-25 sheet's title (and its contents entry) say 2023-24; its own note
-    # says 2024-25, and its totals are Table 8a's 2024-25 totals.
+    # A misdated sheet's title (and its contents entry) give the year before; its own
+    # note gives its year, and its totals are Table 8a's for that year.
+    misdated = opening_year in edition.table_5a_misdated_years
+    title_label = dict(edition.years)[opening_year - 1] if misdated else label
     assert title == (
-        "Table 5a 2023-24: Stamp Duty Land Tax (SDLT) transactions and receipts for "
-        "residential property by price band and by country and within England, region."
+        f"Table 5a {title_label}: Stamp Duty Land Tax (SDLT) transactions and receipts "
+        "for residential property by price band and by country and within England, "
+        "region."
     ), title
     assert grid[(3, "A")] == (
         "This table shows residential SDLT transactions at £40,000 or above, estimated "
@@ -762,7 +790,8 @@ def stamp_table_5a(cells, opening_year, label) -> list[dict]:
                     8,
                     concept,
                     unit,
-                    f"{EDITION}, {sheet}, column {column} ('{header}'): residential "
+                    f"{edition.citation}, {sheet}, column {column} ('{header}'): "
+                    "residential "
                     "SDLT transactions at £40,000 or above, estimated property value and "
                     "net receipts by price band, by country and within England, region "
                     "(sheet note). Property values and receipts in millions, rounded to "
@@ -773,10 +802,10 @@ def stamp_table_5a(cells, opening_year, label) -> list[dict]:
                     "(fewer than 50 transactions, under £2.5 million or not available) "
                     "emit no fact."
                     + (
-                        " The sheet's title and its contents entry say 2023-24; its own "
-                        "note says 2024-25 and its totals are Table 8a's 2024-25 totals, "
-                        "so the period is 2024-25."
-                        if opening_year == 2024
+                        f" The sheet's title and its contents entry say {title_label}; "
+                        f"its own note says {label} and its totals are Table 8a's "
+                        f"{label} totals, so the period is {label}."
+                        if misdated
                         else ""
                     ),
                     ordinal=ordinal,
@@ -784,7 +813,7 @@ def stamp_table_5a(cells, opening_year, label) -> list[dict]:
                 )
             )
         record_sets += printed_record_sets(
-            f"{STAMPS_PREFIX}.table_5a.{slug}.fy{opening_year}",
+            f"{edition.prefix}.table_5a.{slug}.fy{opening_year}",
             rows,
             measures,
             grid,
@@ -807,7 +836,7 @@ def stamp_table_5a(cells, opening_year, label) -> list[dict]:
                     "measures": kept_measures,
                 },
             ),
-            # The note that states the period (the title does not, in 2024-25).
+            # The note that states the period (a misdated title does not).
             extra_guards=[
                 {
                     "column": "A",
@@ -875,7 +904,7 @@ FTBR_MEASURES = (
 )
 
 
-def stamp_table_9a(cells, opening_year, label) -> dict:
+def stamp_table_9a(cells, edition, opening_year, label) -> dict:
     """First Time Buyers' Relief claims by country and, within England, region."""
     sheet = f"Table_9a_({label})"
     grid = sheet_grid(cells, sheet)
@@ -911,12 +940,13 @@ def stamp_table_9a(cells, opening_year, label) -> dict:
                 10,
                 concept,
                 unit,
-                f"{EDITION}, {sheet}, column {column} ('{header}'): residential "
+                f"{edition.citation}, {sheet}, column {column} ('{header}'): "
+                "residential "
                 "transactions at £40,000 or above claiming First Time Buyers' Relief, "
                 "by country and within England, region (sheet note). Amounts relieved "
                 "are estimates in millions, rounded to the nearest £1 million; "
                 "transactions to the nearest 100; the average to the nearest £100. "
-                f"{FTBR_2022_THRESHOLDS} The FTBR percentage (column H, text that "
+                f"{ftbr_thresholds(opening_year)} The FTBR percentage (column H, text that "
                 "divides published counts) is not ported.",
                 ordinal=ordinal,
                 scale=scale,
@@ -931,7 +961,7 @@ def stamp_table_9a(cells, opening_year, label) -> dict:
         {"column": "A", "row": 1, "expected_value": title, "label": "table title"}
     ] + rows[0].get("guard_cells", [])
     return stamp_record_set(
-        f"{STAMPS_PREFIX}.table_9a.ftbr.fy{opening_year}",
+        f"{edition.prefix}.table_9a.ftbr.fy{opening_year}",
         sheet,
         opening_year,
         label,
@@ -944,7 +974,7 @@ def stamp_table_9a(cells, opening_year, label) -> dict:
     )
 
 
-def stamp_table_9d(cells, opening_year, label) -> list[dict]:
+def stamp_table_9d(cells, edition, opening_year, label) -> list[dict]:
     """First Time Buyers' Relief claims by the first-listed purchaser's age band."""
     sheet = f"Table_9d_({label})"
     grid = sheet_grid(cells, sheet)
@@ -1000,11 +1030,12 @@ def stamp_table_9d(cells, opening_year, label) -> list[dict]:
                 9,
                 "hmrc.sdlt.ftbr_claims",
                 "count",
-                f"{EDITION}, {sheet}, column {column} ('{printed}'): residential SDLT "
+                f"{edition.citation}, {sheet}, column {column} ('{printed}'): "
+                "residential SDLT "
                 "transactions purchased by individuals claiming First Time Buyers' "
                 "Relief, by age band (years, inclusive), in total and split into "
                 "exempt and liable claims; transactions rounded to the nearest 100. "
-                f"{FTBR_2022_THRESHOLDS} The table's totals are Table 9a's, which "
+                f"{ftbr_thresholds(opening_year)} The table's totals are Table 9a's, which "
                 "counts transactions at £40,000 or above, and its 'All ages' column "
                 "restates them and is not ported again. [X] cells (fewer than 50 "
                 "transactions or not available) emit no fact.",
@@ -1013,7 +1044,7 @@ def stamp_table_9d(cells, opening_year, label) -> list[dict]:
             )
         )
     return printed_record_sets(
-        f"{STAMPS_PREFIX}.table_9d.ftbr.fy{opening_year}",
+        f"{edition.prefix}.table_9d.ftbr.fy{opening_year}",
         rows,
         measures,
         grid,
@@ -1058,10 +1089,15 @@ def ftbr_quarter_notes(year: int, quarter: int) -> str:
             "zero rate threshold £300,000 and maximum price £500,000 to 22 September "
             "2022, and £425,000 and £625,000 from 23 September 2022"
         )
-    else:
+    elif (year, quarter) <= (2025, 1):
         thresholds = (
             "zero rate threshold £425,000 and maximum price £625,000, in force from 23 "
             "September 2022 to 31 March 2025"
+        )
+    else:
+        thresholds = (
+            "zero rate threshold £300,000 and maximum price £500,000, in force from 1 "
+            "April 2025"
         )
     notes = (
         "In most cases exempt transactions are purchases below the zero rate threshold "
@@ -1078,27 +1114,18 @@ def ftbr_quarter_notes(year: int, quarter: int) -> str:
     return notes
 
 
-def stamp_table_2e(cells) -> list[dict]:
-    """Quarterly First Time Buyers' Relief claims, 2017 Q4 to 2025 Q1."""
+def stamp_table_2e(cells, edition) -> list[dict]:
+    """Quarterly First Time Buyers' Relief claims, 2017 Q4 to the edition's last."""
     sheet = "Table_2e"
     grid = sheet_grid(cells, sheet)
     title = grid[(1, "A")]
     assert title == (
         "Table 2e: Quarterly First Time Buyers' Relief (FTBR) claims by Price Band from "
-        "2017 Q4 to 2025 Q1"
+        f"2017 Q4 to {edition.table_2e_last_quarter}"
     ), title
-    assert grid[(4, "A")].endswith(
-        "From 22 Nov 2017 to 22 Sep 2022 this was £300,000. From 23 Sep 2022 to 31 Mar "
-        "2025 this was £425,000"
-    )
-    assert grid[(5, "A")].endswith(
-        "From 22 Nov 2017 to 22 Sep 2022 this was £500,000. From 23 Sep 2022 to 31 Mar "
-        "2025 this was £625,000"
-    )
-    assert grid[(8, "A")] == (
-        "Land transaction taxes were devolved in Scotland in April 2015 and in Wales in "
-        "April 2018."
-    )
+    # The threshold histories and the devolution note, wherever the edition puts them.
+    for note_row, ending in edition.table_2e_notes:
+        assert grid[(note_row, "A")].endswith(ending), (note_row, grid[(note_row, "A")])
     headers = {
         "B": "Estimated amount relieved",
         "C": "Number of FTBR claims",
@@ -1106,14 +1133,20 @@ def stamp_table_2e(cells) -> list[dict]:
         "E": "Liable transactions",
         "F": "FTBR transactions as a percentage of residential transactions",
     }
-    assert {column: grid[(11, column)] for column in headers} == headers
+    header_row = edition.table_2e_header_row
+    assert {column: grid[(header_row, column)] for column in headers} == headers
     record_sets = []
-    row = 12
+    row = header_row + 1
     while grid[(row, "A")] != "End of worksheet":
         printed = grid[(row, "A")]
-        match = re.fullmatch(r"(\d{4}) Q([1-4])", printed)
+        match = re.fullmatch(r"(\d{4}) Q([1-4])( \[revised\])?", printed)
         assert match, printed
         year, quarter = int(match.group(1)), int(match.group(2))
+        revised = match.group(3) is not None
+        # The quarter's label leaves out the '[revised]' marker, so that both
+        # editions label one hmrc.sdlt_quarter value the same way; the header guard
+        # and the period's source label keep the printed text.
+        quarter_label = f"{year} Q{quarter}"
         values = [grid[(row, column)] for column in "BCDEF"]
         if values == ["[X]"] * 5:
             # 2020 Q4 to 2021 Q2: the SDLT holiday (sheet notes).
@@ -1124,12 +1157,12 @@ def stamp_table_2e(cells) -> list[dict]:
         start, end = QUARTER_MONTHS[quarter]
         before_ltt = (year, quarter) < (2018, 2)
         notes = (
-            f"{EDITION}, {sheet}, row '{printed}': residential transactions at £40,000 "
+            f"{edition.citation}, {sheet}, row '{printed}': residential transactions at "
+            "£40,000 "
             "or above benefiting from First Time Buyers' Relief, by quarter, in total "
             "and split into exempt and liable claims; despite the table's title it is "
             "not split by price band. Amounts relieved are estimates in millions, "
-            "rounded to the nearest £1 million; claims to the nearest 100, except that "
-            "2024 Q2 to 2025 Q1 print unrounded, fractional claims, stored as printed. "
+            f"rounded to the nearest £1 million; {edition.table_2e_claims_rounding} "
             f"{ftbr_quarter_notes(year, quarter)} The percentage of residential "
             "transactions (column F, text that divides published counts) is not ported."
             + (
@@ -1138,14 +1171,20 @@ def stamp_table_2e(cells) -> list[dict]:
                 if before_ltt
                 else ""
             )
+            + (
+                " HMRC marks this quarter revised ('[revised]'), which the period's "
+                "source label keeps."
+                if revised
+                else ""
+            )
         )
         measures = [
             stamp_measure(
                 measure_id,
-                f"First Time Buyers' Relief: {headers[column].lower()}, {printed}",
+                f"First Time Buyers' Relief: {headers[column].lower()}, {quarter_label}",
                 column,
                 headers[column],
-                11,
+                header_row,
                 concept,
                 unit,
                 notes,
@@ -1192,7 +1231,7 @@ def stamp_table_2e(cells) -> list[dict]:
         ]
         record_sets.append(
             stamp_record_set(
-                f"{STAMPS_PREFIX}.table_2e.ftbr.{year}_q{quarter}",
+                f"{edition.prefix}.table_2e.ftbr.{year}_q{quarter}",
                 sheet,
                 year,
                 printed,
@@ -1212,7 +1251,7 @@ def stamp_table_2e(cells) -> list[dict]:
                     "rows": [
                         {
                             "value_id": f"{year}_q{quarter}",
-                            "label": printed,
+                            "label": quarter_label,
                             "ordinal": 0,
                             "row_number": row,
                             "expected_row_header_column": "A",
@@ -1233,19 +1272,19 @@ def stamp_table_2e(cells) -> list[dict]:
             )
         )
         row += 1
-    assert printed == "2025 Q1"
+    assert re.sub(r" \[revised\]$", "", printed) == edition.table_2e_last_quarter
     return record_sets
 
 
-def build_stamps() -> None:
-    path = STAMPS_DATA / STAMPS_ODS
+def build_stamps(edition: StampEdition, package_dir: Path | None = None) -> None:
+    path = ROOT / "db/data/hmrc" / edition.directory / edition.ods
     # Table 5a's 2023-24 sheet stores some numbers as text ('15800'), so the package
     # parses with numeric-text coercion; no cell the other tables port is text.
     cells = source_cells_from_ods(
         path.read_bytes(), artifact_meta(path), coerce_numeric_text=True
     )
     record_sets = []
-    for opening_year, label in STAMPS_YEARS:
+    for opening_year, label in edition.years:
         # Tables 8a (residential) and 8b (non-residential).
         for table, property_type, title_word in (
             ("8a", "residential", "Residential"),
@@ -1289,8 +1328,7 @@ def build_stamps() -> None:
                         "concept_authority": "hmrc",
                         "concept_evidence_url": STAMPS_URL,
                         "concept_evidence_notes": (
-                            f"HMRC Annual Stamp Tax Statistics 2024 to 2025 (corrected "
-                            f"11 March 2026), {sheet}, column {column} ('{header}'). "
+                            f"{edition.citation}, {sheet}, column {column} ('{header}'). "
                             + (
                                 "Property value is HMRC's estimate. "
                                 if measure_id == "property_value"
@@ -1351,7 +1389,7 @@ def build_stamps() -> None:
                 ]
                 record_sets.append(
                     stamp_record_set(
-                        f"{STAMPS_PREFIX}.table_{table}.{buyer or 'all_buyers'}.fy{opening_year}",
+                        f"{edition.prefix}.table_{table}.{buyer or 'all_buyers'}.fy{opening_year}",
                         sheet,
                         opening_year,
                         label,
@@ -1369,7 +1407,8 @@ def build_stamps() -> None:
         grid = sheet_grid(cells, sheet)
         title = grid[(1, "A")]
         assert title.startswith(
-            f"Table 6b {label}: Higher Rates on Additional Dwellings (HRAD) transactions"
+            f"Table 6b {label}: {edition.table_6b_title_words} on Additional Dwellings "
+            "(HRAD) transactions"
         ), title
         assert grid[(9, "A")] == "Price bands"
         rows = stamp_band_rows(grid, BANDS_6B, 10)
@@ -1446,8 +1485,7 @@ def build_stamps() -> None:
                 "concept_authority": "hmrc",
                 "concept_evidence_url": STAMPS_URL,
                 "concept_evidence_notes": (
-                    f"HMRC Annual Stamp Tax Statistics 2024 to 2025 (corrected 11 March "
-                    f"2026), {sheet}, column {column} ('{header}'). {note}"
+                    f"{edition.citation}, {sheet}, column {column} ('{header}'). {note}"
                     "Residential transactions paying HRAD, by individuals and companies "
                     "alike. " + ROUNDING
                 ),
@@ -1468,7 +1506,7 @@ def build_stamps() -> None:
         ]
         record_sets.append(
             stamp_record_set(
-                f"{STAMPS_PREFIX}.table_6b.hrad.fy{opening_year}",
+                f"{edition.prefix}.table_6b.hrad.fy{opening_year}",
                 sheet,
                 opening_year,
                 label,
@@ -1495,13 +1533,13 @@ def build_stamps() -> None:
         )
 
     # PolicyEngine/chronicle#408 item 5, after chronicle#357's record sets.
-    for opening_year, label in STAMPS_YEARS:
-        record_sets += stamp_table_7(cells, opening_year, label)
-        record_sets += stamp_table_3a(cells, opening_year, label)
-        record_sets += stamp_table_5a(cells, opening_year, label)
-        record_sets.append(stamp_table_9a(cells, opening_year, label))
-        record_sets += stamp_table_9d(cells, opening_year, label)
-    record_sets += stamp_table_2e(cells)
+    for opening_year, label in edition.years:
+        record_sets += stamp_table_7(cells, edition, opening_year, label)
+        record_sets += stamp_table_3a(cells, edition, opening_year, label)
+        record_sets += stamp_table_5a(cells, edition, opening_year, label)
+        record_sets.append(stamp_table_9a(cells, edition, opening_year, label))
+        record_sets += stamp_table_9d(cells, edition, opening_year, label)
+    record_sets += stamp_table_2e(cells, edition)
 
     band_labels = {
         slug: display
@@ -1509,15 +1547,8 @@ def build_stamps() -> None:
     }
     payload = {
         "schema_version": "ledger.source_package.v1",
-        "package_id": "hmrc-stamp-tax-statistics-2024-25",
-        "label": (
-            "HMRC Annual Stamp Tax Statistics 2024 to 2025 (corrected): SDLT transactions, "
-            "property value and receipts by price band and buyer type (Tables 8a, 8b), "
-            "higher rates on additional dwellings (Table 6b), purchases by the purchaser's "
-            "age (Table 7), by country and region (Tables 3a, 5a) and First Time Buyers' "
-            "Relief (Tables 9a, 9d), 2023-24 and 2024-25, and quarterly First Time Buyers' "
-            "Relief, 2017 Q4 to 2025 Q1 (Table 2e)"
-        ),
+        "package_id": edition.package_id,
+        "label": edition.package_label,
         "dimension_labels": STAMP_DIMENSION_LABELS,
         "dimension_value_labels": {
             "sdlt_price_band": band_labels,
@@ -1542,27 +1573,28 @@ def build_stamps() -> None:
         },
         "artifact": {
             "source_name": "hmrc",
-            "source_table": (
-                "UK Stamp Tax Statistics 2024 to 2025, corrected tables (11 March 2026): "
-                "Tables 6b, 8a and 8b"
-            ),
+            "source_table": edition.source_table,
             "resource_package": "db",
-            "resource_directory": "data/hmrc/stamp_tax_statistics_2024_25",
+            "resource_directory": f"data/hmrc/{edition.directory}",
             "manifest": "manifest.yaml",
-            "vintage": "annual_stamp_tax_statistics_2024_25_corrected_2026_03_11",
-            "extracted_at": "2026-10-15",
+            "vintage": edition.vintage,
+            "extracted_at": edition.extracted_at,
             "extraction_method": (
                 "ODS whole-workbook used-range parse with numeric-text coercion"
             ),
             "parser": "ods_numeric_text_used_range",
-            "artifact_year": 2025,
+            "artifact_year": edition.artifact_year,
         },
         "record_sets": record_sets,
     }
-    write_package(STAMPS_PACKAGE, payload, STAMPS_HEADER)
+    write_package(
+        package_dir or ROOT / "packages/hmrc" / edition.directory,
+        payload,
+        edition.header,
+    )
 
 
-STAMPS_HEADER = """\
+STAMPS_HEADER_2024_25 = """\
 # HMRC Annual Stamp Tax Statistics 2024 to 2025, the corrected tables of 11 March 2026
 # (first released 11 December 2025), for PolicyEngine/chronicle#357 item 1. The
 # correction changed only the NRSDLT-overlap percentages in Tables 6b and 6c (column I),
@@ -1638,6 +1670,180 @@ STAMPS_HEADER = """\
 #   artifact's source_table still names Tables 6b, 8a and 8b: it is part of every fact's
 #   key, so changing it would re-key chronicle#357's facts.
 """
+
+STAMPS_HEADER_2025_26 = """\
+# HMRC Annual Stamp Tax Statistics 2025 to 2026 (GOV.UK page of 11 December 2026), for
+# PolicyEngine/chronicle#501 item 1: the tables, layout and record set ids of
+# hmrc-stamp-tax-statistics-2024-25 under the prefix hmrc.stamp_taxes_2025_26, written by
+# the same generator from this edition's workbook. The 2024-25 package is unchanged.
+#
+# Ported, for both financial years the workbook carries (2025-26 and 2024-25, one sheet
+# each): Tables 8a and 8b (SDLT by price band and buyer type), 6b (higher rates on
+# additional dwellings), 7 (individuals' purchases by the first-listed purchaser's age),
+# 3a and 5a (by country and, within England, region), and 9a and 9d (First Time Buyers'
+# Relief by region and by age); and the quarterly Table 2e, 2017 Q4 to 2026 Q1. What is
+# ported from each table, what is not, the coverage (England and Northern Ireland,
+# transactions at GBP 40,000 or above, carried as a constraint on every fact) and the
+# rounding are as in the 2024-25 package's header. Periods are financial years ending in
+# March, stored by the opening year, and Table 2e's calendar quarters.
+#
+# How this edition differs from the 2024-25 edition (each difference is a StampEdition
+# field in scripts/build_uk_1095_port_packages.py):
+# - Table 7 rounds both years to the nearest 100, with [X] for fewer than 50: the
+#   2024-25 edition printed 2024-25 unrounded.
+# - Table 3a's note now says transactions are rounded to the nearest 100.
+# - Table 5a's 2024-25 title gives its own year (the 2024-25 edition's said 2023-24).
+# - Table 6b's title says 'Higher Rate' (was 'Higher Rates').
+# - Table 2e runs to 2026 Q1, with its header on row 13 and its notes rewritten; it
+#   rounds every quarter's claims to the nearest 100 and marks 2023 Q2 to 2025 Q1
+#   '[revised]', which each period's source label keeps (the quarter's row label does
+#   not, so both editions label a quarter alike).
+# - From 1 April 2025 the relief's zero rate threshold is GBP 300,000 and its maximum
+#   price GBP 500,000 (Table 2e notes; Tables 9a and 9d 2025-26 notes), so 2025-26's
+#   exempt and liable claims split there.
+# - The artifact's source_table names every table ported.
+#
+# Both packages carry 2024-25: 792 of their facts share semantic keys, and 102 of those
+# differ, where this edition rounds (Table 7's 98, and Table 2e's 2024 Q2 to 2025 Q1).
+# Six Table 7 cells round below 50 here and print [X]. Microcosm's compile selects the
+# latest vintage of each target shape (chronicle#449).
+"""
+
+
+@dataclass(frozen=True)
+class StampEdition:
+    """One edition of HMRC's Annual Stamp Tax Statistics, and how its workbook reads.
+
+    Every field below the header is a way the editions' layouts or notes differ;
+    the generator's code is shared.
+    """
+
+    package_id: str
+    directory: str  # under packages/hmrc and db/data/hmrc
+    ods: str
+    prefix: str  # record set id prefix
+    years: tuple[tuple[int, str], ...]  # (opening year, sheet label), newest first
+    citation: str  # how concept_evidence_notes name the edition
+    package_label: str
+    source_table: str  # part of every fact's key: never change it for a package
+    vintage: str
+    extracted_at: str
+    artifact_year: int
+    header: str
+    table_6b_title_words: str
+    table_3a_transactions_note: str  # what row 4 adds after the GBP 5 million note
+    table_5a_misdated_years: tuple[int, ...]  # sheets titled with the year before
+    table_7_header_suffix: dict  # {opening year: text after each age header}
+    table_7_unrounded_years: tuple[int, ...]  # sheets that print unrounded counts
+    table_2e_last_quarter: str
+    table_2e_header_row: int
+    table_2e_notes: tuple[tuple[int, str], ...]  # (row, the note's ending)
+    table_2e_claims_rounding: str
+
+
+STAMP_EDITIONS = (
+    StampEdition(
+        package_id="hmrc-stamp-tax-statistics-2024-25",
+        directory="stamp_tax_statistics_2024_25",
+        ods="Annual_Stamps_2024_25_correction.ods",
+        prefix="hmrc.stamp_taxes_2024_25",
+        years=((2024, "2024-25"), (2023, "2023-24")),
+        citation="HMRC Annual Stamp Tax Statistics 2024 to 2025 (corrected 11 March 2026)",
+        package_label=(
+            "HMRC Annual Stamp Tax Statistics 2024 to 2025 (corrected): SDLT transactions, "
+            "property value and receipts by price band and buyer type (Tables 8a, 8b), "
+            "higher rates on additional dwellings (Table 6b), purchases by the purchaser's "
+            "age (Table 7), by country and region (Tables 3a, 5a) and First Time Buyers' "
+            "Relief (Tables 9a, 9d), 2023-24 and 2024-25, and quarterly First Time Buyers' "
+            "Relief, 2017 Q4 to 2025 Q1 (Table 2e)"
+        ),
+        source_table=(
+            "UK Stamp Tax Statistics 2024 to 2025, corrected tables (11 March 2026): "
+            "Tables 6b, 8a and 8b"
+        ),
+        vintage="annual_stamp_tax_statistics_2024_25_corrected_2026_03_11",
+        extracted_at="2026-10-15",
+        artifact_year=2025,
+        header=STAMPS_HEADER_2024_25,
+        table_6b_title_words="Higher Rates",
+        table_3a_transactions_note="",
+        table_5a_misdated_years=(2024,),
+        table_7_header_suffix={2023: " transactions"},
+        table_7_unrounded_years=(2024,),
+        table_2e_last_quarter="2025 Q1",
+        table_2e_header_row=11,
+        table_2e_notes=(
+            (
+                4,
+                "From 22 Nov 2017 to 22 Sep 2022 this was £300,000. From 23 Sep 2022 to "
+                "31 Mar 2025 this was £425,000",
+            ),
+            (
+                5,
+                "From 22 Nov 2017 to 22 Sep 2022 this was £500,000. From 23 Sep 2022 to "
+                "31 Mar 2025 this was £625,000",
+            ),
+            (
+                8,
+                "Land transaction taxes were devolved in Scotland in April 2015 and in "
+                "Wales in April 2018.",
+            ),
+        ),
+        table_2e_claims_rounding=(
+            "claims to the nearest 100, except that 2024 Q2 to 2025 Q1 print "
+            "unrounded, fractional claims, stored as printed."
+        ),
+    ),
+    StampEdition(
+        package_id="hmrc-stamp-tax-statistics-2025-26",
+        directory="stamp_tax_statistics_2025_26",
+        ods="Annual_Stamps_2025_26.ods",
+        prefix="hmrc.stamp_taxes_2025_26",
+        years=((2025, "2025-26"), (2024, "2024-25")),
+        citation="HMRC Annual Stamp Tax Statistics 2025 to 2026 (11 December 2026)",
+        package_label=(
+            "HMRC Annual Stamp Tax Statistics 2025 to 2026: SDLT transactions, property "
+            "value and receipts by price band and buyer type (Tables 8a, 8b), higher "
+            "rates on additional dwellings (Table 6b), purchases by the purchaser's age "
+            "(Table 7), by country and region (Tables 3a, 5a) and First Time Buyers' "
+            "Relief (Tables 9a, 9d), 2024-25 and 2025-26, and quarterly First Time "
+            "Buyers' Relief, 2017 Q4 to 2026 Q1 (Table 2e)"
+        ),
+        source_table=(
+            "UK Stamp Tax Statistics 2025 to 2026 (11 December 2026): Tables 2e, 3a, "
+            "5a, 6b, 7, 8a, 8b, 9a and 9d"
+        ),
+        vintage="annual_stamp_tax_statistics_2025_26_2026_12_11",
+        extracted_at="2026-12-21",
+        artifact_year=2026,
+        header=STAMPS_HEADER_2025_26,
+        table_6b_title_words="Higher Rate",
+        table_3a_transactions_note=" Transactions are rounded to the nearest 100.",
+        table_5a_misdated_years=(),
+        table_7_header_suffix={},
+        table_7_unrounded_years=(),
+        table_2e_last_quarter="2026 Q1",
+        table_2e_header_row=13,
+        table_2e_notes=(
+            (
+                5,
+                "From 22 Nov 2017 to 22 Sep 2022 this was £300,000. From 23 Sep 2022 to "
+                "31 Mar 2025 this was £425,000. From 1 Apr 2025 this was £300,000.",
+            ),
+            (
+                7,
+                "From 22 Nov 2017 to 22 Sep 2022 this was £500,000. From 23 Sep 2022 to "
+                "31 Mar 2025 this was £625,000. From 1 Apr 2025 this was £500,000.",
+            ),
+            (
+                10,
+                "Land transaction taxes were devolved in Scotland in April 2015 and in "
+                "Wales in April 2018.",
+            ),
+        ),
+        table_2e_claims_rounding="claims to the nearest 100.",
+    ),
+)
 
 
 # ------------------------------------------------------------------ OBR 3.7
@@ -2514,7 +2720,8 @@ HBAI_UNCERTAINTY_HEADER = """\
 
 
 if __name__ == "__main__":
-    build_stamps()
+    for stamp_edition in STAMP_EDITIONS:
+        build_stamps(stamp_edition)
     build_obr_3_7()
     build_hbai_summary()
     build_hbai_uncertainty()

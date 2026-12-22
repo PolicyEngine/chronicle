@@ -1,0 +1,38 @@
+source_id: revenue_scotland
+package_id: revenue-scotland-annual-lbtt-statistics-2024-25
+dataset: revenue_scotland_revenue-scotland-annual-lbtt-statistics-2024-25
+source_page: https://revenue.scot/news-publications/publications/statistics/annual-land-buildings-transaction-tax-statistics
+table: Annual Land and Buildings Transaction Tax (LBTT) Statistics 2024/25 - figures
+  and tables (Revenue Scotland, released 25 July 2025)
+publisher: Revenue Scotland (a non-ministerial office of the Scottish Administration)
+license: Open Government Licence v3.0
+license_url: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+attribution: 'Source: Revenue Scotland, Annual Land and Buildings Transaction Tax
+  Statistics 2024/25 (released 25 July 2025). Contains public sector information licensed
+  under the Open Government Licence v3.0.'
+license_evidence: 'The workbook''s Contents sheet states: ''Crown Copyright. Released
+  under the Open Government Licence.'' The footer of revenue.scot, which publishes
+  it, states: ''All content is available under the Open Government Licence v3.0, except
+  for graphic assets and where otherwise stated''.'
+license_verified_at: '2026-12-21'
+files:
+  2025:
+    filename: annual_lbtt_statistics_2024_25_figures_and_tables.xlsx
+    publisher_filename: Annual LBTT Statistics 2024-25 - Figures and Tables.xlsx
+    source_url: https://revenue.scot/sites/default/files/2025-07/Annual%20LBTT%20Statistics%202024-25%20-%20Figures%20and%20Tables.xlsx
+    sha256: e7ded03b3f97c6fcc8e6a39dc64cb97f480c834b46674fa860dee02bde831f14
+    size_bytes: 251708
+    fetched_at: '2026-12-21T12:32:45+00:00'
+    storage:
+      r2:
+        provider: r2
+        bucket: ledger-raw
+        key: raw/uk/revenue_scotland/revenue-scotland-annual-lbtt-statistics-2024-25/2025/e7ded03b3f97c6fcc8e6a39dc64cb97f480c834b46674fa860dee02bde831f14/annual_lbtt_statistics_2024_25_figures_and_tables.xlsx
+        uri: r2://ledger-raw/raw/uk/revenue_scotland/revenue-scotland-annual-lbtt-statistics-2024-25/2025/e7ded03b3f97c6fcc8e6a39dc64cb97f480c834b46674fa860dee02bde831f14/annual_lbtt_statistics_2024_25_figures_and_tables.xlsx
+registration_kind: source_facts
+provenance_notes: 'Revenue Scotland''s Annual Land and Buildings Transaction Tax Statistics
+  2024/25, the figures and tables workbook linked from the publication page (released
+  25 July 2025; data extracted 31 May 2025; returns counted by the date Revenue Scotland
+  received them). It covers 1 April 2015 to 31 March 2025. On 21 December 2026 the
+  page still links this edition: Revenue Scotland had published no annual edition
+  for 2025/26. Parsed for chronicle#501 item 3 (packages/revenue_scotland/annual_lbtt_statistics_2024_25).'
