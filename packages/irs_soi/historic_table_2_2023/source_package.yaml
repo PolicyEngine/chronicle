@@ -976,3 +976,49 @@ record_sets:
         expected_column_header_row: 1
         expected_column_header: A19700
         value_scale: 1000
+      - measure_id: nonrefundable_education_credit_returns
+        label: Returns with nonrefundable education credit
+        ordinal: 57
+        column: DJ
+        source_column_id: N07230
+        expected_column_header_row: 1
+        expected_column_header: N07230
+        concept: irs_soi.returns_with_nonrefundable_education_credit
+        unit: count
+        aggregation: sum
+        expected_cell_type: number
+      - measure_id: nonrefundable_education_credit_amount
+        label: Nonrefundable education credit
+        ordinal: 58
+        column: DK
+        source_column_id: A07230
+        expected_column_header_row: 1
+        expected_column_header: A07230
+        concept: irs_soi.nonrefundable_education_credit
+        unit: usd
+        aggregation: sum
+        value_scale: 1000
+        expected_cell_type: number
+      - measure_id: refundable_education_credit_returns
+        label: Returns with refundable education credit
+        ordinal: 59
+        column: EP
+        source_column_id: N10960
+        expected_column_header_row: 1
+        expected_column_header: N10960
+        concept: irs_soi.returns_with_refundable_education_credit
+        unit: count
+        aggregation: sum
+        expected_cell_type: number
+      - measure_id: refundable_education_credit_amount
+        label: Refundable education credit
+        ordinal: 60
+        column: EQ
+        source_column_id: A10960
+        expected_column_header_row: 1
+        expected_column_header: A10960
+        concept: irs_soi.refundable_education_credit
+        unit: usd
+        aggregation: sum
+        value_scale: 1000
+        expected_cell_type: number

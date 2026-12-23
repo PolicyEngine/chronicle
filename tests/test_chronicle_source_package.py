@@ -1869,8 +1869,8 @@ def test_national_soi_source_package_aliases_validate_fixture_counts():
         "soi-historic-table-2-2023": {
             "record_set_count": 1,
             "row_count": 11,
-            "measure_count": 57,
-            "source_record_count": 627,
+            "measure_count": 61,
+            "source_record_count": 671,
             "source_region_count": 1,
         },
         "soi-historic-table-2-state-broad-2023": {

@@ -1,6 +1,7 @@
 """IRS SOI Historic Table 2 TY2023 national, state broad and state EITC packages.
 
-Each package mirrors its TY2022 twin and reads ``23in55cmcsv.csv``. That file
+The packages mirror TY2022 and add the two education credits for the US.
+Each reads ``23in55cmcsv.csv``. That file
 inserts two columns at DP (N07262/A07262/N07265/A07265 replace N07260/A07260),
 so every column from DP on sits two places right of its TY2022 position. Every
 measure therefore names its CSV variable and guards its header.
@@ -18,11 +19,11 @@ from pathlib import Path
 
 import pytest
 import yaml
-from openpyxl.utils import column_index_from_string
+from openpyxl.utils import column_index_from_string, get_column_letter
 
 from chronicle.core import validate_facts
 from chronicle.source_package import SOURCE_PACKAGE_ALIASES, load_source_package
-from chronicle.sources.cells import validate_source_cells
+from chronicle.sources.cells import build_source_cell_key, validate_source_cells
 from chronicle.sources.rows import validate_source_rows
 from chronicle.suite import build_source_suite
 
@@ -35,7 +36,7 @@ PACKAGES_ROOT = REPO_ROOT / "packages"
 
 # TY2023 package -> (TY2022 twin, fact count)
 PACKAGES = {
-    "soi-historic-table-2-2023": ("soi-historic-table-2", 627),
+    "soi-historic-table-2-2023": ("soi-historic-table-2", 671),
     "soi-historic-table-2-state-broad-2023": (
         "soi-historic-table-2-state-broad-2022",
         3111,
@@ -65,6 +66,12 @@ STATE_BY_FIPS = {
     "47": "TN", "48": "TX", "49": "UT", "50": "VT", "51": "VA", "53": "WA",
     "54": "WV", "55": "WI", "56": "WY",
 }  # fmt: skip
+EDUCATION_CREDITS = {
+    "nonrefundable_education_credit_returns": "N07230",
+    "nonrefundable_education_credit_amount": "A07230",
+    "refundable_education_credit_returns": "N10960",
+    "refundable_education_credit_amount": "A10960",
+}
 # The CSV variable each measure must read, from the IRS documentation guide
 # for the TY2023 state data (23incmdocguide.doc; its TY2022 guide agrees).
 # This is the semantic check: the per-cell test only proves each fact equals
@@ -133,6 +140,7 @@ DOCUMENTED_VARIABLE = {
     "mortgage_interest_paid_amount": "A19300",
     "charitable_returns": "N19700",
     "charitable_amount": "A19700",
+    **EDUCATION_CREDITS,
     "eitc_no_children_claims": "N59661",
     "eitc_no_children_amount": "A59661",
     "eitc_one_child_claims": "N59662",
@@ -178,10 +186,17 @@ def _build(package_id: str, year: int):
 
 
 @pytest.fixture(scope="module")
-def built():
+def national():
+    return _build(NATIONAL, 2023)
+
+
+@pytest.fixture(scope="module")
+def built(national):
     facts_by_package = {}
     for package_id in PACKAGES:
-        rows, cells, facts = _build(package_id, 2023)
+        rows, cells, facts = (
+            national if package_id == NATIONAL else _build(package_id, 2023)
+        )
         assert validate_source_rows(rows).valid
         assert validate_source_cells(cells).valid
         assert validate_facts(facts).valid
@@ -262,6 +277,47 @@ def test_each_fact_is_exactly_one_publisher_cell(built, package_id):
     assert len(seen) == len(built[package_id])
 
 
+def test_education_credits_cite_the_us_cells_and_headers(national):
+    _, cells, facts = national
+    by_key = {build_source_cell_key(cell): cell for cell in cells}
+    header = _header(CSV_2023)
+    publisher = _publisher_rows()
+    credits = {
+        (fact.layout.measure_id, _stub(fact)): fact
+        for fact in facts
+        if fact.layout.measure_id in EDUCATION_CREDITS
+    }
+    assert len(credits) == 44
+    for measure_id, field in EDUCATION_CREDITS.items():
+        column = get_column_letter(header.index(field) + 1)
+        unit, scale = ("count", 1) if field.startswith("N") else ("usd", 1000)
+        for stub in range(11):
+            fact = credits[measure_id, stub]
+            raw = publisher["US", stub][field]
+            cited = {
+                by_key[key].address: by_key[key].raw_value
+                for key in fact.source_cell_keys
+            }
+            assert cited == {f"{column}1": field, f"{column}{stub + 2}": raw}
+            assert fact.layout.source_column_id == field
+            assert fact.measure.unit == unit
+            assert fact.value == raw * scale
+
+
+@pytest.mark.parametrize("field", EDUCATION_CREDITS.values())
+def test_education_credit_guard_rejects_a_shifted_column(national, field):
+    rows, cells, _ = national
+    package = load_source_package(NATIONAL)
+    header = _header(CSV_2023)
+    index = header.index(field)
+    measures = package.record_sets[0].payload["measures"]
+    measure = next(m for m in measures if m["source_column_id"] == field)
+    measure["column"] = get_column_letter(index + 2)
+    error = f"expected column header '{field}', got '{header[index + 1]}'"
+    with pytest.raises(ValueError, match=error):
+        package.build_facts(2023, source_rows=rows, cells=cells)
+
+
 @pytest.mark.parametrize("package_id", sorted(PACKAGES))
 def test_every_measure_column_heads_its_variable(package_id):
     header = _header(CSV_2023)
@@ -304,7 +360,7 @@ def test_documented_variables_cover_exactly_the_packaged_measures():
 def test_packages_mirror_their_2022_twins(package_id):
     """Differential: with year labels removed and each column replaced by the
     variable it heads in its own year's file, the TY2023 declarations equal the
-    TY2022 ones, apart from the header guards TY2023 adds."""
+    TY2022 ones, apart from the new guards and national education credits."""
     twin_id = PACKAGES[package_id][0]
     headers = {2022: _header(CSV_2022), 2023: _header(CSV_2023)}
 
@@ -317,6 +373,12 @@ def test_packages_mirror_their_2022_twins(package_id):
         for record_set in spec["record_sets"]:
             for key in ("record_set_id", "source_record_id_prefix", "period"):
                 assert str(year) in str(record_set.pop(key))
+            if package_id == NATIONAL and year == 2023:
+                record_set["measures"] = [
+                    m
+                    for m in record_set["measures"]
+                    if m["measure_id"] not in EDUCATION_CREDITS
+                ]
             for measure in record_set["measures"]:
                 column = measure.pop("column")
                 variable = headers[year][column_index_from_string(column) - 1]
@@ -355,17 +417,18 @@ def _gap_ok(fact_total: int, published: int, cells: int, unit: str) -> bool:
     return abs(fact_total - published) <= ROUNDING_PER_COUNT_CELL * cells
 
 
-def test_national_agi_bands_add_up_to_the_all_returns_row(built):
+def test_national_agi_bands_add_up_to_the_all_returns_row(national):
     """Invariant: per measure, the ten AGI bands sum to the all-returns fact:
     dollars exactly, rounded counts within their rounding."""
     by_measure: dict[str, dict[str, object]] = {}
-    for fact in built[NATIONAL]:
+    _, _, facts = national
+    for fact in facts:
         entry = by_measure.setdefault(fact.layout.measure_id, {"bands": 0})
         if _stub(fact) == 0:
             entry["total"] = fact
         else:
             entry["bands"] += fact.value
-    assert len(by_measure) == 57
+    assert len(by_measure) == 61
     for measure_id, entry in by_measure.items():
         total = entry["total"]
         assert _gap_ok(entry["bands"], total.value, 11, total.measure.unit), measure_id

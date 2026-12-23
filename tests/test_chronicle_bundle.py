@@ -757,7 +757,9 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         # reports (88). Measured with small bundles at bundle year 2023: no new
         # geography or period key and no new warning; 22 new duplicate keys (see
         # below).
-        "fact_count": 2484143,
+        # Historic Table 2 adds 44 US education credit facts for 2023.
+        # The district package drops the four matching US totals.
+        "fact_count": 2484183,
         # The same change adds 82,064 geography keys: 46,363 Scottish 2022
         # output areas (UV404), 35,673 LSOA-level keys from the DESNZ LSOA
         # workbooks (Scotland's data zones already exist), the 26 Northern
@@ -1030,7 +1032,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
             assert row["aggregate_fact_key"].startswith("ledger.aggregate_fact.v2:")
             assert row["semantic_fact_key"].startswith("ledger.semantic_fact.v2:")
     # The same count as the summary's and the coverage's fact_count pins.
-    assert row_count == 2484143
+    assert row_count == 2484183
     assert provenance_classes <= {
         "administrative",
         "census",
@@ -1089,7 +1091,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         "jct-tax-expenditures-2026",
         "ny-dtf-pit-summary-dataset-2",
     ]
-    assert coverage["fact_count"] == 2484143
+    assert coverage["fact_count"] == 2484183
     assert coverage["counts"]["by_source"] == {
         "bea": 446,
         "bfp_economic_outlook": 5,
@@ -1120,7 +1122,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         "hud": 2652,
         "ici": 12,
         "ird": 4362,
-        "irs_soi": 147098,
+        "irs_soi": 147138,
         "isc": 4,
         "jrc_euromod_be": 90,
         "kff": 52,
@@ -1702,10 +1704,9 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     # chronicle#448's record sets and without the file's EITC total), the
     # TY2023 county file, the four filing-season snapshots beside the week 47
     # snapshot already there (34), and W-2 TY2023. The district file gives
-    # 54,064 district facts (436 districts), and the totals no other package
-    # gives: 1,938 state and 26 United States facts (chronicle#449; 30 before
-    # chronicle#492).
-    assert table_counts["irs_soi:Congressional District Data 2023"] == 56028
+    # 54,064 facts for 436 districts, 1,938 state facts and 22 US facts.
+    # Historic Table 2 supplies the four US education credit totals.
+    assert table_counts["irs_soi:Congressional District Data 2023"] == 56024
     assert table_counts["irs_soi:IRS SOI County Data 2023"] == 6286
     assert table_counts["irs_soi:Filing Season Statistics Table 1"] == 7922
     assert (
@@ -2860,6 +2861,9 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     # each of TY2022 and TY2023).
     expected_period_counts["tax_year:2023"] += 200 - 4
     expected_period_counts["tax_year:2022"] -= 4
+    # Historic Table 2 gives the education credits at all 11 US rows.
+    # The district package drops its four US totals.
+    expected_period_counts["tax_year:2023"] += 44 - 4
     # chronicle#393: the OBR October 2026 EFO packages, by fiscal and calendar year.
     for key, count in {
         "calendar_year:2024": 1,
@@ -3515,9 +3519,9 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     # (microcosm#1888).
     # chronicle#492: IRS SOI Table 1.4 adds 200 (10 measures at 20 AGI rows),
     # and the district file's US totals of the state income tax refunds and
-    # student loan interest lines go (four of TY2022 and four of TY2023; 26
-    # stay for each year).
-    assert coverage["counts"]["by_geography"]["country:0100000US"] == 13532
+    # student loan interest lines go (four each for TY2022 and TY2023).
+    # The education credits add 40 US facts across the ten income bands.
+    assert coverage["counts"]["by_geography"]["country:0100000US"] == 13572
     assert coverage["counts"]["by_geography"]["statistical_scope:ssa:all_areas"] == 4
     # HUD's Picture state file puts its XX rows ("XX Missing") at a scope.
     assert (
@@ -3748,7 +3752,8 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         # Its tax-exempt interest and total pensions add 80 (four measures).
         # chronicle#492: its four more lines add 200 (10 measures), and the
         # district files' US totals of two of the lines take 8 off.
-        "tax_unit": 148403,
+        # The TY2023 education credit counts and amounts add 40 tax unit facts.
+        "tax_unit": 148443,
     }
     assert not coverage["duplicates"]["aggregate_fact_keys"]
     # The same count as the summary's semantic_duplicate_key_count pin.

@@ -1140,14 +1140,13 @@ def test_congressional_district_us_row_is_a_subset_of_historic_table_2(
         if HT2_TO_DISTRICT_IDS.get(measure_id, measure_id) not in district
     }
     assert missing == NOT_READ_BY_DISTRICT[year]
-    assert len(pairs) == 57 - len(missing)
+    assert len(pairs) == {2022: 57, 2023: 61}[year] - len(missing)
     # None of the compared US cells is a fact of the district package.
     assert not {
         HT2_TO_DISTRICT_IDS.get(measure_id, measure_id) for measure_id in pairs
     } & set(us_facts)
-    # The US totals that no other package gives: 30 before Table 1.4 gave the
-    # state income tax refunds and student loan interest pairs (chronicle#492).
-    assert len(us_facts) == 26
+    # Historic Table 2 gives the four US education totals only for TY2023.
+    assert len(us_facts) == {2022: 26, 2023: 22}[year]
     assert {
         measure_id: round(cd / ht2_value, 4)
         for measure_id, (cd, ht2_value) in pairs.items()
