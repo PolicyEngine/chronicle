@@ -436,7 +436,7 @@ def test_be_bundle_sources_cover_every_belgian_publisher_package_on_disk():
     }
     members = {SOURCE_PACKAGE_ALIASES[alias] for alias in BE_BUNDLE_SOURCES}
 
-    assert len(on_disk) == 18
+    assert len(on_disk) == 20
     assert on_disk == {path for path in members if path.parts[0] != "eurostat"}
 
 
