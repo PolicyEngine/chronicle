@@ -153,7 +153,7 @@ TY2023 = DistrictFile(
     above_one_million=470,
     measures=106,
     state_total_facts=1_938,
-    us_total_facts=23,
+    us_total_facts=19,
 )
 FILES = pytest.mark.parametrize(
     "district", [TY2022, TY2023], ids=lambda district: f"ty{district.year}"
@@ -763,7 +763,7 @@ def test_each_package_holds_all_436_districts(district):
     }
     assert {
         2022: (54_500, 56_359),
-        2023: (54_064, 56_025),
+        2023: (54_064, 56_021),
     }[district.year] == (district.district_facts, len(facts))
     by_level: dict[str, set[str]] = defaultdict(set)
     for fact in facts.values():
@@ -1466,8 +1466,8 @@ def test_a_total_stays_only_where_no_other_package_gives_it(district):
     }
     assert kept == totals_in_package
     assert len(kept) == district.state_total_facts + district.us_total_facts
-    # 4,539 state and 84 US totals in TY2022, 4,386 and 83 in TY2023.
-    assert len(dropped) == {2022: 4_623, 2023: 4_469}[district.year]
+    # 4,539 state and 84 US totals in TY2022, 4,386 and 87 in TY2023.
+    assert len(dropped) == {2022: 4_623, 2023: 4_473}[district.year]
     # Each of the 15 pairs is needed: neither a key nor a column removes it.
     assert by_line_only == publication_1304_lines
     assert len(by_line_only) == 15
@@ -1497,6 +1497,9 @@ def test_a_total_stays_only_where_no_other_package_gives_it(district):
         # semantic key.
         "all_returns.us.charitable_amount": False,
         "all_returns.us.charitable_returns": False,
+        # Historic Table 2 reads the US education credits for TY2023.
+        "all_returns.us.nonrefundable_education_credit_returns": district.year == 2022,
+        "all_returns.us.refundable_education_credit_amount": district.year == 2022,
         # Table 1.4 gives the nation's state income tax refunds and student
         # loan interest deduction under the same semantic key (chronicle#492).
         # No package gives the student loan interest deduction of a state.
