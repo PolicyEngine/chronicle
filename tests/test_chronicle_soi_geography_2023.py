@@ -384,7 +384,9 @@ def test_ty2023_district_cells():
     )
     # 106 measures and two for each of nine classes at 436 districts, then the
     # totals that stay: 36 measures and the top class's two at 51 states, and
-    # 22 for the United States. Historic Table 2 gives both education credits.
+    # 22 for the United States: 30 before Table 1.4 gave the state income tax
+    # refunds and student loan interest pairs (chronicle#492), and 26 before
+    # Historic Table 2 gave the two education credit pairs.
     assert len(facts) == (106 + 2 * 9) * 436 + (36 + 2) * 51 + 22 == 56_024
 
 

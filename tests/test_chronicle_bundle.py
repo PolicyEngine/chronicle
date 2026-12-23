@@ -757,8 +757,9 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         # reports (88). Measured with small bundles at bundle year 2023: no new
         # geography or period key and no new warning; 22 new duplicate keys (see
         # below).
-        # Historic Table 2 adds 44 US education credit facts for 2023.
-        # The district package drops the four matching US totals.
+        # Historic Table 2 adds 44 US education credit facts for TY2023, and the
+        # district package drops the four matching US totals. No new geography
+        # or period key, no new duplicate key and no new warning.
         "fact_count": 2484183,
         # The same change adds 82,064 geography keys: 46,363 Scottish 2022
         # output areas (UV404), 35,673 LSOA-level keys from the DESNZ LSOA
@@ -1704,8 +1705,10 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     # chronicle#448's record sets and without the file's EITC total), the
     # TY2023 county file, the four filing-season snapshots beside the week 47
     # snapshot already there (34), and W-2 TY2023. The district file gives
-    # 54,064 facts for 436 districts, 1,938 state facts and 22 US facts.
-    # Historic Table 2 supplies the four US education credit totals.
+    # 54,064 district facts (436 districts), and the totals no other package
+    # gives: 1,938 state and 22 United States facts (chronicle#449; 30 before
+    # chronicle#492, and 26 before Historic Table 2 gave the two education
+    # credit pairs).
     assert table_counts["irs_soi:Congressional District Data 2023"] == 56024
     assert table_counts["irs_soi:IRS SOI County Data 2023"] == 6286
     assert table_counts["irs_soi:Filing Season Statistics Table 1"] == 7922
@@ -3520,7 +3523,8 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     # chronicle#492: IRS SOI Table 1.4 adds 200 (10 measures at 20 AGI rows),
     # and the district file's US totals of the state income tax refunds and
     # student loan interest lines go (four each for TY2022 and TY2023).
-    # The education credits add 40 US facts across the ten income bands.
+    # Historic Table 2's education credits add 44 (four measures at 11 rows),
+    # and the TY2023 district file's four US totals of them go: 40 more.
     assert coverage["counts"]["by_geography"]["country:0100000US"] == 13572
     assert coverage["counts"]["by_geography"]["statistical_scope:ssa:all_areas"] == 4
     # HUD's Picture state file puts its XX rows ("XX Missing") at a scope.
@@ -3752,7 +3756,8 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         # Its tax-exempt interest and total pensions add 80 (four measures).
         # chronicle#492: its four more lines add 200 (10 measures), and the
         # district files' US totals of two of the lines take 8 off.
-        # The TY2023 education credit counts and amounts add 40 tax unit facts.
+        # Historic Table 2's education credits add 44, and the TY2023 district
+        # file's four US totals of them go: 40 more.
         "tax_unit": 148443,
     }
     assert not coverage["duplicates"]["aggregate_fact_keys"]

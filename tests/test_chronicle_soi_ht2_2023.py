@@ -1,10 +1,10 @@
 """IRS SOI Historic Table 2 TY2023 national, state broad and state EITC packages.
 
-The packages mirror TY2022 and add the two education credits for the US.
-Each reads ``23in55cmcsv.csv``. That file
+Each package mirrors its TY2022 twin and reads ``23in55cmcsv.csv``. That file
 inserts two columns at DP (N07262/A07262/N07265/A07265 replace N07260/A07260),
 so every column from DP on sits two places right of its TY2022 position. Every
-measure therefore names its CSV variable and guards its header.
+measure therefore names its CSV variable and guards its header. The national
+package also reads the two education credits, which its TY2022 twin doesn't.
 
 These tests read the publisher CSV with the standard library, so the values
 they check do not depend on Chronicle's own row parser.
@@ -66,11 +66,29 @@ STATE_BY_FIPS = {
     "47": "TN", "48": "TX", "49": "UT", "50": "VT", "51": "VA", "53": "WA",
     "54": "WV", "55": "WI", "56": "WY",
 }  # fmt: skip
+# measure_id -> (IRS variable, concept, label), as the TY2023 congressional
+# district package declares them.
 EDUCATION_CREDITS = {
-    "nonrefundable_education_credit_returns": "N07230",
-    "nonrefundable_education_credit_amount": "A07230",
-    "refundable_education_credit_returns": "N10960",
-    "refundable_education_credit_amount": "A10960",
+    "nonrefundable_education_credit_returns": (
+        "N07230",
+        "irs_soi.returns_with_nonrefundable_education_credit",
+        "Returns with nonrefundable education credit",
+    ),
+    "nonrefundable_education_credit_amount": (
+        "A07230",
+        "irs_soi.nonrefundable_education_credit",
+        "Nonrefundable education credit",
+    ),
+    "refundable_education_credit_returns": (
+        "N10960",
+        "irs_soi.returns_with_refundable_education_credit",
+        "Returns with refundable education credit",
+    ),
+    "refundable_education_credit_amount": (
+        "A10960",
+        "irs_soi.refundable_education_credit",
+        "Refundable education credit",
+    ),
 }
 # The CSV variable each measure must read, from the IRS documentation guide
 # for the TY2023 state data (23incmdocguide.doc; its TY2022 guide agrees).
@@ -140,7 +158,10 @@ DOCUMENTED_VARIABLE = {
     "mortgage_interest_paid_amount": "A19300",
     "charitable_returns": "N19700",
     "charitable_amount": "A19700",
-    **EDUCATION_CREDITS,
+    **{
+        measure_id: variable
+        for measure_id, (variable, _, _) in EDUCATION_CREDITS.items()
+    },
     "eitc_no_children_claims": "N59661",
     "eitc_no_children_amount": "A59661",
     "eitc_one_child_claims": "N59662",
@@ -288,7 +309,7 @@ def test_education_credits_cite_the_us_cells_and_headers(national):
         if fact.layout.measure_id in EDUCATION_CREDITS
     }
     assert len(credits) == 44
-    for measure_id, field in EDUCATION_CREDITS.items():
+    for measure_id, (field, concept, label) in EDUCATION_CREDITS.items():
         column = get_column_letter(header.index(field) + 1)
         unit, scale = ("count", 1) if field.startswith("N") else ("usd", 1000)
         for stub in range(11):
@@ -300,11 +321,47 @@ def test_education_credits_cite_the_us_cells_and_headers(national):
             }
             assert cited == {f"{column}1": field, f"{column}{stub + 2}": raw}
             assert fact.layout.source_column_id == field
+            assert fact.measure.concept == concept
+            assert fact.layout.measure_label == label
             assert fact.measure.unit == unit
             assert fact.value == raw * scale
 
 
-@pytest.mark.parametrize("field", EDUCATION_CREDITS.values())
+def test_education_credits_share_the_district_files_declarations():
+    """The district package drops these US totals because Historic Table 2 gives
+    them under the same semantic key (chronicle#449, rule 1). So each measure
+    must keep the district package's concept, label, unit and scale."""
+    district = yaml.load(
+        (
+            PACKAGES_ROOT / "irs_soi/congressional_district_2023/source_package.yaml"
+        ).read_text(),
+        Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader),
+    )
+    prefix = "irs_soi.ty2023.congressional_district_2023.all_returns"
+    measures = {
+        record_set["record_set_id"]: {
+            measure["measure_id"]: measure for measure in record_set["measures"]
+        }
+        for record_set in district["record_sets"]
+        if record_set["record_set_id"] in (prefix, f"{prefix}_us_total")
+    }
+    (national_set,) = load_source_package(NATIONAL).record_sets
+    placed_here = ("column", "ordinal")
+    for measure in national_set.payload["measures"]:
+        measure_id = measure["measure_id"]
+        if measure_id not in EDUCATION_CREDITS:
+            continue
+        assert {k: v for k, v in measure.items() if k not in placed_here} == {
+            k: v
+            for k, v in measures[prefix][measure_id].items()
+            if k not in placed_here
+        }
+    assert not EDUCATION_CREDITS.keys() & measures[f"{prefix}_us_total"].keys()
+
+
+@pytest.mark.parametrize(
+    "field", [variable for variable, _, _ in EDUCATION_CREDITS.values()]
+)
 def test_education_credit_guard_rejects_a_shifted_column(national, field):
     rows, cells, _ = national
     package = load_source_package(NATIONAL)
