@@ -81,10 +81,14 @@ record_sets:
     concept_relation: approximate
     concept_authority: ledger-be
     concept_evidence_url: https://www.onss.be/stats/cotisations-declarees
-    concept_evidence_notes: Table 6 line 'Cotisations personnelles de sécurité sociale', before the work
-      bonus and other personal reductions. It leaves out the special social security contribution, students'
-      solidarity contribution, early retirees' deductions, civil servants' pension contributions, and
-      the deduction on double holiday pay. Same concept as onss-contributions-2024.
+    concept_evidence_notes: 'Table 6 line ''Cotisations personnelles de sécurité sociale'', before the
+      work bonus and other personal reductions. It covers private and public employees, with civil servants''
+      ordinary contributions; rates differ between these groups, so this is a proxy for the Article 17
+      worker contribution. It leaves out the lines ONSS prints separately: the special social security
+      contribution, students'' solidarity contribution, deductions from early retirees'' benefits, civil
+      servants'' pension contributions, the deduction on double holiday pay, the solidarity contribution
+      on profit sharing, and statutory employees'' equalisation contribution. Same concept and relation
+      as onss-contributions-2024.'
     unit: eur
     aggregation: sum
     value_scale: 1000

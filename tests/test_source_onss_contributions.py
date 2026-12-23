@@ -66,6 +66,8 @@ def test_the_2025_contributions_match_table_6(facts):
     personal = by_line["personal_social_security"]
     assert personal.measure.concept == earlier.measure.concept
     assert personal.measure.source_concept == earlier.measure.source_concept
+    assert personal.measure.concept_relation == "approximate"
+    assert earlier.measure.concept_relation == "approximate"
 
 
 def test_table_6_agrees_with_the_quarters_in_table_7(facts):
@@ -108,3 +110,36 @@ def test_the_reductions_cover_every_published_quarter_and_add_up(facts):
     assert cells["2025-Q1", "work_bonus"] == pytest.approx(451_685_836.81, abs=0.01)
     assert cells["2025-Q4", "work_bonus"] == pytest.approx(412_480_571.14, abs=0.01)
     assert cells["2026-Q2", "total"] == pytest.approx(465_814_281.42, abs=0.01)
+
+
+def test_each_reduction_is_the_cell_under_its_own_line_and_quarter(facts):
+    """Find every cell again by ONSS's French label and quarter heading.
+
+    A fact that took a neighbouring line or quarter, with its guards moved to
+    match, would pass the package's own checks and the sums above.
+    """
+    french = {
+        "work_bonus": "Bonus à l'emploi ou réduction",
+        "restructuring": "Réduction des cotisations personnelles visant à encourager",
+        "sport_bonus": "Bonus sport",
+        "care_sector_pensioners": "Réduction de la cotisation personnelle des pensionnés",
+        "total": "Total",
+    }
+    sheet = load_workbook(
+        DATA / FOLDERS[REDUCTIONS] / "reductions-valtijdsreeks-new-fr.xlsx",
+        data_only=True,
+    )["pers - €"]
+    rows = {}
+    for line, start in french.items():
+        (rows[line],) = (
+            row
+            for row in range(6, 11)
+            if str(sheet.cell(row, 1).value).startswith(start)
+        )
+    columns = {sheet.cell(5, column).value: column for column in range(3, 17)}
+    assert len(columns) == 14
+    for fact in facts[REDUCTIONS]:
+        year, quarter = fact.period.value.split("-Q")
+        line = fact.filters[REDUCTION]
+        cell = sheet.cell(rows[line], columns[f"{year}/{quarter}"]).value
+        assert fact.value == pytest.approx(cell * 1000, abs=0.01), (year, quarter, line)
