@@ -1597,7 +1597,7 @@ record_sets:
       # irs_soi.schedule_c_income in Historic Table 2 and
       # irs_soi.business_or_profession_net_income in the district files.
       - measure_id: business_net_income_returns
-        label: Returns with business or profession net income
+        label: Returns with business or profession net income (profit only)
         ordinal: 64
         column: AF
         column_by_year:
@@ -1615,7 +1615,7 @@ record_sets:
         unit: count
         aggregation: sum
       - measure_id: business_net_income_amount
-        label: Business or profession net income
+        label: Business or profession net income (profit only)
         ordinal: 65
         column: AG
         column_by_year:

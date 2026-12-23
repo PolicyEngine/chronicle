@@ -731,8 +731,8 @@ record_sets:
   # Schedule A line 14 keeps the ids used for N19700 and A19700 in
   # Historic Table 2. Both tables tabulate the same line, which only returns
   # with itemized deductions have. Their keys differ by the return population
-  # each table states. Their totals differ by under 1 percent in TY2022 and
-  # TY2023. Use one of them, and never add them.
+  # each table states. Historic Table 2's totals are 0.5 to 1.6 percent lower
+  # in TY2022 and TY2023. Use one of them, and never add them.
   - record_set_id: irs_soi.ty{year}.table_2_1.itemized_charitable_by_agi
     provenance_class: administrative
     record_set_spec_id: irs_soi.table_2_1.itemized_charitable_by_agi.v1
