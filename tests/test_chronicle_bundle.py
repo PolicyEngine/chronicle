@@ -759,7 +759,8 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         # below).
         # chronicle#504 adds 100 Table 1.4 facts and 136 Table 2.1 facts.
         # Both district packages drop three US totals, a net gain of 230.
-        "fact_count": 2484373,
+        # chronicle#346 adds four business measures at 20 Table 1.4 rows.
+        "fact_count": 2484453,
         # The same change adds 82,064 geography keys: 46,363 Scottish 2022
         # output areas (UV404), 35,673 LSOA-level keys from the DESNZ LSOA
         # workbooks (Scotland's data zones already exist), the 26 Northern
@@ -1032,7 +1033,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
             assert row["aggregate_fact_key"].startswith("ledger.aggregate_fact.v2:")
             assert row["semantic_fact_key"].startswith("ledger.semantic_fact.v2:")
     # The same count as the summary's and the coverage's fact_count pins.
-    assert row_count == 2484373
+    assert row_count == 2484453
     assert provenance_classes <= {
         "administrative",
         "census",
@@ -1091,7 +1092,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         "jct-tax-expenditures-2026",
         "ny-dtf-pit-summary-dataset-2",
     ]
-    assert coverage["fact_count"] == 2484373
+    assert coverage["fact_count"] == 2484453
     assert coverage["counts"]["by_source"] == {
         "bea": 446,
         "bfp_economic_outlook": 5,
@@ -1122,7 +1123,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         "hud": 2652,
         "ici": 12,
         "ird": 4362,
-        "irs_soi": 147328,
+        "irs_soi": 147408,
         "isc": 4,
         "jrc_euromod_be": 90,
         "kff": 52,
@@ -1732,7 +1733,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     assert table_counts["ssa:SSI Monthly Statistics, December 2024, Table 1"] == 4
     assert table_counts["ssa:SSI Monthly Statistics, December 2025, Table 1"] == 4
     assert table_counts["irs_soi:Publication 1304 Table 1.1"] == 80
-    assert table_counts["irs_soi:Publication 1304 Table 1.4"] == 1280
+    assert table_counts["irs_soi:Publication 1304 Table 1.4"] == 1360
     assert table_counts["irs_soi:Publication 1304 Table 2.1"] == 175
     assert (
         table_counts[
@@ -2866,6 +2867,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     # totals from each district file.
     expected_period_counts["tax_year:2023"] += 100 + 136 - 3
     expected_period_counts["tax_year:2022"] -= 3
+    expected_period_counts["tax_year:2023"] += 80  # Table 1.4 business measures.
     # chronicle#393: the OBR October 2026 EFO packages, by fiscal and calendar year.
     for key, count in {
         "calendar_year:2024": 1,
@@ -3524,7 +3526,8 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     # student loan interest lines go (four of TY2022 and four of TY2023; 26
     # stay for each year).
     # chronicle#504 adds 236 national facts and removes six.
-    assert coverage["counts"]["by_geography"]["country:0100000US"] == 13762
+    # chronicle#346 adds 80 national business facts.
+    assert coverage["counts"]["by_geography"]["country:0100000US"] == 13842
     assert coverage["counts"]["by_geography"]["statistical_scope:ssa:all_areas"] == 4
     # HUD's Picture state file puts its XX rows ("XX Missing") at a scope.
     assert (
@@ -3756,7 +3759,8 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         # chronicle#492: its four more lines add 200 (10 measures), and the
         # district files' US totals of two of the lines take 8 off.
         # chronicle#504 adds 230 US tax-unit facts across the four packages.
-        "tax_unit": 148633,
+        # chronicle#346 adds 80 Table 1.4 facts.
+        "tax_unit": 148713,
     }
     assert not coverage["duplicates"]["aggregate_fact_keys"]
     # The same count as the summary's semantic_duplicate_key_count pin.

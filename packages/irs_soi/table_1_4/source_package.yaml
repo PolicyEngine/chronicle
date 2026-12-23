@@ -1589,3 +1589,84 @@ record_sets:
         unit: usd
         aggregation: sum
         value_scale: 1000
+      # Business or profession (chronicle#346). Table 1.4 gives a return
+      # count and an amount for net income (profit) and for net loss
+      # separately. The loss amount is a positive magnitude.
+      # Historic Table 2 and the district files report income less loss
+      # in A00900 and a single count in N00900. The signed amount uses
+      # irs_soi.schedule_c_income in Historic Table 2 and
+      # irs_soi.business_or_profession_net_income in the district files.
+      - measure_id: business_net_income_returns
+        label: Returns with business or profession net income
+        ordinal: 64
+        column: AF
+        column_by_year:
+          2020: T
+          2021: T
+          2022: AF
+          2023: AF
+        expected_column_header_row: 8
+        expected_column_header_by_year:
+          2020: 19
+          2021: 19
+          2022: 31
+          2023: 31
+        concept: irs_soi.returns_with_business_or_profession_net_profit
+        unit: count
+        aggregation: sum
+      - measure_id: business_net_income_amount
+        label: Business or profession net income
+        ordinal: 65
+        column: AG
+        column_by_year:
+          2020: U
+          2021: U
+          2022: AG
+          2023: AG
+        expected_column_header_row: 8
+        expected_column_header_by_year:
+          2020: 20
+          2021: 20
+          2022: 32
+          2023: 32
+        concept: irs_soi.business_or_profession_net_profit
+        unit: usd
+        aggregation: sum
+        value_scale: 1000
+      - measure_id: business_net_loss_returns
+        label: Returns with business or profession net loss
+        ordinal: 66
+        column: AH
+        column_by_year:
+          2020: V
+          2021: V
+          2022: AH
+          2023: AH
+        expected_column_header_row: 8
+        expected_column_header_by_year:
+          2020: 21
+          2021: 21
+          2022: 33
+          2023: 33
+        concept: irs_soi.returns_with_business_or_profession_net_loss
+        unit: count
+        aggregation: sum
+      - measure_id: business_net_loss_amount
+        label: Business or profession net loss (positive magnitude)
+        ordinal: 67
+        column: AI
+        column_by_year:
+          2020: W
+          2021: W
+          2022: AI
+          2023: AI
+        expected_column_header_row: 8
+        expected_column_header_by_year:
+          2020: 22
+          2021: 22
+          2022: 34
+          2023: 34
+        concept: irs_soi.business_or_profession_net_loss
+        unit: usd
+        aggregation: sum
+        value_scale: 1000

@@ -1,4 +1,4 @@
-"""Check the Publication 1304 cells and shared IRS lines of chronicle#504."""
+"""Check the Publication 1304 cells and IRS lines of chronicle#504 and #346."""
 
 from __future__ import annotations
 
@@ -29,6 +29,12 @@ YEARS_21 = (2021, 2022, 2023)
 HT2 = {2022: "soi-historic-table-2", 2023: "soi-historic-table-2-2023"}
 
 # The letters and numbers printed above the columns, in tax year order.
+BUSINESS_COLUMNS = {
+    "business_net_income_returns": (("T", 19), ("T", 19), ("AF", 31), ("AF", 31)),
+    "business_net_income_amount": (("U", 20), ("U", 20), ("AG", 32), ("AG", 32)),
+    "business_net_loss_returns": (("V", 21), ("V", 21), ("AH", 33), ("AH", 33)),
+    "business_net_loss_amount": (("W", 22), ("W", 22), ("AI", 34), ("AI", 34)),
+}
 COLUMNS_14 = {
     "net_capital_loss_returns": (("AB", 27), ("AB", 27), ("AN", 39), ("AN", 39)),
     "net_capital_loss_amount": (("AC", 28), ("AC", 28), ("AO", 40), ("AO", 40)),
@@ -148,6 +154,35 @@ def _check_column(sheet, year, facts, addresses, rows, mid, column, headings):
     # Half a printed unit per rounded cell, including the total.
     detail = sum(facts[band, mid].value for band in rows[1:])
     assert abs(detail - facts["all", mid].value) <= len(rows) * scale / 2, (year, mid)
+
+
+@pytest.mark.parametrize("year", YEARS_14)
+def test_table_1_4_business_income_and_loss(year):
+    path = DATA / "table_1_4" / f"{year % 100}in14ar.xls"
+    sheet = xlrd.open_workbook(str(path), formatting_info=True).sheet_by_name("TBL14")
+    facts, addresses = _built("soi-table-1-4", year)
+    assert len(facts) == (1200 if year == 2020 else 1360)
+    lines = {
+        "business_net_income": ("Net income", "business_or_profession_net_profit"),
+        "business_net_loss": ("Net loss", "business_or_profession_net_loss"),
+    }
+    for mid, columns in BUSINESS_COLUMNS.items():
+        line, kind = mid.rsplit("_", 1)
+        heading, concept = lines[line]
+        headings = ("Business or profession", heading)
+        _check_column(
+            sheet, year, facts, addresses, ROWS_14, mid, columns[year - 2020], headings
+        )
+        if kind == "returns":
+            concept = f"returns_with_{concept}"
+        for band in ROWS_14:
+            fact = facts[band, mid]
+            assert fact.domain == ALL_RETURNS
+            assert fact.measure.concept == f"irs_soi.{concept}"
+            assert fact.value > 0
+            assert ("positive magnitude" in fact.layout.measure_label) == (
+                mid == "business_net_loss_amount"
+            )
 
 
 @pytest.mark.parametrize("year", YEARS_14)
@@ -274,6 +309,10 @@ def test_line_14_keeps_distinct_return_populations(year):
 @pytest.mark.parametrize(
     "package_id, record_set, mid, shifted, number",
     [
+        ("soi-table-1-4", 0, "business_net_income_returns", "AG", 31),
+        ("soi-table-1-4", 0, "business_net_income_amount", "AH", 32),
+        ("soi-table-1-4", 0, "business_net_loss_returns", "AI", 33),
+        ("soi-table-1-4", 0, "business_net_loss_amount", "AJ", 34),
         ("soi-table-1-4", 0, "ira_deduction_returns", "DU", 123),
         ("soi-table-2-1", 0, "charitable_cash_returns", "DJ", 112),
         ("soi-table-2-1", 1, "charitable_amount", "DI", 111),
