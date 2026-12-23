@@ -62,7 +62,8 @@ record_sets:
       expected_value: Montants en milliers d'€
       label: unit
   - value_id: restructuring
-    label: Return to work after a restructuring (contracts from 1 January 2007)
+    label: Return to work for workers dismissed in a restructuring (contracts concluded from 1 January
+      2007)
     ordinal: 1
     row_number: 7
     expected_row_header_column: A
@@ -201,7 +202,8 @@ record_sets:
       expected_value: Montants en milliers d'€
       label: unit
   - value_id: restructuring
-    label: Return to work after a restructuring (contracts from 1 January 2007)
+    label: Return to work for workers dismissed in a restructuring (contracts concluded from 1 January
+      2007)
     ordinal: 1
     row_number: 7
     expected_row_header_column: A
@@ -340,7 +342,8 @@ record_sets:
       expected_value: Montants en milliers d'€
       label: unit
   - value_id: restructuring
-    label: Return to work after a restructuring (contracts from 1 January 2007)
+    label: Return to work for workers dismissed in a restructuring (contracts concluded from 1 January
+      2007)
     ordinal: 1
     row_number: 7
     expected_row_header_column: A
@@ -479,7 +482,8 @@ record_sets:
       expected_value: Montants en milliers d'€
       label: unit
   - value_id: restructuring
-    label: Return to work after a restructuring (contracts from 1 January 2007)
+    label: Return to work for workers dismissed in a restructuring (contracts concluded from 1 January
+      2007)
     ordinal: 1
     row_number: 7
     expected_row_header_column: A
@@ -618,7 +622,8 @@ record_sets:
       expected_value: Montants en milliers d'€
       label: unit
   - value_id: restructuring
-    label: Return to work after a restructuring (contracts from 1 January 2007)
+    label: Return to work for workers dismissed in a restructuring (contracts concluded from 1 January
+      2007)
     ordinal: 1
     row_number: 7
     expected_row_header_column: A
@@ -757,7 +762,8 @@ record_sets:
       expected_value: Montants en milliers d'€
       label: unit
   - value_id: restructuring
-    label: Return to work after a restructuring (contracts from 1 January 2007)
+    label: Return to work for workers dismissed in a restructuring (contracts concluded from 1 January
+      2007)
     ordinal: 1
     row_number: 7
     expected_row_header_column: A
@@ -896,7 +902,8 @@ record_sets:
       expected_value: Montants en milliers d'€
       label: unit
   - value_id: restructuring
-    label: Return to work after a restructuring (contracts from 1 January 2007)
+    label: Return to work for workers dismissed in a restructuring (contracts concluded from 1 January
+      2007)
     ordinal: 1
     row_number: 7
     expected_row_header_column: A
@@ -1035,7 +1042,8 @@ record_sets:
       expected_value: Montants en milliers d'€
       label: unit
   - value_id: restructuring
-    label: Return to work after a restructuring (contracts from 1 January 2007)
+    label: Return to work for workers dismissed in a restructuring (contracts concluded from 1 January
+      2007)
     ordinal: 1
     row_number: 7
     expected_row_header_column: A
@@ -1174,7 +1182,8 @@ record_sets:
       expected_value: Montants en milliers d'€
       label: unit
   - value_id: restructuring
-    label: Return to work after a restructuring (contracts from 1 January 2007)
+    label: Return to work for workers dismissed in a restructuring (contracts concluded from 1 January
+      2007)
     ordinal: 1
     row_number: 7
     expected_row_header_column: A
@@ -1313,7 +1322,8 @@ record_sets:
       expected_value: Montants en milliers d'€
       label: unit
   - value_id: restructuring
-    label: Return to work after a restructuring (contracts from 1 January 2007)
+    label: Return to work for workers dismissed in a restructuring (contracts concluded from 1 January
+      2007)
     ordinal: 1
     row_number: 7
     expected_row_header_column: A
@@ -1452,7 +1462,8 @@ record_sets:
       expected_value: Montants en milliers d'€
       label: unit
   - value_id: restructuring
-    label: Return to work after a restructuring (contracts from 1 January 2007)
+    label: Return to work for workers dismissed in a restructuring (contracts concluded from 1 January
+      2007)
     ordinal: 1
     row_number: 7
     expected_row_header_column: A
@@ -1591,7 +1602,8 @@ record_sets:
       expected_value: Montants en milliers d'€
       label: unit
   - value_id: restructuring
-    label: Return to work after a restructuring (contracts from 1 January 2007)
+    label: Return to work for workers dismissed in a restructuring (contracts concluded from 1 January
+      2007)
     ordinal: 1
     row_number: 7
     expected_row_header_column: A
@@ -1730,7 +1742,8 @@ record_sets:
       expected_value: Montants en milliers d'€
       label: unit
   - value_id: restructuring
-    label: Return to work after a restructuring (contracts from 1 January 2007)
+    label: Return to work for workers dismissed in a restructuring (contracts concluded from 1 January
+      2007)
     ordinal: 1
     row_number: 7
     expected_row_header_column: A
@@ -1869,7 +1882,8 @@ record_sets:
       expected_value: Montants en milliers d'€
       label: unit
   - value_id: restructuring
-    label: Return to work after a restructuring (contracts from 1 January 2007)
+    label: Return to work for workers dismissed in a restructuring (contracts concluded from 1 January
+      2007)
     ordinal: 1
     row_number: 7
     expected_row_header_column: A
