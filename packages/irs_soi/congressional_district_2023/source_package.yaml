@@ -29103,52 +29103,6 @@ record_sets:
     aggregation: sum
     value_scale: 1000
     expected_cell_type: number
-  - measure_id: nonrefundable_education_credit_returns
-    label: Returns with nonrefundable education credit
-    ordinal: 91
-    column: DL
-    source_column_id: N07230
-    expected_column_header_row: 1
-    expected_column_header: N07230
-    concept: irs_soi.returns_with_nonrefundable_education_credit
-    unit: count
-    aggregation: sum
-    expected_cell_type: number
-  - measure_id: nonrefundable_education_credit_amount
-    label: Nonrefundable education credit
-    ordinal: 92
-    column: DM
-    source_column_id: A07230
-    expected_column_header_row: 1
-    expected_column_header: A07230
-    concept: irs_soi.nonrefundable_education_credit
-    unit: usd
-    aggregation: sum
-    value_scale: 1000
-    expected_cell_type: number
-  - measure_id: refundable_education_credit_returns
-    label: Returns with refundable education credit
-    ordinal: 93
-    column: ER
-    source_column_id: N10960
-    expected_column_header_row: 1
-    expected_column_header: N10960
-    concept: irs_soi.returns_with_refundable_education_credit
-    unit: count
-    aggregation: sum
-    expected_cell_type: number
-  - measure_id: refundable_education_credit_amount
-    label: Refundable education credit
-    ordinal: 94
-    column: ES
-    source_column_id: A10960
-    expected_column_header_row: 1
-    expected_column_header: A10960
-    concept: irs_soi.refundable_education_credit
-    unit: usd
-    aggregation: sum
-    value_scale: 1000
-    expected_cell_type: number
   - measure_id: retirement_savings_contribution_credit_returns
     label: Returns with retirement savings contribution credit
     ordinal: 95
@@ -29168,40 +29122,6 @@ record_sets:
     expected_column_header_row: 1
     expected_column_header: A07240
     concept: irs_soi.retirement_savings_contribution_credit
-    unit: usd
-    aggregation: sum
-    value_scale: 1000
-    expected_cell_type: number
-  - measure_id: self_employed_retirement_plans_returns
-    label: Returns with self-employed SEP, SIMPLE and qualified plans deduction
-    ordinal: 99
-    column: BE
-    source_column_id: N03300
-    expected_column_header_row: 1
-    expected_column_header: N03300
-    concept: irs_soi.returns_with_self_employed_retirement_plans_deduction
-    unit: count
-    aggregation: sum
-    expected_cell_type: number
-  - measure_id: ira_deduction_returns
-    label: Returns with IRA deduction
-    ordinal: 101
-    column: BI
-    source_column_id: N03150
-    expected_column_header_row: 1
-    expected_column_header: N03150
-    concept: irs_soi.returns_with_ira_deduction
-    unit: count
-    aggregation: sum
-    expected_cell_type: number
-  - measure_id: ira_deduction_amount
-    label: IRA deduction
-    ordinal: 102
-    column: BJ
-    source_column_id: A03150
-    expected_column_header_row: 1
-    expected_column_header: A03150
-    concept: irs_soi.ira_deduction
     unit: usd
     aggregation: sum
     value_scale: 1000

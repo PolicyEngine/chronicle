@@ -238,13 +238,16 @@ def test_record_set_measure_year_scope_preserves_legacy_layout(tmp_path):
     # from 22ed3e367531f2331f744623; the four tax-exempt interest and total
     # pensions measures (37 -> 41 and 45 -> 49) moved it from
     # 2b1cfd3ae0882327e6c050ed; the ten measures of chronicle#492
-    # (41 -> 51 and 49 -> 59) moved it from 796b6fad4f18da25132b4784. The
-    # eight year-scoped legs still leave TY2020's layout as it would be
-    # without them.
-    assert len(legacy_set.measures) == 51
-    assert len(current_set.measures) == 59
+    # (41 -> 51 and 49 -> 59) moved it from 796b6fad4f18da25132b4784.
+    # The five measures of chronicle#504 moved it from c5045f2d80cb7842721680fd
+    # to 9202470158a3e277fed5f2bf, and a shorter label for its capital loss count
+    # to ea4a922b0e719ff15dbe3d93. The four business measures of #346 moved it
+    # from there.
+    # The eight year-scoped legs still leave TY2020's layout unchanged.
+    assert len(legacy_set.measures) == 60
+    assert len(current_set.measures) == 68
     assert legacy_record.layout is not None
-    assert legacy_record.layout.record_set_spec_hash == "c5045f2d80cb7842721680fd"
+    assert legacy_record.layout.record_set_spec_hash == "fe46230855a1028ebd541c93"
     payload = yaml.safe_load((package_path / "source_package.yaml").read_text())
     (record_set,) = payload["record_sets"]
     record_set["measures"] = [
@@ -1402,8 +1405,8 @@ def test_source_package_path_builds_valid_soi_table_1_4_facts():
 
     assert package.package_id == "soi-table-1-4"
     assert len(cells) == 8109
-    # 59 measures at 20 AGI rows.
-    assert len(facts) == 1180
+    # 68 measures at 20 AGI rows.
+    assert len(facts) == 1360
     assert validate_facts(facts).valid
     assert facts[0].source.source_table == "Publication 1304 Table 1.4"
     assert facts[0].source.url == "https://www.irs.gov/pub/irs-soi/23in14ar.xls"
@@ -1811,11 +1814,11 @@ def test_national_soi_source_package_aliases_validate_fixture_counts():
             "source_region_count": 4,
         },
         "soi-table-2-1": {
-            "record_set_count": 1,
-            "row_count": 1,
-            "measure_count": 39,
-            "source_record_count": 39,
-            "source_region_count": 1,
+            "record_set_count": 2,
+            "row_count": 23,
+            "measure_count": 43 + 6,
+            "source_record_count": 43 + 22 * 6,
+            "source_region_count": 2,
         },
         "soi-table-2-5": {
             "record_set_count": 1,
@@ -1869,8 +1872,8 @@ def test_national_soi_source_package_aliases_validate_fixture_counts():
         "soi-historic-table-2-2023": {
             "record_set_count": 1,
             "row_count": 11,
-            "measure_count": 57,
-            "source_record_count": 627,
+            "measure_count": 61,
+            "source_record_count": 671,
             "source_region_count": 1,
         },
         "soi-historic-table-2-state-broad-2023": {
@@ -1956,7 +1959,7 @@ def test_soi_table_2_1_package_builds_itemized_deduction_details():
     assert validate_source_rows(rows).valid
     assert validate_source_cells(cells).valid
     assert validate_facts(facts).valid
-    assert len(facts) == 39
+    assert len(facts) == 43 + 22 * 6 == 175
 
     charitable = values_by_record[
         "irs_soi.ty2023.table_2_1.itemized_all_returns.all.charitable_amount"
@@ -4540,9 +4543,9 @@ def test_soi_congressional_district_2022_builds_all_return_facts():
     # 2's state package reads (chronicle#447 item 2.2) and 30 without one (item
     # 2.3); then 2 measures at 9 AGI classes for the 436 districts (item 2.1).
     # The totals no other package gives (chronicle#449): 36 measures at the 51
-    # states and 26 for the United States (30 before Table 1.4 gave the state
-    # income tax refunds and student loan interest pairs, chronicle#492).
-    assert len(facts) == (107 + 2 * 9) * 436 + 36 * 51 + 26 == 56_362
+    # states and 23 for the United States. Table 1.4 supplies three more
+    # national totals under chronicle#504.
+    assert len(facts) == (107 + 2 * 9) * 436 + 36 * 51 + 23 == 56_359
     assert len(values_by_record) == len(facts)
     assert validate_source_rows(rows).valid
     assert validate_source_cells(cells).valid
@@ -4550,7 +4553,7 @@ def test_soi_congressional_district_2022_builds_all_return_facts():
     assert {
         level: sum(fact.geography.level == level for fact in facts)
         for level in {fact.geography.level for fact in facts}
-    } == {"congressional_district": 54_500, "state": 1_836, "country": 26}
+    } == {"congressional_district": 54_500, "state": 1_836, "country": 23}
     assert len({fact.geography.id for fact in facts}) == 436 + 51 + 1
     assert all(fact.source_row_keys for fact in facts)
     assert all(fact.source.raw_r2_uri for fact in facts)
@@ -4566,7 +4569,7 @@ def test_soi_congressional_district_2022_builds_all_return_facts():
 
     us_columns = columns("us")
     al_01_columns = columns("al_01")
-    assert len(us_columns) == 26
+    assert len(us_columns) == 23
     assert len(al_01_columns) == 107
     # US totals that another package gives (Historic Table 2, Publication 1304
     # or the state data): cells of the file's US row, as published, and no
@@ -4597,6 +4600,10 @@ def test_soi_congressional_district_2022_builds_all_return_facts():
         "taxable_state_local_income_tax_refunds_amount": ("A00700", 3_655_129),
         "student_loan_interest_deduction_returns": ("N03210", 3_844_050),
         "student_loan_interest_deduction_amount": ("A03210", 3_680_267),
+        # Table 1.4 also gives Schedule 1 lines 16 and 20 (chronicle#504).
+        "self_employed_retirement_plans_returns": ("N03300", 958_670),
+        "ira_deduction_returns": ("N03150", 2_347_180),
+        "ira_deduction_amount": ("A03150", 12_520_736),
     }
     for measure_id, (column, published) in us_file_cells.items():
         assert measure_id not in us_columns, measure_id

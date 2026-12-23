@@ -1,7 +1,9 @@
 schema_version: ledger.source_package.v1
 package_id: soi-table-2-1
-label: IRS SOI Publication 1304 Table 2.1 itemized-return all-return totals
+label: IRS SOI Publication 1304 Table 2.1 itemized returns and contributions by AGI class
 dimension_labels:
+  'agi_lower_usd': 'Adjusted gross income band lower bound'
+  'agi_upper_usd': 'Adjusted gross income band upper bound'
   'filing_status': 'Filing status'
   'income_range': 'Income range'
   'us:statutes/26/62#adjusted_gross_income': 'Adjusted gross income'
@@ -10,6 +12,28 @@ dimension_value_labels:
     'all': 'All filing statuses'
   'income_range':
     'all': 'All income ranges'
+    'under_5k': 'Under $5,000'
+    '5k_to_10k': '$5,000 under $10,000'
+    '10k_to_15k': '$10,000 under $15,000'
+    '15k_to_20k': '$15,000 under $20,000'
+    '20k_to_25k': '$20,000 under $25,000'
+    '25k_to_30k': '$25,000 under $30,000'
+    '30k_to_35k': '$30,000 under $35,000'
+    '35k_to_40k': '$35,000 under $40,000'
+    '40k_to_45k': '$40,000 under $45,000'
+    '45k_to_50k': '$45,000 under $50,000'
+    '50k_to_55k': '$50,000 under $55,000'
+    '55k_to_60k': '$55,000 under $60,000'
+    '60k_to_75k': '$60,000 under $75,000'
+    '75k_to_100k': '$75,000 under $100,000'
+    '100k_to_200k': '$100,000 under $200,000'
+    '200k_to_500k': '$200,000 under $500,000'
+    '500k_to_1m': '$500,000 under $1,000,000'
+    '1m_to_1_5m': '$1,000,000 under $1,500,000'
+    '1_5m_to_2m': '$1,500,000 under $2,000,000'
+    '2m_to_5m': '$2,000,000 under $5,000,000'
+    '5m_to_10m': '$5,000,000 under $10,000,000'
+    '10m_plus': '$10,000,000 or more'
 artifact:
   source_name: irs_soi
   source_table: Publication 1304 Table 2.1
@@ -545,7 +569,13 @@ record_sets:
         aggregation: sum
         value_scale: 1000
         expected_cell_type: number
-      - measure_id: charitable_returns
+      # Use the same six columns for the total and the AGI classes below.
+      # Row 9 numbers the columns. All six move ten places after TY2021.
+      # The number is only the column's position, so it catches a wrong
+      # letter and not a column the IRS inserts. The headings are checked in
+      # tests/test_chronicle_soi_504_lines.py.
+      - &charitable_returns
+        measure_id: charitable_returns
         label: Returns with contributions deduction
         ordinal: 35
         column: DG
@@ -554,13 +584,17 @@ record_sets:
           2022: DG
           2023: DG
         source_column_id: charitable_returns
-        expected_column_header_row: 7
-        expected_column_header: "Number of\nreturns"
+        expected_column_header_row: 9
+        expected_column_header_by_year:
+          2021: 100
+          2022: 110
+          2023: 110
         concept: irs_soi.returns_with_contributions_deduction
         unit: count
         aggregation: sum
         expected_cell_type: number
-      - measure_id: charitable_amount
+      - &charitable_amount
+        measure_id: charitable_amount
         label: Contributions deduction amount
         ordinal: 36
         column: DH
@@ -569,8 +603,11 @@ record_sets:
           2022: DH
           2023: DH
         source_column_id: charitable_amount
-        expected_column_header_row: 7
-        expected_column_header: Amount
+        expected_column_header_row: 9
+        expected_column_header_by_year:
+          2021: 101
+          2022: 111
+          2023: 111
         concept: irs_soi.contributions_deduction
         unit: usd
         aggregation: sum
@@ -607,3 +644,567 @@ record_sets:
         aggregation: sum
         value_scale: 1000
         expected_cell_type: number
+      # The IRS prints cash, other than cash and carryover separately. The
+      # three add up to more than the deduction: $274.8 billion against
+      # $212.0 billion in TY2023. Don't add them to get the total, and don't
+      # read one as a share of it. The total above has its own column.
+      - &charitable_cash_returns
+        measure_id: charitable_cash_returns
+        label: Returns with cash contributions
+        ordinal: 39
+        column: DI
+        column_by_year:
+          2021: CY
+          2022: DI
+          2023: DI
+        source_column_id: charitable_cash_returns
+        expected_column_header_row: 9
+        expected_column_header_by_year:
+          2021: 102
+          2022: 112
+          2023: 112
+        concept: irs_soi.returns_with_cash_contributions
+        unit: count
+        aggregation: sum
+        expected_cell_type: number
+      - &charitable_cash_amount
+        measure_id: charitable_cash_amount
+        label: Cash contributions amount
+        ordinal: 40
+        column: DJ
+        column_by_year:
+          2021: CZ
+          2022: DJ
+          2023: DJ
+        source_column_id: charitable_cash_amount
+        expected_column_header_row: 9
+        expected_column_header_by_year:
+          2021: 103
+          2022: 113
+          2023: 113
+        concept: irs_soi.cash_contributions
+        unit: usd
+        aggregation: sum
+        value_scale: 1000
+        expected_cell_type: number
+      - &charitable_noncash_returns
+        measure_id: charitable_noncash_returns
+        label: Returns with other than cash contributions
+        ordinal: 41
+        column: DK
+        column_by_year:
+          2021: DA
+          2022: DK
+          2023: DK
+        source_column_id: charitable_noncash_returns
+        expected_column_header_row: 9
+        expected_column_header_by_year:
+          2021: 104
+          2022: 114
+          2023: 114
+        concept: irs_soi.returns_with_other_than_cash_contributions
+        unit: count
+        aggregation: sum
+        expected_cell_type: number
+      - &charitable_noncash_amount
+        measure_id: charitable_noncash_amount
+        label: Other than cash contributions amount
+        ordinal: 42
+        column: DL
+        column_by_year:
+          2021: DB
+          2022: DL
+          2023: DL
+        source_column_id: charitable_noncash_amount
+        expected_column_header_row: 9
+        expected_column_header_by_year:
+          2021: 105
+          2022: 115
+          2023: 115
+        concept: irs_soi.other_than_cash_contributions
+        unit: usd
+        aggregation: sum
+        value_scale: 1000
+        expected_cell_type: number
+
+  # Only the contributions columns have AGI detail here (chronicle#504).
+  # Schedule A line 14 keeps the ids used for N19700 and A19700 in
+  # Historic Table 2. Both tables tabulate the same line, which only returns
+  # with itemized deductions have. Their keys differ by the return population
+  # each table states. Historic Table 2's totals are 0.5 to 1.6 percent lower
+  # in TY2022 and TY2023. Use one of them, and never add them.
+  - record_set_id: irs_soi.ty{year}.table_2_1.itemized_charitable_by_agi
+    provenance_class: administrative
+    record_set_spec_id: irs_soi.table_2_1.itemized_charitable_by_agi.v1
+    source_record_id_prefix: irs_soi.ty{year}.table_2_1.itemized_charitable_by_agi
+    sheet_name: TBL21
+    period_type: tax_year
+    period: "{year}"
+    geography_id: 0100000US
+    geography_level: country
+    geography_name: United States
+    geography_vintage: 2020_census
+    entity: tax_unit
+    entity_role: filing_unit
+    domain: individual_income_tax_returns_with_itemized_deductions
+    groupby_dimension: us:statutes/26/62#adjusted_gross_income
+    shared_filters:
+      filing_status: all
+    rows:
+      - value_id: under_5k
+        label: Under $5,000
+        ordinal: 0
+        row_number: 11
+        expected_row_header_column: A
+        expected_row_header: "    Under $5,000"
+        filters:
+          income_range: under_5k
+          agi_upper_usd: 5000
+        constraints:
+          - variable: us:statutes/26/62#adjusted_gross_income
+            operator: <
+            value: 5000
+            unit: usd
+            label: Adjusted gross income upper bound
+      - value_id: 5k_to_10k
+        label: $5,000 under $10,000
+        ordinal: 1
+        row_number: 12
+        expected_row_header_column: A
+        expected_row_header: "    $5,000 under $10,000"
+        filters:
+          income_range: 5k_to_10k
+          agi_lower_usd: 5000
+          agi_upper_usd: 10000
+        constraints:
+          - variable: us:statutes/26/62#adjusted_gross_income
+            operator: ">="
+            value: 5000
+            unit: usd
+            label: Adjusted gross income lower bound
+          - variable: us:statutes/26/62#adjusted_gross_income
+            operator: <
+            value: 10000
+            unit: usd
+            label: Adjusted gross income upper bound
+      - value_id: 10k_to_15k
+        label: $10,000 under $15,000
+        ordinal: 2
+        row_number: 13
+        expected_row_header_column: A
+        expected_row_header: "    $10,000 under $15,000"
+        filters:
+          income_range: 10k_to_15k
+          agi_lower_usd: 10000
+          agi_upper_usd: 15000
+        constraints:
+          - variable: us:statutes/26/62#adjusted_gross_income
+            operator: ">="
+            value: 10000
+            unit: usd
+            label: Adjusted gross income lower bound
+          - variable: us:statutes/26/62#adjusted_gross_income
+            operator: <
+            value: 15000
+            unit: usd
+            label: Adjusted gross income upper bound
+      - value_id: 15k_to_20k
+        label: $15,000 under $20,000
+        ordinal: 3
+        row_number: 14
+        expected_row_header_column: A
+        expected_row_header: "    $15,000 under $20,000"
+        filters:
+          income_range: 15k_to_20k
+          agi_lower_usd: 15000
+          agi_upper_usd: 20000
+        constraints:
+          - variable: us:statutes/26/62#adjusted_gross_income
+            operator: ">="
+            value: 15000
+            unit: usd
+            label: Adjusted gross income lower bound
+          - variable: us:statutes/26/62#adjusted_gross_income
+            operator: <
+            value: 20000
+            unit: usd
+            label: Adjusted gross income upper bound
+      - value_id: 20k_to_25k
+        label: $20,000 under $25,000
+        ordinal: 4
+        row_number: 15
+        expected_row_header_column: A
+        expected_row_header: "    $20,000 under $25,000"
+        filters:
+          income_range: 20k_to_25k
+          agi_lower_usd: 20000
+          agi_upper_usd: 25000
+        constraints:
+          - variable: us:statutes/26/62#adjusted_gross_income
+            operator: ">="
+            value: 20000
+            unit: usd
+            label: Adjusted gross income lower bound
+          - variable: us:statutes/26/62#adjusted_gross_income
+            operator: <
+            value: 25000
+            unit: usd
+            label: Adjusted gross income upper bound
+      - value_id: 25k_to_30k
+        label: $25,000 under $30,000
+        ordinal: 5
+        row_number: 16
+        expected_row_header_column: A
+        expected_row_header: "    $25,000 under $30,000"
+        filters:
+          income_range: 25k_to_30k
+          agi_lower_usd: 25000
+          agi_upper_usd: 30000
+        constraints:
+          - variable: us:statutes/26/62#adjusted_gross_income
+            operator: ">="
+            value: 25000
+            unit: usd
+            label: Adjusted gross income lower bound
+          - variable: us:statutes/26/62#adjusted_gross_income
+            operator: <
+            value: 30000
+            unit: usd
+            label: Adjusted gross income upper bound
+      - value_id: 30k_to_35k
+        label: $30,000 under $35,000
+        ordinal: 6
+        row_number: 17
+        expected_row_header_column: A
+        expected_row_header: "    $30,000 under $35,000"
+        filters:
+          income_range: 30k_to_35k
+          agi_lower_usd: 30000
+          agi_upper_usd: 35000
+        constraints:
+          - variable: us:statutes/26/62#adjusted_gross_income
+            operator: ">="
+            value: 30000
+            unit: usd
+            label: Adjusted gross income lower bound
+          - variable: us:statutes/26/62#adjusted_gross_income
+            operator: <
+            value: 35000
+            unit: usd
+            label: Adjusted gross income upper bound
+      - value_id: 35k_to_40k
+        label: $35,000 under $40,000
+        ordinal: 7
+        row_number: 18
+        expected_row_header_column: A
+        expected_row_header: "    $35,000 under $40,000"
+        filters:
+          income_range: 35k_to_40k
+          agi_lower_usd: 35000
+          agi_upper_usd: 40000
+        constraints:
+          - variable: us:statutes/26/62#adjusted_gross_income
+            operator: ">="
+            value: 35000
+            unit: usd
+            label: Adjusted gross income lower bound
+          - variable: us:statutes/26/62#adjusted_gross_income
+            operator: <
+            value: 40000
+            unit: usd
+            label: Adjusted gross income upper bound
+      - value_id: 40k_to_45k
+        label: $40,000 under $45,000
+        ordinal: 8
+        row_number: 19
+        expected_row_header_column: A
+        expected_row_header: "    $40,000 under $45,000"
+        filters:
+          income_range: 40k_to_45k
+          agi_lower_usd: 40000
+          agi_upper_usd: 45000
+        constraints:
+          - variable: us:statutes/26/62#adjusted_gross_income
+            operator: ">="
+            value: 40000
+            unit: usd
+            label: Adjusted gross income lower bound
+          - variable: us:statutes/26/62#adjusted_gross_income
+            operator: <
+            value: 45000
+            unit: usd
+            label: Adjusted gross income upper bound
+      - value_id: 45k_to_50k
+        label: $45,000 under $50,000
+        ordinal: 9
+        row_number: 20
+        expected_row_header_column: A
+        expected_row_header: "    $45,000 under $50,000"
+        filters:
+          income_range: 45k_to_50k
+          agi_lower_usd: 45000
+          agi_upper_usd: 50000
+        constraints:
+          - variable: us:statutes/26/62#adjusted_gross_income
+            operator: ">="
+            value: 45000
+            unit: usd
+            label: Adjusted gross income lower bound
+          - variable: us:statutes/26/62#adjusted_gross_income
+            operator: <
+            value: 50000
+            unit: usd
+            label: Adjusted gross income upper bound
+      - value_id: 50k_to_55k
+        label: $50,000 under $55,000
+        ordinal: 10
+        row_number: 21
+        expected_row_header_column: A
+        expected_row_header: "    $50,000 under $55,000"
+        filters:
+          income_range: 50k_to_55k
+          agi_lower_usd: 50000
+          agi_upper_usd: 55000
+        constraints:
+          - variable: us:statutes/26/62#adjusted_gross_income
+            operator: ">="
+            value: 50000
+            unit: usd
+            label: Adjusted gross income lower bound
+          - variable: us:statutes/26/62#adjusted_gross_income
+            operator: <
+            value: 55000
+            unit: usd
+            label: Adjusted gross income upper bound
+      - value_id: 55k_to_60k
+        label: $55,000 under $60,000
+        ordinal: 11
+        row_number: 22
+        expected_row_header_column: A
+        expected_row_header: "    $55,000 under $60,000"
+        filters:
+          income_range: 55k_to_60k
+          agi_lower_usd: 55000
+          agi_upper_usd: 60000
+        constraints:
+          - variable: us:statutes/26/62#adjusted_gross_income
+            operator: ">="
+            value: 55000
+            unit: usd
+            label: Adjusted gross income lower bound
+          - variable: us:statutes/26/62#adjusted_gross_income
+            operator: <
+            value: 60000
+            unit: usd
+            label: Adjusted gross income upper bound
+      - value_id: 60k_to_75k
+        label: $60,000 under $75,000
+        ordinal: 12
+        row_number: 23
+        expected_row_header_column: A
+        expected_row_header: "    $60,000 under $75,000"
+        filters:
+          income_range: 60k_to_75k
+          agi_lower_usd: 60000
+          agi_upper_usd: 75000
+        constraints:
+          - variable: us:statutes/26/62#adjusted_gross_income
+            operator: ">="
+            value: 60000
+            unit: usd
+            label: Adjusted gross income lower bound
+          - variable: us:statutes/26/62#adjusted_gross_income
+            operator: <
+            value: 75000
+            unit: usd
+            label: Adjusted gross income upper bound
+      - value_id: 75k_to_100k
+        label: $75,000 under $100,000
+        ordinal: 13
+        row_number: 24
+        expected_row_header_column: A
+        expected_row_header: "    $75,000 under $100,000"
+        filters:
+          income_range: 75k_to_100k
+          agi_lower_usd: 75000
+          agi_upper_usd: 100000
+        constraints:
+          - variable: us:statutes/26/62#adjusted_gross_income
+            operator: ">="
+            value: 75000
+            unit: usd
+            label: Adjusted gross income lower bound
+          - variable: us:statutes/26/62#adjusted_gross_income
+            operator: <
+            value: 100000
+            unit: usd
+            label: Adjusted gross income upper bound
+      - value_id: 100k_to_200k
+        label: $100,000 under $200,000
+        ordinal: 14
+        row_number: 25
+        expected_row_header_column: A
+        expected_row_header: "    $100,000 under $200,000"
+        filters:
+          income_range: 100k_to_200k
+          agi_lower_usd: 100000
+          agi_upper_usd: 200000
+        constraints:
+          - variable: us:statutes/26/62#adjusted_gross_income
+            operator: ">="
+            value: 100000
+            unit: usd
+            label: Adjusted gross income lower bound
+          - variable: us:statutes/26/62#adjusted_gross_income
+            operator: <
+            value: 200000
+            unit: usd
+            label: Adjusted gross income upper bound
+      - value_id: 200k_to_500k
+        label: $200,000 under $500,000
+        ordinal: 15
+        row_number: 26
+        expected_row_header_column: A
+        expected_row_header: "    $200,000 under $500,000"
+        filters:
+          income_range: 200k_to_500k
+          agi_lower_usd: 200000
+          agi_upper_usd: 500000
+        constraints:
+          - variable: us:statutes/26/62#adjusted_gross_income
+            operator: ">="
+            value: 200000
+            unit: usd
+            label: Adjusted gross income lower bound
+          - variable: us:statutes/26/62#adjusted_gross_income
+            operator: <
+            value: 500000
+            unit: usd
+            label: Adjusted gross income upper bound
+      - value_id: 500k_to_1m
+        label: $500,000 under $1,000,000
+        ordinal: 16
+        row_number: 27
+        expected_row_header_column: A
+        expected_row_header: "    $500,000 under $1,000,000"
+        filters:
+          income_range: 500k_to_1m
+          agi_lower_usd: 500000
+          agi_upper_usd: 1000000
+        constraints:
+          - variable: us:statutes/26/62#adjusted_gross_income
+            operator: ">="
+            value: 500000
+            unit: usd
+            label: Adjusted gross income lower bound
+          - variable: us:statutes/26/62#adjusted_gross_income
+            operator: <
+            value: 1000000
+            unit: usd
+            label: Adjusted gross income upper bound
+      - value_id: 1m_to_1_5m
+        label: $1,000,000 under $1,500,000
+        ordinal: 17
+        row_number: 28
+        expected_row_header_column: A
+        expected_row_header: "    $1,000,000 under $1,500,000"
+        filters:
+          income_range: 1m_to_1_5m
+          agi_lower_usd: 1000000
+          agi_upper_usd: 1500000
+        constraints:
+          - variable: us:statutes/26/62#adjusted_gross_income
+            operator: ">="
+            value: 1000000
+            unit: usd
+            label: Adjusted gross income lower bound
+          - variable: us:statutes/26/62#adjusted_gross_income
+            operator: <
+            value: 1500000
+            unit: usd
+            label: Adjusted gross income upper bound
+      - value_id: 1_5m_to_2m
+        label: $1,500,000 under $2,000,000
+        ordinal: 18
+        row_number: 29
+        expected_row_header_column: A
+        expected_row_header: "    $1,500,000 under $2,000,000"
+        filters:
+          income_range: 1_5m_to_2m
+          agi_lower_usd: 1500000
+          agi_upper_usd: 2000000
+        constraints:
+          - variable: us:statutes/26/62#adjusted_gross_income
+            operator: ">="
+            value: 1500000
+            unit: usd
+            label: Adjusted gross income lower bound
+          - variable: us:statutes/26/62#adjusted_gross_income
+            operator: <
+            value: 2000000
+            unit: usd
+            label: Adjusted gross income upper bound
+      - value_id: 2m_to_5m
+        label: $2,000,000 under $5,000,000
+        ordinal: 19
+        row_number: 30
+        expected_row_header_column: A
+        expected_row_header: "    $2,000,000 under $5,000,000"
+        filters:
+          income_range: 2m_to_5m
+          agi_lower_usd: 2000000
+          agi_upper_usd: 5000000
+        constraints:
+          - variable: us:statutes/26/62#adjusted_gross_income
+            operator: ">="
+            value: 2000000
+            unit: usd
+            label: Adjusted gross income lower bound
+          - variable: us:statutes/26/62#adjusted_gross_income
+            operator: <
+            value: 5000000
+            unit: usd
+            label: Adjusted gross income upper bound
+      - value_id: 5m_to_10m
+        label: $5,000,000 under $10,000,000
+        ordinal: 20
+        row_number: 31
+        expected_row_header_column: A
+        expected_row_header: "    $5,000,000 under $10,000,000"
+        filters:
+          income_range: 5m_to_10m
+          agi_lower_usd: 5000000
+          agi_upper_usd: 10000000
+        constraints:
+          - variable: us:statutes/26/62#adjusted_gross_income
+            operator: ">="
+            value: 5000000
+            unit: usd
+            label: Adjusted gross income lower bound
+          - variable: us:statutes/26/62#adjusted_gross_income
+            operator: <
+            value: 10000000
+            unit: usd
+            label: Adjusted gross income upper bound
+      - value_id: 10m_plus
+        label: $10,000,000 or more
+        ordinal: 21
+        row_number: 32
+        expected_row_header_column: A
+        expected_row_header: "    $10,000,000 or more"
+        filters:
+          income_range: 10m_plus
+          agi_lower_usd: 10000000
+        constraints:
+          - variable: us:statutes/26/62#adjusted_gross_income
+            operator: ">="
+            value: 10000000
+            unit: usd
+            label: Adjusted gross income lower bound
+    measures:
+      - *charitable_returns
+      - *charitable_amount
+      - *charitable_cash_returns
+      - *charitable_cash_amount
+      - *charitable_noncash_returns
+      - *charitable_noncash_amount
