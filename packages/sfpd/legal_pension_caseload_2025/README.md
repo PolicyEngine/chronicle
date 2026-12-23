@@ -48,6 +48,35 @@ They share one spec ID and source-record-ID prefix, so fact keys and
 source-record IDs do not depend on the split. Every monthly fact keeps the
 compact period `month:2025-01`.
 
+## Who is counted, and who isn't
+
+- `Gepensioneerden` counts people the Federal Pensions Service (FPD) paid a legal
+  pension in January 2025, retirement or survivor, in any of the three schemes.
+  Divorced-spouse pensions count as retirement pensions for employees and the
+  self-employed, and as survivor pensions for civil servants.
+  Each person falls in one row, so rows can be added across any dimension.
+- PensionStat's French
+  [methodology](https://www.pensionstat.be/file/cc73d96153bbd5448a56f19d925d05b1379c7f21/ece0072a9887b79f5b24bf254b5d23c22d853738/pensionstat-methodologie-sfpd-fr-2025.pdf)
+  says FPD doesn't pay some civil-service pensions, in particular local and
+  provincial ones. People with only such a pension can be missing. For people who also have
+  a pension FPD pays, the amount is incomplete.
+- PensionStat's French
+  [pensioner page](https://www.pensionstat.be/fr/chiffres-cles/pension-legale/pensionnes)
+  puts the number paid only through the kadaster, and so left out, at 17,098 in
+  January 2025. PensionStat doesn't say how far these two groups overlap.
+- In `Gepensioneerden` and `MinP_aantal`, `Woonplaats` = `BUI` means people living
+  abroad; leave those rows out for residents of Belgium. In `IGO`, `BUI` is a
+  nationality (not Belgian), and every row is a person in one of the three regions.
+- `MinP_aantal` (minimum pensions) and `Gepensioneerden_gemeente` (communes)
+  count pensioners again. Don't add them to `Gepensioneerden`.
+- `IGO` counts people aged 65 and over, in the three regions, on the income
+  guarantee for the elderly, which isn't a pension. Most of them also have a pension, so the two counts overlap.
+- These sheets print no totals by region, sex or age. A consumer adds the counts,
+  and weights each mean by its count. Medians can't be combined across rows.
+- PensionStat's pages don't say whether the figures are provisional or final.
+
+## How cells are selected
+
 Each fact selects one numeric cell, with an exact sheet/row/column locator,
 native header guard and guards for every category and year in its source row.
 All amounts remain in euros at their published precision. Published averages
