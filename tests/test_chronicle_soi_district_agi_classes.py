@@ -978,8 +978,8 @@ PUBLICATION_1304_LINES = {
         f"{TABLE_2_5}.two_qualifying_children.total.eitc_total",
     ),
     # Table 1.4: the self-employed retirement plans deduction amount. Table
-    # 1.4 prints the returns count too, but no package reads that column
-    # (``PUBLICATION_1304_UNREAD_COLUMNS``), so that US total stays.
+    # 1.4 gives the returns count under the district's own key, so rule 1
+    # drops that US total.
     "self_employed_retirement_plans_amount": (
         "soi-table-1-4",
         "table_1_4.all.self_employed_pension_contribution_ald",

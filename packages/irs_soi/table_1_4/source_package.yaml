@@ -1487,7 +1487,7 @@ record_sets:
       # loss as a positive amount after the annual deduction limit. The
       # preceding pair of columns reports taxable net gains.
       - measure_id: net_capital_loss_returns
-        label: Returns with taxable net capital losses (positive amount after the annual deduction limit)
+        label: Returns with taxable net capital losses
         ordinal: 59
         column: AN
         column_by_year:
@@ -1523,7 +1523,7 @@ record_sets:
         unit: usd
         aggregation: sum
         value_scale: 1000
-      # Schedule 1 line 16, "Payments to a Keogh plan". Keep the existing
+      # Schedule 1 line 16 (line 15 in TY2020), "Payments to a Keogh plan". Keep the existing
       # amount ids self_employed_pension_contribution_ald here and
       # self_employed_retirement_plans_amount in the district files.
       # A single star marks a small sample in CX11:CX14 (2020), CZ11:CZ12
@@ -1551,7 +1551,7 @@ record_sets:
         concept: irs_soi.returns_with_self_employed_retirement_plans_deduction
         unit: count
         aggregation: sum
-      # Schedule 1 line 20, "IRA payments", is the IRA deduction.
+      # Schedule 1 line 20 (line 19 in TY2020), "IRA payments", is the IRA deduction.
       - measure_id: ira_deduction_returns
         label: Returns with IRA deduction
         ordinal: 62

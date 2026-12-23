@@ -176,8 +176,10 @@ def test_table_1_4_cells_and_headings(year):
                 assert fact.measure.concept == gain.measure.concept.replace(
                     "gains", "losses"
                 )
-                assert "positive amount after the annual deduction limit" in (
-                    fact.layout.measure_label
+                # Only the dollars have a sign and a limit to explain.
+                explained = "positive amount after the annual deduction limit"
+                assert (explained in fact.layout.measure_label) == mid.endswith(
+                    "_amount"
                 )
                 assert fact.value > 0
 

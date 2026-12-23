@@ -571,6 +571,9 @@ record_sets:
         expected_cell_type: number
       # Use the same six columns for the total and the AGI classes below.
       # Row 9 numbers the columns. All six move ten places after TY2021.
+      # The number is only the column's position, so it catches a wrong
+      # letter and not a column the IRS inserts. The headings are checked in
+      # tests/test_chronicle_soi_504_lines.py.
       - &charitable_returns
         measure_id: charitable_returns
         label: Returns with contributions deduction
@@ -641,8 +644,10 @@ record_sets:
         aggregation: sum
         value_scale: 1000
         expected_cell_type: number
-      # The IRS prints cash, other than cash and carryover separately.
-      # Read the deduction total above directly from its own column.
+      # The IRS prints cash, other than cash and carryover separately. The
+      # three add up to more than the deduction: $274.8 billion against
+      # $212.0 billion in TY2023. Don't add them to get the total, and don't
+      # read one as a share of it. The total above has its own column.
       - &charitable_cash_returns
         measure_id: charitable_cash_returns
         label: Returns with cash contributions
@@ -724,8 +729,10 @@ record_sets:
 
   # Only the contributions columns have AGI detail here (chronicle#504).
   # Schedule A line 14 keeps the ids used for N19700 and A19700 in
-  # Historic Table 2. That table covers all returns. This one covers
-  # returns with itemized deductions, including in the four shared bands.
+  # Historic Table 2. Both tables tabulate the same line, which only returns
+  # with itemized deductions have. Their keys differ by the return population
+  # each table states. Their totals differ by under 1 percent in TY2022 and
+  # TY2023. Use one of them, and never add them.
   - record_set_id: irs_soi.ty{year}.table_2_1.itemized_charitable_by_agi
     provenance_class: administrative
     record_set_spec_id: irs_soi.table_2_1.itemized_charitable_by_agi.v1

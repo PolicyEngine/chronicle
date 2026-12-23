@@ -8,8 +8,11 @@ to advise caution about small samples. The package notes list the cells.
 Table 2.1 now reads the contributions deduction, cash contributions and
 other than cash contributions by AGI class for TY2021 to TY2023. Each line
 has a return count and an amount. The 22 classes and four new totals add
-136 facts per year. Table 2.1 covers itemized returns. Historic Table 2
-covers all returns. They keep distinct keys for the four shared AGI classes.
+136 facts per year. The cash, other than cash and carryover lines add up to
+more than the deduction ($274.8 billion against $212.0 billion in TY2023), so
+don't add them to get it. Historic Table 2 tabulates the same Schedule A line
+under a different stated population. The two keep distinct keys for the four
+shared AGI classes. Use one of them, and never add them.
 
 Both packages convert thousands of dollars to dollars and check the printed
 column numbers. The two existing contributions totals now cite row 9 in
