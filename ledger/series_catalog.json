@@ -1,9 +1,9 @@
 {
   "comment": "Canonical series catalog. One row per (concept, geography level/id/vintage, entity) identity. UUID authority is the append-only ledger/series_uuid_registry.jsonl (digest below): a uuid is minted once, inherited from the registry on every regeneration, and changes only through explicit, chained supersede/retire/revive/succeeds events recorded there (live bindings and rows stay in bijection). Consumers reference series by uuid or concept only. Regenerate with scripts/build_series_catalog.py; verify with --check. Aliases are curated identity statements (plus observed spellings of the same identity) and inherit only within one (geography, entity) slice; aliases listed in ambiguous_aliases match multiple rows and never drive inheritance. source_concepts are publisher labels — provenance, never identity. Cross-spelling and cross-vintage merges are manual curation: delete the absorbed row, alias its concept on the survivor, regenerate with --allow-remint.",
   "generator_version": 3,
-  "observations_sha256": "8e40c4f5b877dee9b42e3a2378c18854e8aaf226cce8664d2c5daf300da6e3b6",
-  "observation_rows": 365,
-  "current_assertion_rows": 276,
+  "observations_sha256": "d07d114046f1cec44a5f4c43dffb2a6273b275a64860207d71b0c4ca179c5b53",
+  "observation_rows": 366,
+  "current_assertion_rows": 277,
   "docket_seed_sha256": "5914192517350e0166045afd9064a515ea312acbea1844d9cb594cc9f525dbb9",
   "entity_folds_sha256": "f7496541139308e97c65c8681dd9f44829d46df25eede0d4e639203049667b58",
   "uuid_registry_sha256": "0f35f483025dfcd4d31265df67e72e0c7d59eb7f02cd2aa494f0b203e8e5e04c",
@@ -104,7 +104,8 @@
       "bls.ces.nonfarm_payrolls.change",
       "bls.jolts.job_openings",
       "bls.jolts.quits_rate",
-      "statcan.cpi.allitems.yoy"
+      "statcan.cpi.allitems.yoy",
+      "statcan.gdp_by_industry.monthly_growth"
     ],
     "2026_11": [
       "bls.ces.nonfarm_payrolls.change",
@@ -6714,8 +6715,8 @@
         "statcan.gdp_by_industry.monthly_growth.{P}.first_print"
       ],
       "first_observed_period": "2026-04",
-      "last_observed_period": "2026-08",
-      "observation_count": 2
+      "last_observed_period": "2026-10",
+      "observation_count": 3
     },
     {
       "uuid": "552c1dda-abe3-4f6c-86fb-473f455b5e15",
