@@ -12580,6 +12580,25 @@
       "wine_duties_accrued": "Wine duties (accrued)",
       "winter_fuel_payment": "Winter fuel payment"
     },
+    "onem_rva.household_category": {
+      "cohabiting": "Cohabiting people",
+      "head_of_household": "Heads of household",
+      "living_alone": "People living alone"
+    },
+    "onem_rva.job_search_status": {
+      "jobseeker": "Registered jobseekers (CCI-DE)",
+      "non_jobseeker": "Not registered as jobseekers (CCI-NDE)"
+    },
+    "onem_rva.unemployment_status": {
+      "after_full_time_work": "After full-time work",
+      "after_studies": "After studies",
+      "arts_workers": "Arts workers",
+      "carers": "Carers, or exempt for social and family difficulties",
+      "company_supplement": "Unemployment with company supplement",
+      "older_unemployed": "Older unemployed people",
+      "safeguard_benefit": "Safeguard benefit",
+      "voluntary_part_time_work": "Voluntary part-time workers"
+    },
     "ons.ashe_age_pension_type": {
       "16_to_21__all_pension_types": "Aged 16 to 21, all employee jobs with a pension",
       "16_to_21__defined_benefit": "Aged 16 to 21, defined benefit",

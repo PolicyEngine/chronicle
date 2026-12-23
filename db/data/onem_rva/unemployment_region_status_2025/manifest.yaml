@@ -1,0 +1,24 @@
+source_id: belgium
+package_id: onem-rva-unemployment-region-status-2025
+source_name: Aperçu statistique 2025
+publisher: ONEM / RVA
+source_page: https://www.onem.be/page/apercu-statistique-2025
+license: 'ONEM reuse terms: free reuse, naming the source and the date of the information'
+license_evidence_url: https://www.onem.be/conditions-de-reutilisation
+attribution: ONEM/RVA, Aperçu statistique 2025, figures for 2025; retrieved 2026-12-23. Terms read 2026-12-23.
+files:
+  2025:
+    filename: pub-jv-bijlagen-ccide-statuut-fr.xls
+    source_url: https://www.onem.be/file/eb47e8d4f1a98ee365250db082aa001c35f34f93/4efccb20d99232bbcb0c94b659260105d1a0b57d/pub-jv-bijlagen-ccide-statuut-fr.xls
+    source_table: 'Aperçu statistique 2025, CCI demandeurs d''emploi: série par région et statut, unités
+      physiques'
+    sha256: 3e0f48350de12abded7e37e2b118cc9cb0f9cfdf5af6484758fe5e3595f26ebc
+    size_bytes: 36864
+    retrieved_at: '2026-12-23T16:20:18Z'
+    notes: Unmodified publisher workbook. Counts are annual averages of payments a month.
+    storage:
+      r2:
+        provider: r2
+        bucket: ledger-raw
+        key: raw/belgium/onem-rva-unemployment-region-status-2025/2025/3e0f48350de12abded7e37e2b118cc9cb0f9cfdf5af6484758fe5e3595f26ebc/pub-jv-bijlagen-ccide-statuut-fr.xls
+        uri: r2://ledger-raw/raw/belgium/onem-rva-unemployment-region-status-2025/2025/3e0f48350de12abded7e37e2b118cc9cb0f9cfdf5af6484758fe5e3595f26ebc/pub-jv-bijlagen-ccide-statuut-fr.xls

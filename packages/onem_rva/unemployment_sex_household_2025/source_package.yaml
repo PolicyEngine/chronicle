@@ -1,0 +1,716 @@
+schema_version: ledger.source_package.v1
+package_id: onem-rva-unemployment-sex-household-2025
+label: ONEM/RVA registered jobseekers admitted on the basis of work, without company supplement, by sex
+  and household category, average payments a month, 2025
+dimension_labels:
+  onem_rva.household_category: ONEM/RVA household category
+  onem_rva.job_search_status: ONEM/RVA job search status
+  onem_rva.admission_basis: ONEM/RVA admission basis
+  person.sex: Sex
+dimension_value_labels:
+  onem_rva.job_search_status:
+    jobseeker: Registered jobseekers (CCI-DE)
+  onem_rva.admission_basis:
+    work_excluding_company_supplement: On the basis of work, without company supplement
+  onem_rva.household_category:
+    head_of_household: Heads of household
+    living_alone: People living alone
+    cohabiting: Cohabiting people
+artifact:
+  source_name: onem_rva_unemployment
+  source_table: 'Aperçu statistique 2025, CCI demandeurs d''emploi sur base de prestations de travail:
+    répartition par sexe, catégorie et période d''indemnisation'
+  resource_package: db
+  resource_directory: data/onem_rva/unemployment_sex_household_2025
+  manifest: manifest.yaml
+  vintage: apercu_statistique_2025
+  extracted_at: '2026-12-23'
+  extraction_method: Direct read of the publisher's workbook, sheet total rows
+  parser: xls_used_range
+  artifact_year: 2025
+record_sets:
+- record_set_id: onem_rva.unemployment_sex_household.cy2025.male.country
+  provenance_class: administrative
+  assertion: observation
+  record_set_spec_id: onem_rva.unemployment_sex_household.male.country.v1
+  source_record_id_prefix: onem_rva.unemployment_sex_household.cy2025.male.country
+  sheet_name: TRSF
+  period_type: calendar_year
+  period: 2025
+  period_coverage:
+    start_date: '2025-01-01'
+    end_date: '2025-12-31'
+    basis: calendar
+    source_period_label: '2025'
+    notes: Average of the twelve monthly counts of payments, by the month payment bodies submitted them
+      to ONEM, so 2025 includes some arrears for earlier months. ONEM publishes them before its own verification
+      of the payments.
+  geography_id: BE
+  geography_level: country
+  geography_name: Belgium
+  geography_vintage: current
+  entity: person
+  entity_role: benefit_recipient
+  domain: unemployment_benefits
+  groupby_dimension: onem_rva.household_category
+  shared_filters:
+    onem_rva.job_search_status: jobseeker
+    onem_rva.admission_basis: work_excluding_company_supplement
+    person.sex: male
+  shared_constraints:
+  - variable: onem_rva.job_search_status
+    operator: ==
+    value: jobseeker
+    label: ONEM/RVA job search status
+  - variable: onem_rva.admission_basis
+    operator: ==
+    value: work_excluding_company_supplement
+    label: ONEM/RVA admission basis
+  - variable: person.sex
+    operator: ==
+    value: male
+    label: Sex
+  rows:
+  - value_id: head_of_household
+    label: Heads of household
+    ordinal: 0
+    row_number: 37
+    column: D
+    source_column_id: d
+    expected_row_header_column: C
+    expected_row_header: Total
+    expected_column_header_row: 9
+    expected_column_header: Hommes
+    table_record_kind: detail
+    filters:
+      onem_rva.household_category: head_of_household
+    constraints:
+    - variable: onem_rva.household_category
+      operator: ==
+      value: head_of_household
+      label: ONEM/RVA household category
+    guard_cells:
+    - column: A
+      row: 2
+      expected_value: Chômeurs complets indemnisés demandeurs d'emploi sur base de prestations de travail
+        *
+      label: table title
+    - column: A
+      row: 3
+      expected_value: Répartition par sexe, catégorie et période d'indemnisation
+      label: table subtitle
+    - column: A
+      row: 5
+      expected_value: Unités physiques (moyennes annuelles)
+      label: unit
+    - column: A
+      row: 7
+      expected_value: 'Année:         2025'
+      label: year
+    - column: A
+      row: 10
+      expected_value: Chefs de ménage
+      label: household category
+    - column: B
+      row: 26
+      expected_value: Total
+      label: all benefit periods
+  - value_id: living_alone
+    label: People living alone
+    ordinal: 1
+    row_number: 63
+    column: D
+    source_column_id: d
+    expected_row_header_column: C
+    expected_row_header: Total
+    expected_column_header_row: 9
+    expected_column_header: Hommes
+    table_record_kind: detail
+    filters:
+      onem_rva.household_category: living_alone
+    constraints:
+    - variable: onem_rva.household_category
+      operator: ==
+      value: living_alone
+      label: ONEM/RVA household category
+    guard_cells:
+    - column: A
+      row: 2
+      expected_value: Chômeurs complets indemnisés demandeurs d'emploi sur base de prestations de travail
+        *
+      label: table title
+    - column: A
+      row: 3
+      expected_value: Répartition par sexe, catégorie et période d'indemnisation
+      label: table subtitle
+    - column: A
+      row: 5
+      expected_value: Unités physiques (moyennes annuelles)
+      label: unit
+    - column: A
+      row: 7
+      expected_value: 'Année:         2025'
+      label: year
+    - column: A
+      row: 38
+      expected_value: Isolés
+      label: household category
+    - column: B
+      row: 53
+      expected_value: Total
+      label: all benefit periods
+  - value_id: cohabiting
+    label: Cohabiting people
+    ordinal: 2
+    row_number: 89
+    column: D
+    source_column_id: d
+    expected_row_header_column: C
+    expected_row_header: Total
+    expected_column_header_row: 9
+    expected_column_header: Hommes
+    table_record_kind: detail
+    filters:
+      onem_rva.household_category: cohabiting
+    constraints:
+    - variable: onem_rva.household_category
+      operator: ==
+      value: cohabiting
+      label: ONEM/RVA household category
+    guard_cells:
+    - column: A
+      row: 2
+      expected_value: Chômeurs complets indemnisés demandeurs d'emploi sur base de prestations de travail
+        *
+      label: table title
+    - column: A
+      row: 3
+      expected_value: Répartition par sexe, catégorie et période d'indemnisation
+      label: table subtitle
+    - column: A
+      row: 5
+      expected_value: Unités physiques (moyennes annuelles)
+      label: unit
+    - column: A
+      row: 7
+      expected_value: 'Année:         2025'
+      label: year
+    - column: A
+      row: 64
+      expected_value: Cohabitants
+      label: household category
+    - column: B
+      row: 79
+      expected_value: Total
+      label: all benefit periods
+  - value_id: all_categories
+    label: All household categories
+    ordinal: 3
+    row_number: 117
+    column: D
+    source_column_id: d
+    expected_row_header_column: C
+    expected_row_header: Total
+    expected_column_header_row: 9
+    expected_column_header: Hommes
+    table_record_kind: total
+    guard_cells:
+    - column: A
+      row: 2
+      expected_value: Chômeurs complets indemnisés demandeurs d'emploi sur base de prestations de travail
+        *
+      label: table title
+    - column: A
+      row: 3
+      expected_value: Répartition par sexe, catégorie et période d'indemnisation
+      label: table subtitle
+    - column: A
+      row: 5
+      expected_value: Unités physiques (moyennes annuelles)
+      label: unit
+    - column: A
+      row: 7
+      expected_value: 'Année:         2025'
+      label: year
+    - column: A
+      row: 90
+      expected_value: Total
+      label: household category
+    - column: B
+      row: 106
+      expected_value: Total
+      label: all benefit periods
+  measures:
+  - measure_id: monthly_average_payments
+    label: Average payments a month
+    ordinal: 0
+    column: D
+    concept: onem_rva.complete_unemployment.monthly_average_payments
+    source_concept: onem_rva.complete_unemployment.monthly_average_payments
+    concept_relation: source_label
+    concept_authority: ledger-be
+    concept_evidence_url: https://www.onem.be/page/apercu-statistique-2025
+    concept_evidence_notes: 'Registered jobseekers on full unemployment benefit, admitted on the basis
+      of work, all benefit periods. It covers fewer people than ONEM''s jobseeker total: people admitted
+      after studies are outside it. So are jobseekers with a company supplement (4,426.17 in 2025), whom
+      ONEM''s table by admission basis counts as after work (267,628.0). That exclusion is inferred from
+      the figures; the file doesn''t explain the asterisk in its title. ONEM''s ''unités
+      physiques'' count payments, not people: one person can have more than one payment in a month.'
+    unit: count
+    aggregation: sum
+    expected_cell_type: number
+- record_set_id: onem_rva.unemployment_sex_household.cy2025.female.country
+  provenance_class: administrative
+  assertion: observation
+  record_set_spec_id: onem_rva.unemployment_sex_household.female.country.v1
+  source_record_id_prefix: onem_rva.unemployment_sex_household.cy2025.female.country
+  sheet_name: TRSF
+  period_type: calendar_year
+  period: 2025
+  period_coverage:
+    start_date: '2025-01-01'
+    end_date: '2025-12-31'
+    basis: calendar
+    source_period_label: '2025'
+    notes: Average of the twelve monthly counts of payments, by the month payment bodies submitted them
+      to ONEM, so 2025 includes some arrears for earlier months. ONEM publishes them before its own verification
+      of the payments.
+  geography_id: BE
+  geography_level: country
+  geography_name: Belgium
+  geography_vintage: current
+  entity: person
+  entity_role: benefit_recipient
+  domain: unemployment_benefits
+  groupby_dimension: onem_rva.household_category
+  shared_filters:
+    onem_rva.job_search_status: jobseeker
+    onem_rva.admission_basis: work_excluding_company_supplement
+    person.sex: female
+  shared_constraints:
+  - variable: onem_rva.job_search_status
+    operator: ==
+    value: jobseeker
+    label: ONEM/RVA job search status
+  - variable: onem_rva.admission_basis
+    operator: ==
+    value: work_excluding_company_supplement
+    label: ONEM/RVA admission basis
+  - variable: person.sex
+    operator: ==
+    value: female
+    label: Sex
+  rows:
+  - value_id: head_of_household
+    label: Heads of household
+    ordinal: 0
+    row_number: 37
+    column: E
+    source_column_id: e
+    expected_row_header_column: C
+    expected_row_header: Total
+    expected_column_header_row: 9
+    expected_column_header: Femmes
+    table_record_kind: detail
+    filters:
+      onem_rva.household_category: head_of_household
+    constraints:
+    - variable: onem_rva.household_category
+      operator: ==
+      value: head_of_household
+      label: ONEM/RVA household category
+    guard_cells:
+    - column: A
+      row: 2
+      expected_value: Chômeurs complets indemnisés demandeurs d'emploi sur base de prestations de travail
+        *
+      label: table title
+    - column: A
+      row: 3
+      expected_value: Répartition par sexe, catégorie et période d'indemnisation
+      label: table subtitle
+    - column: A
+      row: 5
+      expected_value: Unités physiques (moyennes annuelles)
+      label: unit
+    - column: A
+      row: 7
+      expected_value: 'Année:         2025'
+      label: year
+    - column: A
+      row: 10
+      expected_value: Chefs de ménage
+      label: household category
+    - column: B
+      row: 26
+      expected_value: Total
+      label: all benefit periods
+  - value_id: living_alone
+    label: People living alone
+    ordinal: 1
+    row_number: 63
+    column: E
+    source_column_id: e
+    expected_row_header_column: C
+    expected_row_header: Total
+    expected_column_header_row: 9
+    expected_column_header: Femmes
+    table_record_kind: detail
+    filters:
+      onem_rva.household_category: living_alone
+    constraints:
+    - variable: onem_rva.household_category
+      operator: ==
+      value: living_alone
+      label: ONEM/RVA household category
+    guard_cells:
+    - column: A
+      row: 2
+      expected_value: Chômeurs complets indemnisés demandeurs d'emploi sur base de prestations de travail
+        *
+      label: table title
+    - column: A
+      row: 3
+      expected_value: Répartition par sexe, catégorie et période d'indemnisation
+      label: table subtitle
+    - column: A
+      row: 5
+      expected_value: Unités physiques (moyennes annuelles)
+      label: unit
+    - column: A
+      row: 7
+      expected_value: 'Année:         2025'
+      label: year
+    - column: A
+      row: 38
+      expected_value: Isolés
+      label: household category
+    - column: B
+      row: 53
+      expected_value: Total
+      label: all benefit periods
+  - value_id: cohabiting
+    label: Cohabiting people
+    ordinal: 2
+    row_number: 89
+    column: E
+    source_column_id: e
+    expected_row_header_column: C
+    expected_row_header: Total
+    expected_column_header_row: 9
+    expected_column_header: Femmes
+    table_record_kind: detail
+    filters:
+      onem_rva.household_category: cohabiting
+    constraints:
+    - variable: onem_rva.household_category
+      operator: ==
+      value: cohabiting
+      label: ONEM/RVA household category
+    guard_cells:
+    - column: A
+      row: 2
+      expected_value: Chômeurs complets indemnisés demandeurs d'emploi sur base de prestations de travail
+        *
+      label: table title
+    - column: A
+      row: 3
+      expected_value: Répartition par sexe, catégorie et période d'indemnisation
+      label: table subtitle
+    - column: A
+      row: 5
+      expected_value: Unités physiques (moyennes annuelles)
+      label: unit
+    - column: A
+      row: 7
+      expected_value: 'Année:         2025'
+      label: year
+    - column: A
+      row: 64
+      expected_value: Cohabitants
+      label: household category
+    - column: B
+      row: 79
+      expected_value: Total
+      label: all benefit periods
+  - value_id: all_categories
+    label: All household categories
+    ordinal: 3
+    row_number: 117
+    column: E
+    source_column_id: e
+    expected_row_header_column: C
+    expected_row_header: Total
+    expected_column_header_row: 9
+    expected_column_header: Femmes
+    table_record_kind: total
+    guard_cells:
+    - column: A
+      row: 2
+      expected_value: Chômeurs complets indemnisés demandeurs d'emploi sur base de prestations de travail
+        *
+      label: table title
+    - column: A
+      row: 3
+      expected_value: Répartition par sexe, catégorie et période d'indemnisation
+      label: table subtitle
+    - column: A
+      row: 5
+      expected_value: Unités physiques (moyennes annuelles)
+      label: unit
+    - column: A
+      row: 7
+      expected_value: 'Année:         2025'
+      label: year
+    - column: A
+      row: 90
+      expected_value: Total
+      label: household category
+    - column: B
+      row: 106
+      expected_value: Total
+      label: all benefit periods
+  measures:
+  - measure_id: monthly_average_payments
+    label: Average payments a month
+    ordinal: 0
+    column: E
+    concept: onem_rva.complete_unemployment.monthly_average_payments
+    source_concept: onem_rva.complete_unemployment.monthly_average_payments
+    concept_relation: source_label
+    concept_authority: ledger-be
+    concept_evidence_url: https://www.onem.be/page/apercu-statistique-2025
+    concept_evidence_notes: 'Registered jobseekers on full unemployment benefit, admitted on the basis
+      of work, all benefit periods. It covers fewer people than ONEM''s jobseeker total: people admitted
+      after studies are outside it. So are jobseekers with a company supplement (4,426.17 in 2025), whom
+      ONEM''s table by admission basis counts as after work (267,628.0). That exclusion is inferred from
+      the figures; the file doesn''t explain the asterisk in its title. ONEM''s ''unités
+      physiques'' count payments, not people: one person can have more than one payment in a month.'
+    unit: count
+    aggregation: sum
+    expected_cell_type: number
+- record_set_id: onem_rva.unemployment_sex_household.cy2025.all.country
+  provenance_class: administrative
+  assertion: observation
+  record_set_spec_id: onem_rva.unemployment_sex_household.all.country.v1
+  source_record_id_prefix: onem_rva.unemployment_sex_household.cy2025.all.country
+  sheet_name: TRSF
+  period_type: calendar_year
+  period: 2025
+  period_coverage:
+    start_date: '2025-01-01'
+    end_date: '2025-12-31'
+    basis: calendar
+    source_period_label: '2025'
+    notes: Average of the twelve monthly counts of payments, by the month payment bodies submitted them
+      to ONEM, so 2025 includes some arrears for earlier months. ONEM publishes them before its own verification
+      of the payments.
+  geography_id: BE
+  geography_level: country
+  geography_name: Belgium
+  geography_vintage: current
+  entity: person
+  entity_role: benefit_recipient
+  domain: unemployment_benefits
+  groupby_dimension: onem_rva.household_category
+  shared_filters:
+    onem_rva.job_search_status: jobseeker
+    onem_rva.admission_basis: work_excluding_company_supplement
+  shared_constraints:
+  - variable: onem_rva.job_search_status
+    operator: ==
+    value: jobseeker
+    label: ONEM/RVA job search status
+  - variable: onem_rva.admission_basis
+    operator: ==
+    value: work_excluding_company_supplement
+    label: ONEM/RVA admission basis
+  rows:
+  - value_id: head_of_household
+    label: Heads of household
+    ordinal: 0
+    row_number: 37
+    column: F
+    source_column_id: f
+    expected_row_header_column: C
+    expected_row_header: Total
+    expected_column_header_row: 9
+    expected_column_header: Total
+    table_record_kind: detail
+    filters:
+      onem_rva.household_category: head_of_household
+    constraints:
+    - variable: onem_rva.household_category
+      operator: ==
+      value: head_of_household
+      label: ONEM/RVA household category
+    guard_cells:
+    - column: A
+      row: 2
+      expected_value: Chômeurs complets indemnisés demandeurs d'emploi sur base de prestations de travail
+        *
+      label: table title
+    - column: A
+      row: 3
+      expected_value: Répartition par sexe, catégorie et période d'indemnisation
+      label: table subtitle
+    - column: A
+      row: 5
+      expected_value: Unités physiques (moyennes annuelles)
+      label: unit
+    - column: A
+      row: 7
+      expected_value: 'Année:         2025'
+      label: year
+    - column: A
+      row: 10
+      expected_value: Chefs de ménage
+      label: household category
+    - column: B
+      row: 26
+      expected_value: Total
+      label: all benefit periods
+  - value_id: living_alone
+    label: People living alone
+    ordinal: 1
+    row_number: 63
+    column: F
+    source_column_id: f
+    expected_row_header_column: C
+    expected_row_header: Total
+    expected_column_header_row: 9
+    expected_column_header: Total
+    table_record_kind: detail
+    filters:
+      onem_rva.household_category: living_alone
+    constraints:
+    - variable: onem_rva.household_category
+      operator: ==
+      value: living_alone
+      label: ONEM/RVA household category
+    guard_cells:
+    - column: A
+      row: 2
+      expected_value: Chômeurs complets indemnisés demandeurs d'emploi sur base de prestations de travail
+        *
+      label: table title
+    - column: A
+      row: 3
+      expected_value: Répartition par sexe, catégorie et période d'indemnisation
+      label: table subtitle
+    - column: A
+      row: 5
+      expected_value: Unités physiques (moyennes annuelles)
+      label: unit
+    - column: A
+      row: 7
+      expected_value: 'Année:         2025'
+      label: year
+    - column: A
+      row: 38
+      expected_value: Isolés
+      label: household category
+    - column: B
+      row: 53
+      expected_value: Total
+      label: all benefit periods
+  - value_id: cohabiting
+    label: Cohabiting people
+    ordinal: 2
+    row_number: 89
+    column: F
+    source_column_id: f
+    expected_row_header_column: C
+    expected_row_header: Total
+    expected_column_header_row: 9
+    expected_column_header: Total
+    table_record_kind: detail
+    filters:
+      onem_rva.household_category: cohabiting
+    constraints:
+    - variable: onem_rva.household_category
+      operator: ==
+      value: cohabiting
+      label: ONEM/RVA household category
+    guard_cells:
+    - column: A
+      row: 2
+      expected_value: Chômeurs complets indemnisés demandeurs d'emploi sur base de prestations de travail
+        *
+      label: table title
+    - column: A
+      row: 3
+      expected_value: Répartition par sexe, catégorie et période d'indemnisation
+      label: table subtitle
+    - column: A
+      row: 5
+      expected_value: Unités physiques (moyennes annuelles)
+      label: unit
+    - column: A
+      row: 7
+      expected_value: 'Année:         2025'
+      label: year
+    - column: A
+      row: 64
+      expected_value: Cohabitants
+      label: household category
+    - column: B
+      row: 79
+      expected_value: Total
+      label: all benefit periods
+  - value_id: all_categories
+    label: All household categories
+    ordinal: 3
+    row_number: 117
+    column: F
+    source_column_id: f
+    expected_row_header_column: C
+    expected_row_header: Total
+    expected_column_header_row: 9
+    expected_column_header: Total
+    table_record_kind: total
+    guard_cells:
+    - column: A
+      row: 2
+      expected_value: Chômeurs complets indemnisés demandeurs d'emploi sur base de prestations de travail
+        *
+      label: table title
+    - column: A
+      row: 3
+      expected_value: Répartition par sexe, catégorie et période d'indemnisation
+      label: table subtitle
+    - column: A
+      row: 5
+      expected_value: Unités physiques (moyennes annuelles)
+      label: unit
+    - column: A
+      row: 7
+      expected_value: 'Année:         2025'
+      label: year
+    - column: A
+      row: 90
+      expected_value: Total
+      label: household category
+    - column: B
+      row: 106
+      expected_value: Total
+      label: all benefit periods
+  measures:
+  - measure_id: monthly_average_payments
+    label: Average payments a month
+    ordinal: 0
+    column: F
+    concept: onem_rva.complete_unemployment.monthly_average_payments
+    source_concept: onem_rva.complete_unemployment.monthly_average_payments
+    concept_relation: source_label
+    concept_authority: ledger-be
+    concept_evidence_url: https://www.onem.be/page/apercu-statistique-2025
+    concept_evidence_notes: 'Registered jobseekers on full unemployment benefit, admitted on the basis
+      of work, all benefit periods. It covers fewer people than ONEM''s jobseeker total: people admitted
+      after studies are outside it. So are jobseekers with a company supplement (4,426.17 in 2025), whom
+      ONEM''s table by admission basis counts as after work (267,628.0). That exclusion is inferred from
+      the figures; the file doesn''t explain the asterisk in its title. ONEM''s ''unités
+      physiques'' count payments, not people: one person can have more than one payment in a month.'
+    unit: count
+    aggregation: sum
+    expected_cell_type: number

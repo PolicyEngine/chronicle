@@ -1,0 +1,24 @@
+source_id: belgium
+package_id: onem-rva-unemployment-region-age-duration-2025
+source_name: Aperçu statistique 2025
+publisher: ONEM / RVA
+source_page: https://www.onem.be/page/apercu-statistique-2025
+license: 'ONEM reuse terms: free reuse, naming the source and the date of the information'
+license_evidence_url: https://www.onem.be/conditions-de-reutilisation
+attribution: ONEM/RVA, Aperçu statistique 2025, figures for 2025; retrieved 2026-12-23. Terms read 2026-12-23.
+files:
+  2025:
+    filename: pub-jv-bijlagen-ccide-fr.xls
+    source_url: https://www.onem.be/file/eb47e8d4f1a98ee365250db082aa001c35f34f93/30980c3ae08d3468910de23dca2a359c13e08354/pub-jv-bijlagen-ccide-fr.xls
+    source_table: 'Aperçu statistique 2025, CCI demandeurs d''emploi: série par région (total, moins de
+      25 ans, durée de 2 ans et plus), unités physiques'
+    sha256: 270926905b6b4558aab47cb0efbb82ce712097e24e33f63db4e79130f89f4ebf
+    size_bytes: 35840
+    retrieved_at: '2026-12-23T16:20:16Z'
+    notes: Unmodified publisher workbook. Counts are annual averages of payments a month.
+    storage:
+      r2:
+        provider: r2
+        bucket: ledger-raw
+        key: raw/belgium/onem-rva-unemployment-region-age-duration-2025/2025/270926905b6b4558aab47cb0efbb82ce712097e24e33f63db4e79130f89f4ebf/pub-jv-bijlagen-ccide-fr.xls
+        uri: r2://ledger-raw/raw/belgium/onem-rva-unemployment-region-age-duration-2025/2025/270926905b6b4558aab47cb0efbb82ce712097e24e33f63db4e79130f89f4ebf/pub-jv-bijlagen-ccide-fr.xls

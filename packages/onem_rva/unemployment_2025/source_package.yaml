@@ -1,0 +1,198 @@
+schema_version: ledger.source_package.v1
+package_id: onem-rva-unemployment-2025
+label: ONEM/RVA unemployment benefit recipients 2025, national monthly average
+dimension_labels:
+  measure: Measure
+  onem_rva.job_search_status: ONEM/RVA job search status
+dimension_value_labels:
+  onem_rva.job_search_status:
+    jobseeker: Registered jobseekers (CCI-DE)
+    non_jobseeker: Not registered as jobseekers (CCI-NDE)
+    specific_exemption: Specific exemptions
+artifact:
+  source_name: onem_rva_unemployment
+  source_table: Annual report complete unemployment benefit recipients, 2025
+  resource_package: db
+  resource_directory: data/onem_rva/unemployment_2025
+  manifest: manifest.yaml
+  vintage: annual_report_2025
+  extracted_at: '2026-12-23'
+  extraction_method: Direct read of the table on ONEM's annual report page
+  parser: html_tables_and_text
+  artifact_year: 2025
+record_sets:
+- record_set_id: onem_rva.unemployment.cy2025.complete_unemployment.country
+  provenance_class: administrative
+  assertion: observation
+  record_set_spec_id: onem_rva.unemployment.complete_unemployment.country.v1
+  source_record_id_prefix: onem_rva.unemployment.cy2025.complete_unemployment.country
+  sheet_name: table_1
+  period_type: calendar_year
+  period: 2025
+  period_coverage:
+    start_date: '2025-01-01'
+    end_date: '2025-12-31'
+    basis: calendar
+    source_period_label: '2025'
+    notes: Average of the twelve monthly counts of payments, by the month payment bodies submitted them
+      to ONEM, so 2025 includes some arrears for earlier months. ONEM publishes them before its own verification
+      of the payments.
+  geography_id: BE
+  geography_level: country
+  geography_name: Belgium
+  geography_vintage: current
+  entity: person
+  entity_role: benefit_recipient
+  domain: unemployment_benefits
+  groupby_dimension: measure
+  rows:
+  - value_id: country_total
+    label: Complete unemployment benefit recipients
+    ordinal: 0
+    row_number: 6
+    column: E
+    source_column_id: Total
+    expected_row_header_column: A
+    expected_row_header: 2025
+    expected_column_header_row: 1
+    expected_column_header: Total
+    table_record_kind: total
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: Année
+      label: year column
+  measures:
+  - measure_id: receives_unemployment_benefit
+    label: Unemployment benefit recipients
+    ordinal: 0
+    column: E
+    source_column_id: Total
+    concept: receives_unemployment_benefit
+    source_concept: onem_rva.complete_unemployment.monthly_average_recipients
+    concept_relation: approximate
+    concept_authority: ledger-be
+    concept_evidence_url: https://rapportannuel.onem.be/accueil/une-evolution-des-allocations/chomage-complet/
+    concept_evidence_notes: 'Same column and concept as onem-rva-unemployment-2024: the total of jobseekers
+      (CCI-DE), people not registered as jobseekers (CCI-NDE) and specific exemptions (study, training
+      and similar). Marked approximate because it is a monthly average of payments, not a count of everyone
+      who received a benefit in the year. ONEM''s ''unités physiques'' count payments, not people: one
+      person can have more than one payment in a month. The page writes thousands with a dot, so the parser
+      reads 288.077 and value_scale 1000 restores the printed whole number.'
+    unit: count
+    aggregation: sum
+    value_scale: 1000
+    expected_cell_type: number
+- record_set_id: onem_rva.unemployment.cy2025.complete_unemployment.parts.country
+  provenance_class: administrative
+  assertion: observation
+  record_set_spec_id: onem_rva.unemployment.complete_unemployment.parts.country.v1
+  source_record_id_prefix: onem_rva.unemployment.cy2025.complete_unemployment.parts.country
+  sheet_name: table_1
+  period_type: calendar_year
+  period: 2025
+  period_coverage:
+    start_date: '2025-01-01'
+    end_date: '2025-12-31'
+    basis: calendar
+    source_period_label: '2025'
+    notes: Average of the twelve monthly counts of payments, by the month payment bodies submitted them
+      to ONEM, so 2025 includes some arrears for earlier months. ONEM publishes them before its own verification
+      of the payments.
+  geography_id: BE
+  geography_level: country
+  geography_name: Belgium
+  geography_vintage: current
+  entity: person
+  entity_role: benefit_recipient
+  domain: unemployment_benefits
+  groupby_dimension: onem_rva.job_search_status
+  rows:
+  - value_id: jobseeker
+    label: Registered jobseekers (CCI-DE)
+    ordinal: 0
+    row_number: 6
+    column: B
+    source_column_id: CCI-DE
+    expected_row_header_column: A
+    expected_row_header: 2025
+    expected_column_header_row: 1
+    expected_column_header: CCI-DE
+    table_record_kind: detail
+    filters:
+      onem_rva.job_search_status: jobseeker
+    constraints:
+    - variable: onem_rva.job_search_status
+      operator: ==
+      value: jobseeker
+      label: ONEM/RVA job search status
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: Année
+      label: year column
+  - value_id: non_jobseeker
+    label: Not registered as jobseekers (CCI-NDE)
+    ordinal: 1
+    row_number: 6
+    column: C
+    source_column_id: CCI-NDE
+    expected_row_header_column: A
+    expected_row_header: 2025
+    expected_column_header_row: 1
+    expected_column_header: CCI-NDE
+    table_record_kind: detail
+    filters:
+      onem_rva.job_search_status: non_jobseeker
+    constraints:
+    - variable: onem_rva.job_search_status
+      operator: ==
+      value: non_jobseeker
+      label: ONEM/RVA job search status
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: Année
+      label: year column
+  - value_id: specific_exemption
+    label: Specific exemptions
+    ordinal: 2
+    row_number: 6
+    column: D
+    source_column_id: Dispenses spécifiques
+    expected_row_header_column: A
+    expected_row_header: 2025
+    expected_column_header_row: 1
+    expected_column_header: Dispenses spécifiques
+    table_record_kind: detail
+    filters:
+      onem_rva.job_search_status: specific_exemption
+    constraints:
+    - variable: onem_rva.job_search_status
+      operator: ==
+      value: specific_exemption
+      label: ONEM/RVA job search status
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: Année
+      label: year column
+  measures:
+  - measure_id: monthly_average_payments
+    label: Average payments a month
+    ordinal: 0
+    column: B
+    value_scale: 1000
+    concept: onem_rva.complete_unemployment.monthly_average_payments
+    source_concept: onem_rva.complete_unemployment.monthly_average_payments
+    concept_relation: source_label
+    concept_authority: ledger-be
+    concept_evidence_url: https://rapportannuel.onem.be/accueil/une-evolution-des-allocations/chomage-complet/
+    concept_evidence_notes: 'One column of the table whose total onem-rva-unemployment-2024 reads. ONEM
+      counts the specific exemptions (study, training and similar) apart from full unemployment. ONEM''s
+      ''unités physiques'' count payments, not people: one person can have more than one payment in a
+      month. The page writes thousands with a dot, so the parser reads 288.077 and value_scale 1000 restores
+      the printed whole number.'
+    unit: count
+    aggregation: sum
+    expected_cell_type: number

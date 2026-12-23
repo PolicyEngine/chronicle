@@ -1,0 +1,23 @@
+source_id: belgium
+package_id: onem-rva-unemployment-spending-2025
+source_name: Aperçu statistique 2025
+publisher: ONEM / RVA
+source_page: https://www.onem.be/page/apercu-statistique-2025
+license: 'ONEM reuse terms: free reuse, naming the source and the date of the information'
+license_evidence_url: https://www.onem.be/conditions-de-reutilisation
+attribution: ONEM/RVA, Aperçu statistique 2025, figures for 2025; retrieved 2026-12-23. Terms read 2026-12-23.
+files:
+  2025:
+    filename: pub-jv-bijlagen-evolutieuvwuitgaven-fr.xls
+    source_url: https://www.onem.be/file/eb47e8d4f1a98ee365250db082aa001c35f34f93/c2584d1af897dd36520fff46d74f44e0c48598c3/pub-jv-bijlagen-evolutieuvwuitgaven-fr.xls
+    source_table: 'Aperçu statistique 2025, Chômeurs complets indemnisés: série par statut, dépenses'
+    sha256: cf204252d16104ef80bc5eb2e18f6d9a375f57bdf97fdc3c515c46b5863c1279
+    size_bytes: 31232
+    retrieved_at: '2026-12-23T16:20:19Z'
+    notes: Unmodified publisher workbook. Amounts are in thousands of euros.
+    storage:
+      r2:
+        provider: r2
+        bucket: ledger-raw
+        key: raw/belgium/onem-rva-unemployment-spending-2025/2025/cf204252d16104ef80bc5eb2e18f6d9a375f57bdf97fdc3c515c46b5863c1279/pub-jv-bijlagen-evolutieuvwuitgaven-fr.xls
+        uri: r2://ledger-raw/raw/belgium/onem-rva-unemployment-spending-2025/2025/cf204252d16104ef80bc5eb2e18f6d9a375f57bdf97fdc3c515c46b5863c1279/pub-jv-bijlagen-evolutieuvwuitgaven-fr.xls
