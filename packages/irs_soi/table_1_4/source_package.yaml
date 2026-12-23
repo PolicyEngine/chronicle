@@ -1483,3 +1483,190 @@ record_sets:
         unit: usd
         aggregation: sum
         value_scale: 1000
+      # Schedule D, taxable net loss (chronicle#504). The IRS prints the
+      # loss as a positive amount after the annual deduction limit. The
+      # preceding pair of columns reports taxable net gains.
+      - measure_id: net_capital_loss_returns
+        label: Returns with taxable net capital losses
+        ordinal: 59
+        column: AN
+        column_by_year:
+          2020: AB
+          2021: AB
+          2022: AN
+          2023: AN
+        expected_column_header_row: 8
+        expected_column_header_by_year:
+          2020: 27
+          2021: 27
+          2022: 39
+          2023: 39
+        concept: irs_soi.returns_with_taxable_net_capital_losses
+        unit: count
+        aggregation: sum
+      - measure_id: net_capital_loss_amount
+        label: Taxable net capital losses (positive amount after the annual deduction limit)
+        ordinal: 60
+        column: AO
+        column_by_year:
+          2020: AC
+          2021: AC
+          2022: AO
+          2023: AO
+        expected_column_header_row: 8
+        expected_column_header_by_year:
+          2020: 28
+          2021: 28
+          2022: 40
+          2023: 40
+        concept: irs_soi.taxable_net_capital_losses
+        unit: usd
+        aggregation: sum
+        value_scale: 1000
+      # Schedule 1 line 16 (line 15 in TY2020), "Payments to a Keogh plan". Keep the existing
+      # amount ids self_employed_pension_contribution_ald here and
+      # self_employed_retirement_plans_amount in the district files.
+      # A single star marks a small sample in CX11:CX14 (2020), CZ11:CZ12
+      # and CZ15 (2021), DL11:DL12 (2022) and DL11:DL14 (2023). The IRS
+      # publishes each count and advises caution.
+      #
+      # This count (N03300) and both IRA measures (N03150 and A03150) use
+      # the district ids, concepts and labels. The district packages omit
+      # the three US totals under chronicle#449, rule 1.
+      - measure_id: self_employed_retirement_plans_returns
+        label: Returns with self-employed SEP, SIMPLE and qualified plans deduction
+        ordinal: 61
+        column: DL
+        column_by_year:
+          2020: CX
+          2021: CZ
+          2022: DL
+          2023: DL
+        expected_column_header_row: 8
+        expected_column_header_by_year:
+          2020: 101
+          2021: 103
+          2022: 115
+          2023: 115
+        concept: irs_soi.returns_with_self_employed_retirement_plans_deduction
+        unit: count
+        aggregation: sum
+      # Schedule 1 line 20 (line 19 in TY2020), "IRA payments", is the IRA deduction.
+      - measure_id: ira_deduction_returns
+        label: Returns with IRA deduction
+        ordinal: 62
+        column: DT
+        column_by_year:
+          2020: DF
+          2021: DH
+          2022: DT
+          2023: DT
+        expected_column_header_row: 8
+        expected_column_header_by_year:
+          2020: 109
+          2021: 111
+          2022: 123
+          2023: 123
+        concept: irs_soi.returns_with_ira_deduction
+        unit: count
+        aggregation: sum
+      - measure_id: ira_deduction_amount
+        label: IRA deduction
+        ordinal: 63
+        column: DU
+        column_by_year:
+          2020: DG
+          2021: DI
+          2022: DU
+          2023: DU
+        expected_column_header_row: 8
+        expected_column_header_by_year:
+          2020: 110
+          2021: 112
+          2022: 124
+          2023: 124
+        concept: irs_soi.ira_deduction
+        unit: usd
+        aggregation: sum
+        value_scale: 1000
+      # Business or profession (chronicle#346). Table 1.4 gives a return
+      # count and an amount for net income (profit) and for net loss
+      # separately. The loss amount is a positive magnitude.
+      # Historic Table 2 and the district files report income less loss
+      # in A00900 and a single count in N00900. The signed amount uses
+      # irs_soi.schedule_c_income in Historic Table 2 and
+      # irs_soi.business_or_profession_net_income in the district files.
+      - measure_id: business_net_income_returns
+        label: Returns with business or profession net income (profit only)
+        ordinal: 64
+        column: AF
+        column_by_year:
+          2020: T
+          2021: T
+          2022: AF
+          2023: AF
+        expected_column_header_row: 8
+        expected_column_header_by_year:
+          2020: 19
+          2021: 19
+          2022: 31
+          2023: 31
+        concept: irs_soi.returns_with_business_or_profession_net_profit
+        unit: count
+        aggregation: sum
+      - measure_id: business_net_income_amount
+        label: Business or profession net income (profit only)
+        ordinal: 65
+        column: AG
+        column_by_year:
+          2020: U
+          2021: U
+          2022: AG
+          2023: AG
+        expected_column_header_row: 8
+        expected_column_header_by_year:
+          2020: 20
+          2021: 20
+          2022: 32
+          2023: 32
+        concept: irs_soi.business_or_profession_net_profit
+        unit: usd
+        aggregation: sum
+        value_scale: 1000
+      - measure_id: business_net_loss_returns
+        label: Returns with business or profession net loss
+        ordinal: 66
+        column: AH
+        column_by_year:
+          2020: V
+          2021: V
+          2022: AH
+          2023: AH
+        expected_column_header_row: 8
+        expected_column_header_by_year:
+          2020: 21
+          2021: 21
+          2022: 33
+          2023: 33
+        concept: irs_soi.returns_with_business_or_profession_net_loss
+        unit: count
+        aggregation: sum
+      - measure_id: business_net_loss_amount
+        label: Business or profession net loss (positive magnitude)
+        ordinal: 67
+        column: AI
+        column_by_year:
+          2020: W
+          2021: W
+          2022: AI
+          2023: AI
+        expected_column_header_row: 8
+        expected_column_header_by_year:
+          2020: 22
+          2021: 22
+          2022: 34
+          2023: 34
+        concept: irs_soi.business_or_profession_net_loss
+        unit: usd
+        aggregation: sum
+        value_scale: 1000
