@@ -1,0 +1,25 @@
+source_id: belgium
+package_id: onss-contributions-2025
+source_name: Declared contributions 2025
+publisher: Office national de sécurité sociale (ONSS/RSZ), Direction des statistiques
+source_page: https://www.onss.be/stats/cotisations-declarees
+license: CC BY 4.0
+license_url: https://creativecommons.org/licenses/by/4.0/
+license_evidence_url: https://www.onss.be/open-data-data-governance-act
+attribution: ONSS/RSZ, Declared contributions 2025, page updated 2026-11-24; retrieved 2026-12-22. CC
+  BY 4.0.
+files:
+  2025:
+    filename: contributions-val-fr-2025.xlsx
+    source_url: https://www.onss.be/file/6103c41969844d308979992d7f84d51e59927e1e/7a7a93e38e3fc9f8f6f5c8db8225a735bb2bd936/contributions-val-fr-2025.xlsx
+    source_table: 'Cotisations déclarées 2025, Tableau 6: secteur, statut et sexe'
+    sha256: 034bc88cea87d72a4450d7c02e309b43253cd53ac5a521137d9cec7d7b7f5f09
+    size_bytes: 434324
+    retrieved_at: '2026-12-22T18:25:57Z'
+    notes: Unmodified publisher workbook. Amounts are in thousands of euros.
+    storage:
+      r2:
+        provider: r2
+        bucket: ledger-raw
+        key: raw/belgium/onss-contributions-2025/2025/034bc88cea87d72a4450d7c02e309b43253cd53ac5a521137d9cec7d7b7f5f09/contributions-val-fr-2025.xlsx
+        uri: r2://ledger-raw/raw/belgium/onss-contributions-2025/2025/034bc88cea87d72a4450d7c02e309b43253cd53ac5a521137d9cec7d7b7f5f09/contributions-val-fr-2025.xlsx

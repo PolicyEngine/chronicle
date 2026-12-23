@@ -504,6 +504,10 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     # person, 2 benefit_unit premium payments, 14 government expenditure) and
     # one statistical_scope geography, the German-speaking Community; no
     # warnings.
+    # ONSS adds 72 person facts at country:BE: two declared contribution totals
+    # for 2025 and 70 quarterly personal contribution reductions (2023 Q1 to 2026
+    # Q2). Two packages and tables and one source name; every period, entity and
+    # geography key already exists.
     # SSA's Supplement 2025 Tables 7.B3 (December 2024 recipients and average
     # monthly payments, 128 facts) and 7.B7 (calendar 2024 payment amounts, 65
     # facts) add 193 person facts in two packages and source tables. Table
@@ -763,7 +767,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         # Historic Table 2 adds 44 US education credit facts for TY2023, and the
         # district package drops the four matching US totals: 40 more. No new
         # geography or period key, no new duplicate key and no new warning.
-        "fact_count": 2484493,
+        "fact_count": 2484565,
         # The same change adds 82,064 geography keys: 46,363 Scottish 2022
         # output areas (UV404), 35,673 LSOA-level keys from the DESNZ LSOA
         # workbooks (Scotland's data zones already exist), the 26 Northern
@@ -929,7 +933,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         # Census's P60 reports add census_cps_asec.
         # chronicle#501 adds the Welsh Revenue Authority (wra) and Revenue
         # Scotland (revenue_scotland).
-        "source_count": 70,
+        "source_count": 71,
         # chronicle#326/#339/#356/#357/#358 add 28 packages and retire the three
         # all-claims UC area packages. chronicle#381 adds four and replaces the
         # 30 June Consumer Trends package with the 30 September one. GSGB 2025
@@ -983,7 +987,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         # LBTT statistics and First Time Buyer Relief data.
         # chronicle#502 adds the council tax support packages of the 2023, 2024
         # and 2025 Council Taxbase editions.
-        "source_package_count": 584,
+        "source_package_count": 586,
         # 1 semantic-duplicate warning, plus the publisher wording Chronicle
         # keeps as published: values two packages word differently, groupby
         # rows that drift inside one package (chronicle#265, #266), and the
@@ -1036,14 +1040,14 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
             assert row["aggregate_fact_key"].startswith("ledger.aggregate_fact.v2:")
             assert row["semantic_fact_key"].startswith("ledger.semantic_fact.v2:")
     # The same count as the summary's and the coverage's fact_count pins.
-    assert row_count == 2484493
+    assert row_count == 2484565
     assert provenance_classes <= {
         "administrative",
         "census",
         "model_output",
         "survey_aggregate",
     }
-    assert source_packages["source_package_count"] == 584
+    assert source_packages["source_package_count"] == 586
     # chronicle#449 adds jct-tax-expenditures-2025 (JCX-45-25, fiscal year
     # 2025), which has no artifact for 2023, like its predecessor. NY DTF's PIT
     # Summary Dataset 2 package has only a tax year 2024 artifact, and
@@ -1095,7 +1099,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         "jct-tax-expenditures-2026",
         "ny-dtf-pit-summary-dataset-2",
     ]
-    assert coverage["fact_count"] == 2484493
+    assert coverage["fact_count"] == 2484565
     assert coverage["counts"]["by_source"] == {
         "bea": 446,
         "bfp_economic_outlook": 5,
@@ -1145,7 +1149,8 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         "ofgem": 3640,
         "onem_rva_unemployment": 1,
         "ons": 504527,
-        "onss_contributions": 1,
+        "onss_contribution_reductions": 70,
+        "onss_contributions": 3,
         "opgroeien_groeipakket": 11,
         "orr": 99,
         "ostbelgien_kindergeld": 35,
@@ -1211,7 +1216,8 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     # adds the WRA's CSV and item 3 Revenue Scotland's three files.
     # chronicle#502 adds three: the council tax support worksheet of each Council
     # Taxbase edition.
-    assert len(table_counts) == 512
+    # ONSS adds two: Table 6 for 2025 and the personal reductions series.
+    assert len(table_counts) == 514
     assert (
         table_counts[
             "hmrc:Benefits in kind statistics: July 2026, Tables 1 to 4: company car "
@@ -1894,6 +1900,20 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
             "status and sex"
         ]
         == 1
+    )
+    assert (
+        table_counts[
+            "onss_contributions:Cotisations déclarées 2025, Tableau 6: secteur, "
+            "statut et sexe"
+        ]
+        == 2
+    )
+    assert (
+        table_counts[
+            "onss_contribution_reductions:Séries temporelles des réductions de "
+            "cotisations: réduction des cotisations personnelles, montants demandés"
+        ]
+        == 70
     )
     assert (
         table_counts[
@@ -2826,6 +2846,12 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     expected_period_counts["calendar_year:2025"] += 42
     # B2e: Ostbelgien's Kindergeld figures for 2025.
     expected_period_counts["calendar_year:2025"] += 35
+    # ONSS: two contribution totals for 2025, and five personal reduction lines
+    # for each quarter from 2023 Q1 to 2026 Q2.
+    expected_period_counts["calendar_year:2025"] += 2
+    for quarter in (f"{year}-Q{q}" for year in range(2023, 2027) for q in range(1, 5)):
+        if quarter <= "2026-Q2":
+            expected_period_counts[f"quarter:{quarter}"] += 5
     # PolicyEngine/microcosm#1415: ISA Table 9.4 for 2008-09 to 2024-25, Table 9.6
     # for 2011-12 to 2024-25 and Tables 9.7 to 9.12 for 2023-24; Lifetime ISA Table 1a
     # for 2018-19 to 2025-26; the impact note's two 2022-23 shares.
@@ -3472,7 +3498,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         coverage["counts"]["by_geography"]["statistical_scope:nz-mbie-location-na"]
         == 84
     )
-    assert coverage["counts"]["by_geography"]["country:BE"] == 50026
+    assert coverage["counts"]["by_geography"]["country:BE"] == 50098
     assert coverage["counts"]["by_geography"]["country:DE"] == 36
     assert coverage["counts"]["by_geography"]["country:FR"] == 36
     assert coverage["counts"]["by_geography"]["nuts1:BE1"] == 8567
@@ -3749,7 +3775,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         "household": 747082,
         "institutional_sector": 10118,
         "pension_plan": 2,
-        "person": 738133,
+        "person": 738205,
         "return": 19048,
         "social_protection_scheme": 36,
         # chronicle#447 adds 30,222 district-file tax units: 7,200 (item 2.2),

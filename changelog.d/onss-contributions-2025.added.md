@@ -1,0 +1,1 @@
+Add ONSS's declared worker contributions for 2025 (personal social security contributions and the special social security contribution) and its quarterly personal contribution reductions from 2023 Q1 to 2026 Q2, work bonus included. Both packages read ONSS's own workbooks and join the Belgian bundle.

@@ -593,6 +593,8 @@ BE_BUNDLE_SOURCES = (
     "nbb-national-accounts-household-disposable-income-2024",
     "onem-rva-unemployment-2024",
     "onss-contributions-2024",
+    "onss-contributions-2025",
+    "onss-personal-contribution-reductions-2023-2026",
     "opgroeien-groeipakket-caseload-2025",
     "ostbelgien-kindergeld-2025",
     "rsz-annual-wages-key-figures-2020-2025",

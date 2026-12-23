@@ -1,0 +1,1980 @@
+schema_version: ledger.source_package.v1
+package_id: onss-personal-contribution-reductions-2023-2026
+label: ONSS personal contribution reductions by quarter, 2023 Q1 to 2026 Q2
+dimension_labels:
+  onss.personal_contribution_reduction: ONSS personal contribution reduction
+artifact:
+  source_name: onss_contribution_reductions
+  source_table: 'Séries temporelles des réductions de cotisations: réduction des cotisations personnelles,
+    montants demandés'
+  resource_package: db
+  resource_directory: data/onss/personal_contribution_reductions_2023_2026
+  manifest: manifest.yaml
+  vintage: contribution_reductions_2026_10_26
+  extracted_at: '2026-12-22'
+  extraction_method: Direct read of the publisher's workbook, sheet pers - €
+  parser: xlsx_used_range
+  artifact_year: 2025
+  sheets:
+  - pers - €
+record_sets:
+- record_set_id: onss.personal_contribution_reductions.2023q1
+  provenance_class: administrative
+  assertion: observation
+  record_set_spec_id: onss.personal_contribution_reductions.v1
+  source_record_id_prefix: onss.personal_contribution_reductions.2023q1
+  sheet_name: pers - €
+  period_type: quarter
+  period: 2023-Q1
+  period_coverage:
+    start_date: '2023-01-01'
+    end_date: '2023-03-31'
+    basis: calendar
+    source_period_label: 2023/1
+    notes: Reductions employers claimed in their declarations for the quarter. ONSS says the series isn't
+      final.
+  geography_id: BE
+  geography_level: country
+  geography_name: Belgium
+  geography_vintage: current
+  entity: person
+  entity_role: worker
+  domain: social_security_contributions
+  groupby_dimension: onss.personal_contribution_reduction
+  rows:
+  - value_id: work_bonus
+    label: Work bonus
+    ordinal: 0
+    row_number: 6
+    expected_row_header_column: A
+    expected_row_header: Bonus à l'emploi ou réduction des cotisations personnelles pour bas salaires
+    table_record_kind: detail
+    filters:
+      onss.personal_contribution_reduction: work_bonus
+    constraints:
+    - variable: onss.personal_contribution_reduction
+      operator: ==
+      value: work_bonus
+      label: ONSS personal contribution reduction
+    guard_cells:
+    - column: C
+      row: 4
+      expected_value: Montants en milliers d'€
+      label: unit
+  - value_id: restructuring
+    label: Return to work for workers dismissed in a restructuring (contracts concluded from 1 January
+      2007)
+    ordinal: 1
+    row_number: 7
+    expected_row_header_column: A
+    expected_row_header: Réduction des cotisations personnelles visant à encourager le retour au travail
+      des travailleurs licenciés suite à une restructuration - contrat de travail conclu à partir du 1/1/2007
+    table_record_kind: detail
+    filters:
+      onss.personal_contribution_reduction: restructuring
+    constraints:
+    - variable: onss.personal_contribution_reduction
+      operator: ==
+      value: restructuring
+      label: ONSS personal contribution reduction
+    guard_cells:
+    - column: C
+      row: 4
+      expected_value: Montants en milliers d'€
+      label: unit
+  - value_id: sport_bonus
+    label: Sport bonus
+    ordinal: 2
+    row_number: 8
+    expected_row_header_column: A
+    expected_row_header: Bonus sport
+    table_record_kind: detail
+    filters:
+      onss.personal_contribution_reduction: sport_bonus
+    constraints:
+    - variable: onss.personal_contribution_reduction
+      operator: ==
+      value: sport_bonus
+      label: ONSS personal contribution reduction
+    guard_cells:
+    - column: C
+      row: 4
+      expected_value: Montants en milliers d'€
+      label: unit
+  - value_id: care_sector_pensioners
+    label: Pensioners working in the care sector
+    ordinal: 3
+    row_number: 9
+    expected_row_header_column: A
+    expected_row_header: Réduction de la cotisation personnelle des pensionnés - mesure secteur des soins
+    table_record_kind: detail
+    filters:
+      onss.personal_contribution_reduction: care_sector_pensioners
+    constraints:
+    - variable: onss.personal_contribution_reduction
+      operator: ==
+      value: care_sector_pensioners
+      label: ONSS personal contribution reduction
+    guard_cells:
+    - column: C
+      row: 4
+      expected_value: Montants en milliers d'€
+      label: unit
+  - value_id: total
+    label: All personal contribution reductions
+    ordinal: 4
+    row_number: 10
+    expected_row_header_column: A
+    expected_row_header: Total
+    table_record_kind: total
+    filters:
+      onss.personal_contribution_reduction: total
+    constraints:
+    - variable: onss.personal_contribution_reduction
+      operator: ==
+      value: total
+      label: ONSS personal contribution reduction
+    guard_cells:
+    - column: C
+      row: 4
+      expected_value: Montants en milliers d'€
+      label: unit
+  measures:
+  - measure_id: personal_contribution_reduction
+    label: Personal contribution reduction claimed
+    ordinal: 0
+    column: C
+    source_column_id: 2023/1
+    expected_column_header_row: 5
+    expected_column_header: 2023/1
+    concept: onss.contribution_reductions.personal
+    source_concept: onss.contribution_reductions.personal
+    concept_relation: source_label
+    concept_authority: ledger-be
+    concept_evidence_url: https://www.onss.be/stats/series-temporelles-sur-les-reductions-des-cotisations
+    concept_evidence_notes: Sheet 'pers - €', 'Réduction des cotisations personnelles visant à augmenter
+      le pouvoir d'achat', in thousands of euros.
+    unit: eur
+    aggregation: sum
+    value_scale: 1000
+    expected_cell_type: number
+- record_set_id: onss.personal_contribution_reductions.2023q2
+  provenance_class: administrative
+  assertion: observation
+  record_set_spec_id: onss.personal_contribution_reductions.v1
+  source_record_id_prefix: onss.personal_contribution_reductions.2023q2
+  sheet_name: pers - €
+  period_type: quarter
+  period: 2023-Q2
+  period_coverage:
+    start_date: '2023-04-01'
+    end_date: '2023-06-30'
+    basis: calendar
+    source_period_label: 2023/2
+    notes: Reductions employers claimed in their declarations for the quarter. ONSS says the series isn't
+      final.
+  geography_id: BE
+  geography_level: country
+  geography_name: Belgium
+  geography_vintage: current
+  entity: person
+  entity_role: worker
+  domain: social_security_contributions
+  groupby_dimension: onss.personal_contribution_reduction
+  rows:
+  - value_id: work_bonus
+    label: Work bonus
+    ordinal: 0
+    row_number: 6
+    expected_row_header_column: A
+    expected_row_header: Bonus à l'emploi ou réduction des cotisations personnelles pour bas salaires
+    table_record_kind: detail
+    filters:
+      onss.personal_contribution_reduction: work_bonus
+    constraints:
+    - variable: onss.personal_contribution_reduction
+      operator: ==
+      value: work_bonus
+      label: ONSS personal contribution reduction
+    guard_cells:
+    - column: C
+      row: 4
+      expected_value: Montants en milliers d'€
+      label: unit
+  - value_id: restructuring
+    label: Return to work for workers dismissed in a restructuring (contracts concluded from 1 January
+      2007)
+    ordinal: 1
+    row_number: 7
+    expected_row_header_column: A
+    expected_row_header: Réduction des cotisations personnelles visant à encourager le retour au travail
+      des travailleurs licenciés suite à une restructuration - contrat de travail conclu à partir du 1/1/2007
+    table_record_kind: detail
+    filters:
+      onss.personal_contribution_reduction: restructuring
+    constraints:
+    - variable: onss.personal_contribution_reduction
+      operator: ==
+      value: restructuring
+      label: ONSS personal contribution reduction
+    guard_cells:
+    - column: C
+      row: 4
+      expected_value: Montants en milliers d'€
+      label: unit
+  - value_id: sport_bonus
+    label: Sport bonus
+    ordinal: 2
+    row_number: 8
+    expected_row_header_column: A
+    expected_row_header: Bonus sport
+    table_record_kind: detail
+    filters:
+      onss.personal_contribution_reduction: sport_bonus
+    constraints:
+    - variable: onss.personal_contribution_reduction
+      operator: ==
+      value: sport_bonus
+      label: ONSS personal contribution reduction
+    guard_cells:
+    - column: C
+      row: 4
+      expected_value: Montants en milliers d'€
+      label: unit
+  - value_id: care_sector_pensioners
+    label: Pensioners working in the care sector
+    ordinal: 3
+    row_number: 9
+    expected_row_header_column: A
+    expected_row_header: Réduction de la cotisation personnelle des pensionnés - mesure secteur des soins
+    table_record_kind: detail
+    filters:
+      onss.personal_contribution_reduction: care_sector_pensioners
+    constraints:
+    - variable: onss.personal_contribution_reduction
+      operator: ==
+      value: care_sector_pensioners
+      label: ONSS personal contribution reduction
+    guard_cells:
+    - column: C
+      row: 4
+      expected_value: Montants en milliers d'€
+      label: unit
+  - value_id: total
+    label: All personal contribution reductions
+    ordinal: 4
+    row_number: 10
+    expected_row_header_column: A
+    expected_row_header: Total
+    table_record_kind: total
+    filters:
+      onss.personal_contribution_reduction: total
+    constraints:
+    - variable: onss.personal_contribution_reduction
+      operator: ==
+      value: total
+      label: ONSS personal contribution reduction
+    guard_cells:
+    - column: C
+      row: 4
+      expected_value: Montants en milliers d'€
+      label: unit
+  measures:
+  - measure_id: personal_contribution_reduction
+    label: Personal contribution reduction claimed
+    ordinal: 0
+    column: D
+    source_column_id: 2023/2
+    expected_column_header_row: 5
+    expected_column_header: 2023/2
+    concept: onss.contribution_reductions.personal
+    source_concept: onss.contribution_reductions.personal
+    concept_relation: source_label
+    concept_authority: ledger-be
+    concept_evidence_url: https://www.onss.be/stats/series-temporelles-sur-les-reductions-des-cotisations
+    concept_evidence_notes: Sheet 'pers - €', 'Réduction des cotisations personnelles visant à augmenter
+      le pouvoir d'achat', in thousands of euros.
+    unit: eur
+    aggregation: sum
+    value_scale: 1000
+    expected_cell_type: number
+- record_set_id: onss.personal_contribution_reductions.2023q3
+  provenance_class: administrative
+  assertion: observation
+  record_set_spec_id: onss.personal_contribution_reductions.v1
+  source_record_id_prefix: onss.personal_contribution_reductions.2023q3
+  sheet_name: pers - €
+  period_type: quarter
+  period: 2023-Q3
+  period_coverage:
+    start_date: '2023-07-01'
+    end_date: '2023-09-30'
+    basis: calendar
+    source_period_label: 2023/3
+    notes: Reductions employers claimed in their declarations for the quarter. ONSS says the series isn't
+      final.
+  geography_id: BE
+  geography_level: country
+  geography_name: Belgium
+  geography_vintage: current
+  entity: person
+  entity_role: worker
+  domain: social_security_contributions
+  groupby_dimension: onss.personal_contribution_reduction
+  rows:
+  - value_id: work_bonus
+    label: Work bonus
+    ordinal: 0
+    row_number: 6
+    expected_row_header_column: A
+    expected_row_header: Bonus à l'emploi ou réduction des cotisations personnelles pour bas salaires
+    table_record_kind: detail
+    filters:
+      onss.personal_contribution_reduction: work_bonus
+    constraints:
+    - variable: onss.personal_contribution_reduction
+      operator: ==
+      value: work_bonus
+      label: ONSS personal contribution reduction
+    guard_cells:
+    - column: C
+      row: 4
+      expected_value: Montants en milliers d'€
+      label: unit
+  - value_id: restructuring
+    label: Return to work for workers dismissed in a restructuring (contracts concluded from 1 January
+      2007)
+    ordinal: 1
+    row_number: 7
+    expected_row_header_column: A
+    expected_row_header: Réduction des cotisations personnelles visant à encourager le retour au travail
+      des travailleurs licenciés suite à une restructuration - contrat de travail conclu à partir du 1/1/2007
+    table_record_kind: detail
+    filters:
+      onss.personal_contribution_reduction: restructuring
+    constraints:
+    - variable: onss.personal_contribution_reduction
+      operator: ==
+      value: restructuring
+      label: ONSS personal contribution reduction
+    guard_cells:
+    - column: C
+      row: 4
+      expected_value: Montants en milliers d'€
+      label: unit
+  - value_id: sport_bonus
+    label: Sport bonus
+    ordinal: 2
+    row_number: 8
+    expected_row_header_column: A
+    expected_row_header: Bonus sport
+    table_record_kind: detail
+    filters:
+      onss.personal_contribution_reduction: sport_bonus
+    constraints:
+    - variable: onss.personal_contribution_reduction
+      operator: ==
+      value: sport_bonus
+      label: ONSS personal contribution reduction
+    guard_cells:
+    - column: C
+      row: 4
+      expected_value: Montants en milliers d'€
+      label: unit
+  - value_id: care_sector_pensioners
+    label: Pensioners working in the care sector
+    ordinal: 3
+    row_number: 9
+    expected_row_header_column: A
+    expected_row_header: Réduction de la cotisation personnelle des pensionnés - mesure secteur des soins
+    table_record_kind: detail
+    filters:
+      onss.personal_contribution_reduction: care_sector_pensioners
+    constraints:
+    - variable: onss.personal_contribution_reduction
+      operator: ==
+      value: care_sector_pensioners
+      label: ONSS personal contribution reduction
+    guard_cells:
+    - column: C
+      row: 4
+      expected_value: Montants en milliers d'€
+      label: unit
+  - value_id: total
+    label: All personal contribution reductions
+    ordinal: 4
+    row_number: 10
+    expected_row_header_column: A
+    expected_row_header: Total
+    table_record_kind: total
+    filters:
+      onss.personal_contribution_reduction: total
+    constraints:
+    - variable: onss.personal_contribution_reduction
+      operator: ==
+      value: total
+      label: ONSS personal contribution reduction
+    guard_cells:
+    - column: C
+      row: 4
+      expected_value: Montants en milliers d'€
+      label: unit
+  measures:
+  - measure_id: personal_contribution_reduction
+    label: Personal contribution reduction claimed
+    ordinal: 0
+    column: E
+    source_column_id: 2023/3
+    expected_column_header_row: 5
+    expected_column_header: 2023/3
+    concept: onss.contribution_reductions.personal
+    source_concept: onss.contribution_reductions.personal
+    concept_relation: source_label
+    concept_authority: ledger-be
+    concept_evidence_url: https://www.onss.be/stats/series-temporelles-sur-les-reductions-des-cotisations
+    concept_evidence_notes: Sheet 'pers - €', 'Réduction des cotisations personnelles visant à augmenter
+      le pouvoir d'achat', in thousands of euros.
+    unit: eur
+    aggregation: sum
+    value_scale: 1000
+    expected_cell_type: number
+- record_set_id: onss.personal_contribution_reductions.2023q4
+  provenance_class: administrative
+  assertion: observation
+  record_set_spec_id: onss.personal_contribution_reductions.v1
+  source_record_id_prefix: onss.personal_contribution_reductions.2023q4
+  sheet_name: pers - €
+  period_type: quarter
+  period: 2023-Q4
+  period_coverage:
+    start_date: '2023-10-01'
+    end_date: '2023-12-31'
+    basis: calendar
+    source_period_label: 2023/4
+    notes: Reductions employers claimed in their declarations for the quarter. ONSS says the series isn't
+      final.
+  geography_id: BE
+  geography_level: country
+  geography_name: Belgium
+  geography_vintage: current
+  entity: person
+  entity_role: worker
+  domain: social_security_contributions
+  groupby_dimension: onss.personal_contribution_reduction
+  rows:
+  - value_id: work_bonus
+    label: Work bonus
+    ordinal: 0
+    row_number: 6
+    expected_row_header_column: A
+    expected_row_header: Bonus à l'emploi ou réduction des cotisations personnelles pour bas salaires
+    table_record_kind: detail
+    filters:
+      onss.personal_contribution_reduction: work_bonus
+    constraints:
+    - variable: onss.personal_contribution_reduction
+      operator: ==
+      value: work_bonus
+      label: ONSS personal contribution reduction
+    guard_cells:
+    - column: C
+      row: 4
+      expected_value: Montants en milliers d'€
+      label: unit
+  - value_id: restructuring
+    label: Return to work for workers dismissed in a restructuring (contracts concluded from 1 January
+      2007)
+    ordinal: 1
+    row_number: 7
+    expected_row_header_column: A
+    expected_row_header: Réduction des cotisations personnelles visant à encourager le retour au travail
+      des travailleurs licenciés suite à une restructuration - contrat de travail conclu à partir du 1/1/2007
+    table_record_kind: detail
+    filters:
+      onss.personal_contribution_reduction: restructuring
+    constraints:
+    - variable: onss.personal_contribution_reduction
+      operator: ==
+      value: restructuring
+      label: ONSS personal contribution reduction
+    guard_cells:
+    - column: C
+      row: 4
+      expected_value: Montants en milliers d'€
+      label: unit
+  - value_id: sport_bonus
+    label: Sport bonus
+    ordinal: 2
+    row_number: 8
+    expected_row_header_column: A
+    expected_row_header: Bonus sport
+    table_record_kind: detail
+    filters:
+      onss.personal_contribution_reduction: sport_bonus
+    constraints:
+    - variable: onss.personal_contribution_reduction
+      operator: ==
+      value: sport_bonus
+      label: ONSS personal contribution reduction
+    guard_cells:
+    - column: C
+      row: 4
+      expected_value: Montants en milliers d'€
+      label: unit
+  - value_id: care_sector_pensioners
+    label: Pensioners working in the care sector
+    ordinal: 3
+    row_number: 9
+    expected_row_header_column: A
+    expected_row_header: Réduction de la cotisation personnelle des pensionnés - mesure secteur des soins
+    table_record_kind: detail
+    filters:
+      onss.personal_contribution_reduction: care_sector_pensioners
+    constraints:
+    - variable: onss.personal_contribution_reduction
+      operator: ==
+      value: care_sector_pensioners
+      label: ONSS personal contribution reduction
+    guard_cells:
+    - column: C
+      row: 4
+      expected_value: Montants en milliers d'€
+      label: unit
+  - value_id: total
+    label: All personal contribution reductions
+    ordinal: 4
+    row_number: 10
+    expected_row_header_column: A
+    expected_row_header: Total
+    table_record_kind: total
+    filters:
+      onss.personal_contribution_reduction: total
+    constraints:
+    - variable: onss.personal_contribution_reduction
+      operator: ==
+      value: total
+      label: ONSS personal contribution reduction
+    guard_cells:
+    - column: C
+      row: 4
+      expected_value: Montants en milliers d'€
+      label: unit
+  measures:
+  - measure_id: personal_contribution_reduction
+    label: Personal contribution reduction claimed
+    ordinal: 0
+    column: F
+    source_column_id: 2023/4
+    expected_column_header_row: 5
+    expected_column_header: 2023/4
+    concept: onss.contribution_reductions.personal
+    source_concept: onss.contribution_reductions.personal
+    concept_relation: source_label
+    concept_authority: ledger-be
+    concept_evidence_url: https://www.onss.be/stats/series-temporelles-sur-les-reductions-des-cotisations
+    concept_evidence_notes: Sheet 'pers - €', 'Réduction des cotisations personnelles visant à augmenter
+      le pouvoir d'achat', in thousands of euros.
+    unit: eur
+    aggregation: sum
+    value_scale: 1000
+    expected_cell_type: number
+- record_set_id: onss.personal_contribution_reductions.2024q1
+  provenance_class: administrative
+  assertion: observation
+  record_set_spec_id: onss.personal_contribution_reductions.v1
+  source_record_id_prefix: onss.personal_contribution_reductions.2024q1
+  sheet_name: pers - €
+  period_type: quarter
+  period: 2024-Q1
+  period_coverage:
+    start_date: '2024-01-01'
+    end_date: '2024-03-31'
+    basis: calendar
+    source_period_label: 2024/1
+    notes: Reductions employers claimed in their declarations for the quarter. ONSS says the series isn't
+      final.
+  geography_id: BE
+  geography_level: country
+  geography_name: Belgium
+  geography_vintage: current
+  entity: person
+  entity_role: worker
+  domain: social_security_contributions
+  groupby_dimension: onss.personal_contribution_reduction
+  rows:
+  - value_id: work_bonus
+    label: Work bonus
+    ordinal: 0
+    row_number: 6
+    expected_row_header_column: A
+    expected_row_header: Bonus à l'emploi ou réduction des cotisations personnelles pour bas salaires
+    table_record_kind: detail
+    filters:
+      onss.personal_contribution_reduction: work_bonus
+    constraints:
+    - variable: onss.personal_contribution_reduction
+      operator: ==
+      value: work_bonus
+      label: ONSS personal contribution reduction
+    guard_cells:
+    - column: C
+      row: 4
+      expected_value: Montants en milliers d'€
+      label: unit
+  - value_id: restructuring
+    label: Return to work for workers dismissed in a restructuring (contracts concluded from 1 January
+      2007)
+    ordinal: 1
+    row_number: 7
+    expected_row_header_column: A
+    expected_row_header: Réduction des cotisations personnelles visant à encourager le retour au travail
+      des travailleurs licenciés suite à une restructuration - contrat de travail conclu à partir du 1/1/2007
+    table_record_kind: detail
+    filters:
+      onss.personal_contribution_reduction: restructuring
+    constraints:
+    - variable: onss.personal_contribution_reduction
+      operator: ==
+      value: restructuring
+      label: ONSS personal contribution reduction
+    guard_cells:
+    - column: C
+      row: 4
+      expected_value: Montants en milliers d'€
+      label: unit
+  - value_id: sport_bonus
+    label: Sport bonus
+    ordinal: 2
+    row_number: 8
+    expected_row_header_column: A
+    expected_row_header: Bonus sport
+    table_record_kind: detail
+    filters:
+      onss.personal_contribution_reduction: sport_bonus
+    constraints:
+    - variable: onss.personal_contribution_reduction
+      operator: ==
+      value: sport_bonus
+      label: ONSS personal contribution reduction
+    guard_cells:
+    - column: C
+      row: 4
+      expected_value: Montants en milliers d'€
+      label: unit
+  - value_id: care_sector_pensioners
+    label: Pensioners working in the care sector
+    ordinal: 3
+    row_number: 9
+    expected_row_header_column: A
+    expected_row_header: Réduction de la cotisation personnelle des pensionnés - mesure secteur des soins
+    table_record_kind: detail
+    filters:
+      onss.personal_contribution_reduction: care_sector_pensioners
+    constraints:
+    - variable: onss.personal_contribution_reduction
+      operator: ==
+      value: care_sector_pensioners
+      label: ONSS personal contribution reduction
+    guard_cells:
+    - column: C
+      row: 4
+      expected_value: Montants en milliers d'€
+      label: unit
+  - value_id: total
+    label: All personal contribution reductions
+    ordinal: 4
+    row_number: 10
+    expected_row_header_column: A
+    expected_row_header: Total
+    table_record_kind: total
+    filters:
+      onss.personal_contribution_reduction: total
+    constraints:
+    - variable: onss.personal_contribution_reduction
+      operator: ==
+      value: total
+      label: ONSS personal contribution reduction
+    guard_cells:
+    - column: C
+      row: 4
+      expected_value: Montants en milliers d'€
+      label: unit
+  measures:
+  - measure_id: personal_contribution_reduction
+    label: Personal contribution reduction claimed
+    ordinal: 0
+    column: G
+    source_column_id: 2024/1
+    expected_column_header_row: 5
+    expected_column_header: 2024/1
+    concept: onss.contribution_reductions.personal
+    source_concept: onss.contribution_reductions.personal
+    concept_relation: source_label
+    concept_authority: ledger-be
+    concept_evidence_url: https://www.onss.be/stats/series-temporelles-sur-les-reductions-des-cotisations
+    concept_evidence_notes: Sheet 'pers - €', 'Réduction des cotisations personnelles visant à augmenter
+      le pouvoir d'achat', in thousands of euros.
+    unit: eur
+    aggregation: sum
+    value_scale: 1000
+    expected_cell_type: number
+- record_set_id: onss.personal_contribution_reductions.2024q2
+  provenance_class: administrative
+  assertion: observation
+  record_set_spec_id: onss.personal_contribution_reductions.v1
+  source_record_id_prefix: onss.personal_contribution_reductions.2024q2
+  sheet_name: pers - €
+  period_type: quarter
+  period: 2024-Q2
+  period_coverage:
+    start_date: '2024-04-01'
+    end_date: '2024-06-30'
+    basis: calendar
+    source_period_label: 2024/2
+    notes: Reductions employers claimed in their declarations for the quarter. ONSS says the series isn't
+      final.
+  geography_id: BE
+  geography_level: country
+  geography_name: Belgium
+  geography_vintage: current
+  entity: person
+  entity_role: worker
+  domain: social_security_contributions
+  groupby_dimension: onss.personal_contribution_reduction
+  rows:
+  - value_id: work_bonus
+    label: Work bonus
+    ordinal: 0
+    row_number: 6
+    expected_row_header_column: A
+    expected_row_header: Bonus à l'emploi ou réduction des cotisations personnelles pour bas salaires
+    table_record_kind: detail
+    filters:
+      onss.personal_contribution_reduction: work_bonus
+    constraints:
+    - variable: onss.personal_contribution_reduction
+      operator: ==
+      value: work_bonus
+      label: ONSS personal contribution reduction
+    guard_cells:
+    - column: C
+      row: 4
+      expected_value: Montants en milliers d'€
+      label: unit
+  - value_id: restructuring
+    label: Return to work for workers dismissed in a restructuring (contracts concluded from 1 January
+      2007)
+    ordinal: 1
+    row_number: 7
+    expected_row_header_column: A
+    expected_row_header: Réduction des cotisations personnelles visant à encourager le retour au travail
+      des travailleurs licenciés suite à une restructuration - contrat de travail conclu à partir du 1/1/2007
+    table_record_kind: detail
+    filters:
+      onss.personal_contribution_reduction: restructuring
+    constraints:
+    - variable: onss.personal_contribution_reduction
+      operator: ==
+      value: restructuring
+      label: ONSS personal contribution reduction
+    guard_cells:
+    - column: C
+      row: 4
+      expected_value: Montants en milliers d'€
+      label: unit
+  - value_id: sport_bonus
+    label: Sport bonus
+    ordinal: 2
+    row_number: 8
+    expected_row_header_column: A
+    expected_row_header: Bonus sport
+    table_record_kind: detail
+    filters:
+      onss.personal_contribution_reduction: sport_bonus
+    constraints:
+    - variable: onss.personal_contribution_reduction
+      operator: ==
+      value: sport_bonus
+      label: ONSS personal contribution reduction
+    guard_cells:
+    - column: C
+      row: 4
+      expected_value: Montants en milliers d'€
+      label: unit
+  - value_id: care_sector_pensioners
+    label: Pensioners working in the care sector
+    ordinal: 3
+    row_number: 9
+    expected_row_header_column: A
+    expected_row_header: Réduction de la cotisation personnelle des pensionnés - mesure secteur des soins
+    table_record_kind: detail
+    filters:
+      onss.personal_contribution_reduction: care_sector_pensioners
+    constraints:
+    - variable: onss.personal_contribution_reduction
+      operator: ==
+      value: care_sector_pensioners
+      label: ONSS personal contribution reduction
+    guard_cells:
+    - column: C
+      row: 4
+      expected_value: Montants en milliers d'€
+      label: unit
+  - value_id: total
+    label: All personal contribution reductions
+    ordinal: 4
+    row_number: 10
+    expected_row_header_column: A
+    expected_row_header: Total
+    table_record_kind: total
+    filters:
+      onss.personal_contribution_reduction: total
+    constraints:
+    - variable: onss.personal_contribution_reduction
+      operator: ==
+      value: total
+      label: ONSS personal contribution reduction
+    guard_cells:
+    - column: C
+      row: 4
+      expected_value: Montants en milliers d'€
+      label: unit
+  measures:
+  - measure_id: personal_contribution_reduction
+    label: Personal contribution reduction claimed
+    ordinal: 0
+    column: H
+    source_column_id: 2024/2
+    expected_column_header_row: 5
+    expected_column_header: 2024/2
+    concept: onss.contribution_reductions.personal
+    source_concept: onss.contribution_reductions.personal
+    concept_relation: source_label
+    concept_authority: ledger-be
+    concept_evidence_url: https://www.onss.be/stats/series-temporelles-sur-les-reductions-des-cotisations
+    concept_evidence_notes: Sheet 'pers - €', 'Réduction des cotisations personnelles visant à augmenter
+      le pouvoir d'achat', in thousands of euros.
+    unit: eur
+    aggregation: sum
+    value_scale: 1000
+    expected_cell_type: number
+- record_set_id: onss.personal_contribution_reductions.2024q3
+  provenance_class: administrative
+  assertion: observation
+  record_set_spec_id: onss.personal_contribution_reductions.v1
+  source_record_id_prefix: onss.personal_contribution_reductions.2024q3
+  sheet_name: pers - €
+  period_type: quarter
+  period: 2024-Q3
+  period_coverage:
+    start_date: '2024-07-01'
+    end_date: '2024-09-30'
+    basis: calendar
+    source_period_label: 2024/3
+    notes: Reductions employers claimed in their declarations for the quarter. ONSS says the series isn't
+      final.
+  geography_id: BE
+  geography_level: country
+  geography_name: Belgium
+  geography_vintage: current
+  entity: person
+  entity_role: worker
+  domain: social_security_contributions
+  groupby_dimension: onss.personal_contribution_reduction
+  rows:
+  - value_id: work_bonus
+    label: Work bonus
+    ordinal: 0
+    row_number: 6
+    expected_row_header_column: A
+    expected_row_header: Bonus à l'emploi ou réduction des cotisations personnelles pour bas salaires
+    table_record_kind: detail
+    filters:
+      onss.personal_contribution_reduction: work_bonus
+    constraints:
+    - variable: onss.personal_contribution_reduction
+      operator: ==
+      value: work_bonus
+      label: ONSS personal contribution reduction
+    guard_cells:
+    - column: C
+      row: 4
+      expected_value: Montants en milliers d'€
+      label: unit
+  - value_id: restructuring
+    label: Return to work for workers dismissed in a restructuring (contracts concluded from 1 January
+      2007)
+    ordinal: 1
+    row_number: 7
+    expected_row_header_column: A
+    expected_row_header: Réduction des cotisations personnelles visant à encourager le retour au travail
+      des travailleurs licenciés suite à une restructuration - contrat de travail conclu à partir du 1/1/2007
+    table_record_kind: detail
+    filters:
+      onss.personal_contribution_reduction: restructuring
+    constraints:
+    - variable: onss.personal_contribution_reduction
+      operator: ==
+      value: restructuring
+      label: ONSS personal contribution reduction
+    guard_cells:
+    - column: C
+      row: 4
+      expected_value: Montants en milliers d'€
+      label: unit
+  - value_id: sport_bonus
+    label: Sport bonus
+    ordinal: 2
+    row_number: 8
+    expected_row_header_column: A
+    expected_row_header: Bonus sport
+    table_record_kind: detail
+    filters:
+      onss.personal_contribution_reduction: sport_bonus
+    constraints:
+    - variable: onss.personal_contribution_reduction
+      operator: ==
+      value: sport_bonus
+      label: ONSS personal contribution reduction
+    guard_cells:
+    - column: C
+      row: 4
+      expected_value: Montants en milliers d'€
+      label: unit
+  - value_id: care_sector_pensioners
+    label: Pensioners working in the care sector
+    ordinal: 3
+    row_number: 9
+    expected_row_header_column: A
+    expected_row_header: Réduction de la cotisation personnelle des pensionnés - mesure secteur des soins
+    table_record_kind: detail
+    filters:
+      onss.personal_contribution_reduction: care_sector_pensioners
+    constraints:
+    - variable: onss.personal_contribution_reduction
+      operator: ==
+      value: care_sector_pensioners
+      label: ONSS personal contribution reduction
+    guard_cells:
+    - column: C
+      row: 4
+      expected_value: Montants en milliers d'€
+      label: unit
+  - value_id: total
+    label: All personal contribution reductions
+    ordinal: 4
+    row_number: 10
+    expected_row_header_column: A
+    expected_row_header: Total
+    table_record_kind: total
+    filters:
+      onss.personal_contribution_reduction: total
+    constraints:
+    - variable: onss.personal_contribution_reduction
+      operator: ==
+      value: total
+      label: ONSS personal contribution reduction
+    guard_cells:
+    - column: C
+      row: 4
+      expected_value: Montants en milliers d'€
+      label: unit
+  measures:
+  - measure_id: personal_contribution_reduction
+    label: Personal contribution reduction claimed
+    ordinal: 0
+    column: I
+    source_column_id: 2024/3
+    expected_column_header_row: 5
+    expected_column_header: 2024/3
+    concept: onss.contribution_reductions.personal
+    source_concept: onss.contribution_reductions.personal
+    concept_relation: source_label
+    concept_authority: ledger-be
+    concept_evidence_url: https://www.onss.be/stats/series-temporelles-sur-les-reductions-des-cotisations
+    concept_evidence_notes: Sheet 'pers - €', 'Réduction des cotisations personnelles visant à augmenter
+      le pouvoir d'achat', in thousands of euros.
+    unit: eur
+    aggregation: sum
+    value_scale: 1000
+    expected_cell_type: number
+- record_set_id: onss.personal_contribution_reductions.2024q4
+  provenance_class: administrative
+  assertion: observation
+  record_set_spec_id: onss.personal_contribution_reductions.v1
+  source_record_id_prefix: onss.personal_contribution_reductions.2024q4
+  sheet_name: pers - €
+  period_type: quarter
+  period: 2024-Q4
+  period_coverage:
+    start_date: '2024-10-01'
+    end_date: '2024-12-31'
+    basis: calendar
+    source_period_label: 2024/4
+    notes: Reductions employers claimed in their declarations for the quarter. ONSS says the series isn't
+      final.
+  geography_id: BE
+  geography_level: country
+  geography_name: Belgium
+  geography_vintage: current
+  entity: person
+  entity_role: worker
+  domain: social_security_contributions
+  groupby_dimension: onss.personal_contribution_reduction
+  rows:
+  - value_id: work_bonus
+    label: Work bonus
+    ordinal: 0
+    row_number: 6
+    expected_row_header_column: A
+    expected_row_header: Bonus à l'emploi ou réduction des cotisations personnelles pour bas salaires
+    table_record_kind: detail
+    filters:
+      onss.personal_contribution_reduction: work_bonus
+    constraints:
+    - variable: onss.personal_contribution_reduction
+      operator: ==
+      value: work_bonus
+      label: ONSS personal contribution reduction
+    guard_cells:
+    - column: C
+      row: 4
+      expected_value: Montants en milliers d'€
+      label: unit
+  - value_id: restructuring
+    label: Return to work for workers dismissed in a restructuring (contracts concluded from 1 January
+      2007)
+    ordinal: 1
+    row_number: 7
+    expected_row_header_column: A
+    expected_row_header: Réduction des cotisations personnelles visant à encourager le retour au travail
+      des travailleurs licenciés suite à une restructuration - contrat de travail conclu à partir du 1/1/2007
+    table_record_kind: detail
+    filters:
+      onss.personal_contribution_reduction: restructuring
+    constraints:
+    - variable: onss.personal_contribution_reduction
+      operator: ==
+      value: restructuring
+      label: ONSS personal contribution reduction
+    guard_cells:
+    - column: C
+      row: 4
+      expected_value: Montants en milliers d'€
+      label: unit
+  - value_id: sport_bonus
+    label: Sport bonus
+    ordinal: 2
+    row_number: 8
+    expected_row_header_column: A
+    expected_row_header: Bonus sport
+    table_record_kind: detail
+    filters:
+      onss.personal_contribution_reduction: sport_bonus
+    constraints:
+    - variable: onss.personal_contribution_reduction
+      operator: ==
+      value: sport_bonus
+      label: ONSS personal contribution reduction
+    guard_cells:
+    - column: C
+      row: 4
+      expected_value: Montants en milliers d'€
+      label: unit
+  - value_id: care_sector_pensioners
+    label: Pensioners working in the care sector
+    ordinal: 3
+    row_number: 9
+    expected_row_header_column: A
+    expected_row_header: Réduction de la cotisation personnelle des pensionnés - mesure secteur des soins
+    table_record_kind: detail
+    filters:
+      onss.personal_contribution_reduction: care_sector_pensioners
+    constraints:
+    - variable: onss.personal_contribution_reduction
+      operator: ==
+      value: care_sector_pensioners
+      label: ONSS personal contribution reduction
+    guard_cells:
+    - column: C
+      row: 4
+      expected_value: Montants en milliers d'€
+      label: unit
+  - value_id: total
+    label: All personal contribution reductions
+    ordinal: 4
+    row_number: 10
+    expected_row_header_column: A
+    expected_row_header: Total
+    table_record_kind: total
+    filters:
+      onss.personal_contribution_reduction: total
+    constraints:
+    - variable: onss.personal_contribution_reduction
+      operator: ==
+      value: total
+      label: ONSS personal contribution reduction
+    guard_cells:
+    - column: C
+      row: 4
+      expected_value: Montants en milliers d'€
+      label: unit
+  measures:
+  - measure_id: personal_contribution_reduction
+    label: Personal contribution reduction claimed
+    ordinal: 0
+    column: J
+    source_column_id: 2024/4
+    expected_column_header_row: 5
+    expected_column_header: 2024/4
+    concept: onss.contribution_reductions.personal
+    source_concept: onss.contribution_reductions.personal
+    concept_relation: source_label
+    concept_authority: ledger-be
+    concept_evidence_url: https://www.onss.be/stats/series-temporelles-sur-les-reductions-des-cotisations
+    concept_evidence_notes: Sheet 'pers - €', 'Réduction des cotisations personnelles visant à augmenter
+      le pouvoir d'achat', in thousands of euros.
+    unit: eur
+    aggregation: sum
+    value_scale: 1000
+    expected_cell_type: number
+- record_set_id: onss.personal_contribution_reductions.2025q1
+  provenance_class: administrative
+  assertion: observation
+  record_set_spec_id: onss.personal_contribution_reductions.v1
+  source_record_id_prefix: onss.personal_contribution_reductions.2025q1
+  sheet_name: pers - €
+  period_type: quarter
+  period: 2025-Q1
+  period_coverage:
+    start_date: '2025-01-01'
+    end_date: '2025-03-31'
+    basis: calendar
+    source_period_label: 2025/1
+    notes: Reductions employers claimed in their declarations for the quarter. ONSS says the series isn't
+      final.
+  geography_id: BE
+  geography_level: country
+  geography_name: Belgium
+  geography_vintage: current
+  entity: person
+  entity_role: worker
+  domain: social_security_contributions
+  groupby_dimension: onss.personal_contribution_reduction
+  rows:
+  - value_id: work_bonus
+    label: Work bonus
+    ordinal: 0
+    row_number: 6
+    expected_row_header_column: A
+    expected_row_header: Bonus à l'emploi ou réduction des cotisations personnelles pour bas salaires
+    table_record_kind: detail
+    filters:
+      onss.personal_contribution_reduction: work_bonus
+    constraints:
+    - variable: onss.personal_contribution_reduction
+      operator: ==
+      value: work_bonus
+      label: ONSS personal contribution reduction
+    guard_cells:
+    - column: C
+      row: 4
+      expected_value: Montants en milliers d'€
+      label: unit
+  - value_id: restructuring
+    label: Return to work for workers dismissed in a restructuring (contracts concluded from 1 January
+      2007)
+    ordinal: 1
+    row_number: 7
+    expected_row_header_column: A
+    expected_row_header: Réduction des cotisations personnelles visant à encourager le retour au travail
+      des travailleurs licenciés suite à une restructuration - contrat de travail conclu à partir du 1/1/2007
+    table_record_kind: detail
+    filters:
+      onss.personal_contribution_reduction: restructuring
+    constraints:
+    - variable: onss.personal_contribution_reduction
+      operator: ==
+      value: restructuring
+      label: ONSS personal contribution reduction
+    guard_cells:
+    - column: C
+      row: 4
+      expected_value: Montants en milliers d'€
+      label: unit
+  - value_id: sport_bonus
+    label: Sport bonus
+    ordinal: 2
+    row_number: 8
+    expected_row_header_column: A
+    expected_row_header: Bonus sport
+    table_record_kind: detail
+    filters:
+      onss.personal_contribution_reduction: sport_bonus
+    constraints:
+    - variable: onss.personal_contribution_reduction
+      operator: ==
+      value: sport_bonus
+      label: ONSS personal contribution reduction
+    guard_cells:
+    - column: C
+      row: 4
+      expected_value: Montants en milliers d'€
+      label: unit
+  - value_id: care_sector_pensioners
+    label: Pensioners working in the care sector
+    ordinal: 3
+    row_number: 9
+    expected_row_header_column: A
+    expected_row_header: Réduction de la cotisation personnelle des pensionnés - mesure secteur des soins
+    table_record_kind: detail
+    filters:
+      onss.personal_contribution_reduction: care_sector_pensioners
+    constraints:
+    - variable: onss.personal_contribution_reduction
+      operator: ==
+      value: care_sector_pensioners
+      label: ONSS personal contribution reduction
+    guard_cells:
+    - column: C
+      row: 4
+      expected_value: Montants en milliers d'€
+      label: unit
+  - value_id: total
+    label: All personal contribution reductions
+    ordinal: 4
+    row_number: 10
+    expected_row_header_column: A
+    expected_row_header: Total
+    table_record_kind: total
+    filters:
+      onss.personal_contribution_reduction: total
+    constraints:
+    - variable: onss.personal_contribution_reduction
+      operator: ==
+      value: total
+      label: ONSS personal contribution reduction
+    guard_cells:
+    - column: C
+      row: 4
+      expected_value: Montants en milliers d'€
+      label: unit
+  measures:
+  - measure_id: personal_contribution_reduction
+    label: Personal contribution reduction claimed
+    ordinal: 0
+    column: K
+    source_column_id: 2025/1
+    expected_column_header_row: 5
+    expected_column_header: 2025/1
+    concept: onss.contribution_reductions.personal
+    source_concept: onss.contribution_reductions.personal
+    concept_relation: source_label
+    concept_authority: ledger-be
+    concept_evidence_url: https://www.onss.be/stats/series-temporelles-sur-les-reductions-des-cotisations
+    concept_evidence_notes: Sheet 'pers - €', 'Réduction des cotisations personnelles visant à augmenter
+      le pouvoir d'achat', in thousands of euros.
+    unit: eur
+    aggregation: sum
+    value_scale: 1000
+    expected_cell_type: number
+- record_set_id: onss.personal_contribution_reductions.2025q2
+  provenance_class: administrative
+  assertion: observation
+  record_set_spec_id: onss.personal_contribution_reductions.v1
+  source_record_id_prefix: onss.personal_contribution_reductions.2025q2
+  sheet_name: pers - €
+  period_type: quarter
+  period: 2025-Q2
+  period_coverage:
+    start_date: '2025-04-01'
+    end_date: '2025-06-30'
+    basis: calendar
+    source_period_label: 2025/2
+    notes: Reductions employers claimed in their declarations for the quarter. ONSS says the series isn't
+      final.
+  geography_id: BE
+  geography_level: country
+  geography_name: Belgium
+  geography_vintage: current
+  entity: person
+  entity_role: worker
+  domain: social_security_contributions
+  groupby_dimension: onss.personal_contribution_reduction
+  rows:
+  - value_id: work_bonus
+    label: Work bonus
+    ordinal: 0
+    row_number: 6
+    expected_row_header_column: A
+    expected_row_header: Bonus à l'emploi ou réduction des cotisations personnelles pour bas salaires
+    table_record_kind: detail
+    filters:
+      onss.personal_contribution_reduction: work_bonus
+    constraints:
+    - variable: onss.personal_contribution_reduction
+      operator: ==
+      value: work_bonus
+      label: ONSS personal contribution reduction
+    guard_cells:
+    - column: C
+      row: 4
+      expected_value: Montants en milliers d'€
+      label: unit
+  - value_id: restructuring
+    label: Return to work for workers dismissed in a restructuring (contracts concluded from 1 January
+      2007)
+    ordinal: 1
+    row_number: 7
+    expected_row_header_column: A
+    expected_row_header: Réduction des cotisations personnelles visant à encourager le retour au travail
+      des travailleurs licenciés suite à une restructuration - contrat de travail conclu à partir du 1/1/2007
+    table_record_kind: detail
+    filters:
+      onss.personal_contribution_reduction: restructuring
+    constraints:
+    - variable: onss.personal_contribution_reduction
+      operator: ==
+      value: restructuring
+      label: ONSS personal contribution reduction
+    guard_cells:
+    - column: C
+      row: 4
+      expected_value: Montants en milliers d'€
+      label: unit
+  - value_id: sport_bonus
+    label: Sport bonus
+    ordinal: 2
+    row_number: 8
+    expected_row_header_column: A
+    expected_row_header: Bonus sport
+    table_record_kind: detail
+    filters:
+      onss.personal_contribution_reduction: sport_bonus
+    constraints:
+    - variable: onss.personal_contribution_reduction
+      operator: ==
+      value: sport_bonus
+      label: ONSS personal contribution reduction
+    guard_cells:
+    - column: C
+      row: 4
+      expected_value: Montants en milliers d'€
+      label: unit
+  - value_id: care_sector_pensioners
+    label: Pensioners working in the care sector
+    ordinal: 3
+    row_number: 9
+    expected_row_header_column: A
+    expected_row_header: Réduction de la cotisation personnelle des pensionnés - mesure secteur des soins
+    table_record_kind: detail
+    filters:
+      onss.personal_contribution_reduction: care_sector_pensioners
+    constraints:
+    - variable: onss.personal_contribution_reduction
+      operator: ==
+      value: care_sector_pensioners
+      label: ONSS personal contribution reduction
+    guard_cells:
+    - column: C
+      row: 4
+      expected_value: Montants en milliers d'€
+      label: unit
+  - value_id: total
+    label: All personal contribution reductions
+    ordinal: 4
+    row_number: 10
+    expected_row_header_column: A
+    expected_row_header: Total
+    table_record_kind: total
+    filters:
+      onss.personal_contribution_reduction: total
+    constraints:
+    - variable: onss.personal_contribution_reduction
+      operator: ==
+      value: total
+      label: ONSS personal contribution reduction
+    guard_cells:
+    - column: C
+      row: 4
+      expected_value: Montants en milliers d'€
+      label: unit
+  measures:
+  - measure_id: personal_contribution_reduction
+    label: Personal contribution reduction claimed
+    ordinal: 0
+    column: L
+    source_column_id: 2025/2
+    expected_column_header_row: 5
+    expected_column_header: 2025/2
+    concept: onss.contribution_reductions.personal
+    source_concept: onss.contribution_reductions.personal
+    concept_relation: source_label
+    concept_authority: ledger-be
+    concept_evidence_url: https://www.onss.be/stats/series-temporelles-sur-les-reductions-des-cotisations
+    concept_evidence_notes: Sheet 'pers - €', 'Réduction des cotisations personnelles visant à augmenter
+      le pouvoir d'achat', in thousands of euros.
+    unit: eur
+    aggregation: sum
+    value_scale: 1000
+    expected_cell_type: number
+- record_set_id: onss.personal_contribution_reductions.2025q3
+  provenance_class: administrative
+  assertion: observation
+  record_set_spec_id: onss.personal_contribution_reductions.v1
+  source_record_id_prefix: onss.personal_contribution_reductions.2025q3
+  sheet_name: pers - €
+  period_type: quarter
+  period: 2025-Q3
+  period_coverage:
+    start_date: '2025-07-01'
+    end_date: '2025-09-30'
+    basis: calendar
+    source_period_label: 2025/3
+    notes: Reductions employers claimed in their declarations for the quarter. ONSS says the series isn't
+      final.
+  geography_id: BE
+  geography_level: country
+  geography_name: Belgium
+  geography_vintage: current
+  entity: person
+  entity_role: worker
+  domain: social_security_contributions
+  groupby_dimension: onss.personal_contribution_reduction
+  rows:
+  - value_id: work_bonus
+    label: Work bonus
+    ordinal: 0
+    row_number: 6
+    expected_row_header_column: A
+    expected_row_header: Bonus à l'emploi ou réduction des cotisations personnelles pour bas salaires
+    table_record_kind: detail
+    filters:
+      onss.personal_contribution_reduction: work_bonus
+    constraints:
+    - variable: onss.personal_contribution_reduction
+      operator: ==
+      value: work_bonus
+      label: ONSS personal contribution reduction
+    guard_cells:
+    - column: C
+      row: 4
+      expected_value: Montants en milliers d'€
+      label: unit
+  - value_id: restructuring
+    label: Return to work for workers dismissed in a restructuring (contracts concluded from 1 January
+      2007)
+    ordinal: 1
+    row_number: 7
+    expected_row_header_column: A
+    expected_row_header: Réduction des cotisations personnelles visant à encourager le retour au travail
+      des travailleurs licenciés suite à une restructuration - contrat de travail conclu à partir du 1/1/2007
+    table_record_kind: detail
+    filters:
+      onss.personal_contribution_reduction: restructuring
+    constraints:
+    - variable: onss.personal_contribution_reduction
+      operator: ==
+      value: restructuring
+      label: ONSS personal contribution reduction
+    guard_cells:
+    - column: C
+      row: 4
+      expected_value: Montants en milliers d'€
+      label: unit
+  - value_id: sport_bonus
+    label: Sport bonus
+    ordinal: 2
+    row_number: 8
+    expected_row_header_column: A
+    expected_row_header: Bonus sport
+    table_record_kind: detail
+    filters:
+      onss.personal_contribution_reduction: sport_bonus
+    constraints:
+    - variable: onss.personal_contribution_reduction
+      operator: ==
+      value: sport_bonus
+      label: ONSS personal contribution reduction
+    guard_cells:
+    - column: C
+      row: 4
+      expected_value: Montants en milliers d'€
+      label: unit
+  - value_id: care_sector_pensioners
+    label: Pensioners working in the care sector
+    ordinal: 3
+    row_number: 9
+    expected_row_header_column: A
+    expected_row_header: Réduction de la cotisation personnelle des pensionnés - mesure secteur des soins
+    table_record_kind: detail
+    filters:
+      onss.personal_contribution_reduction: care_sector_pensioners
+    constraints:
+    - variable: onss.personal_contribution_reduction
+      operator: ==
+      value: care_sector_pensioners
+      label: ONSS personal contribution reduction
+    guard_cells:
+    - column: C
+      row: 4
+      expected_value: Montants en milliers d'€
+      label: unit
+  - value_id: total
+    label: All personal contribution reductions
+    ordinal: 4
+    row_number: 10
+    expected_row_header_column: A
+    expected_row_header: Total
+    table_record_kind: total
+    filters:
+      onss.personal_contribution_reduction: total
+    constraints:
+    - variable: onss.personal_contribution_reduction
+      operator: ==
+      value: total
+      label: ONSS personal contribution reduction
+    guard_cells:
+    - column: C
+      row: 4
+      expected_value: Montants en milliers d'€
+      label: unit
+  measures:
+  - measure_id: personal_contribution_reduction
+    label: Personal contribution reduction claimed
+    ordinal: 0
+    column: M
+    source_column_id: 2025/3
+    expected_column_header_row: 5
+    expected_column_header: 2025/3
+    concept: onss.contribution_reductions.personal
+    source_concept: onss.contribution_reductions.personal
+    concept_relation: source_label
+    concept_authority: ledger-be
+    concept_evidence_url: https://www.onss.be/stats/series-temporelles-sur-les-reductions-des-cotisations
+    concept_evidence_notes: Sheet 'pers - €', 'Réduction des cotisations personnelles visant à augmenter
+      le pouvoir d'achat', in thousands of euros.
+    unit: eur
+    aggregation: sum
+    value_scale: 1000
+    expected_cell_type: number
+- record_set_id: onss.personal_contribution_reductions.2025q4
+  provenance_class: administrative
+  assertion: observation
+  record_set_spec_id: onss.personal_contribution_reductions.v1
+  source_record_id_prefix: onss.personal_contribution_reductions.2025q4
+  sheet_name: pers - €
+  period_type: quarter
+  period: 2025-Q4
+  period_coverage:
+    start_date: '2025-10-01'
+    end_date: '2025-12-31'
+    basis: calendar
+    source_period_label: 2025/4
+    notes: Reductions employers claimed in their declarations for the quarter. ONSS says the series isn't
+      final.
+  geography_id: BE
+  geography_level: country
+  geography_name: Belgium
+  geography_vintage: current
+  entity: person
+  entity_role: worker
+  domain: social_security_contributions
+  groupby_dimension: onss.personal_contribution_reduction
+  rows:
+  - value_id: work_bonus
+    label: Work bonus
+    ordinal: 0
+    row_number: 6
+    expected_row_header_column: A
+    expected_row_header: Bonus à l'emploi ou réduction des cotisations personnelles pour bas salaires
+    table_record_kind: detail
+    filters:
+      onss.personal_contribution_reduction: work_bonus
+    constraints:
+    - variable: onss.personal_contribution_reduction
+      operator: ==
+      value: work_bonus
+      label: ONSS personal contribution reduction
+    guard_cells:
+    - column: C
+      row: 4
+      expected_value: Montants en milliers d'€
+      label: unit
+  - value_id: restructuring
+    label: Return to work for workers dismissed in a restructuring (contracts concluded from 1 January
+      2007)
+    ordinal: 1
+    row_number: 7
+    expected_row_header_column: A
+    expected_row_header: Réduction des cotisations personnelles visant à encourager le retour au travail
+      des travailleurs licenciés suite à une restructuration - contrat de travail conclu à partir du 1/1/2007
+    table_record_kind: detail
+    filters:
+      onss.personal_contribution_reduction: restructuring
+    constraints:
+    - variable: onss.personal_contribution_reduction
+      operator: ==
+      value: restructuring
+      label: ONSS personal contribution reduction
+    guard_cells:
+    - column: C
+      row: 4
+      expected_value: Montants en milliers d'€
+      label: unit
+  - value_id: sport_bonus
+    label: Sport bonus
+    ordinal: 2
+    row_number: 8
+    expected_row_header_column: A
+    expected_row_header: Bonus sport
+    table_record_kind: detail
+    filters:
+      onss.personal_contribution_reduction: sport_bonus
+    constraints:
+    - variable: onss.personal_contribution_reduction
+      operator: ==
+      value: sport_bonus
+      label: ONSS personal contribution reduction
+    guard_cells:
+    - column: C
+      row: 4
+      expected_value: Montants en milliers d'€
+      label: unit
+  - value_id: care_sector_pensioners
+    label: Pensioners working in the care sector
+    ordinal: 3
+    row_number: 9
+    expected_row_header_column: A
+    expected_row_header: Réduction de la cotisation personnelle des pensionnés - mesure secteur des soins
+    table_record_kind: detail
+    filters:
+      onss.personal_contribution_reduction: care_sector_pensioners
+    constraints:
+    - variable: onss.personal_contribution_reduction
+      operator: ==
+      value: care_sector_pensioners
+      label: ONSS personal contribution reduction
+    guard_cells:
+    - column: C
+      row: 4
+      expected_value: Montants en milliers d'€
+      label: unit
+  - value_id: total
+    label: All personal contribution reductions
+    ordinal: 4
+    row_number: 10
+    expected_row_header_column: A
+    expected_row_header: Total
+    table_record_kind: total
+    filters:
+      onss.personal_contribution_reduction: total
+    constraints:
+    - variable: onss.personal_contribution_reduction
+      operator: ==
+      value: total
+      label: ONSS personal contribution reduction
+    guard_cells:
+    - column: C
+      row: 4
+      expected_value: Montants en milliers d'€
+      label: unit
+  measures:
+  - measure_id: personal_contribution_reduction
+    label: Personal contribution reduction claimed
+    ordinal: 0
+    column: N
+    source_column_id: 2025/4
+    expected_column_header_row: 5
+    expected_column_header: 2025/4
+    concept: onss.contribution_reductions.personal
+    source_concept: onss.contribution_reductions.personal
+    concept_relation: source_label
+    concept_authority: ledger-be
+    concept_evidence_url: https://www.onss.be/stats/series-temporelles-sur-les-reductions-des-cotisations
+    concept_evidence_notes: Sheet 'pers - €', 'Réduction des cotisations personnelles visant à augmenter
+      le pouvoir d'achat', in thousands of euros.
+    unit: eur
+    aggregation: sum
+    value_scale: 1000
+    expected_cell_type: number
+- record_set_id: onss.personal_contribution_reductions.2026q1
+  provenance_class: administrative
+  assertion: observation
+  record_set_spec_id: onss.personal_contribution_reductions.v1
+  source_record_id_prefix: onss.personal_contribution_reductions.2026q1
+  sheet_name: pers - €
+  period_type: quarter
+  period: 2026-Q1
+  period_coverage:
+    start_date: '2026-01-01'
+    end_date: '2026-03-31'
+    basis: calendar
+    source_period_label: 2026/1
+    notes: Reductions employers claimed in their declarations for the quarter. ONSS says the series isn't
+      final.
+  geography_id: BE
+  geography_level: country
+  geography_name: Belgium
+  geography_vintage: current
+  entity: person
+  entity_role: worker
+  domain: social_security_contributions
+  groupby_dimension: onss.personal_contribution_reduction
+  rows:
+  - value_id: work_bonus
+    label: Work bonus
+    ordinal: 0
+    row_number: 6
+    expected_row_header_column: A
+    expected_row_header: Bonus à l'emploi ou réduction des cotisations personnelles pour bas salaires
+    table_record_kind: detail
+    filters:
+      onss.personal_contribution_reduction: work_bonus
+    constraints:
+    - variable: onss.personal_contribution_reduction
+      operator: ==
+      value: work_bonus
+      label: ONSS personal contribution reduction
+    guard_cells:
+    - column: C
+      row: 4
+      expected_value: Montants en milliers d'€
+      label: unit
+  - value_id: restructuring
+    label: Return to work for workers dismissed in a restructuring (contracts concluded from 1 January
+      2007)
+    ordinal: 1
+    row_number: 7
+    expected_row_header_column: A
+    expected_row_header: Réduction des cotisations personnelles visant à encourager le retour au travail
+      des travailleurs licenciés suite à une restructuration - contrat de travail conclu à partir du 1/1/2007
+    table_record_kind: detail
+    filters:
+      onss.personal_contribution_reduction: restructuring
+    constraints:
+    - variable: onss.personal_contribution_reduction
+      operator: ==
+      value: restructuring
+      label: ONSS personal contribution reduction
+    guard_cells:
+    - column: C
+      row: 4
+      expected_value: Montants en milliers d'€
+      label: unit
+  - value_id: sport_bonus
+    label: Sport bonus
+    ordinal: 2
+    row_number: 8
+    expected_row_header_column: A
+    expected_row_header: Bonus sport
+    table_record_kind: detail
+    filters:
+      onss.personal_contribution_reduction: sport_bonus
+    constraints:
+    - variable: onss.personal_contribution_reduction
+      operator: ==
+      value: sport_bonus
+      label: ONSS personal contribution reduction
+    guard_cells:
+    - column: C
+      row: 4
+      expected_value: Montants en milliers d'€
+      label: unit
+  - value_id: care_sector_pensioners
+    label: Pensioners working in the care sector
+    ordinal: 3
+    row_number: 9
+    expected_row_header_column: A
+    expected_row_header: Réduction de la cotisation personnelle des pensionnés - mesure secteur des soins
+    table_record_kind: detail
+    filters:
+      onss.personal_contribution_reduction: care_sector_pensioners
+    constraints:
+    - variable: onss.personal_contribution_reduction
+      operator: ==
+      value: care_sector_pensioners
+      label: ONSS personal contribution reduction
+    guard_cells:
+    - column: C
+      row: 4
+      expected_value: Montants en milliers d'€
+      label: unit
+  - value_id: total
+    label: All personal contribution reductions
+    ordinal: 4
+    row_number: 10
+    expected_row_header_column: A
+    expected_row_header: Total
+    table_record_kind: total
+    filters:
+      onss.personal_contribution_reduction: total
+    constraints:
+    - variable: onss.personal_contribution_reduction
+      operator: ==
+      value: total
+      label: ONSS personal contribution reduction
+    guard_cells:
+    - column: C
+      row: 4
+      expected_value: Montants en milliers d'€
+      label: unit
+  measures:
+  - measure_id: personal_contribution_reduction
+    label: Personal contribution reduction claimed
+    ordinal: 0
+    column: O
+    source_column_id: 2026/1
+    expected_column_header_row: 5
+    expected_column_header: 2026/1
+    concept: onss.contribution_reductions.personal
+    source_concept: onss.contribution_reductions.personal
+    concept_relation: source_label
+    concept_authority: ledger-be
+    concept_evidence_url: https://www.onss.be/stats/series-temporelles-sur-les-reductions-des-cotisations
+    concept_evidence_notes: Sheet 'pers - €', 'Réduction des cotisations personnelles visant à augmenter
+      le pouvoir d'achat', in thousands of euros.
+    unit: eur
+    aggregation: sum
+    value_scale: 1000
+    expected_cell_type: number
+- record_set_id: onss.personal_contribution_reductions.2026q2
+  provenance_class: administrative
+  assertion: observation
+  record_set_spec_id: onss.personal_contribution_reductions.v1
+  source_record_id_prefix: onss.personal_contribution_reductions.2026q2
+  sheet_name: pers - €
+  period_type: quarter
+  period: 2026-Q2
+  period_coverage:
+    start_date: '2026-04-01'
+    end_date: '2026-06-30'
+    basis: calendar
+    source_period_label: 2026/2
+    notes: Reductions employers claimed in their declarations for the quarter. ONSS says the series isn't
+      final.
+  geography_id: BE
+  geography_level: country
+  geography_name: Belgium
+  geography_vintage: current
+  entity: person
+  entity_role: worker
+  domain: social_security_contributions
+  groupby_dimension: onss.personal_contribution_reduction
+  rows:
+  - value_id: work_bonus
+    label: Work bonus
+    ordinal: 0
+    row_number: 6
+    expected_row_header_column: A
+    expected_row_header: Bonus à l'emploi ou réduction des cotisations personnelles pour bas salaires
+    table_record_kind: detail
+    filters:
+      onss.personal_contribution_reduction: work_bonus
+    constraints:
+    - variable: onss.personal_contribution_reduction
+      operator: ==
+      value: work_bonus
+      label: ONSS personal contribution reduction
+    guard_cells:
+    - column: C
+      row: 4
+      expected_value: Montants en milliers d'€
+      label: unit
+  - value_id: restructuring
+    label: Return to work for workers dismissed in a restructuring (contracts concluded from 1 January
+      2007)
+    ordinal: 1
+    row_number: 7
+    expected_row_header_column: A
+    expected_row_header: Réduction des cotisations personnelles visant à encourager le retour au travail
+      des travailleurs licenciés suite à une restructuration - contrat de travail conclu à partir du 1/1/2007
+    table_record_kind: detail
+    filters:
+      onss.personal_contribution_reduction: restructuring
+    constraints:
+    - variable: onss.personal_contribution_reduction
+      operator: ==
+      value: restructuring
+      label: ONSS personal contribution reduction
+    guard_cells:
+    - column: C
+      row: 4
+      expected_value: Montants en milliers d'€
+      label: unit
+  - value_id: sport_bonus
+    label: Sport bonus
+    ordinal: 2
+    row_number: 8
+    expected_row_header_column: A
+    expected_row_header: Bonus sport
+    table_record_kind: detail
+    filters:
+      onss.personal_contribution_reduction: sport_bonus
+    constraints:
+    - variable: onss.personal_contribution_reduction
+      operator: ==
+      value: sport_bonus
+      label: ONSS personal contribution reduction
+    guard_cells:
+    - column: C
+      row: 4
+      expected_value: Montants en milliers d'€
+      label: unit
+  - value_id: care_sector_pensioners
+    label: Pensioners working in the care sector
+    ordinal: 3
+    row_number: 9
+    expected_row_header_column: A
+    expected_row_header: Réduction de la cotisation personnelle des pensionnés - mesure secteur des soins
+    table_record_kind: detail
+    filters:
+      onss.personal_contribution_reduction: care_sector_pensioners
+    constraints:
+    - variable: onss.personal_contribution_reduction
+      operator: ==
+      value: care_sector_pensioners
+      label: ONSS personal contribution reduction
+    guard_cells:
+    - column: C
+      row: 4
+      expected_value: Montants en milliers d'€
+      label: unit
+  - value_id: total
+    label: All personal contribution reductions
+    ordinal: 4
+    row_number: 10
+    expected_row_header_column: A
+    expected_row_header: Total
+    table_record_kind: total
+    filters:
+      onss.personal_contribution_reduction: total
+    constraints:
+    - variable: onss.personal_contribution_reduction
+      operator: ==
+      value: total
+      label: ONSS personal contribution reduction
+    guard_cells:
+    - column: C
+      row: 4
+      expected_value: Montants en milliers d'€
+      label: unit
+  measures:
+  - measure_id: personal_contribution_reduction
+    label: Personal contribution reduction claimed
+    ordinal: 0
+    column: P
+    source_column_id: 2026/2
+    expected_column_header_row: 5
+    expected_column_header: 2026/2
+    concept: onss.contribution_reductions.personal
+    source_concept: onss.contribution_reductions.personal
+    concept_relation: source_label
+    concept_authority: ledger-be
+    concept_evidence_url: https://www.onss.be/stats/series-temporelles-sur-les-reductions-des-cotisations
+    concept_evidence_notes: Sheet 'pers - €', 'Réduction des cotisations personnelles visant à augmenter
+      le pouvoir d'achat', in thousands of euros.
+    unit: eur
+    aggregation: sum
+    value_scale: 1000
+    expected_cell_type: number
