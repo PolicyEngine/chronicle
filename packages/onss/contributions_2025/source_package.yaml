@@ -1,0 +1,161 @@
+schema_version: ledger.source_package.v1
+package_id: onss-contributions-2025
+label: ONSS declared worker contributions, 2025
+dimension_labels:
+  onss.worker_contribution: ONSS worker contribution
+artifact:
+  source_name: onss_contributions
+  source_table: 'Cotisations déclarées 2025, Tableau 6: secteur, statut et sexe'
+  resource_package: db
+  resource_directory: data/onss/contributions_2025
+  manifest: manifest.yaml
+  vintage: declared_contributions_2025
+  extracted_at: '2026-12-22'
+  extraction_method: Direct read of the publisher's workbook, sheet T6_ statut, column Total
+  parser: xlsx_used_range
+  artifact_year: 2025
+  sheets:
+  - T6_ statut
+record_sets:
+- record_set_id: onss.contributions.cy2025.personal_social_security.country
+  provenance_class: administrative
+  assertion: observation
+  record_set_spec_id: onss.contributions.personal_social_security.country.v1
+  source_record_id_prefix: onss.contributions.cy2025.personal_social_security.country
+  sheet_name: T6_ statut
+  period_type: calendar_year
+  period: 2025
+  period_coverage:
+    start_date: '2025-01-01'
+    end_date: '2025-12-31'
+    basis: calendar
+    source_period_label: '2025'
+    notes: Contributions due for the four quarters of 2025, as declared by employers.
+  geography_id: BE
+  geography_level: country
+  geography_name: Belgium
+  geography_vintage: current
+  entity: person
+  entity_role: worker
+  domain: social_security_contributions
+  groupby_dimension: onss.worker_contribution
+  rows:
+  - value_id: personal_social_security
+    label: Personal social security contributions
+    ordinal: 0
+    row_number: 7
+    expected_row_header_column: A
+    expected_row_header: 'Cotisations 
+
+      personelles de 
+
+      sécurité sociale'
+    table_record_kind: detail
+    filters:
+      onss.worker_contribution: personal_social_security
+    constraints:
+    - variable: onss.worker_contribution
+      operator: ==
+      value: personal_social_security
+      label: ONSS worker contribution
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: Répartition pour 2025 des cotisations par secteur, statut et sexe - (en milliers
+        d'euros)
+      label: table title, year and unit
+    - column: A
+      row: 2
+      expected_value: Tableau 6
+      label: table number
+  measures:
+  - measure_id: worker_article_17_uncapped_component_contribution
+    label: Worker Article 17 uncapped component contribution proxy
+    ordinal: 0
+    column: X
+    source_column_id: total
+    expected_column_header_row: 3
+    expected_column_header: Total
+    concept: belgium_worker_article_17_uncapped_component_contribution
+    source_concept: onss.declared_contributions.personal_social_security_contributions_worker_borne
+    concept_relation: approximate
+    concept_authority: ledger-be
+    concept_evidence_url: https://www.onss.be/stats/cotisations-declarees
+    concept_evidence_notes: Table 6 line 'Cotisations personnelles de sécurité sociale', before the work
+      bonus and other personal reductions. It leaves out the special social security contribution, students'
+      solidarity contribution, early retirees' deductions, civil servants' pension contributions, and
+      the deduction on double holiday pay. Same concept as onss-contributions-2024.
+    unit: eur
+    aggregation: sum
+    value_scale: 1000
+    expected_cell_type: number
+- record_set_id: onss.contributions.cy2025.special_social_security.country
+  provenance_class: administrative
+  assertion: observation
+  record_set_spec_id: onss.contributions.special_social_security.country.v1
+  source_record_id_prefix: onss.contributions.cy2025.special_social_security.country
+  sheet_name: T6_ statut
+  period_type: calendar_year
+  period: 2025
+  period_coverage:
+    start_date: '2025-01-01'
+    end_date: '2025-12-31'
+    basis: calendar
+    source_period_label: '2025'
+    notes: Contributions due for the four quarters of 2025, as declared by employers.
+  geography_id: BE
+  geography_level: country
+  geography_name: Belgium
+  geography_vintage: current
+  entity: person
+  entity_role: worker
+  domain: social_security_contributions
+  groupby_dimension: onss.worker_contribution
+  rows:
+  - value_id: special_social_security
+    label: Special social security contribution
+    ordinal: 0
+    row_number: 8
+    expected_row_header_column: A
+    expected_row_header: 'Cotisation 
+
+      spéciale pour la 
+
+      sécurité sociale'
+    table_record_kind: detail
+    filters:
+      onss.worker_contribution: special_social_security
+    constraints:
+    - variable: onss.worker_contribution
+      operator: ==
+      value: special_social_security
+      label: ONSS worker contribution
+    guard_cells:
+    - column: A
+      row: 1
+      expected_value: Répartition pour 2025 des cotisations par secteur, statut et sexe - (en milliers
+        d'euros)
+      label: table title, year and unit
+    - column: A
+      row: 2
+      expected_value: Tableau 6
+      label: table number
+  measures:
+  - measure_id: special_social_security_contribution
+    label: Special social security contribution
+    ordinal: 0
+    column: X
+    source_column_id: total
+    expected_column_header_row: 3
+    expected_column_header: Total
+    concept: onss.declared_contributions.special_social_security_contribution
+    source_concept: onss.declared_contributions.special_social_security_contribution
+    concept_relation: source_label
+    concept_authority: ledger-be
+    concept_evidence_url: https://www.onss.be/stats/cotisations-declarees
+    concept_evidence_notes: 'Table 6 line ''Cotisation spéciale pour la sécurité sociale'': the amount
+      withheld and declared by employers in the year, not the final amount settled with income tax.'
+    unit: eur
+    aggregation: sum
+    value_scale: 1000
+    expected_cell_type: number

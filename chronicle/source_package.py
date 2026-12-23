@@ -895,6 +895,10 @@ SOURCE_PACKAGE_ALIASES = {
         "spf_finances/municipal_tax_rate_ay2026"
     ),
     "onss-contributions-2024": Path("onss/contributions_2024"),
+    "onss-contributions-2025": Path("onss/contributions_2025"),
+    "onss-personal-contribution-reductions-2023-2026": Path(
+        "onss/personal_contribution_reductions_2023_2026"
+    ),
     "onem-rva-unemployment-2024": Path("onem_rva/unemployment_2024"),
     "nbb-national-accounts-household-disposable-income-2024": Path(
         "nbb/national_accounts_household_disposable_income_2024"
