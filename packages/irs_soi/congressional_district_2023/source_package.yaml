@@ -29126,40 +29126,6 @@ record_sets:
     aggregation: sum
     value_scale: 1000
     expected_cell_type: number
-  - measure_id: self_employed_retirement_plans_returns
-    label: Returns with self-employed SEP, SIMPLE and qualified plans deduction
-    ordinal: 99
-    column: BE
-    source_column_id: N03300
-    expected_column_header_row: 1
-    expected_column_header: N03300
-    concept: irs_soi.returns_with_self_employed_retirement_plans_deduction
-    unit: count
-    aggregation: sum
-    expected_cell_type: number
-  - measure_id: ira_deduction_returns
-    label: Returns with IRA deduction
-    ordinal: 101
-    column: BI
-    source_column_id: N03150
-    expected_column_header_row: 1
-    expected_column_header: N03150
-    concept: irs_soi.returns_with_ira_deduction
-    unit: count
-    aggregation: sum
-    expected_cell_type: number
-  - measure_id: ira_deduction_amount
-    label: IRA deduction
-    ordinal: 102
-    column: BJ
-    source_column_id: A03150
-    expected_column_header_row: 1
-    expected_column_header: A03150
-    concept: irs_soi.ira_deduction
-    unit: usd
-    aggregation: sum
-    value_scale: 1000
-    expected_cell_type: number
   - measure_id: total_tax_liability_returns
     label: Returns with total tax liability
     ordinal: 105

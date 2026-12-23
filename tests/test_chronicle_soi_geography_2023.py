@@ -343,6 +343,13 @@ def test_ty2023_district_cells():
     # the same cell in the file as before. Each entry is the file's (STATE,
     # CONG_DISTRICT, agi_stub) row, the column and the published cell.
     file_only = {
+        "all_returns.us.ira_deduction_returns": (("US", 0, 0), "N03150", 2_395_850),
+        "all_returns.us.ira_deduction_amount": (("US", 0, 0), "A03150", 13_176_858),
+        "all_returns.us.self_employed_retirement_plans_returns": (
+            ("US", 0, 0),
+            "N03300",
+            926_210,
+        ),
         "all_returns.us.wages_salaries_amount": (
             ("US", 0, 0),
             "A00200",
@@ -384,10 +391,9 @@ def test_ty2023_district_cells():
     )
     # 106 measures and two for each of nine classes at 436 districts, then the
     # totals that stay: 36 measures and the top class's two at 51 states, and
-    # 22 for the United States: 30 before Table 1.4 gave the state income tax
-    # refunds and student loan interest pairs (chronicle#492), and 26 before
+    # 19 measures for the United States after chronicle#492 and #504, and after
     # Historic Table 2 gave the two education credit pairs.
-    assert len(facts) == (106 + 2 * 9) * 436 + (36 + 2) * 51 + 22 == 56_024
+    assert len(facts) == (106 + 2 * 9) * 436 + (36 + 2) * 51 + 19 == 56_021
 
 
 EITC_AMOUNT_COLUMNS = ("A59660", "A59661", "A59662", "A59663", "A59664")
