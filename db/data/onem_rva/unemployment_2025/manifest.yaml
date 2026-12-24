@@ -1,0 +1,24 @@
+source_id: belgium
+package_id: onem-rva-unemployment-2025
+source_name: Rapport annuel 2025, Chômage complet
+publisher: ONEM / RVA
+source_page: https://rapportannuel.onem.be/accueil/une-evolution-des-allocations/chomage-complet/
+license: 'ONEM reuse terms: free reuse, naming the source and the date of the information'
+license_evidence_url: https://www.onem.be/conditions-de-reutilisation
+attribution: ONEM/RVA, Rapport annuel 2025, Chômage complet, figures for 2025; retrieved 2026-12-23. Terms
+  read 2026-12-23.
+files:
+  2025:
+    filename: chomage-complet.html
+    source_url: https://rapportannuel.onem.be/accueil/une-evolution-des-allocations/chomage-complet/
+    source_table: Annual report complete unemployment benefit, average monthly payments, 2025
+    sha256: cf03cf65b51354bf65be16d1cc1fa51a367033e1be4bb6122bb6204198058dc8
+    size_bytes: 121423
+    retrieved_at: '2026-12-23T16:20:08Z'
+    notes: Unmodified page as served. ONEM updates it in place each year.
+    storage:
+      r2:
+        provider: r2
+        bucket: ledger-raw
+        key: raw/belgium/onem-rva-unemployment-2025/2025/cf03cf65b51354bf65be16d1cc1fa51a367033e1be4bb6122bb6204198058dc8/chomage-complet.html
+        uri: r2://ledger-raw/raw/belgium/onem-rva-unemployment-2025/2025/cf03cf65b51354bf65be16d1cc1fa51a367033e1be4bb6122bb6204198058dc8/chomage-complet.html

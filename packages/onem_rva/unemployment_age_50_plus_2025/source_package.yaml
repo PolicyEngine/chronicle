@@ -1,0 +1,416 @@
+schema_version: ledger.source_package.v1
+package_id: onem-rva-unemployment-age-50-plus-2025
+label: ONEM/RVA full unemployment benefit at ages 50 and over by age and job search status, average payments
+  a month, 2025
+dimension_labels:
+  onem_rva.age_group: ONEM/RVA age group
+  onem_rva.job_search_status: ONEM/RVA job search status
+dimension_value_labels:
+  onem_rva.job_search_status:
+    jobseeker: Registered jobseekers (CCI-DE)
+    non_jobseeker: Not registered as jobseekers (CCI-NDE)
+  onem_rva.age_group:
+    '50_54': 50 to under 55
+    '55_59': 55 to under 60
+    60_plus: 60 and over
+artifact:
+  source_name: onem_rva_unemployment
+  source_table: 'Aperçu statistique 2025, CCI demandeurs et non demandeurs d''emploi à partir de 50 ans:
+    série par classe d''âge, unités physiques'
+  resource_package: db
+  resource_directory: data/onem_rva/unemployment_age_50_plus_2025
+  manifest: manifest.yaml
+  vintage: apercu_statistique_2025
+  extracted_at: '2026-12-23'
+  extraction_method: Direct read of the publisher's workbook, 2025 row
+  parser: xls_used_range
+  artifact_year: 2025
+record_sets:
+- record_set_id: onem_rva.unemployment_age_50_plus.cy2025.jobseeker.country
+  provenance_class: administrative
+  assertion: observation
+  record_set_spec_id: onem_rva.unemployment_age_50_plus.jobseeker.country.v1
+  source_record_id_prefix: onem_rva.unemployment_age_50_plus.cy2025.jobseeker.country
+  sheet_name: TRSF
+  period_type: calendar_year
+  period: 2025
+  period_coverage:
+    start_date: '2025-01-01'
+    end_date: '2025-12-31'
+    basis: calendar
+    source_period_label: '2025'
+    notes: Average of the twelve monthly counts of payments, by the month payment bodies submitted them
+      to ONEM, so 2025 includes some arrears for earlier months. ONEM publishes them before its own verification
+      of the payments.
+  geography_id: BE
+  geography_level: country
+  geography_name: Belgium
+  geography_vintage: current
+  entity: person
+  entity_role: benefit_recipient
+  domain: unemployment_benefits
+  groupby_dimension: onem_rva.age_group
+  shared_filters:
+    onem_rva.job_search_status: jobseeker
+  shared_constraints:
+  - variable: onem_rva.job_search_status
+    operator: ==
+    value: jobseeker
+    label: ONEM/RVA job search status
+  rows:
+  - value_id: '50_54'
+    label: 50 to under 55
+    ordinal: 0
+    row_number: 35
+    column: L
+    source_column_id: l
+    expected_row_header_column: A
+    expected_row_header: 2025
+    expected_column_header_row: 9
+    expected_column_header: 50 - < 55 ans
+    table_record_kind: detail
+    filters:
+      onem_rva.age_group: '50_54'
+    constraints:
+    - variable: onem_rva.age_group
+      operator: ==
+      value: '50_54'
+      label: ONEM/RVA age group
+    - variable: person.age
+      operator: '>='
+      value: 50
+      unit: years
+      label: Age lower bound
+    - variable: person.age
+      operator: <
+      value: 55
+      unit: years
+      label: Age upper bound
+    guard_cells:
+    - column: A
+      row: 2
+      expected_value: Chômeurs complets inoccupés, demandeurs d'emploi  (CCI-DE) * et non demandeurs d'emploi
+        (CCI-NDE) ** à partir de 50 ans
+      label: table title
+    - column: A
+      row: 3
+      expected_value: Séries par classe d'âge depuis 2000
+      label: table subtitle
+    - column: A
+      row: 5
+      expected_value: Unités physiques (moyennes annuelles)
+      label: unit
+    - column: L
+      row: 7
+      expected_value: CCI-DE à partir de 50 ans
+      label: job search block
+    - column: L
+      row: 8
+      expected_value: Total
+      label: both sexes
+  - value_id: '55_59'
+    label: 55 to under 60
+    ordinal: 1
+    row_number: 35
+    column: M
+    source_column_id: m
+    expected_row_header_column: A
+    expected_row_header: 2025
+    expected_column_header_row: 9
+    expected_column_header: 55 - < 60 ans
+    table_record_kind: detail
+    filters:
+      onem_rva.age_group: '55_59'
+    constraints:
+    - variable: onem_rva.age_group
+      operator: ==
+      value: '55_59'
+      label: ONEM/RVA age group
+    - variable: person.age
+      operator: '>='
+      value: 55
+      unit: years
+      label: Age lower bound
+    - variable: person.age
+      operator: <
+      value: 60
+      unit: years
+      label: Age upper bound
+    guard_cells:
+    - column: A
+      row: 2
+      expected_value: Chômeurs complets inoccupés, demandeurs d'emploi  (CCI-DE) * et non demandeurs d'emploi
+        (CCI-NDE) ** à partir de 50 ans
+      label: table title
+    - column: A
+      row: 3
+      expected_value: Séries par classe d'âge depuis 2000
+      label: table subtitle
+    - column: A
+      row: 5
+      expected_value: Unités physiques (moyennes annuelles)
+      label: unit
+    - column: L
+      row: 7
+      expected_value: CCI-DE à partir de 50 ans
+      label: job search block
+    - column: L
+      row: 8
+      expected_value: Total
+      label: both sexes
+  - value_id: 60_plus
+    label: 60 and over
+    ordinal: 2
+    row_number: 35
+    column: N
+    source_column_id: n
+    expected_row_header_column: A
+    expected_row_header: 2025
+    expected_column_header_row: 9
+    expected_column_header: 60 ans et plus
+    table_record_kind: detail
+    filters:
+      onem_rva.age_group: 60_plus
+    constraints:
+    - variable: onem_rva.age_group
+      operator: ==
+      value: 60_plus
+      label: ONEM/RVA age group
+    - variable: person.age
+      operator: '>='
+      value: 60
+      unit: years
+      label: Age lower bound
+    guard_cells:
+    - column: A
+      row: 2
+      expected_value: Chômeurs complets inoccupés, demandeurs d'emploi  (CCI-DE) * et non demandeurs d'emploi
+        (CCI-NDE) ** à partir de 50 ans
+      label: table title
+    - column: A
+      row: 3
+      expected_value: Séries par classe d'âge depuis 2000
+      label: table subtitle
+    - column: A
+      row: 5
+      expected_value: Unités physiques (moyennes annuelles)
+      label: unit
+    - column: L
+      row: 7
+      expected_value: CCI-DE à partir de 50 ans
+      label: job search block
+    - column: L
+      row: 8
+      expected_value: Total
+      label: both sexes
+  measures:
+  - measure_id: monthly_average_payments
+    label: Average payments a month
+    ordinal: 0
+    column: L
+    concept: onem_rva.complete_unemployment.monthly_average_payments
+    source_concept: onem_rva.complete_unemployment.monthly_average_payments
+    concept_relation: source_label
+    concept_authority: ledger-be
+    concept_evidence_url: https://www.onem.be/page/apercu-statistique-2025
+    concept_evidence_notes: 'People aged 50 and over on full unemployment benefit, men and women together.
+      ONEM counts age up to the month the payment is for. The file doesn''t explain the asterisks in its
+      title. ONEM''s ''unités physiques'' count payments, not people: one person can have more than one
+      payment in a month.'
+    unit: count
+    aggregation: sum
+    expected_cell_type: number
+- record_set_id: onem_rva.unemployment_age_50_plus.cy2025.non_jobseeker.country
+  provenance_class: administrative
+  assertion: observation
+  record_set_spec_id: onem_rva.unemployment_age_50_plus.non_jobseeker.country.v1
+  source_record_id_prefix: onem_rva.unemployment_age_50_plus.cy2025.non_jobseeker.country
+  sheet_name: TRSF
+  period_type: calendar_year
+  period: 2025
+  period_coverage:
+    start_date: '2025-01-01'
+    end_date: '2025-12-31'
+    basis: calendar
+    source_period_label: '2025'
+    notes: Average of the twelve monthly counts of payments, by the month payment bodies submitted them
+      to ONEM, so 2025 includes some arrears for earlier months. ONEM publishes them before its own verification
+      of the payments.
+  geography_id: BE
+  geography_level: country
+  geography_name: Belgium
+  geography_vintage: current
+  entity: person
+  entity_role: benefit_recipient
+  domain: unemployment_benefits
+  groupby_dimension: onem_rva.age_group
+  shared_filters:
+    onem_rva.job_search_status: non_jobseeker
+  shared_constraints:
+  - variable: onem_rva.job_search_status
+    operator: ==
+    value: non_jobseeker
+    label: ONEM/RVA job search status
+  rows:
+  - value_id: '50_54'
+    label: 50 to under 55
+    ordinal: 0
+    row_number: 35
+    column: G
+    source_column_id: g
+    expected_row_header_column: A
+    expected_row_header: 2025
+    expected_column_header_row: 9
+    expected_column_header: 50 - < 55 ans
+    table_record_kind: detail
+    filters:
+      onem_rva.age_group: '50_54'
+    constraints:
+    - variable: onem_rva.age_group
+      operator: ==
+      value: '50_54'
+      label: ONEM/RVA age group
+    - variable: person.age
+      operator: '>='
+      value: 50
+      unit: years
+      label: Age lower bound
+    - variable: person.age
+      operator: <
+      value: 55
+      unit: years
+      label: Age upper bound
+    guard_cells:
+    - column: A
+      row: 2
+      expected_value: Chômeurs complets inoccupés, demandeurs d'emploi  (CCI-DE) * et non demandeurs d'emploi
+        (CCI-NDE) ** à partir de 50 ans
+      label: table title
+    - column: A
+      row: 3
+      expected_value: Séries par classe d'âge depuis 2000
+      label: table subtitle
+    - column: A
+      row: 5
+      expected_value: Unités physiques (moyennes annuelles)
+      label: unit
+    - column: G
+      row: 7
+      expected_value: CCI-NDE à partir de 50 ans
+      label: job search block
+    - column: G
+      row: 8
+      expected_value: Total
+      label: both sexes
+  - value_id: '55_59'
+    label: 55 to under 60
+    ordinal: 1
+    row_number: 35
+    column: H
+    source_column_id: h
+    expected_row_header_column: A
+    expected_row_header: 2025
+    expected_column_header_row: 9
+    expected_column_header: 55 - < 60 ans
+    table_record_kind: detail
+    filters:
+      onem_rva.age_group: '55_59'
+    constraints:
+    - variable: onem_rva.age_group
+      operator: ==
+      value: '55_59'
+      label: ONEM/RVA age group
+    - variable: person.age
+      operator: '>='
+      value: 55
+      unit: years
+      label: Age lower bound
+    - variable: person.age
+      operator: <
+      value: 60
+      unit: years
+      label: Age upper bound
+    guard_cells:
+    - column: A
+      row: 2
+      expected_value: Chômeurs complets inoccupés, demandeurs d'emploi  (CCI-DE) * et non demandeurs d'emploi
+        (CCI-NDE) ** à partir de 50 ans
+      label: table title
+    - column: A
+      row: 3
+      expected_value: Séries par classe d'âge depuis 2000
+      label: table subtitle
+    - column: A
+      row: 5
+      expected_value: Unités physiques (moyennes annuelles)
+      label: unit
+    - column: G
+      row: 7
+      expected_value: CCI-NDE à partir de 50 ans
+      label: job search block
+    - column: G
+      row: 8
+      expected_value: Total
+      label: both sexes
+  - value_id: 60_plus
+    label: 60 and over
+    ordinal: 2
+    row_number: 35
+    column: I
+    source_column_id: i
+    expected_row_header_column: A
+    expected_row_header: 2025
+    expected_column_header_row: 9
+    expected_column_header: 60 ans et plus
+    table_record_kind: detail
+    filters:
+      onem_rva.age_group: 60_plus
+    constraints:
+    - variable: onem_rva.age_group
+      operator: ==
+      value: 60_plus
+      label: ONEM/RVA age group
+    - variable: person.age
+      operator: '>='
+      value: 60
+      unit: years
+      label: Age lower bound
+    guard_cells:
+    - column: A
+      row: 2
+      expected_value: Chômeurs complets inoccupés, demandeurs d'emploi  (CCI-DE) * et non demandeurs d'emploi
+        (CCI-NDE) ** à partir de 50 ans
+      label: table title
+    - column: A
+      row: 3
+      expected_value: Séries par classe d'âge depuis 2000
+      label: table subtitle
+    - column: A
+      row: 5
+      expected_value: Unités physiques (moyennes annuelles)
+      label: unit
+    - column: G
+      row: 7
+      expected_value: CCI-NDE à partir de 50 ans
+      label: job search block
+    - column: G
+      row: 8
+      expected_value: Total
+      label: both sexes
+  measures:
+  - measure_id: monthly_average_payments
+    label: Average payments a month
+    ordinal: 0
+    column: G
+    concept: onem_rva.complete_unemployment.monthly_average_payments
+    source_concept: onem_rva.complete_unemployment.monthly_average_payments
+    concept_relation: source_label
+    concept_authority: ledger-be
+    concept_evidence_url: https://www.onem.be/page/apercu-statistique-2025
+    concept_evidence_notes: 'People aged 50 and over on full unemployment benefit, men and women together.
+      ONEM counts age up to the month the payment is for. The file doesn''t explain the asterisks in its
+      title. ONEM''s ''unités physiques'' count payments, not people: one person can have more than one
+      payment in a month.'
+    unit: count
+    aggregation: sum
+    expected_cell_type: number

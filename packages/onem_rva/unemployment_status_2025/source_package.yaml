@@ -1,0 +1,443 @@
+schema_version: ledger.source_package.v1
+package_id: onem-rva-unemployment-status-2025
+label: ONEM/RVA full unemployment by status, average payments a month, 2025
+dimension_labels:
+  onem_rva.unemployment_status: ONEM/RVA unemployment status
+  onem_rva.job_search_status: ONEM/RVA job search status
+dimension_value_labels:
+  onem_rva.job_search_status:
+    jobseeker: Registered jobseekers (CCI-DE)
+    non_jobseeker: Not registered as jobseekers (CCI-NDE)
+  onem_rva.unemployment_status:
+    after_full_time_work: After full-time work
+    after_studies: After studies
+    voluntary_part_time_work: Voluntary part-time workers
+    company_supplement: Unemployment with company supplement
+    safeguard_benefit: Safeguard benefit
+    arts_workers: Arts workers
+    older_unemployed: Older unemployed people
+    carers: Carers, or exempt for social and family difficulties
+artifact:
+  source_name: onem_rva_unemployment
+  source_table: 'Aperçu statistique 2025, Chômeurs complets indemnisés: série par statut, unités physiques'
+  resource_package: db
+  resource_directory: data/onem_rva/unemployment_status_2025
+  manifest: manifest.yaml
+  vintage: apercu_statistique_2025
+  extracted_at: '2026-12-23'
+  extraction_method: Direct read of the publisher's workbook, 2025 row
+  parser: xls_used_range
+  artifact_year: 2025
+record_sets:
+- record_set_id: onem_rva.unemployment_status.cy2025.jobseeker.country
+  provenance_class: administrative
+  assertion: observation
+  record_set_spec_id: onem_rva.unemployment_status.jobseeker.country.v1
+  source_record_id_prefix: onem_rva.unemployment_status.cy2025.jobseeker.country
+  sheet_name: TRSF
+  period_type: calendar_year
+  period: 2025
+  period_coverage:
+    start_date: '2025-01-01'
+    end_date: '2025-12-31'
+    basis: calendar
+    source_period_label: '2025'
+    notes: Average of the twelve monthly counts of payments, by the month payment bodies submitted them
+      to ONEM, so 2025 includes some arrears for earlier months. ONEM publishes them before its own verification
+      of the payments.
+  geography_id: BE
+  geography_level: country
+  geography_name: Belgium
+  geography_vintage: current
+  entity: person
+  entity_role: benefit_recipient
+  domain: unemployment_benefits
+  groupby_dimension: onem_rva.unemployment_status
+  shared_filters:
+    onem_rva.job_search_status: jobseeker
+  shared_constraints:
+  - variable: onem_rva.job_search_status
+    operator: ==
+    value: jobseeker
+    label: ONEM/RVA job search status
+  rows:
+  - value_id: after_full_time_work
+    label: After full-time work
+    ordinal: 0
+    row_number: 33
+    column: B
+    source_column_id: b
+    expected_row_header_column: A
+    expected_row_header: 2025
+    expected_column_header_row: 7
+    expected_column_header: CCI-DE, après prestations de travail
+    table_record_kind: detail
+    filters:
+      onem_rva.unemployment_status: after_full_time_work
+    constraints:
+    - variable: onem_rva.unemployment_status
+      operator: ==
+      value: after_full_time_work
+      label: ONEM/RVA unemployment status
+    guard_cells:
+    - column: A
+      row: 2
+      expected_value: Chômeurs complets indemnisés
+      label: table title
+    - column: A
+      row: 3
+      expected_value: Série par statut depuis 2000
+      label: table subtitle
+    - column: A
+      row: 5
+      expected_value: Unités physiques (moyennes annuelles)
+      label: unit
+  - value_id: after_studies
+    label: After studies
+    ordinal: 1
+    row_number: 33
+    column: C
+    source_column_id: c
+    expected_row_header_column: A
+    expected_row_header: 2025
+    expected_column_header_row: 7
+    expected_column_header: CCI-DE, après études
+    table_record_kind: detail
+    filters:
+      onem_rva.unemployment_status: after_studies
+    constraints:
+    - variable: onem_rva.unemployment_status
+      operator: ==
+      value: after_studies
+      label: ONEM/RVA unemployment status
+    guard_cells:
+    - column: A
+      row: 2
+      expected_value: Chômeurs complets indemnisés
+      label: table title
+    - column: A
+      row: 3
+      expected_value: Série par statut depuis 2000
+      label: table subtitle
+    - column: A
+      row: 5
+      expected_value: Unités physiques (moyennes annuelles)
+      label: unit
+  - value_id: voluntary_part_time_work
+    label: Voluntary part-time workers
+    ordinal: 2
+    row_number: 33
+    column: D
+    source_column_id: d
+    expected_row_header_column: A
+    expected_row_header: 2025
+    expected_column_header_row: 7
+    expected_column_header: CCI-DE, travailleurs à temps partiel volontaire
+    table_record_kind: detail
+    filters:
+      onem_rva.unemployment_status: voluntary_part_time_work
+    constraints:
+    - variable: onem_rva.unemployment_status
+      operator: ==
+      value: voluntary_part_time_work
+      label: ONEM/RVA unemployment status
+    guard_cells:
+    - column: A
+      row: 2
+      expected_value: Chômeurs complets indemnisés
+      label: table title
+    - column: A
+      row: 3
+      expected_value: Série par statut depuis 2000
+      label: table subtitle
+    - column: A
+      row: 5
+      expected_value: Unités physiques (moyennes annuelles)
+      label: unit
+  - value_id: company_supplement
+    label: Unemployment with company supplement
+    ordinal: 3
+    row_number: 33
+    column: E
+    source_column_id: e
+    expected_row_header_column: A
+    expected_row_header: 2025
+    expected_column_header_row: 7
+    expected_column_header: CCI-DE, chômage avec complément d'entreprise
+    table_record_kind: detail
+    filters:
+      onem_rva.unemployment_status: company_supplement
+    constraints:
+    - variable: onem_rva.unemployment_status
+      operator: ==
+      value: company_supplement
+      label: ONEM/RVA unemployment status
+    guard_cells:
+    - column: A
+      row: 2
+      expected_value: Chômeurs complets indemnisés
+      label: table title
+    - column: A
+      row: 3
+      expected_value: Série par statut depuis 2000
+      label: table subtitle
+    - column: A
+      row: 5
+      expected_value: Unités physiques (moyennes annuelles)
+      label: unit
+  - value_id: safeguard_benefit
+    label: Safeguard benefit
+    ordinal: 4
+    row_number: 33
+    column: F
+    source_column_id: f
+    expected_row_header_column: A
+    expected_row_header: 2025
+    expected_column_header_row: 7
+    expected_column_header: CCI-DE, Allocations de sauvegarde
+    table_record_kind: detail
+    filters:
+      onem_rva.unemployment_status: safeguard_benefit
+    constraints:
+    - variable: onem_rva.unemployment_status
+      operator: ==
+      value: safeguard_benefit
+      label: ONEM/RVA unemployment status
+    guard_cells:
+    - column: A
+      row: 2
+      expected_value: Chômeurs complets indemnisés
+      label: table title
+    - column: A
+      row: 3
+      expected_value: Série par statut depuis 2000
+      label: table subtitle
+    - column: A
+      row: 5
+      expected_value: Unités physiques (moyennes annuelles)
+      label: unit
+  - value_id: arts_workers
+    label: Arts workers
+    ordinal: 5
+    row_number: 33
+    column: G
+    source_column_id: g
+    expected_row_header_column: A
+    expected_row_header: 2025
+    expected_column_header_row: 7
+    expected_column_header: CCI-DE, travailleurs d'arts
+    table_record_kind: detail
+    filters:
+      onem_rva.unemployment_status: arts_workers
+    constraints:
+    - variable: onem_rva.unemployment_status
+      operator: ==
+      value: arts_workers
+      label: ONEM/RVA unemployment status
+    guard_cells:
+    - column: A
+      row: 2
+      expected_value: Chômeurs complets indemnisés
+      label: table title
+    - column: A
+      row: 3
+      expected_value: Série par statut depuis 2000
+      label: table subtitle
+    - column: A
+      row: 5
+      expected_value: Unités physiques (moyennes annuelles)
+      label: unit
+  measures:
+  - measure_id: monthly_average_payments
+    label: Average payments a month
+    ordinal: 0
+    column: B
+    concept: onem_rva.complete_unemployment.monthly_average_payments
+    source_concept: onem_rva.complete_unemployment.monthly_average_payments
+    concept_relation: source_label
+    concept_authority: ledger-be
+    concept_evidence_url: https://www.onem.be/page/apercu-statistique-2025
+    concept_evidence_notes: 'Annual average for one status in ONEM''s national series. The specific exemptions
+      (study, training and similar) are not in this file: ONEM publishes them in their own workbook on
+      the same page (pub-jv-bijlagen-evolutiebijzvrijst-fr.xls). ONEM''s ''unités physiques'' count payments,
+      not people: one person can have more than one payment in a month. ''CCI-DE, après prestations de
+      travail'' is the group ONEM''s regional file calls ''Après un emploi à temps plein'': both print
+      the same 2025 count.'
+    unit: count
+    aggregation: sum
+    expected_cell_type: number
+- record_set_id: onem_rva.unemployment_status.cy2025.non_jobseeker.country
+  provenance_class: administrative
+  assertion: observation
+  record_set_spec_id: onem_rva.unemployment_status.non_jobseeker.country.v1
+  source_record_id_prefix: onem_rva.unemployment_status.cy2025.non_jobseeker.country
+  sheet_name: TRSF
+  period_type: calendar_year
+  period: 2025
+  period_coverage:
+    start_date: '2025-01-01'
+    end_date: '2025-12-31'
+    basis: calendar
+    source_period_label: '2025'
+    notes: Average of the twelve monthly counts of payments, by the month payment bodies submitted them
+      to ONEM, so 2025 includes some arrears for earlier months. ONEM publishes them before its own verification
+      of the payments.
+  geography_id: BE
+  geography_level: country
+  geography_name: Belgium
+  geography_vintage: current
+  entity: person
+  entity_role: benefit_recipient
+  domain: unemployment_benefits
+  groupby_dimension: onem_rva.unemployment_status
+  shared_filters:
+    onem_rva.job_search_status: non_jobseeker
+  shared_constraints:
+  - variable: onem_rva.job_search_status
+    operator: ==
+    value: non_jobseeker
+    label: ONEM/RVA job search status
+  rows:
+  - value_id: older_unemployed
+    label: Older unemployed people
+    ordinal: 0
+    row_number: 33
+    column: H
+    source_column_id: h
+    expected_row_header_column: A
+    expected_row_header: 2025
+    expected_column_header_row: 7
+    expected_column_header: 'CCI-NDE: chômeurs âgés'
+    table_record_kind: detail
+    filters:
+      onem_rva.unemployment_status: older_unemployed
+    constraints:
+    - variable: onem_rva.unemployment_status
+      operator: ==
+      value: older_unemployed
+      label: ONEM/RVA unemployment status
+    guard_cells:
+    - column: A
+      row: 2
+      expected_value: Chômeurs complets indemnisés
+      label: table title
+    - column: A
+      row: 3
+      expected_value: Série par statut depuis 2000
+      label: table subtitle
+    - column: A
+      row: 5
+      expected_value: Unités physiques (moyennes annuelles)
+      label: unit
+  - value_id: carers
+    label: Carers, or exempt for social and family difficulties
+    ordinal: 1
+    row_number: 33
+    column: I
+    source_column_id: i
+    expected_row_header_column: A
+    expected_row_header: 2025
+    expected_column_header_row: 7
+    expected_column_header: CCI-NDE, aidants proche (ou dispense pour difficultés sociales et familiales)
+    table_record_kind: detail
+    filters:
+      onem_rva.unemployment_status: carers
+    constraints:
+    - variable: onem_rva.unemployment_status
+      operator: ==
+      value: carers
+      label: ONEM/RVA unemployment status
+    guard_cells:
+    - column: A
+      row: 2
+      expected_value: Chômeurs complets indemnisés
+      label: table title
+    - column: A
+      row: 3
+      expected_value: Série par statut depuis 2000
+      label: table subtitle
+    - column: A
+      row: 5
+      expected_value: Unités physiques (moyennes annuelles)
+      label: unit
+  - value_id: voluntary_part_time_work
+    label: Voluntary part-time workers
+    ordinal: 2
+    row_number: 33
+    column: J
+    source_column_id: j
+    expected_row_header_column: A
+    expected_row_header: 2025
+    expected_column_header_row: 7
+    expected_column_header: 'CCI-NDE: travailleurs à temps partiel volontaire'
+    table_record_kind: detail
+    filters:
+      onem_rva.unemployment_status: voluntary_part_time_work
+    constraints:
+    - variable: onem_rva.unemployment_status
+      operator: ==
+      value: voluntary_part_time_work
+      label: ONEM/RVA unemployment status
+    guard_cells:
+    - column: A
+      row: 2
+      expected_value: Chômeurs complets indemnisés
+      label: table title
+    - column: A
+      row: 3
+      expected_value: Série par statut depuis 2000
+      label: table subtitle
+    - column: A
+      row: 5
+      expected_value: Unités physiques (moyennes annuelles)
+      label: unit
+  - value_id: company_supplement
+    label: Unemployment with company supplement
+    ordinal: 3
+    row_number: 33
+    column: K
+    source_column_id: k
+    expected_row_header_column: A
+    expected_row_header: 2025
+    expected_column_header_row: 7
+    expected_column_header: 'CCI-NDE: chômage avec complément d''entreprise'
+    table_record_kind: detail
+    filters:
+      onem_rva.unemployment_status: company_supplement
+    constraints:
+    - variable: onem_rva.unemployment_status
+      operator: ==
+      value: company_supplement
+      label: ONEM/RVA unemployment status
+    guard_cells:
+    - column: A
+      row: 2
+      expected_value: Chômeurs complets indemnisés
+      label: table title
+    - column: A
+      row: 3
+      expected_value: Série par statut depuis 2000
+      label: table subtitle
+    - column: A
+      row: 5
+      expected_value: Unités physiques (moyennes annuelles)
+      label: unit
+  measures:
+  - measure_id: monthly_average_payments
+    label: Average payments a month
+    ordinal: 0
+    column: H
+    concept: onem_rva.complete_unemployment.monthly_average_payments
+    source_concept: onem_rva.complete_unemployment.monthly_average_payments
+    concept_relation: source_label
+    concept_authority: ledger-be
+    concept_evidence_url: https://www.onem.be/page/apercu-statistique-2025
+    concept_evidence_notes: 'Annual average for one status in ONEM''s national series. The specific exemptions
+      (study, training and similar) are not in this file: ONEM publishes them in their own workbook on
+      the same page (pub-jv-bijlagen-evolutiebijzvrijst-fr.xls). ONEM''s ''unités physiques'' count payments,
+      not people: one person can have more than one payment in a month. ''CCI-DE, après prestations de
+      travail'' is the group ONEM''s regional file calls ''Après un emploi à temps plein'': both print
+      the same 2025 count.'
+    unit: count
+    aggregation: sum
+    expected_cell_type: number

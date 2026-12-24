@@ -1,0 +1,1 @@
+Add ONEM/RVA's unemployment benefit figures for 2025: average monthly payments by region, status, household category, age, duration and sex, and spending on full unemployment by status. Eight packages read ONEM's own web page and workbooks and join the Belgian bundle.
