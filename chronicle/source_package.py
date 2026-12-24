@@ -882,6 +882,9 @@ SOURCE_PACKAGE_ALIASES = {
         "rsz/annual_wages_key_figures_2020_2025"
     ),
     "statbel-population-structure-2025": Path("statbel/population_structure_2025"),
+    "statbel-population-structure-60-plus-2025": Path(
+        "statbel/population_structure_60_plus_2025"
+    ),
     "statbel-population-structure-commune-2025": Path(
         "statbel/population_structure_commune_2025"
     ),
