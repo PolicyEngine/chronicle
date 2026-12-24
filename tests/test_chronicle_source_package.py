@@ -4474,7 +4474,7 @@ def test_soi_state_2022_source_package_alias_builds_us_totals():
     assert package.package_id == "soi-state-2022"
     assert len(cells) == 668_304
     assert validate_source_cells(cells).valid
-    assert len(facts) == 4
+    assert len(facts) == 10
     assert validate_facts(facts).valid
     assert all(fact.source_cell_keys for fact in facts)
     assert all(fact.source.raw_r2_uri for fact in facts)

@@ -226,3 +226,318 @@ record_sets:
         aggregation: sum
         value_scale: 1000
         expected_cell_type: number
+  - record_set_id: irs_soi.ty2023.state_2023.us.eitc_no_children_returns
+    provenance_class: administrative
+    record_set_spec_id: irs_soi.state_2022.us.eitc_no_children_returns.v1
+    source_record_id_prefix: irs_soi.ty2023.state_2023.us.eitc_no_children_returns
+    sheet_name: Sheet1
+    period_type: tax_year
+    period: "2023"
+    geography_id: 0100000US
+    geography_level: country
+    geography_name: United States
+    geography_vintage: 2020_census
+    entity: tax_unit
+    entity_role: filing_unit
+    domain: all_individual_income_tax_returns
+    groupby_dimension: us.tax.earned_income_credit_qualifying_children
+    rows:
+      - value_id: no_qualifying_children
+        label: No qualifying children
+        ordinal: 0
+        row_number: 140
+        expected_row_header_column: A
+        expected_row_header: "         Earned income credit with no qualifying children:  Number"
+        filters:
+          filing_status: all
+          income_range: all
+        constraints:
+          - variable: us.tax.earned_income_credit_qualifying_children
+            operator: "=="
+            value: 0
+            unit: count
+            label: EITC qualifying children
+        guard_cells:
+          - column: B
+            row: 3
+            expected_value: "UNITED STATES "
+            label: geography section
+          - column: A
+            row: 138
+            expected_value: "Earned income credit:  [10] Number"
+            label: earned income credit section
+    measures:
+      - measure_id: return_count
+        label: Returns with earned income credit
+        ordinal: 0
+        column: B
+        source_column_id: all_returns
+        expected_column_header_row: 4
+        expected_column_header: All returns
+        concept: irs_soi.returns_with_earned_income_credit
+        unit: count
+        aggregation: sum
+        expected_cell_type: number
+  - record_set_id: irs_soi.ty2023.state_2023.us.eitc_no_children_amount
+    provenance_class: administrative
+    record_set_spec_id: irs_soi.state_2022.us.eitc_no_children_amount.v1
+    source_record_id_prefix: irs_soi.ty2023.state_2023.us.eitc_no_children_amount
+    sheet_name: Sheet1
+    period_type: tax_year
+    period: "2023"
+    geography_id: 0100000US
+    geography_level: country
+    geography_name: United States
+    geography_vintage: 2020_census
+    entity: tax_unit
+    entity_role: filing_unit
+    domain: all_individual_income_tax_returns
+    groupby_dimension: us.tax.earned_income_credit_qualifying_children
+    rows:
+      - value_id: no_qualifying_children
+        label: No qualifying children
+        ordinal: 0
+        row_number: 141
+        expected_row_header_column: A
+        expected_row_header: "     Amount"
+        filters:
+          filing_status: all
+          income_range: all
+        constraints:
+          - variable: us.tax.earned_income_credit_qualifying_children
+            operator: "=="
+            value: 0
+            unit: count
+            label: EITC qualifying children
+        guard_cells:
+          - column: B
+            row: 3
+            expected_value: "UNITED STATES "
+            label: geography section
+          - column: A
+            row: 140
+            expected_value: "         Earned income credit with no qualifying children:  Number"
+            label: earned income credit qualifying children row
+    measures:
+      - measure_id: amount
+        label: Earned income credit
+        ordinal: 0
+        column: B
+        source_column_id: all_returns
+        expected_column_header_row: 4
+        expected_column_header: All returns
+        concept: irs_soi.earned_income_credit
+        unit: usd
+        aggregation: sum
+        value_scale: 1000
+        expected_cell_type: number
+  - record_set_id: irs_soi.ty2023.state_2023.us.eitc_one_child_returns
+    provenance_class: administrative
+    record_set_spec_id: irs_soi.state_2022.us.eitc_one_child_returns.v1
+    source_record_id_prefix: irs_soi.ty2023.state_2023.us.eitc_one_child_returns
+    sheet_name: Sheet1
+    period_type: tax_year
+    period: "2023"
+    geography_id: 0100000US
+    geography_level: country
+    geography_name: United States
+    geography_vintage: 2020_census
+    entity: tax_unit
+    entity_role: filing_unit
+    domain: all_individual_income_tax_returns
+    groupby_dimension: us.tax.earned_income_credit_qualifying_children
+    rows:
+      - value_id: one_qualifying_child
+        label: One qualifying child
+        ordinal: 0
+        row_number: 142
+        expected_row_header_column: A
+        expected_row_header: "         Earned income credit with one qualifying child:  Number"
+        filters:
+          filing_status: all
+          income_range: all
+        constraints:
+          - variable: us.tax.earned_income_credit_qualifying_children
+            operator: "=="
+            value: 1
+            unit: count
+            label: EITC qualifying children
+        guard_cells:
+          - column: B
+            row: 3
+            expected_value: "UNITED STATES "
+            label: geography section
+          - column: A
+            row: 138
+            expected_value: "Earned income credit:  [10] Number"
+            label: earned income credit section
+    measures:
+      - measure_id: return_count
+        label: Returns with earned income credit
+        ordinal: 0
+        column: B
+        source_column_id: all_returns
+        expected_column_header_row: 4
+        expected_column_header: All returns
+        concept: irs_soi.returns_with_earned_income_credit
+        unit: count
+        aggregation: sum
+        expected_cell_type: number
+  - record_set_id: irs_soi.ty2023.state_2023.us.eitc_one_child_amount
+    provenance_class: administrative
+    record_set_spec_id: irs_soi.state_2022.us.eitc_one_child_amount.v1
+    source_record_id_prefix: irs_soi.ty2023.state_2023.us.eitc_one_child_amount
+    sheet_name: Sheet1
+    period_type: tax_year
+    period: "2023"
+    geography_id: 0100000US
+    geography_level: country
+    geography_name: United States
+    geography_vintage: 2020_census
+    entity: tax_unit
+    entity_role: filing_unit
+    domain: all_individual_income_tax_returns
+    groupby_dimension: us.tax.earned_income_credit_qualifying_children
+    rows:
+      - value_id: one_qualifying_child
+        label: One qualifying child
+        ordinal: 0
+        row_number: 143
+        expected_row_header_column: A
+        expected_row_header: "     Amount"
+        filters:
+          filing_status: all
+          income_range: all
+        constraints:
+          - variable: us.tax.earned_income_credit_qualifying_children
+            operator: "=="
+            value: 1
+            unit: count
+            label: EITC qualifying children
+        guard_cells:
+          - column: B
+            row: 3
+            expected_value: "UNITED STATES "
+            label: geography section
+          - column: A
+            row: 142
+            expected_value: "         Earned income credit with one qualifying child:  Number"
+            label: earned income credit qualifying children row
+    measures:
+      - measure_id: amount
+        label: Earned income credit
+        ordinal: 0
+        column: B
+        source_column_id: all_returns
+        expected_column_header_row: 4
+        expected_column_header: All returns
+        concept: irs_soi.earned_income_credit
+        unit: usd
+        aggregation: sum
+        value_scale: 1000
+        expected_cell_type: number
+  - record_set_id: irs_soi.ty2023.state_2023.us.eitc_two_children_returns
+    provenance_class: administrative
+    record_set_spec_id: irs_soi.state_2022.us.eitc_two_children_returns.v1
+    source_record_id_prefix: irs_soi.ty2023.state_2023.us.eitc_two_children_returns
+    sheet_name: Sheet1
+    period_type: tax_year
+    period: "2023"
+    geography_id: 0100000US
+    geography_level: country
+    geography_name: United States
+    geography_vintage: 2020_census
+    entity: tax_unit
+    entity_role: filing_unit
+    domain: all_individual_income_tax_returns
+    groupby_dimension: us.tax.earned_income_credit_qualifying_children
+    rows:
+      - value_id: two_qualifying_children
+        label: Two qualifying children
+        ordinal: 0
+        row_number: 144
+        expected_row_header_column: A
+        expected_row_header: "         Earned income credit with two qualifying children:  Number"
+        filters:
+          filing_status: all
+          income_range: all
+        constraints:
+          - variable: us.tax.earned_income_credit_qualifying_children
+            operator: "=="
+            value: 2
+            unit: count
+            label: EITC qualifying children
+        guard_cells:
+          - column: B
+            row: 3
+            expected_value: "UNITED STATES "
+            label: geography section
+          - column: A
+            row: 138
+            expected_value: "Earned income credit:  [10] Number"
+            label: earned income credit section
+    measures:
+      - measure_id: return_count
+        label: Returns with earned income credit
+        ordinal: 0
+        column: B
+        source_column_id: all_returns
+        expected_column_header_row: 4
+        expected_column_header: All returns
+        concept: irs_soi.returns_with_earned_income_credit
+        unit: count
+        aggregation: sum
+        expected_cell_type: number
+  - record_set_id: irs_soi.ty2023.state_2023.us.eitc_two_children_amount
+    provenance_class: administrative
+    record_set_spec_id: irs_soi.state_2022.us.eitc_two_children_amount.v1
+    source_record_id_prefix: irs_soi.ty2023.state_2023.us.eitc_two_children_amount
+    sheet_name: Sheet1
+    period_type: tax_year
+    period: "2023"
+    geography_id: 0100000US
+    geography_level: country
+    geography_name: United States
+    geography_vintage: 2020_census
+    entity: tax_unit
+    entity_role: filing_unit
+    domain: all_individual_income_tax_returns
+    groupby_dimension: us.tax.earned_income_credit_qualifying_children
+    rows:
+      - value_id: two_qualifying_children
+        label: Two qualifying children
+        ordinal: 0
+        row_number: 145
+        expected_row_header_column: A
+        expected_row_header: "     Amount"
+        filters:
+          filing_status: all
+          income_range: all
+        constraints:
+          - variable: us.tax.earned_income_credit_qualifying_children
+            operator: "=="
+            value: 2
+            unit: count
+            label: EITC qualifying children
+        guard_cells:
+          - column: B
+            row: 3
+            expected_value: "UNITED STATES "
+            label: geography section
+          - column: A
+            row: 144
+            expected_value: "         Earned income credit with two qualifying children:  Number"
+            label: earned income credit qualifying children row
+    measures:
+      - measure_id: amount
+        label: Earned income credit
+        ordinal: 0
+        column: B
+        source_column_id: all_returns
+        expected_column_header_row: 4
+        expected_column_header: All returns
+        concept: irs_soi.earned_income_credit
+        unit: usd
+        aggregation: sum
+        value_scale: 1000
+        expected_cell_type: number
