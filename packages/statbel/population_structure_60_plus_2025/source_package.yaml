@@ -1,0 +1,1179 @@
+schema_version: ledger.source_package.v1
+package_id: statbel-population-structure-60-plus-2025
+label: Statbel population aged 60 and over on 1 January 2025 by region, sex and age band
+dimension_labels:
+  demographic_group: Demographic group
+artifact:
+  source_name: statbel_population_structure
+  source_table: Population by place of residence, nationality, marital status, age and sex, 2025
+  resource_package: db
+  resource_directory: data/statbel/population_structure_60_plus_2025
+  manifest: manifest.yaml
+  vintage: statbel_population_structure_2025
+  extracted_at: '2026-12-24'
+  extraction_method: Sum MS_POPULATION by region, sex and age band over municipalities, nationalities
+    and marital statuses.
+  parser: delimited_text_full_rows
+  artifact_year: 2025
+  sheet_name: statbel_population_structure_60_plus_2025
+record_sets:
+- record_set_id: statbel.population_structure.cy2025.people.by_nuts1_age_sex_60_plus
+  provenance_class: census
+  record_set_spec_id: statbel.population_structure.people.by_nuts1_age_sex_60_plus.v1
+  source_record_id_prefix: statbel.population_structure.cy2025.people.by_nuts1_age_sex_60_plus
+  sheet_name: statbel_population_structure_60_plus_2025
+  period_type: calendar_year
+  period: 2025
+  geography_id: BE
+  geography_level: country
+  geography_name: Belgium
+  geography_vintage: current
+  entity: person
+  domain: resident_population
+  groupby_dimension: demographic_group
+  rows:
+  - value_id: be1_female_60_64
+    label: Brussels Capital Region female aged 60 to 64
+    ordinal: 0
+    row_number: 2
+    expected_row_header_column: A
+    expected_row_header: be1_female_60_64
+    geography_id: BE1
+    geography_level: nuts1
+    geography_name: Brussels Capital Region
+    geography_vintage: NUTS_2024
+    filters:
+      person.sex: female
+      person.age_band: '60_64'
+    constraints:
+    - variable: person.sex
+      operator: ==
+      value: female
+      label: Sex
+    - variable: person.age_band
+      operator: ==
+      value: '60_64'
+      label: Age band
+    - variable: person.age
+      operator: '>='
+      value: 60
+      unit: years
+      label: Age lower bound
+    - variable: person.age
+      operator: <
+      value: 65
+      unit: years
+      label: Age upper bound
+  - value_id: be1_female_65_69
+    label: Brussels Capital Region female aged 65 to 69
+    ordinal: 1
+    row_number: 3
+    expected_row_header_column: A
+    expected_row_header: be1_female_65_69
+    geography_id: BE1
+    geography_level: nuts1
+    geography_name: Brussels Capital Region
+    geography_vintage: NUTS_2024
+    filters:
+      person.sex: female
+      person.age_band: '65_69'
+    constraints:
+    - variable: person.sex
+      operator: ==
+      value: female
+      label: Sex
+    - variable: person.age_band
+      operator: ==
+      value: '65_69'
+      label: Age band
+    - variable: person.age
+      operator: '>='
+      value: 65
+      unit: years
+      label: Age lower bound
+    - variable: person.age
+      operator: <
+      value: 70
+      unit: years
+      label: Age upper bound
+  - value_id: be1_female_70_74
+    label: Brussels Capital Region female aged 70 to 74
+    ordinal: 2
+    row_number: 4
+    expected_row_header_column: A
+    expected_row_header: be1_female_70_74
+    geography_id: BE1
+    geography_level: nuts1
+    geography_name: Brussels Capital Region
+    geography_vintage: NUTS_2024
+    filters:
+      person.sex: female
+      person.age_band: '70_74'
+    constraints:
+    - variable: person.sex
+      operator: ==
+      value: female
+      label: Sex
+    - variable: person.age_band
+      operator: ==
+      value: '70_74'
+      label: Age band
+    - variable: person.age
+      operator: '>='
+      value: 70
+      unit: years
+      label: Age lower bound
+    - variable: person.age
+      operator: <
+      value: 75
+      unit: years
+      label: Age upper bound
+  - value_id: be1_female_75_79
+    label: Brussels Capital Region female aged 75 to 79
+    ordinal: 3
+    row_number: 5
+    expected_row_header_column: A
+    expected_row_header: be1_female_75_79
+    geography_id: BE1
+    geography_level: nuts1
+    geography_name: Brussels Capital Region
+    geography_vintage: NUTS_2024
+    filters:
+      person.sex: female
+      person.age_band: '75_79'
+    constraints:
+    - variable: person.sex
+      operator: ==
+      value: female
+      label: Sex
+    - variable: person.age_band
+      operator: ==
+      value: '75_79'
+      label: Age band
+    - variable: person.age
+      operator: '>='
+      value: 75
+      unit: years
+      label: Age lower bound
+    - variable: person.age
+      operator: <
+      value: 80
+      unit: years
+      label: Age upper bound
+  - value_id: be1_female_80_84
+    label: Brussels Capital Region female aged 80 to 84
+    ordinal: 4
+    row_number: 6
+    expected_row_header_column: A
+    expected_row_header: be1_female_80_84
+    geography_id: BE1
+    geography_level: nuts1
+    geography_name: Brussels Capital Region
+    geography_vintage: NUTS_2024
+    filters:
+      person.sex: female
+      person.age_band: '80_84'
+    constraints:
+    - variable: person.sex
+      operator: ==
+      value: female
+      label: Sex
+    - variable: person.age_band
+      operator: ==
+      value: '80_84'
+      label: Age band
+    - variable: person.age
+      operator: '>='
+      value: 80
+      unit: years
+      label: Age lower bound
+    - variable: person.age
+      operator: <
+      value: 85
+      unit: years
+      label: Age upper bound
+  - value_id: be1_female_85_plus
+    label: Brussels Capital Region female aged 85 and over
+    ordinal: 5
+    row_number: 7
+    expected_row_header_column: A
+    expected_row_header: be1_female_85_plus
+    geography_id: BE1
+    geography_level: nuts1
+    geography_name: Brussels Capital Region
+    geography_vintage: NUTS_2024
+    filters:
+      person.sex: female
+      person.age_band: 85_plus
+    constraints:
+    - variable: person.sex
+      operator: ==
+      value: female
+      label: Sex
+    - variable: person.age_band
+      operator: ==
+      value: 85_plus
+      label: Age band
+    - variable: person.age
+      operator: '>='
+      value: 85
+      unit: years
+      label: Age lower bound
+  - value_id: be1_male_60_64
+    label: Brussels Capital Region male aged 60 to 64
+    ordinal: 6
+    row_number: 8
+    expected_row_header_column: A
+    expected_row_header: be1_male_60_64
+    geography_id: BE1
+    geography_level: nuts1
+    geography_name: Brussels Capital Region
+    geography_vintage: NUTS_2024
+    filters:
+      person.sex: male
+      person.age_band: '60_64'
+    constraints:
+    - variable: person.sex
+      operator: ==
+      value: male
+      label: Sex
+    - variable: person.age_band
+      operator: ==
+      value: '60_64'
+      label: Age band
+    - variable: person.age
+      operator: '>='
+      value: 60
+      unit: years
+      label: Age lower bound
+    - variable: person.age
+      operator: <
+      value: 65
+      unit: years
+      label: Age upper bound
+  - value_id: be1_male_65_69
+    label: Brussels Capital Region male aged 65 to 69
+    ordinal: 7
+    row_number: 9
+    expected_row_header_column: A
+    expected_row_header: be1_male_65_69
+    geography_id: BE1
+    geography_level: nuts1
+    geography_name: Brussels Capital Region
+    geography_vintage: NUTS_2024
+    filters:
+      person.sex: male
+      person.age_band: '65_69'
+    constraints:
+    - variable: person.sex
+      operator: ==
+      value: male
+      label: Sex
+    - variable: person.age_band
+      operator: ==
+      value: '65_69'
+      label: Age band
+    - variable: person.age
+      operator: '>='
+      value: 65
+      unit: years
+      label: Age lower bound
+    - variable: person.age
+      operator: <
+      value: 70
+      unit: years
+      label: Age upper bound
+  - value_id: be1_male_70_74
+    label: Brussels Capital Region male aged 70 to 74
+    ordinal: 8
+    row_number: 10
+    expected_row_header_column: A
+    expected_row_header: be1_male_70_74
+    geography_id: BE1
+    geography_level: nuts1
+    geography_name: Brussels Capital Region
+    geography_vintage: NUTS_2024
+    filters:
+      person.sex: male
+      person.age_band: '70_74'
+    constraints:
+    - variable: person.sex
+      operator: ==
+      value: male
+      label: Sex
+    - variable: person.age_band
+      operator: ==
+      value: '70_74'
+      label: Age band
+    - variable: person.age
+      operator: '>='
+      value: 70
+      unit: years
+      label: Age lower bound
+    - variable: person.age
+      operator: <
+      value: 75
+      unit: years
+      label: Age upper bound
+  - value_id: be1_male_75_79
+    label: Brussels Capital Region male aged 75 to 79
+    ordinal: 9
+    row_number: 11
+    expected_row_header_column: A
+    expected_row_header: be1_male_75_79
+    geography_id: BE1
+    geography_level: nuts1
+    geography_name: Brussels Capital Region
+    geography_vintage: NUTS_2024
+    filters:
+      person.sex: male
+      person.age_band: '75_79'
+    constraints:
+    - variable: person.sex
+      operator: ==
+      value: male
+      label: Sex
+    - variable: person.age_band
+      operator: ==
+      value: '75_79'
+      label: Age band
+    - variable: person.age
+      operator: '>='
+      value: 75
+      unit: years
+      label: Age lower bound
+    - variable: person.age
+      operator: <
+      value: 80
+      unit: years
+      label: Age upper bound
+  - value_id: be1_male_80_84
+    label: Brussels Capital Region male aged 80 to 84
+    ordinal: 10
+    row_number: 12
+    expected_row_header_column: A
+    expected_row_header: be1_male_80_84
+    geography_id: BE1
+    geography_level: nuts1
+    geography_name: Brussels Capital Region
+    geography_vintage: NUTS_2024
+    filters:
+      person.sex: male
+      person.age_band: '80_84'
+    constraints:
+    - variable: person.sex
+      operator: ==
+      value: male
+      label: Sex
+    - variable: person.age_band
+      operator: ==
+      value: '80_84'
+      label: Age band
+    - variable: person.age
+      operator: '>='
+      value: 80
+      unit: years
+      label: Age lower bound
+    - variable: person.age
+      operator: <
+      value: 85
+      unit: years
+      label: Age upper bound
+  - value_id: be1_male_85_plus
+    label: Brussels Capital Region male aged 85 and over
+    ordinal: 11
+    row_number: 13
+    expected_row_header_column: A
+    expected_row_header: be1_male_85_plus
+    geography_id: BE1
+    geography_level: nuts1
+    geography_name: Brussels Capital Region
+    geography_vintage: NUTS_2024
+    filters:
+      person.sex: male
+      person.age_band: 85_plus
+    constraints:
+    - variable: person.sex
+      operator: ==
+      value: male
+      label: Sex
+    - variable: person.age_band
+      operator: ==
+      value: 85_plus
+      label: Age band
+    - variable: person.age
+      operator: '>='
+      value: 85
+      unit: years
+      label: Age lower bound
+  - value_id: be2_female_60_64
+    label: Flemish Region female aged 60 to 64
+    ordinal: 12
+    row_number: 14
+    expected_row_header_column: A
+    expected_row_header: be2_female_60_64
+    geography_id: BE2
+    geography_level: nuts1
+    geography_name: Flemish Region
+    geography_vintage: NUTS_2024
+    filters:
+      person.sex: female
+      person.age_band: '60_64'
+    constraints:
+    - variable: person.sex
+      operator: ==
+      value: female
+      label: Sex
+    - variable: person.age_band
+      operator: ==
+      value: '60_64'
+      label: Age band
+    - variable: person.age
+      operator: '>='
+      value: 60
+      unit: years
+      label: Age lower bound
+    - variable: person.age
+      operator: <
+      value: 65
+      unit: years
+      label: Age upper bound
+  - value_id: be2_female_65_69
+    label: Flemish Region female aged 65 to 69
+    ordinal: 13
+    row_number: 15
+    expected_row_header_column: A
+    expected_row_header: be2_female_65_69
+    geography_id: BE2
+    geography_level: nuts1
+    geography_name: Flemish Region
+    geography_vintage: NUTS_2024
+    filters:
+      person.sex: female
+      person.age_band: '65_69'
+    constraints:
+    - variable: person.sex
+      operator: ==
+      value: female
+      label: Sex
+    - variable: person.age_band
+      operator: ==
+      value: '65_69'
+      label: Age band
+    - variable: person.age
+      operator: '>='
+      value: 65
+      unit: years
+      label: Age lower bound
+    - variable: person.age
+      operator: <
+      value: 70
+      unit: years
+      label: Age upper bound
+  - value_id: be2_female_70_74
+    label: Flemish Region female aged 70 to 74
+    ordinal: 14
+    row_number: 16
+    expected_row_header_column: A
+    expected_row_header: be2_female_70_74
+    geography_id: BE2
+    geography_level: nuts1
+    geography_name: Flemish Region
+    geography_vintage: NUTS_2024
+    filters:
+      person.sex: female
+      person.age_band: '70_74'
+    constraints:
+    - variable: person.sex
+      operator: ==
+      value: female
+      label: Sex
+    - variable: person.age_band
+      operator: ==
+      value: '70_74'
+      label: Age band
+    - variable: person.age
+      operator: '>='
+      value: 70
+      unit: years
+      label: Age lower bound
+    - variable: person.age
+      operator: <
+      value: 75
+      unit: years
+      label: Age upper bound
+  - value_id: be2_female_75_79
+    label: Flemish Region female aged 75 to 79
+    ordinal: 15
+    row_number: 17
+    expected_row_header_column: A
+    expected_row_header: be2_female_75_79
+    geography_id: BE2
+    geography_level: nuts1
+    geography_name: Flemish Region
+    geography_vintage: NUTS_2024
+    filters:
+      person.sex: female
+      person.age_band: '75_79'
+    constraints:
+    - variable: person.sex
+      operator: ==
+      value: female
+      label: Sex
+    - variable: person.age_band
+      operator: ==
+      value: '75_79'
+      label: Age band
+    - variable: person.age
+      operator: '>='
+      value: 75
+      unit: years
+      label: Age lower bound
+    - variable: person.age
+      operator: <
+      value: 80
+      unit: years
+      label: Age upper bound
+  - value_id: be2_female_80_84
+    label: Flemish Region female aged 80 to 84
+    ordinal: 16
+    row_number: 18
+    expected_row_header_column: A
+    expected_row_header: be2_female_80_84
+    geography_id: BE2
+    geography_level: nuts1
+    geography_name: Flemish Region
+    geography_vintage: NUTS_2024
+    filters:
+      person.sex: female
+      person.age_band: '80_84'
+    constraints:
+    - variable: person.sex
+      operator: ==
+      value: female
+      label: Sex
+    - variable: person.age_band
+      operator: ==
+      value: '80_84'
+      label: Age band
+    - variable: person.age
+      operator: '>='
+      value: 80
+      unit: years
+      label: Age lower bound
+    - variable: person.age
+      operator: <
+      value: 85
+      unit: years
+      label: Age upper bound
+  - value_id: be2_female_85_plus
+    label: Flemish Region female aged 85 and over
+    ordinal: 17
+    row_number: 19
+    expected_row_header_column: A
+    expected_row_header: be2_female_85_plus
+    geography_id: BE2
+    geography_level: nuts1
+    geography_name: Flemish Region
+    geography_vintage: NUTS_2024
+    filters:
+      person.sex: female
+      person.age_band: 85_plus
+    constraints:
+    - variable: person.sex
+      operator: ==
+      value: female
+      label: Sex
+    - variable: person.age_band
+      operator: ==
+      value: 85_plus
+      label: Age band
+    - variable: person.age
+      operator: '>='
+      value: 85
+      unit: years
+      label: Age lower bound
+  - value_id: be2_male_60_64
+    label: Flemish Region male aged 60 to 64
+    ordinal: 18
+    row_number: 20
+    expected_row_header_column: A
+    expected_row_header: be2_male_60_64
+    geography_id: BE2
+    geography_level: nuts1
+    geography_name: Flemish Region
+    geography_vintage: NUTS_2024
+    filters:
+      person.sex: male
+      person.age_band: '60_64'
+    constraints:
+    - variable: person.sex
+      operator: ==
+      value: male
+      label: Sex
+    - variable: person.age_band
+      operator: ==
+      value: '60_64'
+      label: Age band
+    - variable: person.age
+      operator: '>='
+      value: 60
+      unit: years
+      label: Age lower bound
+    - variable: person.age
+      operator: <
+      value: 65
+      unit: years
+      label: Age upper bound
+  - value_id: be2_male_65_69
+    label: Flemish Region male aged 65 to 69
+    ordinal: 19
+    row_number: 21
+    expected_row_header_column: A
+    expected_row_header: be2_male_65_69
+    geography_id: BE2
+    geography_level: nuts1
+    geography_name: Flemish Region
+    geography_vintage: NUTS_2024
+    filters:
+      person.sex: male
+      person.age_band: '65_69'
+    constraints:
+    - variable: person.sex
+      operator: ==
+      value: male
+      label: Sex
+    - variable: person.age_band
+      operator: ==
+      value: '65_69'
+      label: Age band
+    - variable: person.age
+      operator: '>='
+      value: 65
+      unit: years
+      label: Age lower bound
+    - variable: person.age
+      operator: <
+      value: 70
+      unit: years
+      label: Age upper bound
+  - value_id: be2_male_70_74
+    label: Flemish Region male aged 70 to 74
+    ordinal: 20
+    row_number: 22
+    expected_row_header_column: A
+    expected_row_header: be2_male_70_74
+    geography_id: BE2
+    geography_level: nuts1
+    geography_name: Flemish Region
+    geography_vintage: NUTS_2024
+    filters:
+      person.sex: male
+      person.age_band: '70_74'
+    constraints:
+    - variable: person.sex
+      operator: ==
+      value: male
+      label: Sex
+    - variable: person.age_band
+      operator: ==
+      value: '70_74'
+      label: Age band
+    - variable: person.age
+      operator: '>='
+      value: 70
+      unit: years
+      label: Age lower bound
+    - variable: person.age
+      operator: <
+      value: 75
+      unit: years
+      label: Age upper bound
+  - value_id: be2_male_75_79
+    label: Flemish Region male aged 75 to 79
+    ordinal: 21
+    row_number: 23
+    expected_row_header_column: A
+    expected_row_header: be2_male_75_79
+    geography_id: BE2
+    geography_level: nuts1
+    geography_name: Flemish Region
+    geography_vintage: NUTS_2024
+    filters:
+      person.sex: male
+      person.age_band: '75_79'
+    constraints:
+    - variable: person.sex
+      operator: ==
+      value: male
+      label: Sex
+    - variable: person.age_band
+      operator: ==
+      value: '75_79'
+      label: Age band
+    - variable: person.age
+      operator: '>='
+      value: 75
+      unit: years
+      label: Age lower bound
+    - variable: person.age
+      operator: <
+      value: 80
+      unit: years
+      label: Age upper bound
+  - value_id: be2_male_80_84
+    label: Flemish Region male aged 80 to 84
+    ordinal: 22
+    row_number: 24
+    expected_row_header_column: A
+    expected_row_header: be2_male_80_84
+    geography_id: BE2
+    geography_level: nuts1
+    geography_name: Flemish Region
+    geography_vintage: NUTS_2024
+    filters:
+      person.sex: male
+      person.age_band: '80_84'
+    constraints:
+    - variable: person.sex
+      operator: ==
+      value: male
+      label: Sex
+    - variable: person.age_band
+      operator: ==
+      value: '80_84'
+      label: Age band
+    - variable: person.age
+      operator: '>='
+      value: 80
+      unit: years
+      label: Age lower bound
+    - variable: person.age
+      operator: <
+      value: 85
+      unit: years
+      label: Age upper bound
+  - value_id: be2_male_85_plus
+    label: Flemish Region male aged 85 and over
+    ordinal: 23
+    row_number: 25
+    expected_row_header_column: A
+    expected_row_header: be2_male_85_plus
+    geography_id: BE2
+    geography_level: nuts1
+    geography_name: Flemish Region
+    geography_vintage: NUTS_2024
+    filters:
+      person.sex: male
+      person.age_band: 85_plus
+    constraints:
+    - variable: person.sex
+      operator: ==
+      value: male
+      label: Sex
+    - variable: person.age_band
+      operator: ==
+      value: 85_plus
+      label: Age band
+    - variable: person.age
+      operator: '>='
+      value: 85
+      unit: years
+      label: Age lower bound
+  - value_id: be3_female_60_64
+    label: Walloon Region female aged 60 to 64
+    ordinal: 24
+    row_number: 26
+    expected_row_header_column: A
+    expected_row_header: be3_female_60_64
+    geography_id: BE3
+    geography_level: nuts1
+    geography_name: Walloon Region
+    geography_vintage: NUTS_2024
+    filters:
+      person.sex: female
+      person.age_band: '60_64'
+    constraints:
+    - variable: person.sex
+      operator: ==
+      value: female
+      label: Sex
+    - variable: person.age_band
+      operator: ==
+      value: '60_64'
+      label: Age band
+    - variable: person.age
+      operator: '>='
+      value: 60
+      unit: years
+      label: Age lower bound
+    - variable: person.age
+      operator: <
+      value: 65
+      unit: years
+      label: Age upper bound
+  - value_id: be3_female_65_69
+    label: Walloon Region female aged 65 to 69
+    ordinal: 25
+    row_number: 27
+    expected_row_header_column: A
+    expected_row_header: be3_female_65_69
+    geography_id: BE3
+    geography_level: nuts1
+    geography_name: Walloon Region
+    geography_vintage: NUTS_2024
+    filters:
+      person.sex: female
+      person.age_band: '65_69'
+    constraints:
+    - variable: person.sex
+      operator: ==
+      value: female
+      label: Sex
+    - variable: person.age_band
+      operator: ==
+      value: '65_69'
+      label: Age band
+    - variable: person.age
+      operator: '>='
+      value: 65
+      unit: years
+      label: Age lower bound
+    - variable: person.age
+      operator: <
+      value: 70
+      unit: years
+      label: Age upper bound
+  - value_id: be3_female_70_74
+    label: Walloon Region female aged 70 to 74
+    ordinal: 26
+    row_number: 28
+    expected_row_header_column: A
+    expected_row_header: be3_female_70_74
+    geography_id: BE3
+    geography_level: nuts1
+    geography_name: Walloon Region
+    geography_vintage: NUTS_2024
+    filters:
+      person.sex: female
+      person.age_band: '70_74'
+    constraints:
+    - variable: person.sex
+      operator: ==
+      value: female
+      label: Sex
+    - variable: person.age_band
+      operator: ==
+      value: '70_74'
+      label: Age band
+    - variable: person.age
+      operator: '>='
+      value: 70
+      unit: years
+      label: Age lower bound
+    - variable: person.age
+      operator: <
+      value: 75
+      unit: years
+      label: Age upper bound
+  - value_id: be3_female_75_79
+    label: Walloon Region female aged 75 to 79
+    ordinal: 27
+    row_number: 29
+    expected_row_header_column: A
+    expected_row_header: be3_female_75_79
+    geography_id: BE3
+    geography_level: nuts1
+    geography_name: Walloon Region
+    geography_vintage: NUTS_2024
+    filters:
+      person.sex: female
+      person.age_band: '75_79'
+    constraints:
+    - variable: person.sex
+      operator: ==
+      value: female
+      label: Sex
+    - variable: person.age_band
+      operator: ==
+      value: '75_79'
+      label: Age band
+    - variable: person.age
+      operator: '>='
+      value: 75
+      unit: years
+      label: Age lower bound
+    - variable: person.age
+      operator: <
+      value: 80
+      unit: years
+      label: Age upper bound
+  - value_id: be3_female_80_84
+    label: Walloon Region female aged 80 to 84
+    ordinal: 28
+    row_number: 30
+    expected_row_header_column: A
+    expected_row_header: be3_female_80_84
+    geography_id: BE3
+    geography_level: nuts1
+    geography_name: Walloon Region
+    geography_vintage: NUTS_2024
+    filters:
+      person.sex: female
+      person.age_band: '80_84'
+    constraints:
+    - variable: person.sex
+      operator: ==
+      value: female
+      label: Sex
+    - variable: person.age_band
+      operator: ==
+      value: '80_84'
+      label: Age band
+    - variable: person.age
+      operator: '>='
+      value: 80
+      unit: years
+      label: Age lower bound
+    - variable: person.age
+      operator: <
+      value: 85
+      unit: years
+      label: Age upper bound
+  - value_id: be3_female_85_plus
+    label: Walloon Region female aged 85 and over
+    ordinal: 29
+    row_number: 31
+    expected_row_header_column: A
+    expected_row_header: be3_female_85_plus
+    geography_id: BE3
+    geography_level: nuts1
+    geography_name: Walloon Region
+    geography_vintage: NUTS_2024
+    filters:
+      person.sex: female
+      person.age_band: 85_plus
+    constraints:
+    - variable: person.sex
+      operator: ==
+      value: female
+      label: Sex
+    - variable: person.age_band
+      operator: ==
+      value: 85_plus
+      label: Age band
+    - variable: person.age
+      operator: '>='
+      value: 85
+      unit: years
+      label: Age lower bound
+  - value_id: be3_male_60_64
+    label: Walloon Region male aged 60 to 64
+    ordinal: 30
+    row_number: 32
+    expected_row_header_column: A
+    expected_row_header: be3_male_60_64
+    geography_id: BE3
+    geography_level: nuts1
+    geography_name: Walloon Region
+    geography_vintage: NUTS_2024
+    filters:
+      person.sex: male
+      person.age_band: '60_64'
+    constraints:
+    - variable: person.sex
+      operator: ==
+      value: male
+      label: Sex
+    - variable: person.age_band
+      operator: ==
+      value: '60_64'
+      label: Age band
+    - variable: person.age
+      operator: '>='
+      value: 60
+      unit: years
+      label: Age lower bound
+    - variable: person.age
+      operator: <
+      value: 65
+      unit: years
+      label: Age upper bound
+  - value_id: be3_male_65_69
+    label: Walloon Region male aged 65 to 69
+    ordinal: 31
+    row_number: 33
+    expected_row_header_column: A
+    expected_row_header: be3_male_65_69
+    geography_id: BE3
+    geography_level: nuts1
+    geography_name: Walloon Region
+    geography_vintage: NUTS_2024
+    filters:
+      person.sex: male
+      person.age_band: '65_69'
+    constraints:
+    - variable: person.sex
+      operator: ==
+      value: male
+      label: Sex
+    - variable: person.age_band
+      operator: ==
+      value: '65_69'
+      label: Age band
+    - variable: person.age
+      operator: '>='
+      value: 65
+      unit: years
+      label: Age lower bound
+    - variable: person.age
+      operator: <
+      value: 70
+      unit: years
+      label: Age upper bound
+  - value_id: be3_male_70_74
+    label: Walloon Region male aged 70 to 74
+    ordinal: 32
+    row_number: 34
+    expected_row_header_column: A
+    expected_row_header: be3_male_70_74
+    geography_id: BE3
+    geography_level: nuts1
+    geography_name: Walloon Region
+    geography_vintage: NUTS_2024
+    filters:
+      person.sex: male
+      person.age_band: '70_74'
+    constraints:
+    - variable: person.sex
+      operator: ==
+      value: male
+      label: Sex
+    - variable: person.age_band
+      operator: ==
+      value: '70_74'
+      label: Age band
+    - variable: person.age
+      operator: '>='
+      value: 70
+      unit: years
+      label: Age lower bound
+    - variable: person.age
+      operator: <
+      value: 75
+      unit: years
+      label: Age upper bound
+  - value_id: be3_male_75_79
+    label: Walloon Region male aged 75 to 79
+    ordinal: 33
+    row_number: 35
+    expected_row_header_column: A
+    expected_row_header: be3_male_75_79
+    geography_id: BE3
+    geography_level: nuts1
+    geography_name: Walloon Region
+    geography_vintage: NUTS_2024
+    filters:
+      person.sex: male
+      person.age_band: '75_79'
+    constraints:
+    - variable: person.sex
+      operator: ==
+      value: male
+      label: Sex
+    - variable: person.age_band
+      operator: ==
+      value: '75_79'
+      label: Age band
+    - variable: person.age
+      operator: '>='
+      value: 75
+      unit: years
+      label: Age lower bound
+    - variable: person.age
+      operator: <
+      value: 80
+      unit: years
+      label: Age upper bound
+  - value_id: be3_male_80_84
+    label: Walloon Region male aged 80 to 84
+    ordinal: 34
+    row_number: 36
+    expected_row_header_column: A
+    expected_row_header: be3_male_80_84
+    geography_id: BE3
+    geography_level: nuts1
+    geography_name: Walloon Region
+    geography_vintage: NUTS_2024
+    filters:
+      person.sex: male
+      person.age_band: '80_84'
+    constraints:
+    - variable: person.sex
+      operator: ==
+      value: male
+      label: Sex
+    - variable: person.age_band
+      operator: ==
+      value: '80_84'
+      label: Age band
+    - variable: person.age
+      operator: '>='
+      value: 80
+      unit: years
+      label: Age lower bound
+    - variable: person.age
+      operator: <
+      value: 85
+      unit: years
+      label: Age upper bound
+  - value_id: be3_male_85_plus
+    label: Walloon Region male aged 85 and over
+    ordinal: 35
+    row_number: 37
+    expected_row_header_column: A
+    expected_row_header: be3_male_85_plus
+    geography_id: BE3
+    geography_level: nuts1
+    geography_name: Walloon Region
+    geography_vintage: NUTS_2024
+    filters:
+      person.sex: male
+      person.age_band: 85_plus
+    constraints:
+    - variable: person.sex
+      operator: ==
+      value: male
+      label: Sex
+    - variable: person.age_band
+      operator: ==
+      value: 85_plus
+      label: Age band
+    - variable: person.age
+      operator: '>='
+      value: 85
+      unit: years
+      label: Age lower bound
+  measures:
+  - measure_id: people
+    label: Resident population
+    ordinal: 0
+    column: J
+    source_column_id: value
+    expected_column_header_row: 1
+    expected_column_header: value
+    concept: people
+    source_concept: statbel.population_structure.population
+    concept_relation: exact
+    concept_authority: ledger-be
+    concept_evidence_url: https://data.gov.be/en/datasets/nodeid5468
+    concept_evidence_notes: Statbel population structure publishes resident population by place of residence,
+      age and sex.
+    unit: count
+    aggregation: sum
+    expected_cell_type: number
+  period_coverage:
+    start_date: '2025-01-01'
+    end_date: '2025-01-01'
+    basis: calendar
+    source_period_label: Population on 1 January 2025

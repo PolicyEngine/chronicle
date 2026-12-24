@@ -420,7 +420,7 @@ def test_be_bundle_sources_match_belgian_aliases():
     )
 
     assert BE_BUNDLE_SOURCE_PREFIXES == BE_PUBLISHER_DIRECTORIES
-    assert len(BE_BUNDLE_SOURCES) == 36
+    assert len(BE_BUNDLE_SOURCES) == 37
     assert BE_BUNDLE_SOURCES == expected == be_bundle_sources_from_aliases()
     assert be_eurostat_bundle_sources_from_packages() == BE_EUROSTAT_MEMBERS
     assert_be_bundle_sources_match_aliases()
@@ -436,7 +436,7 @@ def test_be_bundle_sources_cover_every_belgian_publisher_package_on_disk():
     }
     members = {SOURCE_PACKAGE_ALIASES[alias] for alias in BE_BUNDLE_SOURCES}
 
-    assert len(on_disk) == 28
+    assert len(on_disk) == 29
     assert on_disk == {path for path in members if path.parts[0] != "eurostat"}
 
 
