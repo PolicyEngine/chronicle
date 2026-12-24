@@ -2,7 +2,7 @@ source_id: belgium
 package_id: statbel-population-structure-15-to-59-2025
 source_name: Statbel population aged 15 to 59 on 1 January 2025
 publisher: Statbel
-source_page: https://data.gov.be/en/datasets/nodeid5468
+source_page: https://data.gov.be/en/datasets/nodeid6953
 license: CC BY 4.0
 license_url: https://creativecommons.org/licenses/by/4.0/
 files:
@@ -19,10 +19,12 @@ files:
         key: raw/belgium/statbel-population-structure-15-to-59-2025/2025/fac66444816a23c4bae3fb8fb99e0b679a808275d34fa9ee32b286d3a0d34041/statbel_population_structure_15_to_59_2025.csv
         uri: r2://ledger-raw/raw/belgium/statbel-population-structure-15-to-59-2025/2025/fac66444816a23c4bae3fb8fb99e0b679a808275d34fa9ee32b286d3a0d34041/statbel_population_structure_15_to_59_2025.csv
     source_urls:
-    - https://data.gov.be/en/datasets/nodeid5468
+    - https://data.gov.be/en/datasets/nodeid6953
     - https://statbel.fgov.be/sites/default/files/files/opendata/bevolking%20naar%20woonplaats%2C%20nationaliteit%20burgelijke%20staat%20%2C%20leeftijd%20en%20geslacht/TF_SOC_POP_STRUCT_2025.zip
     notes: Population on 1 January 2025. Sum MS_POPULATION by region, sex and age band over municipalities,
       nationalities and marital statuses. Rebuild with scripts/build_statbel_population_15_to_59_package.py.
+      Eurostat demo_r_pjangrp3 (updated 10 December 2026) counts 47,416 more people of these ages, 0.7%.
+      The widest gap is 4.1%, for Brussels men aged 25 to 29. The reason was not found.
 source_capture_reference:
   filename: ../population_structure_nuts1_2025/TF_SOC_POP_STRUCT_2025.zip
   source_url: https://statbel.fgov.be/sites/default/files/files/opendata/bevolking%20naar%20woonplaats%2C%20nationaliteit%20burgelijke%20staat%20%2C%20leeftijd%20en%20geslacht/TF_SOC_POP_STRUCT_2025.zip

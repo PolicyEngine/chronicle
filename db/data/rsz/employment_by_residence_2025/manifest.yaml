@@ -10,15 +10,15 @@ files:
   2025:
     filename: rsz_employment_by_residence_2025.csv
     source_url: https://www.rsz.be/file/6103c41969844d308979992d7f84d51e59927e1e/3317e5e3f67597073d8a13e89ec258298ba42e48/analyse-du-marche-du-travail-trimestrielle-arbeidsmarktanalyse-per-kwartaal-2024-2026.xlsx
-    sha256: 7ec58d5cf927444c406f137968cd0a18b5754beb475ecc7e3e76990a0292958e
-    size_bytes: 1706659
+    sha256: 298a34112e9dd3eed188bb4ca6b0321401c8a44508485454cf758a75bf0b29dc
+    size_bytes: 1708963
     retrieved_at: '2026-10-24T01:05:27Z'
     storage:
       r2:
         provider: r2
         bucket: ledger-raw
-        key: raw/belgium/rsz-employment-by-residence-2025/2025/7ec58d5cf927444c406f137968cd0a18b5754beb475ecc7e3e76990a0292958e/rsz_employment_by_residence_2025.csv
-        uri: r2://ledger-raw/raw/belgium/rsz-employment-by-residence-2025/2025/7ec58d5cf927444c406f137968cd0a18b5754beb475ecc7e3e76990a0292958e/rsz_employment_by_residence_2025.csv
+        key: raw/belgium/rsz-employment-by-residence-2025/2025/298a34112e9dd3eed188bb4ca6b0321401c8a44508485454cf758a75bf0b29dc/rsz_employment_by_residence_2025.csv
+        uri: r2://ledger-raw/raw/belgium/rsz-employment-by-residence-2025/2025/298a34112e9dd3eed188bb4ca6b0321401c8a44508485454cf758a75bf0b29dc/rsz_employment_by_residence_2025.csv
     notes: Cells of sheet T6, 2025Q1 to 2025Q4. Rebuild with packages/rsz/employment_by_residence_2025/build_package.py.
 source_capture_reference:
   filename: ../employment_daily_wage_class_2023_2026/rsz-arbeidsmarktanalyse-per-kwartaal-2024-2026.xlsx

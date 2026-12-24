@@ -23,10 +23,9 @@ is CC BY 4.0, recorded in both manifests.
 - `rsz.residence_district`: `nis_` plus the NIS/INS code RSZ prints. The label is
   the 2025Q4 name in Dutch and French. Earlier quarters print names in capitals;
   each row's `source_locator` keeps the printed form.
-- Four values are not Belgian districts: `nis_00000` (cannot be located),
-  `neighbouring_countries`, `nis_00008` (other European countries) and `nis_00009`
-  (countries outside Europe). RSZ's code for the neighbouring countries is a
-  single backslash.
+- Four values are not Belgian districts: `not_locatable` (RSZ code 00000),
+  `neighbouring_countries` (a single backslash), `other_european_countries` (00008)
+  and `outside_europe` (00009). They have no `nis_` prefix.
 - `rsz.residence_region`: NUTS1 region, read from the district code. 21000 is `BE1`.
   Codes starting 1, 3, 4 or 7, and 23000 and 24000, are `BE2`. Codes starting 5, 6,
   8 or 9, and 25000 (Nivelles), are `BE3`. The four values above have no region.
@@ -36,6 +35,13 @@ is CC BY 4.0, recorded in both manifests.
   become `-20`.
 
 RSZ uses the municipal codes and districts in force since 1 January 2025.
+
+## How to count residents of Belgium
+
+- Keep only facts that have `rsz.residence_region`. Add them up by quarter, then
+  divide by four for the year's average. Adding every fact also counts people who
+  live abroad or cannot be located, about 102,000 on average.
+- Do not add these facts to the daily-wage-class facts. They count the same people.
 
 ## Not included
 

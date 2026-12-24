@@ -39,8 +39,6 @@ HEADERS = [
     "Arbeidsplaatsen\nPostes de travail",
     "Tewerkgestelde werknemers\nTravailleurs occupés",
 ]
-# The codes RSZ prints for residents outside Belgium's districts or not located.
-NOT_A_DISTRICT = ("00000", "\\", "00008", "00009")
 REGIONS = {
     "BE1": "Brussels Capital Region",
     "BE2": "Flemish Region",
@@ -54,7 +52,7 @@ REGION_BY_DISTRICT = {"21000": "BE1", "23000": "BE2", "24000": "BE2", "25000": "
 DISTRICT, REGION = "rsz.residence_district", "rsz.residence_region"
 SEX, AGE = "rsz.sex", "rsz.age_class"
 DIMENSIONS = {
-    DISTRICT: "District of residence / Woonplaats: arrondissement / Résidence: arrondissement (nis_ + NIS/INS code)",
+    DISTRICT: "District of residence / Woonplaats: arrondissement / Résidence: arrondissement (nis_ + NIS/INS code; districts in force since 1 January 2025)",
     REGION: "Region of residence, from the district code (NUTS1 2024)",
     AGE: "Leeftijdsklasse / Tranche d'âge",
     SEX: "Geslacht / Sexe",
@@ -62,7 +60,14 @@ DIMENSIONS = {
 # Chronicle reads an all-digit filter value as a number but keeps "00000" as
 # text, so bare codes would mix types. The prefix keeps every value text; the
 # printed code stays in source_locator. RSZ's code here is a lone backslash.
-NEIGHBOURS = "neighbouring_countries"
+# Codes that are no Belgian district get a name, never the nis_ prefix, so nobody
+# counts them as districts by mistake.
+OUTSIDE = {
+    "00000": "not_locatable",
+    "\\": "neighbouring_countries",
+    "00008": "other_european_countries",
+    "00009": "outside_europe",
+}
 FIELDS = ["row_id", "quarter", *DIMENSIONS, "employed_workers", "source_locator"]
 
 
@@ -91,13 +96,13 @@ def yaml_text(value):
 
 def region_of(district):
     """Return the district's NUTS1 region, or "" for the four non-districts."""
-    if district in NOT_A_DISTRICT:
+    if district in OUTSIDE:
         return ""
     return REGION_BY_DISTRICT.get(district) or REGION_BY_PROVINCE[district[0]]
 
 
 def value_id(district):
-    return NEIGHBOURS if district == "\\" else f"nis_{district}"
+    return OUTSIDE.get(district) or f"nis_{district}"
 
 
 def extract():

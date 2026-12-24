@@ -5,8 +5,10 @@ arithmetic. They are not facts: the package holds single T6 cells only.
 """
 
 from collections import Counter
+import csv
 import hashlib
 import importlib.util
+import json
 from pathlib import Path
 
 from openpyxl import load_workbook
@@ -34,10 +36,10 @@ QUARTER_ENDS = {
     "2025-Q4": "2025-12-31",
 }
 OUTSIDE = {
-    "nis_00000": "Niet-localiseerbaar / Non Localisable",
+    "not_locatable": "Niet-localiseerbaar / Non Localisable",
     "neighbouring_countries": "Buurlanden / Pays Limitrophes",
-    "nis_00008": "Overige Europese landen / Autres pays Européennes",
-    "nis_00009": "Niet-Europese landen / Pays non-Européennes",
+    "other_european_countries": "Overige Europese landen / Autres pays Européennes",
+    "outside_europe": "Niet-Europese landen / Pays non-Européennes",
 }
 # Written out, so the builder's prefix rule is not its own check.
 DISTRICTS = {
@@ -50,6 +52,12 @@ DISTRICTS = {
         "25000 51000 52000 53000 55000 56000 57000 58000 61000 62000 63000 64000 "
         "81000 82000 83000 84000 85000 91000 92000 93000".split()
     ),
+}
+OUTSIDE_CODES = {
+    "00000": "not_locatable",
+    "\\": "neighbouring_countries",
+    "00008": "other_european_countries",
+    "00009": "outside_europe",
 }
 AGES = {
     "-20", "20-24", "25-29", "30-34", "35-39", "40-44",
@@ -166,7 +174,7 @@ def test_every_typed_2025_cell_is_one_fact(facts, sheets):
         if str(typed[5]) == "-20":
             youngest.add((typed[0], type(typed[5])))
         code = str(typed[1])
-        district = "neighbouring_countries" if code == "\\" else f"nis_{code}"
+        district = OUTSIDE_CODES.get(code) or f"nis_{code}"
         key = f"2025-Q{typed[0] % 10}", district, typed[4], str(typed[5])
         assert key not in expected
         expected[key] = typed[7]
@@ -179,6 +187,34 @@ def test_every_typed_2025_cell_is_one_fact(facts, sheets):
     assert len(facts) == len(actual) == 4 * 1128
     assert actual == expected
     assert Counter(quarter_of(f) for f in facts) == dict.fromkeys(QUARTER_ENDS, 1128)
+
+
+def test_each_locator_names_the_cell_it_was_read_from(sheets):
+    path = DATA / "rsz_employment_by_residence_2025.csv"
+    with path.open(encoding="utf-8", newline="") as stream:
+        rows = list(csv.DictReader(stream))
+    seen = set()
+    for row in rows:
+        cell = json.loads(row["source_locator"])["cell"]
+        assert cell[0] == "H"
+        printed = sheets["T6", False][int(cell[1:]) - 1]
+        quarter = f"2025Q{printed[0] % 10}"
+        assert (quarter, printed[4], str(printed[5]), printed[7]) == (
+            row["quarter"],
+            row[SEX],
+            row[AGE],
+            int(row["employed_workers"]),
+        )
+        code = str(printed[1])
+        assert row[DISTRICT] == (OUTSIDE_CODES.get(code) or f"nis_{code}")
+        seen.add(cell)
+    assert len(seen) == len(rows) == 4 * 1128
+
+
+def test_a_careless_prefix_filter_counts_belgian_districts_only(facts):
+    """Every nis_ value is a district with a region, and no other value is."""
+    for f in facts:
+        assert f.filters[DISTRICT].startswith("nis_") == (REGION in f.filters)
 
 
 def test_subtotals_are_formulas_and_equal_the_facts(facts, sheets):

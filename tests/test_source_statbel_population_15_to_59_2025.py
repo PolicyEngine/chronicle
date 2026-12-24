@@ -27,6 +27,15 @@ NAMES = {
     "BE2": "Flemish Region",
     "BE3": "Walloon Region",
 }
+# Eurostat demo_r_pjangrp3, 1 January 2025, table of 10 December 2026, in BANDS order.
+EUROSTAT = {
+    ("BE1", "female"): (37885, 44284, 57818, 55626, 49311, 46009, 42728, 39175, 34931),
+    ("BE1", "male"): (39812, 43920, 54373, 55029, 49457, 45952, 44785, 41667, 37125),
+    ("BE2", "female"): (191644, 185669, 199687, 219106, 218748, 222987, 215050, 218181, 228852),
+    ("BE2", "male"): (204657, 197151, 206072, 220928, 217573, 222552, 216398, 222040, 234524),
+    ("BE3", "female"): (111613, 110721, 108298, 117439, 122897, 119921, 116928, 124906, 123606),
+    ("BE3", "male"): (118529, 117693, 113940, 119501, 122311, 118806, 116738, 125274, 122406),
+}  # fmt: skip
 GROUPS = {(region, sex) for region in NAMES for sex in ("female", "male")}
 
 
@@ -128,6 +137,21 @@ def test_single_age_sums_from_zip(facts, ages):
     }
     assert len(facts) == len(expected) == 54
     assert {key(f): f.value for f in facts} == expected
+
+
+def test_eurostat_counts_somewhat_more_people(facts):
+    """Statbel's file holds fewer young adults than Eurostat's table.
+
+    The gap is widest for Brussels men aged 25 to 29 (4.1%). Neither publisher's
+    page was found to explain it. These limits describe the gap on the day it was
+    read; they don't say which count is right.
+    """
+    values = {key(f): f.value for f in facts}
+    assert len(EUROSTAT) == 6
+    for group, reference in EUROSTAT.items():
+        for band, count in zip(BANDS, reference, strict=True):
+            assert -0.05 < values[*group, band] / count - 1 < 0.003, (group, band)
+    assert sum(map(sum, EUROSTAT.values())) - sum(values.values()) == 47_416
 
 
 def test_sums_agree_with_the_existing_packages(facts, ages):
