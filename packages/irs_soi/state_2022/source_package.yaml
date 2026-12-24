@@ -226,6 +226,12 @@ record_sets:
         aggregation: sum
         value_scale: 1000
         expected_cell_type: number
+  # Publication 1304 Table 2.5 gives the same lines
+  # (soi-table-2-5-eitc-agi-children-2022) under another concept and domain. This table
+  # counts returns as first processed, and its own note (A191) says that its US totals
+  # may not be comparable with that publication's. These totals are 1.0% to 2.3% lower,
+  # except the amount for no children, which is 6.9% lower. Use one of the two series,
+  # and never add them.
   - record_set_id: irs_soi.ty2022.state_2022.us.eitc_no_children_returns
     provenance_class: administrative
     record_set_spec_id: irs_soi.state_2022.us.eitc_no_children_returns.v1
