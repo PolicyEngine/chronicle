@@ -3,19 +3,24 @@ package_id: nbb-income-tax-by-collection-2025
 source_name: NBB dataflow DF_NFGOVTSC_DISS, income taxes of natural persons or households (D.51 A)
 publisher: National Bank of Belgium
 source_page: https://nsidisseminate-stat.nbb.be/rest/dataflow/BE2/DF_NFGOVTSC_DISS/1.0?references=all
-license: 'NBB terms of use: information from the site may be used and passed on if it stays accurate and the bank is named as the source'
+license: >-
+  NBB terms of use: information from the site may be used and passed on if it stays accurate and the
+  bank is named as the source
+license_evidence: >-
+  The terms page adds that some information, such as statistics, may have conditions of its own. The
+  data response shows none. The page names no Creative Commons licence.
 license_evidence_url: https://www.nbb.be/en/disclaimer-and-legal-information/copyright-and-use-information
-attribution: 'Source: National Bank of Belgium, dataflow BE2:DF_NFGOVTSC_DISS(1.0); retrieved 2026-12-24. Terms read 2026-12-24.'
+license_verified_at: '2026-12-24'
+attribution: 'Source: National Bank of Belgium, dataflow BE2:DF_NFGOVTSC_DISS(1.0), retrieved 2026-12-24.'
 files:
   2025:
     filename: nbb_income_tax_parts_2022_2025.csv
     source_url: https://nsidisseminate-stat.nbb.be/rest/data/BE2,DF_NFGOVTSC_DISS,1.0/A.D51A+D51A_1+D51A_2+D51A_3+D51A_4+D51A_5+D51A_6+D51A_7+D51A_8+D51A_9.S1300?startPeriod=2022&endPeriod=2025&dimensionAtObservation=AllDimensions
-    source_table: Income taxes of natural persons or households (D.51 A) and its nine parts, general government, Belgium, 2022-2025
+    source_table: Income taxes of natural persons or households (D.51 A) and its nine parts, general government,
+      Belgium, 2022-2025
     sha256: 833941fa4b24081a428772a4378a753c507a376ffdb9cd9f97844e3f7560c59f
     size_bytes: 6992
     retrieved_at: '2026-12-24T17:27Z'
-    request_headers:
-      Accept: application/vnd.sdmx.data+csv;version=1.0.0;labels=both
     storage:
       r2:
         provider: r2
@@ -26,5 +31,7 @@ files:
     - https://nsidisseminate-stat.nbb.be/rest/dataflow/BE2/DF_NFGOVTSC_DISS/1.0?references=all
     - https://nsidisseminate-stat.nbb.be/rest/data/BE2,DF_NFGOVTSC_DISS,1.0/A.D51A+D51A_1+D51A_2+D51A_3+D51A_4+D51A_5+D51A_6+D51A_7+D51A_8+D51A_9.S1300?startPeriod=2022&endPeriod=2025&dimensionAtObservation=AllDimensions
     notes: >-
-      The publisher's own bytes, with CRLF line ends. The SDMX endpoint is
-      mutable: different bytes there are a new vintage, never a pin update.
+      The bank's own bytes, with CRLF line ends, requested with the header
+      Accept: application/vnd.sdmx.data+csv;version=1.0.0;labels=both. The French and Dutch names in
+      the package come from the code list at source_page, read the same day. The response has no update
+      date. The endpoint can change: different bytes there are a new vintage, never a pin update.

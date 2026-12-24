@@ -921,6 +921,7 @@ SOURCE_PACKAGE_ALIASES = {
     ),
     "onem-rva-unemployment-spending-2025": Path("onem_rva/unemployment_spending_2025"),
     "onem-rva-unemployment-status-2025": Path("onem_rva/unemployment_status_2025"),
+    "nbb-income-tax-by-collection-2025": Path("nbb/income_tax_by_collection_2025"),
     "nbb-national-accounts-household-disposable-income-2024": Path(
         "nbb/national_accounts_household_disposable_income_2024"
     ),
@@ -1293,6 +1294,9 @@ SOURCE_PACKAGE_ALIASES = {
     "eurostat-ert-bil-eur-a-usd": Path("eurostat/ert_bil_eur_a_usd"),
     "eurostat-gov-10a-taxag": Path("eurostat/gov_10a_taxag"),
     "eurostat-gov-10a-taxag-2025": Path("eurostat/gov_10a_taxag_2025"),
+    "eurostat-gov-10a-taxag-november-2026": Path(
+        "eurostat/gov_10a_taxag_november_2026"
+    ),
     "eurostat-spr-exp-func": Path("eurostat/spr_exp_func"),
     "eurostat-spr-exp-func-2024": Path("eurostat/spr_exp_func_2024"),
     "eurostat-nasa-10-nf-tr": Path("eurostat/nasa_10_nf_tr"),

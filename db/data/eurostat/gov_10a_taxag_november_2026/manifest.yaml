@@ -1,0 +1,31 @@
+source_id: eurostat
+package_id: eurostat-gov-10a-taxag-november-2026
+source_name: Eurostat gov_10a_taxag, table updated 5 November 2026
+publisher: Eurostat
+source_page: https://ec.europa.eu/eurostat/databrowser/view/gov_10a_taxag/default/table?lang=en
+license: Eurostat allows reuse of its statistical data, commercial or not, if the source is named
+license_evidence: The copyright notice puts the site's editorial content under CC BY 4.0.
+license_evidence_url: https://ec.europa.eu/eurostat/help/copyright-notice
+license_verified_at: '2026-12-24'
+attribution: 'Source: Eurostat, gov_10a_taxag, table updated 2026-11-05; retrieved 2026-12-24.'
+files:
+  2025:
+    filename: gov_10a_taxag_2022_2025_updated_20261105.json
+    source_url: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10a_taxag?format=JSON&lang=en&freq=A&unit=MIO_EUR&sector=S13&na_item=D51&na_item=D51A_C1&na_item=D51B_C2&na_item=D5&na_item=D61&na_item=D2&geo=BE&time=2022&time=2023&time=2024&time=2025
+    source_table: Eurostat gov_10a_taxag Main national accounts tax aggregates for Belgium
+    sha256: ffd981ea79d3d74ed84b7c82e11174c8fb537e49132164f37d1c8db2149475c4
+    size_bytes: 3502
+    retrieved_at: '2026-12-24T17:27Z'
+    storage:
+      r2:
+        provider: r2
+        bucket: ledger-raw
+        key: raw/eurostat/eurostat-gov-10a-taxag-november-2026/2025/ffd981ea79d3d74ed84b7c82e11174c8fb537e49132164f37d1c8db2149475c4/gov_10a_taxag_2022_2025_updated_20261105.json
+        uri: r2://ledger-raw/raw/eurostat/eurostat-gov-10a-taxag-november-2026/2025/ffd981ea79d3d74ed84b7c82e11174c8fb537e49132164f37d1c8db2149475c4/gov_10a_taxag_2022_2025_updated_20261105.json
+    source_urls:
+    - https://ec.europa.eu/eurostat/databrowser/view/gov_10a_taxag/default/table?lang=en
+    - https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10a_taxag?format=JSON&lang=en&freq=A&unit=MIO_EUR&sector=S13&na_item=D51&na_item=D51A_C1&na_item=D51B_C2&na_item=D5&na_item=D61&na_item=D2&geo=BE&time=2022&time=2023&time=2024&time=2025
+    notes: >-
+      Eurostat's own bytes for the same request as the 2025 entry of ../gov_10a_taxag/manifest.yaml. The
+      file says the table was updated on 2026-11-05; that entry's file says 2026-07-21. Different bytes at
+      the endpoint are a new vintage, never a pin update.
