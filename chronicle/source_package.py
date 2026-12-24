@@ -878,10 +878,14 @@ SOURCE_PACKAGE_ALIASES = {
     "rsz-employment-daily-wage-class-2023-2026": Path(
         "rsz/employment_daily_wage_class_2023_2026"
     ),
+    "rsz-employment-by-residence-2025": Path("rsz/employment_by_residence_2025"),
     "rsz-annual-wages-key-figures-2020-2025": Path(
         "rsz/annual_wages_key_figures_2020_2025"
     ),
     "statbel-population-structure-2025": Path("statbel/population_structure_2025"),
+    "statbel-population-structure-15-to-59-2025": Path(
+        "statbel/population_structure_15_to_59_2025"
+    ),
     "statbel-population-structure-60-plus-2025": Path(
         "statbel/population_structure_60_plus_2025"
     ),
