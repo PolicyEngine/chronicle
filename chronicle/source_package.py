@@ -882,6 +882,9 @@ SOURCE_PACKAGE_ALIASES = {
         "rsz/annual_wages_key_figures_2020_2025"
     ),
     "statbel-population-structure-2025": Path("statbel/population_structure_2025"),
+    "statbel-population-structure-60-plus-2025": Path(
+        "statbel/population_structure_60_plus_2025"
+    ),
     "statbel-population-structure-commune-2025": Path(
         "statbel/population_structure_commune_2025"
     ),
@@ -900,6 +903,24 @@ SOURCE_PACKAGE_ALIASES = {
         "onss/personal_contribution_reductions_2023_2026"
     ),
     "onem-rva-unemployment-2024": Path("onem_rva/unemployment_2024"),
+    "onem-rva-unemployment-2025": Path("onem_rva/unemployment_2025"),
+    "onem-rva-unemployment-age-50-plus-2025": Path(
+        "onem_rva/unemployment_age_50_plus_2025"
+    ),
+    "onem-rva-unemployment-region-age-duration-2025": Path(
+        "onem_rva/unemployment_region_age_duration_2025"
+    ),
+    "onem-rva-unemployment-region-household-2025": Path(
+        "onem_rva/unemployment_region_household_2025"
+    ),
+    "onem-rva-unemployment-region-status-2025": Path(
+        "onem_rva/unemployment_region_status_2025"
+    ),
+    "onem-rva-unemployment-sex-household-2025": Path(
+        "onem_rva/unemployment_sex_household_2025"
+    ),
+    "onem-rva-unemployment-spending-2025": Path("onem_rva/unemployment_spending_2025"),
+    "onem-rva-unemployment-status-2025": Path("onem_rva/unemployment_status_2025"),
     "nbb-national-accounts-household-disposable-income-2024": Path(
         "nbb/national_accounts_household_disposable_income_2024"
     ),

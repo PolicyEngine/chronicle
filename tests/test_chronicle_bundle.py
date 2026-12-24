@@ -235,6 +235,7 @@ def test_build_bundle_dir_be_suite_uses_curated_sources(tmp_path, fake_build_bun
     assert call["year"] == 2023
     for alias in (
         "statbel-fiscal-income-distribution-2023",
+        "statbel-population-structure-60-plus-2025",
         "statbel-population-structure-commune-2025",
         "fpb-economic-outlook-2026-2031-june-2026",
         "rsz-employment-daily-wage-class-2023-2026",
@@ -508,6 +509,10 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     # for 2025 and 70 quarterly personal contribution reductions (2023 Q1 to 2026
     # Q2). Two packages and tables and one source name; every period, entity and
     # geography key already exists.
+    # ONEM adds 95 person facts for 2025: average monthly unemployment benefit
+    # payments, and spending by status. Eight packages and tables under the
+    # existing source name, and one new geography, the Walloon Region without
+    # the German-speaking Community.
     # SSA's Supplement 2025 Tables 7.B3 (December 2024 recipients and average
     # monthly payments, 128 facts) and 7.B7 (calendar 2024 payment amounts, 65
     # facts) add 193 person facts in two packages and source tables. Table
@@ -768,7 +773,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         # district package drops the four matching US totals: 40 more. No new
         # geography or period key, no new duplicate key and no new warning.
         # Historic Table 2 adds six US EITC totals per year for 2022 and 2023.
-        "fact_count": 2484577,
+        "fact_count": 2484708,
         # The same change adds 82,064 geography keys: 46,363 Scottish 2022
         # output areas (UV404), 35,673 LSOA-level keys from the DESNZ LSOA
         # workbooks (Scotland's data zones already exist), the 26 Northern
@@ -797,7 +802,8 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         # the state tables' TOTAL, which the national figures equal, and the
         # dod, dod_marines and dod_navy rows.
         # MSD's Other/Regional Council Unknown adds one statistical scope.
-        "geography_count": 103346,
+        # ONEM adds one: the Walloon Region without the German-speaking Community.
+        "geography_count": 103347,
         # And 12 period keys: HBAI's FYE 1995 and FYE 1996 (fiscal_year 1994,
         # 1995) and gas_year 2015 to 2024, the period type chronicle#356 adds.
         # chronicle#381 adds 12 more: HMRC's betting and gaming receipts from
@@ -988,7 +994,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         # LBTT statistics and First Time Buyer Relief data.
         # chronicle#502 adds the council tax support packages of the 2023, 2024
         # and 2025 Council Taxbase editions.
-        "source_package_count": 586,
+        "source_package_count": 595,
         # 1 semantic-duplicate warning, plus the publisher wording Chronicle
         # keeps as published: values two packages word differently, groupby
         # rows that drift inside one package (chronicle#265, #266), and the
@@ -1042,14 +1048,14 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
             assert row["semantic_fact_key"].startswith("ledger.semantic_fact.v2:")
     # The same count as the summary's and the coverage's fact_count pins.
     # Historic Table 2 adds six US EITC totals per year for 2022 and 2023.
-    assert row_count == 2484577
+    assert row_count == 2484708
     assert provenance_classes <= {
         "administrative",
         "census",
         "model_output",
         "survey_aggregate",
     }
-    assert source_packages["source_package_count"] == 586
+    assert source_packages["source_package_count"] == 595
     # chronicle#449 adds jct-tax-expenditures-2025 (JCX-45-25, fiscal year
     # 2025), which has no artifact for 2023, like its predecessor. NY DTF's PIT
     # Summary Dataset 2 package has only a tax year 2024 artifact, and
@@ -1102,7 +1108,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         "ny-dtf-pit-summary-dataset-2",
     ]
     # Historic Table 2 adds six US EITC totals per year for 2022 and 2023.
-    assert coverage["fact_count"] == 2484577
+    assert coverage["fact_count"] == 2484708
     assert coverage["counts"]["by_source"] == {
         "bea": 446,
         "bfp_economic_outlook": 5,
@@ -1151,7 +1157,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         "nrs": 477366,
         "obr": 4539,
         "ofgem": 3640,
-        "onem_rva_unemployment": 1,
+        "onem_rva_unemployment": 96,
         "ons": 504527,
         "onss_contribution_reductions": 70,
         "onss_contributions": 3,
@@ -1171,7 +1177,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         "ssa": 831,
         "statbel_fiscal_income": 565,
         "statbel_fiscal_income_distribution": 14600,
-        "statbel_population_structure": 3991,
+        "statbel_population_structure": 4027,
         "treasury": 176,
         "stats_nz": 2060,
         "usda_fns": 1924,
@@ -1221,7 +1227,8 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     # chronicle#502 adds three: the council tax support worksheet of each Council
     # Taxbase edition.
     # ONSS adds two: Table 6 for 2025 and the personal reductions series.
-    assert len(table_counts) == 514
+    # ONEM's 2025 unemployment figures add eight, one per package.
+    assert len(table_counts) == 522
     assert (
         table_counts[
             "hmrc:Benefits in kind statistics: July 2026, Tables 1 to 4: company car "
@@ -1882,7 +1889,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
             "statbel_population_structure:Population by place of residence, nationality, "
             "marital status, age and sex, 2025"
         ]
-        == 18
+        == 54
     )
     assert (
         table_counts[
@@ -1925,6 +1932,65 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
             "recipients, 2024"
         ]
         == 1
+    )
+    assert (
+        table_counts[
+            "onem_rva_unemployment:Annual report complete unemployment benefit, "
+            "average monthly payments, 2025"
+        ]
+        == 4
+    )
+    assert (
+        table_counts[
+            "onem_rva_unemployment:Aperçu statistique 2025, CCI demandeurs et non "
+            "demandeurs d'emploi à partir de 50 ans: série par classe d'âge, unités "
+            "physiques"
+        ]
+        == 6
+    )
+    assert (
+        table_counts[
+            "onem_rva_unemployment:Aperçu statistique 2025, CCI demandeurs d'emploi: "
+            "série par région (total, moins de 25 ans, durée de 2 ans et plus), unités "
+            "physiques"
+        ]
+        == 10
+    )
+    assert (
+        table_counts[
+            "onem_rva_unemployment:Aperçu statistique 2025, CCI demandeurs d'emploi: "
+            "série par région et catégorie d'indemnisation, unités physiques"
+        ]
+        == 15
+    )
+    assert (
+        table_counts[
+            "onem_rva_unemployment:Aperçu statistique 2025, CCI demandeurs d'emploi: "
+            "série par région et statut, unités physiques"
+        ]
+        == 28
+    )
+    assert (
+        table_counts[
+            "onem_rva_unemployment:Aperçu statistique 2025, CCI demandeurs d'emploi "
+            "sur base de prestations de travail: répartition par sexe, catégorie et "
+            "période d'indemnisation"
+        ]
+        == 12
+    )
+    assert (
+        table_counts[
+            "onem_rva_unemployment:Aperçu statistique 2025, Chômeurs complets "
+            "indemnisés: série par statut, dépenses"
+        ]
+        == 10
+    )
+    assert (
+        table_counts[
+            "onem_rva_unemployment:Aperçu statistique 2025, Chômeurs complets "
+            "indemnisés: série par statut, unités physiques"
+        ]
+        == 10
     )
     assert (
         table_counts[
@@ -2850,6 +2916,10 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     expected_period_counts["calendar_year:2025"] += 42
     # B2e: Ostbelgien's Kindergeld figures for 2025.
     expected_period_counts["calendar_year:2025"] += 35
+    # Statbel residents aged 60 and over by region, sex and age band.
+    expected_period_counts["calendar_year:2025"] += 36
+    # ONEM: unemployment benefit payments and spending for 2025.
+    expected_period_counts["calendar_year:2025"] += 95
     # ONSS: two contribution totals for 2025, and five personal reduction lines
     # for each quarter from 2023 Q1 to 2026 Q2.
     expected_period_counts["calendar_year:2025"] += 2
@@ -3505,12 +3575,12 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         coverage["counts"]["by_geography"]["statistical_scope:nz-mbie-location-na"]
         == 84
     )
-    assert coverage["counts"]["by_geography"]["country:BE"] == 50098
+    assert coverage["counts"]["by_geography"]["country:BE"] == 50145
     assert coverage["counts"]["by_geography"]["country:DE"] == 36
     assert coverage["counts"]["by_geography"]["country:FR"] == 36
-    assert coverage["counts"]["by_geography"]["nuts1:BE1"] == 8567
-    assert coverage["counts"]["by_geography"]["nuts1:BE2"] == 9447
-    assert coverage["counts"]["by_geography"]["nuts1:BE3"] == 9321
+    assert coverage["counts"]["by_geography"]["nuts1:BE1"] == 8591
+    assert coverage["counts"]["by_geography"]["nuts1:BE2"] == 9471
+    assert coverage["counts"]["by_geography"]["nuts1:BE3"] == 9333
     assert coverage["counts"]["by_geography"]["commune:11002"] == 10
     assert (
         coverage["counts"]["by_geography"][
@@ -3528,7 +3598,13 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         coverage["counts"]["by_geography"][
             "statistical_scope:ostbelgien:deutschsprachige_gemeinschaft"
         ]
-        == 35
+        == 47
+    )
+    assert (
+        coverage["counts"]["by_geography"][
+            "statistical_scope:onem_rva:wallonia_excluding_german_speaking_community"
+        ]
+        == 12
     )
     # SSA's Supplement Tables 7.B3 and 7.B7 add four (two national cells each).
     # IRS SOI Table 1.4's partnership and S corporation net income and loss legs add 160.
@@ -3678,7 +3754,8 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     # Table 5.J1 adds statistical_scope:ssa:all_areas. HUD's Picture state file
     # adds 0400000US69 and statistical_scope:hud:state_missing.
     # FNS's school meal tables add four usda_fns scopes (see geography_count).
-    assert len(coverage["counts"]["by_geography"]) == 103346
+    # ONEM adds one (see geography_count).
+    assert len(coverage["counts"]["by_geography"]) == 103347
     # FNS's national NSLP and SBP figures equal the state tables' TOTAL
     # (states, DC, territories and DOD), so both sit at one scope: 714
     # national facts and the two TOTAL rows' 10.
@@ -3783,7 +3860,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         "household": 747082,
         "institutional_sector": 10118,
         "pension_plan": 2,
-        "person": 738205,
+        "person": 738336,
         "return": 19048,
         "social_protection_scheme": 36,
         # chronicle#447 adds 30,222 district-file tax units: 7,200 (item 2.2),
@@ -3928,6 +4005,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         "fpb-economic-outlook-2026-2031-june-2026",
         "statbel-fiscal-income-distribution-2023",
         "statbel-population-structure-2025",
+        "statbel-population-structure-60-plus-2025",
         "sfpd-pension-amount-bands-2025",
         "sfpd-legal-pension-caseload-2025",
         "spf-finances-municipal-tax-rate-ay2026",

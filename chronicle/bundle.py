@@ -592,6 +592,14 @@ BE_BUNDLE_SOURCES = (
     "fpb-economic-outlook-2026-2031-june-2026",
     "nbb-national-accounts-household-disposable-income-2024",
     "onem-rva-unemployment-2024",
+    "onem-rva-unemployment-2025",
+    "onem-rva-unemployment-age-50-plus-2025",
+    "onem-rva-unemployment-region-age-duration-2025",
+    "onem-rva-unemployment-region-household-2025",
+    "onem-rva-unemployment-region-status-2025",
+    "onem-rva-unemployment-sex-household-2025",
+    "onem-rva-unemployment-spending-2025",
+    "onem-rva-unemployment-status-2025",
     "onss-contributions-2024",
     "onss-contributions-2025",
     "onss-personal-contribution-reductions-2023-2026",
@@ -607,6 +615,7 @@ BE_BUNDLE_SOURCES = (
     "statbel-fiscal-income-distribution-2023",
     "statbel-population-structure-2025",
     "statbel-population-structure-2026",
+    "statbel-population-structure-60-plus-2025",
     "statbel-population-structure-commune-2025",
 )
 BUNDLE_SUITES = ("be", "nz", "uk")

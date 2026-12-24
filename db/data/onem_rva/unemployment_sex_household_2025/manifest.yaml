@@ -1,0 +1,24 @@
+source_id: belgium
+package_id: onem-rva-unemployment-sex-household-2025
+source_name: Aperçu statistique 2025
+publisher: ONEM / RVA
+source_page: https://www.onem.be/page/apercu-statistique-2025
+license: 'ONEM reuse terms: free reuse, naming the source and the date of the information'
+license_evidence_url: https://www.onem.be/conditions-de-reutilisation
+attribution: ONEM/RVA, Aperçu statistique 2025, figures for 2025; retrieved 2026-12-23. Terms read 2026-12-23.
+files:
+  2025:
+    filename: pub-jv-bijlagen-ccide-catdegr2-fr.xls
+    source_url: https://www.onem.be/file/eb47e8d4f1a98ee365250db082aa001c35f34f93/e05234e105e8fe9ed4a45b17d0f0861ffdc83478/pub-jv-bijlagen-ccide-catdegr2-fr.xls
+    source_table: 'Aperçu statistique 2025, CCI demandeurs d''emploi sur base de prestations de travail:
+      répartition par sexe, catégorie et période d''indemnisation'
+    sha256: 07ab0c0ab14b80cebac216b665c89512b9a800971bbc976686e57ddc9bca03da
+    size_bytes: 42496
+    retrieved_at: '2026-12-23T16:20:21Z'
+    notes: Unmodified publisher workbook. Counts are annual averages of payments a month.
+    storage:
+      r2:
+        provider: r2
+        bucket: ledger-raw
+        key: raw/belgium/onem-rva-unemployment-sex-household-2025/2025/07ab0c0ab14b80cebac216b665c89512b9a800971bbc976686e57ddc9bca03da/pub-jv-bijlagen-ccide-catdegr2-fr.xls
+        uri: r2://ledger-raw/raw/belgium/onem-rva-unemployment-sex-household-2025/2025/07ab0c0ab14b80cebac216b665c89512b9a800971bbc976686e57ddc9bca03da/pub-jv-bijlagen-ccide-catdegr2-fr.xls

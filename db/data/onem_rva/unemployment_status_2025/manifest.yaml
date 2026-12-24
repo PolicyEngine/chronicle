@@ -1,0 +1,23 @@
+source_id: belgium
+package_id: onem-rva-unemployment-status-2025
+source_name: Aperçu statistique 2025
+publisher: ONEM / RVA
+source_page: https://www.onem.be/page/apercu-statistique-2025
+license: 'ONEM reuse terms: free reuse, naming the source and the date of the information'
+license_evidence_url: https://www.onem.be/conditions-de-reutilisation
+attribution: ONEM/RVA, Aperçu statistique 2025, figures for 2025; retrieved 2026-12-23. Terms read 2026-12-23.
+files:
+  2025:
+    filename: pub-jv-bijlagen-evolutieuvw-fr.xls
+    source_url: https://www.onem.be/file/eb47e8d4f1a98ee365250db082aa001c35f34f93/a63ac53f0435c23b5fddd319258b7699c0ea4509/pub-jv-bijlagen-evolutieuvw-fr.xls
+    source_table: 'Aperçu statistique 2025, Chômeurs complets indemnisés: série par statut, unités physiques'
+    sha256: feef341c3e72a51421c11d3e2362ea3aed0e4f2b4b92bdc744daac8434d5409f
+    size_bytes: 31232
+    retrieved_at: '2026-12-23T16:20:18Z'
+    notes: Unmodified publisher workbook. Counts are annual averages of payments a month.
+    storage:
+      r2:
+        provider: r2
+        bucket: ledger-raw
+        key: raw/belgium/onem-rva-unemployment-status-2025/2025/feef341c3e72a51421c11d3e2362ea3aed0e4f2b4b92bdc744daac8434d5409f/pub-jv-bijlagen-evolutieuvw-fr.xls
+        uri: r2://ledger-raw/raw/belgium/onem-rva-unemployment-status-2025/2025/feef341c3e72a51421c11d3e2362ea3aed0e4f2b4b92bdc744daac8434d5409f/pub-jv-bijlagen-evolutieuvw-fr.xls

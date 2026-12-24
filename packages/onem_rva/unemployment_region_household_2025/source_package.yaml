@@ -1,0 +1,812 @@
+schema_version: ledger.source_package.v1
+package_id: onem-rva-unemployment-region-household-2025
+label: ONEM/RVA registered jobseekers on full unemployment benefit by region and household category, average
+  payments a month, 2025
+dimension_labels:
+  onem_rva.household_category: ONEM/RVA household category
+  onem_rva.job_search_status: ONEM/RVA job search status
+dimension_value_labels:
+  onem_rva.job_search_status:
+    jobseeker: Registered jobseekers (CCI-DE)
+  onem_rva.household_category:
+    head_of_household: Heads of household
+    living_alone: People living alone
+    cohabiting: Cohabiting people
+artifact:
+  source_name: onem_rva_unemployment
+  source_table: 'Aperçu statistique 2025, CCI demandeurs d''emploi: série par région et catégorie d''indemnisation,
+    unités physiques'
+  resource_package: db
+  resource_directory: data/onem_rva/unemployment_region_household_2025
+  manifest: manifest.yaml
+  vintage: apercu_statistique_2025
+  extracted_at: '2026-12-23'
+  extraction_method: Direct read of the publisher's workbook, 2025 row
+  parser: xls_used_range
+  artifact_year: 2025
+record_sets:
+- record_set_id: onem_rva.unemployment_region_household.cy2025.flanders
+  provenance_class: administrative
+  assertion: observation
+  record_set_spec_id: onem_rva.unemployment_region_household.flanders.v1
+  source_record_id_prefix: onem_rva.unemployment_region_household.cy2025.flanders
+  sheet_name: TRSF
+  period_type: calendar_year
+  period: 2025
+  period_coverage:
+    start_date: '2025-01-01'
+    end_date: '2025-12-31'
+    basis: calendar
+    source_period_label: '2025'
+    notes: Average of the twelve monthly counts of payments, by the month payment bodies submitted them
+      to ONEM, so 2025 includes some arrears for earlier months. ONEM publishes them before its own verification
+      of the payments.
+  geography_id: BE2
+  geography_level: nuts1
+  geography_name: Flemish Region
+  geography_vintage: NUTS_2024
+  entity: person
+  entity_role: benefit_recipient
+  domain: unemployment_benefits
+  groupby_dimension: onem_rva.household_category
+  shared_filters:
+    onem_rva.job_search_status: jobseeker
+  shared_constraints:
+  - variable: onem_rva.job_search_status
+    operator: ==
+    value: jobseeker
+    label: ONEM/RVA job search status
+  rows:
+  - value_id: head_of_household
+    label: Heads of household
+    ordinal: 0
+    row_number: 34
+    column: B
+    source_column_id: b
+    expected_row_header_column: A
+    expected_row_header: 2025
+    expected_column_header_row: 8
+    expected_column_header: Région flamande
+    table_record_kind: detail
+    filters:
+      onem_rva.household_category: head_of_household
+    constraints:
+    - variable: onem_rva.household_category
+      operator: ==
+      value: head_of_household
+      label: ONEM/RVA household category
+    guard_cells:
+    - column: A
+      row: 2
+      expected_value: Chômeurs complets indemnisés demandeurs d'emploi (CCI-DE) *
+      label: table title
+    - column: A
+      row: 3
+      expected_value: Série par région et catégorie d'indemnisation depuis 2000
+      label: table subtitle
+    - column: A
+      row: 5
+      expected_value: Unités physiques (moyennes annuelles)
+      label: unit
+    - column: B
+      row: 7
+      expected_value: Chefs de ménage
+      label: household category block
+  - value_id: living_alone
+    label: People living alone
+    ordinal: 1
+    row_number: 34
+    column: G
+    source_column_id: g
+    expected_row_header_column: A
+    expected_row_header: 2025
+    expected_column_header_row: 8
+    expected_column_header: Région flamande
+    table_record_kind: detail
+    filters:
+      onem_rva.household_category: living_alone
+    constraints:
+    - variable: onem_rva.household_category
+      operator: ==
+      value: living_alone
+      label: ONEM/RVA household category
+    guard_cells:
+    - column: A
+      row: 2
+      expected_value: Chômeurs complets indemnisés demandeurs d'emploi (CCI-DE) *
+      label: table title
+    - column: A
+      row: 3
+      expected_value: Série par région et catégorie d'indemnisation depuis 2000
+      label: table subtitle
+    - column: A
+      row: 5
+      expected_value: Unités physiques (moyennes annuelles)
+      label: unit
+    - column: G
+      row: 7
+      expected_value: Isolés
+      label: household category block
+  - value_id: cohabiting
+    label: Cohabiting people
+    ordinal: 2
+    row_number: 34
+    column: L
+    source_column_id: l
+    expected_row_header_column: A
+    expected_row_header: 2025
+    expected_column_header_row: 8
+    expected_column_header: Région flamande
+    table_record_kind: detail
+    filters:
+      onem_rva.household_category: cohabiting
+    constraints:
+    - variable: onem_rva.household_category
+      operator: ==
+      value: cohabiting
+      label: ONEM/RVA household category
+    guard_cells:
+    - column: A
+      row: 2
+      expected_value: Chômeurs complets indemnisés demandeurs d'emploi (CCI-DE) *
+      label: table title
+    - column: A
+      row: 3
+      expected_value: Série par région et catégorie d'indemnisation depuis 2000
+      label: table subtitle
+    - column: A
+      row: 5
+      expected_value: Unités physiques (moyennes annuelles)
+      label: unit
+    - column: L
+      row: 7
+      expected_value: Cohabitants
+      label: household category block
+  measures:
+  - measure_id: monthly_average_payments
+    label: Average payments a month
+    ordinal: 0
+    column: B
+    concept: onem_rva.complete_unemployment.monthly_average_payments
+    source_concept: onem_rva.complete_unemployment.monthly_average_payments
+    concept_relation: source_label
+    concept_authority: ledger-be
+    concept_evidence_url: https://www.onem.be/page/apercu-statistique-2025
+    concept_evidence_notes: 'Registered jobseekers on full unemployment benefit, by ONEM''s benefit category:
+      ''chefs de ménage'' live with dependent family, ''isolés'' alone, ''cohabitants'' with others and
+      no dependent family. The categories follow unemployment rules, not tax rules. They add up to slightly
+      less than ONEM''s total (8 payments a month nationally); the file doesn''t say why, and it doesn''t
+      explain the asterisk in its title. Region is the beneficiary''s place of residence (domicile). ONEM''s
+      ''unités physiques'' count payments, not people: one person can have more than one payment in a
+      month.'
+    unit: count
+    aggregation: sum
+    expected_cell_type: number
+- record_set_id: onem_rva.unemployment_region_household.cy2025.wallonia_excl_dg
+  provenance_class: administrative
+  assertion: observation
+  record_set_spec_id: onem_rva.unemployment_region_household.wallonia_excl_dg.v1
+  source_record_id_prefix: onem_rva.unemployment_region_household.cy2025.wallonia_excl_dg
+  sheet_name: TRSF
+  period_type: calendar_year
+  period: 2025
+  period_coverage:
+    start_date: '2025-01-01'
+    end_date: '2025-12-31'
+    basis: calendar
+    source_period_label: '2025'
+    notes: Average of the twelve monthly counts of payments, by the month payment bodies submitted them
+      to ONEM, so 2025 includes some arrears for earlier months. ONEM publishes them before its own verification
+      of the payments.
+  geography_id: onem_rva:wallonia_excluding_german_speaking_community
+  geography_level: statistical_scope
+  geography_name: Walloon Region excluding the German-speaking Community
+  geography_vintage: current
+  entity: person
+  entity_role: benefit_recipient
+  domain: unemployment_benefits
+  groupby_dimension: onem_rva.household_category
+  shared_filters:
+    onem_rva.job_search_status: jobseeker
+  shared_constraints:
+  - variable: onem_rva.job_search_status
+    operator: ==
+    value: jobseeker
+    label: ONEM/RVA job search status
+  rows:
+  - value_id: head_of_household
+    label: Heads of household
+    ordinal: 0
+    row_number: 34
+    column: C
+    source_column_id: c
+    expected_row_header_column: A
+    expected_row_header: 2025
+    expected_column_header_row: 8
+    expected_column_header: Région wallonne à l'excl. de la Com. germanophone
+    table_record_kind: detail
+    filters:
+      onem_rva.household_category: head_of_household
+    constraints:
+    - variable: onem_rva.household_category
+      operator: ==
+      value: head_of_household
+      label: ONEM/RVA household category
+    guard_cells:
+    - column: A
+      row: 2
+      expected_value: Chômeurs complets indemnisés demandeurs d'emploi (CCI-DE) *
+      label: table title
+    - column: A
+      row: 3
+      expected_value: Série par région et catégorie d'indemnisation depuis 2000
+      label: table subtitle
+    - column: A
+      row: 5
+      expected_value: Unités physiques (moyennes annuelles)
+      label: unit
+    - column: B
+      row: 7
+      expected_value: Chefs de ménage
+      label: household category block
+  - value_id: living_alone
+    label: People living alone
+    ordinal: 1
+    row_number: 34
+    column: H
+    source_column_id: h
+    expected_row_header_column: A
+    expected_row_header: 2025
+    expected_column_header_row: 8
+    expected_column_header: Région wallonne à l'excl. de la Com. germanophone
+    table_record_kind: detail
+    filters:
+      onem_rva.household_category: living_alone
+    constraints:
+    - variable: onem_rva.household_category
+      operator: ==
+      value: living_alone
+      label: ONEM/RVA household category
+    guard_cells:
+    - column: A
+      row: 2
+      expected_value: Chômeurs complets indemnisés demandeurs d'emploi (CCI-DE) *
+      label: table title
+    - column: A
+      row: 3
+      expected_value: Série par région et catégorie d'indemnisation depuis 2000
+      label: table subtitle
+    - column: A
+      row: 5
+      expected_value: Unités physiques (moyennes annuelles)
+      label: unit
+    - column: G
+      row: 7
+      expected_value: Isolés
+      label: household category block
+  - value_id: cohabiting
+    label: Cohabiting people
+    ordinal: 2
+    row_number: 34
+    column: M
+    source_column_id: m
+    expected_row_header_column: A
+    expected_row_header: 2025
+    expected_column_header_row: 8
+    expected_column_header: Région wallonne à l'excl. de la Com. germanophone
+    table_record_kind: detail
+    filters:
+      onem_rva.household_category: cohabiting
+    constraints:
+    - variable: onem_rva.household_category
+      operator: ==
+      value: cohabiting
+      label: ONEM/RVA household category
+    guard_cells:
+    - column: A
+      row: 2
+      expected_value: Chômeurs complets indemnisés demandeurs d'emploi (CCI-DE) *
+      label: table title
+    - column: A
+      row: 3
+      expected_value: Série par région et catégorie d'indemnisation depuis 2000
+      label: table subtitle
+    - column: A
+      row: 5
+      expected_value: Unités physiques (moyennes annuelles)
+      label: unit
+    - column: L
+      row: 7
+      expected_value: Cohabitants
+      label: household category block
+  measures:
+  - measure_id: monthly_average_payments
+    label: Average payments a month
+    ordinal: 0
+    column: C
+    concept: onem_rva.complete_unemployment.monthly_average_payments
+    source_concept: onem_rva.complete_unemployment.monthly_average_payments
+    concept_relation: source_label
+    concept_authority: ledger-be
+    concept_evidence_url: https://www.onem.be/page/apercu-statistique-2025
+    concept_evidence_notes: 'Registered jobseekers on full unemployment benefit, by ONEM''s benefit category:
+      ''chefs de ménage'' live with dependent family, ''isolés'' alone, ''cohabitants'' with others and
+      no dependent family. The categories follow unemployment rules, not tax rules. They add up to slightly
+      less than ONEM''s total (8 payments a month nationally); the file doesn''t say why, and it doesn''t
+      explain the asterisk in its title. Region is the beneficiary''s place of residence (domicile). ONEM''s
+      ''unités physiques'' count payments, not people: one person can have more than one payment in a
+      month.'
+    unit: count
+    aggregation: sum
+    expected_cell_type: number
+- record_set_id: onem_rva.unemployment_region_household.cy2025.german_speaking_community
+  provenance_class: administrative
+  assertion: observation
+  record_set_spec_id: onem_rva.unemployment_region_household.german_speaking_community.v1
+  source_record_id_prefix: onem_rva.unemployment_region_household.cy2025.german_speaking_community
+  sheet_name: TRSF
+  period_type: calendar_year
+  period: 2025
+  period_coverage:
+    start_date: '2025-01-01'
+    end_date: '2025-12-31'
+    basis: calendar
+    source_period_label: '2025'
+    notes: Average of the twelve monthly counts of payments, by the month payment bodies submitted them
+      to ONEM, so 2025 includes some arrears for earlier months. ONEM publishes them before its own verification
+      of the payments.
+  geography_id: ostbelgien:deutschsprachige_gemeinschaft
+  geography_level: statistical_scope
+  geography_name: Deutschsprachige Gemeinschaft
+  geography_vintage: nis_2025
+  entity: person
+  entity_role: benefit_recipient
+  domain: unemployment_benefits
+  groupby_dimension: onem_rva.household_category
+  shared_filters:
+    onem_rva.job_search_status: jobseeker
+  shared_constraints:
+  - variable: onem_rva.job_search_status
+    operator: ==
+    value: jobseeker
+    label: ONEM/RVA job search status
+  rows:
+  - value_id: head_of_household
+    label: Heads of household
+    ordinal: 0
+    row_number: 34
+    column: D
+    source_column_id: d
+    expected_row_header_column: A
+    expected_row_header: 2025
+    expected_column_header_row: 8
+    expected_column_header: Communauté germanophone
+    table_record_kind: detail
+    filters:
+      onem_rva.household_category: head_of_household
+    constraints:
+    - variable: onem_rva.household_category
+      operator: ==
+      value: head_of_household
+      label: ONEM/RVA household category
+    guard_cells:
+    - column: A
+      row: 2
+      expected_value: Chômeurs complets indemnisés demandeurs d'emploi (CCI-DE) *
+      label: table title
+    - column: A
+      row: 3
+      expected_value: Série par région et catégorie d'indemnisation depuis 2000
+      label: table subtitle
+    - column: A
+      row: 5
+      expected_value: Unités physiques (moyennes annuelles)
+      label: unit
+    - column: B
+      row: 7
+      expected_value: Chefs de ménage
+      label: household category block
+  - value_id: living_alone
+    label: People living alone
+    ordinal: 1
+    row_number: 34
+    column: I
+    source_column_id: i
+    expected_row_header_column: A
+    expected_row_header: 2025
+    expected_column_header_row: 8
+    expected_column_header: Communauté germanophone
+    table_record_kind: detail
+    filters:
+      onem_rva.household_category: living_alone
+    constraints:
+    - variable: onem_rva.household_category
+      operator: ==
+      value: living_alone
+      label: ONEM/RVA household category
+    guard_cells:
+    - column: A
+      row: 2
+      expected_value: Chômeurs complets indemnisés demandeurs d'emploi (CCI-DE) *
+      label: table title
+    - column: A
+      row: 3
+      expected_value: Série par région et catégorie d'indemnisation depuis 2000
+      label: table subtitle
+    - column: A
+      row: 5
+      expected_value: Unités physiques (moyennes annuelles)
+      label: unit
+    - column: G
+      row: 7
+      expected_value: Isolés
+      label: household category block
+  - value_id: cohabiting
+    label: Cohabiting people
+    ordinal: 2
+    row_number: 34
+    column: N
+    source_column_id: n
+    expected_row_header_column: A
+    expected_row_header: 2025
+    expected_column_header_row: 8
+    expected_column_header: Communauté germanophone
+    table_record_kind: detail
+    filters:
+      onem_rva.household_category: cohabiting
+    constraints:
+    - variable: onem_rva.household_category
+      operator: ==
+      value: cohabiting
+      label: ONEM/RVA household category
+    guard_cells:
+    - column: A
+      row: 2
+      expected_value: Chômeurs complets indemnisés demandeurs d'emploi (CCI-DE) *
+      label: table title
+    - column: A
+      row: 3
+      expected_value: Série par région et catégorie d'indemnisation depuis 2000
+      label: table subtitle
+    - column: A
+      row: 5
+      expected_value: Unités physiques (moyennes annuelles)
+      label: unit
+    - column: L
+      row: 7
+      expected_value: Cohabitants
+      label: household category block
+  measures:
+  - measure_id: monthly_average_payments
+    label: Average payments a month
+    ordinal: 0
+    column: D
+    concept: onem_rva.complete_unemployment.monthly_average_payments
+    source_concept: onem_rva.complete_unemployment.monthly_average_payments
+    concept_relation: source_label
+    concept_authority: ledger-be
+    concept_evidence_url: https://www.onem.be/page/apercu-statistique-2025
+    concept_evidence_notes: 'Registered jobseekers on full unemployment benefit, by ONEM''s benefit category:
+      ''chefs de ménage'' live with dependent family, ''isolés'' alone, ''cohabitants'' with others and
+      no dependent family. The categories follow unemployment rules, not tax rules. They add up to slightly
+      less than ONEM''s total (8 payments a month nationally); the file doesn''t say why, and it doesn''t
+      explain the asterisk in its title. Region is the beneficiary''s place of residence (domicile). ONEM''s
+      ''unités physiques'' count payments, not people: one person can have more than one payment in a
+      month.'
+    unit: count
+    aggregation: sum
+    expected_cell_type: number
+- record_set_id: onem_rva.unemployment_region_household.cy2025.brussels
+  provenance_class: administrative
+  assertion: observation
+  record_set_spec_id: onem_rva.unemployment_region_household.brussels.v1
+  source_record_id_prefix: onem_rva.unemployment_region_household.cy2025.brussels
+  sheet_name: TRSF
+  period_type: calendar_year
+  period: 2025
+  period_coverage:
+    start_date: '2025-01-01'
+    end_date: '2025-12-31'
+    basis: calendar
+    source_period_label: '2025'
+    notes: Average of the twelve monthly counts of payments, by the month payment bodies submitted them
+      to ONEM, so 2025 includes some arrears for earlier months. ONEM publishes them before its own verification
+      of the payments.
+  geography_id: BE1
+  geography_level: nuts1
+  geography_name: Brussels Capital Region
+  geography_vintage: NUTS_2024
+  entity: person
+  entity_role: benefit_recipient
+  domain: unemployment_benefits
+  groupby_dimension: onem_rva.household_category
+  shared_filters:
+    onem_rva.job_search_status: jobseeker
+  shared_constraints:
+  - variable: onem_rva.job_search_status
+    operator: ==
+    value: jobseeker
+    label: ONEM/RVA job search status
+  rows:
+  - value_id: head_of_household
+    label: Heads of household
+    ordinal: 0
+    row_number: 34
+    column: E
+    source_column_id: e
+    expected_row_header_column: A
+    expected_row_header: 2025
+    expected_column_header_row: 8
+    expected_column_header: Région de Bruxelles-Capitale
+    table_record_kind: detail
+    filters:
+      onem_rva.household_category: head_of_household
+    constraints:
+    - variable: onem_rva.household_category
+      operator: ==
+      value: head_of_household
+      label: ONEM/RVA household category
+    guard_cells:
+    - column: A
+      row: 2
+      expected_value: Chômeurs complets indemnisés demandeurs d'emploi (CCI-DE) *
+      label: table title
+    - column: A
+      row: 3
+      expected_value: Série par région et catégorie d'indemnisation depuis 2000
+      label: table subtitle
+    - column: A
+      row: 5
+      expected_value: Unités physiques (moyennes annuelles)
+      label: unit
+    - column: B
+      row: 7
+      expected_value: Chefs de ménage
+      label: household category block
+  - value_id: living_alone
+    label: People living alone
+    ordinal: 1
+    row_number: 34
+    column: J
+    source_column_id: j
+    expected_row_header_column: A
+    expected_row_header: 2025
+    expected_column_header_row: 8
+    expected_column_header: Région de Bruxelles-Capitale
+    table_record_kind: detail
+    filters:
+      onem_rva.household_category: living_alone
+    constraints:
+    - variable: onem_rva.household_category
+      operator: ==
+      value: living_alone
+      label: ONEM/RVA household category
+    guard_cells:
+    - column: A
+      row: 2
+      expected_value: Chômeurs complets indemnisés demandeurs d'emploi (CCI-DE) *
+      label: table title
+    - column: A
+      row: 3
+      expected_value: Série par région et catégorie d'indemnisation depuis 2000
+      label: table subtitle
+    - column: A
+      row: 5
+      expected_value: Unités physiques (moyennes annuelles)
+      label: unit
+    - column: G
+      row: 7
+      expected_value: Isolés
+      label: household category block
+  - value_id: cohabiting
+    label: Cohabiting people
+    ordinal: 2
+    row_number: 34
+    column: O
+    source_column_id: o
+    expected_row_header_column: A
+    expected_row_header: 2025
+    expected_column_header_row: 8
+    expected_column_header: Région de Bruxelles-Capitale
+    table_record_kind: detail
+    filters:
+      onem_rva.household_category: cohabiting
+    constraints:
+    - variable: onem_rva.household_category
+      operator: ==
+      value: cohabiting
+      label: ONEM/RVA household category
+    guard_cells:
+    - column: A
+      row: 2
+      expected_value: Chômeurs complets indemnisés demandeurs d'emploi (CCI-DE) *
+      label: table title
+    - column: A
+      row: 3
+      expected_value: Série par région et catégorie d'indemnisation depuis 2000
+      label: table subtitle
+    - column: A
+      row: 5
+      expected_value: Unités physiques (moyennes annuelles)
+      label: unit
+    - column: L
+      row: 7
+      expected_value: Cohabitants
+      label: household category block
+  measures:
+  - measure_id: monthly_average_payments
+    label: Average payments a month
+    ordinal: 0
+    column: E
+    concept: onem_rva.complete_unemployment.monthly_average_payments
+    source_concept: onem_rva.complete_unemployment.monthly_average_payments
+    concept_relation: source_label
+    concept_authority: ledger-be
+    concept_evidence_url: https://www.onem.be/page/apercu-statistique-2025
+    concept_evidence_notes: 'Registered jobseekers on full unemployment benefit, by ONEM''s benefit category:
+      ''chefs de ménage'' live with dependent family, ''isolés'' alone, ''cohabitants'' with others and
+      no dependent family. The categories follow unemployment rules, not tax rules. They add up to slightly
+      less than ONEM''s total (8 payments a month nationally); the file doesn''t say why, and it doesn''t
+      explain the asterisk in its title. Region is the beneficiary''s place of residence (domicile). ONEM''s
+      ''unités physiques'' count payments, not people: one person can have more than one payment in a
+      month.'
+    unit: count
+    aggregation: sum
+    expected_cell_type: number
+- record_set_id: onem_rva.unemployment_region_household.cy2025.BE
+  provenance_class: administrative
+  assertion: observation
+  record_set_spec_id: onem_rva.unemployment_region_household.BE.v1
+  source_record_id_prefix: onem_rva.unemployment_region_household.cy2025.BE
+  sheet_name: TRSF
+  period_type: calendar_year
+  period: 2025
+  period_coverage:
+    start_date: '2025-01-01'
+    end_date: '2025-12-31'
+    basis: calendar
+    source_period_label: '2025'
+    notes: Average of the twelve monthly counts of payments, by the month payment bodies submitted them
+      to ONEM, so 2025 includes some arrears for earlier months. ONEM publishes them before its own verification
+      of the payments.
+  geography_id: BE
+  geography_level: country
+  geography_name: Belgium
+  geography_vintage: current
+  entity: person
+  entity_role: benefit_recipient
+  domain: unemployment_benefits
+  groupby_dimension: onem_rva.household_category
+  shared_filters:
+    onem_rva.job_search_status: jobseeker
+  shared_constraints:
+  - variable: onem_rva.job_search_status
+    operator: ==
+    value: jobseeker
+    label: ONEM/RVA job search status
+  rows:
+  - value_id: head_of_household
+    label: Heads of household
+    ordinal: 0
+    row_number: 34
+    column: F
+    source_column_id: f
+    expected_row_header_column: A
+    expected_row_header: 2025
+    expected_column_header_row: 8
+    expected_column_header: Pays
+    table_record_kind: detail
+    filters:
+      onem_rva.household_category: head_of_household
+    constraints:
+    - variable: onem_rva.household_category
+      operator: ==
+      value: head_of_household
+      label: ONEM/RVA household category
+    guard_cells:
+    - column: A
+      row: 2
+      expected_value: Chômeurs complets indemnisés demandeurs d'emploi (CCI-DE) *
+      label: table title
+    - column: A
+      row: 3
+      expected_value: Série par région et catégorie d'indemnisation depuis 2000
+      label: table subtitle
+    - column: A
+      row: 5
+      expected_value: Unités physiques (moyennes annuelles)
+      label: unit
+    - column: B
+      row: 7
+      expected_value: Chefs de ménage
+      label: household category block
+  - value_id: living_alone
+    label: People living alone
+    ordinal: 1
+    row_number: 34
+    column: K
+    source_column_id: k
+    expected_row_header_column: A
+    expected_row_header: 2025
+    expected_column_header_row: 8
+    expected_column_header: Pays
+    table_record_kind: detail
+    filters:
+      onem_rva.household_category: living_alone
+    constraints:
+    - variable: onem_rva.household_category
+      operator: ==
+      value: living_alone
+      label: ONEM/RVA household category
+    guard_cells:
+    - column: A
+      row: 2
+      expected_value: Chômeurs complets indemnisés demandeurs d'emploi (CCI-DE) *
+      label: table title
+    - column: A
+      row: 3
+      expected_value: Série par région et catégorie d'indemnisation depuis 2000
+      label: table subtitle
+    - column: A
+      row: 5
+      expected_value: Unités physiques (moyennes annuelles)
+      label: unit
+    - column: G
+      row: 7
+      expected_value: Isolés
+      label: household category block
+  - value_id: cohabiting
+    label: Cohabiting people
+    ordinal: 2
+    row_number: 34
+    column: P
+    source_column_id: p
+    expected_row_header_column: A
+    expected_row_header: 2025
+    expected_column_header_row: 8
+    expected_column_header: Pays
+    table_record_kind: detail
+    filters:
+      onem_rva.household_category: cohabiting
+    constraints:
+    - variable: onem_rva.household_category
+      operator: ==
+      value: cohabiting
+      label: ONEM/RVA household category
+    guard_cells:
+    - column: A
+      row: 2
+      expected_value: Chômeurs complets indemnisés demandeurs d'emploi (CCI-DE) *
+      label: table title
+    - column: A
+      row: 3
+      expected_value: Série par région et catégorie d'indemnisation depuis 2000
+      label: table subtitle
+    - column: A
+      row: 5
+      expected_value: Unités physiques (moyennes annuelles)
+      label: unit
+    - column: L
+      row: 7
+      expected_value: Cohabitants
+      label: household category block
+  measures:
+  - measure_id: monthly_average_payments
+    label: Average payments a month
+    ordinal: 0
+    column: F
+    concept: onem_rva.complete_unemployment.monthly_average_payments
+    source_concept: onem_rva.complete_unemployment.monthly_average_payments
+    concept_relation: source_label
+    concept_authority: ledger-be
+    concept_evidence_url: https://www.onem.be/page/apercu-statistique-2025
+    concept_evidence_notes: 'Registered jobseekers on full unemployment benefit, by ONEM''s benefit category:
+      ''chefs de ménage'' live with dependent family, ''isolés'' alone, ''cohabitants'' with others and
+      no dependent family. The categories follow unemployment rules, not tax rules. They add up to slightly
+      less than ONEM''s total (8 payments a month nationally); the file doesn''t say why, and it doesn''t
+      explain the asterisk in its title. Region is the beneficiary''s place of residence (domicile). ONEM''s
+      ''unités physiques'' count payments, not people: one person can have more than one payment in a
+      month.'
+    unit: count
+    aggregation: sum
+    expected_cell_type: number
