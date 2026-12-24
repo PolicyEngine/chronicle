@@ -772,7 +772,12 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         # Historic Table 2 adds 44 US education credit facts for TY2023, and the
         # district package drops the four matching US totals: 40 more. No new
         # geography or period key, no new duplicate key and no new warning.
-        "fact_count": 2484696,
+        # The IRS filing-season tables of week 47 add 3,910 tax-unit facts at the
+        # US: 116 lines of the TY2023 table and the 114 lines of the TY2024 one
+        # that its earned income credit package does not read, each at the total
+        # and 16 AGI classes. CBO's individual income tax details add 3. No new
+        # geography or period key, duplicate key or warning.
+        "fact_count": 2488609,
         # The same change adds 82,064 geography keys: 46,363 Scottish 2022
         # output areas (UV404), 35,673 LSOA-level keys from the DESNZ LSOA
         # workbooks (Scotland's data zones already exist), the 26 Northern
@@ -993,7 +998,9 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         # LBTT statistics and First Time Buyer Relief data.
         # chronicle#502 adds the council tax support packages of the 2023, 2024
         # and 2025 Council Taxbase editions.
-        "source_package_count": 595,
+        # The IRS filing-season tables of week 47 add two and CBO's individual
+        # income tax details one.
+        "source_package_count": 598,
         # 1 semantic-duplicate warning, plus the publisher wording Chronicle
         # keeps as published: values two packages word differently, groupby
         # rows that drift inside one package (chronicle#265, #266), and the
@@ -1046,14 +1053,14 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
             assert row["aggregate_fact_key"].startswith("ledger.aggregate_fact.v2:")
             assert row["semantic_fact_key"].startswith("ledger.semantic_fact.v2:")
     # The same count as the summary's and the coverage's fact_count pins.
-    assert row_count == 2484696
+    assert row_count == 2488609
     assert provenance_classes <= {
         "administrative",
         "census",
         "model_output",
         "survey_aggregate",
     }
-    assert source_packages["source_package_count"] == 595
+    assert source_packages["source_package_count"] == 598
     # chronicle#449 adds jct-tax-expenditures-2025 (JCX-45-25, fiscal year
     # 2025), which has no artifact for 2023, like its predecessor. NY DTF's PIT
     # Summary Dataset 2 package has only a tax year 2024 artifact, and
@@ -1105,11 +1112,11 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         "jct-tax-expenditures-2026",
         "ny-dtf-pit-summary-dataset-2",
     ]
-    assert coverage["fact_count"] == 2484696
+    assert coverage["fact_count"] == 2488609
     assert coverage["counts"]["by_source"] == {
         "bea": 446,
         "bfp_economic_outlook": 5,
-        "cbo": 7,
+        "cbo": 10,
         "census": 488,
         "census_acs": 468,
         "census_cps_asec": 823,
@@ -1136,7 +1143,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         "hud": 2652,
         "ici": 12,
         "ird": 4362,
-        "irs_soi": 147448,
+        "irs_soi": 151358,
         "isc": 4,
         "jrc_euromod_be": 90,
         "kff": 52,
@@ -1718,14 +1725,14 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     assert table_counts["irs_soi:IRS SOI County Data 2022"] == 6286
     # chronicle#444: the TY2023 district file (118th Congress districts, with
     # chronicle#448's record sets and without the file's EITC total), the
-    # TY2023 county file, the four filing-season snapshots beside the week 47
-    # snapshot already there (34), and W-2 TY2023. The district file gives
+    # TY2023 county file, the four filing-season snapshots of weeks 21 and 30
+    # (7,888) beside week 47's (34, then 3,910 more), and W-2 TY2023. The district file gives
     # 54,064 district facts (436 districts), and the totals no other package
     # gives, now 1,938 state and 19 United States facts, after Historic Table 2
     # gave the two education credit pairs too.
     assert table_counts["irs_soi:Congressional District Data 2023"] == 56021
     assert table_counts["irs_soi:IRS SOI County Data 2023"] == 6286
-    assert table_counts["irs_soi:Filing Season Statistics Table 1"] == 7922
+    assert table_counts["irs_soi:Filing Season Statistics Table 1"] == 11832
     assert (
         table_counts[
             "irs_soi:Table 4.B. Summary of Items for Taxpayers with Form W-2, "
@@ -1770,7 +1777,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
             "cbo:Revenue Projections, by Category, February 2026, "
             "sheet 3.Individual Income Tax Details"
         ]
-        == 6
+        == 9
     )
     assert (
         table_counts[
@@ -2971,6 +2978,11 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     # Historic Table 2 gives the education credits at all 11 US rows.
     # The district package drops its four US totals.
     expected_period_counts["tax_year:2023"] += 44 - 4
+    # The filing-season tables of week 47: 116 lines of the TY2023 table and 114
+    # more of the TY2024 one, at 17 columns. CBO's individual income tax details:
+    # three lines at the bundle year.
+    expected_period_counts["tax_year:2023"] += 116 * 17 + 3
+    expected_period_counts["tax_year:2024"] += 114 * 17
     # chronicle#393: the OBR October 2026 EFO packages, by fiscal and calendar year.
     for key, count in {
         "calendar_year:2024": 1,
@@ -3637,7 +3649,9 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     # chronicle#346 adds 80 national business facts.
     # Historic Table 2's education credits add 44 (four measures at 11 rows),
     # and the TY2023 district file's four US totals of them go: 40 more.
-    assert coverage["counts"]["by_geography"]["country:0100000US"] == 13882
+    # The filing-season tables of week 47 add 3,910, and CBO's individual
+    # income tax details 3.
+    assert coverage["counts"]["by_geography"]["country:0100000US"] == 17795
     assert coverage["counts"]["by_geography"]["statistical_scope:ssa:all_areas"] == 4
     # HUD's Picture state file puts its XX rows ("XX Missing") at a scope.
     assert (
@@ -3873,7 +3887,9 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         # chronicle#346 adds 80 Table 1.4 facts.
         # Historic Table 2's education credits add 44, and the TY2023 district
         # file's four US totals of them go: 40 more.
-        "tax_unit": 148753,
+        # The filing-season tables of week 47 add 3,910, and CBO's individual
+        # income tax details 3.
+        "tax_unit": 152666,
     }
     assert not coverage["duplicates"]["aggregate_fact_keys"]
     # The same count as the summary's semantic_duplicate_key_count pin.
