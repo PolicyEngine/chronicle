@@ -1930,8 +1930,8 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     )
     assert (
         table_counts[
-            "onem_rva_unemployment:Annual report complete unemployment benefit "
-            "recipients, 2025"
+            "onem_rva_unemployment:Annual report complete unemployment benefit, "
+            "average monthly payments, 2025"
         ]
         == 4
     )

@@ -1,7 +1,7 @@
 schema_version: ledger.source_package.v1
 package_id: onem-rva-unemployment-sex-household-2025
-label: ONEM/RVA registered jobseekers admitted on the basis of work, without company supplement, by sex
-  and household category, average payments a month, 2025
+label: ONEM/RVA registered jobseekers admitted on the basis of work, by sex and household category, average
+  payments a month, 2025
 dimension_labels:
   onem_rva.household_category: ONEM/RVA household category
   onem_rva.job_search_status: ONEM/RVA job search status
@@ -11,7 +11,7 @@ dimension_value_labels:
   onem_rva.job_search_status:
     jobseeker: Registered jobseekers (CCI-DE)
   onem_rva.admission_basis:
-    work_excluding_company_supplement: On the basis of work, without company supplement
+    work_sex_household_table: On the basis of work, as covered by ONEM's table by sex
   onem_rva.household_category:
     head_of_household: Heads of household
     living_alone: People living alone
@@ -55,7 +55,7 @@ record_sets:
   groupby_dimension: onem_rva.household_category
   shared_filters:
     onem_rva.job_search_status: jobseeker
-    onem_rva.admission_basis: work_excluding_company_supplement
+    onem_rva.admission_basis: work_sex_household_table
     person.sex: male
   shared_constraints:
   - variable: onem_rva.job_search_status
@@ -64,7 +64,7 @@ record_sets:
     label: ONEM/RVA job search status
   - variable: onem_rva.admission_basis
     operator: ==
-    value: work_excluding_company_supplement
+    value: work_sex_household_table
     label: ONEM/RVA admission basis
   - variable: person.sex
     operator: ==
@@ -251,11 +251,13 @@ record_sets:
     concept_authority: ledger-be
     concept_evidence_url: https://www.onem.be/page/apercu-statistique-2025
     concept_evidence_notes: 'Registered jobseekers on full unemployment benefit, admitted on the basis
-      of work, all benefit periods. It covers fewer people than ONEM''s jobseeker total: people admitted
-      after studies are outside it. So are jobseekers with a company supplement (4,426.17 in 2025), whom
-      ONEM''s table by admission basis counts as after work (267,628.0). That exclusion is inferred from
-      the figures; the file doesn''t explain the asterisk in its title. ONEM''s ''unités
-      physiques'' count payments, not people: one person can have more than one payment in a month.'
+      of work, all benefit periods. ONEM''s title says no more, and the file doesn''t explain the asterisk
+      in it. The table covers fewer people than ONEM''s jobseeker total: people admitted after studies
+      are outside it. It is also 4,434.5 below the 267,628.0 that ONEM''s table by admission basis gives
+      for work. Jobseekers with a company supplement (4,426.17 in 2025) would account for all but 8.33
+      of that, so they are probably left out. That is inferred from the figures; ONEM doesn''t state it,
+      so the admission basis here has a name of its own. ONEM''s ''unités physiques'' count payments,
+      not people: one person can have more than one payment in a month.'
     unit: count
     aggregation: sum
     expected_cell_type: number
@@ -285,7 +287,7 @@ record_sets:
   groupby_dimension: onem_rva.household_category
   shared_filters:
     onem_rva.job_search_status: jobseeker
-    onem_rva.admission_basis: work_excluding_company_supplement
+    onem_rva.admission_basis: work_sex_household_table
     person.sex: female
   shared_constraints:
   - variable: onem_rva.job_search_status
@@ -294,7 +296,7 @@ record_sets:
     label: ONEM/RVA job search status
   - variable: onem_rva.admission_basis
     operator: ==
-    value: work_excluding_company_supplement
+    value: work_sex_household_table
     label: ONEM/RVA admission basis
   - variable: person.sex
     operator: ==
@@ -481,11 +483,13 @@ record_sets:
     concept_authority: ledger-be
     concept_evidence_url: https://www.onem.be/page/apercu-statistique-2025
     concept_evidence_notes: 'Registered jobseekers on full unemployment benefit, admitted on the basis
-      of work, all benefit periods. It covers fewer people than ONEM''s jobseeker total: people admitted
-      after studies are outside it. So are jobseekers with a company supplement (4,426.17 in 2025), whom
-      ONEM''s table by admission basis counts as after work (267,628.0). That exclusion is inferred from
-      the figures; the file doesn''t explain the asterisk in its title. ONEM''s ''unités
-      physiques'' count payments, not people: one person can have more than one payment in a month.'
+      of work, all benefit periods. ONEM''s title says no more, and the file doesn''t explain the asterisk
+      in it. The table covers fewer people than ONEM''s jobseeker total: people admitted after studies
+      are outside it. It is also 4,434.5 below the 267,628.0 that ONEM''s table by admission basis gives
+      for work. Jobseekers with a company supplement (4,426.17 in 2025) would account for all but 8.33
+      of that, so they are probably left out. That is inferred from the figures; ONEM doesn''t state it,
+      so the admission basis here has a name of its own. ONEM''s ''unités physiques'' count payments,
+      not people: one person can have more than one payment in a month.'
     unit: count
     aggregation: sum
     expected_cell_type: number
@@ -515,7 +519,7 @@ record_sets:
   groupby_dimension: onem_rva.household_category
   shared_filters:
     onem_rva.job_search_status: jobseeker
-    onem_rva.admission_basis: work_excluding_company_supplement
+    onem_rva.admission_basis: work_sex_household_table
   shared_constraints:
   - variable: onem_rva.job_search_status
     operator: ==
@@ -523,7 +527,7 @@ record_sets:
     label: ONEM/RVA job search status
   - variable: onem_rva.admission_basis
     operator: ==
-    value: work_excluding_company_supplement
+    value: work_sex_household_table
     label: ONEM/RVA admission basis
   rows:
   - value_id: head_of_household
@@ -706,11 +710,13 @@ record_sets:
     concept_authority: ledger-be
     concept_evidence_url: https://www.onem.be/page/apercu-statistique-2025
     concept_evidence_notes: 'Registered jobseekers on full unemployment benefit, admitted on the basis
-      of work, all benefit periods. It covers fewer people than ONEM''s jobseeker total: people admitted
-      after studies are outside it. So are jobseekers with a company supplement (4,426.17 in 2025), whom
-      ONEM''s table by admission basis counts as after work (267,628.0). That exclusion is inferred from
-      the figures; the file doesn''t explain the asterisk in its title. ONEM''s ''unités
-      physiques'' count payments, not people: one person can have more than one payment in a month.'
+      of work, all benefit periods. ONEM''s title says no more, and the file doesn''t explain the asterisk
+      in it. The table covers fewer people than ONEM''s jobseeker total: people admitted after studies
+      are outside it. It is also 4,434.5 below the 267,628.0 that ONEM''s table by admission basis gives
+      for work. Jobseekers with a company supplement (4,426.17 in 2025) would account for all but 8.33
+      of that, so they are probably left out. That is inferred from the figures; ONEM doesn''t state it,
+      so the admission basis here has a name of its own. ONEM''s ''unités physiques'' count payments,
+      not people: one person can have more than one payment in a month.'
     unit: count
     aggregation: sum
     expected_cell_type: number

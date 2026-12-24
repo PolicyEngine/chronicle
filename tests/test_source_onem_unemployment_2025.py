@@ -327,8 +327,15 @@ def test_people_aged_50_and_over(facts):
         )
         for age, heading in ages.items()
     }
-    assert values["jobseeker", "60_plus"] == pytest.approx(35_731.08, abs=0.01)
-    assert values["non_jobseeker", "60_plus"] == pytest.approx(4_039.58, abs=0.01)
+    # Typed from the workbook's 2025 row, so a changed cell can't agree with itself.
+    assert values == {
+        ("jobseeker", "50_54"): pytest.approx(28_153.33, abs=0.01),
+        ("jobseeker", "55_59"): pytest.approx(29_661.42, abs=0.01),
+        ("jobseeker", "60_plus"): pytest.approx(35_731.08, abs=0.01),
+        ("non_jobseeker", "50_54"): 0,
+        ("non_jobseeker", "55_59"): pytest.approx(104.67, abs=0.01),
+        ("non_jobseeker", "60_plus"): pytest.approx(4_039.58, abs=0.01),
+    }
 
 
 @pytest.mark.parametrize(
@@ -378,7 +385,7 @@ def test_sex_by_household_category_after_work(facts):
     assert values == expected
     assert values["female", "cohabiting"] == pytest.approx(57_376.0, abs=0.01)
     assert values[None, None] == pytest.approx(263_193.5, abs=0.01)
-    assert all(
-        fact.filters["onem_rva.admission_basis"] == "work_excluding_company_supplement"
-        for fact in facts[SEX_HOUSEHOLD]
-    )
+    # The figures can't show who the table covers, so check the labels themselves.
+    for fact in facts[SEX_HOUSEHOLD]:
+        assert fact.filters["onem_rva.admission_basis"] == "work_sex_household_table"
+        assert fact.filters[JOB_SEARCH] == "jobseeker"

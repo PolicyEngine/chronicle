@@ -11,7 +11,7 @@ files:
   2025:
     filename: chomage-complet.html
     source_url: https://rapportannuel.onem.be/accueil/une-evolution-des-allocations/chomage-complet/
-    source_table: Annual report complete unemployment benefit recipients, 2025
+    source_table: Annual report complete unemployment benefit, average monthly payments, 2025
     sha256: cf03cf65b51354bf65be16d1cc1fa51a367033e1be4bb6122bb6204198058dc8
     size_bytes: 121423
     retrieved_at: '2026-12-23T16:20:08Z'

@@ -1,6 +1,6 @@
 schema_version: ledger.source_package.v1
 package_id: onem-rva-unemployment-2025
-label: ONEM/RVA unemployment benefit recipients 2025, national monthly average
+label: ONEM/RVA unemployment benefit payments 2025, national monthly average
 dimension_labels:
   measure: Measure
   onem_rva.job_search_status: ONEM/RVA job search status
@@ -11,7 +11,7 @@ dimension_value_labels:
     specific_exemption: Specific exemptions
 artifact:
   source_name: onem_rva_unemployment
-  source_table: Annual report complete unemployment benefit recipients, 2025
+  source_table: Annual report complete unemployment benefit, average monthly payments, 2025
   resource_package: db
   resource_directory: data/onem_rva/unemployment_2025
   manifest: manifest.yaml
@@ -47,7 +47,7 @@ record_sets:
   groupby_dimension: measure
   rows:
   - value_id: country_total
-    label: Complete unemployment benefit recipients
+    label: Complete unemployment benefit, average monthly payments
     ordinal: 0
     row_number: 6
     column: E
@@ -64,7 +64,7 @@ record_sets:
       label: year column
   measures:
   - measure_id: receives_unemployment_benefit
-    label: Unemployment benefit recipients
+    label: Average monthly unemployment benefit payments
     ordinal: 0
     column: E
     source_column_id: Total
@@ -76,7 +76,8 @@ record_sets:
     concept_evidence_notes: 'Same column and concept as onem-rva-unemployment-2024: the total of jobseekers
       (CCI-DE), people not registered as jobseekers (CCI-NDE) and specific exemptions (study, training
       and similar). Marked approximate because it is a monthly average of payments, not a count of everyone
-      who received a benefit in the year. ONEM''s ''unités physiques'' count payments, not people: one
+      who received a benefit in the year. The 2024 package marks the same series exact; that is an older
+      inconsistency, to be corrected there. ONEM''s ''unités physiques'' count payments, not people: one
       person can have more than one payment in a month. The page writes thousands with a dot, so the parser
       reads 288.077 and value_scale 1000 restores the printed whole number.'
     unit: count
