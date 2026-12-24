@@ -1206,6 +1206,10 @@ SOURCE_PACKAGE_ALIASES = {
         for week in (21, 30)
         for year in (2024, 2025)
     },
+    "soi-filing-season-week47-2023": Path("irs_soi/filing_season_week47_2023"),
+    "soi-filing-season-week47-2024": Path(
+        "irs_soi/filing_season_week47_2024_other_lines"
+    ),
     "soi-filing-season-week47-2024-eitc-total": Path(
         "irs_soi/filing_season_week47_2024"
     ),

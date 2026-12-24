@@ -1,0 +1,18 @@
+source_id: irs_soi
+package_id: soi-filing-season-week47-2023
+dataset: irs_soi_soi-filing-season-week47-2023
+source_page: https://www.irs.gov/statistics/filing-season-statistics
+table: Filing Season Statistics Table 1
+files:
+  2023:
+    filename: 24inweek47.xls
+    source_url: https://www.irs.gov/pub/irs-soi/24inweek47.xls
+    sha256: ae5ba048953051a4d290950567b050e52dcddf5c058e3b5cda96afedc371a40c
+    size_bytes: 66048
+    fetched_at: '2026-12-24T21:44:18+00:00'
+    storage:
+      r2:
+        provider: r2
+        bucket: ledger-raw
+        key: raw/irs_soi/soi-filing-season-week47-2023/2023/ae5ba048953051a4d290950567b050e52dcddf5c058e3b5cda96afedc371a40c/24inweek47.xls
+        uri: r2://ledger-raw/raw/irs_soi/soi-filing-season-week47-2023/2023/ae5ba048953051a4d290950567b050e52dcddf5c058e3b5cda96afedc371a40c/24inweek47.xls
