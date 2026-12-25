@@ -16,3 +16,10 @@ files:
     fetched_at: '2026-12-25'
     source_table: ACS 2024 1-year detailed table B09021 state estimates and margins of error
     year: 2024
+    # Content-addressed locator only. No upload or archival status is asserted.
+    storage:
+      r2:
+        provider: r2
+        bucket: ledger-raw
+        key: raw/census_acs/census-acs1-b09021-state-2024/2024/626dc1f41461f8edf3e3a43e537e0e4d4177d4055280d801268776f3ebd2b90c/acs1_2024_B09021_state.json
+        uri: r2://ledger-raw/raw/census_acs/census-acs1-b09021-state-2024/2024/626dc1f41461f8edf3e3a43e537e0e4d4177d4055280d801268776f3ebd2b90c/acs1_2024_B09021_state.json

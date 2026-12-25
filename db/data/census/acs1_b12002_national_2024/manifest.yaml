@@ -16,3 +16,10 @@ files:
     fetched_at: '2026-12-25'
     source_table: ACS 2024 1-year detailed table B12002 national estimates and margins of error
     year: 2024
+    # Content-addressed locator only. No upload or archival status is asserted.
+    storage:
+      r2:
+        provider: r2
+        bucket: ledger-raw
+        key: raw/census_acs/census-acs1-b12002-national-2024/2024/1b40f2e96b818827ff032f18c1d11df59ff0fa8e698beb32eeb9cbdda89e7e28/acs1_2024_B12002_us.json
+        uri: r2://ledger-raw/raw/census_acs/census-acs1-b12002-national-2024/2024/1b40f2e96b818827ff032f18c1d11df59ff0fa8e698beb32eeb9cbdda89e7e28/acs1_2024_B12002_us.json
