@@ -235,6 +235,8 @@ def test_build_bundle_dir_be_suite_uses_curated_sources(tmp_path, fake_build_bun
     assert call["year"] == 2023
     for alias in (
         "statbel-fiscal-income-distribution-2023",
+        "rsz-employment-by-residence-2025",
+        "statbel-population-structure-15-to-59-2025",
         "statbel-population-structure-60-plus-2025",
         "statbel-population-structure-commune-2025",
         "fpb-economic-outlook-2026-2031-june-2026",
@@ -781,7 +783,9 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         # Historic Table 2 adds six US EITC totals per year for 2022 and 2023.
         # The National Bank's income tax split adds 30 and Eurostat's November 2026
         # tax table 24: no new geography or period key and no new warning.
-        "fact_count": 2484762,
+        # RSZ's employment by residence adds 4,512 and Statbel's residents aged 15 to
+        # 59 add 54: no new geography or period key and no new warning.
+        "fact_count": 2489328,
         # The same change adds 82,064 geography keys: 46,363 Scottish 2022
         # output areas (UV404), 35,673 LSOA-level keys from the DESNZ LSOA
         # workbooks (Scotland's data zones already exist), the 26 Northern
@@ -951,7 +955,8 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         # Census's P60 reports add census_cps_asec.
         # chronicle#501 adds the Welsh Revenue Authority (wra) and Revenue
         # Scotland (revenue_scotland).
-        "source_count": 71,
+        # RSZ's employment by residence package adds rsz_employment_by_residence.
+        "source_count": 72,
         # chronicle#326/#339/#356/#357/#358 add 28 packages and retire the three
         # all-claims UC area packages. chronicle#381 adds four and replaces the
         # 30 June Consumer Trends package with the 30 September one. GSGB 2025
@@ -1006,8 +1011,9 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         # chronicle#502 adds the council tax support packages of the 2023, 2024
         # and 2025 Council Taxbase editions.
         # Belgium adds the National Bank's income tax split and Eurostat's
-        # November 2026 tax table.
-        "source_package_count": 597,
+        # November 2026 tax table, then RSZ's employment by residence and Statbel's
+        # residents aged 15 to 59.
+        "source_package_count": 599,
         # 1 semantic-duplicate warning, plus the publisher wording Chronicle
         # keeps as published: values two packages word differently, groupby
         # rows that drift inside one package (chronicle#265, #266), and the
@@ -1061,14 +1067,14 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
             assert row["semantic_fact_key"].startswith("ledger.semantic_fact.v2:")
     # The same count as the summary's and the coverage's fact_count pins.
     # Historic Table 2 adds six US EITC totals per year for 2022 and 2023.
-    assert row_count == 2484762
+    assert row_count == 2489328
     assert provenance_classes <= {
         "administrative",
         "census",
         "model_output",
         "survey_aggregate",
     }
-    assert source_packages["source_package_count"] == 597
+    assert source_packages["source_package_count"] == 599
     # chronicle#449 adds jct-tax-expenditures-2025 (JCX-45-25, fiscal year
     # 2025), which has no artifact for 2023, like its predecessor. NY DTF's PIT
     # Summary Dataset 2 package has only a tax year 2024 artifact, and
@@ -1121,7 +1127,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         "ny-dtf-pit-summary-dataset-2",
     ]
     # Historic Table 2 adds six US EITC totals per year for 2022 and 2023.
-    assert coverage["fact_count"] == 2484762
+    assert coverage["fact_count"] == 2489328
     assert coverage["counts"]["by_source"] == {
         "bea": 446,
         "bfp_economic_outlook": 5,
@@ -1180,6 +1186,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         "revenue_scotland": 774,
         "ros": 168,
         "rsz_annual_wages_key_figures": 252,
+        "rsz_employment_by_residence": 4512,
         "rsz_employment_daily_wage_class": 34629,
         "scotgov": 7058,
         "sfpd_pension_amount_bands": 10239,
@@ -1190,7 +1197,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         "ssa": 831,
         "statbel_fiscal_income": 565,
         "statbel_fiscal_income_distribution": 14600,
-        "statbel_population_structure": 4027,
+        "statbel_population_structure": 4081,
         "treasury": 176,
         "stats_nz": 2060,
         "usda_fns": 1924,
@@ -1242,8 +1249,8 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     # ONSS adds two: Table 6 for 2025 and the personal reductions series.
     # ONEM's 2025 unemployment figures add eight, one per package.
     # The National Bank's income tax split adds one, and Eurostat's November 2026
-    # tax table one.
-    assert len(table_counts) == 524
+    # tax table one. RSZ's employment by residence adds one.
+    assert len(table_counts) == 525
     assert (
         table_counts[
             "hmrc:Benefits in kind statistics: July 2026, Tables 1 to 4: company car "
@@ -1264,6 +1271,13 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
             "T7 NACE 2025, daily wage, sex and status"
         ]
         == 34629
+    )
+    assert (
+        table_counts[
+            "rsz_employment_by_residence:RSZ T6 employed workers by district of "
+            "residence, sex and age"
+        ]
+        == 4512
     )
     assert (
         table_counts[
@@ -1904,7 +1918,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
             "statbel_population_structure:Population by place of residence, nationality, "
             "marital status, age and sex, 2025"
         ]
-        == 54
+        == 108
     )
     assert (
         table_counts[
@@ -2947,6 +2961,11 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     expected_period_counts["calendar_year:2025"] += 35
     # Statbel residents aged 60 and over by region, sex and age band.
     expected_period_counts["calendar_year:2025"] += 36
+    # Statbel residents aged 15 to 59 by region, sex and age band.
+    expected_period_counts["calendar_year:2025"] += 54
+    # RSZ employed workers by district of residence, at each 2025 quarter end.
+    for quarter in range(1, 5):
+        expected_period_counts[f"quarter:2025-Q{quarter}"] += 1128
     # ONEM: unemployment benefit payments and spending for 2025.
     expected_period_counts["calendar_year:2025"] += 95
     # ONSS: two contribution totals for 2025, and five personal reduction lines
@@ -3610,12 +3629,12 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         coverage["counts"]["by_geography"]["statistical_scope:nz-mbie-location-na"]
         == 84
     )
-    assert coverage["counts"]["by_geography"]["country:BE"] == 50199
+    assert coverage["counts"]["by_geography"]["country:BE"] == 54711
     assert coverage["counts"]["by_geography"]["country:DE"] == 36
     assert coverage["counts"]["by_geography"]["country:FR"] == 36
-    assert coverage["counts"]["by_geography"]["nuts1:BE1"] == 8591
-    assert coverage["counts"]["by_geography"]["nuts1:BE2"] == 9471
-    assert coverage["counts"]["by_geography"]["nuts1:BE3"] == 9333
+    assert coverage["counts"]["by_geography"]["nuts1:BE1"] == 8609
+    assert coverage["counts"]["by_geography"]["nuts1:BE2"] == 9489
+    assert coverage["counts"]["by_geography"]["nuts1:BE3"] == 9351
     assert coverage["counts"]["by_geography"]["commune:11002"] == 10
     assert (
         coverage["counts"]["by_geography"][
@@ -3897,7 +3916,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         "household": 747082,
         "institutional_sector": 10118,
         "pension_plan": 2,
-        "person": 738336,
+        "person": 742902,
         "return": 19048,
         "social_protection_scheme": 36,
         # chronicle#447 adds 30,222 district-file tax units: 7,200 (item 2.2),
@@ -4044,7 +4063,9 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         "fpb-economic-outlook-2026-2031-june-2026",
         "statbel-fiscal-income-distribution-2023",
         "statbel-population-structure-2025",
+        "statbel-population-structure-15-to-59-2025",
         "statbel-population-structure-60-plus-2025",
+        "rsz-employment-by-residence-2025",
         "sfpd-pension-amount-bands-2025",
         "sfpd-legal-pension-caseload-2025",
         "spf-finances-municipal-tax-rate-ay2026",
