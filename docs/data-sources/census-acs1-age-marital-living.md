@@ -40,8 +40,9 @@ someone aged 65 or over in a household, regardless of the householder's age.
 The [capture inventory](../../db/data/census/acs1_age_marital_living_2024/SOURCE.md)
 records the requests and digests. The generator reads the adjacent
 `table_labels.txt` and the six manifest-backed copies of the API responses.
-The requests used a key. The recorded addresses omit it. R2 addresses
-identify the bytes by digest and make no claim about upload status.
+The requests used a key. The recorded addresses omit it. The six files
+were stored in `ledger-raw` on 2026-12-25 and read back. Their addresses name
+the bytes by digest.
 
 ```sh
 uv run python -m chronicle.sources.census_acs1_household_type --table B11007 --table B12002 --table B09021 --check
