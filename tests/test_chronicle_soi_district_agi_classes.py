@@ -142,8 +142,8 @@ TY2022 = DistrictFile(
     multi_district_states=43,
     above_one_million=474,
     measures=107,
-    state_total_facts=1_836,
-    us_total_facts=23,
+    state_total_facts=1_734,
+    us_total_facts=21,
 )
 TY2023 = DistrictFile(
     year=2023,
@@ -152,8 +152,8 @@ TY2023 = DistrictFile(
     multi_district_states=44,
     above_one_million=470,
     measures=106,
-    state_total_facts=1_938,
-    us_total_facts=19,
+    state_total_facts=1_836,
+    us_total_facts=17,
 )
 FILES = pytest.mark.parametrize(
     "district", [TY2022, TY2023], ids=lambda district: f"ty{district.year}"
@@ -762,8 +762,8 @@ def test_each_package_holds_all_436_districts(district):
         "country": district.us_total_facts,
     }
     assert {
-        2022: (54_500, 56_359),
-        2023: (54_064, 56_021),
+        2022: (54_500, 56_255),
+        2023: (54_064, 55_917),
     }[district.year] == (district.district_facts, len(facts))
     by_level: dict[str, set[str]] = defaultdict(set)
     for fact in facts.values():
@@ -1309,6 +1309,19 @@ def test_no_package_reads_the_other_publication_1304_columns_yet(district):
         assert f"{district.prefix}.all_returns.us.{measure_id}" in facts, measure_id
 
 
+def _assert_no_shared_keys(
+    keys: dict[str, str], others: dict[str, frozenset[str]]
+) -> None:
+    """Rule 1 of #449 excludes district totals another IRS package gives."""
+    shared = {
+        record_id: package_id
+        for package_id, package_keys in others.items()
+        for record_id, key in keys.items()
+        if key in package_keys
+    }
+    assert shared == {}, shared
+
+
 @FILES
 def test_no_fact_repeats_a_quantity_another_irs_package_gives(district):
     """No district-file fact repeats what another package gives (chronicle#449).
@@ -1344,13 +1357,7 @@ def test_no_fact_repeats_a_quantity_another_irs_package_gives(district):
     } <= set(others)
     assert ("soi-table-1-3" in others) == (year == 2023)
     assert len(set(keys.values())) == len(keys)
-    shared = {
-        record_id: package_id
-        for package_id, package_keys in others.items()
-        for record_id, key in keys.items()
-        if key in package_keys
-    }
-    assert shared == {}
+    _assert_no_shared_keys(keys, others)
 
     assert {
         ("country", "all", "A00900"),
@@ -1437,8 +1444,8 @@ def test_a_total_stays_only_where_no_other_package_gives_it(district):
     }
     assert kept == totals_in_package
     assert len(kept) == district.state_total_facts + district.us_total_facts
-    # 4,539 state and 84 US totals in TY2022, 4,386 and 87 in TY2023.
-    assert len(dropped) == {2022: 4_623, 2023: 4_473}[district.year]
+    # 4,641 state and 86 US totals in TY2022, 4,488 and 89 in TY2023.
+    assert len(dropped) == {2022: 4_727, 2023: 4_577}[district.year]
     # Each of the 9 pairs is needed: neither a key nor a column removes it.
     assert by_line_only == publication_1304_lines
     assert len(by_line_only) == 9
