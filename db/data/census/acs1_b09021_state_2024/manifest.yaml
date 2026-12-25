@@ -1,0 +1,18 @@
+source_id: census_acs
+package_id: census-acs1-b09021-state-2024
+dataset: census_acs1_b09021_state_2024
+source_page: https://api.census.gov/data/2024/acs/acs1.html
+vintage: 2024 ACS 1-year detailed tables
+reference_period: '2024'
+table: B09021 Living Arrangements of Adults 18 Years and Over by Age
+notes: Fetched unchanged from the U.S. Census Bureau API with a key omitted
+  from source_url. Puerto Rico is separate from the United States total.
+files:
+  2024:
+    filename: acs1_2024_B09021_state.json
+    source_url: https://api.census.gov/data/2024/acs/acs1?get=NAME,group(B09021)&for=state:*
+    sha256: 626dc1f41461f8edf3e3a43e537e0e4d4177d4055280d801268776f3ebd2b90c
+    size_bytes: 41925
+    fetched_at: '2026-12-25'
+    source_table: ACS 2024 1-year detailed table B09021 state estimates and margins of error
+    year: 2024
