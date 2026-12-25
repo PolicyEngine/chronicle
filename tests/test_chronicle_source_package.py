@@ -248,7 +248,7 @@ def test_record_set_measure_year_scope_preserves_legacy_layout(tmp_path):
     assert len(legacy_set.measures) == 72
     assert len(current_set.measures) == 82
     assert legacy_record.layout is not None
-    assert legacy_record.layout.record_set_spec_hash == "ccd7af86c84963d057c1e118"
+    assert legacy_record.layout.record_set_spec_hash == "a15c0c943cc33332568682cd"
     payload = yaml.safe_load((package_path / "source_package.yaml").read_text())
     (record_set,) = payload["record_sets"]
     record_set["measures"] = [

@@ -1694,8 +1694,9 @@ record_sets:
         unit: count
         aggregation: sum
         concept_evidence_notes: >
-          IRS SOI Table 1.4. Rent net income covers only returns with a gain from
-          rent.
+          IRS SOI Table 1.4 heads this column "Rent", "Net income", and has
+          separate columns for net loss. So it covers only returns with a gain
+          from rent.
       - measure_id: rent_net_income_amount
         label: Rent net income (gain only)
         ordinal: 69
@@ -1716,10 +1717,11 @@ record_sets:
         aggregation: sum
         value_scale: 1000
         concept_evidence_notes: >
-          IRS SOI Table 1.4. Rent net income covers only returns with a gain from
-          rent.
+          IRS SOI Table 1.4 heads this column "Rent", "Net income", and has
+          separate columns for net loss. So it covers only returns with a gain
+          from rent.
       - measure_id: rent_net_loss_returns
-        label: Returns with rent net loss
+        label: Returns with rent net loss (includes nondeductible loss)
         ordinal: 70
         column: BB
         column_by_year:
@@ -1737,10 +1739,11 @@ record_sets:
         unit: count
         aggregation: sum
         concept_evidence_notes: >
-          IRS SOI Table 1.4. Rent net loss precedes the passive loss limit and
-          includes nondeductible losses.
+          IRS SOI Table 1.4 heads this column "Rent", "Net loss (includes
+          nondeductible loss)". The workbook has no note on this line.
+          chronicle#346 says that this loss precedes the passive loss limit.
       - measure_id: rent_net_loss_amount
-        label: Rent net loss (positive magnitude)
+        label: Rent net loss (includes nondeductible loss, positive magnitude)
         ordinal: 71
         column: BC
         column_by_year:
@@ -1759,8 +1762,9 @@ record_sets:
         aggregation: sum
         value_scale: 1000
         concept_evidence_notes: >
-          IRS SOI Table 1.4. Rent net loss precedes the passive loss limit and
-          includes nondeductible losses.
+          IRS SOI Table 1.4 heads this column "Rent", "Net loss (includes
+          nondeductible loss)". The workbook has no note on this line.
+          chronicle#346 says that this loss precedes the passive loss limit.
       - measure_id: royalty_net_income_returns
         label: Returns with royalty net income (gain only)
         ordinal: 72
@@ -1780,8 +1784,9 @@ record_sets:
         unit: count
         aggregation: sum
         concept_evidence_notes: >
-          IRS SOI Table 1.4. Royalty net income covers only returns with a gain from
-          royalties.
+          IRS SOI Table 1.4 heads this column "Royalty", "Net income", and has
+          separate columns for net loss. So it covers only returns with a gain
+          from royalties.
       - measure_id: royalty_net_income_amount
         label: Royalty net income (gain only)
         ordinal: 73
@@ -1802,8 +1807,9 @@ record_sets:
         aggregation: sum
         value_scale: 1000
         concept_evidence_notes: >
-          IRS SOI Table 1.4. Royalty net income covers only returns with a gain from
-          royalties.
+          IRS SOI Table 1.4 heads this column "Royalty", "Net income", and has
+          separate columns for net loss. So it covers only returns with a gain
+          from royalties.
       - measure_id: total_rental_royalty_net_income_returns
         label: Returns with total rental and royalty net income (gain only)
         ordinal: 74
@@ -1823,9 +1829,11 @@ record_sets:
         unit: count
         aggregation: sum
         concept_evidence_notes: >
-          IRS SOI Table 1.4. Total rental and royalty net income follows the passive
-          loss limit and includes Form 4835 farm rental. Historic Table 2 A25870
-          excludes farm rental.
+          IRS SOI Table 1.4 heads this column "Total rental and royalty", "Net
+          income". The workbook has no note on this line. chronicle#346 says
+          that it follows the passive loss limit and includes farm rental
+          (Form 4835), and that Historic Table 2's A25870 excludes farm
+          rental.
       - measure_id: total_rental_royalty_net_income_amount
         label: Total rental and royalty net income (gain only)
         ordinal: 75
@@ -1846,9 +1854,11 @@ record_sets:
         aggregation: sum
         value_scale: 1000
         concept_evidence_notes: >
-          IRS SOI Table 1.4. Total rental and royalty net income follows the passive
-          loss limit and includes Form 4835 farm rental. Historic Table 2 A25870
-          excludes farm rental.
+          IRS SOI Table 1.4 heads this column "Total rental and royalty", "Net
+          income". The workbook has no note on this line. chronicle#346 says
+          that it follows the passive loss limit and includes farm rental
+          (Form 4835), and that Historic Table 2's A25870 excludes farm
+          rental.
       - measure_id: total_rental_royalty_net_loss_returns
         label: Returns with total rental and royalty net loss
         ordinal: 76
@@ -1868,9 +1878,11 @@ record_sets:
         unit: count
         aggregation: sum
         concept_evidence_notes: >
-          IRS SOI Table 1.4. Total rental and royalty net loss follows the passive
-          loss limit and includes Form 4835 farm rental. Historic Table 2 A25870
-          excludes farm rental.
+          IRS SOI Table 1.4 heads this column "Total rental and royalty", "Net
+          loss". The workbook has no note on this line. chronicle#346 says
+          that it follows the passive loss limit and includes farm rental
+          (Form 4835), and that Historic Table 2's A25870 excludes farm
+          rental.
       - measure_id: total_rental_royalty_net_loss_amount
         label: Total rental and royalty net loss (positive magnitude)
         ordinal: 77
@@ -1891,9 +1903,11 @@ record_sets:
         aggregation: sum
         value_scale: 1000
         concept_evidence_notes: >
-          IRS SOI Table 1.4. Total rental and royalty net loss follows the passive
-          loss limit and includes Form 4835 farm rental. Historic Table 2 A25870
-          excludes farm rental.
+          IRS SOI Table 1.4 heads this column "Total rental and royalty", "Net
+          loss". The workbook has no note on this line. chronicle#346 says
+          that it follows the passive loss limit and includes farm rental
+          (Form 4835), and that Historic Table 2's A25870 excludes farm
+          rental.
       - measure_id: farm_net_income_returns
         label: Returns with farm net income (gain only)
         ordinal: 78
@@ -1913,8 +1927,10 @@ record_sets:
         unit: count
         aggregation: sum
         concept_evidence_notes: >
-          IRS SOI Table 1.4. Farm net income is Schedule F profit, separate from farm
-          rental.
+          IRS SOI Table 1.4 heads this column "Farm", "Net income". Net loss
+          and farm rental have separate columns, so it covers only returns
+          with a gain, and no farm rental. The IRS's filing season tables name
+          the farm line "Farm income / losses (Schedule F)".
       - measure_id: farm_net_income_amount
         label: Farm net income (gain only)
         ordinal: 79
@@ -1935,8 +1951,10 @@ record_sets:
         aggregation: sum
         value_scale: 1000
         concept_evidence_notes: >
-          IRS SOI Table 1.4. Farm net income is Schedule F profit, separate from farm
-          rental.
+          IRS SOI Table 1.4 heads this column "Farm", "Net income". Net loss
+          and farm rental have separate columns, so it covers only returns
+          with a gain, and no farm rental. The IRS's filing season tables name
+          the farm line "Farm income / losses (Schedule F)".
       - measure_id: farm_net_loss_returns
         label: Returns with farm net loss
         ordinal: 80
@@ -1955,8 +1973,10 @@ record_sets:
         unit: count
         aggregation: sum
         concept_evidence_notes: >
-          IRS SOI Table 1.4. Farm net loss is Schedule F loss, separate from farm
-          rental.
+          IRS SOI Table 1.4 heads this column "Farm", "Net loss". Net income
+          and farm rental have separate columns, so it covers only returns
+          with a loss, and no farm rental. The IRS's filing season tables name
+          the farm line "Farm income / losses (Schedule F)".
       - measure_id: farm_net_loss_amount
         label: Farm net loss (positive magnitude)
         ordinal: 81
@@ -1976,5 +1996,7 @@ record_sets:
         aggregation: sum
         value_scale: 1000
         concept_evidence_notes: >
-          IRS SOI Table 1.4. Farm net loss is Schedule F loss, separate from farm
-          rental.
+          IRS SOI Table 1.4 heads this column "Farm", "Net loss". Net income
+          and farm rental have separate columns, so it covers only returns
+          with a loss, and no farm rental. The IRS's filing season tables name
+          the farm line "Farm income / losses (Schedule F)".

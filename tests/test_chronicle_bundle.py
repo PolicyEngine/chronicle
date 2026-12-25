@@ -3939,7 +3939,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         # chronicle#492: its four more lines add 200 (10 measures), and the
         # district files' US totals of two of the lines take 8 off.
         # chronicle#504 adds 230 US tax-unit facts across the four packages.
-        # chronicle#346 adds 80 Table 1.4 facts.
+        # chronicle#346 adds 360 Table 1.4 facts (18 measures at 20 rows).
         # Historic Table 2's education credits add 44, and the TY2023 district
         # file's four US totals of them go: 40 more.
         # Historic Table 2 adds six US EITC totals per year for 2022 and 2023.
