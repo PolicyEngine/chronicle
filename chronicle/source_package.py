@@ -1527,6 +1527,9 @@ SOURCE_PACKAGE_ALIASES = {
     "usda-fns-wic-program-participation-costs": Path(
         "usda_fns/wic_program_participation_costs"
     ),
+    "usda-snap-household-characteristics-2024": Path(
+        "usda_snap/household_characteristics_2024"
+    ),
     "usda-snap-fy69-to-current": Path("usda_snap/fy69_to_current"),
     "usda-snap-fy69-to-current-fy2025": Path("usda_snap/fy69_to_current_fy2025"),
     "usda-snap-fy2025-monthly-state-caseloads": Path(

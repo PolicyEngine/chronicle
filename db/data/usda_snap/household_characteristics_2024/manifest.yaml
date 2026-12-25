@@ -1,0 +1,52 @@
+source_id: usda_snap
+package_id: usda-snap-household-characteristics-2024
+id: usda-snap-household-characteristics-2024
+title: 'Characteristics of Supplemental Nutrition Assistance Program Households: Fiscal Year 2024'
+publisher: USDA Food and Nutrition Service
+source_page: https://www.fna.usda.gov/research/snap/characteristics-fy24
+source_url: https://www.fna.usda.gov/sites/default/files/resource-files/snap-fy2024householdcharacteristics-report.pdf
+retrieved_at: '2026-12-24T00:00:00Z'
+license: public-domain
+files:
+  2024:
+    filename: snap_fy2024.csv
+    source_url: https://www.fna.usda.gov/sites/default/files/resource-files/snap-fy2024householdcharacteristics-report.pdf
+    sha256: e14996a2513f0e8512a6b3b3df2075c7268cb8384aa4fdfe2b8f8f511c617a0f
+    size_bytes: 85529
+    source_table: Characteristics of SNAP Households FY 2024
+    year: 2024
+    storage:
+      local: true
+      r2:
+        # Identifier required by the consumer contract. No upload or verification.
+        uploaded: false
+        provider: r2
+        bucket: ledger-raw
+        key: raw/usda_snap/usda-snap-household-characteristics-2024/2024/e14996a2513f0e8512a6b3b3df2075c7268cb8384aa4fdfe2b8f8f511c617a0f/snap_fy2024.csv
+        uri: r2://ledger-raw/raw/usda_snap/usda-snap-household-characteristics-2024/2024/e14996a2513f0e8512a6b3b3df2075c7268cb8384aa4fdfe2b8f8f511c617a0f/snap_fy2024.csv
+partitions:
+  B.3:
+    All households: [Zero gross income, 1 to 50 percent, 51 to 100 percent, 101 percent or more]
+  B.14:
+    All participants: [Total children, Non-elderly adults, Elderly adults]
+    Total children: [Preschool-age children, School-age children]
+notes:
+  - >-
+    scripts/transcribe_snap_household_characteristics.py reads the layout text
+    beside this manifest. The URL identifies the original PDF registered in
+    ../household_characteristics_2024_raw_only. The checksum here covers the CSV.
+    Counts and monthly dollars are in thousands. Percentages are percentage points.
+    PDF page and line locate each observation in the report and text respectively.
+  - >-
+    National rows include Guam and the Virgin Islands. B.3 poverty bands partition
+    households. B.14 total children, non-elderly adults and elderly adults partition
+    participants. The first two age bands subdivide children. A.14 and B.5 overlap.
+    B.11 excludes 302,182 households from its three groups (Appendix B, m, PDF
+    page 130). Dashes mean no sample data and do not generate facts.
+  - >-
+    D.3 (PDF page 140) reports monthly program averages of 22,211,841 households,
+    41,714,419 participants and $7,981,425,441. Adjustments remove 615,344
+    ineligible households and 1,910 disaster assistance households and smooth
+    benefits by $17,443,508. Edited QC estimates are lower than program counts
+    at 21,594,587 households, 40,168,146 participants and $7,366,534,428.
+    Weighting missed Alaska in December and Guam in March. No D.3 facts are stored.

@@ -7,4 +7,4 @@ USDA, Characteristics of Supplemental Nutrition Assistance Program Households: F
 - **`snap_fy2024_tables.txt`** is the text of tables A.14, A.17, B.3, B.5, B.11, B.14 and D.3, made with `pdftotext -layout`. It's an extract for reading, not publisher bytes. Page numbers are PDF pages.
 - **`snap_fy2024_definitions.txt`** is the text of the report's definitions (PDF pages 51 to 56) and of the footnotes to the tables of Appendix A (PDF pages 99 to 102) and Appendix B (PDF pages 129 and 130), made with `pdftotext` on 25 December 2026 from the same PDF (same SHA-256). The small letters in the tables point to those footnotes. Each appendix has its own list, so the same letter means different things in tables A and B.
 
-Nothing reads it yet.
+Run `python scripts/transcribe_snap_household_characteristics.py` from the repository root to reproduce `snap_fy2024.csv` on standard output.

@@ -1,0 +1,17 @@
+source_id: usda_snap
+package_id: usda-snap-household-characteristics-2024
+dataset: usda_snap_household_characteristics_2024
+source_page: https://www.fna.usda.gov/research/snap/characteristics-fy24
+table: 'Characteristics of Supplemental Nutrition Assistance Program Households: Fiscal Year 2024'
+registration_kind: raw_only
+provenance_notes: >-
+  PDF metadata from ../household_characteristics_2024/SOURCE.md.
+  The package reads a transcription from the two supplied text extracts.
+  The PDF is absent locally and remote storage has not been verified.
+files:
+  report_pdf:
+    filename: snap-fy2024householdcharacteristics-report.pdf
+    source_url: https://www.fna.usda.gov/sites/default/files/resource-files/snap-fy2024householdcharacteristics-report.pdf
+    sha256: 1c438a4d10f3620fecf5361ac80c5c52ba2ae2b5b0afd69924df1248e15fbcb7
+    size_bytes: 3245225
+    fetched_at: '2026-12-24T00:00:00+00:00'
