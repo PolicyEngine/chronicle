@@ -5,8 +5,8 @@ source_page: https://api.census.gov/data/2024/acs/acs1.html
 vintage: 2024 ACS 1-year detailed tables
 reference_period: '2024'
 table: B12002 Sex by Marital Status by Age for the Population 15 Years and Over
-notes: Fetched unchanged from the U.S. Census Bureau API with a key omitted
-  from source_url. Puerto Rico is separate from the United States total.
+notes: Fetched unchanged from the U.S. Census Bureau API with a key omitted from source_url.
+  Puerto Rico is separate from the United States total.
 files:
   2024:
     filename: acs1_2024_B12002_us.json
@@ -14,9 +14,9 @@ files:
     sha256: 1b40f2e96b818827ff032f18c1d11df59ff0fa8e698beb32eeb9cbdda89e7e28
     size_bytes: 15951
     fetched_at: '2026-12-25'
-    source_table: ACS 2024 1-year detailed table B12002 national estimates and margins of error
+    source_table: ACS 2024 1-year detailed table B12002 national estimates and margins
+      of error
     year: 2024
-    # Content-addressed locator only. No upload or archival status is asserted.
     storage:
       r2:
         provider: r2

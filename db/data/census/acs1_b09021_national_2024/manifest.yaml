@@ -5,8 +5,8 @@ source_page: https://api.census.gov/data/2024/acs/acs1.html
 vintage: 2024 ACS 1-year detailed tables
 reference_period: '2024'
 table: B09021 Living Arrangements of Adults 18 Years and Over by Age
-notes: Fetched unchanged from the U.S. Census Bureau API with a key omitted
-  from source_url. Puerto Rico is separate from the United States total.
+notes: Fetched unchanged from the U.S. Census Bureau API with a key omitted from source_url.
+  Puerto Rico is separate from the United States total.
 files:
   2024:
     filename: acs1_2024_B09021_us.json
@@ -14,9 +14,9 @@ files:
     sha256: 8a9ccd932d30410a783f9190704707ee109b2890669217810abee5bf9ba29cbf
     size_bytes: 2518
     fetched_at: '2026-12-25'
-    source_table: ACS 2024 1-year detailed table B09021 national estimates and margins of error
+    source_table: ACS 2024 1-year detailed table B09021 national estimates and margins
+      of error
     year: 2024
-    # Content-addressed locator only. No upload or archival status is asserted.
     storage:
       r2:
         provider: r2
