@@ -11,6 +11,10 @@ US or state cells, including zeroes.
 | [B12002](https://api.census.gov/data/2024/acs/acs1/groups/B12002.html) | Population 15 years and over | 187 | 374 | 19,448 |
 | [B09021](https://api.census.gov/data/2024/acs/acs1/groups/B09021.html) | Population 18 years and over in households | 28 | 56 | 2,912 |
 
+B12002 counts people in nursing homes, dormitories and other group quarters.
+B09021 counts only adults in households. At 65 and over that's 61,245,283
+people against 59,418,120.
+
 ## Reading the facts
 
 Each line has an estimate and a 90% margin of error. Select one
@@ -21,8 +25,8 @@ The row describes a geography and has `table_record_kind: total`.
 The column carries the table's `acs_universe` and `acs_line_kind`
 (total, subtotal or detail). Select a single partition before adding
 estimates. In particular, B09021 gives living arrangements for all adults
-and repeats them within each age group. Even the detail lines overlap
-across these two breakdowns.
+and repeats them within each age group. The six lines for all adults are
+marked `subtotal`, so the detail lines of each table add up to its total once.
 
 B12002 keeps `marital_status=now_married` on both branches of
 `spouse_presence`. Only the absent branch splits by `spouse_absence_type`

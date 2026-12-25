@@ -19,8 +19,8 @@ dimension_value_labels:
     population_18_years_and_over_in_households: Population 18 years and over in households
   acs_line_kind:
     total: Total
-    detail: Detail
     subtotal: Subtotal
+    detail: Detail
   living_arrangement:
     lives_alone: Lives alone
     householder_living_with_spouse_or_spouse_of_householder: Householder living with spouse
@@ -1002,7 +1002,7 @@ record_sets:
     source_column_dimensions:
       statistic: estimate
       acs_universe: population_18_years_and_over_in_households
-      acs_line_kind: detail
+      acs_line_kind: subtotal
       living_arrangement: lives_alone
       age_lower_bound: 18
     expected_column_header_row: 1
@@ -1018,7 +1018,7 @@ record_sets:
     filters:
       statistic: estimate
       acs_universe: population_18_years_and_over_in_households
-      acs_line_kind: detail
+      acs_line_kind: subtotal
       living_arrangement: lives_alone
     constraints:
     - variable: statistic
@@ -1031,7 +1031,7 @@ record_sets:
       label: ACS universe
     - variable: acs_line_kind
       operator: ==
-      value: detail
+      value: subtotal
       label: ACS line kind
     - variable: living_arrangement
       operator: ==
@@ -1050,7 +1050,7 @@ record_sets:
     source_column_dimensions:
       statistic: margin_of_error
       acs_universe: population_18_years_and_over_in_households
-      acs_line_kind: detail
+      acs_line_kind: subtotal
       living_arrangement: lives_alone
       age_lower_bound: 18
     expected_column_header_row: 1
@@ -1068,7 +1068,7 @@ record_sets:
     filters:
       statistic: margin_of_error
       acs_universe: population_18_years_and_over_in_households
-      acs_line_kind: detail
+      acs_line_kind: subtotal
       living_arrangement: lives_alone
     constraints:
     - variable: statistic
@@ -1081,7 +1081,7 @@ record_sets:
       label: ACS universe
     - variable: acs_line_kind
       operator: ==
-      value: detail
+      value: subtotal
       label: ACS line kind
     - variable: living_arrangement
       operator: ==
@@ -1100,7 +1100,7 @@ record_sets:
     source_column_dimensions:
       statistic: estimate
       acs_universe: population_18_years_and_over_in_households
-      acs_line_kind: detail
+      acs_line_kind: subtotal
       living_arrangement: householder_living_with_spouse_or_spouse_of_householder
       age_lower_bound: 18
     expected_column_header_row: 1
@@ -1117,7 +1117,7 @@ record_sets:
     filters:
       statistic: estimate
       acs_universe: population_18_years_and_over_in_households
-      acs_line_kind: detail
+      acs_line_kind: subtotal
       living_arrangement: householder_living_with_spouse_or_spouse_of_householder
     constraints:
     - variable: statistic
@@ -1130,7 +1130,7 @@ record_sets:
       label: ACS universe
     - variable: acs_line_kind
       operator: ==
-      value: detail
+      value: subtotal
       label: ACS line kind
     - variable: living_arrangement
       operator: ==
@@ -1149,7 +1149,7 @@ record_sets:
     source_column_dimensions:
       statistic: margin_of_error
       acs_universe: population_18_years_and_over_in_households
-      acs_line_kind: detail
+      acs_line_kind: subtotal
       living_arrangement: householder_living_with_spouse_or_spouse_of_householder
       age_lower_bound: 18
     expected_column_header_row: 1
@@ -1168,7 +1168,7 @@ record_sets:
     filters:
       statistic: margin_of_error
       acs_universe: population_18_years_and_over_in_households
-      acs_line_kind: detail
+      acs_line_kind: subtotal
       living_arrangement: householder_living_with_spouse_or_spouse_of_householder
     constraints:
     - variable: statistic
@@ -1181,7 +1181,7 @@ record_sets:
       label: ACS universe
     - variable: acs_line_kind
       operator: ==
-      value: detail
+      value: subtotal
       label: ACS line kind
     - variable: living_arrangement
       operator: ==
@@ -1201,7 +1201,7 @@ record_sets:
     source_column_dimensions:
       statistic: estimate
       acs_universe: population_18_years_and_over_in_households
-      acs_line_kind: detail
+      acs_line_kind: subtotal
       living_arrangement: householder_living_with_unmarried_partner_or_unmarried_partner_of_householder
       age_lower_bound: 18
     expected_column_header_row: 1
@@ -1218,7 +1218,7 @@ record_sets:
     filters:
       statistic: estimate
       acs_universe: population_18_years_and_over_in_households
-      acs_line_kind: detail
+      acs_line_kind: subtotal
       living_arrangement: householder_living_with_unmarried_partner_or_unmarried_partner_of_householder
     constraints:
     - variable: statistic
@@ -1231,7 +1231,7 @@ record_sets:
       label: ACS universe
     - variable: acs_line_kind
       operator: ==
-      value: detail
+      value: subtotal
       label: ACS line kind
     - variable: living_arrangement
       operator: ==
@@ -1251,7 +1251,7 @@ record_sets:
     source_column_dimensions:
       statistic: margin_of_error
       acs_universe: population_18_years_and_over_in_households
-      acs_line_kind: detail
+      acs_line_kind: subtotal
       living_arrangement: householder_living_with_unmarried_partner_or_unmarried_partner_of_householder
       age_lower_bound: 18
     expected_column_header_row: 1
@@ -1270,7 +1270,7 @@ record_sets:
     filters:
       statistic: margin_of_error
       acs_universe: population_18_years_and_over_in_households
-      acs_line_kind: detail
+      acs_line_kind: subtotal
       living_arrangement: householder_living_with_unmarried_partner_or_unmarried_partner_of_householder
     constraints:
     - variable: statistic
@@ -1283,7 +1283,7 @@ record_sets:
       label: ACS universe
     - variable: acs_line_kind
       operator: ==
-      value: detail
+      value: subtotal
       label: ACS line kind
     - variable: living_arrangement
       operator: ==
@@ -1302,7 +1302,7 @@ record_sets:
     source_column_dimensions:
       statistic: estimate
       acs_universe: population_18_years_and_over_in_households
-      acs_line_kind: detail
+      acs_line_kind: subtotal
       living_arrangement: child_of_householder
       age_lower_bound: 18
     expected_column_header_row: 1
@@ -1319,7 +1319,7 @@ record_sets:
     filters:
       statistic: estimate
       acs_universe: population_18_years_and_over_in_households
-      acs_line_kind: detail
+      acs_line_kind: subtotal
       living_arrangement: child_of_householder
     constraints:
     - variable: statistic
@@ -1332,7 +1332,7 @@ record_sets:
       label: ACS universe
     - variable: acs_line_kind
       operator: ==
-      value: detail
+      value: subtotal
       label: ACS line kind
     - variable: living_arrangement
       operator: ==
@@ -1351,7 +1351,7 @@ record_sets:
     source_column_dimensions:
       statistic: margin_of_error
       acs_universe: population_18_years_and_over_in_households
-      acs_line_kind: detail
+      acs_line_kind: subtotal
       living_arrangement: child_of_householder
       age_lower_bound: 18
     expected_column_header_row: 1
@@ -1370,7 +1370,7 @@ record_sets:
     filters:
       statistic: margin_of_error
       acs_universe: population_18_years_and_over_in_households
-      acs_line_kind: detail
+      acs_line_kind: subtotal
       living_arrangement: child_of_householder
     constraints:
     - variable: statistic
@@ -1383,7 +1383,7 @@ record_sets:
       label: ACS universe
     - variable: acs_line_kind
       operator: ==
-      value: detail
+      value: subtotal
       label: ACS line kind
     - variable: living_arrangement
       operator: ==
@@ -1402,7 +1402,7 @@ record_sets:
     source_column_dimensions:
       statistic: estimate
       acs_universe: population_18_years_and_over_in_households
-      acs_line_kind: detail
+      acs_line_kind: subtotal
       living_arrangement: other_relatives
       age_lower_bound: 18
     expected_column_header_row: 1
@@ -1419,7 +1419,7 @@ record_sets:
     filters:
       statistic: estimate
       acs_universe: population_18_years_and_over_in_households
-      acs_line_kind: detail
+      acs_line_kind: subtotal
       living_arrangement: other_relatives
     constraints:
     - variable: statistic
@@ -1432,7 +1432,7 @@ record_sets:
       label: ACS universe
     - variable: acs_line_kind
       operator: ==
-      value: detail
+      value: subtotal
       label: ACS line kind
     - variable: living_arrangement
       operator: ==
@@ -1451,7 +1451,7 @@ record_sets:
     source_column_dimensions:
       statistic: margin_of_error
       acs_universe: population_18_years_and_over_in_households
-      acs_line_kind: detail
+      acs_line_kind: subtotal
       living_arrangement: other_relatives
       age_lower_bound: 18
     expected_column_header_row: 1
@@ -1470,7 +1470,7 @@ record_sets:
     filters:
       statistic: margin_of_error
       acs_universe: population_18_years_and_over_in_households
-      acs_line_kind: detail
+      acs_line_kind: subtotal
       living_arrangement: other_relatives
     constraints:
     - variable: statistic
@@ -1483,7 +1483,7 @@ record_sets:
       label: ACS universe
     - variable: acs_line_kind
       operator: ==
-      value: detail
+      value: subtotal
       label: ACS line kind
     - variable: living_arrangement
       operator: ==
@@ -1502,7 +1502,7 @@ record_sets:
     source_column_dimensions:
       statistic: estimate
       acs_universe: population_18_years_and_over_in_households
-      acs_line_kind: detail
+      acs_line_kind: subtotal
       living_arrangement: other_nonrelatives
       age_lower_bound: 18
     expected_column_header_row: 1
@@ -1519,7 +1519,7 @@ record_sets:
     filters:
       statistic: estimate
       acs_universe: population_18_years_and_over_in_households
-      acs_line_kind: detail
+      acs_line_kind: subtotal
       living_arrangement: other_nonrelatives
     constraints:
     - variable: statistic
@@ -1532,7 +1532,7 @@ record_sets:
       label: ACS universe
     - variable: acs_line_kind
       operator: ==
-      value: detail
+      value: subtotal
       label: ACS line kind
     - variable: living_arrangement
       operator: ==
@@ -1551,7 +1551,7 @@ record_sets:
     source_column_dimensions:
       statistic: margin_of_error
       acs_universe: population_18_years_and_over_in_households
-      acs_line_kind: detail
+      acs_line_kind: subtotal
       living_arrangement: other_nonrelatives
       age_lower_bound: 18
     expected_column_header_row: 1
@@ -1570,7 +1570,7 @@ record_sets:
     filters:
       statistic: margin_of_error
       acs_universe: population_18_years_and_over_in_households
-      acs_line_kind: detail
+      acs_line_kind: subtotal
       living_arrangement: other_nonrelatives
     constraints:
     - variable: statistic
@@ -1583,7 +1583,7 @@ record_sets:
       label: ACS universe
     - variable: acs_line_kind
       operator: ==
-      value: detail
+      value: subtotal
       label: ACS line kind
     - variable: living_arrangement
       operator: ==

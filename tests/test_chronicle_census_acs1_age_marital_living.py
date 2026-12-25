@@ -20,11 +20,37 @@ from chronicle.sources.rows import build_source_row_key
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "db/data/census/acs1_age_marital_living_2024"
 TABLES = {"B09021": 28, "B11007": 11, "B12002": 187}
+# The generator and these tests read the same labels, so the file is pinned.
+# Its lines were compared with the Bureau's variable lists for all three tables.
+LABELS_SHA256 = "4aec83ef48b608cd7ab59197e3e15ada04b94c9121dd2e01d973fa11fca8100e"
+# Entity, domain, title and universe of each table.
+SUBJECTS = {
+    "B09021": (
+        "person",
+        "living_arrangement",
+        "Living Arrangements of Adults 18 Years and Over by Age",
+        "Population 18 years and over in households",
+    ),
+    "B11007": (
+        "household",
+        "household_type",
+        "Households by Presence of People 65 Years and Over, Household Size "
+        "and Household Type",
+        "Households",
+    ),
+    "B12002": (
+        "person",
+        "marital_status",
+        "Sex by Marital Status by Age for the Population 15 Years and Over",
+        "Population 15 years and over",
+    ),
+}
 
 
 def publisher(table, level):
     suffix = "us" if level == "national" else "state"
-    raw = (SOURCE / f"acs1_2024_{table}_{suffix}.json").read_bytes()
+    folder = ROOT / "db/data/census" / f"acs1_{table.lower()}_{level}_2024"
+    raw = (folder / f"acs1_2024_{table}_{suffix}.json").read_bytes()
     header, *rows = json.loads(raw)
     return [dict(zip(header, row, strict=True)) for row in rows]
 
@@ -46,7 +72,7 @@ def expected(row, ancestors, suffix):
         "acs_line_kind": "total"
         if not ancestors
         else "subtotal"
-        if row["Label"].endswith(":")
+        if row["Label"].endswith(":") or (table == "B09021" and len(ancestors) == 1)
         else "detail",
     }
     bounds = set()
@@ -84,6 +110,18 @@ def expected(row, ancestors, suffix):
     return filters, bounds | {(key, "==", value) for key, value in filters.items()}
 
 
+def label_paths(table):
+    """The label of each line under its parents' labels, without the total's."""
+    by_depth = {}
+    paths = {}
+    for row in labels(table):
+        depth = int(row["Indent"])
+        by_depth[depth] = row["Label"].rstrip(":")
+        path = [by_depth[n] for n in range(1, depth + 1)] or [by_depth[0]]
+        paths[row["Unique ID"]] = ": ".join(path)
+    return paths
+
+
 def expectations(table):
     by_depth = {}
     result = {}
@@ -95,6 +133,11 @@ def expectations(table):
             result[row["Unique ID"] + suffix] = expected(row, path, suffix)
     assert len(result) == TABLES[table] * 2
     return result
+
+
+def test_labels_are_the_checked_file():
+    digest = hashlib.sha256((SOURCE / "table_labels.txt").read_bytes()).hexdigest()
+    assert digest == LABELS_SHA256
 
 
 @pytest.mark.parametrize("table", TABLES)
@@ -118,7 +161,6 @@ def test_published_cells(table, level):
     manifest = yaml.safe_load((data / "manifest.yaml").read_text())
     artifact = manifest["files"][2024]
     raw = (data / artifact["filename"]).read_bytes()
-    assert raw == (SOURCE / artifact["filename"]).read_bytes()
     assert hashlib.sha256(raw).hexdigest() == artifact["sha256"]
     assert artifact["sha256"] in (SOURCE / "SOURCE.md").read_text()
     assert artifact["source_url"] in (SOURCE / "SOURCE.md").read_text()
@@ -136,6 +178,15 @@ def test_published_cells(table, level):
     source = publisher(table, level)
     assert len(source) == len(rows) == (1 if level == "national" else 52)
     expected_measures = expectations(table)
+    entity, domain, title, universe = SUBJECTS[table]
+    (record_set,) = yaml.safe_load(spec.read_text())["record_sets"]
+    assert record_set["period_coverage"]["notes"] == (
+        "Single-year estimate from interviews throughout 2024. "
+        f"Universe: {universe}; "
+        "Puerto Rico's estimate is separate from the United States total."
+    )
+    paths = label_paths(table)
+    place_names = {row["GEO_ID"]: row["NAME"] for row in source}
     remaining = {
         (row["GEO_ID"], key): int(row[key])
         for row in source
@@ -154,10 +205,33 @@ def test_published_cells(table, level):
         assert fact.period.value == 2024
         assert fact.layout.table_record_kind == "total"
         assert all(c.unit == "years" for c in fact.constraints if c.variable == "age")
-        assert fact.entity.name == ("household" if table == "B11007" else "person")
-        assert fact.measure.concept.endswith("_margin_of_error") == key.endswith("M")
-        if key.endswith("M"):
-            assert "must not be added" in fact.measure.concept_evidence_notes
+        assert all(
+            c.unit == "count"
+            for c in fact.constraints
+            if c.variable == "household_size"
+        )
+        for name, shown in fact.dimension_labels.items():
+            assert shown.lower() in name.replace("_", " ") or "people 65" in shown
+        assert fact.geography.name == place_names[geo]
+        assert fact.entity.name == entity
+        assert fact.domain == domain
+        assert fact.survey_instrument == "ACS 1-year"
+        is_margin = key.endswith("M")
+        assert fact.measure.concept == f"census_acs.{entity}_count" + (
+            "_margin_of_error" if is_margin else ""
+        )
+        path = paths[key[:-1]]
+        assert fact.measure.source_concept == (
+            f"{title}: {path} ({'margin_of_error' if is_margin else 'estimate'})"
+        )
+        assert fact.layout.measure_label == (
+            f"{path}: {'Margin of error' if is_margin else 'Estimate'}"
+        )
+        if is_margin:
+            assert (
+                "MOEs must not be added across categories or geographies."
+                in fact.measure.concept_evidence_notes
+            )
         filters, constraints = expected_measures[key]
         assert fact.filters == filters
         assert {
@@ -214,7 +288,8 @@ def test_national_older_adults():
 
 @pytest.mark.parametrize("change", ["extra", "duplicate", "missing"])
 def test_refuse_column_drift(monkeypatch, change):
-    raw = json.loads((SOURCE / "acs1_2024_B11007_us.json").read_bytes())
+    folder = ROOT / "db/data/census/acs1_b11007_national_2024"
+    raw = json.loads((folder / "acs1_2024_B11007_us.json").read_bytes())
     for row in raw:
         if change == "missing":
             row.pop(2)

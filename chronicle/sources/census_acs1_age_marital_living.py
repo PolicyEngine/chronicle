@@ -71,7 +71,10 @@ def lines(root: Path, table: str):
             raise ValueError(f"Invalid label hierarchy at {row['Unique ID']}")
         stack[depth:] = [row["Label"].rstrip(":")]
         parent = index < len(rows) and int(rows[index]["Indent"]) > depth
-        kind = "total" if not depth else "subtotal" if parent else "detail"
+        # B09021 gives each arrangement for all adults and again in each age
+        # group, so its lines for all adults are sums of published lines too.
+        repeated = table == "B09021" and depth == 1
+        kind = "total" if not depth else "subtotal" if parent or repeated else "detail"
         universe = row["Universe"]
         filters = {}
 
