@@ -1,1 +1,1 @@
-Add USDA's FY2024 SNAP household characteristics, including national estimates and state and territory breakdowns by poverty status, composition, utility allowance and age.
+Add USDA's FY2024 SNAP household characteristics, with average monthly estimates from the Quality Control sample for the nation, states and territories. Tables give breakdowns by poverty status, composition, utility allowance and age.

@@ -32,7 +32,11 @@ def test_reproduction_and_manifests():
     spec = MANIFEST["files"][2024]
     assert hashlib.sha256(CSV.read_bytes()).hexdigest() == spec["sha256"]
     assert CSV.stat().st_size == spec["size_bytes"]
-    assert spec["storage"]["r2"]["uploaded"] is False
+    address = spec["storage"]["r2"]
+    key = f"raw/usda_snap/{PACKAGE}/2024/{spec['sha256']}/snap_fy2024.csv"
+    assert address["bucket"] == "ledger-raw"
+    assert address["key"] == key
+    assert address["uri"] == f"r2://ledger-raw/{key}"
     raw = yaml.safe_load(
         (DATA.with_name(DATA.name + "_raw_only") / "manifest.yaml").read_text()
     )
@@ -205,6 +209,126 @@ def test_reject_swapped_counts_and_bad_national_sum():
         check_totals(rows)
 
 
+@pytest.mark.parametrize(
+    "line,old,new",
+    [
+        (8, "household", "person"),
+        (56, "School-age", "Preschool-age"),
+        (101, "Preschool-age", "School-age"),
+        (130, "51 percent", "61 percent"),
+        (199, "Non-elderly", "Elderly"),
+        (269, "allowance", "income"),
+        (337, "Non-elderly", "Elderly"),
+        (13, None, None),
+        (68, None, None),
+    ],
+)
+def test_reject_damaged_headings_and_rows(line, old, new):
+    lines = TEXT.splitlines()
+    if old is None:
+        del lines[line - 1]
+    else:
+        assert old in lines[line - 1]
+        lines[line - 1] = lines[line - 1].replace(old, new)
+    with pytest.raises(ValueError):
+        transcribe("\n".join(lines), io.StringIO())
+
+
+def test_manifest_notes():
+    notes = " ".join(MANIFEST["notes"])
+    assert "National rows include Guam and the Virgin Islands." in notes
+    assert "D.3 (PDF page 140)" in notes
+    table = TEXT.split("Table D.3. Derivation")[1]
+    assert "Average monthly values" in table
+    rows = {}
+    for label in (
+        "Program dataa",
+        "Disaster Assistanceb",
+        "Smoothing the datac",
+        "Ineligible SNAP units",
+        "Edited SNAP QC database",
+    ):
+        line = next(
+            line for line in table.splitlines() if line.strip().startswith(label)
+        )
+        rows[label] = re.findall(r"\d{1,3}(?:,\d{3})+", line)
+    for label in ("Program dataa", "Edited SNAP QC database"):
+        households, people, dollars = rows[label]
+        assert f"{households} households, {people} participants and ${dollars}" in notes
+    assert f"{rows['Disaster Assistanceb'][0]} disaster assistance households" in notes
+    assert f"{rows['Ineligible SNAP units'][0]} ineligible households" in notes
+    assert f"smooth benefits by ${rows['Smoothing the datac'][0]}" in notes
+    children = {
+        r["row_label"]: int(r["number_thousands"])
+        for r in ROWS
+        if r["table"] == "A.14" and r["category"] == "Households"
+    }
+    parts = [
+        v
+        for k, v in children.items()
+        if k.startswith("Children / ") and k.count("/") == 1
+    ]
+    assert len(parts) == 3
+    assert children["Children"] - sum(parts) == 69
+    assert f"{sum(parts):,} thousand households, 69 thousand fewer" in notes
+    assert f"Children total of {children['Children']:,} thousand" in notes
+
+
+# Table B.3, in printed order, including DC and the two territories.
+STATE_CODES = """
+al01 ak02 az04 ar05 ca06 co08 ct09 de10 dc11 fl12 ga13 gu66 hi15 id16 il17
+in18 ia19 ks20 ky21 la22 me23 md24 ma25 mi26 mn27 ms28 mo29 mt30 ne31 nv32
+nh33 nj34 nm35 ny36 nc37 nd38 oh39 ok40 or41 pa42 ri44 sc45 sd46 tn47 tx48
+ut49 vt50 vi78 va51 wa53 wv54 wi55 wy56
+""".split()
+LINES = TEXT.splitlines()
+STATES = {
+    line.rsplit(None, 9)[0].strip(): code
+    for line, code in zip(LINES[134:187], STATE_CODES, strict=True)
+}
+
+
+def check_metadata(f, row, percent):
+    table, category = row["table"], row["category"]
+    if table.startswith("B") and row["row_label"] != "Total":
+        name = row["row_label"]
+        code = STATES[name]
+        assert f.geography.id == "0400000US" + code[2:]
+        assert f.geography.name == name
+        assert f.layout.groupby_value_id == code[:2]
+    else:
+        assert (f.geography.id, f.geography.name) == ("0100000US", "United States")
+
+    kind = "households"
+    if table == "B.14" or category == "Participants":
+        kind = "persons"
+    elif category == "Monthly benefits":
+        kind = "benefit_dollars"
+    if category == "Participants":
+        category = " ".join(line[70:92].strip() for line in LINES[5:9])
+    elif table in ("A.17", "B.5") and category != "All households":
+        heading = LINES[52 if table == "A.17" else 196].strip()
+        category = f"{heading} {category}"
+    assert f.filters["category"] == category
+    assert f.layout.measure_label == f"{category} ({'%' if percent else 'thousands'})"
+    assert f.entity.name == ("person" if kind == "persons" else "household")
+    assert f.entity.role == (
+        "snap_participant" if kind == "persons" else "snap_household"
+    )
+    base = "qc_average_monthly_" + kind
+    assert f.layout.measure_id == base + ("_percent" if percent else "")
+    suffix = "_column_share" if table.startswith("A") else "_row_share"
+    concept = "usda_snap." + base + (suffix if percent else "")
+    assert f.measure.concept == f.measure.source_concept == concept
+    assert f.aggregation.method == ("share" if percent else "mean")
+    notes = f.measure.concept_evidence_notes
+    assert f", {category}." in notes
+    assert (
+        "an average month in FY 2024 based on the SNAP Quality Control sample (Table D.3, PDF p. 140)."
+        in notes
+    )
+
+
 def test_facts_match_csv():
     assert validate_source_package(PACKAGE, year=2024).valid
     package = load_source_package(PACKAGE)
@@ -236,7 +360,7 @@ def test_facts_match_csv():
         assert Decimal(str(f.value)) == expected.pop(
             (cell.row_number, cell.column_number)
         )
-        assert f.filters["category"] == r["category"]
+        check_metadata(f, r, cell.column_number == 7)
         assert f.layout.groupby_value_label == r["row_label"]
         assert r["pdf_page"] in f.measure.concept_evidence_notes
         assert (f.period.type, f.period.value) == ("fiscal_year", 2024)
@@ -260,7 +384,8 @@ def test_definition_and_appendix_evidence():
     composition = age + [(52, 108, 142), (56, 508, 512)]
     income = [(52, 101, 106), (54, 292, 294)]
     expected = {
-        "a_14": composition + [(99, 538, 539), (101, 722, 723), (101, 727, 728)],
+        "a_14": composition
+        + [(54, 289, 290), (99, 538, 539), (101, 722, 723), (101, 727, 728)],
         "a_17": composition + income + [(99, 549, 552), (101, 704, 708)],
         "b_3": income,
         "b_5": composition + [(129, 846, 847)],
@@ -271,6 +396,11 @@ def test_definition_and_appendix_evidence():
         table = group.payload["record_set_id"].split(".")[2]
         rounding = [(129, 822, 822)] if table.startswith("b") else []
         for measure in group.payload["measures"]:
+            if table == "b_5":
+                assert (
+                    "Chronicle: Categories overlap."
+                    in measure["concept_evidence_notes"]
+                )
             for page, first, last in common + expected[table] + rounding:
                 phrase = " ".join(definitions[first - 1 : last])
                 assert f"PDF p. {page}: {phrase}" in measure["concept_evidence_notes"]

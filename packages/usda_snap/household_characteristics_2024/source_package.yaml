@@ -414,21 +414,25 @@ record_sets:
       value: Single-person households
       label: Single-person households
   measures:
-  - measure_id: number_thousands
+  - measure_id: qc_average_monthly_households
     label: Households (thousands)
     ordinal: 0
     column: F
     source_column_id: number_thousands
     expected_column_header_row: 1
     expected_column_header: number_thousands
-    concept: usda_snap.participating_households
-    source_concept: usda_snap.participating_households
+    concept: usda_snap.qc_average_monthly_households
+    source_concept: usda_snap.qc_average_monthly_households
     concept_relation: source_label
     concept_authority: usda_snap
     unit: count
-    aggregation: sum
+    aggregation: mean
     value_scale: 1000
-    concept_evidence_notes: 'Table A.14 (PDF pp. 79), Households. Participating SNAP households and members.
+    concept_evidence_notes: 'Table A.14 (PDF pp. 79), Households.
+      Chronicle: These estimates describe an average month in FY 2024 based on the SNAP Quality
+      Control sample (Table D.3, PDF p. 140).
+      PDF p. 54: Living alone. Individuals who reside in oneperson SNAP households (although other
+      individuals may live in the same residence).
       PDF p. 54: Household. Individuals who live in a residential unit and purchase and prepare food together.
       Spouses living together, and children younger than age 22 living with their parents must be considered
       a SNAP household, regardless of whether or not they purchase and prepare food together. PDF p. 51:
@@ -457,21 +461,25 @@ record_sets:
       the table total because a household may have more than one of the characteristics in the table.
       ee PDF p. 101: “Other households” refers to households not containing children, elderly individuals,
       or individuals with a disability.'
-  - measure_id: percent
+  - measure_id: qc_average_monthly_households_percent
     label: Households (%)
     ordinal: 1
     column: G
     source_column_id: percent
     expected_column_header_row: 1
     expected_column_header: percent
-    concept: usda_snap.participating_households_column_share
-    source_concept: usda_snap.participating_households_column_share
+    concept: usda_snap.qc_average_monthly_households_column_share
+    source_concept: usda_snap.qc_average_monthly_households_column_share
     concept_relation: source_label
     concept_authority: usda_snap
     unit: percent
     aggregation: share
     value_scale: 1
-    concept_evidence_notes: 'Table A.14 (PDF pp. 79), Households. Participating SNAP households and members.
+    concept_evidence_notes: 'Table A.14 (PDF pp. 79), Households.
+      Chronicle: These estimates describe an average month in FY 2024 based on the SNAP Quality
+      Control sample (Table D.3, PDF p. 140).
+      PDF p. 54: Living alone. Individuals who reside in oneperson SNAP households (although other
+      individuals may live in the same residence).
       PDF p. 54: Household. Individuals who live in a residential unit and purchase and prepare food together.
       Spouses living together, and children younger than age 22 living with their parents must be considered
       a SNAP household, regardless of whether or not they purchase and prepare food together. PDF p. 51:
@@ -517,12 +525,12 @@ record_sets:
   domain: supplemental_nutrition_assistance_program
   groupby_dimension: usda_snap.characteristic
   shared_filters:
-    category: Participants
+    category: 'Participants in households with household characteristic'
   shared_constraints:
   - variable: category
     operator: ==
-    value: Participants
-    label: Participants
+    value: 'Participants in households with household characteristic'
+    label: 'Participants in households with household characteristic'
   rows:
   - value_id: total
     label: Total
@@ -896,22 +904,26 @@ record_sets:
       value: Single-person households
       label: Single-person households
   measures:
-  - measure_id: number_thousands
-    label: Participants (thousands)
+  - measure_id: qc_average_monthly_persons
+    label: 'Participants in households with household characteristic (thousands)'
     ordinal: 0
     column: F
     source_column_id: number_thousands
     expected_column_header_row: 1
     expected_column_header: number_thousands
-    concept: usda_snap.participating_persons
-    source_concept: usda_snap.participating_persons
+    concept: usda_snap.qc_average_monthly_persons
+    source_concept: usda_snap.qc_average_monthly_persons
     concept_relation: source_label
     concept_authority: usda_snap
     unit: count
-    aggregation: sum
+    aggregation: mean
     value_scale: 1000
-    concept_evidence_notes: 'Table A.14 (PDF pp. 79), Participants. Participating SNAP households and
-      members. PDF p. 54: Household. Individuals who live in a residential unit and purchase and prepare
+    concept_evidence_notes: 'Table A.14 (PDF pp. 79), Participants in households with household characteristic.
+      Chronicle: These estimates describe an average month in FY 2024 based on the SNAP Quality
+      Control sample (Table D.3, PDF p. 140).
+      PDF p. 54: Living alone. Individuals who reside in oneperson SNAP households (although other
+      individuals may live in the same residence).
+      PDF p. 54: Household. Individuals who live in a residential unit and purchase and prepare
       food together. Spouses living together, and children younger than age 22 living with their parents
       must be considered a SNAP household, regardless of whether or not they purchase and prepare food
       together. PDF p. 51: Children. Individuals younger than age 18. PDF p. 53: Elderly individuals.
@@ -939,22 +951,26 @@ record_sets:
       does not match the table total because a household may have more than one of the characteristics
       in the table. ee PDF p. 101: “Other households” refers to households not containing children, elderly
       individuals, or individuals with a disability.'
-  - measure_id: percent
-    label: Participants (%)
+  - measure_id: qc_average_monthly_persons_percent
+    label: 'Participants in households with household characteristic (%)'
     ordinal: 1
     column: G
     source_column_id: percent
     expected_column_header_row: 1
     expected_column_header: percent
-    concept: usda_snap.participating_persons_column_share
-    source_concept: usda_snap.participating_persons_column_share
+    concept: usda_snap.qc_average_monthly_persons_column_share
+    source_concept: usda_snap.qc_average_monthly_persons_column_share
     concept_relation: source_label
     concept_authority: usda_snap
     unit: percent
     aggregation: share
     value_scale: 1
-    concept_evidence_notes: 'Table A.14 (PDF pp. 79), Participants. Participating SNAP households and
-      members. PDF p. 54: Household. Individuals who live in a residential unit and purchase and prepare
+    concept_evidence_notes: 'Table A.14 (PDF pp. 79), Participants in households with household characteristic.
+      Chronicle: These estimates describe an average month in FY 2024 based on the SNAP Quality
+      Control sample (Table D.3, PDF p. 140).
+      PDF p. 54: Living alone. Individuals who reside in oneperson SNAP households (although other
+      individuals may live in the same residence).
+      PDF p. 54: Household. Individuals who live in a residential unit and purchase and prepare
       food together. Spouses living together, and children younger than age 22 living with their parents
       must be considered a SNAP household, regardless of whether or not they purchase and prepare food
       together. PDF p. 51: Children. Individuals younger than age 18. PDF p. 53: Elderly individuals.
@@ -1378,22 +1394,26 @@ record_sets:
       value: Single-person households
       label: Single-person households
   measures:
-  - measure_id: number_thousands
+  - measure_id: qc_average_monthly_benefit_dollars
     label: Monthly benefits (thousands)
     ordinal: 0
     column: F
     source_column_id: number_thousands
     expected_column_header_row: 1
     expected_column_header: number_thousands
-    concept: usda_snap.monthly_benefits
-    source_concept: usda_snap.monthly_benefits
+    concept: usda_snap.qc_average_monthly_benefit_dollars
+    source_concept: usda_snap.qc_average_monthly_benefit_dollars
     concept_relation: source_label
     concept_authority: usda_snap
     unit: usd
-    aggregation: sum
+    aggregation: mean
     value_scale: 1000
-    concept_evidence_notes: 'Table A.14 (PDF pp. 79), Monthly benefits. Participating SNAP households
-      and members. PDF p. 54: Household. Individuals who live in a residential unit and purchase and prepare
+    concept_evidence_notes: 'Table A.14 (PDF pp. 79), Monthly benefits.
+      Chronicle: These estimates describe an average month in FY 2024 based on the SNAP Quality
+      Control sample (Table D.3, PDF p. 140).
+      PDF p. 54: Living alone. Individuals who reside in oneperson SNAP households (although other
+      individuals may live in the same residence).
+      PDF p. 54: Household. Individuals who live in a residential unit and purchase and prepare
       food together. Spouses living together, and children younger than age 22 living with their parents
       must be considered a SNAP household, regardless of whether or not they purchase and prepare food
       together. PDF p. 51: Children. Individuals younger than age 18. PDF p. 53: Elderly individuals.
@@ -1421,22 +1441,26 @@ record_sets:
       does not match the table total because a household may have more than one of the characteristics
       in the table. ee PDF p. 101: “Other households” refers to households not containing children, elderly
       individuals, or individuals with a disability.'
-  - measure_id: percent
+  - measure_id: qc_average_monthly_benefit_dollars_percent
     label: Monthly benefits (%)
     ordinal: 1
     column: G
     source_column_id: percent
     expected_column_header_row: 1
     expected_column_header: percent
-    concept: usda_snap.monthly_benefits_column_share
-    source_concept: usda_snap.monthly_benefits_column_share
+    concept: usda_snap.qc_average_monthly_benefit_dollars_column_share
+    source_concept: usda_snap.qc_average_monthly_benefit_dollars_column_share
     concept_relation: source_label
     concept_authority: usda_snap
     unit: percent
     aggregation: share
     value_scale: 1
-    concept_evidence_notes: 'Table A.14 (PDF pp. 79), Monthly benefits. Participating SNAP households
-      and members. PDF p. 54: Household. Individuals who live in a residential unit and purchase and prepare
+    concept_evidence_notes: 'Table A.14 (PDF pp. 79), Monthly benefits.
+      Chronicle: These estimates describe an average month in FY 2024 based on the SNAP Quality
+      Control sample (Table D.3, PDF p. 140).
+      PDF p. 54: Living alone. Individuals who reside in oneperson SNAP households (although other
+      individuals may live in the same residence).
+      PDF p. 54: Household. Individuals who live in a residential unit and purchase and prepare
       food together. Spouses living together, and children younger than age 22 living with their parents
       must be considered a SNAP household, regardless of whether or not they purchase and prepare food
       together. PDF p. 51: Children. Individuals younger than age 18. PDF p. 53: Elderly individuals.
@@ -2014,22 +2038,24 @@ record_sets:
       value: Household size / 6 or more people
       label: Household size / 6 or more people
   measures:
-  - measure_id: number_thousands
+  - measure_id: qc_average_monthly_households
     label: All households (thousands)
     ordinal: 0
     column: F
     source_column_id: number_thousands
     expected_column_header_row: 1
     expected_column_header: number_thousands
-    concept: usda_snap.participating_households
-    source_concept: usda_snap.participating_households
+    concept: usda_snap.qc_average_monthly_households
+    source_concept: usda_snap.qc_average_monthly_households
     concept_relation: source_label
     concept_authority: usda_snap
     unit: count
-    aggregation: sum
+    aggregation: mean
     value_scale: 1000
-    concept_evidence_notes: 'Table A.17 (PDF pp. 82, 83), All households. Participating SNAP households
-      and members. PDF p. 54: Household. Individuals who live in a residential unit and purchase and prepare
+    concept_evidence_notes: 'Table A.17 (PDF pp. 82, 83), All households.
+      Chronicle: These estimates describe an average month in FY 2024 based on the SNAP Quality
+      Control sample (Table D.3, PDF p. 140).
+      PDF p. 54: Household. Individuals who live in a residential unit and purchase and prepare
       food together. Spouses living together, and children younger than age 22 living with their parents
       must be considered a SNAP household, regardless of whether or not they purchase and prepare food
       together. PDF p. 51: Children. Individuals younger than age 18. PDF p. 53: Elderly individuals.
@@ -2064,22 +2090,24 @@ record_sets:
       households. Households with three or more people do not have a minimum benefit, so they may receive
       a benefit amount less than the one- and two-person household minimum. See Appendix Table C.6 for
       the FY 2024 minimum benefit values.'
-  - measure_id: percent
+  - measure_id: qc_average_monthly_households_percent
     label: All households (%)
     ordinal: 1
     column: G
     source_column_id: percent
     expected_column_header_row: 1
     expected_column_header: percent
-    concept: usda_snap.participating_households_column_share
-    source_concept: usda_snap.participating_households_column_share
+    concept: usda_snap.qc_average_monthly_households_column_share
+    source_concept: usda_snap.qc_average_monthly_households_column_share
     concept_relation: source_label
     concept_authority: usda_snap
     unit: percent
     aggregation: share
     value_scale: 1
-    concept_evidence_notes: 'Table A.17 (PDF pp. 82, 83), All households. Participating SNAP households
-      and members. PDF p. 54: Household. Individuals who live in a residential unit and purchase and prepare
+    concept_evidence_notes: 'Table A.17 (PDF pp. 82, 83), All households.
+      Chronicle: These estimates describe an average month in FY 2024 based on the SNAP Quality
+      Control sample (Table D.3, PDF p. 140).
+      PDF p. 54: Household. Individuals who live in a residential unit and purchase and prepare
       food together. Spouses living together, and children younger than age 22 living with their parents
       must be considered a SNAP household, regardless of whether or not they purchase and prepare food
       together. PDF p. 51: Children. Individuals younger than age 18. PDF p. 53: Elderly individuals.
@@ -2131,12 +2159,12 @@ record_sets:
   domain: supplemental_nutrition_assistance_program
   groupby_dimension: usda_snap.characteristic
   shared_filters:
-    category: Children
+    category: 'Households with: Children'
   shared_constraints:
   - variable: category
     operator: ==
-    value: Children
-    label: Children
+    value: 'Households with: Children'
+    label: 'Households with: Children'
   rows:
   - value_id: total
     label: Total
@@ -2664,22 +2692,24 @@ record_sets:
       value: Household size / 6 or more people
       label: Household size / 6 or more people
   measures:
-  - measure_id: number_thousands
-    label: Children (thousands)
+  - measure_id: qc_average_monthly_households
+    label: 'Households with: Children (thousands)'
     ordinal: 0
     column: F
     source_column_id: number_thousands
     expected_column_header_row: 1
     expected_column_header: number_thousands
-    concept: usda_snap.participating_households
-    source_concept: usda_snap.participating_households
+    concept: usda_snap.qc_average_monthly_households
+    source_concept: usda_snap.qc_average_monthly_households
     concept_relation: source_label
     concept_authority: usda_snap
     unit: count
-    aggregation: sum
+    aggregation: mean
     value_scale: 1000
-    concept_evidence_notes: 'Table A.17 (PDF pp. 82, 83), Children. Participating SNAP households and
-      members. PDF p. 54: Household. Individuals who live in a residential unit and purchase and prepare
+    concept_evidence_notes: 'Table A.17 (PDF pp. 82, 83), Households with: Children.
+      Chronicle: These estimates describe an average month in FY 2024 based on the SNAP Quality
+      Control sample (Table D.3, PDF p. 140).
+      PDF p. 54: Household. Individuals who live in a residential unit and purchase and prepare
       food together. Spouses living together, and children younger than age 22 living with their parents
       must be considered a SNAP household, regardless of whether or not they purchase and prepare food
       together. PDF p. 51: Children. Individuals younger than age 18. PDF p. 53: Elderly individuals.
@@ -2714,22 +2744,24 @@ record_sets:
       households. Households with three or more people do not have a minimum benefit, so they may receive
       a benefit amount less than the one- and two-person household minimum. See Appendix Table C.6 for
       the FY 2024 minimum benefit values.'
-  - measure_id: percent
-    label: Children (%)
+  - measure_id: qc_average_monthly_households_percent
+    label: 'Households with: Children (%)'
     ordinal: 1
     column: G
     source_column_id: percent
     expected_column_header_row: 1
     expected_column_header: percent
-    concept: usda_snap.participating_households_column_share
-    source_concept: usda_snap.participating_households_column_share
+    concept: usda_snap.qc_average_monthly_households_column_share
+    source_concept: usda_snap.qc_average_monthly_households_column_share
     concept_relation: source_label
     concept_authority: usda_snap
     unit: percent
     aggregation: share
     value_scale: 1
-    concept_evidence_notes: 'Table A.17 (PDF pp. 82, 83), Children. Participating SNAP households and
-      members. PDF p. 54: Household. Individuals who live in a residential unit and purchase and prepare
+    concept_evidence_notes: 'Table A.17 (PDF pp. 82, 83), Households with: Children.
+      Chronicle: These estimates describe an average month in FY 2024 based on the SNAP Quality
+      Control sample (Table D.3, PDF p. 140).
+      PDF p. 54: Household. Individuals who live in a residential unit and purchase and prepare
       food together. Spouses living together, and children younger than age 22 living with their parents
       must be considered a SNAP household, regardless of whether or not they purchase and prepare food
       together. PDF p. 51: Children. Individuals younger than age 18. PDF p. 53: Elderly individuals.
@@ -2781,12 +2813,12 @@ record_sets:
   domain: supplemental_nutrition_assistance_program
   groupby_dimension: usda_snap.characteristic
   shared_filters:
-    category: School-age children
+    category: 'Households with: School-age children'
   shared_constraints:
   - variable: category
     operator: ==
-    value: School-age children
-    label: School-age children
+    value: 'Households with: School-age children'
+    label: 'Households with: School-age children'
   rows:
   - value_id: total
     label: Total
@@ -3314,22 +3346,24 @@ record_sets:
       value: Household size / 6 or more people
       label: Household size / 6 or more people
   measures:
-  - measure_id: number_thousands
-    label: School-age children (thousands)
+  - measure_id: qc_average_monthly_households
+    label: 'Households with: School-age children (thousands)'
     ordinal: 0
     column: F
     source_column_id: number_thousands
     expected_column_header_row: 1
     expected_column_header: number_thousands
-    concept: usda_snap.participating_households
-    source_concept: usda_snap.participating_households
+    concept: usda_snap.qc_average_monthly_households
+    source_concept: usda_snap.qc_average_monthly_households
     concept_relation: source_label
     concept_authority: usda_snap
     unit: count
-    aggregation: sum
+    aggregation: mean
     value_scale: 1000
-    concept_evidence_notes: 'Table A.17 (PDF pp. 82, 83), School-age children. Participating SNAP households
-      and members. PDF p. 54: Household. Individuals who live in a residential unit and purchase and prepare
+    concept_evidence_notes: 'Table A.17 (PDF pp. 82, 83), Households with: School-age children.
+      Chronicle: These estimates describe an average month in FY 2024 based on the SNAP Quality
+      Control sample (Table D.3, PDF p. 140).
+      PDF p. 54: Household. Individuals who live in a residential unit and purchase and prepare
       food together. Spouses living together, and children younger than age 22 living with their parents
       must be considered a SNAP household, regardless of whether or not they purchase and prepare food
       together. PDF p. 51: Children. Individuals younger than age 18. PDF p. 53: Elderly individuals.
@@ -3364,22 +3398,24 @@ record_sets:
       households. Households with three or more people do not have a minimum benefit, so they may receive
       a benefit amount less than the one- and two-person household minimum. See Appendix Table C.6 for
       the FY 2024 minimum benefit values.'
-  - measure_id: percent
-    label: School-age children (%)
+  - measure_id: qc_average_monthly_households_percent
+    label: 'Households with: School-age children (%)'
     ordinal: 1
     column: G
     source_column_id: percent
     expected_column_header_row: 1
     expected_column_header: percent
-    concept: usda_snap.participating_households_column_share
-    source_concept: usda_snap.participating_households_column_share
+    concept: usda_snap.qc_average_monthly_households_column_share
+    source_concept: usda_snap.qc_average_monthly_households_column_share
     concept_relation: source_label
     concept_authority: usda_snap
     unit: percent
     aggregation: share
     value_scale: 1
-    concept_evidence_notes: 'Table A.17 (PDF pp. 82, 83), School-age children. Participating SNAP households
-      and members. PDF p. 54: Household. Individuals who live in a residential unit and purchase and prepare
+    concept_evidence_notes: 'Table A.17 (PDF pp. 82, 83), Households with: School-age children.
+      Chronicle: These estimates describe an average month in FY 2024 based on the SNAP Quality
+      Control sample (Table D.3, PDF p. 140).
+      PDF p. 54: Household. Individuals who live in a residential unit and purchase and prepare
       food together. Spouses living together, and children younger than age 22 living with their parents
       must be considered a SNAP household, regardless of whether or not they purchase and prepare food
       together. PDF p. 51: Children. Individuals younger than age 18. PDF p. 53: Elderly individuals.
@@ -3431,12 +3467,12 @@ record_sets:
   domain: supplemental_nutrition_assistance_program
   groupby_dimension: usda_snap.characteristic
   shared_filters:
-    category: Preschool-age children
+    category: 'Households with: Preschool-age children'
   shared_constraints:
   - variable: category
     operator: ==
-    value: Preschool-age children
-    label: Preschool-age children
+    value: 'Households with: Preschool-age children'
+    label: 'Households with: Preschool-age children'
   rows:
   - value_id: total
     label: Total
@@ -3964,22 +4000,24 @@ record_sets:
       value: Household size / 6 or more people
       label: Household size / 6 or more people
   measures:
-  - measure_id: number_thousands
-    label: Preschool-age children (thousands)
+  - measure_id: qc_average_monthly_households
+    label: 'Households with: Preschool-age children (thousands)'
     ordinal: 0
     column: F
     source_column_id: number_thousands
     expected_column_header_row: 1
     expected_column_header: number_thousands
-    concept: usda_snap.participating_households
-    source_concept: usda_snap.participating_households
+    concept: usda_snap.qc_average_monthly_households
+    source_concept: usda_snap.qc_average_monthly_households
     concept_relation: source_label
     concept_authority: usda_snap
     unit: count
-    aggregation: sum
+    aggregation: mean
     value_scale: 1000
-    concept_evidence_notes: 'Table A.17 (PDF pp. 82, 83), Preschool-age children. Participating SNAP households
-      and members. PDF p. 54: Household. Individuals who live in a residential unit and purchase and prepare
+    concept_evidence_notes: 'Table A.17 (PDF pp. 82, 83), Households with: Preschool-age children.
+      Chronicle: These estimates describe an average month in FY 2024 based on the SNAP Quality
+      Control sample (Table D.3, PDF p. 140).
+      PDF p. 54: Household. Individuals who live in a residential unit and purchase and prepare
       food together. Spouses living together, and children younger than age 22 living with their parents
       must be considered a SNAP household, regardless of whether or not they purchase and prepare food
       together. PDF p. 51: Children. Individuals younger than age 18. PDF p. 53: Elderly individuals.
@@ -4014,22 +4052,24 @@ record_sets:
       households. Households with three or more people do not have a minimum benefit, so they may receive
       a benefit amount less than the one- and two-person household minimum. See Appendix Table C.6 for
       the FY 2024 minimum benefit values.'
-  - measure_id: percent
-    label: Preschool-age children (%)
+  - measure_id: qc_average_monthly_households_percent
+    label: 'Households with: Preschool-age children (%)'
     ordinal: 1
     column: G
     source_column_id: percent
     expected_column_header_row: 1
     expected_column_header: percent
-    concept: usda_snap.participating_households_column_share
-    source_concept: usda_snap.participating_households_column_share
+    concept: usda_snap.qc_average_monthly_households_column_share
+    source_concept: usda_snap.qc_average_monthly_households_column_share
     concept_relation: source_label
     concept_authority: usda_snap
     unit: percent
     aggregation: share
     value_scale: 1
-    concept_evidence_notes: 'Table A.17 (PDF pp. 82, 83), Preschool-age children. Participating SNAP households
-      and members. PDF p. 54: Household. Individuals who live in a residential unit and purchase and prepare
+    concept_evidence_notes: 'Table A.17 (PDF pp. 82, 83), Households with: Preschool-age children.
+      Chronicle: These estimates describe an average month in FY 2024 based on the SNAP Quality
+      Control sample (Table D.3, PDF p. 140).
+      PDF p. 54: Household. Individuals who live in a residential unit and purchase and prepare
       food together. Spouses living together, and children younger than age 22 living with their parents
       must be considered a SNAP household, regardless of whether or not they purchase and prepare food
       together. PDF p. 51: Children. Individuals younger than age 18. PDF p. 53: Elderly individuals.
@@ -4081,12 +4121,12 @@ record_sets:
   domain: supplemental_nutrition_assistance_program
   groupby_dimension: usda_snap.characteristic
   shared_filters:
-    category: Elderly individuals
+    category: 'Households with: Elderly individuals'
   shared_constraints:
   - variable: category
     operator: ==
-    value: Elderly individuals
-    label: Elderly individuals
+    value: 'Households with: Elderly individuals'
+    label: 'Households with: Elderly individuals'
   rows:
   - value_id: total
     label: Total
@@ -4614,22 +4654,24 @@ record_sets:
       value: Household size / 6 or more people
       label: Household size / 6 or more people
   measures:
-  - measure_id: number_thousands
-    label: Elderly individuals (thousands)
+  - measure_id: qc_average_monthly_households
+    label: 'Households with: Elderly individuals (thousands)'
     ordinal: 0
     column: F
     source_column_id: number_thousands
     expected_column_header_row: 1
     expected_column_header: number_thousands
-    concept: usda_snap.participating_households
-    source_concept: usda_snap.participating_households
+    concept: usda_snap.qc_average_monthly_households
+    source_concept: usda_snap.qc_average_monthly_households
     concept_relation: source_label
     concept_authority: usda_snap
     unit: count
-    aggregation: sum
+    aggregation: mean
     value_scale: 1000
-    concept_evidence_notes: 'Table A.17 (PDF pp. 82, 83), Elderly individuals. Participating SNAP households
-      and members. PDF p. 54: Household. Individuals who live in a residential unit and purchase and prepare
+    concept_evidence_notes: 'Table A.17 (PDF pp. 82, 83), Households with: Elderly individuals.
+      Chronicle: These estimates describe an average month in FY 2024 based on the SNAP Quality
+      Control sample (Table D.3, PDF p. 140).
+      PDF p. 54: Household. Individuals who live in a residential unit and purchase and prepare
       food together. Spouses living together, and children younger than age 22 living with their parents
       must be considered a SNAP household, regardless of whether or not they purchase and prepare food
       together. PDF p. 51: Children. Individuals younger than age 18. PDF p. 53: Elderly individuals.
@@ -4664,22 +4706,24 @@ record_sets:
       households. Households with three or more people do not have a minimum benefit, so they may receive
       a benefit amount less than the one- and two-person household minimum. See Appendix Table C.6 for
       the FY 2024 minimum benefit values.'
-  - measure_id: percent
-    label: Elderly individuals (%)
+  - measure_id: qc_average_monthly_households_percent
+    label: 'Households with: Elderly individuals (%)'
     ordinal: 1
     column: G
     source_column_id: percent
     expected_column_header_row: 1
     expected_column_header: percent
-    concept: usda_snap.participating_households_column_share
-    source_concept: usda_snap.participating_households_column_share
+    concept: usda_snap.qc_average_monthly_households_column_share
+    source_concept: usda_snap.qc_average_monthly_households_column_share
     concept_relation: source_label
     concept_authority: usda_snap
     unit: percent
     aggregation: share
     value_scale: 1
-    concept_evidence_notes: 'Table A.17 (PDF pp. 82, 83), Elderly individuals. Participating SNAP households
-      and members. PDF p. 54: Household. Individuals who live in a residential unit and purchase and prepare
+    concept_evidence_notes: 'Table A.17 (PDF pp. 82, 83), Households with: Elderly individuals.
+      Chronicle: These estimates describe an average month in FY 2024 based on the SNAP Quality
+      Control sample (Table D.3, PDF p. 140).
+      PDF p. 54: Household. Individuals who live in a residential unit and purchase and prepare
       food together. Spouses living together, and children younger than age 22 living with their parents
       must be considered a SNAP household, regardless of whether or not they purchase and prepare food
       together. PDF p. 51: Children. Individuals younger than age 18. PDF p. 53: Elderly individuals.
@@ -4731,12 +4775,12 @@ record_sets:
   domain: supplemental_nutrition_assistance_program
   groupby_dimension: usda_snap.characteristic
   shared_filters:
-    category: Non-elderly individuals with a disability
+    category: 'Households with: Non-elderly individuals with a disability'
   shared_constraints:
   - variable: category
     operator: ==
-    value: Non-elderly individuals with a disability
-    label: Non-elderly individuals with a disability
+    value: 'Households with: Non-elderly individuals with a disability'
+    label: 'Households with: Non-elderly individuals with a disability'
   rows:
   - value_id: total
     label: Total
@@ -5264,22 +5308,24 @@ record_sets:
       value: Household size / 6 or more people
       label: Household size / 6 or more people
   measures:
-  - measure_id: number_thousands
-    label: Non-elderly individuals with a disability (thousands)
+  - measure_id: qc_average_monthly_households
+    label: 'Households with: Non-elderly individuals with a disability (thousands)'
     ordinal: 0
     column: F
     source_column_id: number_thousands
     expected_column_header_row: 1
     expected_column_header: number_thousands
-    concept: usda_snap.participating_households
-    source_concept: usda_snap.participating_households
+    concept: usda_snap.qc_average_monthly_households
+    source_concept: usda_snap.qc_average_monthly_households
     concept_relation: source_label
     concept_authority: usda_snap
     unit: count
-    aggregation: sum
+    aggregation: mean
     value_scale: 1000
-    concept_evidence_notes: 'Table A.17 (PDF pp. 82, 83), Non-elderly individuals with a disability. Participating
-      SNAP households and members. PDF p. 54: Household. Individuals who live in a residential unit and
+    concept_evidence_notes: 'Table A.17 (PDF pp. 82, 83), Households with: Non-elderly individuals with a disability.
+      Chronicle: These estimates describe an average month in FY 2024 based on the SNAP Quality
+      Control sample (Table D.3, PDF p. 140).
+      PDF p. 54: Household. Individuals who live in a residential unit and
       purchase and prepare food together. Spouses living together, and children younger than age 22 living
       with their parents must be considered a SNAP household, regardless of whether or not they purchase
       and prepare food together. PDF p. 51: Children. Individuals younger than age 18. PDF p. 53: Elderly
@@ -5314,22 +5360,24 @@ record_sets:
       of the maximum benefit for single-person households. Households with three or more people do not
       have a minimum benefit, so they may receive a benefit amount less than the one- and two-person household
       minimum. See Appendix Table C.6 for the FY 2024 minimum benefit values.'
-  - measure_id: percent
-    label: Non-elderly individuals with a disability (%)
+  - measure_id: qc_average_monthly_households_percent
+    label: 'Households with: Non-elderly individuals with a disability (%)'
     ordinal: 1
     column: G
     source_column_id: percent
     expected_column_header_row: 1
     expected_column_header: percent
-    concept: usda_snap.participating_households_column_share
-    source_concept: usda_snap.participating_households_column_share
+    concept: usda_snap.qc_average_monthly_households_column_share
+    source_concept: usda_snap.qc_average_monthly_households_column_share
     concept_relation: source_label
     concept_authority: usda_snap
     unit: percent
     aggregation: share
     value_scale: 1
-    concept_evidence_notes: 'Table A.17 (PDF pp. 82, 83), Non-elderly individuals with a disability. Participating
-      SNAP households and members. PDF p. 54: Household. Individuals who live in a residential unit and
+    concept_evidence_notes: 'Table A.17 (PDF pp. 82, 83), Households with: Non-elderly individuals with a disability.
+      Chronicle: These estimates describe an average month in FY 2024 based on the SNAP Quality
+      Control sample (Table D.3, PDF p. 140).
+      PDF p. 54: Household. Individuals who live in a residential unit and
       purchase and prepare food together. Spouses living together, and children younger than age 22 living
       with their parents must be considered a SNAP household, regardless of whether or not they purchase
       and prepare food together. PDF p. 51: Children. Individuals younger than age 18. PDF p. 53: Elderly
@@ -5381,12 +5429,12 @@ record_sets:
   domain: supplemental_nutrition_assistance_program
   groupby_dimension: usda_snap.characteristic
   shared_filters:
-    category: Elderly individuals or individuals with a disability
+    category: 'Households with: Elderly individuals or individuals with a disability'
   shared_constraints:
   - variable: category
     operator: ==
-    value: Elderly individuals or individuals with a disability
-    label: Elderly individuals or individuals with a disability
+    value: 'Households with: Elderly individuals or individuals with a disability'
+    label: 'Households with: Elderly individuals or individuals with a disability'
   rows:
   - value_id: total
     label: Total
@@ -5914,22 +5962,24 @@ record_sets:
       value: Household size / 6 or more people
       label: Household size / 6 or more people
   measures:
-  - measure_id: number_thousands
-    label: Elderly individuals or individuals with a disability (thousands)
+  - measure_id: qc_average_monthly_households
+    label: 'Households with: Elderly individuals or individuals with a disability (thousands)'
     ordinal: 0
     column: F
     source_column_id: number_thousands
     expected_column_header_row: 1
     expected_column_header: number_thousands
-    concept: usda_snap.participating_households
-    source_concept: usda_snap.participating_households
+    concept: usda_snap.qc_average_monthly_households
+    source_concept: usda_snap.qc_average_monthly_households
     concept_relation: source_label
     concept_authority: usda_snap
     unit: count
-    aggregation: sum
+    aggregation: mean
     value_scale: 1000
-    concept_evidence_notes: 'Table A.17 (PDF pp. 82, 83), Elderly individuals or individuals with a disability.
-      Participating SNAP households and members. PDF p. 54: Household. Individuals who live in a residential
+    concept_evidence_notes: 'Table A.17 (PDF pp. 82, 83), Households with: Elderly individuals or individuals with a disability.
+      Chronicle: These estimates describe an average month in FY 2024 based on the SNAP Quality
+      Control sample (Table D.3, PDF p. 140).
+      PDF p. 54: Household. Individuals who live in a residential
       unit and purchase and prepare food together. Spouses living together, and children younger than
       age 22 living with their parents must be considered a SNAP household, regardless of whether or not
       they purchase and prepare food together. PDF p. 51: Children. Individuals younger than age 18. PDF
@@ -5964,22 +6014,24 @@ record_sets:
       is equal to 8 percent of the maximum benefit for single-person households. Households with three
       or more people do not have a minimum benefit, so they may receive a benefit amount less than the
       one- and two-person household minimum. See Appendix Table C.6 for the FY 2024 minimum benefit values.'
-  - measure_id: percent
-    label: Elderly individuals or individuals with a disability (%)
+  - measure_id: qc_average_monthly_households_percent
+    label: 'Households with: Elderly individuals or individuals with a disability (%)'
     ordinal: 1
     column: G
     source_column_id: percent
     expected_column_header_row: 1
     expected_column_header: percent
-    concept: usda_snap.participating_households_column_share
-    source_concept: usda_snap.participating_households_column_share
+    concept: usda_snap.qc_average_monthly_households_column_share
+    source_concept: usda_snap.qc_average_monthly_households_column_share
     concept_relation: source_label
     concept_authority: usda_snap
     unit: percent
     aggregation: share
     value_scale: 1
-    concept_evidence_notes: 'Table A.17 (PDF pp. 82, 83), Elderly individuals or individuals with a disability.
-      Participating SNAP households and members. PDF p. 54: Household. Individuals who live in a residential
+    concept_evidence_notes: 'Table A.17 (PDF pp. 82, 83), Households with: Elderly individuals or individuals with a disability.
+      Chronicle: These estimates describe an average month in FY 2024 based on the SNAP Quality
+      Control sample (Table D.3, PDF p. 140).
+      PDF p. 54: Household. Individuals who live in a residential
       unit and purchase and prepare food together. Spouses living together, and children younger than
       age 22 living with their parents must be considered a SNAP household, regardless of whether or not
       they purchase and prepare food together. PDF p. 51: Children. Individuals younger than age 18. PDF
@@ -6629,29 +6681,31 @@ record_sets:
     geography_name: Wyoming
     geography_vintage: current
   measures:
-  - measure_id: number_thousands
+  - measure_id: qc_average_monthly_households
     label: All households (thousands)
     ordinal: 0
     column: F
     source_column_id: number_thousands
     expected_column_header_row: 1
     expected_column_header: number_thousands
-    concept: usda_snap.participating_households
-    source_concept: usda_snap.participating_households
+    concept: usda_snap.qc_average_monthly_households
+    source_concept: usda_snap.qc_average_monthly_households
     concept_relation: source_label
     concept_authority: usda_snap
     unit: count
-    aggregation: sum
+    aggregation: mean
     value_scale: 1000
-    concept_evidence_notes: 'Table B.3 (PDF pp. 109), All households. Participating SNAP households and
-      members. PDF p. 54: Household. Individuals who live in a residential unit and purchase and prepare
+    concept_evidence_notes: 'Table B.3 (PDF pp. 109), All households.
+      Chronicle: These estimates describe an average month in FY 2024 based on the SNAP Quality
+      Control sample (Table D.3, PDF p. 140).
+      PDF p. 54: Household. Individuals who live in a residential unit and purchase and prepare
       food together. Spouses living together, and children younger than age 22 living with their parents
       must be considered a SNAP household, regardless of whether or not they purchase and prepare food
       together. PDF p. 52: Countable income. All earned or unearned income that is counted toward gross
       income. This includes most cash income (with the exception of specific types of income, such as
       loans) and excludes most noncash income or in-kind benefits. See also Gross income limit. PDF p.
       54: Gross income. Total monthly countable income of a household in dollars, before applying deductions.
-      Gross countable income relative to poverty guidelines. The four income bands partition households.
+      Chronicle: Gross countable income relative to poverty guidelines. The four income bands partition households.
       Appendix B a PDF p. 129: Due to rounding, some individual categories may not match the table total.'
 - record_set_id: usda_snap.fy2024.b_3.zero_gross_income
   provenance_class: survey_aggregate
@@ -7268,53 +7322,57 @@ record_sets:
     geography_name: Wyoming
     geography_vintage: current
   measures:
-  - measure_id: number_thousands
+  - measure_id: qc_average_monthly_households
     label: Zero gross income (thousands)
     ordinal: 0
     column: F
     source_column_id: number_thousands
     expected_column_header_row: 1
     expected_column_header: number_thousands
-    concept: usda_snap.participating_households
-    source_concept: usda_snap.participating_households
+    concept: usda_snap.qc_average_monthly_households
+    source_concept: usda_snap.qc_average_monthly_households
     concept_relation: source_label
     concept_authority: usda_snap
     unit: count
-    aggregation: sum
+    aggregation: mean
     value_scale: 1000
-    concept_evidence_notes: 'Table B.3 (PDF pp. 109), Zero gross income. Participating SNAP households
-      and members. PDF p. 54: Household. Individuals who live in a residential unit and purchase and prepare
+    concept_evidence_notes: 'Table B.3 (PDF pp. 109), Zero gross income.
+      Chronicle: These estimates describe an average month in FY 2024 based on the SNAP Quality
+      Control sample (Table D.3, PDF p. 140).
+      PDF p. 54: Household. Individuals who live in a residential unit and purchase and prepare
       food together. Spouses living together, and children younger than age 22 living with their parents
       must be considered a SNAP household, regardless of whether or not they purchase and prepare food
       together. PDF p. 52: Countable income. All earned or unearned income that is counted toward gross
       income. This includes most cash income (with the exception of specific types of income, such as
       loans) and excludes most noncash income or in-kind benefits. See also Gross income limit. PDF p.
       54: Gross income. Total monthly countable income of a household in dollars, before applying deductions.
-      Gross countable income relative to poverty guidelines. The four income bands partition households.
+      Chronicle: Gross countable income relative to poverty guidelines. The four income bands partition households.
       Appendix B a PDF p. 129: Due to rounding, some individual categories may not match the table total.'
-  - measure_id: percent
+  - measure_id: qc_average_monthly_households_percent
     label: Zero gross income (%)
     ordinal: 1
     column: G
     source_column_id: percent
     expected_column_header_row: 1
     expected_column_header: percent
-    concept: usda_snap.participating_households_row_share
-    source_concept: usda_snap.participating_households_row_share
+    concept: usda_snap.qc_average_monthly_households_row_share
+    source_concept: usda_snap.qc_average_monthly_households_row_share
     concept_relation: source_label
     concept_authority: usda_snap
     unit: percent
     aggregation: share
     value_scale: 1
-    concept_evidence_notes: 'Table B.3 (PDF pp. 109), Zero gross income. Participating SNAP households
-      and members. PDF p. 54: Household. Individuals who live in a residential unit and purchase and prepare
+    concept_evidence_notes: 'Table B.3 (PDF pp. 109), Zero gross income.
+      Chronicle: These estimates describe an average month in FY 2024 based on the SNAP Quality
+      Control sample (Table D.3, PDF p. 140).
+      PDF p. 54: Household. Individuals who live in a residential unit and purchase and prepare
       food together. Spouses living together, and children younger than age 22 living with their parents
       must be considered a SNAP household, regardless of whether or not they purchase and prepare food
       together. PDF p. 52: Countable income. All earned or unearned income that is counted toward gross
       income. This includes most cash income (with the exception of specific types of income, such as
       loans) and excludes most noncash income or in-kind benefits. See also Gross income limit. PDF p.
       54: Gross income. Total monthly countable income of a household in dollars, before applying deductions.
-      Gross countable income relative to poverty guidelines. The four income bands partition households.
+      Chronicle: Gross countable income relative to poverty guidelines. The four income bands partition households.
       Appendix B a PDF p. 129: Due to rounding, some individual categories may not match the table total.'
 - record_set_id: usda_snap.fy2024.b_3.1_to_50_percent
   provenance_class: survey_aggregate
@@ -7931,53 +7989,57 @@ record_sets:
     geography_name: Wyoming
     geography_vintage: current
   measures:
-  - measure_id: number_thousands
+  - measure_id: qc_average_monthly_households
     label: 1 to 50 percent (thousands)
     ordinal: 0
     column: F
     source_column_id: number_thousands
     expected_column_header_row: 1
     expected_column_header: number_thousands
-    concept: usda_snap.participating_households
-    source_concept: usda_snap.participating_households
+    concept: usda_snap.qc_average_monthly_households
+    source_concept: usda_snap.qc_average_monthly_households
     concept_relation: source_label
     concept_authority: usda_snap
     unit: count
-    aggregation: sum
+    aggregation: mean
     value_scale: 1000
-    concept_evidence_notes: 'Table B.3 (PDF pp. 109), 1 to 50 percent. Participating SNAP households and
-      members. PDF p. 54: Household. Individuals who live in a residential unit and purchase and prepare
+    concept_evidence_notes: 'Table B.3 (PDF pp. 109), 1 to 50 percent.
+      Chronicle: These estimates describe an average month in FY 2024 based on the SNAP Quality
+      Control sample (Table D.3, PDF p. 140).
+      PDF p. 54: Household. Individuals who live in a residential unit and purchase and prepare
       food together. Spouses living together, and children younger than age 22 living with their parents
       must be considered a SNAP household, regardless of whether or not they purchase and prepare food
       together. PDF p. 52: Countable income. All earned or unearned income that is counted toward gross
       income. This includes most cash income (with the exception of specific types of income, such as
       loans) and excludes most noncash income or in-kind benefits. See also Gross income limit. PDF p.
       54: Gross income. Total monthly countable income of a household in dollars, before applying deductions.
-      Gross countable income relative to poverty guidelines. The four income bands partition households.
+      Chronicle: Gross countable income relative to poverty guidelines. The four income bands partition households.
       Appendix B a PDF p. 129: Due to rounding, some individual categories may not match the table total.'
-  - measure_id: percent
+  - measure_id: qc_average_monthly_households_percent
     label: 1 to 50 percent (%)
     ordinal: 1
     column: G
     source_column_id: percent
     expected_column_header_row: 1
     expected_column_header: percent
-    concept: usda_snap.participating_households_row_share
-    source_concept: usda_snap.participating_households_row_share
+    concept: usda_snap.qc_average_monthly_households_row_share
+    source_concept: usda_snap.qc_average_monthly_households_row_share
     concept_relation: source_label
     concept_authority: usda_snap
     unit: percent
     aggregation: share
     value_scale: 1
-    concept_evidence_notes: 'Table B.3 (PDF pp. 109), 1 to 50 percent. Participating SNAP households and
-      members. PDF p. 54: Household. Individuals who live in a residential unit and purchase and prepare
+    concept_evidence_notes: 'Table B.3 (PDF pp. 109), 1 to 50 percent.
+      Chronicle: These estimates describe an average month in FY 2024 based on the SNAP Quality
+      Control sample (Table D.3, PDF p. 140).
+      PDF p. 54: Household. Individuals who live in a residential unit and purchase and prepare
       food together. Spouses living together, and children younger than age 22 living with their parents
       must be considered a SNAP household, regardless of whether or not they purchase and prepare food
       together. PDF p. 52: Countable income. All earned or unearned income that is counted toward gross
       income. This includes most cash income (with the exception of specific types of income, such as
       loans) and excludes most noncash income or in-kind benefits. See also Gross income limit. PDF p.
       54: Gross income. Total monthly countable income of a household in dollars, before applying deductions.
-      Gross countable income relative to poverty guidelines. The four income bands partition households.
+      Chronicle: Gross countable income relative to poverty guidelines. The four income bands partition households.
       Appendix B a PDF p. 129: Due to rounding, some individual categories may not match the table total.'
 - record_set_id: usda_snap.fy2024.b_3.51_to_100_percent
   provenance_class: survey_aggregate
@@ -8594,53 +8656,57 @@ record_sets:
     geography_name: Wyoming
     geography_vintage: current
   measures:
-  - measure_id: number_thousands
+  - measure_id: qc_average_monthly_households
     label: 51 to 100 percent (thousands)
     ordinal: 0
     column: F
     source_column_id: number_thousands
     expected_column_header_row: 1
     expected_column_header: number_thousands
-    concept: usda_snap.participating_households
-    source_concept: usda_snap.participating_households
+    concept: usda_snap.qc_average_monthly_households
+    source_concept: usda_snap.qc_average_monthly_households
     concept_relation: source_label
     concept_authority: usda_snap
     unit: count
-    aggregation: sum
+    aggregation: mean
     value_scale: 1000
-    concept_evidence_notes: 'Table B.3 (PDF pp. 109), 51 to 100 percent. Participating SNAP households
-      and members. PDF p. 54: Household. Individuals who live in a residential unit and purchase and prepare
+    concept_evidence_notes: 'Table B.3 (PDF pp. 109), 51 to 100 percent.
+      Chronicle: These estimates describe an average month in FY 2024 based on the SNAP Quality
+      Control sample (Table D.3, PDF p. 140).
+      PDF p. 54: Household. Individuals who live in a residential unit and purchase and prepare
       food together. Spouses living together, and children younger than age 22 living with their parents
       must be considered a SNAP household, regardless of whether or not they purchase and prepare food
       together. PDF p. 52: Countable income. All earned or unearned income that is counted toward gross
       income. This includes most cash income (with the exception of specific types of income, such as
       loans) and excludes most noncash income or in-kind benefits. See also Gross income limit. PDF p.
       54: Gross income. Total monthly countable income of a household in dollars, before applying deductions.
-      Gross countable income relative to poverty guidelines. The four income bands partition households.
+      Chronicle: Gross countable income relative to poverty guidelines. The four income bands partition households.
       Appendix B a PDF p. 129: Due to rounding, some individual categories may not match the table total.'
-  - measure_id: percent
+  - measure_id: qc_average_monthly_households_percent
     label: 51 to 100 percent (%)
     ordinal: 1
     column: G
     source_column_id: percent
     expected_column_header_row: 1
     expected_column_header: percent
-    concept: usda_snap.participating_households_row_share
-    source_concept: usda_snap.participating_households_row_share
+    concept: usda_snap.qc_average_monthly_households_row_share
+    source_concept: usda_snap.qc_average_monthly_households_row_share
     concept_relation: source_label
     concept_authority: usda_snap
     unit: percent
     aggregation: share
     value_scale: 1
-    concept_evidence_notes: 'Table B.3 (PDF pp. 109), 51 to 100 percent. Participating SNAP households
-      and members. PDF p. 54: Household. Individuals who live in a residential unit and purchase and prepare
+    concept_evidence_notes: 'Table B.3 (PDF pp. 109), 51 to 100 percent.
+      Chronicle: These estimates describe an average month in FY 2024 based on the SNAP Quality
+      Control sample (Table D.3, PDF p. 140).
+      PDF p. 54: Household. Individuals who live in a residential unit and purchase and prepare
       food together. Spouses living together, and children younger than age 22 living with their parents
       must be considered a SNAP household, regardless of whether or not they purchase and prepare food
       together. PDF p. 52: Countable income. All earned or unearned income that is counted toward gross
       income. This includes most cash income (with the exception of specific types of income, such as
       loans) and excludes most noncash income or in-kind benefits. See also Gross income limit. PDF p.
       54: Gross income. Total monthly countable income of a household in dollars, before applying deductions.
-      Gross countable income relative to poverty guidelines. The four income bands partition households.
+      Chronicle: Gross countable income relative to poverty guidelines. The four income bands partition households.
       Appendix B a PDF p. 129: Due to rounding, some individual categories may not match the table total.'
 - record_set_id: usda_snap.fy2024.b_3.101_percent_or_more
   provenance_class: survey_aggregate
@@ -9257,53 +9323,57 @@ record_sets:
     geography_name: Wyoming
     geography_vintage: current
   measures:
-  - measure_id: number_thousands
+  - measure_id: qc_average_monthly_households
     label: 101 percent or more (thousands)
     ordinal: 0
     column: F
     source_column_id: number_thousands
     expected_column_header_row: 1
     expected_column_header: number_thousands
-    concept: usda_snap.participating_households
-    source_concept: usda_snap.participating_households
+    concept: usda_snap.qc_average_monthly_households
+    source_concept: usda_snap.qc_average_monthly_households
     concept_relation: source_label
     concept_authority: usda_snap
     unit: count
-    aggregation: sum
+    aggregation: mean
     value_scale: 1000
-    concept_evidence_notes: 'Table B.3 (PDF pp. 109), 101 percent or more. Participating SNAP households
-      and members. PDF p. 54: Household. Individuals who live in a residential unit and purchase and prepare
+    concept_evidence_notes: 'Table B.3 (PDF pp. 109), 101 percent or more.
+      Chronicle: These estimates describe an average month in FY 2024 based on the SNAP Quality
+      Control sample (Table D.3, PDF p. 140).
+      PDF p. 54: Household. Individuals who live in a residential unit and purchase and prepare
       food together. Spouses living together, and children younger than age 22 living with their parents
       must be considered a SNAP household, regardless of whether or not they purchase and prepare food
       together. PDF p. 52: Countable income. All earned or unearned income that is counted toward gross
       income. This includes most cash income (with the exception of specific types of income, such as
       loans) and excludes most noncash income or in-kind benefits. See also Gross income limit. PDF p.
       54: Gross income. Total monthly countable income of a household in dollars, before applying deductions.
-      Gross countable income relative to poverty guidelines. The four income bands partition households.
+      Chronicle: Gross countable income relative to poverty guidelines. The four income bands partition households.
       Appendix B a PDF p. 129: Due to rounding, some individual categories may not match the table total.'
-  - measure_id: percent
+  - measure_id: qc_average_monthly_households_percent
     label: 101 percent or more (%)
     ordinal: 1
     column: G
     source_column_id: percent
     expected_column_header_row: 1
     expected_column_header: percent
-    concept: usda_snap.participating_households_row_share
-    source_concept: usda_snap.participating_households_row_share
+    concept: usda_snap.qc_average_monthly_households_row_share
+    source_concept: usda_snap.qc_average_monthly_households_row_share
     concept_relation: source_label
     concept_authority: usda_snap
     unit: percent
     aggregation: share
     value_scale: 1
-    concept_evidence_notes: 'Table B.3 (PDF pp. 109), 101 percent or more. Participating SNAP households
-      and members. PDF p. 54: Household. Individuals who live in a residential unit and purchase and prepare
+    concept_evidence_notes: 'Table B.3 (PDF pp. 109), 101 percent or more.
+      Chronicle: These estimates describe an average month in FY 2024 based on the SNAP Quality
+      Control sample (Table D.3, PDF p. 140).
+      PDF p. 54: Household. Individuals who live in a residential unit and purchase and prepare
       food together. Spouses living together, and children younger than age 22 living with their parents
       must be considered a SNAP household, regardless of whether or not they purchase and prepare food
       together. PDF p. 52: Countable income. All earned or unearned income that is counted toward gross
       income. This includes most cash income (with the exception of specific types of income, such as
       loans) and excludes most noncash income or in-kind benefits. See also Gross income limit. PDF p.
       54: Gross income. Total monthly countable income of a household in dollars, before applying deductions.
-      Gross countable income relative to poverty guidelines. The four income bands partition households.
+      Chronicle: Gross countable income relative to poverty guidelines. The four income bands partition households.
       Appendix B a PDF p. 129: Due to rounding, some individual categories may not match the table total.'
 - record_set_id: usda_snap.fy2024.b_5.children
   provenance_class: survey_aggregate
@@ -9322,12 +9392,12 @@ record_sets:
   domain: supplemental_nutrition_assistance_program
   groupby_dimension: usda_snap.state_or_territory
   shared_filters:
-    category: Children
+    category: 'Households with: Children'
   shared_constraints:
   - variable: category
     operator: ==
-    value: Children
-    label: Children
+    value: 'Households with: Children'
+    label: 'Households with: Children'
   rows:
   - value_id: total
     label: Total
@@ -9920,21 +9990,23 @@ record_sets:
     geography_name: Wyoming
     geography_vintage: current
   measures:
-  - measure_id: number_thousands
-    label: Children (thousands)
+  - measure_id: qc_average_monthly_households
+    label: 'Households with: Children (thousands)'
     ordinal: 0
     column: F
     source_column_id: number_thousands
     expected_column_header_row: 1
     expected_column_header: number_thousands
-    concept: usda_snap.participating_households
-    source_concept: usda_snap.participating_households
+    concept: usda_snap.qc_average_monthly_households
+    source_concept: usda_snap.qc_average_monthly_households
     concept_relation: source_label
     concept_authority: usda_snap
     unit: count
-    aggregation: sum
+    aggregation: mean
     value_scale: 1000
-    concept_evidence_notes: 'Table B.5 (PDF pp. 111), Children. Participating SNAP households and members.
+    concept_evidence_notes: 'Table B.5 (PDF pp. 111), Households with: Children.
+      Chronicle: These estimates describe an average month in FY 2024 based on the SNAP Quality
+      Control sample (Table D.3, PDF p. 140).
       PDF p. 54: Household. Individuals who live in a residential unit and purchase and prepare food together.
       Spouses living together, and children younger than age 22 living with their parents must be considered
       a SNAP household, regardless of whether or not they purchase and prepare food together. PDF p. 51:
@@ -9957,25 +10029,27 @@ record_sets:
       such as work registration status, hours worked, or type of income received; or (4) were in a single-person
       household and received Social Security income. PDF p. 56: Single adult with children households.
       SNAP households with exactly one participating person age 18 or older, no spouse, and at least one
-      person younger than age 18. Categories overlap. Appendix B e PDF p. 129: With some exceptions, adult
+      person younger than age 18. Chronicle: Categories overlap. Appendix B e PDF p. 129: With some exceptions, adult
       SNAP participants age 18 to 52 a disability in childless households are subject to work requirements
-      and a time limit. The heading specifies without a disability. Appendix B a PDF p. 129: Due to rounding,
+      and a time limit. Chronicle: The heading specifies without a disability. Appendix B a PDF p. 129: Due to rounding,
       some individual categories may not match the table total.'
-  - measure_id: percent
-    label: Children (%)
+  - measure_id: qc_average_monthly_households_percent
+    label: 'Households with: Children (%)'
     ordinal: 1
     column: G
     source_column_id: percent
     expected_column_header_row: 1
     expected_column_header: percent
-    concept: usda_snap.participating_households_row_share
-    source_concept: usda_snap.participating_households_row_share
+    concept: usda_snap.qc_average_monthly_households_row_share
+    source_concept: usda_snap.qc_average_monthly_households_row_share
     concept_relation: source_label
     concept_authority: usda_snap
     unit: percent
     aggregation: share
     value_scale: 1
-    concept_evidence_notes: 'Table B.5 (PDF pp. 111), Children. Participating SNAP households and members.
+    concept_evidence_notes: 'Table B.5 (PDF pp. 111), Households with: Children.
+      Chronicle: These estimates describe an average month in FY 2024 based on the SNAP Quality
+      Control sample (Table D.3, PDF p. 140).
       PDF p. 54: Household. Individuals who live in a residential unit and purchase and prepare food together.
       Spouses living together, and children younger than age 22 living with their parents must be considered
       a SNAP household, regardless of whether or not they purchase and prepare food together. PDF p. 51:
@@ -9998,9 +10072,9 @@ record_sets:
       such as work registration status, hours worked, or type of income received; or (4) were in a single-person
       household and received Social Security income. PDF p. 56: Single adult with children households.
       SNAP households with exactly one participating person age 18 or older, no spouse, and at least one
-      person younger than age 18. Categories overlap. Appendix B e PDF p. 129: With some exceptions, adult
+      person younger than age 18. Chronicle: Categories overlap. Appendix B e PDF p. 129: With some exceptions, adult
       SNAP participants age 18 to 52 a disability in childless households are subject to work requirements
-      and a time limit. The heading specifies without a disability. Appendix B a PDF p. 129: Due to rounding,
+      and a time limit. Chronicle: The heading specifies without a disability. Appendix B a PDF p. 129: Due to rounding,
       some individual categories may not match the table total.'
 - record_set_id: usda_snap.fy2024.b_5.elderly_individuals
   provenance_class: survey_aggregate
@@ -10019,12 +10093,12 @@ record_sets:
   domain: supplemental_nutrition_assistance_program
   groupby_dimension: usda_snap.state_or_territory
   shared_filters:
-    category: Elderly individuals
+    category: 'Households with: Elderly individuals'
   shared_constraints:
   - variable: category
     operator: ==
-    value: Elderly individuals
-    label: Elderly individuals
+    value: 'Households with: Elderly individuals'
+    label: 'Households with: Elderly individuals'
   rows:
   - value_id: total
     label: Total
@@ -10617,22 +10691,24 @@ record_sets:
     geography_name: Wyoming
     geography_vintage: current
   measures:
-  - measure_id: number_thousands
-    label: Elderly individuals (thousands)
+  - measure_id: qc_average_monthly_households
+    label: 'Households with: Elderly individuals (thousands)'
     ordinal: 0
     column: F
     source_column_id: number_thousands
     expected_column_header_row: 1
     expected_column_header: number_thousands
-    concept: usda_snap.participating_households
-    source_concept: usda_snap.participating_households
+    concept: usda_snap.qc_average_monthly_households
+    source_concept: usda_snap.qc_average_monthly_households
     concept_relation: source_label
     concept_authority: usda_snap
     unit: count
-    aggregation: sum
+    aggregation: mean
     value_scale: 1000
-    concept_evidence_notes: 'Table B.5 (PDF pp. 111), Elderly individuals. Participating SNAP households
-      and members. PDF p. 54: Household. Individuals who live in a residential unit and purchase and prepare
+    concept_evidence_notes: 'Table B.5 (PDF pp. 111), Households with: Elderly individuals.
+      Chronicle: These estimates describe an average month in FY 2024 based on the SNAP Quality
+      Control sample (Table D.3, PDF p. 140).
+      PDF p. 54: Household. Individuals who live in a residential unit and purchase and prepare
       food together. Spouses living together, and children younger than age 22 living with their parents
       must be considered a SNAP household, regardless of whether or not they purchase and prepare food
       together. PDF p. 51: Children. Individuals younger than age 18. PDF p. 53: Elderly individuals.
@@ -10654,26 +10730,28 @@ record_sets:
       of disability such as work registration status, hours worked, or type of income received; or (4)
       were in a single-person household and received Social Security income. PDF p. 56: Single adult with
       children households. SNAP households with exactly one participating person age 18 or older, no spouse,
-      and at least one person younger than age 18. Categories overlap. Appendix B e PDF p. 129: With some
+      and at least one person younger than age 18. Chronicle: Categories overlap. Appendix B e PDF p. 129: With some
       exceptions, adult SNAP participants age 18 to 52 a disability in childless households are subject
-      to work requirements and a time limit. The heading specifies without a disability. Appendix B a
+      to work requirements and a time limit. Chronicle: The heading specifies without a disability. Appendix B a
       PDF p. 129: Due to rounding, some individual categories may not match the table total.'
-  - measure_id: percent
-    label: Elderly individuals (%)
+  - measure_id: qc_average_monthly_households_percent
+    label: 'Households with: Elderly individuals (%)'
     ordinal: 1
     column: G
     source_column_id: percent
     expected_column_header_row: 1
     expected_column_header: percent
-    concept: usda_snap.participating_households_row_share
-    source_concept: usda_snap.participating_households_row_share
+    concept: usda_snap.qc_average_monthly_households_row_share
+    source_concept: usda_snap.qc_average_monthly_households_row_share
     concept_relation: source_label
     concept_authority: usda_snap
     unit: percent
     aggregation: share
     value_scale: 1
-    concept_evidence_notes: 'Table B.5 (PDF pp. 111), Elderly individuals. Participating SNAP households
-      and members. PDF p. 54: Household. Individuals who live in a residential unit and purchase and prepare
+    concept_evidence_notes: 'Table B.5 (PDF pp. 111), Households with: Elderly individuals.
+      Chronicle: These estimates describe an average month in FY 2024 based on the SNAP Quality
+      Control sample (Table D.3, PDF p. 140).
+      PDF p. 54: Household. Individuals who live in a residential unit and purchase and prepare
       food together. Spouses living together, and children younger than age 22 living with their parents
       must be considered a SNAP household, regardless of whether or not they purchase and prepare food
       together. PDF p. 51: Children. Individuals younger than age 18. PDF p. 53: Elderly individuals.
@@ -10695,9 +10773,9 @@ record_sets:
       of disability such as work registration status, hours worked, or type of income received; or (4)
       were in a single-person household and received Social Security income. PDF p. 56: Single adult with
       children households. SNAP households with exactly one participating person age 18 or older, no spouse,
-      and at least one person younger than age 18. Categories overlap. Appendix B e PDF p. 129: With some
+      and at least one person younger than age 18. Chronicle: Categories overlap. Appendix B e PDF p. 129: With some
       exceptions, adult SNAP participants age 18 to 52 a disability in childless households are subject
-      to work requirements and a time limit. The heading specifies without a disability. Appendix B a
+      to work requirements and a time limit. Chronicle: The heading specifies without a disability. Appendix B a
       PDF p. 129: Due to rounding, some individual categories may not match the table total.'
 - record_set_id: usda_snap.fy2024.b_5.non_elderly_individuals_with_a_disability
   provenance_class: survey_aggregate
@@ -10716,12 +10794,12 @@ record_sets:
   domain: supplemental_nutrition_assistance_program
   groupby_dimension: usda_snap.state_or_territory
   shared_filters:
-    category: Non-elderly individuals with a disability
+    category: 'Households with: Non-elderly individuals with a disability'
   shared_constraints:
   - variable: category
     operator: ==
-    value: Non-elderly individuals with a disability
-    label: Non-elderly individuals with a disability
+    value: 'Households with: Non-elderly individuals with a disability'
+    label: 'Households with: Non-elderly individuals with a disability'
   rows:
   - value_id: total
     label: Total
@@ -11314,22 +11392,24 @@ record_sets:
     geography_name: Wyoming
     geography_vintage: current
   measures:
-  - measure_id: number_thousands
-    label: Non-elderly individuals with a disability (thousands)
+  - measure_id: qc_average_monthly_households
+    label: 'Households with: Non-elderly individuals with a disability (thousands)'
     ordinal: 0
     column: F
     source_column_id: number_thousands
     expected_column_header_row: 1
     expected_column_header: number_thousands
-    concept: usda_snap.participating_households
-    source_concept: usda_snap.participating_households
+    concept: usda_snap.qc_average_monthly_households
+    source_concept: usda_snap.qc_average_monthly_households
     concept_relation: source_label
     concept_authority: usda_snap
     unit: count
-    aggregation: sum
+    aggregation: mean
     value_scale: 1000
-    concept_evidence_notes: 'Table B.5 (PDF pp. 111), Non-elderly individuals with a disability. Participating
-      SNAP households and members. PDF p. 54: Household. Individuals who live in a residential unit and
+    concept_evidence_notes: 'Table B.5 (PDF pp. 111), Households with: Non-elderly individuals with a disability.
+      Chronicle: These estimates describe an average month in FY 2024 based on the SNAP Quality
+      Control sample (Table D.3, PDF p. 140).
+      PDF p. 54: Household. Individuals who live in a residential unit and
       purchase and prepare food together. Spouses living together, and children younger than age 22 living
       with their parents must be considered a SNAP household, regardless of whether or not they purchase
       and prepare food together. PDF p. 51: Children. Individuals younger than age 18. PDF p. 53: Elderly
@@ -11351,27 +11431,29 @@ record_sets:
       drug felon, and some indication of disability such as work registration status, hours worked, or
       type of income received; or (4) were in a single-person household and received Social Security income.
       PDF p. 56: Single adult with children households. SNAP households with exactly one participating
-      person age 18 or older, no spouse, and at least one person younger than age 18. Categories overlap.
+      person age 18 or older, no spouse, and at least one person younger than age 18. Chronicle: Categories overlap.
       Appendix B e PDF p. 129: With some exceptions, adult SNAP participants age 18 to 52 a disability
-      in childless households are subject to work requirements and a time limit. The heading specifies
+      in childless households are subject to work requirements and a time limit. Chronicle: The heading specifies
       without a disability. Appendix B a PDF p. 129: Due to rounding, some individual categories may not
       match the table total.'
-  - measure_id: percent
-    label: Non-elderly individuals with a disability (%)
+  - measure_id: qc_average_monthly_households_percent
+    label: 'Households with: Non-elderly individuals with a disability (%)'
     ordinal: 1
     column: G
     source_column_id: percent
     expected_column_header_row: 1
     expected_column_header: percent
-    concept: usda_snap.participating_households_row_share
-    source_concept: usda_snap.participating_households_row_share
+    concept: usda_snap.qc_average_monthly_households_row_share
+    source_concept: usda_snap.qc_average_monthly_households_row_share
     concept_relation: source_label
     concept_authority: usda_snap
     unit: percent
     aggregation: share
     value_scale: 1
-    concept_evidence_notes: 'Table B.5 (PDF pp. 111), Non-elderly individuals with a disability. Participating
-      SNAP households and members. PDF p. 54: Household. Individuals who live in a residential unit and
+    concept_evidence_notes: 'Table B.5 (PDF pp. 111), Households with: Non-elderly individuals with a disability.
+      Chronicle: These estimates describe an average month in FY 2024 based on the SNAP Quality
+      Control sample (Table D.3, PDF p. 140).
+      PDF p. 54: Household. Individuals who live in a residential unit and
       purchase and prepare food together. Spouses living together, and children younger than age 22 living
       with their parents must be considered a SNAP household, regardless of whether or not they purchase
       and prepare food together. PDF p. 51: Children. Individuals younger than age 18. PDF p. 53: Elderly
@@ -11393,9 +11475,9 @@ record_sets:
       drug felon, and some indication of disability such as work registration status, hours worked, or
       type of income received; or (4) were in a single-person household and received Social Security income.
       PDF p. 56: Single adult with children households. SNAP households with exactly one participating
-      person age 18 or older, no spouse, and at least one person younger than age 18. Categories overlap.
+      person age 18 or older, no spouse, and at least one person younger than age 18. Chronicle: Categories overlap.
       Appendix B e PDF p. 129: With some exceptions, adult SNAP participants age 18 to 52 a disability
-      in childless households are subject to work requirements and a time limit. The heading specifies
+      in childless households are subject to work requirements and a time limit. Chronicle: The heading specifies
       without a disability. Appendix B a PDF p. 129: Due to rounding, some individual categories may not
       match the table total.'
 - record_set_id: usda_snap.fy2024.b_5.elderly_individuals_or_individuals_with_a_disability
@@ -11415,12 +11497,12 @@ record_sets:
   domain: supplemental_nutrition_assistance_program
   groupby_dimension: usda_snap.state_or_territory
   shared_filters:
-    category: Elderly individuals or individuals with a disability
+    category: 'Households with: Elderly individuals or individuals with a disability'
   shared_constraints:
   - variable: category
     operator: ==
-    value: Elderly individuals or individuals with a disability
-    label: Elderly individuals or individuals with a disability
+    value: 'Households with: Elderly individuals or individuals with a disability'
+    label: 'Households with: Elderly individuals or individuals with a disability'
   rows:
   - value_id: total
     label: Total
@@ -12013,22 +12095,24 @@ record_sets:
     geography_name: Wyoming
     geography_vintage: current
   measures:
-  - measure_id: number_thousands
-    label: Elderly individuals or individuals with a disability (thousands)
+  - measure_id: qc_average_monthly_households
+    label: 'Households with: Elderly individuals or individuals with a disability (thousands)'
     ordinal: 0
     column: F
     source_column_id: number_thousands
     expected_column_header_row: 1
     expected_column_header: number_thousands
-    concept: usda_snap.participating_households
-    source_concept: usda_snap.participating_households
+    concept: usda_snap.qc_average_monthly_households
+    source_concept: usda_snap.qc_average_monthly_households
     concept_relation: source_label
     concept_authority: usda_snap
     unit: count
-    aggregation: sum
+    aggregation: mean
     value_scale: 1000
-    concept_evidence_notes: 'Table B.5 (PDF pp. 111), Elderly individuals or individuals with a disability.
-      Participating SNAP households and members. PDF p. 54: Household. Individuals who live in a residential
+    concept_evidence_notes: 'Table B.5 (PDF pp. 111), Households with: Elderly individuals or individuals with a disability.
+      Chronicle: These estimates describe an average month in FY 2024 based on the SNAP Quality
+      Control sample (Table D.3, PDF p. 140).
+      PDF p. 54: Household. Individuals who live in a residential
       unit and purchase and prepare food together. Spouses living together, and children younger than
       age 22 living with their parents must be considered a SNAP household, regardless of whether or not
       they purchase and prepare food together. PDF p. 51: Children. Individuals younger than age 18. PDF
@@ -12051,26 +12135,28 @@ record_sets:
       worked, or type of income received; or (4) were in a single-person household and received Social
       Security income. PDF p. 56: Single adult with children households. SNAP households with exactly
       one participating person age 18 or older, no spouse, and at least one person younger than age 18.
-      Categories overlap. Appendix B e PDF p. 129: With some exceptions, adult SNAP participants age 18
+      Chronicle: Categories overlap. Appendix B e PDF p. 129: With some exceptions, adult SNAP participants age 18
       to 52 a disability in childless households are subject to work requirements and a time limit. The
       heading specifies without a disability. Appendix B a PDF p. 129: Due to rounding, some individual
       categories may not match the table total.'
-  - measure_id: percent
-    label: Elderly individuals or individuals with a disability (%)
+  - measure_id: qc_average_monthly_households_percent
+    label: 'Households with: Elderly individuals or individuals with a disability (%)'
     ordinal: 1
     column: G
     source_column_id: percent
     expected_column_header_row: 1
     expected_column_header: percent
-    concept: usda_snap.participating_households_row_share
-    source_concept: usda_snap.participating_households_row_share
+    concept: usda_snap.qc_average_monthly_households_row_share
+    source_concept: usda_snap.qc_average_monthly_households_row_share
     concept_relation: source_label
     concept_authority: usda_snap
     unit: percent
     aggregation: share
     value_scale: 1
-    concept_evidence_notes: 'Table B.5 (PDF pp. 111), Elderly individuals or individuals with a disability.
-      Participating SNAP households and members. PDF p. 54: Household. Individuals who live in a residential
+    concept_evidence_notes: 'Table B.5 (PDF pp. 111), Households with: Elderly individuals or individuals with a disability.
+      Chronicle: These estimates describe an average month in FY 2024 based on the SNAP Quality
+      Control sample (Table D.3, PDF p. 140).
+      PDF p. 54: Household. Individuals who live in a residential
       unit and purchase and prepare food together. Spouses living together, and children younger than
       age 22 living with their parents must be considered a SNAP household, regardless of whether or not
       they purchase and prepare food together. PDF p. 51: Children. Individuals younger than age 18. PDF
@@ -12093,7 +12179,7 @@ record_sets:
       worked, or type of income received; or (4) were in a single-person household and received Social
       Security income. PDF p. 56: Single adult with children households. SNAP households with exactly
       one participating person age 18 or older, no spouse, and at least one person younger than age 18.
-      Categories overlap. Appendix B e PDF p. 129: With some exceptions, adult SNAP participants age 18
+      Chronicle: Categories overlap. Appendix B e PDF p. 129: With some exceptions, adult SNAP participants age 18
       to 52 a disability in childless households are subject to work requirements and a time limit. The
       heading specifies without a disability. Appendix B a PDF p. 129: Due to rounding, some individual
       categories may not match the table total.'
@@ -12114,12 +12200,12 @@ record_sets:
   domain: supplemental_nutrition_assistance_program
   groupby_dimension: usda_snap.state_or_territory
   shared_filters:
-    category: Single adults with children
+    category: 'Households with: Single adults with children'
   shared_constraints:
   - variable: category
     operator: ==
-    value: Single adults with children
-    label: Single adults with children
+    value: 'Households with: Single adults with children'
+    label: 'Households with: Single adults with children'
   rows:
   - value_id: total
     label: Total
@@ -12712,22 +12798,24 @@ record_sets:
     geography_name: Wyoming
     geography_vintage: current
   measures:
-  - measure_id: number_thousands
-    label: Single adults with children (thousands)
+  - measure_id: qc_average_monthly_households
+    label: 'Households with: Single adults with children (thousands)'
     ordinal: 0
     column: F
     source_column_id: number_thousands
     expected_column_header_row: 1
     expected_column_header: number_thousands
-    concept: usda_snap.participating_households
-    source_concept: usda_snap.participating_households
+    concept: usda_snap.qc_average_monthly_households
+    source_concept: usda_snap.qc_average_monthly_households
     concept_relation: source_label
     concept_authority: usda_snap
     unit: count
-    aggregation: sum
+    aggregation: mean
     value_scale: 1000
-    concept_evidence_notes: 'Table B.5 (PDF pp. 111), Single adults with children. Participating SNAP
-      households and members. PDF p. 54: Household. Individuals who live in a residential unit and purchase
+    concept_evidence_notes: 'Table B.5 (PDF pp. 111), Households with: Single adults with children.
+      Chronicle: These estimates describe an average month in FY 2024 based on the SNAP Quality
+      Control sample (Table D.3, PDF p. 140).
+      PDF p. 54: Household. Individuals who live in a residential unit and purchase
       and prepare food together. Spouses living together, and children younger than age 22 living with
       their parents must be considered a SNAP household, regardless of whether or not they purchase and
       prepare food together. PDF p. 51: Children. Individuals younger than age 18. PDF p. 53: Elderly
@@ -12749,27 +12837,29 @@ record_sets:
       drug felon, and some indication of disability such as work registration status, hours worked, or
       type of income received; or (4) were in a single-person household and received Social Security income.
       PDF p. 56: Single adult with children households. SNAP households with exactly one participating
-      person age 18 or older, no spouse, and at least one person younger than age 18. Categories overlap.
+      person age 18 or older, no spouse, and at least one person younger than age 18. Chronicle: Categories overlap.
       Appendix B e PDF p. 129: With some exceptions, adult SNAP participants age 18 to 52 a disability
-      in childless households are subject to work requirements and a time limit. The heading specifies
+      in childless households are subject to work requirements and a time limit. Chronicle: The heading specifies
       without a disability. Appendix B a PDF p. 129: Due to rounding, some individual categories may not
       match the table total.'
-  - measure_id: percent
-    label: Single adults with children (%)
+  - measure_id: qc_average_monthly_households_percent
+    label: 'Households with: Single adults with children (%)'
     ordinal: 1
     column: G
     source_column_id: percent
     expected_column_header_row: 1
     expected_column_header: percent
-    concept: usda_snap.participating_households_row_share
-    source_concept: usda_snap.participating_households_row_share
+    concept: usda_snap.qc_average_monthly_households_row_share
+    source_concept: usda_snap.qc_average_monthly_households_row_share
     concept_relation: source_label
     concept_authority: usda_snap
     unit: percent
     aggregation: share
     value_scale: 1
-    concept_evidence_notes: 'Table B.5 (PDF pp. 111), Single adults with children. Participating SNAP
-      households and members. PDF p. 54: Household. Individuals who live in a residential unit and purchase
+    concept_evidence_notes: 'Table B.5 (PDF pp. 111), Households with: Single adults with children.
+      Chronicle: These estimates describe an average month in FY 2024 based on the SNAP Quality
+      Control sample (Table D.3, PDF p. 140).
+      PDF p. 54: Household. Individuals who live in a residential unit and purchase
       and prepare food together. Spouses living together, and children younger than age 22 living with
       their parents must be considered a SNAP household, regardless of whether or not they purchase and
       prepare food together. PDF p. 51: Children. Individuals younger than age 18. PDF p. 53: Elderly
@@ -12791,9 +12881,9 @@ record_sets:
       drug felon, and some indication of disability such as work registration status, hours worked, or
       type of income received; or (4) were in a single-person household and received Social Security income.
       PDF p. 56: Single adult with children households. SNAP households with exactly one participating
-      person age 18 or older, no spouse, and at least one person younger than age 18. Categories overlap.
+      person age 18 or older, no spouse, and at least one person younger than age 18. Chronicle: Categories overlap.
       Appendix B e PDF p. 129: With some exceptions, adult SNAP participants age 18 to 52 a disability
-      in childless households are subject to work requirements and a time limit. The heading specifies
+      in childless households are subject to work requirements and a time limit. Chronicle: The heading specifies
       without a disability. Appendix B a PDF p. 129: Due to rounding, some individual categories may not
       match the table total.'
 - record_set_id: usda_snap.fy2024.b_5.adults_age_18_52_without_a_disability_in_childless_households
@@ -12813,12 +12903,12 @@ record_sets:
   domain: supplemental_nutrition_assistance_program
   groupby_dimension: usda_snap.state_or_territory
   shared_filters:
-    category: Adults age 18–52 without a disability in childless households
+    category: 'Households with: Adults age 18–52 without a disability in childless households'
   shared_constraints:
   - variable: category
     operator: ==
-    value: Adults age 18–52 without a disability in childless households
-    label: Adults age 18–52 without a disability in childless households
+    value: 'Households with: Adults age 18–52 without a disability in childless households'
+    label: 'Households with: Adults age 18–52 without a disability in childless households'
   rows:
   - value_id: total
     label: Total
@@ -13411,22 +13501,24 @@ record_sets:
     geography_name: Wyoming
     geography_vintage: current
   measures:
-  - measure_id: number_thousands
-    label: Adults age 18–52 without a disability in childless households (thousands)
+  - measure_id: qc_average_monthly_households
+    label: 'Households with: Adults age 18–52 without a disability in childless households (thousands)'
     ordinal: 0
     column: F
     source_column_id: number_thousands
     expected_column_header_row: 1
     expected_column_header: number_thousands
-    concept: usda_snap.participating_households
-    source_concept: usda_snap.participating_households
+    concept: usda_snap.qc_average_monthly_households
+    source_concept: usda_snap.qc_average_monthly_households
     concept_relation: source_label
     concept_authority: usda_snap
     unit: count
-    aggregation: sum
+    aggregation: mean
     value_scale: 1000
-    concept_evidence_notes: 'Table B.5 (PDF pp. 111), Adults age 18–52 without a disability in childless
-      households. Participating SNAP households and members. PDF p. 54: Household. Individuals who live
+    concept_evidence_notes: 'Table B.5 (PDF pp. 111), Households with: Adults age 18–52 without a disability in childless households.
+      Chronicle: These estimates describe an average month in FY 2024 based on the SNAP Quality
+      Control sample (Table D.3, PDF p. 140).
+      PDF p. 54: Household. Individuals who live
       in a residential unit and purchase and prepare food together. Spouses living together, and children
       younger than age 22 living with their parents must be considered a SNAP household, regardless of
       whether or not they purchase and prepare food together. PDF p. 51: Children. Individuals younger
@@ -13449,26 +13541,28 @@ record_sets:
       worked, or type of income received; or (4) were in a single-person household and received Social
       Security income. PDF p. 56: Single adult with children households. SNAP households with exactly
       one participating person age 18 or older, no spouse, and at least one person younger than age 18.
-      Categories overlap. Appendix B e PDF p. 129: With some exceptions, adult SNAP participants age 18
+      Chronicle: Categories overlap. Appendix B e PDF p. 129: With some exceptions, adult SNAP participants age 18
       to 52 a disability in childless households are subject to work requirements and a time limit. The
       heading specifies without a disability. Appendix B a PDF p. 129: Due to rounding, some individual
       categories may not match the table total.'
-  - measure_id: percent
-    label: Adults age 18–52 without a disability in childless households (%)
+  - measure_id: qc_average_monthly_households_percent
+    label: 'Households with: Adults age 18–52 without a disability in childless households (%)'
     ordinal: 1
     column: G
     source_column_id: percent
     expected_column_header_row: 1
     expected_column_header: percent
-    concept: usda_snap.participating_households_row_share
-    source_concept: usda_snap.participating_households_row_share
+    concept: usda_snap.qc_average_monthly_households_row_share
+    source_concept: usda_snap.qc_average_monthly_households_row_share
     concept_relation: source_label
     concept_authority: usda_snap
     unit: percent
     aggregation: share
     value_scale: 1
-    concept_evidence_notes: 'Table B.5 (PDF pp. 111), Adults age 18–52 without a disability in childless
-      households. Participating SNAP households and members. PDF p. 54: Household. Individuals who live
+    concept_evidence_notes: 'Table B.5 (PDF pp. 111), Households with: Adults age 18–52 without a disability in childless households.
+      Chronicle: These estimates describe an average month in FY 2024 based on the SNAP Quality
+      Control sample (Table D.3, PDF p. 140).
+      PDF p. 54: Household. Individuals who live
       in a residential unit and purchase and prepare food together. Spouses living together, and children
       younger than age 22 living with their parents must be considered a SNAP household, regardless of
       whether or not they purchase and prepare food together. PDF p. 51: Children. Individuals younger
@@ -13491,7 +13585,7 @@ record_sets:
       worked, or type of income received; or (4) were in a single-person household and received Social
       Security income. PDF p. 56: Single adult with children households. SNAP households with exactly
       one participating person age 18 or older, no spouse, and at least one person younger than age 18.
-      Categories overlap. Appendix B e PDF p. 129: With some exceptions, adult SNAP participants age 18
+      Chronicle: Categories overlap. Appendix B e PDF p. 129: With some exceptions, adult SNAP participants age 18
       to 52 a disability in childless households are subject to work requirements and a time limit. The
       heading specifies without a disability. Appendix B a PDF p. 129: Due to rounding, some individual
       categories may not match the table total.'
@@ -14110,22 +14204,24 @@ record_sets:
     geography_name: Wyoming
     geography_vintage: current
   measures:
-  - measure_id: number_thousands
+  - measure_id: qc_average_monthly_households
     label: All households (thousands)
     ordinal: 0
     column: F
     source_column_id: number_thousands
     expected_column_header_row: 1
     expected_column_header: number_thousands
-    concept: usda_snap.participating_households
-    source_concept: usda_snap.participating_households
+    concept: usda_snap.qc_average_monthly_households
+    source_concept: usda_snap.qc_average_monthly_households
     concept_relation: source_label
     concept_authority: usda_snap
     unit: count
-    aggregation: sum
+    aggregation: mean
     value_scale: 1000
-    concept_evidence_notes: 'Table B.11 (PDF pp. 117), All households. Participating SNAP households and
-      members. PDF p. 54: Household. Individuals who live in a residential unit and purchase and prepare
+    concept_evidence_notes: 'Table B.11 (PDF pp. 117), All households.
+      Chronicle: These estimates describe an average month in FY 2024 based on the SNAP Quality
+      Control sample (Table D.3, PDF p. 140).
+      PDF p. 54: Household. Individuals who live in a residential unit and purchase and prepare
       food together. Spouses living together, and children younger than age 22 living with their parents
       must be considered a SNAP household, regardless of whether or not they purchase and prepare food
       together. PDF p. 56: Standard utility allowance (SUA). Specified dollar amounts set by State agencies
@@ -14134,7 +14230,7 @@ record_sets:
       households receiving a standard SSI-CAP benefit are excluded from this category. In addition, because
       their net income is calculated using program-specific rules, 23,368 MFIP households are excluded.
       Thus, the average values are based on fewer households than the number of total SNAP households
-      shown in Appendix Table A.1. These groups omit 302,182 households. A dash means no sample data (PDF
+      shown in Appendix Table A.1. Chronicle: These groups omit 302,182 households. A dash means no sample data (PDF
       p. 130). Appendix B a PDF p. 129: Due to rounding, some individual categories may not match the
       table total.'
 - record_set_id: usda_snap.fy2024.b_11.heating_cooling_sua
@@ -14741,22 +14837,24 @@ record_sets:
     geography_name: Wyoming
     geography_vintage: current
   measures:
-  - measure_id: number_thousands
+  - measure_id: qc_average_monthly_households
     label: Heating/cooling SUA (thousands)
     ordinal: 0
     column: F
     source_column_id: number_thousands
     expected_column_header_row: 1
     expected_column_header: number_thousands
-    concept: usda_snap.participating_households
-    source_concept: usda_snap.participating_households
+    concept: usda_snap.qc_average_monthly_households
+    source_concept: usda_snap.qc_average_monthly_households
     concept_relation: source_label
     concept_authority: usda_snap
     unit: count
-    aggregation: sum
+    aggregation: mean
     value_scale: 1000
-    concept_evidence_notes: 'Table B.11 (PDF pp. 117), Heating/cooling SUA. Participating SNAP households
-      and members. PDF p. 54: Household. Individuals who live in a residential unit and purchase and prepare
+    concept_evidence_notes: 'Table B.11 (PDF pp. 117), Heating/cooling SUA.
+      Chronicle: These estimates describe an average month in FY 2024 based on the SNAP Quality
+      Control sample (Table D.3, PDF p. 140).
+      PDF p. 54: Household. Individuals who live in a residential unit and purchase and prepare
       food together. Spouses living together, and children younger than age 22 living with their parents
       must be considered a SNAP household, regardless of whether or not they purchase and prepare food
       together. PDF p. 56: Standard utility allowance (SUA). Specified dollar amounts set by State agencies
@@ -14765,25 +14863,27 @@ record_sets:
       households receiving a standard SSI-CAP benefit are excluded from this category. In addition, because
       their net income is calculated using program-specific rules, 23,368 MFIP households are excluded.
       Thus, the average values are based on fewer households than the number of total SNAP households
-      shown in Appendix Table A.1. These groups omit 302,182 households. A dash means no sample data (PDF
+      shown in Appendix Table A.1. Chronicle: These groups omit 302,182 households. A dash means no sample data (PDF
       p. 130). Appendix B a PDF p. 129: Due to rounding, some individual categories may not match the
       table total.'
-  - measure_id: percent
+  - measure_id: qc_average_monthly_households_percent
     label: Heating/cooling SUA (%)
     ordinal: 1
     column: G
     source_column_id: percent
     expected_column_header_row: 1
     expected_column_header: percent
-    concept: usda_snap.participating_households_row_share
-    source_concept: usda_snap.participating_households_row_share
+    concept: usda_snap.qc_average_monthly_households_row_share
+    source_concept: usda_snap.qc_average_monthly_households_row_share
     concept_relation: source_label
     concept_authority: usda_snap
     unit: percent
     aggregation: share
     value_scale: 1
-    concept_evidence_notes: 'Table B.11 (PDF pp. 117), Heating/cooling SUA. Participating SNAP households
-      and members. PDF p. 54: Household. Individuals who live in a residential unit and purchase and prepare
+    concept_evidence_notes: 'Table B.11 (PDF pp. 117), Heating/cooling SUA.
+      Chronicle: These estimates describe an average month in FY 2024 based on the SNAP Quality
+      Control sample (Table D.3, PDF p. 140).
+      PDF p. 54: Household. Individuals who live in a residential unit and purchase and prepare
       food together. Spouses living together, and children younger than age 22 living with their parents
       must be considered a SNAP household, regardless of whether or not they purchase and prepare food
       together. PDF p. 56: Standard utility allowance (SUA). Specified dollar amounts set by State agencies
@@ -14792,7 +14892,7 @@ record_sets:
       households receiving a standard SSI-CAP benefit are excluded from this category. In addition, because
       their net income is calculated using program-specific rules, 23,368 MFIP households are excluded.
       Thus, the average values are based on fewer households than the number of total SNAP households
-      shown in Appendix Table A.1. These groups omit 302,182 households. A dash means no sample data (PDF
+      shown in Appendix Table A.1. Chronicle: These groups omit 302,182 households. A dash means no sample data (PDF
       p. 130). Appendix B a PDF p. 129: Due to rounding, some individual categories may not match the
       table total.'
 - record_set_id: usda_snap.fy2024.b_11.another_sua
@@ -15410,22 +15510,24 @@ record_sets:
     geography_name: Wyoming
     geography_vintage: current
   measures:
-  - measure_id: number_thousands
+  - measure_id: qc_average_monthly_households
     label: Another SUA (thousands)
     ordinal: 0
     column: F
     source_column_id: number_thousands
     expected_column_header_row: 1
     expected_column_header: number_thousands
-    concept: usda_snap.participating_households
-    source_concept: usda_snap.participating_households
+    concept: usda_snap.qc_average_monthly_households
+    source_concept: usda_snap.qc_average_monthly_households
     concept_relation: source_label
     concept_authority: usda_snap
     unit: count
-    aggregation: sum
+    aggregation: mean
     value_scale: 1000
-    concept_evidence_notes: 'Table B.11 (PDF pp. 117), Another SUA. Participating SNAP households and
-      members. PDF p. 54: Household. Individuals who live in a residential unit and purchase and prepare
+    concept_evidence_notes: 'Table B.11 (PDF pp. 117), Another SUA.
+      Chronicle: These estimates describe an average month in FY 2024 based on the SNAP Quality
+      Control sample (Table D.3, PDF p. 140).
+      PDF p. 54: Household. Individuals who live in a residential unit and purchase and prepare
       food together. Spouses living together, and children younger than age 22 living with their parents
       must be considered a SNAP household, regardless of whether or not they purchase and prepare food
       together. PDF p. 56: Standard utility allowance (SUA). Specified dollar amounts set by State agencies
@@ -15434,25 +15536,27 @@ record_sets:
       households receiving a standard SSI-CAP benefit are excluded from this category. In addition, because
       their net income is calculated using program-specific rules, 23,368 MFIP households are excluded.
       Thus, the average values are based on fewer households than the number of total SNAP households
-      shown in Appendix Table A.1. These groups omit 302,182 households. A dash means no sample data (PDF
+      shown in Appendix Table A.1. Chronicle: These groups omit 302,182 households. A dash means no sample data (PDF
       p. 130). Appendix B a PDF p. 129: Due to rounding, some individual categories may not match the
       table total.'
-  - measure_id: percent
+  - measure_id: qc_average_monthly_households_percent
     label: Another SUA (%)
     ordinal: 1
     column: G
     source_column_id: percent
     expected_column_header_row: 1
     expected_column_header: percent
-    concept: usda_snap.participating_households_row_share
-    source_concept: usda_snap.participating_households_row_share
+    concept: usda_snap.qc_average_monthly_households_row_share
+    source_concept: usda_snap.qc_average_monthly_households_row_share
     concept_relation: source_label
     concept_authority: usda_snap
     unit: percent
     aggregation: share
     value_scale: 1
-    concept_evidence_notes: 'Table B.11 (PDF pp. 117), Another SUA. Participating SNAP households and
-      members. PDF p. 54: Household. Individuals who live in a residential unit and purchase and prepare
+    concept_evidence_notes: 'Table B.11 (PDF pp. 117), Another SUA.
+      Chronicle: These estimates describe an average month in FY 2024 based on the SNAP Quality
+      Control sample (Table D.3, PDF p. 140).
+      PDF p. 54: Household. Individuals who live in a residential unit and purchase and prepare
       food together. Spouses living together, and children younger than age 22 living with their parents
       must be considered a SNAP household, regardless of whether or not they purchase and prepare food
       together. PDF p. 56: Standard utility allowance (SUA). Specified dollar amounts set by State agencies
@@ -15461,7 +15565,7 @@ record_sets:
       households receiving a standard SSI-CAP benefit are excluded from this category. In addition, because
       their net income is calculated using program-specific rules, 23,368 MFIP households are excluded.
       Thus, the average values are based on fewer households than the number of total SNAP households
-      shown in Appendix Table A.1. These groups omit 302,182 households. A dash means no sample data (PDF
+      shown in Appendix Table A.1. Chronicle: These groups omit 302,182 households. A dash means no sample data (PDF
       p. 130). Appendix B a PDF p. 129: Due to rounding, some individual categories may not match the
       table total.'
 - record_set_id: usda_snap.fy2024.b_11.no_sua
@@ -16079,21 +16183,23 @@ record_sets:
     geography_name: Wyoming
     geography_vintage: current
   measures:
-  - measure_id: number_thousands
+  - measure_id: qc_average_monthly_households
     label: No SUA (thousands)
     ordinal: 0
     column: F
     source_column_id: number_thousands
     expected_column_header_row: 1
     expected_column_header: number_thousands
-    concept: usda_snap.participating_households
-    source_concept: usda_snap.participating_households
+    concept: usda_snap.qc_average_monthly_households
+    source_concept: usda_snap.qc_average_monthly_households
     concept_relation: source_label
     concept_authority: usda_snap
     unit: count
-    aggregation: sum
+    aggregation: mean
     value_scale: 1000
-    concept_evidence_notes: 'Table B.11 (PDF pp. 117), No SUA. Participating SNAP households and members.
+    concept_evidence_notes: 'Table B.11 (PDF pp. 117), No SUA.
+      Chronicle: These estimates describe an average month in FY 2024 based on the SNAP Quality
+      Control sample (Table D.3, PDF p. 140).
       PDF p. 54: Household. Individuals who live in a residential unit and purchase and prepare food together.
       Spouses living together, and children younger than age 22 living with their parents must be considered
       a SNAP household, regardless of whether or not they purchase and prepare food together. PDF p. 56:
@@ -16103,23 +16209,25 @@ record_sets:
       a standard SSI-CAP benefit are excluded from this category. In addition, because their net income
       is calculated using program-specific rules, 23,368 MFIP households are excluded. Thus, the average
       values are based on fewer households than the number of total SNAP households shown in Appendix
-      Table A.1. These groups omit 302,182 households. A dash means no sample data (PDF p. 130). Appendix
+      Table A.1. Chronicle: These groups omit 302,182 households. A dash means no sample data (PDF p. 130). Appendix
       B a PDF p. 129: Due to rounding, some individual categories may not match the table total.'
-  - measure_id: percent
+  - measure_id: qc_average_monthly_households_percent
     label: No SUA (%)
     ordinal: 1
     column: G
     source_column_id: percent
     expected_column_header_row: 1
     expected_column_header: percent
-    concept: usda_snap.participating_households_row_share
-    source_concept: usda_snap.participating_households_row_share
+    concept: usda_snap.qc_average_monthly_households_row_share
+    source_concept: usda_snap.qc_average_monthly_households_row_share
     concept_relation: source_label
     concept_authority: usda_snap
     unit: percent
     aggregation: share
     value_scale: 1
-    concept_evidence_notes: 'Table B.11 (PDF pp. 117), No SUA. Participating SNAP households and members.
+    concept_evidence_notes: 'Table B.11 (PDF pp. 117), No SUA.
+      Chronicle: These estimates describe an average month in FY 2024 based on the SNAP Quality
+      Control sample (Table D.3, PDF p. 140).
       PDF p. 54: Household. Individuals who live in a residential unit and purchase and prepare food together.
       Spouses living together, and children younger than age 22 living with their parents must be considered
       a SNAP household, regardless of whether or not they purchase and prepare food together. PDF p. 56:
@@ -16129,7 +16237,7 @@ record_sets:
       a standard SSI-CAP benefit are excluded from this category. In addition, because their net income
       is calculated using program-specific rules, 23,368 MFIP households are excluded. Thus, the average
       values are based on fewer households than the number of total SNAP households shown in Appendix
-      Table A.1. These groups omit 302,182 households. A dash means no sample data (PDF p. 130). Appendix
+      Table A.1. Chronicle: These groups omit 302,182 households. A dash means no sample data (PDF p. 130). Appendix
       B a PDF p. 129: Due to rounding, some individual categories may not match the table total.'
 - record_set_id: usda_snap.fy2024.b_14.preschool_age_children
   provenance_class: survey_aggregate
@@ -16746,50 +16854,54 @@ record_sets:
     geography_name: Wyoming
     geography_vintage: current
   measures:
-  - measure_id: number_thousands
+  - measure_id: qc_average_monthly_persons
     label: Preschool-age children (thousands)
     ordinal: 0
     column: F
     source_column_id: number_thousands
     expected_column_header_row: 1
     expected_column_header: number_thousands
-    concept: usda_snap.participating_persons
-    source_concept: usda_snap.participating_persons
+    concept: usda_snap.qc_average_monthly_persons
+    source_concept: usda_snap.qc_average_monthly_persons
     concept_relation: source_label
     concept_authority: usda_snap
     unit: count
-    aggregation: sum
+    aggregation: mean
     value_scale: 1000
-    concept_evidence_notes: 'Table B.14 (PDF pp. 120), Preschool-age children. Participating SNAP households
-      and members. PDF p. 54: Household. Individuals who live in a residential unit and purchase and prepare
+    concept_evidence_notes: 'Table B.14 (PDF pp. 120), Preschool-age children.
+      Chronicle: These estimates describe an average month in FY 2024 based on the SNAP Quality
+      Control sample (Table D.3, PDF p. 140).
+      PDF p. 54: Household. Individuals who live in a residential unit and purchase and prepare
       food together. Spouses living together, and children younger than age 22 living with their parents
       must be considered a SNAP household, regardless of whether or not they purchase and prepare food
       together. PDF p. 51: Children. Individuals younger than age 18. PDF p. 53: Elderly individuals.
       Adults age 60 or older. PDF p. 56: Preschool-age children. Children younger than age 5. PDF p. 56:
-      School-age children. Children age 5–17. Total children, non-elderly adults and elderly adults partition
+      School-age children. Children age 5–17. Chronicle: Total children, non-elderly adults and elderly adults partition
       participants. Preschool and school ages subdivide children. Appendix B a PDF p. 129: Due to rounding,
       some individual categories may not match the table total.'
-  - measure_id: percent
+  - measure_id: qc_average_monthly_persons_percent
     label: Preschool-age children (%)
     ordinal: 1
     column: G
     source_column_id: percent
     expected_column_header_row: 1
     expected_column_header: percent
-    concept: usda_snap.participating_persons_row_share
-    source_concept: usda_snap.participating_persons_row_share
+    concept: usda_snap.qc_average_monthly_persons_row_share
+    source_concept: usda_snap.qc_average_monthly_persons_row_share
     concept_relation: source_label
     concept_authority: usda_snap
     unit: percent
     aggregation: share
     value_scale: 1
-    concept_evidence_notes: 'Table B.14 (PDF pp. 120), Preschool-age children. Participating SNAP households
-      and members. PDF p. 54: Household. Individuals who live in a residential unit and purchase and prepare
+    concept_evidence_notes: 'Table B.14 (PDF pp. 120), Preschool-age children.
+      Chronicle: These estimates describe an average month in FY 2024 based on the SNAP Quality
+      Control sample (Table D.3, PDF p. 140).
+      PDF p. 54: Household. Individuals who live in a residential unit and purchase and prepare
       food together. Spouses living together, and children younger than age 22 living with their parents
       must be considered a SNAP household, regardless of whether or not they purchase and prepare food
       together. PDF p. 51: Children. Individuals younger than age 18. PDF p. 53: Elderly individuals.
       Adults age 60 or older. PDF p. 56: Preschool-age children. Children younger than age 5. PDF p. 56:
-      School-age children. Children age 5–17. Total children, non-elderly adults and elderly adults partition
+      School-age children. Children age 5–17. Chronicle: Total children, non-elderly adults and elderly adults partition
       participants. Preschool and school ages subdivide children. Appendix B a PDF p. 129: Due to rounding,
       some individual categories may not match the table total.'
 - record_set_id: usda_snap.fy2024.b_14.school_age_children
@@ -17407,50 +17519,54 @@ record_sets:
     geography_name: Wyoming
     geography_vintage: current
   measures:
-  - measure_id: number_thousands
+  - measure_id: qc_average_monthly_persons
     label: School-age children (thousands)
     ordinal: 0
     column: F
     source_column_id: number_thousands
     expected_column_header_row: 1
     expected_column_header: number_thousands
-    concept: usda_snap.participating_persons
-    source_concept: usda_snap.participating_persons
+    concept: usda_snap.qc_average_monthly_persons
+    source_concept: usda_snap.qc_average_monthly_persons
     concept_relation: source_label
     concept_authority: usda_snap
     unit: count
-    aggregation: sum
+    aggregation: mean
     value_scale: 1000
-    concept_evidence_notes: 'Table B.14 (PDF pp. 120), School-age children. Participating SNAP households
-      and members. PDF p. 54: Household. Individuals who live in a residential unit and purchase and prepare
+    concept_evidence_notes: 'Table B.14 (PDF pp. 120), School-age children.
+      Chronicle: These estimates describe an average month in FY 2024 based on the SNAP Quality
+      Control sample (Table D.3, PDF p. 140).
+      PDF p. 54: Household. Individuals who live in a residential unit and purchase and prepare
       food together. Spouses living together, and children younger than age 22 living with their parents
       must be considered a SNAP household, regardless of whether or not they purchase and prepare food
       together. PDF p. 51: Children. Individuals younger than age 18. PDF p. 53: Elderly individuals.
       Adults age 60 or older. PDF p. 56: Preschool-age children. Children younger than age 5. PDF p. 56:
-      School-age children. Children age 5–17. Total children, non-elderly adults and elderly adults partition
+      School-age children. Children age 5–17. Chronicle: Total children, non-elderly adults and elderly adults partition
       participants. Preschool and school ages subdivide children. Appendix B a PDF p. 129: Due to rounding,
       some individual categories may not match the table total.'
-  - measure_id: percent
+  - measure_id: qc_average_monthly_persons_percent
     label: School-age children (%)
     ordinal: 1
     column: G
     source_column_id: percent
     expected_column_header_row: 1
     expected_column_header: percent
-    concept: usda_snap.participating_persons_row_share
-    source_concept: usda_snap.participating_persons_row_share
+    concept: usda_snap.qc_average_monthly_persons_row_share
+    source_concept: usda_snap.qc_average_monthly_persons_row_share
     concept_relation: source_label
     concept_authority: usda_snap
     unit: percent
     aggregation: share
     value_scale: 1
-    concept_evidence_notes: 'Table B.14 (PDF pp. 120), School-age children. Participating SNAP households
-      and members. PDF p. 54: Household. Individuals who live in a residential unit and purchase and prepare
+    concept_evidence_notes: 'Table B.14 (PDF pp. 120), School-age children.
+      Chronicle: These estimates describe an average month in FY 2024 based on the SNAP Quality
+      Control sample (Table D.3, PDF p. 140).
+      PDF p. 54: Household. Individuals who live in a residential unit and purchase and prepare
       food together. Spouses living together, and children younger than age 22 living with their parents
       must be considered a SNAP household, regardless of whether or not they purchase and prepare food
       together. PDF p. 51: Children. Individuals younger than age 18. PDF p. 53: Elderly individuals.
       Adults age 60 or older. PDF p. 56: Preschool-age children. Children younger than age 5. PDF p. 56:
-      School-age children. Children age 5–17. Total children, non-elderly adults and elderly adults partition
+      School-age children. Children age 5–17. Chronicle: Total children, non-elderly adults and elderly adults partition
       participants. Preschool and school ages subdivide children. Appendix B a PDF p. 129: Due to rounding,
       some individual categories may not match the table total.'
 - record_set_id: usda_snap.fy2024.b_14.total_children
@@ -18068,50 +18184,54 @@ record_sets:
     geography_name: Wyoming
     geography_vintage: current
   measures:
-  - measure_id: number_thousands
+  - measure_id: qc_average_monthly_persons
     label: Total children (thousands)
     ordinal: 0
     column: F
     source_column_id: number_thousands
     expected_column_header_row: 1
     expected_column_header: number_thousands
-    concept: usda_snap.participating_persons
-    source_concept: usda_snap.participating_persons
+    concept: usda_snap.qc_average_monthly_persons
+    source_concept: usda_snap.qc_average_monthly_persons
     concept_relation: source_label
     concept_authority: usda_snap
     unit: count
-    aggregation: sum
+    aggregation: mean
     value_scale: 1000
-    concept_evidence_notes: 'Table B.14 (PDF pp. 120), Total children. Participating SNAP households and
-      members. PDF p. 54: Household. Individuals who live in a residential unit and purchase and prepare
+    concept_evidence_notes: 'Table B.14 (PDF pp. 120), Total children.
+      Chronicle: These estimates describe an average month in FY 2024 based on the SNAP Quality
+      Control sample (Table D.3, PDF p. 140).
+      PDF p. 54: Household. Individuals who live in a residential unit and purchase and prepare
       food together. Spouses living together, and children younger than age 22 living with their parents
       must be considered a SNAP household, regardless of whether or not they purchase and prepare food
       together. PDF p. 51: Children. Individuals younger than age 18. PDF p. 53: Elderly individuals.
       Adults age 60 or older. PDF p. 56: Preschool-age children. Children younger than age 5. PDF p. 56:
-      School-age children. Children age 5–17. Total children, non-elderly adults and elderly adults partition
+      School-age children. Children age 5–17. Chronicle: Total children, non-elderly adults and elderly adults partition
       participants. Preschool and school ages subdivide children. Appendix B a PDF p. 129: Due to rounding,
       some individual categories may not match the table total.'
-  - measure_id: percent
+  - measure_id: qc_average_monthly_persons_percent
     label: Total children (%)
     ordinal: 1
     column: G
     source_column_id: percent
     expected_column_header_row: 1
     expected_column_header: percent
-    concept: usda_snap.participating_persons_row_share
-    source_concept: usda_snap.participating_persons_row_share
+    concept: usda_snap.qc_average_monthly_persons_row_share
+    source_concept: usda_snap.qc_average_monthly_persons_row_share
     concept_relation: source_label
     concept_authority: usda_snap
     unit: percent
     aggregation: share
     value_scale: 1
-    concept_evidence_notes: 'Table B.14 (PDF pp. 120), Total children. Participating SNAP households and
-      members. PDF p. 54: Household. Individuals who live in a residential unit and purchase and prepare
+    concept_evidence_notes: 'Table B.14 (PDF pp. 120), Total children.
+      Chronicle: These estimates describe an average month in FY 2024 based on the SNAP Quality
+      Control sample (Table D.3, PDF p. 140).
+      PDF p. 54: Household. Individuals who live in a residential unit and purchase and prepare
       food together. Spouses living together, and children younger than age 22 living with their parents
       must be considered a SNAP household, regardless of whether or not they purchase and prepare food
       together. PDF p. 51: Children. Individuals younger than age 18. PDF p. 53: Elderly individuals.
       Adults age 60 or older. PDF p. 56: Preschool-age children. Children younger than age 5. PDF p. 56:
-      School-age children. Children age 5–17. Total children, non-elderly adults and elderly adults partition
+      School-age children. Children age 5–17. Chronicle: Total children, non-elderly adults and elderly adults partition
       participants. Preschool and school ages subdivide children. Appendix B a PDF p. 129: Due to rounding,
       some individual categories may not match the table total.'
 - record_set_id: usda_snap.fy2024.b_14.non_elderly_adults
@@ -18729,50 +18849,54 @@ record_sets:
     geography_name: Wyoming
     geography_vintage: current
   measures:
-  - measure_id: number_thousands
+  - measure_id: qc_average_monthly_persons
     label: Non-elderly adults (thousands)
     ordinal: 0
     column: F
     source_column_id: number_thousands
     expected_column_header_row: 1
     expected_column_header: number_thousands
-    concept: usda_snap.participating_persons
-    source_concept: usda_snap.participating_persons
+    concept: usda_snap.qc_average_monthly_persons
+    source_concept: usda_snap.qc_average_monthly_persons
     concept_relation: source_label
     concept_authority: usda_snap
     unit: count
-    aggregation: sum
+    aggregation: mean
     value_scale: 1000
-    concept_evidence_notes: 'Table B.14 (PDF pp. 120), Non-elderly adults. Participating SNAP households
-      and members. PDF p. 54: Household. Individuals who live in a residential unit and purchase and prepare
+    concept_evidence_notes: 'Table B.14 (PDF pp. 120), Non-elderly adults.
+      Chronicle: These estimates describe an average month in FY 2024 based on the SNAP Quality
+      Control sample (Table D.3, PDF p. 140).
+      PDF p. 54: Household. Individuals who live in a residential unit and purchase and prepare
       food together. Spouses living together, and children younger than age 22 living with their parents
       must be considered a SNAP household, regardless of whether or not they purchase and prepare food
       together. PDF p. 51: Children. Individuals younger than age 18. PDF p. 53: Elderly individuals.
       Adults age 60 or older. PDF p. 56: Preschool-age children. Children younger than age 5. PDF p. 56:
-      School-age children. Children age 5–17. Total children, non-elderly adults and elderly adults partition
+      School-age children. Children age 5–17. Chronicle: Total children, non-elderly adults and elderly adults partition
       participants. Preschool and school ages subdivide children. Appendix B a PDF p. 129: Due to rounding,
       some individual categories may not match the table total.'
-  - measure_id: percent
+  - measure_id: qc_average_monthly_persons_percent
     label: Non-elderly adults (%)
     ordinal: 1
     column: G
     source_column_id: percent
     expected_column_header_row: 1
     expected_column_header: percent
-    concept: usda_snap.participating_persons_row_share
-    source_concept: usda_snap.participating_persons_row_share
+    concept: usda_snap.qc_average_monthly_persons_row_share
+    source_concept: usda_snap.qc_average_monthly_persons_row_share
     concept_relation: source_label
     concept_authority: usda_snap
     unit: percent
     aggregation: share
     value_scale: 1
-    concept_evidence_notes: 'Table B.14 (PDF pp. 120), Non-elderly adults. Participating SNAP households
-      and members. PDF p. 54: Household. Individuals who live in a residential unit and purchase and prepare
+    concept_evidence_notes: 'Table B.14 (PDF pp. 120), Non-elderly adults.
+      Chronicle: These estimates describe an average month in FY 2024 based on the SNAP Quality
+      Control sample (Table D.3, PDF p. 140).
+      PDF p. 54: Household. Individuals who live in a residential unit and purchase and prepare
       food together. Spouses living together, and children younger than age 22 living with their parents
       must be considered a SNAP household, regardless of whether or not they purchase and prepare food
       together. PDF p. 51: Children. Individuals younger than age 18. PDF p. 53: Elderly individuals.
       Adults age 60 or older. PDF p. 56: Preschool-age children. Children younger than age 5. PDF p. 56:
-      School-age children. Children age 5–17. Total children, non-elderly adults and elderly adults partition
+      School-age children. Children age 5–17. Chronicle: Total children, non-elderly adults and elderly adults partition
       participants. Preschool and school ages subdivide children. Appendix B a PDF p. 129: Due to rounding,
       some individual categories may not match the table total.'
 - record_set_id: usda_snap.fy2024.b_14.elderly_adults
@@ -19390,49 +19514,53 @@ record_sets:
     geography_name: Wyoming
     geography_vintage: current
   measures:
-  - measure_id: number_thousands
+  - measure_id: qc_average_monthly_persons
     label: Elderly adults (thousands)
     ordinal: 0
     column: F
     source_column_id: number_thousands
     expected_column_header_row: 1
     expected_column_header: number_thousands
-    concept: usda_snap.participating_persons
-    source_concept: usda_snap.participating_persons
+    concept: usda_snap.qc_average_monthly_persons
+    source_concept: usda_snap.qc_average_monthly_persons
     concept_relation: source_label
     concept_authority: usda_snap
     unit: count
-    aggregation: sum
+    aggregation: mean
     value_scale: 1000
-    concept_evidence_notes: 'Table B.14 (PDF pp. 120), Elderly adults. Participating SNAP households and
-      members. PDF p. 54: Household. Individuals who live in a residential unit and purchase and prepare
+    concept_evidence_notes: 'Table B.14 (PDF pp. 120), Elderly adults.
+      Chronicle: These estimates describe an average month in FY 2024 based on the SNAP Quality
+      Control sample (Table D.3, PDF p. 140).
+      PDF p. 54: Household. Individuals who live in a residential unit and purchase and prepare
       food together. Spouses living together, and children younger than age 22 living with their parents
       must be considered a SNAP household, regardless of whether or not they purchase and prepare food
       together. PDF p. 51: Children. Individuals younger than age 18. PDF p. 53: Elderly individuals.
       Adults age 60 or older. PDF p. 56: Preschool-age children. Children younger than age 5. PDF p. 56:
-      School-age children. Children age 5–17. Total children, non-elderly adults and elderly adults partition
+      School-age children. Children age 5–17. Chronicle: Total children, non-elderly adults and elderly adults partition
       participants. Preschool and school ages subdivide children. Appendix B a PDF p. 129: Due to rounding,
       some individual categories may not match the table total.'
-  - measure_id: percent
+  - measure_id: qc_average_monthly_persons_percent
     label: Elderly adults (%)
     ordinal: 1
     column: G
     source_column_id: percent
     expected_column_header_row: 1
     expected_column_header: percent
-    concept: usda_snap.participating_persons_row_share
-    source_concept: usda_snap.participating_persons_row_share
+    concept: usda_snap.qc_average_monthly_persons_row_share
+    source_concept: usda_snap.qc_average_monthly_persons_row_share
     concept_relation: source_label
     concept_authority: usda_snap
     unit: percent
     aggregation: share
     value_scale: 1
-    concept_evidence_notes: 'Table B.14 (PDF pp. 120), Elderly adults. Participating SNAP households and
-      members. PDF p. 54: Household. Individuals who live in a residential unit and purchase and prepare
+    concept_evidence_notes: 'Table B.14 (PDF pp. 120), Elderly adults.
+      Chronicle: These estimates describe an average month in FY 2024 based on the SNAP Quality
+      Control sample (Table D.3, PDF p. 140).
+      PDF p. 54: Household. Individuals who live in a residential unit and purchase and prepare
       food together. Spouses living together, and children younger than age 22 living with their parents
       must be considered a SNAP household, regardless of whether or not they purchase and prepare food
       together. PDF p. 51: Children. Individuals younger than age 18. PDF p. 53: Elderly individuals.
       Adults age 60 or older. PDF p. 56: Preschool-age children. Children younger than age 5. PDF p. 56:
-      School-age children. Children age 5–17. Total children, non-elderly adults and elderly adults partition
+      School-age children. Children age 5–17. Chronicle: Total children, non-elderly adults and elderly adults partition
       participants. Preschool and school ages subdivide children. Appendix B a PDF p. 129: Due to rounding,
       some individual categories may not match the table total.'

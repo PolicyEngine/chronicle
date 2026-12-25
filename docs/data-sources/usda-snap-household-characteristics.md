@@ -24,6 +24,13 @@ example, B.5's national children share is 33.9%, while A.17's children column
 uses households with children as its denominator. Each repeated observation
 retains its own table and cell. Choose one occurrence when comparing totals.
 
+In A.14, “Participants in households with household characteristic” counts
+everyone participating in SNAP in those households. The 24.202 million in the
+Children row includes adults. The three groups under Children sum to 7.258
+million households, 69,000 fewer than the published total for Children.
+“Living alone” means a one-person SNAP household. Other people may share
+the residence (PDF page 54).
+
 Only the B.3 bands and the B.14 age groups listed in the manifest's
 `partitions` form complete breakdowns. Preschool and school ages divide
 total children. Adding all five age columns would count children twice.

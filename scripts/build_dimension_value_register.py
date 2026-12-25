@@ -109,6 +109,7 @@ BUILD_YEARS = {
     "jct-tax-expenditures-2025": 2025,
     "jct-tax-expenditures-2026": 2026,
     "ny-dtf-pit-summary-dataset-2": 2024,
+    "usda-snap-household-characteristics-2024": 2024,
 }
 
 AGI = "us:statutes/26/62#adjusted_gross_income"

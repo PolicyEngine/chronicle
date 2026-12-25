@@ -146,6 +146,7 @@ def test_the_register_records_what_it_was_built_from():
     assert sources["packages"] == "chronicle.bundle.DEFAULT_BUNDLE_SOURCES"
     assert sources["built_at_chronicle_commit"].startswith("dece5e9")
     assert sources["default_build_year"] == 2023
+    assert _script().build_year("usda-snap-household-characteristics-2024") == 2024
     assert sources["build_years"] == {
         "census-acs-s0101-congressional-district-age-2024": 2024,
         "census-acs-s0101-national-age-2024": 2024,
@@ -190,6 +191,7 @@ def test_the_register_records_what_it_was_built_from():
         "jct-tax-expenditures-2025": 2025,
         "jct-tax-expenditures-2026": 2026,
         "ny-dtf-pit-summary-dataset-2": 2024,
+        "usda-snap-household-characteristics-2024": 2024,
     }
     assert sorted(sources["chosen_labels"]) == sorted(
         f"{dimension_id}={value_id}"

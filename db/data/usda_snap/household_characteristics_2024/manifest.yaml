@@ -35,12 +35,15 @@ notes:
     scripts/transcribe_snap_household_characteristics.py reads the layout text
     beside this manifest. The URL identifies the original PDF registered in
     ../household_characteristics_2024_raw_only. The checksum here covers the CSV.
+    These QC estimates describe an average month in FY 2024 (Table D.3, PDF page 140).
     Counts and monthly dollars are in thousands. Percentages are percentage points.
     PDF page and line locate each observation in the report and text respectively.
   - >-
     National rows include Guam and the Virgin Islands. B.3 poverty bands partition
     households. B.14 total children, non-elderly adults and elderly adults partition
     participants. The first two age bands subdivide children. A.14 and B.5 overlap.
+    In A.14 the three groups under Children sum to 7,258 thousand households,
+    69 thousand fewer than the Children total of 7,327 thousand.
     B.11 excludes 302,182 households from its three groups (Appendix B, m, PDF
     page 130). Dashes mean no sample data and do not generate facts.
   - >-

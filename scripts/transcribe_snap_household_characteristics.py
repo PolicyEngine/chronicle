@@ -43,31 +43,86 @@ COLUMNS = {
         "Elderly adults",
     ),
 }
-# Reading across the bottom heading line in the layout extract also catches
-# reordered columns whose data types and number of cells would still match.
+# Check each line, including the upper tiers and units on continuation pages.
 HEADINGS = {
-    "A.14": "households characteristic Monthly SNAP benefits",
-    "A.17": "households Children children children individuals a disability a disability",
-    "B.3": "households income 50 percent 100 percent more",
-    "B.5": "Children individuals disability disability with children householdse",
-    "B.11": "households heating/cooling SUA another SUA with no SUA",
-    "B.14": "children children children adults adults",
+    79: (
+        "Table A.14. Distribution of participating households, individuals, and benefits by household composition",
+        "Participants in",
+        "households with",
+        "SNAP household",
+        "households characteristic Monthly SNAP benefits",
+        "Number Column Number Column Dollars Column",
+        "Household composition (000) % (000) % (000) %",
+    ),
+    82: (
+        "Table A.17. Distribution of participating households with children, elderly individuals, and non-elderly individuals with a disability by selected",
+        "characteristics",
+        "Households with:",
+        "Elderly",
+        "Non-elderly individuals or",
+        "Total School-age Preschool-age Elderly individuals with individuals with",
+        "households Children children children individuals a disability a disability",
+        "Number Column Number Column Number Column Number Column Number Column Number Column Number Column",
+        "Household characteristic (000) % (000) % (000) % (000) % (000) % (000) % (000) %",
+    ),
+    83: (
+        "Table A.17 (continued)",
+        "",
+        "Households with:",
+        "Elderly",
+        "Non-elderly individuals or",
+        "Total School-age Preschool-age Elderly individuals with individuals with",
+        "households Children children children individuals a disability a disability",
+        "Number Column Number Column Number Column Number Column Number Column Number Column Number Column",
+        "Household characteristic (000) % (000) % (000) % (000) % (000) % (000) % (000) %",
+    ),
+    109: (
+        "Table B.3. Distribution of participating households by poverty status and by state",
+        "Gross countable income as a percentage of the poverty guidelines",
+        "Total Zero gross 1 percent to 51 percent to 101 percent or",
+        "households income 50 percent 100 percent more",
+        "Number Number Row Number Row Number Row Number Row",
+        "State (000) (000) % (000) % (000) % (000) %",
+    ),
+    111: (
+        "Table B.5. Distribution of participating households by household composition and by state",
+        "Households with:",
+        "Elderly Adults age 18–",
+        "Non-elderly individuals or 52 without a",
+        "individuals individuals disability in",
+        "Elderly with a with a Single adults childless",
+        "Children individuals disability disability with children householdse",
+        "Number Row Number Row Number Row Number Row Number Row Number Row",
+        "State (000) % (000) % (000) % (000) % (000) % (000) %",
+    ),
+    117: (
+        "Table B.11. Distribution of participating households by use of standard utility allowance and by state",
+        "Standard utility allowance (SUA)-usage and entitlementm",
+        "Total Households with Households with Households",
+        "households heating/cooling SUA another SUA with no SUA",
+        "Number Number Row Number Row Number Row",
+        "State (000) (000) % (000) % (000) %",
+    ),
+    120: (
+        "Table B.14. Distribution of participants by age and by state",
+        "Preschool-age School-age Total Non-elderly Elderly",
+        "children children children adults adults",
+        "Number Row Number Row Number Row Number Row Number Row",
+        "State (000) % (000) % (000) % (000) % (000) %",
+    ),
 }
 
 SECTIONS = {
-    "Household composition",
-    "Countable income source",
-    "Deductions",
-    "SNAP benefit (dollars)",
-    "Household size",
+    82: ("Household composition", "Countable income source", "Deductions"),
+    83: ("SNAP benefit (dollars)", "Household size"),
 }
 WRAPS = {
-    "Children, elderly individuals, or individuals",
-    "Living with at least one non-elderly",
-    "Elderly individuals or individuals with a",
-    "Adults age 18–52 without a disability in",
-    "Non-elderly individuals with a",
-    "District of",
+    "Children, elderly individuals, or individuals": "with a disability",
+    "Living with at least one non-elderly": "individual",
+    "Elderly individuals or individuals with a": "disability",
+    "Adults age 18–52 without a disability in": "childless households",
+    "Non-elderly individuals with a": "disability",
+    "District of": "Columbia",
 }
 MARKS = {
     "Totaldd": "dd",
@@ -96,6 +151,7 @@ def read_page(table, page, lines):
     parents = {}
     in_body = False
     header = []
+    sections = []
     for number, line in lines:
         label = line.strip()
         if not in_body:
@@ -103,7 +159,7 @@ def read_page(table, page, lines):
             if "(000)" in line and "%" in line:
                 if line.count("(000)") + line.count("%") != width:
                     raise ValueError(f"Unexpected header on page {page}")
-                if header[-3] != HEADINGS[table]:
+                if tuple(header) != HEADINGS.get(page):
                     raise ValueError(f"Unexpected column labels on page {page}")
                 in_body = True
             continue
@@ -112,7 +168,8 @@ def read_page(table, page, lines):
         if label in WRAPS and not prefix:
             prefix = line
             continue
-        if table == "A.17" and label in SECTIONS:
+        if table == "A.17" and label in SECTIONS[page]:
+            sections.append(label)
             section = label
             continue
         parts = line.rsplit(None, width)
@@ -127,6 +184,10 @@ def read_page(table, page, lines):
         mark = MARKS.get(raw)
         if mark:
             raw = raw.removesuffix(mark)
+        if prefix and WRAPS[prefix.strip()] != raw:
+            raise ValueError(f"Unexpected continuation at line {number}")
+        if not prefix and raw in WRAPS.values():
+            raise ValueError(f"Missing first line at line {number}")
         label = (prefix.strip() + " " + raw).strip()
         prefix = ""
         if table == "A.14":
@@ -154,6 +215,8 @@ def read_page(table, page, lines):
             ):
                 raise ValueError(f"Bad pair at line {number}: {count}, {share}")
             yield (*key, category, count.replace(",", ""), share)
+    if tuple(sections) != SECTIONS.get(page, ()):
+        raise ValueError(f"Unexpected sections on page {page}")
     if prefix or not in_body:
         raise ValueError(f"Incomplete page {page}")
 
@@ -176,7 +239,7 @@ def transcribe(text, output):
         if lines[start + 1].split()[1].rstrip(".") != table:
             raise ValueError(f"Unexpected table on page {page}")
         rows = list(
-            read_page(table, page, enumerate(lines[start + 2 : end], start + 3))
+            read_page(table, page, enumerate(lines[start + 1 : end], start + 2))
         )
         labels = list(dict.fromkeys(row[3] for row in rows))
         width = len(COLUMNS[table]) + (table in {"B.3", "B.11"})
