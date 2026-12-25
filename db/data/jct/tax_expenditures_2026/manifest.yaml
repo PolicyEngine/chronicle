@@ -39,6 +39,19 @@ notes:
   Table 1 reflects legislation enacted by September 30, 2026 (footnote 1).
 
   '
+- 'CSV row 10 keeps the 2025 package label "Health savings account deduction".
+  JCT''s $13.9 billion for health savings accounts includes employer contributions
+  through cafeteria plans (Table 1, printed page 31 and note 14 on printed page 35).
+  The CSV row records this detail. The revenue-loss measure omits it because 24
+  other lines share the measure.
+
+  '
+- 'CSV row 13 attributes the net exclusion of traditional IRA contributions and
+  earnings to JCT. This is the package''s reading. JCT defines net exclusion for
+  pensions on printed page 5 and lists traditional IRAs under a separate heading
+  on printed page 32. The next revision of the CSV will correct the attribution.
+
+  '
 - 'individual_outlay_effect_2026 is the fiscal year 2026 Individuals entry of footnote 2 of
   Table 1 ("Estimate includes refundability associated with the following outlay effects"),
   in dollars, for the five lines the CSV reads that the footnote lists; jct_footnote_2_printed_page
