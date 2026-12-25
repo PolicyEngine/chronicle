@@ -1,4 +1,4 @@
-Definitions (PDF pages 51 to 56) and the footnotes of Appendix A (PDF pages 99 to 102) from USDA, Characteristics of Supplemental Nutrition Assistance Program Households: Fiscal Year 2024
+Definitions (PDF pages 51 to 56) and the footnotes of Appendix A (PDF pages 99 to 102) and Appendix B (PDF pages 129 and 130) from USDA, Characteristics of Supplemental Nutrition Assistance Program Households: Fiscal Year 2024
 Made with `pdftotext` (without -layout, because the definitions are printed in two columns) from the publisher's PDF. Not publisher bytes. Page numbers are PDF pages.
 
 ===== PDF page 51 =====
@@ -814,3 +814,122 @@ benefit determination, SSI-CAP participants in states that use standardized SSI-
 benefits are excluded from the average total deduction calculation beginning in 2004.
 
 88
+
+===== PDF page 129 =====
+APPENDIX B FOOTNOTES
+a
+
+Due to rounding, some individual categories may not match the table total.
+
+b
+
+Because net income is not used in their benefit determinations, 278,814 SSI-CAP
+households receiving a standard SSI-CAP benefit are excluded from this category. In
+addition, because their income is calculated using program-specific rules, 23,368 MFIP
+households are excluded. Thus, the average values are based on fewer households than
+the number of total SNAP households shown in Appendix Table A.1.
+
+c
+
+Because deductions are not used in their benefit determinations, 278,814 SSI-CAP
+households receiving a standard SSI-CAP benefit are excluded from this category. Thus,
+the average values are based on fewer households than the number of total SNAP
+households shown in Appendix Table A.1.
+
+d
+
+Average shelter deduction (dollars) is calculated across households with a shelter
+deduction.
+
+e
+
+With some exceptions, adult SNAP participants age 18 to 52 a disability in childless
+households are subject to work requirements and a time limit.
+
+f
+
+This category does not include households receiving a noncash benefit or a noncountable
+cash benefit (for example, households participating in MFIP).
+
+g
+
+Average values are calculated across households with income source.
+
+h
+
+TANF income is not included in the MFIP gross income or used in the MFIP benefit
+calculation. Because of federal QC system constraints, this means that only a placeholder
+TANF amount, typically $1, may be reported for MFIP households in the SNAP QC data
+file.
+
+i
+
+Because this deduction is not used in their benefit determinations, 645,199 SSI-CAP
+households are excluded from this category. Thus, the average values are based on fewer
+households than the number of total SNAP households shown in Appendix Table A.1.
+
+j
+
+Codes to allow reporting of multiple races were implemented beginning in April 2007.
+The codes were grouped together to form general race/ethnicity categories. (See
+Appendix A, footnote ff for details.) Reporting of race/ethnicity is voluntary and was
+missing for 17 percent of participants in FY 2024.
+
+k
+
+“Other” race includes household heads that are Asian, Native American, or those who
+reported multiple races that do not fit into the following categories: White, not Hispanic;
+African American, not Hispanic; or Hispanic, any race.
+
+l
+
+“Missing/unknown” race includes household heads for which racial/ethnic information
+was not recorded on the application, not available because the application was not found,
+or unknown and households with no household head and no adult listed on the file.
+
+115
+
+===== PDF page 130 =====
+m
+
+Because this deduction is not used in their benefit determinations, 278,814 SSI-CAP
+households receiving a standard SSI-CAP benefit are excluded from this category. In
+addition, because their net income is calculated using program-specific rules, 23,368
+MFIP households are excluded. Thus, the average values are based on fewer households
+than the number of total SNAP households shown in Appendix Table A.1.
+
+n
+
+Pure Public Assistance (PA) households are those in which each member (1) received
+SSI, (2) was covered by a cash TANF benefit, or (3) received General Assistance (GA)
+income.
+
+o
+
+Other categorically eligible households are identified as such in the SNAP QC data but
+are not pure cash PA households. Most are typically eligible through broad-based
+categorical eligibility or because of the receipt of noncash TANF benefits or services
+such as child care or transportation subsidies.
+
+p
+
+Defined as the FY 2024 SNAP net income screen (see Appendix C).
+
+q
+
+Noncitizens may be inside or outside the SNAP household.
+
+–
+
+No sample data in this category.
+
+†
+
+Please use caution when interpreting results due to small sample sizes. See footnotes of
+individual tables for more details.
+
+n.a.
+
+Not applicable.
+
+116
