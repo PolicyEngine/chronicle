@@ -1,0 +1,491 @@
+# Eurostat lfst_hhindws for Belgium, 2025, ages 25 to 49: all 24 cells of the file. Women and
+# men, everybody and people in work, by the kind of household they live in.
+#
+# What the words mean, from Eurostat's own pages:
+# - A child is a household member under 18. An adult is a household member of 18 or over. The
+#   child need not be the adult's own. (EU Labour Force Survey Database User Guide, December
+#   2024, HHPERS and HHCOMP; its address is in the manifest.)
+# - TOTAL is A_CH plus A_NCH. A_CH is A1_CH plus A_CPL_CH plus A_OTH_CH. Never add a total to
+#   its parts. Published figures are rounded, so parts can miss a total by 0.1 thousand.
+# - A1_CH: the only adult of the household. A_CPL_CH: a couple and no other adult. A_OTH_CH:
+#   every other household with two or more adults, such as a mother who lives with her parents.
+# - These are averages for 2025 from a sample survey, the EU Labour Force Survey, whose survey
+#   weeks are spread over the whole year. They are not a count on one day.
+# - The survey covers people in private households. It leaves out collective households.
+# - "Employed persons" counts employees and the self-employed, with family workers. ONSS and
+#   RSZ count employees only, so the two do not compare in level.
+#
+# Eurostat publishes thousands with one decimal. The facts hold persons: the published figure
+# times 1,000. No cell of the file carries a flag.
+#
+# Licence: Eurostat allows reuse of its statistical data, commercial or not, if the source is
+# named: https://ec.europa.eu/eurostat/help/copyright-notice (read on 25 December 2026).
+schema_version: ledger.source_package.v1
+package_id: eurostat-lfst-hhindws-2025
+label: Eurostat lfst_hhindws people aged 25 to 49 in Belgium by household composition and work, 2025
+# Eurostat calls the age field "Age class" here. Chronicle has one label for each field, and the
+# other packages say "Age".
+dimension_labels:
+  age: Age
+  freq: Time frequency
+  geo: Geopolitical entity (reporting)
+  phhcomp: Composition of private household
+  sex: Sex
+  time: Time
+  unit: Unit of measure
+  wstatus: Labour force and employment status
+# Eurostat's own wording, from the file.
+dimension_value_labels:
+  age: {Y25-49: From 25 to 49 years}
+  freq: {A: Annual}
+  phhcomp:
+    TOTAL: Total
+    A1_CH: One adult with resident children
+    A_CPL_CH: Adult living in a couple with resident children
+    A_OTH_CH: Adult living in another type of household with resident children
+    A_CH: Adult with resident children
+    A_NCH: Adult without resident children
+  sex: {M: Males, F: Females}
+  unit: {THS_PER: Thousand persons}
+  wstatus: {POP: Population, EMP: Employed persons}
+artifact:
+  source_name: eurostat
+  source_table: Eurostat lfst_hhindws Persons by household composition and labour status for Belgium
+  resource_package: db
+  resource_directory: data/eurostat/lfst_hhindws_2025
+  manifest: manifest.yaml
+  vintage: eurostat_lfst_hhindws_2026_12_10
+  extracted_at: '2026-12-25'
+  extraction_method: >-
+    Eurostat dissemination API v1.0 JSON-stat 2.0 full-cube row parse of
+    the filtered request recorded in the manifest source_url
+  parser: json_stat_2_full_rows
+  artifact_year: 2025
+  sheet_name: lfst_hhindws
+record_sets:
+- record_set_id: eurostat.lfst_hhindws.cy2025.male.residents.by_household_composition
+  provenance_class: survey_aggregate
+  survey_instrument: EU Labour Force Survey
+  record_set_spec_id: eurostat.lfst_hhindws.male.residents.by_household_composition.v1
+  source_record_id_prefix: eurostat.lfst_hhindws.cy2025.male.residents.by_household_composition
+  sheet_name: lfst_hhindws
+  period_type: calendar_year
+  period: 2025
+  period_coverage: &coverage
+    start_date: '2025-01-01'
+    end_date: '2025-12-31'
+    basis: survey_reference
+    source_period_label: '2025'
+    notes: Average for the year; the survey weeks are spread over the whole of 2025.
+  geography_id: BE
+  geography_level: country
+  geography_name: Belgium
+  geography_vintage: current
+  entity: person
+  entity_role: private_household_resident
+  domain: household_composition
+  groupby_dimension: phhcomp
+  shared_filters: {freq: A, sex: M, age: Y25-49, unit: THS_PER, wstatus: POP, geo: BE, time: '2025'}
+  shared_constraints:
+  - {variable: freq, operator: '==', value: A, label: Eurostat frequency}
+  - {variable: sex, operator: '==', value: M, label: Eurostat sex}
+  - {variable: age, operator: '==', value: Y25-49, label: Eurostat age class}
+  - {variable: unit, operator: '==', value: THS_PER, label: Eurostat source unit}
+  - {variable: wstatus, operator: '==', value: POP, label: Eurostat labour status}
+  - {variable: geo, operator: '==', value: BE, label: Eurostat geography}
+  - {variable: time, operator: '==', value: '2025', label: Eurostat time}
+  rows:
+  - value_id: TOTAL
+    label: Total
+    ordinal: 0
+    row_number: 2
+    expected_row_header_column: D
+    expected_row_header: TOTAL
+    guard_cells: &guards_M_POP
+    - {column: A, expected_value: A, label: Eurostat freq dimension}
+    - {column: B, expected_value: M, label: Eurostat sex dimension}
+    - {column: C, expected_value: Y25-49, label: Eurostat age dimension}
+    - {column: E, expected_value: THS_PER, label: Eurostat unit dimension}
+    - {column: F, expected_value: POP, label: Eurostat labour status dimension}
+    - {column: G, expected_value: BE, label: Eurostat geo dimension}
+    - {column: H, expected_value: '2025', label: Eurostat time dimension}
+    filters: {phhcomp: TOTAL}
+    constraints:
+    - {variable: phhcomp, operator: '==', value: TOTAL, label: Eurostat household composition}
+  - value_id: A1_CH
+    label: One adult with resident children
+    ordinal: 1
+    row_number: 4
+    expected_row_header_column: D
+    expected_row_header: A1_CH
+    guard_cells: *guards_M_POP
+    filters: {phhcomp: A1_CH}
+    constraints:
+    - {variable: phhcomp, operator: '==', value: A1_CH, label: Eurostat household composition}
+  - value_id: A_CPL_CH
+    label: Adult living in a couple with resident children
+    ordinal: 2
+    row_number: 6
+    expected_row_header_column: D
+    expected_row_header: A_CPL_CH
+    guard_cells: *guards_M_POP
+    filters: {phhcomp: A_CPL_CH}
+    constraints:
+    - {variable: phhcomp, operator: '==', value: A_CPL_CH, label: Eurostat household composition}
+  - value_id: A_OTH_CH
+    label: Adult living in another type of household with resident children
+    ordinal: 3
+    row_number: 8
+    expected_row_header_column: D
+    expected_row_header: A_OTH_CH
+    guard_cells: *guards_M_POP
+    filters: {phhcomp: A_OTH_CH}
+    constraints:
+    - {variable: phhcomp, operator: '==', value: A_OTH_CH, label: Eurostat household composition}
+  - value_id: A_CH
+    label: Adult with resident children
+    ordinal: 4
+    row_number: 10
+    expected_row_header_column: D
+    expected_row_header: A_CH
+    guard_cells: *guards_M_POP
+    filters: {phhcomp: A_CH}
+    constraints:
+    - {variable: phhcomp, operator: '==', value: A_CH, label: Eurostat household composition}
+  - value_id: A_NCH
+    label: Adult without resident children
+    ordinal: 5
+    row_number: 12
+    expected_row_header_column: D
+    expected_row_header: A_NCH
+    guard_cells: *guards_M_POP
+    filters: {phhcomp: A_NCH}
+    constraints:
+    - {variable: phhcomp, operator: '==', value: A_NCH, label: Eurostat household composition}
+  measures: &people
+  - measure_id: people
+    label: Population
+    ordinal: 0
+    column: I
+    source_column_id: value
+    expected_column_header_row: 1
+    expected_column_header: value
+    concept: eurostat.lfst_hhindws.population
+    source_concept: eurostat.lfst_hhindws.POP
+    concept_relation: source_label
+    concept_authority: eurostat
+    concept_evidence_url: https://ec.europa.eu/eurostat/databrowser/view/lfst_hhindws/default/table?lang=en
+    concept_evidence_notes: >-
+      Population is everybody of 25 to 49 in private households, in work or not. A child is a household
+      member under 18, an adult one of 18 or over. Average of 2025 from the EU Labour Force Survey.
+      Published in thousands with one decimal; the fact is that figure times 1,000.
+    unit: count
+    aggregation: sum
+    value_scale: 1000
+    expected_cell_type: number
+- record_set_id: eurostat.lfst_hhindws.cy2025.male.employed.by_household_composition
+  provenance_class: survey_aggregate
+  survey_instrument: EU Labour Force Survey
+  record_set_spec_id: eurostat.lfst_hhindws.male.employed.by_household_composition.v1
+  source_record_id_prefix: eurostat.lfst_hhindws.cy2025.male.employed.by_household_composition
+  sheet_name: lfst_hhindws
+  period_type: calendar_year
+  period: 2025
+  period_coverage: *coverage
+  geography_id: BE
+  geography_level: country
+  geography_name: Belgium
+  geography_vintage: current
+  entity: person
+  entity_role: employed_private_household_resident
+  domain: household_composition
+  groupby_dimension: phhcomp
+  shared_filters: {freq: A, sex: M, age: Y25-49, unit: THS_PER, wstatus: EMP, geo: BE, time: '2025'}
+  shared_constraints:
+  - {variable: freq, operator: '==', value: A, label: Eurostat frequency}
+  - {variable: sex, operator: '==', value: M, label: Eurostat sex}
+  - {variable: age, operator: '==', value: Y25-49, label: Eurostat age class}
+  - {variable: unit, operator: '==', value: THS_PER, label: Eurostat source unit}
+  - {variable: wstatus, operator: '==', value: EMP, label: Eurostat labour status}
+  - {variable: geo, operator: '==', value: BE, label: Eurostat geography}
+  - {variable: time, operator: '==', value: '2025', label: Eurostat time}
+  rows:
+  - value_id: TOTAL
+    label: Total
+    ordinal: 0
+    row_number: 3
+    expected_row_header_column: D
+    expected_row_header: TOTAL
+    guard_cells: &guards_M_EMP
+    - {column: A, expected_value: A, label: Eurostat freq dimension}
+    - {column: B, expected_value: M, label: Eurostat sex dimension}
+    - {column: C, expected_value: Y25-49, label: Eurostat age dimension}
+    - {column: E, expected_value: THS_PER, label: Eurostat unit dimension}
+    - {column: F, expected_value: EMP, label: Eurostat labour status dimension}
+    - {column: G, expected_value: BE, label: Eurostat geo dimension}
+    - {column: H, expected_value: '2025', label: Eurostat time dimension}
+    filters: {phhcomp: TOTAL}
+    constraints:
+    - {variable: phhcomp, operator: '==', value: TOTAL, label: Eurostat household composition}
+  - value_id: A1_CH
+    label: One adult with resident children
+    ordinal: 1
+    row_number: 5
+    expected_row_header_column: D
+    expected_row_header: A1_CH
+    guard_cells: *guards_M_EMP
+    filters: {phhcomp: A1_CH}
+    constraints:
+    - {variable: phhcomp, operator: '==', value: A1_CH, label: Eurostat household composition}
+  - value_id: A_CPL_CH
+    label: Adult living in a couple with resident children
+    ordinal: 2
+    row_number: 7
+    expected_row_header_column: D
+    expected_row_header: A_CPL_CH
+    guard_cells: *guards_M_EMP
+    filters: {phhcomp: A_CPL_CH}
+    constraints:
+    - {variable: phhcomp, operator: '==', value: A_CPL_CH, label: Eurostat household composition}
+  - value_id: A_OTH_CH
+    label: Adult living in another type of household with resident children
+    ordinal: 3
+    row_number: 9
+    expected_row_header_column: D
+    expected_row_header: A_OTH_CH
+    guard_cells: *guards_M_EMP
+    filters: {phhcomp: A_OTH_CH}
+    constraints:
+    - {variable: phhcomp, operator: '==', value: A_OTH_CH, label: Eurostat household composition}
+  - value_id: A_CH
+    label: Adult with resident children
+    ordinal: 4
+    row_number: 11
+    expected_row_header_column: D
+    expected_row_header: A_CH
+    guard_cells: *guards_M_EMP
+    filters: {phhcomp: A_CH}
+    constraints:
+    - {variable: phhcomp, operator: '==', value: A_CH, label: Eurostat household composition}
+  - value_id: A_NCH
+    label: Adult without resident children
+    ordinal: 5
+    row_number: 13
+    expected_row_header_column: D
+    expected_row_header: A_NCH
+    guard_cells: *guards_M_EMP
+    filters: {phhcomp: A_NCH}
+    constraints:
+    - {variable: phhcomp, operator: '==', value: A_NCH, label: Eurostat household composition}
+  measures: &people_in_work
+  - measure_id: people_in_work
+    label: Employed persons
+    ordinal: 0
+    column: I
+    source_column_id: value
+    expected_column_header_row: 1
+    expected_column_header: value
+    concept: eurostat.lfst_hhindws.employed_persons
+    source_concept: eurostat.lfst_hhindws.EMP
+    concept_relation: source_label
+    concept_authority: eurostat
+    concept_evidence_url: https://ec.europa.eu/eurostat/databrowser/view/lfst_hhindws/default/table?lang=en
+    concept_evidence_notes: >-
+      Employed persons are employees and the self-employed, with family workers, by the survey's own
+      definition. A child is a household member under 18, an adult one of 18 or over. Average of 2025
+      from the EU Labour Force Survey. Published in thousands with one decimal; the fact is that figure
+      times 1,000.
+    unit: count
+    aggregation: sum
+    value_scale: 1000
+    expected_cell_type: number
+- record_set_id: eurostat.lfst_hhindws.cy2025.female.residents.by_household_composition
+  provenance_class: survey_aggregate
+  survey_instrument: EU Labour Force Survey
+  record_set_spec_id: eurostat.lfst_hhindws.female.residents.by_household_composition.v1
+  source_record_id_prefix: eurostat.lfst_hhindws.cy2025.female.residents.by_household_composition
+  sheet_name: lfst_hhindws
+  period_type: calendar_year
+  period: 2025
+  period_coverage: *coverage
+  geography_id: BE
+  geography_level: country
+  geography_name: Belgium
+  geography_vintage: current
+  entity: person
+  entity_role: private_household_resident
+  domain: household_composition
+  groupby_dimension: phhcomp
+  shared_filters: {freq: A, sex: F, age: Y25-49, unit: THS_PER, wstatus: POP, geo: BE, time: '2025'}
+  shared_constraints:
+  - {variable: freq, operator: '==', value: A, label: Eurostat frequency}
+  - {variable: sex, operator: '==', value: F, label: Eurostat sex}
+  - {variable: age, operator: '==', value: Y25-49, label: Eurostat age class}
+  - {variable: unit, operator: '==', value: THS_PER, label: Eurostat source unit}
+  - {variable: wstatus, operator: '==', value: POP, label: Eurostat labour status}
+  - {variable: geo, operator: '==', value: BE, label: Eurostat geography}
+  - {variable: time, operator: '==', value: '2025', label: Eurostat time}
+  rows:
+  - value_id: TOTAL
+    label: Total
+    ordinal: 0
+    row_number: 14
+    expected_row_header_column: D
+    expected_row_header: TOTAL
+    guard_cells: &guards_F_POP
+    - {column: A, expected_value: A, label: Eurostat freq dimension}
+    - {column: B, expected_value: F, label: Eurostat sex dimension}
+    - {column: C, expected_value: Y25-49, label: Eurostat age dimension}
+    - {column: E, expected_value: THS_PER, label: Eurostat unit dimension}
+    - {column: F, expected_value: POP, label: Eurostat labour status dimension}
+    - {column: G, expected_value: BE, label: Eurostat geo dimension}
+    - {column: H, expected_value: '2025', label: Eurostat time dimension}
+    filters: {phhcomp: TOTAL}
+    constraints:
+    - {variable: phhcomp, operator: '==', value: TOTAL, label: Eurostat household composition}
+  - value_id: A1_CH
+    label: One adult with resident children
+    ordinal: 1
+    row_number: 16
+    expected_row_header_column: D
+    expected_row_header: A1_CH
+    guard_cells: *guards_F_POP
+    filters: {phhcomp: A1_CH}
+    constraints:
+    - {variable: phhcomp, operator: '==', value: A1_CH, label: Eurostat household composition}
+  - value_id: A_CPL_CH
+    label: Adult living in a couple with resident children
+    ordinal: 2
+    row_number: 18
+    expected_row_header_column: D
+    expected_row_header: A_CPL_CH
+    guard_cells: *guards_F_POP
+    filters: {phhcomp: A_CPL_CH}
+    constraints:
+    - {variable: phhcomp, operator: '==', value: A_CPL_CH, label: Eurostat household composition}
+  - value_id: A_OTH_CH
+    label: Adult living in another type of household with resident children
+    ordinal: 3
+    row_number: 20
+    expected_row_header_column: D
+    expected_row_header: A_OTH_CH
+    guard_cells: *guards_F_POP
+    filters: {phhcomp: A_OTH_CH}
+    constraints:
+    - {variable: phhcomp, operator: '==', value: A_OTH_CH, label: Eurostat household composition}
+  - value_id: A_CH
+    label: Adult with resident children
+    ordinal: 4
+    row_number: 22
+    expected_row_header_column: D
+    expected_row_header: A_CH
+    guard_cells: *guards_F_POP
+    filters: {phhcomp: A_CH}
+    constraints:
+    - {variable: phhcomp, operator: '==', value: A_CH, label: Eurostat household composition}
+  - value_id: A_NCH
+    label: Adult without resident children
+    ordinal: 5
+    row_number: 24
+    expected_row_header_column: D
+    expected_row_header: A_NCH
+    guard_cells: *guards_F_POP
+    filters: {phhcomp: A_NCH}
+    constraints:
+    - {variable: phhcomp, operator: '==', value: A_NCH, label: Eurostat household composition}
+  measures: *people
+- record_set_id: eurostat.lfst_hhindws.cy2025.female.employed.by_household_composition
+  provenance_class: survey_aggregate
+  survey_instrument: EU Labour Force Survey
+  record_set_spec_id: eurostat.lfst_hhindws.female.employed.by_household_composition.v1
+  source_record_id_prefix: eurostat.lfst_hhindws.cy2025.female.employed.by_household_composition
+  sheet_name: lfst_hhindws
+  period_type: calendar_year
+  period: 2025
+  period_coverage: *coverage
+  geography_id: BE
+  geography_level: country
+  geography_name: Belgium
+  geography_vintage: current
+  entity: person
+  entity_role: employed_private_household_resident
+  domain: household_composition
+  groupby_dimension: phhcomp
+  shared_filters: {freq: A, sex: F, age: Y25-49, unit: THS_PER, wstatus: EMP, geo: BE, time: '2025'}
+  shared_constraints:
+  - {variable: freq, operator: '==', value: A, label: Eurostat frequency}
+  - {variable: sex, operator: '==', value: F, label: Eurostat sex}
+  - {variable: age, operator: '==', value: Y25-49, label: Eurostat age class}
+  - {variable: unit, operator: '==', value: THS_PER, label: Eurostat source unit}
+  - {variable: wstatus, operator: '==', value: EMP, label: Eurostat labour status}
+  - {variable: geo, operator: '==', value: BE, label: Eurostat geography}
+  - {variable: time, operator: '==', value: '2025', label: Eurostat time}
+  rows:
+  - value_id: TOTAL
+    label: Total
+    ordinal: 0
+    row_number: 15
+    expected_row_header_column: D
+    expected_row_header: TOTAL
+    guard_cells: &guards_F_EMP
+    - {column: A, expected_value: A, label: Eurostat freq dimension}
+    - {column: B, expected_value: F, label: Eurostat sex dimension}
+    - {column: C, expected_value: Y25-49, label: Eurostat age dimension}
+    - {column: E, expected_value: THS_PER, label: Eurostat unit dimension}
+    - {column: F, expected_value: EMP, label: Eurostat labour status dimension}
+    - {column: G, expected_value: BE, label: Eurostat geo dimension}
+    - {column: H, expected_value: '2025', label: Eurostat time dimension}
+    filters: {phhcomp: TOTAL}
+    constraints:
+    - {variable: phhcomp, operator: '==', value: TOTAL, label: Eurostat household composition}
+  - value_id: A1_CH
+    label: One adult with resident children
+    ordinal: 1
+    row_number: 17
+    expected_row_header_column: D
+    expected_row_header: A1_CH
+    guard_cells: *guards_F_EMP
+    filters: {phhcomp: A1_CH}
+    constraints:
+    - {variable: phhcomp, operator: '==', value: A1_CH, label: Eurostat household composition}
+  - value_id: A_CPL_CH
+    label: Adult living in a couple with resident children
+    ordinal: 2
+    row_number: 19
+    expected_row_header_column: D
+    expected_row_header: A_CPL_CH
+    guard_cells: *guards_F_EMP
+    filters: {phhcomp: A_CPL_CH}
+    constraints:
+    - {variable: phhcomp, operator: '==', value: A_CPL_CH, label: Eurostat household composition}
+  - value_id: A_OTH_CH
+    label: Adult living in another type of household with resident children
+    ordinal: 3
+    row_number: 21
+    expected_row_header_column: D
+    expected_row_header: A_OTH_CH
+    guard_cells: *guards_F_EMP
+    filters: {phhcomp: A_OTH_CH}
+    constraints:
+    - {variable: phhcomp, operator: '==', value: A_OTH_CH, label: Eurostat household composition}
+  - value_id: A_CH
+    label: Adult with resident children
+    ordinal: 4
+    row_number: 23
+    expected_row_header_column: D
+    expected_row_header: A_CH
+    guard_cells: *guards_F_EMP
+    filters: {phhcomp: A_CH}
+    constraints:
+    - {variable: phhcomp, operator: '==', value: A_CH, label: Eurostat household composition}
+  - value_id: A_NCH
+    label: Adult without resident children
+    ordinal: 5
+    row_number: 25
+    expected_row_header_column: D
+    expected_row_header: A_NCH
+    guard_cells: *guards_F_EMP
+    filters: {phhcomp: A_NCH}
+    constraints:
+    - {variable: phhcomp, operator: '==', value: A_NCH, label: Eurostat household composition}
+  measures: *people_in_work
