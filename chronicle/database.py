@@ -106,7 +106,6 @@ def build_chronicle_db(
         ) from error
     cells = source_cells or []
     rows = source_rows or []
-    columns = source_columns_from_source_rows(rows)
     source_row_values_count = sum(len(row.values) for row in rows)
     resolved_build_id = (
         HASH_DOMAINS["build"].key_for_epoch(build_id, emit_epoch)
@@ -121,14 +120,30 @@ def build_chronicle_db(
             raise FileExistsError(f"Chronicle DB already exists: {path}")
         path.unlink()
     path.parent.mkdir(parents=True, exist_ok=True)
-    fact_constraints = [(fact, build_aggregate_constraints(fact)) for fact in facts]
-    source_record_ids = {
-        fact.source_record_id for fact in facts if fact.source_record_id is not None
-    }
-    artifact_sha256s = {
-        *(cell.artifact.sha256 for cell in cells),
-        *(row.artifact.sha256 for row in rows),
-    }
+    # Sort references, leaving caller lists and lineage ordinals intact.
+    rows = sorted(rows, key=lambda row: build_source_row_key(row, epoch=emit_epoch))
+    cells = sorted(
+        cells, key=lambda cell: build_source_cell_key(cell, epoch=emit_epoch)
+    )
+    columns = source_columns_from_source_rows(rows)
+    columns.sort(key=lambda column: build_source_column_key(column, epoch=emit_epoch))
+
+    # Preserve row precedence over cells for shared hashes. Within each
+    # group the lowest primary key supplies metadata, including column names.
+    artifacts = {}
+    for row in rows:
+        artifacts.setdefault(row.artifact.sha256, row.artifact)
+    for cell in cells:
+        artifacts.setdefault(cell.artifact.sha256, cell.artifact)
+
+    facts = sorted(facts, key=lambda fact: build_fact_key(fact, epoch=emit_epoch))
+    # The lowest fact key supplies conflicting record counts or alignment evidence.
+    records = {}
+    constraints_count = 0
+    for fact in facts:
+        constraints_count += len(build_aggregate_constraints(fact))
+        if fact.source_record_id is not None:
+            records.setdefault(fact.source_record_id, fact)
 
     # sqlite3's context manager only commits or rolls back; closing() also
     # releases the file, so a caller can delete it as soon as this returns.
@@ -140,17 +155,17 @@ def build_chronicle_db(
             build_id=resolved_build_id,
             created_at=created_at,
             facts_count=len(facts),
-            constraints_count=sum(
-                len(constraints) for _, constraints in fact_constraints
-            ),
-            source_records_count=len(source_record_ids),
+            constraints_count=constraints_count,
+            source_records_count=len(records),
             source_rows_count=len(rows),
             source_columns_count=len(columns),
             source_row_values_count=source_row_values_count,
             source_cells_count=len(cells),
-            source_artifacts_count=len(artifact_sha256s),
+            source_artifacts_count=len(artifacts),
             emit_epoch=emit_epoch,
         )
+        for sha256 in sorted(artifacts):
+            _insert_source_artifact(connection, artifacts[sha256])
         _insert_source_rows(connection, rows, emit_epoch=emit_epoch)
         _insert_source_columns(connection, columns, emit_epoch=emit_epoch)
         _insert_source_row_values(
@@ -160,10 +175,14 @@ def build_chronicle_db(
             emit_epoch=emit_epoch,
         )
         _insert_source_cells(connection, cells, emit_epoch=emit_epoch)
+        for record_id in sorted(records):
+            _insert_source_record(
+                connection, records[record_id], resolved_build_id, emit_epoch
+            )
         _insert_concept_alignments(connection, facts, resolved_build_id)
         _insert_facts(
             connection,
-            fact_constraints,
+            facts,
             resolved_build_id,
             emit_epoch=emit_epoch,
         )
@@ -173,13 +192,13 @@ def build_chronicle_db(
     return ChronicleDbBuildReport(
         build_id=resolved_build_id,
         facts_count=len(facts),
-        constraints_count=sum(len(constraints) for _, constraints in fact_constraints),
-        source_records_count=len(source_record_ids),
+        constraints_count=constraints_count,
+        source_records_count=len(records),
         source_rows_count=len(rows),
         source_columns_count=len(columns),
         source_row_values_count=source_row_values_count,
         source_cells_count=len(cells),
-        source_artifacts_count=len(artifact_sha256s),
+        source_artifacts_count=len(artifacts),
     )
 
 
@@ -526,10 +545,6 @@ def _insert_source_cells(
     *,
     emit_epoch: Epoch,
 ) -> None:
-    artifacts = {cell.artifact.sha256: cell.artifact for cell in cells}
-    for artifact in artifacts.values():
-        _insert_source_artifact(connection, artifact)
-
     for cell in cells:
         numeric_value = _numeric_value(cell.raw_value)
         connection.execute(
@@ -584,10 +599,6 @@ def _insert_source_rows(
     *,
     emit_epoch: Epoch,
 ) -> None:
-    artifacts = {row.artifact.sha256: row.artifact for row in rows}
-    for artifact in artifacts.values():
-        _insert_source_artifact(connection, artifact)
-
     for row in rows:
         connection.execute(
             """
@@ -671,46 +682,73 @@ def _insert_source_row_values(
         )
         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     """
-    batch = []
-    for row in rows:
-        source_row_key = build_source_row_key(row, epoch=emit_epoch)
-        for column_number, (raw_name, value) in enumerate(
-            row.values.items(),
-            start=1,
-        ):
-            source_column_key, normalized_name = column_keys[
-                (row.artifact.sha256, row.sheet_name, column_number)
-            ]
-            row_value = SourceRowValue(
-                source_row_key=source_row_key,
-                source_column_key=source_column_key,
-                row_number=row.row_number,
-                column_number=column_number,
-                raw_column_name=raw_name,
-                normalized_column_name=normalized_name,
-                value=value,
-            )
-            batch.append(
-                (
-                    build_source_row_value_key(row_value, epoch=emit_epoch),
-                    source_row_key,
-                    source_column_key,
-                    row.artifact.sha256,
-                    row.sheet_name,
-                    row.row_number,
-                    column_number,
-                    raw_name,
-                    normalized_name,
-                    _json_dumps(value),
-                    None if value is None else str(value),
-                    _numeric_value(value),
+    if not rows:
+        return
+
+    # A value key hashes both coordinates, so sorting each row or batch
+    # separately is insufficient. Let SQLite spill the coordinate index to
+    # disk while the actual values stay in the input rows until batched.
+    connection.execute(
+        "CREATE TEMP TABLE value_order (value_key TEXT PRIMARY KEY, "
+        "row_index INTEGER, column_number INTEGER, raw_name TEXT) WITHOUT ROWID"
+    )
+    row_keys = [build_source_row_key(row, epoch=emit_epoch) for row in rows]
+
+    def coordinates():
+        for index, row in enumerate(rows):
+            for number, (name, value) in enumerate(row.values.items(), 1):
+                column_key, normalized = column_keys[
+                    (row.artifact.sha256, row.sheet_name, number)
+                ]
+                row_value = SourceRowValue(
+                    source_row_key=row_keys[index],
+                    source_column_key=column_key,
+                    row_number=row.row_number,
+                    column_number=number,
+                    raw_column_name=name,
+                    normalized_column_name=normalized,
+                    value=value,
                 )
+                yield (
+                    build_source_row_value_key(row_value, epoch=emit_epoch),
+                    index,
+                    number,
+                    name,
+                )
+
+    connection.executemany("INSERT INTO value_order VALUES (?, ?, ?, ?)", coordinates())
+    batch = []
+    for value_key, index, column_number, raw_name in connection.execute(
+        "SELECT * FROM value_order ORDER BY value_key"
+    ):
+        row = rows[index]
+        value = row.values[raw_name]
+        source_row_key = row_keys[index]
+        source_column_key, normalized_name = column_keys[
+            (row.artifact.sha256, row.sheet_name, column_number)
+        ]
+        batch.append(
+            (
+                value_key,
+                source_row_key,
+                source_column_key,
+                row.artifact.sha256,
+                row.sheet_name,
+                row.row_number,
+                column_number,
+                raw_name,
+                normalized_name,
+                _json_dumps(value),
+                None if value is None else str(value),
+                _numeric_value(value),
             )
-            if len(batch) >= 10_000:
-                connection.executemany(insert_sql, batch)
-                batch = []
+        )
+        if len(batch) >= 10_000:
+            connection.executemany(insert_sql, batch)
+            batch = []
     if batch:
         connection.executemany(insert_sql, batch)
+    connection.execute("DROP TABLE temp.value_order")
 
 
 def _insert_source_artifact(
@@ -719,7 +757,7 @@ def _insert_source_artifact(
 ) -> None:
     connection.execute(
         """
-        INSERT OR IGNORE INTO source_artifacts (
+        INSERT INTO source_artifacts (
             artifact_sha256,
             source_name,
             source_table,
@@ -752,14 +790,54 @@ def _insert_source_artifact(
     )
 
 
+def _insert_source_record(
+    connection: sqlite3.Connection,
+    fact: AggregateFact,
+    build_id: str,
+    emit_epoch: Epoch,
+) -> None:
+    source_cell_keys = _lineage_keys_for_epoch(
+        "source_cell", fact.source_cell_keys, emit_epoch
+    )
+    source_row_keys = _lineage_keys_for_epoch(
+        "source_row", fact.source_row_keys, emit_epoch
+    )
+    connection.execute(
+        """
+        INSERT INTO source_records (
+            source_record_id,
+            build_id,
+            source_name,
+            source_table,
+            source_file,
+            source_vintage,
+            source_row_count,
+            source_cell_count
+        )
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+        """,
+        (
+            fact.source_record_id,
+            build_id,
+            fact.source.source_name,
+            fact.source.source_table,
+            fact.source.source_file,
+            fact.source.vintage,
+            len(source_row_keys),
+            len(source_cell_keys),
+        ),
+    )
+
+
 def _insert_facts(
     connection: sqlite3.Connection,
-    fact_constraints: list[tuple[AggregateFact, tuple[Any, ...]]],
+    facts: list[AggregateFact],
     build_id: str,
     *,
     emit_epoch: Epoch,
 ) -> None:
-    for fact, constraints in fact_constraints:
+    for fact in facts:
+        constraints = build_aggregate_constraints(fact)
         fact_key = build_fact_key(fact, epoch=emit_epoch)
         source_cell_keys = _lineage_keys_for_epoch(
             "source_cell",
@@ -771,32 +849,6 @@ def _insert_facts(
             fact.source_row_keys,
             emit_epoch,
         )
-        if fact.source_record_id is not None:
-            connection.execute(
-                """
-                INSERT OR IGNORE INTO source_records (
-                    source_record_id,
-                    build_id,
-                    source_name,
-                    source_table,
-                    source_file,
-                    source_vintage,
-                    source_row_count,
-                    source_cell_count
-                )
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?)
-                """,
-                (
-                    fact.source_record_id,
-                    build_id,
-                    fact.source.source_name,
-                    fact.source.source_table,
-                    fact.source.source_file,
-                    fact.source.vintage,
-                    len(source_row_keys),
-                    len(source_cell_keys),
-                ),
-            )
         _insert_aggregate_fact(connection, fact, fact_key, build_id)
         for ordinal, constraint in enumerate(constraints):
             connection.execute(
@@ -828,7 +880,9 @@ def _insert_facts(
                     constraint.label,
                 ),
             )
-        for ordinal, source_cell_key in enumerate(source_cell_keys):
+        for ordinal, source_cell_key in sorted(
+            enumerate(source_cell_keys), key=lambda item: item[1]
+        ):
             connection.execute(
                 """
                 INSERT INTO fact_source_cells (
@@ -844,7 +898,9 @@ def _insert_facts(
                     ordinal,
                 ),
             )
-        for ordinal, source_row_key in enumerate(source_row_keys):
+        for ordinal, source_row_key in sorted(
+            enumerate(source_row_keys), key=lambda item: item[1]
+        ):
             connection.execute(
                 """
                 INSERT INTO fact_source_rows (
@@ -867,7 +923,7 @@ def _insert_concept_alignments(
     facts: list[AggregateFact],
     build_id: str,
 ) -> None:
-    seen: set[tuple[str, str, str, str | None, str, str]] = set()
+    alignments = {}
     for fact in facts:
         measure = fact.measure
         if not measure.source_concept or not measure.concept_relation:
@@ -880,9 +936,24 @@ def _insert_concept_alignments(
             fact.period.type,
             str(fact.period.value),
         )
-        if key in seen:
-            continue
-        seen.add(key)
+        alignments.setdefault(key, fact)
+
+    # SQLite sorts NULL legal vintages before all text, including empty strings.
+    def alignment_order(key):
+        source, canonical, relation, vintage, period_type, period_value = key
+        return (
+            source,
+            canonical,
+            relation,
+            vintage is not None,
+            vintage,
+            period_type,
+            period_value,
+        )
+
+    for key in sorted(alignments, key=alignment_order):
+        fact = alignments[key]
+        measure = fact.measure
         connection.execute(
             """
             INSERT INTO concept_alignments (

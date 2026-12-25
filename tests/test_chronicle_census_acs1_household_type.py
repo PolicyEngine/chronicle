@@ -12,7 +12,6 @@ import hashlib
 import json
 from pathlib import Path
 from typing import Any
-from urllib.parse import parse_qs, urlparse
 
 import pytest
 import yaml
@@ -205,7 +204,6 @@ def test_pinned_bytes_manifests_and_deterministic_generation(table, geography):
         "https://api.census.gov/data/2024/acs/acs1"
         f"?get=NAME,group({table})&for={_api_clause(geography)}"
     )
-    assert "key" not in parse_qs(urlparse(url).query)
     key = artifact["storage"]["r2"]["key"]
     assert key == (
         f"raw/census_acs/{package_id}/2024/{artifact['sha256']}/{artifact['filename']}"
@@ -484,6 +482,18 @@ def test_generator_refuses_an_annotation(tmp_path):
     root = _mutated_root(tmp_path, "B11003", "state", mutate)
     with pytest.raises(ValueError, match="Unknown suppression"):
         generator.build_package("B11003", "state", root=root)
+
+
+@pytest.mark.parametrize("extra", ["B11001_010E", "B11001_010M"])
+def test_generator_refuses_an_extra_variable(tmp_path, extra):
+    def mutate(payload):
+        payload[0].append(extra)
+        for row in payload[1:]:
+            row.append("1")
+
+    root = _mutated_root(tmp_path, "B11001", "national", mutate)
+    with pytest.raises(ValueError, match=extra):
+        generator.build_package("B11001", "national", root=root)
 
 
 def test_generator_refuses_a_missing_required_variable(tmp_path):
