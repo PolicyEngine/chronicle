@@ -25,6 +25,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 from pathlib import Path
 from typing import Any
 
@@ -284,6 +285,8 @@ def _measure(
     column_dimensions: dict[str, Any] = dict(filters)
     bounds = []
     if table == "B19001":
+        # As the ACS 5-year county package declares the same brackets: bounds
+        # on household income, not an equality on the income_range value.
         lower, upper = _income_bounds(index)
         bounds.append(
             (INCOME_RANGE_VARIABLE, lower, upper, "USD", INCOME_RANGE_BOUND_LABEL)
@@ -440,8 +443,15 @@ def build_package(table: str, geography: str, root: Path = ROOT) -> dict[str, An
     required.update(variables)
     required.update(variable + "A" for variable in variables)
     missing = required - set(header)
-    if missing:
-        raise ValueError(f"Missing source columns in {table}: {sorted(missing)}")
+    extra = {
+        name for name in header if re.fullmatch(rf"{table}_[0-9]{{3}}[EM]", name)
+    } - set(variables)
+    if missing or extra:
+        raise ValueError(
+            f"Unexpected source columns in {table}: "
+            f"missing={sorted(missing)}, extra={sorted(extra)}"
+        )
+    # The three label-driven tables also refuse any other or repeated column.
     if table in demographic.COUNTS and sorted(raw_header) != sorted(
         [*required, "NAME"]
     ):
