@@ -518,7 +518,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     # The National Bank's split of household income tax adds 30 government facts
     # at country:BE, ten a year for 2023 to 2025: one package and one table.
     # Eurostat's gov_10a_taxag as updated on 5 November 2026 adds 24, six a year
-    # for 2022 to 2025, in a table that the July 2026 package already names.
+    # for 2022 to 2025, in a table of its own beside the July 2026 one.
     # SSA's Supplement 2025 Tables 7.B3 (December 2024 recipients and average
     # monthly payments, 128 facts) and 7.B7 (calendar 2024 payment amounts, 65
     # facts) add 193 person facts in two packages and source tables. Table
@@ -1241,8 +1241,9 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     # Taxbase edition.
     # ONSS adds two: Table 6 for 2025 and the personal reductions series.
     # ONEM's 2025 unemployment figures add eight, one per package.
-    # The National Bank's income tax split adds one.
-    assert len(table_counts) == 523
+    # The National Bank's income tax split adds one, and Eurostat's November 2026
+    # tax table one.
+    assert len(table_counts) == 524
     assert (
         table_counts[
             "hmrc:Benefits in kind statistics: July 2026, Tables 1 to 4: company car "
@@ -2045,7 +2046,14 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
             "eurostat:Eurostat gov_10a_taxag Main national accounts tax "
             "aggregates for Belgium"
         ]
-        == 36
+        == 12
+    )
+    assert (
+        table_counts[
+            "eurostat:Eurostat gov_10a_taxag Main national accounts tax "
+            "aggregates for Belgium (table updated 5 November 2026)"
+        ]
+        == 24
     )
     assert (
         table_counts[

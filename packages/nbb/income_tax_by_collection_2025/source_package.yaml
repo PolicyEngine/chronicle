@@ -222,8 +222,8 @@ record_sets:
       Dataflow DF_NFGOVTSC_DISS, general government (S1300). The bank names each line but does not define
       it in the data response or the code list. Its English name for D51A_2 is a loose translation: the
       French and Dutch names are the tax withheld on pay, pensions and benefits, which is our reading of
-      them. D51A is the bank's own total of the nine parts, D51A_6 included. The file states no unit; it
-      is read as EUR million because D51A equals Eurostat's D51A_C1 in MIO_EUR.
+      them. The nine parts add up to D51A in each year of the file. Don't add D51A to them. The file
+      states no unit; it is read as EUR million because D51A equals Eurostat's D51A_C1 in MIO_EUR.
     unit: eur
     aggregation: sum
     value_scale: 1000000

@@ -35,7 +35,7 @@ dimension_labels:
   unit: Unit of measure
 artifact:
   source_name: eurostat
-  source_table: Eurostat gov_10a_taxag Main national accounts tax aggregates for Belgium
+  source_table: Eurostat gov_10a_taxag Main national accounts tax aggregates for Belgium (table updated 5 November 2026)
   resource_package: db
   resource_directory: data/eurostat/gov_10a_taxag_november_2026
   manifest: manifest.yaml
@@ -145,7 +145,8 @@ record_sets:
     concept_evidence_notes: >-
       Source na_item codes identify the published tax and net social contribution categories. This is the
       table as updated on 2026-11-05. eurostat-gov-10a-taxag and eurostat-gov-10a-taxag-2025 keep it as
-      updated on 2026-07-21.
+      updated on 2026-07-21. July's file also marks 2025 provisional; July's facts do not show it. D51A in
+      nbb-income-tax-by-collection-2025 is the same total as D51A_C1 here, so never add the two.
     unit: eur
     aggregation: sum
     value_scale: 1000000

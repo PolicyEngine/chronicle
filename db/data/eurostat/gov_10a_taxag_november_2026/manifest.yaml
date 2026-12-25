@@ -12,7 +12,7 @@ files:
   2025:
     filename: gov_10a_taxag_2022_2025_updated_20261105.json
     source_url: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10a_taxag?format=JSON&lang=en&freq=A&unit=MIO_EUR&sector=S13&na_item=D51&na_item=D51A_C1&na_item=D51B_C2&na_item=D5&na_item=D61&na_item=D2&geo=BE&time=2022&time=2023&time=2024&time=2025
-    source_table: Eurostat gov_10a_taxag Main national accounts tax aggregates for Belgium
+    source_table: Eurostat gov_10a_taxag Main national accounts tax aggregates for Belgium (table updated 5 November 2026)
     sha256: ffd981ea79d3d74ed84b7c82e11174c8fb537e49132164f37d1c8db2149475c4
     size_bytes: 3502
     retrieved_at: '2026-12-24T17:27Z'

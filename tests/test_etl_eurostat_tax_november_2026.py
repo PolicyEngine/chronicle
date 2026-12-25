@@ -147,6 +147,16 @@ def test_each_value_leads_to_the_date_of_its_table(november, july):
     }
 
 
+def test_the_november_table_has_a_dated_name_of_its_own(november, july):
+    assert {fact.source.source_table for fact in november.values()} == {
+        "Eurostat gov_10a_taxag Main national accounts tax aggregates for Belgium "
+        "(table updated 5 November 2026)"
+    }
+    assert not {fact.source.source_table for fact in july.values()} & {
+        fact.source.source_table for fact in november.values()
+    }
+
+
 def test_the_two_vintages_share_semantic_keys_and_nothing_else(november, july):
     """A consumer sees the same statistic twice and picks the vintage."""
     shared = sorted(july)
@@ -155,7 +165,12 @@ def test_the_two_vintages_share_semantic_keys_and_nothing_else(november, july):
     later = consumer_fact_rows([november[cell] for cell in shared])
     for before, after in zip(earlier, later, strict=True):
         assert before["semantic_fact_key"] == after["semantic_fact_key"]
-        for key in ("aggregate_fact_key", "legacy_fact_key", "source_release_key"):
+        for key in (
+            "aggregate_fact_key",
+            "legacy_fact_key",
+            "source_release_key",
+            "source_series_key",
+        ):
             assert before[key] != after[key]
         assert (
             before["lineage"]["source_record_id"]
