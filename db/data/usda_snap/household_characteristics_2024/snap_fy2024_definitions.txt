@@ -1,0 +1,816 @@
+Definitions (PDF pages 51 to 56) and the footnotes of Appendix A (PDF pages 99 to 102) from USDA, Characteristics of Supplemental Nutrition Assistance Program Households: Fiscal Year 2024
+Made with `pdftotext` (without -layout, because the definitions are printed in two columns) from the publisher's PDF. Not publisher bytes. Page numbers are PDF pages.
+
+===== PDF page 51 =====
+DEFINITIONS
+Agricultural Improvement Act of 2018
+(2018 Farm Bill). Legislation, signed on
+December 20, 2018, that reauthorized SNAP
+through FY 2023. It maintains the program’s
+basic eligibility guidelines and work
+requirements while providing additional
+funding for enhanced employment and training
+activities. The bill also provides additional
+funding to promote healthy eating and
+expanded antifraud efforts, particularly across
+states. The Further Continuing Appropriations
+and Other Extensions Act, 2024, extended the
+2018 Farm Bill through September 30, 2024.
+The American Relief Act of 2025 extended the
+2018 Farm Bill through September 30, 2025.
+
+household benefits. If the purpose of the
+program conferring categorical eligibility is to
+prevent out-of-wedlock pregnancies or to
+foster or strengthen marriage, the household’s
+gross income must be under 200 percent of the
+federal poverty guidelines. However, if the
+purpose of the program is to further workforce
+participation or support the care for children in
+their families’ homes, this income limit does
+not apply.
+Certification period. Length of time a
+household is certified to receive SNAP
+benefits. When the certification period expires,
+households must be recertified to continue
+receiving benefits.
+
+Broad-based categorical eligibility (BBCE).
+Policy under which households that receive
+certain State agency-specified TANF or
+Maintenance of Effort–funded noncash
+services are categorically eligible for SNAP.
+The noncash service is usually in the form of a
+brochure or handout that provides information
+on available assistance and services.
+Households meeting State agency-determined
+eligibility criteria receive this information
+upon application or recertification for SNAP.
+
+Child support payment deduction.
+Deduction from gross income in the SNAP
+eligibility and benefit calculation for
+households with legally obligated child
+support payments made to or for a nonmember
+of the household. State agencies may choose to
+exclude child support payments from gross
+income rather than use the deduction. See also
+Deductions.
+Children. Individuals younger than age 18.
+
+Categorically eligible households.
+Households in which all members receive or
+are authorized to receive TANF, SSI, or GA
+benefits and therefore are deemed financially
+eligible for SNAP. Includes households
+receiving cash or noncash benefits or services
+that are at least 50 percent funded by TANF or
+Maintenance of Effort funds. Some State
+agencies also confer categorical eligibility
+based on benefits or services that are less than
+50 percent funded by TANF or Maintenance
+of Effort funds, and on households in which at
+least one member receives a benefit or service
+and the State agency determines that the entire
+
+Child-only households. SNAP households in
+which all eligible participants are younger than
+age 18. These households may include
+nonparticipating adults.
+Consolidated Appropriations Act of 2021
+(CAA). Legislation that temporarily increased
+maximum benefits to 115 percent of the June
+2020 value of the Thrifty Food Plan (TFP),
+from January 2021 through June 2021. The
+CAA also temporarily expanded student
+eligibility until the SNAP household’s next
+recertification, beginning no earlier than 30
+
+37
+
+===== PDF page 52 =====
+days after the end of the federal public health
+emergency on May 11, 2023.
+
+Dependent care deduction. Deduction
+received by SNAP households for expenses
+involved in caring for dependents while other
+household members work, seek employment,
+or attend school. See Deductions.
+
+Countable income. All earned or unearned
+income that is counted toward gross income.
+This includes most cash income (with the
+exception of specific types of income, such as
+loans) and excludes most noncash income or
+in-kind benefits. See also Gross income limit.
+
+Disability. SNAP rules define an individual
+with a disability as someone who receives
+federal or state payments because of a
+disability or blindness, receives a disability
+retirement benefit from a governmental
+agency, or receives an annuity under the
+Railroad Retirement Act and is either eligible
+for Medicare or is considered disabled based
+on SSI rules. A veteran with a disability or a
+veteran’s spouse or child with a permanent
+disability receiving veterans’ benefits is also
+considered disabled for SNAP purposes. While
+the SNAP QC data do not include a disability
+flag, the data do include information that can
+be used to identify individuals with a
+disability. These individuals are defined as
+people younger than age 60 who meet one of
+the following four criteria: (1) received SSI;
+(2) worked fewer than 30 hours per week,
+were exempted from work registration due to
+disability, and received Social Security
+income, veterans’ benefits, or workers’
+compensation; (3) were in a SNAP household
+with a medical expense deduction but without
+a participating elderly individual or
+nonparticipating elderly member who was (a)
+disqualified for program violation, (b)
+ineligible due to disqualification or failure to
+meet work requirements, (c) a fleeing felon or
+parole and probation violator, or (d) a
+convicted drug felon, and some indication of
+disability such as work registration status,
+hours worked, or type of income received; or
+(4) were in a single-person household and
+received Social Security income.
+
+Countable resources. Cash on hand and
+resources that may be converted easily to cash,
+such as money in checking or savings
+accounts, savings certificates, stocks or bonds,
+and lump-sum payments. Such resources also
+include some nonliquid resources, although the
+family home, certain family vehicles, and
+business tools or property are not counted. See
+also Resource limit.
+Deductions. Allowable deductions from a
+household’s gross monthly income used to
+calculate SNAP net monthly income. The
+deduction amounts to which households are
+entitled are shown in the appendix tables.
+(MFIP and SSI-CAP participants are subject to
+different rules.) Total deductions to which a
+household is entitled do not always equal the
+difference between gross and net income
+amounts because net income may not be less
+than zero. See also Child support payment
+deduction, Dependent care deduction, Earned
+income deduction, Excess shelter expense
+deduction, Medical expense deduction, MFIP,
+SSI-CAP, Standard deduction, and Total
+deduction.
+Deemed income. Individual sponsors of
+certain noncitizens may be subject to sponsorto-noncitizen deeming, which counts the
+sponsor’s income and resources as part of the
+noncitizen’s income and resources when
+determining eligibility for SNAP.
+
+38
+
+===== PDF page 53 =====
+Earned income. Includes wages, salaries, selfemployment income, and other reported
+earned income.
+
+after all other potential deductions are
+subtracted from gross income. There is a limit
+on the shelter deduction for households
+without a member who is elderly or has a
+disability. See also Deductions, Homeless
+household shelter deduction, and Appendix C.
+
+Earned income deduction. Deduction
+received by households with earnings, equal to
+20 percent of the combined earnings of
+household members. (MFIP participants were
+entitled to a 50 percent earned income
+deduction after disregarding the first $65 of
+earned income per wage earner in FY 2024.)
+See also Deductions and Minnesota Family
+Investment Program.
+
+Expedited service households. Households
+with gross income less than $150 and
+countable resources equal to or less than $100,
+households with migrant or seasonal farm
+workers with countable resources equal to or
+less than $100, and households whose
+combined monthly gross income and liquid
+resources are less than the household’s
+monthly rent or mortgage plus utilities are
+eligible for expedited SNAP application
+processing and verification procedures. A
+State agency must process each SNAP
+application, conduct an eligibility interview,
+and provide SNAP benefits to eligible
+households within seven days of application
+submission.
+
+Elderly individuals. Adults age 60 or older.
+Electronic Benefits Transfer (EBT). Means
+of benefit delivery via Electronic Benefits
+Transfer card, similar to a debit card, used to
+purchase food at authorized retailers.
+Emergency Allotments. Authorized under the
+Families First Coronavirus Response Act of
+2020 to supplement SNAP benefits. State
+agencies initially issued emergency allotments
+to SNAP households receiving less than the
+maximum benefit, which increased the
+household’s benefit to the maximum for its
+size. Beginning in April 2021, all SNAP
+households, regardless of benefit level, were
+eligible for an emergency allotment of $95 or
+the difference between the calculated benefit
+amount and the maximum if this difference
+were greater than $95. Emergency allotments
+ended for all State and local agencies prior to
+FY 2024.
+Entrant households. Households newly
+certified during FY 2024 and in their first
+month of participation.
+
+Families First Coronavirus Response Act of
+2020 (FFCRA). Legislation that authorized
+State agencies to provide emergency
+allotments to supplement SNAP benefits. The
+legislation also temporarily and partially
+suspended the time limit faced by some SNAP
+participants age 18–49 who did not have a
+disability or live with a household member
+younger than age 18. The time limit
+suspensions were in place through the end of
+the month subsequent to the month in which
+the public health emergency declaration was
+lifted by the Secretary of the U.S. Department
+of Health and Human Services (HHS), which
+was June 2023.
+
+Excess shelter expense deduction. Deduction
+received by households with shelter costs,
+equal to those shelter costs that exceed 50
+percent of the household’s countable income
+
+Fiscal Responsibility Act of 2023 (FRA).
+Legislation that increased the age of those
+subject to time-limited SNAP benefits from
+age 49 to age 50, effective September 1, 2023;
+
+39
+
+===== PDF page 54 =====
+age 52, effective October 1, 2023; and age 54,
+effective October 1, 2024. It also exempted
+new groups of individuals from the time limits.
+The FRA also decreased State agencies’
+annual allotment of discretionary exemptions
+and limited carryover of unused exemptions in
+future fiscal years.
+
+Lawful permanent residents. Noncitizens
+lawfully admitted to the United States for
+permanent resident status.
+
+General Assistance (GA). State-run programs
+that provide assistance to individuals with low
+income and without children.
+
+Married-head households. Households that
+include the head of household’s spouse, either
+as a SNAP participant or an ineligible
+nonparticipant.
+
+Living alone. Individuals who reside in oneperson SNAP households (although other
+individuals may live in the same residence).
+
+Gross income. Total monthly countable
+income of a household in dollars, before
+applying deductions.
+
+Maximum benefit. Maximum SNAP benefits
+vary by household size and are based on 100
+percent of the cost of the Thrifty Food Plan in
+June of the preceding fiscal year for a
+reference family of four, rounded to the lowest
+dollar increment. Maximum benefits are
+uniform throughout the contiguous United
+States but are different for Alaska, Guam,
+Hawaii, and the U.S. Virgin Islands. A
+household’s SNAP benefit is calculated by
+subtracting 30 percent of its net income from
+the maximum benefit amount it is entitled to
+based on its size and geographic region. See
+also Appendix C.
+
+Gross income limit. SNAP monthly gross
+income eligibility standards, determined by
+household size and geography; equal to 130
+percent of federal poverty guidelines. See also
+Appendix C and Countable income.
+Homeless household shelter deduction. A
+standard shelter deduction for homeless
+households that have qualifying shelter
+expenses and do not claim the excess shelter
+expense deduction. The homeless household
+shelter deduction is indexed to inflation; in FY
+2024, the value of the deduction was $179.66.
+
+Medical expense deduction. Deduction
+available to households with elderly members
+or individuals with a disability for
+unreimbursed medical expenses incurred by
+these individuals that exceed $35. See also
+Deductions.
+
+Household. Individuals who live in a
+residential unit and purchase and prepare food
+together. Spouses living together, and children
+younger than age 22 living with their parents
+must be considered a SNAP household,
+regardless of whether or not they purchase and
+prepare food together.
+
+Metropolitan households. Households whose
+SNAP application was processed at an agency
+in a Census Bureau-defined Metropolitan
+Statistical Area. A Metropolitan Statistical
+Area has at least one urbanized area with
+population of 50,000 or more and includes
+adjacent territory with a high degree of social
+and economic integration with the core, as
+measured by commuting ties.
+
+Initial certification households. Households
+certified for the first time within the current
+certification period, including those certified
+for the first time following a break in
+participation.
+
+40
+
+===== PDF page 55 =====
+Micropolitan households. Households whose
+SNAP application was processed at an agency
+in a Census Bureau-defined Micropolitan
+Statistical Area. A Micropolitan Statistical
+Area has at least one urban cluster of at least
+10,000 but less than 50,000 in population and
+includes adjacent territory with a high degree
+of social and economic integration with the
+core, as measured by commuting ties.
+
+individuals. Lawfully present noncitizens are
+subject to additional nonfinancial eligibility
+criteria (see Chapter 2). Undocumented
+individuals are not eligible to receive SNAP
+benefits, but may be nonparticipating members
+of SNAP households.
+Non-elderly adults. Adults age 18–59.
+Nonparticipating household member.
+Household member who is ineligible for
+SNAP, such as an ineligible noncitizen.
+
+Minimum benefit. Amount guaranteed to all
+eligible one- and two-person households
+except during the initial month of
+participation. The minimum benefit is equal to
+8 percent of the maximum benefit for a oneperson household. Because it is derived from
+the maximum benefit, the minimum benefit
+also varies by geographic region. See also
+Appendix C.
+
+Other noncitizen. Eligible noncitizens who
+are not refugees, asylees or those granted a
+stay of deportation. See Noncitizen.
+One Big Beautiful Bill Act (OBBB).
+Legislation that contained several provisions
+affecting federal SNAP rules, signed on July 4,
+2025. For example, OBBB raised the age of
+those subject to time-limited SNAP benefits
+from age 52 to age 64 and removed
+exemptions for individuals who are living with
+a child age 15 to 17, experiencing
+homelessness, age 24 or younger who were in
+foster care on their 18th birthday, or who are
+veterans.
+
+Minnesota Family Investment Program
+(MFIP). Minnesota’s cash and food assistance
+program, which jointly calculates SNAP
+benefits and cash assistance for participating
+households.
+Net income. Total monthly countable income
+of a household in dollars, after applying
+deductions. Net income is not calculated for
+SSI-CAP households receiving a standard SSICAP benefit. For MFIP households, net
+income is calculated using program-specific
+rules.
+
+Poverty guidelines. HHS issues the poverty
+guidelines used by FNA and other federal
+programs to determine income eligibility. The
+guidelines are based on poverty thresholds
+issued by the Census Bureau. Monthly net
+income limits for SNAP are calculated by
+dividing the guidelines by 12 and rounding up
+to the nearest dollar. The FY 2024 SNAP net
+income limits were derived from HHS’s 2023
+poverty guidelines, which were based on the
+Census Bureau’s calendar year 2022 poverty
+thresholds. See also Appendix C.
+
+Net income limit. SNAP monthly net income
+eligibility standard, determined by household
+size and geography, equal to 100 percent of
+the federal poverty guidelines. See also
+Appendix C.
+Noncitizen. Individuals residing in the United
+States who are not natural-born or naturalized
+citizens. These include lawful permanent
+residents, refugees, asylees, those granted a
+stay of deportation, and undocumented
+
+Pre-pandemic period data, FY 2020. These
+data cover October 2019 through February
+
+41
+
+===== PDF page 56 =====
+2020, before the COVID-19 public health
+emergency. See also Waiver period data.
+
+providing SNAP benefits to certain households
+eligible for SSI.
+
+Preschool-age children. Children younger
+than age 5.
+
+Standard deduction. Deduction received by
+all households, which varies by household size
+and for areas outside of the 48 contiguous
+states and the District of Columbia to reflect
+price differences among geographic areas. See
+also Appendix C and Deductions.
+
+Pure public assistance (PA). A household in
+which each member of the household receives
+SSI, a cash TANF benefit, or GA income.
+Refugees. Noncitizens accorded refugee
+status. In this report, the term refugee includes
+refugees, asylees, and those granted a stay of
+deportation.
+
+Standard medical deduction
+demonstrations. State agency demonstration
+projects that use a standard deduction amount
+for households containing a member who is
+elderly or has a disability and has medical
+expenses above $35 but below a specified
+limit.
+
+Resource limit. For all non-categorically
+eligible households without a member who
+was elderly or had a disability, the resource
+limit was $2,750 in FY 2024. Noncategorically eligible households with an
+individual who was elderly or had a disability
+were allowed up to $4,250 in countable
+resources. See also Countable resources.
+
+Standard utility allowance (SUA). Specified
+dollar amounts set by State agencies used in
+place of actual utility costs to calculate a
+household’s total shelter expenses.
+Student. Participant age 18 or older enrolled
+at least half time in a recognized school,
+training program, or institution of higher
+education.
+
+Rural. Households whose SNAP application
+was processed at an agency not located in a
+Metropolitan Statistical Area or a Micropolitan
+Statistical Area.
+
+Supplemental Nutrition Assistance
+Program (SNAP). Provides nutrition
+assistance to eligible individuals and
+households through a monthly dollar benefit
+via an EBT card to use at authorized retailers.
+
+School-age children. Children age 5–17.
+Shelter deduction. See Excess shelter expense
+deduction.
+Single adult with children households.
+SNAP households with exactly one
+participating person age 18 or older, no
+spouse, and at least one person younger than
+age 18.
+
+Supplemental Security Income (SSI).
+Federal income supplement program that
+provides cash assistance to elderly individuals
+and individuals with a disability who have low
+incomes.
+
+Single-person households. SNAP households
+with exactly one participating person.
+
+Temporary Assistance for Needy Families
+(TANF). Federally funded, State agency-run
+program that provides temporary cash or other
+assistance to eligible families with children.
+
+SSI-Combined Application Project (SSICAP). Joint project of FNA, the Social
+Security Administration, and State agencies,
+with a goal of streamlining the procedures for
+
+42
+
+===== PDF page 99 =====
+APPENDIX A FOOTNOTES
+a
+
+With some exceptions, adult SNAP participants age 18 to 52 without a disability in
+childless households were subject to work requirements and a time limit.
+
+b
+
+A micropolitan area has at least one urban cluster of between 10,000 and 50,000 people
+and includes adjacent territory with a high degree of social and economic integration with
+the core, as measured by commuting ties.
+
+c
+
+Net income is not used in the benefit determinations of SSI-Combined Application
+Project (SSI-CAP) households receiving a standard SSI-CAP benefit, so 278,814 SSICAP households are excluded from this distribution. In addition, the Minnesota Family
+Investment Program (MFIP) calculates net income using program-specific rules so
+23,368 MFIP households are excluded from this distribution.
+
+d
+
+The number of households with gross or net countable income that was less than 25
+percent of the poverty guidelines does not include households with no gross or no net
+income.
+
+e
+
+Because net income is not used in their benefit determinations, 278,814 SSI-CAP
+households receiving a standard SSI-CAP benefit are excluded from this category. In
+addition, because their net income is calculated using program-specific rules, 23,368
+MFIP households are excluded. Thus, the average values are based on fewer households
+than the number of total SNAP households shown in Appendix Table A.1.
+
+f
+
+Because deductions are not used in their benefit determinations, 278,814 SSI-CAP
+households receiving a standard SSI-CAP benefit are excluded from this category. Thus,
+the average values are based on fewer households than the number of total SNAP
+households shown in Appendix Table A.1.
+
+g
+
+In tables with estimates by income type, the sum of households receiving income from
+individual sources does not equal the total number of households because households
+may receive income from more than one source.
+
+h
+
+Other earned income also includes rental income (when managing property for an
+average of at least 20 hours a week).
+
+i
+
+Examples of other government benefits that are counted as income include Black Lung
+benefits, Railroad Retirement payments, and USDA payments to farmers.
+
+j
+
+Examples of other unearned income include annuities, old age benefits, rental income
+(when not managing property for an average of at least 20 hours a week), survivors’
+benefits, trust funds, state diversion payments, government-sponsored dividends,
+government-sponsored interest, government-sponsored royalties, strikers’ benefits, and
+unknown income.
+
+85
+
+===== PDF page 100 =====
+k
+
+Income source (dollars) is the average value of the specified source calculated across
+households with income from that source.
+
+l
+
+The FY 2024 maximum monthly SSI benefit for one person was $914 from October
+through December 2023 and $943 from January through September 2024. This row
+tabulates the number of households in which at least one person received the applicable
+maximum SSI benefit.
+
+m
+
+The FY 2024 maximum monthly SSI benefit for two individuals was $1,371 from
+October through December 2023 and $1,415 from January through September 2024. This
+row tabulates the number of households in which the two individuals receive a combined
+SSI benefit equal to the applicable amount.
+
+n
+
+Percent with the maximum excess shelter expense deduction refers to the percentage of
+households with the deduction that both (1) are subject to the shelter cap (only applicable
+to households without a member who is elderly or has a disability) and (2) have a
+deduction equal to the shelter cap.
+
+o
+
+Because this deduction is not used in their benefit determinations, 645,199 SSI-CAP
+households are excluded from this category. In addition, because their net income is
+calculated using program-specific rules, 23,368 MFIP households are excluded. Thus, the
+average values are based on fewer households than the number of total SNAP households
+shown in Appendix Table A.1.
+
+p
+
+Because this deduction is not used in their benefit determinations, 645,199 SSI-CAP
+households are excluded from this category. Thus, the average values are based on fewer
+households than the number of total SNAP households shown in Appendix Table A.1.
+
+q
+
+Because this deduction is not used in their benefit determinations, 278,814 SSI-CAP
+households receiving a standard SSI-CAP benefit are excluded from this category. In
+addition, because their net income is calculated using program-specific rules, 23,368
+MFIP households are excluded. Thus, the average values are based on fewer households
+than the number of total SNAP households shown in Appendix Table A.1.
+
+r
+
+Deductions are not used in the benefit determinations of SSI-CAP households receiving a
+standard SSI-CAP benefit.
+
+s
+
+The row for a total deduction of $0 to 192 contains MFIP households, which do not
+receive a standard deduction, and households in the Virgin Islands, which receive a
+standard deduction of $174 for one- to three-person households and $208 for four-person
+households.
+
+t
+
+In 2024, the standard deduction was $198 for one- to three-person households in the
+contiguous United States.
+
+u
+
+Earned income deduction is not used in the benefit determinations of SSI-CAP
+households.
+
+86
+
+===== PDF page 101 =====
+v
+
+Dependent care deduction and medical expense deduction are not used in the benefit
+determinations of MFIP households or SSI-CAP households.
+
+w
+
+Child support payment deduction and excess shelter expense deduction are not used in
+the benefit determinations of MFIP households or SSI-CAP households receiving a
+standard SSI-CAP benefit.
+
+x
+
+Some households are excluded from the distributions of deduction amounts because the
+deductions are not used in the households’ benefit determination. As a result, the
+distribution percentages do not sum to 100 percent.
+
+y
+
+In 2024, the excess shelter expense deduction cap for households in the contiguous
+United States without a member who is elderly or has a disability was $672.
+
+z
+
+Households without a member who is elderly or has a disability are subject to a cap on
+their excess shelter expense deduction.
+
+aa
+
+The minimum SNAP benefit, applicable to one- and two-person households, is equal to 8
+percent of the maximum benefit for single-person households. Households with three or
+more people do not have a minimum benefit, so they may receive a benefit amount less
+than the one- and two-person household minimum. See Appendix Table C.6 for the FY
+2024 minimum benefit values.
+
+bb
+
+In 2024, the maximum monthly SNAP benefit was $291 for single-person households in
+the contiguous United States.
+
+cc
+
+The number of households receiving less than 25 percent of the maximum benefit does
+not include households receiving the minimum benefit.
+
+dd
+
+The sum of individual household composition categories does not match the table total
+because a household may have more than one of the characteristics in the table.
+
+ee
+
+“Other households” refers to households not containing children, elderly individuals, or
+individuals with a disability.
+
+ff
+
+Some State agencies allow child support expenses to be subtracted before gross income is
+calculated. As a result, it is possible to have countable income but no gross income.
+
+gg
+
+Codes to allow reporting of multiple races were implemented beginning in April 2007.
+The codes were grouped to form general race/ethnicity categories. “White, not Hispanic”
+includes “White, not Hispanic or Latino”; “African American, not Hispanic” includes
+“Black or African American, not Hispanic or Latino” and “(Black or African American)
+and White”; “Hispanic, any race” includes “Hispanic” and “(Hispanic or Latino) with any
+race or race combination”; “Asian, not Hispanic” includes “Asian,” “Native Hawaiian or
+other Pacific Islander,” and “Asian and White”; “Native American, not Hispanic”
+includes “American Indian or Alaska Native,” “(American Indian or Alaska Native) and
+White,” and “(American Indian or Alaska Native) and (Black or African American)”;
+
+87
+
+===== PDF page 102 =====
+“Multiple races reported, not Hispanic” includes individuals who reported more than one
+race and who do not fit into any previously mentioned value; and “Race unknown”
+includes “Racial/ethnic data not available” and “Racial/ethnic data not recorded.”
+Reporting of race/ethnicity is voluntary and was missing for 17 percent of participants in
+FY 2024.
+hh
+
+Some household heads who are not participating with the household are ineligible for
+SNAP or are in separate SNAP units not included in the SNAP QC sample. This category
+also includes some households with no adult listed on the file.
+
+ii
+
+Percentage of total participants.
+
+jj
+
+The number of participants by sex do not sum to the total number of SNAP participants
+because some individuals have an unspecified sex and are excluded from those columns.
+
+kk
+
+Noncitizens may be inside or outside the SNAP household.
+
+ll
+
+Employment and training may be provided through SNAP or other programs.
+
+mm
+
+Beginning in 2004, net income in this table is not calculated for MFIP households
+because their net income is calculated using program-specific rules, and SSI-CAP
+households receiving a standard SSI-CAP benefit, because net income is not used in their
+benefit determinations.
+
+nn
+
+The substantial changes in 1995 and 2003 in the percentage of households with a nonelderly individual with a disability are in part a result of changes to the definition used in
+this series of a household with an individual with a disability. Before 1995, these
+households were defined as those with SSI and no members older than age 59. In 1995,
+that definition expanded to include households with at least one member younger than
+age 65 who received SSI or at least one member age 18–61 who received a government
+benefit as a result of a disability. The definition changed again due to changes in the
+SNAP QC data. Detailed information on these demonstrations is available in the
+Technical Documentation for the Fiscal Year 2024 Supplemental Nutrition Assistance
+Program Quality Control Database and the QC Minimodel (Leftin et al., 2026) (see
+Disability in the Definitions section of this report).
+
+oo
+
+AFDC refers to Aid to Families with Dependent Children.
+
+pp
+
+The FY 2020 pre-pandemic period uses SNAP QC data representing October 2019
+through February 2020, before the COVID-19 public health emergency.
+
+qq
+
+Some of the changes in average total deductions and average net income between 2003
+and 2004 may be attributable to two items in the SNAP QC data file development
+process. First, we revised the way certain deductions are calculated to correct for
+inconsistencies and data entry errors. Second, given that deductions are not used in their
+benefit determination, SSI-CAP participants in states that use standardized SSI-CAP
+benefits are excluded from the average total deduction calculation beginning in 2004.
+
+88
