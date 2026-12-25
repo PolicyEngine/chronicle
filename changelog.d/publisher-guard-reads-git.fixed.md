@@ -1,0 +1,1 @@
+Make the source-publisher guard list the folders Git tracks, so a leftover folder with only ignored or untracked files no longer fails it on a developer's machine. It still lists folders from the file system outside a Git checkout or where Git isn't installed.

@@ -12,11 +12,17 @@
       "census-acs-s0101-state-age-2024": 2024,
       "census-acs-s1501-state-attainment-2024": 2024,
       "census-acs-s2201-congressional-district-snap-2024": 2024,
+      "census-acs1-b09021-national-2024": 2024,
+      "census-acs1-b09021-state-2024": 2024,
       "census-acs1-b11001-district-2024": 2024,
       "census-acs1-b11001-national-2024": 2024,
       "census-acs1-b11001-state-2024": 2024,
       "census-acs1-b11003-national-2024": 2024,
       "census-acs1-b11003-state-2024": 2024,
+      "census-acs1-b11007-national-2024": 2024,
+      "census-acs1-b11007-state-2024": 2024,
+      "census-acs1-b12002-national-2024": 2024,
+      "census-acs1-b12002-state-2024": 2024,
       "census-acs1-b19001-district-2024": 2024,
       "census-acs1-b19001-national-2024": 2024,
       "census-acs1-b19001-state-2024": 2024,
@@ -3337,6 +3343,35 @@
     "accounting_basis": {
       "accrual": "Accrued basis",
       "cash": "Cash basis"
+    },
+    "acs_age_band": {
+      "15_to_17_years": "15 to 17 years",
+      "18_and_19_years": "18 and 19 years",
+      "18_to_34_years": "18 to 34 years",
+      "20_to_24_years": "20 to 24 years",
+      "25_to_29_years": "25 to 29 years",
+      "30_to_34_years": "30 to 34 years",
+      "35_to_39_years": "35 to 39 years",
+      "35_to_64_years": "35 to 64 years",
+      "40_to_44_years": "40 to 44 years",
+      "45_to_49_years": "45 to 49 years",
+      "50_to_54_years": "50 to 54 years",
+      "55_to_59_years": "55 to 59 years",
+      "60_to_64_years": "60 to 64 years",
+      "65_to_74_years": "65 to 74 years",
+      "65_years_and_over": "65 years and over",
+      "75_to_84_years": "75 to 84 years",
+      "85_years_and_over": "85 years and over"
+    },
+    "acs_line_kind": {
+      "detail": "Detail",
+      "subtotal": "Subtotal",
+      "total": "Total"
+    },
+    "acs_universe": {
+      "households": "Households",
+      "population_15_years_and_over": "Population 15 years and over",
+      "population_18_years_and_over_in_households": "Population 18 years and over in households"
     },
     "administering_entity": {
       "state_programs": "State programs"
@@ -8351,6 +8386,10 @@
       "gbp70_000_gbp99_999": "£70,000 - £99,999",
       "less_than_gbp15_000": "Less than £15,000"
     },
+    "household_size_band": {
+      "one": "1-person household",
+      "two_or_more": "2-or-more-person household"
+    },
     "household_tenure": {
       "All occupied households": "All occupied households"
     },
@@ -12121,6 +12160,14 @@
     "lbtt_transaction_type": {
       "residential_conveyance": "Residential conveyance"
     },
+    "living_arrangement": {
+      "child_of_householder": "Child of householder",
+      "householder_living_with_spouse_or_spouse_of_householder": "Householder living with spouse or spouse of householder",
+      "householder_living_with_unmarried_partner_or_unmarried_partner_of_householder": "Householder living with unmarried partner or unmarried partner of householder",
+      "lives_alone": "Lives alone",
+      "other_nonrelatives": "Other nonrelatives",
+      "other_relatives": "Other relatives"
+    },
     "low_income_threshold": {
       "below_60pct_contemporary_median": "Below 60% of the same year's median income"
     },
@@ -12144,6 +12191,12 @@
       "basic": "Basic rate",
       "higher": "Higher rate",
       "savers": "Savers rate"
+    },
+    "marital_status": {
+      "divorced": "Divorced",
+      "never_married": "Never married",
+      "now_married": "Now married",
+      "widowed": "Widowed"
     },
     "measure": {
       "country_total": "Country total"
@@ -13048,6 +13101,10 @@
       "no_pension_provision": "No pension provision",
       "unknown_pension_provision": "Unknown pension provision"
     },
+    "people_65_plus": {
+      "absent": "Households with no people 65 years and over",
+      "present": "Households with one or more people 65 years and over"
+    },
     "person.age_band": {
       "0_17": "0_17",
       "15_19": "15 to 19",
@@ -13636,6 +13693,14 @@
       "survivors": "Survivors",
       "total": "Total social protection benefits",
       "unemployment": "Unemployment"
+    },
+    "spouse_absence_type": {
+      "other": "Other",
+      "separated": "Separated"
+    },
+    "spouse_presence": {
+      "absent": "Married, spouse absent",
+      "present": "Married, spouse present"
     },
     "state": {
       "all": "All returns"

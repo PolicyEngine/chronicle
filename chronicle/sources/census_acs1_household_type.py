@@ -1,5 +1,6 @@
 """Generate ACS 2024 1-year household packages from pinned publisher API bytes.
 
+Also generates national and state B09021, B11007 and B12002 from Census labels.
 Run ``python -m chronicle.sources.census_acs1_household_type [--check]``. It
 declares every estimate and margin-of-error cell of B11001 (household type,
 including living alone), B11003 (family type by presence and age of own
@@ -24,6 +25,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 from pathlib import Path
 from typing import Any
 
@@ -32,15 +34,18 @@ import yaml
 
 from chronicle.dimension_labels import canonical_value_label
 from chronicle.epoch import schema_id
+from chronicle.sources import census_acs1_age_marital_living as demographic
 from chronicle.sources.census_acs5_county import INCOME_BRACKETS
 from chronicle.yaml_io import safe_load
 
 ROOT = Path(__file__).resolve().parents[2]
 YEAR = 2024
 TABLES = ("B11001", "B11003", "B19001")
+ALL_TABLES = (*TABLES, *demographic.COUNTS)
 GEOGRAPHIES = ("national", "state", "district")
 #: The geographies each table is packaged at.
 TABLE_GEOGRAPHIES = {
+    **dict.fromkeys(demographic.COUNTS, ("national", "state")),
     "B11001": ("national", "state", "district"),
     "B11003": ("national", "state"),
     "B19001": ("national", "state", "district"),
@@ -136,6 +141,7 @@ OWN_CHILDREN_LABELS = {
     "no_own_children_under_18": "No own children of the householder under 18 years",
 }
 DIMENSION_LABELS = {
+    **demographic.DIMENSIONS,
     "household_type": "Household type",
     "own_children": "Own children of the householder under 18",
     "income_range": "Income range",
@@ -249,8 +255,9 @@ def _measure(
     label: str,
     suffix: str,
     columns: dict[str, str],
+    title: str,
+    concept: str,
 ) -> dict[str, Any]:
-    title, _entity, _domain, concept = TABLE_METADATA[table]
     variable = f"{table}_{index:03d}{suffix}"
     is_moe = suffix == "M"
     statistic = "margin_of_error" if is_moe else "estimate"
@@ -273,25 +280,36 @@ def _measure(
                     "label": DIMENSION_LABELS[dimension],
                 }
             )
-    # In a wide publisher table the categories and income endpoints belong to
+    # In a wide publisher table the categories and numeric bounds belong to
     # the guarded variable column, rather than to the geography row.
     column_dimensions: dict[str, Any] = dict(filters)
+    bounds = []
     if table == "B19001":
         # As the ACS 5-year county package declares the same brackets: bounds
         # on household income, not an equality on the income_range value.
         lower, upper = _income_bounds(index)
+        bounds.append(
+            (INCOME_RANGE_VARIABLE, lower, upper, "USD", INCOME_RANGE_BOUND_LABEL)
+        )
+    elif table in demographic.COUNTS:
+        for field, lower, upper in demographic.bounds(table, categories):
+            unit = "years" if field == "age" else "count"
+            bounds.append(
+                (field, lower, upper, unit, field.replace("_", " ").capitalize())
+            )
+    for field, lower, upper, unit, bound_label in bounds:
         for operator, bound, name in ((">=", lower, "lower"), ("<", upper, "upper")):
             if bound is not None:
                 constraints.append(
                     {
-                        "variable": INCOME_RANGE_VARIABLE,
+                        "variable": field,
                         "operator": operator,
                         "value": bound,
-                        "unit": "USD",
-                        "label": INCOME_RANGE_BOUND_LABEL,
+                        "unit": unit,
+                        "label": bound_label,
                     }
                 )
-                column_dimensions[f"{INCOME_RANGE_VARIABLE}_{name}_bound"] = bound
+                column_dimensions[f"{field}_{name}_bound"] = bound
     return {
         "measure_id": variable,
         "label": f"{label}: {'Margin of error' if is_moe else 'Estimate'}",
@@ -383,7 +401,7 @@ def _check_district_rows(table: str, source_rows: list[dict[str, Any]]) -> None:
 
 def build_package(table: str, geography: str, root: Path = ROOT) -> dict[str, Any]:
     """Declare every numeric E/M cell of one table at one geography level."""
-    if table not in TABLES:
+    if table not in ALL_TABLES:
         raise ValueError(f"Unsupported ACS household table: {table}")
     if geography not in TABLE_GEOGRAPHIES[table]:
         raise ValueError(f"Unsupported ACS geography for {table}: {geography}")
@@ -401,7 +419,21 @@ def build_package(table: str, geography: str, root: Path = ROOT) -> dict[str, An
     # position and the last identical value; guard that equivalence explicitly.
     header = list(dict.fromkeys(raw_header))
     columns = {name: get_column_letter(i) for i, name in enumerate(header, start=1)}
-    table_cells = cells(table)
+    extra_labels = {}
+    if table in demographic.COUNTS:
+        title, table_cells, extra_labels = demographic.lines(root, table)
+        entity = "household" if table == "B11007" else "person"
+        concept = f"{entity}_count"
+        domain = {
+            "B09021": "living_arrangement",
+            "B11007": "household_type",
+            "B12002": "marital_status",
+        }[table]
+        notes = f"Universe: {next(iter(extra_labels['acs_universe'].values()))}"
+    else:
+        title, entity, domain, concept = TABLE_METADATA[table]
+        notes = TABLE_PERIOD_NOTES[table]
+        table_cells = cells(table)
     variables = [
         f"{table}_{index:03d}{suffix}"
         for index, _, _ in table_cells
@@ -411,10 +443,21 @@ def build_package(table: str, geography: str, root: Path = ROOT) -> dict[str, An
     required.update(variables)
     required.update(variable + "A" for variable in variables)
     missing = required - set(header)
-    if missing:
-        raise ValueError(f"Missing source columns in {table}: {sorted(missing)}")
+    extra = {
+        name for name in header if re.fullmatch(rf"{table}_[0-9]{{3}}[EM]", name)
+    } - set(variables)
+    if missing or extra:
+        raise ValueError(
+            f"Unexpected source columns in {table}: "
+            f"missing={sorted(missing)}, extra={sorted(extra)}"
+        )
+    # The three label-driven tables also refuse any other or repeated column.
+    if table in demographic.COUNTS and sorted(raw_header) != sorted(
+        [*required, "NAME"]
+    ):
+        raise ValueError(f"Unexpected source columns in {table}")
     measures = [
-        _measure(table, index, categories, label, suffix, columns)
+        _measure(table, index, categories, label, suffix, columns, title, concept)
         for index, categories, label in table_cells
         for suffix in ("E", "M")
     ]
@@ -501,12 +544,11 @@ def build_package(table: str, geography: str, root: Path = ROOT) -> dict[str, An
             }
         )
 
-    title, entity, domain, _concept = TABLE_METADATA[table]
     groupby, groupby_label = GEOGRAPHY_DIMENSIONS[geography]
     record_set_id = f"census_acs.acs1_{YEAR}.{table.lower()}.{geography}"
     period_notes = (
         f"Single-year estimate from interviews throughout {YEAR}. "
-        f"{TABLE_PERIOD_NOTES[table]}; "
+        f"{notes}; "
         "Puerto Rico's estimate is separate from the United States total."
     )
     if geography == "district":
@@ -554,6 +596,7 @@ def build_package(table: str, geography: str, root: Path = ROOT) -> dict[str, An
             for _index, value, label, _lower, _upper in income_range_categories()
         },
     }
+    category_labels.update(extra_labels)
     for _index, categories, _label in table_cells:
         for dimension, value in categories.items():
             dimensions[dimension] = DIMENSION_LABELS[dimension]
@@ -635,11 +678,11 @@ def render_package(table: str, geography: str, root: Path = ROOT) -> str:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true")
-    parser.add_argument("--table", choices=TABLES, action="append")
+    parser.add_argument("--table", choices=ALL_TABLES, action="append")
     parser.add_argument("--geography", choices=GEOGRAPHIES, action="append")
     args = parser.parse_args()
     stale = []
-    for table in args.table or TABLES:
+    for table in args.table or ALL_TABLES:
         for geography in args.geography or GEOGRAPHIES:
             if geography not in TABLE_GEOGRAPHIES[table]:
                 continue

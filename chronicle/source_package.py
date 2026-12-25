@@ -1087,6 +1087,12 @@ SOURCE_PACKAGE_ALIASES = {
             f"census/acs1_{table}_{geography}_2024"
         )
         for table, geography in (
+            ("b09021", "national"),
+            ("b09021", "state"),
+            ("b11007", "national"),
+            ("b11007", "state"),
+            ("b12002", "national"),
+            ("b12002", "state"),
             ("b11001", "national"),
             ("b11001", "state"),
             ("b11001", "district"),
