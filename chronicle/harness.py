@@ -392,6 +392,7 @@ def verify_raw_artifact_files(
     root: str | Path,
     *,
     manifest_filename: str = "manifest.yaml",
+    allow_skipped_manifests: bool = False,
     source_id: str | None = None,
     package_id: str | None = None,
     r2_bucket: str = "ledger-raw",
@@ -402,6 +403,7 @@ def verify_raw_artifact_files(
     return verify_raw_artifacts(
         root,
         manifest_filename=manifest_filename,
+        allow_skipped_manifests=allow_skipped_manifests,
         source_id=source_id,
         package_id=package_id,
         r2_bucket=r2_bucket,
@@ -914,6 +916,10 @@ def main(argv: list[str] | None = None) -> int:
         help="Wrangler command prefix to use for R2 uploads.",
     )
 
+    manifest_help = (
+        "Filename glob (default: manifest.yaml). JSON lists and counts "
+        "unmatched manifest*.yaml and manifest*.yml files."
+    )
     artifact_inventory_parser = subparsers.add_parser(
         "inventory-artifacts",
         help="Inventory local manifest-declared source artifacts",
@@ -922,12 +928,12 @@ def main(argv: list[str] | None = None) -> int:
         "--root",
         type=Path,
         default=Path("db/data"),
-        help="Root directory to scan for manifest.yaml files.",
+        help="Root directory to scan recursively for manifests.",
     )
     artifact_inventory_parser.add_argument(
         "--manifest",
         default="manifest.yaml",
-        help="Manifest filename to scan for.",
+        help=manifest_help,
     )
 
     raw_publish_parser = subparsers.add_parser(
@@ -938,12 +944,12 @@ def main(argv: list[str] | None = None) -> int:
         "--root",
         type=Path,
         default=Path("db/data"),
-        help="Root directory to scan for manifest.yaml files.",
+        help="Root directory to scan recursively for manifests.",
     )
     raw_publish_parser.add_argument(
         "--manifest",
         default="manifest.yaml",
-        help="Manifest filename to scan for.",
+        help=manifest_help,
     )
     raw_publish_parser.add_argument(
         "--source-id",
@@ -980,12 +986,17 @@ def main(argv: list[str] | None = None) -> int:
         "--root",
         type=Path,
         default=Path("db/data"),
-        help="Root directory to scan for manifest.yaml files.",
+        help="Root directory to scan recursively for manifests.",
     )
     raw_verify_parser.add_argument(
         "--manifest",
         default="manifest.yaml",
-        help="Manifest filename to scan for.",
+        help=manifest_help,
+    )
+    raw_verify_parser.add_argument(
+        "--allow-skipped-manifests",
+        action="store_true",
+        help="Allow partial verification. By default, any skipped manifest fails the audit.",
     )
     raw_verify_parser.add_argument(
         "--source-id",
@@ -1365,6 +1376,7 @@ def main(argv: list[str] | None = None) -> int:
         report = verify_raw_artifact_files(
             args.root,
             manifest_filename=args.manifest,
+            allow_skipped_manifests=args.allow_skipped_manifests,
             source_id=args.source_id,
             package_id=args.package_id,
             r2_bucket=args.r2_bucket,
