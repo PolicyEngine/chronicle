@@ -626,8 +626,8 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         # the 7,264 MSOAs, whose geography keys the MSOA income package already
         # carries. Measured with only its five packages at bundle year 2023: no
         # new geography, period or entity key, duplicate key or warning.
-        # IRS SOI Table 1.3 adds 20 TY2023 facts: returns, AGI and the child
-        # and other dependent credit (returns and amount), for all returns and
+        # IRS SOI Table 1.3 adds 20 TY2023 facts for returns, AGI and the nonrefundable
+        # child and other dependent credit (returns and amount), for all returns and
         # each filing status (PolicyEngine/microcosm#880).
         # chronicle#442 adds 117: the young people and work interim report's Table 28
         # (88: PIP and UC health element caseloads and spending at 16 to 24, England
@@ -3443,7 +3443,8 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     }
     for key, count in chronicle_420_scotland_period_increments.items():
         expected_period_counts[key] = expected_period_counts.get(key, 0) + count
-    # IRS SOI Table 1.3: returns, AGI and the child credit by filing status.
+    # IRS SOI Table 1.3 covers returns, AGI and the nonrefundable child and other
+    # dependent credit by filing status.
     expected_period_counts["tax_year:2023"] += 20
     # chronicle#435: six tables x 33 areas at each September, months the CTAXBASE
     # chargeable dwellings packages already stamp.

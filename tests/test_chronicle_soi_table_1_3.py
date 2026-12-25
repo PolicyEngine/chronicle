@@ -1,4 +1,7 @@
-"""IRS SOI Publication 1304 Table 1.3: returns, AGI and the child credit by filing status."""
+"""IRS SOI Publication 1304 Table 1.3 by filing status.
+
+Returns, AGI and the nonrefundable child and other dependent credit.
+"""
 
 from __future__ import annotations
 
