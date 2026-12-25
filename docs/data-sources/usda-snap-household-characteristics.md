@@ -56,5 +56,6 @@ Chronicle scales counts and dollars by 1,000 and keeps percentage points.
 The CSV contains the dash pair for the Virgin Islands and no fact uses it.
 
 The definition and appendix evidence comes from `snap_fy2024_definitions.txt`.
-The PDF manifest records metadata supplied in `SOURCE.md`. The CSV's R2 URI
-is its intended destination only. No upload or remote verification occurred.
+The PDF manifest records metadata supplied in `SOURCE.md`. The CSV and the PDF
+were stored in `ledger-raw` on 2026-12-25 and read back with the same hash and
+size.
