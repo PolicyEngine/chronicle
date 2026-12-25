@@ -36,10 +36,10 @@ PACKAGES_ROOT = REPO_ROOT / "packages"
 
 # TY2023 package -> (TY2022 twin, fact count)
 PACKAGES = {
-    "soi-historic-table-2-2023": ("soi-historic-table-2", 671),
+    "soi-historic-table-2-2023": ("soi-historic-table-2", 693),
     "soi-historic-table-2-state-broad-2023": (
         "soi-historic-table-2-state-broad-2022",
-        3111,
+        3213,
     ),
     "soi-historic-table-2-state-eitc-2023": (
         "soi-historic-table-2-state-eitc-2022",
@@ -142,6 +142,8 @@ DOCUMENTED_VARIABLE = {
     "taxable_income_amount": "A04800",
     "income_tax_liability_returns": "N06500",
     "income_tax_liability_amount": "A06500",
+    "net_investment_income_tax_returns": "N85300",
+    "net_investment_income_tax_amount": "A85300",
     "qbi_claims": "N04475",
     "qbi_amount": "A04475",
     "rental_royalty_income_returns": "N25870",
@@ -437,6 +439,16 @@ def test_packages_mirror_their_2022_twins(package_id):
                     if m["measure_id"] not in EDUCATION_CREDITS
                 ]
             for measure in record_set["measures"]:
+                # The 2023 education credits occupy ordinals 57 through 60.
+                if package_id == NATIONAL and measure["measure_id"] in {
+                    "net_investment_income_tax_returns",
+                    "net_investment_income_tax_amount",
+                }:
+                    first = 57 if year == 2022 else 61
+                    assert measure["ordinal"] == first + measure["measure_id"].endswith(
+                        "_amount"
+                    )
+                    measure["ordinal"] -= first - 57
                 column = measure.pop("column")
                 variable = headers[year][column_index_from_string(column) - 1]
                 measure["variable"] = variable
@@ -485,7 +497,7 @@ def test_national_agi_bands_add_up_to_the_all_returns_row(national):
             entry["total"] = fact
         else:
             entry["bands"] += fact.value
-    assert len(by_measure) == 61
+    assert len(by_measure) == 63
     for measure_id, entry in by_measure.items():
         total = entry["total"]
         assert _gap_ok(entry["bands"], total.value, 11, total.measure.unit), measure_id
