@@ -24,6 +24,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 from pathlib import Path
 from typing import Any
 
@@ -411,8 +412,14 @@ def build_package(table: str, geography: str, root: Path = ROOT) -> dict[str, An
     required.update(variables)
     required.update(variable + "A" for variable in variables)
     missing = required - set(header)
-    if missing:
-        raise ValueError(f"Missing source columns in {table}: {sorted(missing)}")
+    extra = {
+        name for name in header if re.fullmatch(rf"{table}_[0-9]{{3}}[EM]", name)
+    } - set(variables)
+    if missing or extra:
+        raise ValueError(
+            f"Unexpected source columns in {table}: "
+            f"missing={sorted(missing)}, extra={sorted(extra)}"
+        )
     measures = [
         _measure(table, index, categories, label, suffix, columns)
         for index, categories, label in table_cells

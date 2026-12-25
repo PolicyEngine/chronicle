@@ -486,6 +486,18 @@ def test_generator_refuses_an_annotation(tmp_path):
         generator.build_package("B11003", "state", root=root)
 
 
+@pytest.mark.parametrize("extra", ["B11001_010E", "B11001_010M"])
+def test_generator_refuses_an_extra_variable(tmp_path, extra):
+    def mutate(payload):
+        payload[0].append(extra)
+        for row in payload[1:]:
+            row.append("1")
+
+    root = _mutated_root(tmp_path, "B11001", "national", mutate)
+    with pytest.raises(ValueError, match=extra):
+        generator.build_package("B11001", "national", root=root)
+
+
 def test_generator_refuses_a_missing_required_variable(tmp_path):
     def mutate(payload):
         column = payload[0].index("B11003_020M")
