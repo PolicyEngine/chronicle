@@ -49,6 +49,29 @@ PACKAGES = {
             "state_2023.us.return_count.all_returns.return_count": ("B9", 1),
             "state_2023.us.adjusted_gross_income.all_returns.amount": ("B26", 1000),
             (
+                "state_2023.us.eitc_no_children_returns."
+                "no_qualifying_children.return_count"
+            ): ("B140", 1),
+            ("state_2023.us.eitc_no_children_amount.no_qualifying_children.amount"): (
+                "B141",
+                1000,
+            ),
+            (
+                "state_2023.us.eitc_one_child_returns.one_qualifying_child.return_count"
+            ): ("B142", 1),
+            ("state_2023.us.eitc_one_child_amount.one_qualifying_child.amount"): (
+                "B143",
+                1000,
+            ),
+            (
+                "state_2023.us.eitc_two_children_returns."
+                "two_qualifying_children.return_count"
+            ): ("B144", 1),
+            ("state_2023.us.eitc_two_children_amount.two_qualifying_children.amount"): (
+                "B145",
+                1000,
+            ),
+            (
                 "state_2023.us.eitc_three_or_more_children_returns."
                 "three_or_more_qualifying_children.return_count"
             ): ("B146", 1),
@@ -180,6 +203,12 @@ def test_state_totals_equal_the_historic_table_2_us_row(built):
     variables = {
         "return_count": ("N1", 1),
         "adjusted_gross_income": ("A00100", 1000),
+        "eitc_no_children_returns": ("N59661", 1),
+        "eitc_no_children_amount": ("A59661", 1000),
+        "eitc_one_child_returns": ("N59662", 1),
+        "eitc_one_child_amount": ("A59662", 1000),
+        "eitc_two_children_returns": ("N59663", 1),
+        "eitc_two_children_amount": ("A59663", 1000),
         "eitc_three_or_more_children_returns": ("N59664", 1),
         "eitc_three_or_more_children_amount": ("A59664", 1000),
     }

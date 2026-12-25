@@ -13765,7 +13765,10 @@
       "MIO_EUR": "MIO_EUR"
     },
     "us.tax.earned_income_credit_qualifying_children": {
-      "three_or_more_qualifying_children": "Three or more qualifying children"
+      "no_qualifying_children": "No qualifying children",
+      "one_qualifying_child": "One qualifying child",
+      "three_or_more_qualifying_children": "Three or more qualifying children",
+      "two_qualifying_children": "Two qualifying children"
     },
     "us:statutes/26/62#adjusted_gross_income": {
       "100k_to_200k": "$100,000 under $200,000",
