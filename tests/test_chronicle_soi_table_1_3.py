@@ -6,6 +6,7 @@ import hashlib
 from pathlib import Path
 
 import pytest
+import xlrd
 
 from chronicle.consumer_contract import validate_consumer_fact_contract
 from chronicle.core import validate_facts
@@ -113,6 +114,38 @@ def test_package_validates_and_counts_its_records():
         "source_record_count": 20,
         "source_region_count": 4,
     }
+
+
+def test_joint_count_rejects_separate_filers_column():
+    package = load_source_package(PACKAGE_ID)
+    returns = package.record_sets[0].payload
+    joint = next(row for row in returns["rows"] if row["value_id"] == STATUSES[1])
+    joint["column"] = "F"
+    with pytest.raises(ValueError, match="expected column header.*filing jointly"):
+        package.build_facts(2023)
+
+
+def test_value_columns_belong_to_their_filing_status_merge(built):
+    package, _rows, _cells, _facts = built
+    workbook = xlrd.open_workbook(
+        ROOT / "db/data/irs_soi/table_1_3/23in13ms.xls", formatting_info=True
+    )
+    sheet = workbook.sheet_by_name("TBL13")
+    for spec in package.build_source_record_set_specs(2023):
+        for row in spec.rows:
+            # xlrd uses zero-based, half-open ranges. Row 3 starts each merge.
+            column = ord(row.column) - ord("A")
+            (start,) = (
+                left
+                for top, _, left, right in sheet.merged_cells
+                if top == 2 and left <= column < right
+            )
+            assert sheet.cell_value(2, start) == STATUS_HEADERS[row.value_id]
+            if row.expected_column_header_row == 3:
+                assert column == start
+            else:
+                (guard,) = row.guard_cells
+                assert (guard.row, guard.column) == (3, chr(ord("A") + start))
 
 
 def test_every_fact_is_the_published_cell_for_its_filing_status(built):
