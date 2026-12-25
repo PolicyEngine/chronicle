@@ -133,6 +133,12 @@ def test_published_cells_and_partial_return_universe(year, week, cutoff, digest)
     assert len(sheet_rows) == (114 if (year, week) == (2024, 47) else 116)
     assert len({r["aggregate_fact_key"] for r in rows}) == len(rows)
     assert len(rows) == len(sheet_rows) * 17
+    # Footnote [1] says which returns the table leaves out.
+    (footnote,) = (
+        " ".join(value.split())
+        for value in sheet.values()
+        if str(value).startswith("[1]")
+    )
 
     # Every file publishes the rectangle in the same order.
     # Read the money/count captions independently of Chronicle's selectors.
@@ -154,7 +160,7 @@ def test_published_cells_and_partial_return_universe(year, week, cutoff, digest)
         assert row["period"] == {"type": "tax_year", "value": year}
         assert row["dimensions"]["filing_season_week"] == week
         assert row["dimensions"]["processing_cutoff"] == cutoff
-        assert "initially processed" in row["period_coverage"]["notes"]
+        assert row["period_coverage"]["notes"] == footnote
         assert row["period_coverage"]["basis"] == "tax"
         assert bool(row["lineage"]["source_cell_keys"])
         assert (row["dimensions"]["income_range"] == "all") == (column == 2)
@@ -206,6 +212,10 @@ def test_week_47_uses_the_ids_and_wording_of_week_30(year):
     credit = {line for line in week_30 if "total_earned_income_credit" in line[0]}
     assert len(credit) == 2 * 17
     assert set(week_47) == set(week_30) - (credit if year == 2024 else set())
+    replaced = {
+        "filing_season_week": 47,
+        "processing_cutoff": {2023: "2024-11-21", 2024: "2025-11-20"}[year],
+    }
 
     for line, row in week_47.items():
         other = week_30[line]
@@ -223,6 +233,16 @@ def test_week_47_uses_the_ids_and_wording_of_week_30(year):
             == (other["dimension_value_labels"]["income_range"])
         )
         assert row["dimension_value_labels"]["filing_season_week"] == {"47": "47"}
+        assert row["provenance_class"] == other["provenance_class"]
+        # The domain and the income bounds are week 30's.
+        universe = other["universe_constraints"]
+        assert row["universe_constraints"] == {
+            **universe,
+            "constraints": [
+                {**limit, "value": replaced.get(limit["variable"], limit["value"])}
+                for limit in universe["constraints"]
+            ],
+        }
         label = other["layout"]["measure_label"]
         if year == 2023:
             # The IRS renamed this line for tax year 2024.
