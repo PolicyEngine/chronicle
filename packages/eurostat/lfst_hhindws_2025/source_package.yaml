@@ -7,6 +7,7 @@
 #   2024, HHPERS and HHCOMP; its address is in the manifest.)
 # - TOTAL is A_CH plus A_NCH. A_CH is A1_CH plus A_CPL_CH plus A_OTH_CH. Never add a total to
 #   its parts. Published figures are rounded, so parts can miss a total by 0.1 thousand.
+#   Both carry table_record_kind total; the other four are details and add up to TOTAL.
 # - A1_CH: the only adult of the household. A_CPL_CH: a couple and no other adult. A_OTH_CH:
 #   every other household with two or more adults, such as a mother who lives with her parents.
 # - These are averages for 2025 from a sample survey, the EU Labour Force Survey, whose survey
@@ -101,6 +102,7 @@ record_sets:
     row_number: 2
     expected_row_header_column: D
     expected_row_header: TOTAL
+    table_record_kind: total
     guard_cells: &guards_M_POP
     - {column: A, expected_value: A, label: Eurostat freq dimension}
     - {column: B, expected_value: M, label: Eurostat sex dimension}
@@ -148,6 +150,7 @@ record_sets:
     row_number: 10
     expected_row_header_column: D
     expected_row_header: A_CH
+    table_record_kind: total
     guard_cells: *guards_M_POP
     filters: {phhcomp: A_CH}
     constraints:
@@ -216,6 +219,7 @@ record_sets:
     row_number: 3
     expected_row_header_column: D
     expected_row_header: TOTAL
+    table_record_kind: total
     guard_cells: &guards_M_EMP
     - {column: A, expected_value: A, label: Eurostat freq dimension}
     - {column: B, expected_value: M, label: Eurostat sex dimension}
@@ -263,6 +267,7 @@ record_sets:
     row_number: 11
     expected_row_header_column: D
     expected_row_header: A_CH
+    table_record_kind: total
     guard_cells: *guards_M_EMP
     filters: {phhcomp: A_CH}
     constraints:
@@ -332,6 +337,7 @@ record_sets:
     row_number: 14
     expected_row_header_column: D
     expected_row_header: TOTAL
+    table_record_kind: total
     guard_cells: &guards_F_POP
     - {column: A, expected_value: A, label: Eurostat freq dimension}
     - {column: B, expected_value: F, label: Eurostat sex dimension}
@@ -379,6 +385,7 @@ record_sets:
     row_number: 22
     expected_row_header_column: D
     expected_row_header: A_CH
+    table_record_kind: total
     guard_cells: *guards_F_POP
     filters: {phhcomp: A_CH}
     constraints:
@@ -427,6 +434,7 @@ record_sets:
     row_number: 15
     expected_row_header_column: D
     expected_row_header: TOTAL
+    table_record_kind: total
     guard_cells: &guards_F_EMP
     - {column: A, expected_value: A, label: Eurostat freq dimension}
     - {column: B, expected_value: F, label: Eurostat sex dimension}
@@ -474,6 +482,7 @@ record_sets:
     row_number: 23
     expected_row_header_column: D
     expected_row_header: A_CH
+    table_record_kind: total
     guard_cells: *guards_F_EMP
     filters: {phhcomp: A_CH}
     constraints:

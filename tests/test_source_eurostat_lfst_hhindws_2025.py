@@ -127,6 +127,24 @@ def test_the_parts_add_up_within_rounding(cells, sex, status):
     assert abs(with_children - value["A_CH"]) <= ROUNDING
 
 
+@pytest.mark.parametrize(("sex", "status"), PUBLISHED)
+def test_totals_are_marked_and_the_details_count_everybody_once(cells, sex, status):
+    facts = {kind: cells[sex, status, kind] for kind in KINDS}
+    record_kinds = {kind: fact.layout.table_record_kind for kind, fact in facts.items()}
+    assert record_kinds == {
+        "TOTAL": "total",
+        "A1_CH": "detail",
+        "A_CPL_CH": "detail",
+        "A_OTH_CH": "detail",
+        "A_CH": "total",
+        "A_NCH": "detail",
+    }
+    details = sum(
+        fact.value for kind, fact in facts.items() if record_kinds[kind] == "detail"
+    )
+    assert abs(details - facts["TOTAL"].value) <= 2 * ROUNDING
+
+
 @pytest.mark.parametrize("sex", ["F", "M"])
 @pytest.mark.parametrize("kind", KINDS)
 def test_people_in_work_are_fewer_than_people(cells, sex, kind):
