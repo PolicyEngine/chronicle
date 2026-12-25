@@ -591,9 +591,10 @@ record_sets:
     source_concept: statbel.population_structure.population
     concept_relation: exact
     concept_authority: ledger-be
-    concept_evidence_url: https://data.gov.be/en/datasets/nodeid5468
+    concept_evidence_url: https://data.gov.be/en/datasets/nodeid6953
     concept_evidence_notes: Statbel population structure publishes resident population by
-      place of residence, age and sex.
+      place of residence, age and sex. source.url names nodeid5468, which now shows the 2026
+      edition; the 2025 file is under nodeid6953.
     unit: count
     aggregation: sum
     expected_cell_type: number
