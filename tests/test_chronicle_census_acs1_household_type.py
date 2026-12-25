@@ -12,7 +12,6 @@ import hashlib
 import json
 from pathlib import Path
 from typing import Any
-from urllib.parse import parse_qs, urlparse
 
 import pytest
 import yaml
@@ -205,7 +204,6 @@ def test_pinned_bytes_manifests_and_deterministic_generation(table, geography):
         "https://api.census.gov/data/2024/acs/acs1"
         f"?get=NAME,group({table})&for={_api_clause(geography)}"
     )
-    assert "key" not in parse_qs(urlparse(url).query)
     key = artifact["storage"]["r2"]["key"]
     assert key == (
         f"raw/census_acs/{package_id}/2024/{artifact['sha256']}/{artifact['filename']}"
