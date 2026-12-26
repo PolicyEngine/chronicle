@@ -4,11 +4,13 @@ source_name: 'INASTI folder Bijdragen 2025, revaluation coefficient of incomes o
 publisher: 'National Institute for the Social Security of the Self-employed (INASTI/RSVZ, Belgium)'
 source_page: 'https://www.rsvz.be/sites/rsvz/files/2024-01/folder_sociale_bijdragen.pdf'
 license: >-
-  Creative Commons 0 by the page's title: INASTI says the information on its site is free of
-  rights and may be reused without condition, commercially or not
+  Creative Commons 0 by the page's title: INASTI says that, unless stated otherwise, the
+  information on its site is free of rights and may be reused without condition, commercially
+  or not
 license_evidence: >-
   Conditions de réutilisation (licence Creative Commons-0), inasti.be. It recommends naming
-  the source and the date. Pictures, sound and video need permission first.
+  the source and the date. Pictures, sound and video need permission first. The folder carries
+  no terms of its own.
 license_evidence_url: 'https://www.inasti.be/fr/conditions-de-reutilisation-licence-creative-commons-0'
 license_verified_at: '2026-12-26'
 attribution: >-
@@ -35,8 +37,10 @@ files:
     - 'https://www.rsvz.be/sites/rsvz/files/2024-01/folder_sociale_bijdragen.pdf'
     - 'https://www.inasti.be/fr/conditions-de-reutilisation-licence-creative-commons-0'
     notes: >-
-      The CSV is a transcription of one printed figure. The PDF is not in the repository;
-      source_documents pins the copy that the Internet Archive took on January 16, 2025. On
+      The CSV is a transcription of one printed figure. The URL is the address of the PDF
+      that it was typed from; the sha256 and size here are those of the CSV, which is in the
+      repository. The PDF is not; source_documents pins the copy that the Internet Archive
+      took on January 16, 2025. On
       December 26, 2026 the publisher's own address served the folder for 2026, with the
       coefficient 1,07236269 for incomes of 2023, so it no longer shows this figure.
 source_documents:

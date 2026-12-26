@@ -95,5 +95,6 @@ def test_the_label_names_the_year_of_the_income(facts):
 def test_the_fact_says_that_it_is_a_price_factor(facts):
     [row] = consumer_fact_rows(facts)
     text = json.dumps(row)
+    assert "does not say what the coefficient measures" in text
     assert "not the growth of incomes" in text
     assert "before income tax" in text

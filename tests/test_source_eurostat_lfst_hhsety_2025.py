@@ -213,5 +213,6 @@ def test_the_definitions_travel_with_every_fact(facts):
     for row in consumer_fact_rows(facts):
         text = json.dumps(row)
         assert "as a percentage of all employed persons" in text
+        assert "does not print this base; it is inferred" in text
         assert "member under 18, an adult one of 18 or over" in text
         assert "Yearly figure for 2025" in text

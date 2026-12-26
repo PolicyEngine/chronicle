@@ -5,8 +5,9 @@
 # contributions, "Definitieve bijdragen"):
 # - 1,621.72: page 4, section III, B, side activity. Below it nothing is due. Whoever reaches it
 #   ("die 1.621,72 EUR bereiken") pays, from the first euro of income;
-# - 14,658.44: page 2, section I, B, 2, main activity. Contributions are paid on at least this
-#   income;
+# - 14,658.44: page 2, section I, B, 2, main activity, "in het algemeen". Contributions are paid
+#   on at least this income. Section I, B, 1 on page 1 gives first-time starters
+#   ("primostarters") a lower minimum income, 7,569.70, in their first four quarters;
 # - 63,297.86: page 2, same section. 20.50% is due on the part of the income up to it;
 # - 93,281.02: page 2, same section. 14.16% is due on the part above 63,297.86 up to it. The
 #   folder names no rate for the part above it, and the highest contribution it prints is the
@@ -21,15 +22,16 @@
 #
 # A schedule by the Federal Public Service Social Security prints the same four amounts.
 #
-# Not here: the lower minimums for starters and assisting spouses, the thresholds for students
-# and pensioners, the rates, and the contributions per quarter, all of which the folder prints
+# So this is the general schedule, not one for everybody. Not here: the lower minimums for
+# first-time starters and assisting spouses, the amounts for students, pensioners and people
+# under article 37, the rates, and the contributions per quarter, all of which the folder prints
 # too.
 #
 # Which file. The copy that the Internet Archive took on August 2, 2022. The archive is only the
 # host; INASTI is the publisher.
 #
 # Aggregation. Chronicle has no kind for a legal amount. "mean" is what its poverty threshold
-# packages use; the amount is the same for everybody.
+# packages use; the amounts are set by the schedule, not averages of people.
 schema_version: ledger.source_package.v1
 package_id: inasti-self-employed-contribution-schedule-2022
 label: >-
@@ -39,7 +41,7 @@ dimension_labels:
 dimension_value_labels:
   inasti.schedule_item:
     side_activity_threshold: 'Side activity: nothing is due below this income, contributions are due from it on'
-    main_activity_minimum: 'Main activity: contributions are paid on at least this income'
+    main_activity_minimum: 'Main activity, general schedule: contributions are paid on at least this income; first-time starters have a lower minimum in their first four quarters'
     intermediate_ceiling: The first rate applies up to this income
     maximum_ceiling: 'The second rate applies up to this income; none is paid on income above it'
 artifact:
@@ -94,7 +96,7 @@ record_sets:
     constraints:
     - {variable: inasti.schedule_item, operator: '==', value: side_activity_threshold, label: Line of the contribution schedule}
   - value_id: main_activity_minimum
-    label: 'Main activity: contributions are paid on at least this income'
+    label: 'Main activity, general schedule: contributions are paid on at least this income; first-time starters have a lower minimum in their first four quarters'
     ordinal: 1
     row_number: 3
     expected_row_header_column: A
@@ -152,11 +154,18 @@ record_sets:
     concept_authority: inasti
     concept_evidence_url: 'https://web.archive.org/web/20220802084203id_/https://www.rsvz.be/sites/rsvz.be/files/publication/folder_sociale_bijdragen_2022_03.pdf'
     concept_evidence_notes: >-
-      Euros a year. The income is the final taxable professional income of the insured
-      person: after professional costs and social contributions, before income tax. One
-      legal amount for everybody, not an average of people. For final contributions it
-      applies to the income of 2022 itself; for provisional ones to the income of 2019
-      brought to 2022.
+      Euros a year. An amount set by the schedule, not an average of people. This is the
+      general schedule: the lines on final contributions for main activity "in general"
+      (section I, B, 2) and for side activity (section III, B), which apply to the
+      income of 2022 itself. For first-time starters in main activity the folder gives a
+      lower minimum income, 7,569.70 euros, in their first four quarters (section I, B,
+      1). Assisting spouses, students, pensioners and people under article 37 have lines
+      of their own. For provisional contributions the folder prints the same four
+      amounts and applies them to the income of 2019 brought to 2022. The folder says
+      only "beroepsinkomsten". That this is the final taxable professional income, after
+      professional costs and social contributions and before income tax, is taken from
+      report 2025/01 of the general management committee of the scheme (PDF page 41 and
+      note 115).
     unit: eur
     aggregation: mean
     expected_cell_type: number

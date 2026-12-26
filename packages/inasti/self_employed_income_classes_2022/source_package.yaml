@@ -14,10 +14,11 @@
 #   "Totaal". The report prints the same counts on page 14, Tableau 8;
 # - side activity, income not known: report, page 14, Tableau 7.
 #
-# What the income is. The final taxable professional income that contributions are paid on:
-# after professional costs and social contributions, before income tax (report, page 41 and its
-# note 115). A loss counts as zero: INASTI's income statistics hold no negative income (annex,
-# page 11, note 2). So "Inkomen <= 0" holds real zeros and losses alike.
+# What the income is. The tables say only "Definitieve inkomens". It is read here as the final
+# taxable professional income that contributions are paid on: after professional costs and social
+# contributions, before income tax (report, page 41 and its note 115). A loss counts as zero:
+# INASTI's income statistics hold no negative income (annex, page 11, note 2). So "Inkomen <= 0"
+# holds real zeros and losses alike.
 #
 # The classes. The tables name the edges and print no amounts, so the facts carry the names too.
 # Each class says which of its edges is in the class. The amounts for 2022 are in
@@ -283,11 +284,13 @@ record_sets:
     concept_authority: inasti
     concept_evidence_url: 'https://www.abc-cgg.be/sites/abc/files/2025-04/R202501%20Bijlage_0.pdf'
     concept_evidence_notes: >-
-      People insured as self-employed whose final income of 2022 INASTI holds. The income
-      is the taxable professional income that contributions are paid on: after
-      professional costs and social contributions, before income tax. A loss counts as
-      zero. The published class shares are shares of the people with a known income only.
-      The classes add up to the total; never add the total to them.
+      People insured as self-employed whose final income of 2022 INASTI holds. The
+      tables say only "Definitieve inkomens". That this is the taxable professional
+      income that contributions are paid on, after professional costs and social
+      contributions and before income tax, is taken from the report's own text (PDF page
+      41 and note 115). A loss counts as zero. The published class shares are shares of
+      the people with a known income only. The classes add up to the total; never add
+      the total to them.
     unit: count
     aggregation: sum
     expected_cell_type: number
@@ -349,9 +352,10 @@ record_sets:
     concept_authority: inasti
     concept_evidence_url: 'https://www.abc-cgg.be/sites/abc/files/2025-04/R202501%20Bijlage_0.pdf'
     concept_evidence_notes: >-
-      People insured as self-employed for whom INASTI holds no income of 2022: the tax
-      administration sent none. They are not a class of income and are in no class count
-      or class share.
+      People insured as self-employed for whom INASTI holds no income of 2022. The
+      report says of the side activity that FPS Finance sent none (PDF page 13, note
+      45); for the main activity its annex gives no reason. They are not a class of
+      income and are in no class count or class share.
     unit: count
     aggregation: sum
     expected_cell_type: number
@@ -565,11 +569,13 @@ record_sets:
     concept_authority: inasti
     concept_evidence_url: 'https://www.abc-cgg.be/sites/abc/files/2025-04/R202501%20Bijlage_0.pdf'
     concept_evidence_notes: >-
-      People insured as self-employed whose final income of 2022 INASTI holds. The income
-      is the taxable professional income that contributions are paid on: after
-      professional costs and social contributions, before income tax. A loss counts as
-      zero. The published class shares are shares of the people with a known income only.
-      The classes add up to the total; never add the total to them.
+      People insured as self-employed whose final income of 2022 INASTI holds. The
+      tables say only "Definitieve inkomens". That this is the taxable professional
+      income that contributions are paid on, after professional costs and social
+      contributions and before income tax, is taken from the report's own text (PDF page
+      41 and note 115). A loss counts as zero. The published class shares are shares of
+      the people with a known income only. The classes add up to the total; never add
+      the total to them.
     unit: count
     aggregation: sum
     expected_cell_type: number
@@ -631,9 +637,9 @@ record_sets:
     concept_authority: inasti
     concept_evidence_url: 'https://www.abc-cgg.be/sites/abc/files/2025-04/R202501%20Bijlage_0.pdf'
     concept_evidence_notes: >-
-      People insured as self-employed for whom INASTI holds no income of 2022: the tax
-      administration sent none. They are not a class of income and are in no class count
-      or class share.
+      People insured as self-employed for whom INASTI holds no income of 2022. The
+      report says that FPS Finance sent none (PDF page 13, note 45). They are not a
+      class of income and are in no class count or class share.
     unit: count
     aggregation: sum
     expected_cell_type: number

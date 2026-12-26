@@ -8,11 +8,14 @@ publisher: >-
   Statistics Service
 source_page: 'https://www.abc-cgg.be/fr/publications'
 license: >-
-  The committee's site says its information is free of rights and may be reused without
-  condition, commercially or not; it asks reusers to name the source and the date
+  The committee's site says that, unless stated otherwise, its information is free of rights
+  and may be reused without condition, commercially or not; it asks reusers to name the source
+  and the date
 license_evidence: >-
-  Conditions de réutilisation, abc-cgg.be. The page names no Creative Commons licence. The two
-  PDFs carry no terms of their own.
+  Conditions de réutilisation, abc-cgg.be, the site of the committee that wrote the report. The
+  page names no Creative Commons licence. The two PDFs carry no terms of their own. The figures
+  in them are INASTI's, which gives the information on its own site the same freedom
+  (https://www.inasti.be/fr/conditions-de-reutilisation-licence-creative-commons-0).
 license_evidence_url: 'https://www.abc-cgg.be/fr/conditions-de-reutilisation'
 license_verified_at: '2026-12-26'
 attribution: >-
@@ -40,9 +43,11 @@ files:
     - 'https://www.abc-cgg.be/fr/conditions-de-reutilisation'
     notes: >-
       The CSV is a transcription of 15 printed counts, each with its document, PDF page,
-      table and row as printed. It holds no sum of our own. The two PDFs are not in the
-      repository; source_documents pins them. Different bytes at an address are a new
-      vintage, never a pin update.
+      table and row as printed. It holds no sum of our own. The URL is the address of the
+      annex, from which 14 of the counts were typed; the last one is from the report. The
+      sha256 and size here are those of the CSV, which is in the repository. The two PDFs are
+      not; source_documents pins them. Different bytes at an address are a new vintage, never
+      a pin update.
 source_documents:
 - document: annex
   title: 'Bijlage bij verslag 2025/01, Het statuut bijberoep: kader van een hervorming'

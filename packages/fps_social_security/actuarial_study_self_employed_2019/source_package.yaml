@@ -9,9 +9,11 @@
 # table for men and women together, one for men and one for women. The study repeats the main
 # activity tables on page 36.
 #
-# What the income is. The slides say only "Revenu". They compute the contributions on it (20.5%
-# in the middle classes), so it is read here as the professional income that contributions are
-# paid on: after professional costs and social contributions, before income tax. "Revenus 2019
+# What the income is. The slides say only "Revenu" and do not define it. They compute the
+# contributions on it (20.5% in the class from 14,042 to 60,638 euros), so it is read here as the
+# professional income that contributions are paid on. That this one is taken after professional
+# costs and social contributions and before income tax comes from report 2025/01 of the general
+# management committee for the social status of the self-employed, PDF page 41 and its note 115. "Revenus 2019
 # indexés à l'année 2021": the study brought incomes of 2019 to 2021, and its class edges are in
 # the same euros. The slides do not say how a loss is counted.
 #
@@ -173,10 +175,14 @@ record_sets:
     concept_evidence_url: 'https://www.rsvz.be/sites/rsvz/files/publication/Solidarit%C3%A9_%C3%A9tude%20Actuariat_0.pdf'
     concept_evidence_notes: >-
       Edge between two classes of income of the study. The class above an edge includes
-      it, the class below does not. The income is the professional income that
-      contributions are computed on: after professional costs and social contributions,
-      before income tax. Incomes of 2019, which the study brought to 2021, in euros of
-      2021.
+      it, the class below does not. The study writes only "Revenu" and does not define
+      it. That this is the professional income that contributions are computed on, after
+      professional costs and social contributions and before income tax, is inferred:
+      the study's own contributions are 20.5% of it in the class from 14,042 to 60,638
+      euros, and report 2025/01 of the general management committee of the scheme says
+      that contributions are paid on net taxable income (PDF page 41 and note 115). The
+      study does not say how it counts a loss. Incomes of 2019, which the study brought
+      to 2021, in euros of 2021.
     unit: eur
     aggregation: mean
     expected_cell_type: number
@@ -245,10 +251,14 @@ record_sets:
     concept_authority: fps_social_security
     concept_evidence_url: 'https://www.rsvz.be/sites/rsvz/files/publication/Solidarit%C3%A9_%C3%A9tude%20Actuariat_0.pdf'
     concept_evidence_notes: >-
-      Mean income of the people in the class. The income is the professional income that
-      contributions are computed on: after professional costs and social contributions,
-      before income tax. Incomes of 2019, which the study brought to 2021, in euros of
-      2021.
+      Mean income of the people in the class. The study writes only "Revenu" and does
+      not define it. That this is the professional income that contributions are
+      computed on, after professional costs and social contributions and before income
+      tax, is inferred: the study's own contributions are 20.5% of it in the class from
+      14,042 to 60,638 euros, and report 2025/01 of the general management committee of
+      the scheme says that contributions are paid on net taxable income (PDF page 41 and
+      note 115). The study does not say how it counts a loss. Incomes of 2019, which the
+      study brought to 2021, in euros of 2021.
     unit: eur
     aggregation: mean
     expected_cell_type: number
@@ -336,10 +346,14 @@ record_sets:
     concept_authority: fps_social_security
     concept_evidence_url: 'https://www.rsvz.be/sites/rsvz/files/publication/Solidarit%C3%A9_%C3%A9tude%20Actuariat_0.pdf'
     concept_evidence_notes: >-
-      Mean income of the people in the class. The income is the professional income that
-      contributions are computed on: after professional costs and social contributions,
-      before income tax. Incomes of 2019, which the study brought to 2021, in euros of
-      2021.
+      Mean income of the people in the class. The study writes only "Revenu" and does
+      not define it. That this is the professional income that contributions are
+      computed on, after professional costs and social contributions and before income
+      tax, is inferred: the study's own contributions are 20.5% of it in the class from
+      14,042 to 60,638 euros, and report 2025/01 of the general management committee of
+      the scheme says that contributions are paid on net taxable income (PDF page 41 and
+      note 115). The study does not say how it counts a loss. Incomes of 2019, which the
+      study brought to 2021, in euros of 2021.
     unit: eur
     aggregation: mean
     expected_cell_type: number
@@ -422,11 +436,15 @@ record_sets:
     concept_authority: fps_social_security
     concept_evidence_url: 'https://www.rsvz.be/sites/rsvz/files/publication/Solidarit%C3%A9_%C3%A9tude%20Actuariat_0.pdf'
     concept_evidence_notes: >-
-      Mean income over all classes of income. The income is the professional income that
-      contributions are computed on: after professional costs and social contributions,
-      before income tax. Incomes of 2019, which the study brought to 2021, in euros of
-      2021. A comparison figure. For women the study prints 24,220 euros, while its own
-      classes give 24,208.
+      Mean income over all classes of income. The study writes only "Revenu" and does
+      not define it. That this is the professional income that contributions are
+      computed on, after professional costs and social contributions and before income
+      tax, is inferred: the study's own contributions are 20.5% of it in the class from
+      14,042 to 60,638 euros, and report 2025/01 of the general management committee of
+      the scheme says that contributions are paid on net taxable income (PDF page 41 and
+      note 115). The study does not say how it counts a loss. Incomes of 2019, which the
+      study brought to 2021, in euros of 2021. A comparison figure. For women the study
+      prints 24,220 euros, while its own classes give 24,208.
     unit: eur
     aggregation: mean
     expected_cell_type: number
@@ -511,10 +529,15 @@ record_sets:
     concept_authority: fps_social_security
     concept_evidence_url: 'https://www.rsvz.be/sites/rsvz/files/publication/Solidarit%C3%A9_%C3%A9tude%20Actuariat_0.pdf'
     concept_evidence_notes: >-
-      People in main activity in the lowest class of income. The income is the
-      professional income that contributions are computed on: after professional costs and
-      social contributions, before income tax. Incomes of 2019, which the study brought to
-      2021, in euros of 2021. A comparison figure.
+      People in main activity in the lowest class of income. The study writes only
+      "Revenu" and does not define it. That this is the professional income that
+      contributions are computed on, after professional costs and social contributions
+      and before income tax, is inferred: the study's own contributions are 20.5% of it
+      in the class from 14,042 to 60,638 euros, and report 2025/01 of the general
+      management committee of the scheme says that contributions are paid on net taxable
+      income (PDF page 41 and note 115). The study does not say how it counts a loss.
+      Incomes of 2019, which the study brought to 2021, in euros of 2021. A comparison
+      figure.
     unit: count
     aggregation: sum
     expected_cell_type: number
@@ -597,10 +620,15 @@ record_sets:
     concept_authority: fps_social_security
     concept_evidence_url: 'https://www.rsvz.be/sites/rsvz/files/publication/Solidarit%C3%A9_%C3%A9tude%20Actuariat_0.pdf'
     concept_evidence_notes: >-
-      People in main activity in all classes of income. The income is the professional
-      income that contributions are computed on: after professional costs and social
-      contributions, before income tax. Incomes of 2019, which the study brought to 2021,
-      in euros of 2021. A comparison figure. Never add it to the count of a class.
+      People in main activity in all classes of income. The study writes only "Revenu"
+      and does not define it. That this is the professional income that contributions
+      are computed on, after professional costs and social contributions and before
+      income tax, is inferred: the study's own contributions are 20.5% of it in the
+      class from 14,042 to 60,638 euros, and report 2025/01 of the general management
+      committee of the scheme says that contributions are paid on net taxable income
+      (PDF page 41 and note 115). The study does not say how it counts a loss. Incomes
+      of 2019, which the study brought to 2021, in euros of 2021. A comparison figure.
+      Never add it to the count of a class.
     unit: count
     aggregation: sum
     expected_cell_type: number

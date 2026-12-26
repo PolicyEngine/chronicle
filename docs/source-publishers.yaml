@@ -144,7 +144,15 @@ folders:
       (INASTI/RSVZ, Belgium)
     status: government
     notes: >-
-      Federal institution, like onss and onem_rva.
+      Federal public social security institution, entered like onss, rsz,
+      onem_rva and sfpd. The amendment admits a ministry or department "and
+      its agencies". Article 3, paragraph 2, of the Royal Decree of 3 April
+      1997 lists INASTI/RSVZ beside ONSS/RSZ, ONEM/RVA and the pensions
+      office that is now the Federal Pensions Service (Dutch text as amended
+      to 2004), and the federal social security site's list of January 2026
+      still names all four under that decree. Whether such an institution is
+      an agency in the amendment's sense or a public_body has not been ruled
+      on; the question is the same for all four.
       self_employed_income_classes_2022 is INASTI statistics printed in a
       report of the Comité général de gestion pour le statut social des
       travailleurs indépendants, whose secretariat INASTI runs, and fetched

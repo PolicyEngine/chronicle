@@ -4,12 +4,13 @@ source_name: 'INASTI folder Bijdragen 2022, social contributions of the self-emp
 publisher: 'National Institute for the Social Security of the Self-employed (INASTI/RSVZ, Belgium)'
 source_page: 'https://www.rsvz.be/sites/rsvz.be/files/publication/folder_sociale_bijdragen_2022_03.pdf'
 license: >-
-  Creative Commons 0 by the page's title: INASTI says the information on its site is free of
-  rights and may be reused without condition, commercially or not
+  Creative Commons 0 by the page's title: INASTI says that, unless stated otherwise, the
+  information on its site is free of rights and may be reused without condition, commercially
+  or not
 license_evidence: >-
   Conditions de réutilisation (licence Creative Commons-0), inasti.be. It recommends naming
   the source and the date. Pictures, sound and video need permission first. The folder carries
-  no terms of its own.
+  no terms of its own. It stood on INASTI's site in August 2022 and no longer does.
 license_evidence_url: 'https://www.inasti.be/fr/conditions-de-reutilisation-licence-creative-commons-0'
 license_verified_at: '2026-12-26'
 attribution: >-
@@ -37,9 +38,11 @@ files:
     notes: >-
       The CSV is a transcription of four printed amounts, each with its PDF page and section.
       Amounts use a decimal point; source_text keeps the printed form. In the first row the
-      folder prints the 0 in its column of amounts; the colon before it is added here. The PDF
-      is not in the repository; source_documents pins the copy that the Internet Archive took
-      on August 2, 2022. On December 26, 2026 the publisher's own address answered "not found".
+      folder prints the 0 in its column of amounts; the colon before it is added here. The URL
+      is the address of the PDF that the CSV was typed from; the sha256 and size here are those
+      of the CSV, which is in the repository. The PDF is not; source_documents pins the copy
+      that the Internet Archive took on August 2, 2022. On December 26, 2026 the publisher's
+      own address answered "not found".
 source_documents:
 - document: folder
   title: 'Bijdragen 2022, Voornaamste categorieën van verzekeringsplichtigen, april 2022'

@@ -160,9 +160,11 @@ record_sets:
     concept_evidence_url: https://ec.europa.eu/eurostat/databrowser/view/lfst_hhsety/default/table?lang=en
     concept_evidence_notes: >-
       Self-employed persons, employers and own-account workers by their main job, as a percentage of
-      all employed persons of the same sex, age and household. A child is a household member under
-      18, an adult one of 18 or over. Yearly figure for 2025 from the EU Labour Force Survey.
-      Published and stored in percent with one decimal.
+      all employed persons of the same sex, age and household. Eurostat's page does not print this
+      base; it is inferred from Eurostat's counts in lfsa_egaps, which give the published totals of
+      2025 for Austria, Croatia, Italy and Slovakia. A child is a household member under 18, an
+      adult one of 18 or over. Yearly figure for 2025 from the EU Labour Force Survey. Published and
+      stored in percent with one decimal.
     unit: percent
     aggregation: rate
     expected_cell_type: number

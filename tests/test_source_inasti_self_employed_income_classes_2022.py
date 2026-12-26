@@ -223,14 +223,22 @@ def test_each_class_carries_its_edges_as_published(cells, activity):
 
 
 @pytest.mark.parametrize("activity", CLASSES)
-def test_neighbouring_classes_leave_no_gap_and_share_no_edge(activity):
-    classes = list(CLASSES[activity].values())
+def test_neighbouring_classes_leave_no_gap_and_share_no_edge(cells, activity):
+    """The classes stand in rising order; their edges are read from the facts."""
+    classes = [
+        [cells[activity, "known", name].filters.get(f"inasti.{edge}") for edge in EDGES]
+        for name in CLASSES[activity]
+    ]
+    assert classes[0][:2] == classes[-1][2:] == [None, None]
     for below, above in zip(classes, classes[1:], strict=False):
-        if below[3] == "zero" and above[1] == "one_cent":
-            assert (below[4], above[2]) == ("yes", "yes")
+        upper, upper_included = below[2:]
+        lower, lower_included = above[:2]
+        if (upper, lower) == ("zero", "one_cent"):  # as Tabel A 10 prints it
+            assert activity == "main"
+            assert (upper_included, lower_included) == ("yes", "yes")
             continue
-        assert below[3] == above[1]
-        assert {below[4], above[2]} == {"yes", "no"}
+        assert upper == lower is not None
+        assert {upper_included, lower_included} == {"yes", "no"}
 
 
 @pytest.mark.parametrize("activity", CLASSES)
@@ -307,5 +315,5 @@ def test_the_meaning_of_the_income_travels_with_the_facts(facts):
     for row in rows:
         text = json.dumps(row)
         if row["dimensions"]["inasti.income_status"] == "known":
-            assert "before income tax" in text
+            assert "The tables say only" in text and "before income tax" in text
             assert "A loss counts as zero" in text

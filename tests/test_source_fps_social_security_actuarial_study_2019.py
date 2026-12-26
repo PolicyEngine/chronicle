@@ -156,17 +156,59 @@ def test_each_class_carries_its_edges(by_measure):
         assert fact.layout.table_record_kind == kind
 
 
-def test_the_figures_agree_with_the_rest_of_the_two_pages():
-    """Contributions of 20.5%, shares and totals that the study also prints."""
-    for mean, contribution in ((31_106, 6_377), (5_805, 1_190), (25_155, 5_157)):
-        assert round(mean * 0.205) == contribution
-    assert round(100 * 141_919 / 469_605, 1) == 30.2
-    assert round(100 * 98_401 / 228_068, 1) == 43.1
-    assert 141_919 + 98_401 == 240_320
-    assert 469_605 + 228_068 == 697_673
+def test_the_figures_agree_with_the_rest_of_the_two_pages(by_measure):
+    """The other columns and rows typed here are printed beside the package's figures.
+
+    A gap is the study's own: what those columns give, less the mean it prints.
+    """
+    means = {_cell(fact): fact.value for fact in by_measure["mean_income"]}
+    people = {_cell(fact): fact.value for fact in by_measure["people"]}
+    # People, total contributions (20.5% of the income), mean contribution, gap.
+    by_class = {
+        ("main", "men_and_women", "from_14042_to_60638"): (
+            400_910,
+            2_556_484_919,
+            6_377,
+            0,
+        ),
+        ("side", "men_and_women", "from_1553_to_14042"): (75_857, 90_271_567, 1_190, 0),
+        ("side", "men_and_women", "from_14042_to_60638"): (
+            20_176,
+            104_048_205,
+            5_157,
+            1,
+        ),
+    }
+    for cell, (number, total, contribution, gap) in by_class.items():
+        assert round(means[cell] * 0.205) == contribution, cell
+        assert round(total / number / 0.205) == means[cell] + gap, cell
+    # Mean of the lowest class; mean and people of the three others; share of the
+    # lowest class in percent; gap.
+    by_sex = {
+        "men": (
+            5_998,
+            ((31_352, 286_038), (71_921, 23_239), (167_929, 18_410)),
+            30.2,
+            1,
+        ),
+        "women": (
+            4_931,
+            ((30_497, 114_873), (72_037, 8_664), (148_210, 6_130)),
+            43.1,
+            -12,
+        ),
+    }
+    for sex, (lowest, others, share, gap) in by_sex.items():
+        below = people["main", sex, "below_14042"]
+        everybody = people["main", sex, "all"]
+        income = lowest * below + sum(mean * number for mean, number in others)
+        assert round(income / everybody) == means["main", sex, "all"] + gap, sex
+        assert round(100 * below / everybody, 1) == share, sex
+    for name, total in (("below_14042", 240_320), ("all", 697_673)):
+        assert people["main", "men", name] + people["main", "women", name] == total
 
 
-def test_the_first_edge_is_the_one_of_section_1():
+def test_the_first_edge_is_the_one_of_section_1(by_measure):
     """Later pages print 1.533; page 5 prints 1.553."""
     path = DATA / "fps_social_security_actuarial_study_incomes_2019.csv"
     with path.open(encoding="utf-8", newline="") as stream:
@@ -175,6 +217,10 @@ def test_the_first_edge_is_the_one_of_section_1():
     assert rows["edge_1553"]["pdf_page"] == "5"
     assert rows["edge_1553"]["source_row"] == "1.553 € <=R < 14.042 €"
     assert {row["pdf_page"] for row in rows.values()} == {"4", "5"}
+    for fact in by_measure["income_class_edge"]:
+        row = rows[fact.filters[f"{SPACE}class_edge"]]
+        printed = f"{fact.value:,}".replace(",", ".")
+        assert f"{printed} €" in row["source_row"]
 
 
 def test_labels_say_what_each_value_is(facts):
@@ -217,6 +263,7 @@ def test_figures_by_sex_say_that_they_are_for_comparison(facts):
     for row in rows:
         text = json.dumps(row)
         assert "before income tax" in text
+        assert "does not define it" in text and "is inferred" in text
         assert "in euros of 2021" in text
         one_sex = row["dimensions"].get(f"{SPACE}sex") in {"men", "women"}
         assert ("A comparison figure." in text) is one_sex

@@ -38,7 +38,8 @@ LABELS = {
         "it on"
     ),
     "main_activity_minimum": (
-        "Main activity: contributions are paid on at least this income"
+        "Main activity, general schedule: contributions are paid on at least this "
+        "income; first-time starters have a lower minimum in their first four quarters"
     ),
     "intermediate_ceiling": "The first rate applies up to this income",
     "maximum_ceiling": (
@@ -150,4 +151,7 @@ def test_the_meaning_of_the_income_travels_with_the_facts(facts):
     for row in rows:
         text = json.dumps(row)
         assert "before income tax" in text
+        assert "The folder says only" in text
         assert "not an average of people" in text
+        assert "This is the general schedule" in text
+        assert "lower minimum income, 7,569.70 euros, in their first four" in text
