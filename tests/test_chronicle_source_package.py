@@ -244,11 +244,12 @@ def test_record_set_measure_year_scope_preserves_legacy_layout(tmp_path):
     # to ea4a922b0e719ff15dbe3d93. The four business measures of #346 moved it
     # from there to fe46230855a1028ebd541c93. Rent, royalty and farm add 12
     # more measures in 2020 and 14 in later years.
+    # Combining AGI rows moves the hash from a15c0c943cc33332568682cd.
     # The ten year-scoped legs still leave TY2020's layout unchanged.
     assert len(legacy_set.measures) == 72
     assert len(current_set.measures) == 82
     assert legacy_record.layout is not None
-    assert legacy_record.layout.record_set_spec_hash == "a15c0c943cc33332568682cd"
+    assert legacy_record.layout.record_set_spec_hash == "4a99f07815558906000f7c7a"
     payload = yaml.safe_load((package_path / "source_package.yaml").read_text())
     (record_set,) = payload["record_sets"]
     record_set["measures"] = [
@@ -1406,8 +1407,8 @@ def test_source_package_path_builds_valid_soi_table_1_4_facts():
 
     assert package.package_id == "soi-table-1-4"
     assert len(cells) == 8109
-    # 82 measures at 20 AGI rows.
-    assert len(facts) == 1640
+    # 82 measures at 20 AGI rows less 22 combined zeros.
+    assert len(facts) == 1618
     assert validate_facts(facts).valid
     assert facts[0].source.source_table == "Publication 1304 Table 1.4"
     assert facts[0].source.url == "https://www.irs.gov/pub/irs-soi/23in14ar.xls"
@@ -1839,7 +1840,7 @@ def test_national_soi_source_package_aliases_validate_fixture_counts():
             "record_set_count": 4,
             "row_count": 116,
             "measure_count": 8,
-            "source_record_count": 232,
+            "source_record_count": 228,
             "source_region_count": 4,
         },
         "soi-filing-season-week47-2024-eitc-total": {
@@ -2774,6 +2775,7 @@ def test_soi_table_2_5_eitc_child_totals_build_2023_facts():
 
     assert validate_source_cells(cells).valid
     assert validate_facts(facts).valid
+    assert len(facts) == 228
 
     no_child_returns = values_by_record[
         "irs_soi.ty2023.table_2_5.eitc_by_agi_children."
