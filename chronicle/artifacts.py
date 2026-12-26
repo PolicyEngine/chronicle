@@ -752,13 +752,23 @@ def publish_derived_artifacts(
 def _scan_manifests(root: Path, pattern: str) -> tuple[list[Path], tuple[str, ...]]:
     """Keep the selected scan intact and report other manifest YAML files."""
     selected = sorted(root.rglob(pattern))
-    matched = set(selected)
+
+    def file_id(path: Path) -> tuple[int, int] | Path:
+        """Match alternate spellings without changing the paths callers read."""
+        try:
+            info = path.stat()
+        except OSError:
+            return path  # Leave read errors to the caller.
+        return info.st_dev, info.st_ino
+
+    matched = {file_id(path) for path in selected}
+
     skipped = sorted(
         path.relative_to(root).as_posix()
         for path in root.rglob("manifest*")
-        if path not in matched
-        and path.suffix.lower() in {".yaml", ".yml"}
+        if path.suffix.lower() in {".yaml", ".yml"}
         and path.is_file()
+        and file_id(path) not in matched
     )
     return selected, tuple(skipped)
 

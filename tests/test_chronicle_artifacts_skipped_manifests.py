@@ -9,7 +9,7 @@ from chronicle.artifacts import (
     publish_source_artifacts,
     verify_raw_artifacts,
 )
-from chronicle.harness import main
+from chronicle.harness import main, verify_raw_artifact_files
 from tests.test_chronicle_artifacts import _logging_wrangler
 from tests.test_chronicle_verify_raw import FakeWrangler, _add_artifact
 
@@ -33,6 +33,7 @@ def manifests(tmp_path):
         ("manifest.yaml", ["ird/ird-wff/manifest-nz.yaml"], 1),
         ("manifest-nz.yaml", ["ird/ird-wff/manifest.yaml"], 1),
         ("manifest*.yaml", [], 2),
+        ("ird/../ird/ird-wff/manifest.yaml", ["ird/ird-wff/manifest-nz.yaml"], 1),
     ],
 )
 def test_scan_reports(manifests, tmp_path, pattern, skipped, count):
@@ -86,6 +87,28 @@ def test_allow_skips_preserves_failures(manifests, capsys):
     args = ["verify-raw", "--root", str(root), "--wrangler-command", fake.command]
     assert main([*args, "--allow-skipped-manifests"]) == 1
     assert json.loads(capsys.readouterr().out)["counts"]["missing_remote_count"] == 1
+
+
+def test_allow_skips_preserves_manifest_errors(manifests, capsys):
+    root, fake = manifests
+    broken = root / "ird/ird-wff/manifest.yaml"
+    broken.write_text("[")
+    args = ["verify-raw", "--root", str(root), "--wrangler-command", fake.command]
+    assert main([*args, "--allow-skipped-manifests"]) == 1
+    payload = json.loads(capsys.readouterr().out)
+    assert payload["skipped_manifests"] == ["ird/ird-wff/manifest-nz.yaml"]
+    (error,) = payload["errors"]
+    assert error.startswith(f"Could not read {broken}:")
+
+
+@pytest.mark.parametrize("verify", [verify_raw_artifacts, verify_raw_artifact_files])
+def test_skips_alone_fail_by_default(manifests, verify):
+    root, fake = manifests
+    report = verify(root, wrangler_command=fake.command)
+    assert report.skipped_manifests == ("ird/ird-wff/manifest-nz.yaml",)
+    assert report.to_dict()["errors"] == []
+    assert report.counts["failed_count"] == 0
+    assert not report.valid
 
 
 def test_sorted_relative_paths(tmp_path):

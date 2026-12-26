@@ -474,7 +474,6 @@ uv run chronicle publish-raw --root db/data
 # when one is present, and leave the R2 object to verify-raw.
 
 # Read back declared R2 objects and verify canonical keys, SHA-256 and size:
-uv run chronicle verify-raw --root db/data
 uv run chronicle verify-raw --root db/data --manifest 'manifest*.yaml'
 ```
 
@@ -484,8 +483,10 @@ sorted by path relative to `--root`, with the total in
 `counts.skipped_manifest_count`. A custom `--manifest` glob changes which files
 are read. Skips leave inventory and publish exit codes unchanged.
 
-The default `verify-raw --root db/data` fails because it skips 40 manifests.
-Run it again with the quoted glob to read all 628, including those 40.
+By default, `verify-raw` fails while manifests with other names remain.
+Use the quoted `manifest*.yaml` glob to read all current manifests in one pass.
+If skips alone cause the failure, look in `skipped_manifests`. The report
+shows `errors: []` and `failed_count: 0`.
 For an intentional partial audit, `--allow-skipped-manifests` keeps the list
 and count and still fails on verification errors.
 
