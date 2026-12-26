@@ -133,8 +133,8 @@ def test_build_soi_table_1_4_wage_facts_from_packaged_source():
     # tax-exempt interest and total pensions and annuities measures;
     # tests/test_chronicle_soi_table_1_4_492_lines.py the ten measures of
     # chronicle#492 and test_chronicle_soi_504_lines.py the five of #504
-    # and four business measures of #346).
-    assert len(facts) == 1640
+    # and four business measures of #346), less 22 combined zeros.
+    assert len(facts) == 1618
     assert (
         facts_by_concept_and_range[("irs_soi.returns_with_total_wages", "all")].value
         == 128_591_050

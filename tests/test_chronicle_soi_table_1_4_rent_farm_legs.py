@@ -113,14 +113,19 @@ def test_only_older_lines_have_marked_cells(year):
     """Look at every column the package reads, whatever its measure id."""
     cells, facts = _built("soi-table-1-4", year)
     addresses = {build_source_cell_key(c): c.address for c in cells}
-    columns = {
-        letters
-        for fact in facts
-        for letters, row in (
+    columns = set()
+    for fact in facts:
+        cells = [
             ADDRESS.fullmatch(addresses[key]).groups() for key in fact.source_cell_keys
-        )
-        if int(row) in ROWS
-    }
+        ]
+        # Combined facts also carry column A's label for every member.
+        labels = {int(row) for col, row in cells if col == "A"}
+        values = [
+            (col, int(row)) for col, row in cells if col != "A" and int(row) in ROWS
+        ]
+        (column,) = {col for col, _ in values}
+        columns.add(column)
+        assert labels == {row for col, row in values if _mark(year, row, col) == "**"}
     assert len(columns) == len({fact.layout.measure_id for fact in facts})
     for letters in columns:
         marked = {row for row in ROWS if _mark(year, row, letters)}
