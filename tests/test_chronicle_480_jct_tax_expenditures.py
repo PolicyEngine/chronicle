@@ -830,6 +830,12 @@ def test_the_outlay_record_set_reads_the_same_rows_in_its_own_column():
 
 def test_table_3_record_sets_declare_a_row_for_each_printed_number(table_3_csv):
     new = _declarations(PACKAGE)
+    assert new["dimension_labels"] == {
+        "jct.tax_expenditure": "Tax expenditure",
+        "jct.income_class": "Income class",
+        "income_class": "Income class",
+        "distribution_item": "Tax expenditure item",
+    }
     distribution_sets = new["record_sets"][2:]
     csv_row_numbers = {key: index for index, key in enumerate(table_3_csv, start=27)}
 
@@ -883,6 +889,8 @@ def test_table_3_record_sets_declare_a_row_for_each_printed_number(table_3_csv):
             {"returns_thousands": "O", "amount_millions_usd": "P"}[column],
             column,
         )
+        assert declared["label"] == measure.capitalize()
+        assert declared["source_concept"] == f"jct.{measure}"
         assert declared["unit"] == unit
         assert Decimal(declared["value_scale"]) == scale
 
@@ -921,6 +929,16 @@ def test_table_3_facts_carry_its_universe_and_item_footnotes(pdf_text, built):
     them."""
     _, facts = built
     # Table 3, printed page 42. The measure spells out all nine additions.
+    assert _contains(
+        pdf_text[44],
+        "[2] The income concept used to place tax returns into classes is "
+        'adjusted gross income ("AGI") plus: (a) tax-exempt interest, (b) employer '
+        "contributions for health plans and life insurance, (c) employer share of "
+        "FICA tax, (d) workers' compensation, (e) nontaxable Social Security "
+        "benefits, (f) insurance value of Medicare benefits, (g) alternative "
+        "minimum tax preference items, (h) excluded income of U.S. citizens "
+        "living abroad, and (i) individuals' share of business taxes.",
+    )
     income_definition = (
         "Footnote 2: returns are placed into classes by adjusted gross income plus "
         "tax-exempt interest, employer contributions for health plans and life "
@@ -930,26 +948,37 @@ def test_table_3_facts_carry_its_universe_and_item_footnotes(pdf_text, built):
         "U.S. citizens living abroad, and individuals' share of business taxes "
         "(jct_classification_income)."
     )
+    introduction = (
+        "One published cell of JCX-56-26 Table 3 (printed pages 38 to 42; returns "
+        "in thousands, money amounts in millions of dollars), scaled by "
+        "value_scale; no value is derived."
+    )
+    ranges = (
+        'JCT prints the classes between "Less than $15,000" and "$1,000,000 or '
+        'more" as ranges; the package reads a range as including its lower bound '
+        "and excluding its upper bound."
+    )
+    expected = {item: [introduction] for item in TABLE_3_ITEMS}
+    for mark, (page, text, items) in TABLE_3_FOOTNOTES.items():
+        assert _contains(pdf_text[page], f"{mark} {text}"), mark
+        wording = text[0].lower() + text[1:]
+        for item in items:
+            if mark == "[1]":
+                expected[item].extend(
+                    [f"Footnote 1: {wording}", income_definition, ranges]
+                )
+            else:
+                expected[item].append(f"Footnote {mark[1]} on the item: {wording}")
+
     notes = {}
     for fact in facts:
         if fact.source_record_id.startswith("jct.tax_expenditure_distribution."):
             item = fact.filters["distribution_item"]
-            assert income_definition in fact.measure.concept_evidence_notes, (
-                fact.source_record_id
-            )
             notes.setdefault(item, set()).add(fact.measure.concept_evidence_notes)
-
     assert set(notes) == set(TABLE_3_ITEMS)
-    for mark, (page, text, items) in TABLE_3_FOOTNOTES.items():
-        assert _contains(pdf_text[page], f"{mark} {text}"), mark
-        for item in TABLE_3_ITEMS:
-            (note,) = notes[item]
-            if mark == "[1]":
-                assert f"Footnote 1: {text[0].lower()}{text[1:]}" in note, item
-            else:
-                carried = f"Footnote {mark[1]} on the item: "
-                carried += f"{text[0].lower()}{text[1:]}"
-                assert (carried in note) == (item in items), (mark, item)
+    for item, parts in expected.items():
+        assert notes[item] == {" ".join(parts)}, item
+
     # Footnote 2 of Table 1: each outlay effect is a part of its line's
     # revenue loss, and the outlay measure says so.
     outlay_notes = {

@@ -996,7 +996,11 @@ def main(argv: list[str] | None = None) -> int:
     raw_verify_parser.add_argument(
         "--allow-skipped-manifests",
         action="store_true",
-        help="Allow partial verification. By default, any skipped manifest fails the audit.",
+        help=(
+            "Allow partial verification. By default, skipped manifests fail the "
+            "audit. If skips alone cause failure, check skipped_manifests even "
+            "when errors is empty and failed_count is zero."
+        ),
     )
     raw_verify_parser.add_argument(
         "--source-id",
