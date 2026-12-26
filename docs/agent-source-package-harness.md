@@ -63,6 +63,12 @@ carries `storage.local: false`, the file is git-ignored, and CI sets
 `publish-raw` refuses an R2-only entry that has no R2 location yet, so upload the
 bytes first and add the marker after.
 
+In IRS SOI workbook number formats, `*` warns of a small sample, so keep
+the published estimate unchanged. A `**` means the IRS combined classes
+to prevent disclosure. Declare each such group in the record set's
+`combined_agi_rows` with its year, measure IDs and inclusive first and last
+row numbers, and publish one fact with the full bounds and no inferred split.
+
 Two parsers suit large or nested publisher files:
 
 - `xlsx_read_only_used_range` streams only the worksheets `sheets:` names, in

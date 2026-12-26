@@ -192,20 +192,6 @@ COMBINED = "**"
 CAUTION = "*"
 MARK = re.compile(r'"(\*{1,2})\s')
 ADDRESS = re.compile(r"([A-Z]+)(\d+)")
-# The measures that the package read before chronicle#492 and that read "**"
-# cells (92 cells in TY2020 to TY2023).
-MEASURES_ON_COMBINED_CELLS = frozenset(
-    {
-        "alimony_received_returns",
-        "alimony_received_amount",
-        "alimony_paid_returns",
-        "alimony_paid_amount",
-        "capital_gain_distributions_returns",
-        "capital_gain_distributions_amount",
-        "estate_trust_net_loss_returns",
-        "estate_trust_net_loss_amount",
-    }
-)
 # The two lines of chronicle#492 that the package does not read: their
 # returns and amount columns.
 LEFT_OUT = {
@@ -268,7 +254,10 @@ def _mark(year: int, row_number: int, letters: str) -> str:
     sheet = _sheet(year)
     xf_index = sheet.cell_xf_index(row_number - 1, _column_index(letters))
     format_key = sheet.book.xf_list[xf_index].format_key
-    match = MARK.match(sheet.book.format_map[format_key].format_str)
+    fmt = sheet.book.format_map[format_key].format_str
+    if fmt.startswith(r"\*"):
+        return COMBINED if fmt.startswith(r"\*\*") else CAUTION
+    match = MARK.match(fmt)
     return match.group(1) if match else ""
 
 
@@ -689,15 +678,7 @@ def test_the_ty2023_totals_are_the_lines_chronicle_492_lists():
 
 @pytest.mark.parametrize("year", YEARS)
 def test_no_new_measure_reads_a_cell_the_irs_marks(year):
-    """No new fact is a cell that the IRS marks "**" or "*".
-
-    Under "**" (data combined to avoid disclosure) the workbook stores 0 or
-    the value of a wider class, so a fact from that cell would be wrong. "*"
-    marks an estimate from few sample returns, and a fact does not carry the
-    mark. Of the package's other measures, only the eight that it read
-    before chronicle#492 read "**" cells, so a measure added later fails
-    here if it reads one.
-    """
+    """Keep #492 unmarked and require a wider class for every ** value."""
     sheet = _sheet(year)
     notes = [
         text
@@ -714,19 +695,22 @@ def test_no_new_measure_reads_a_cell_the_irs_marks(year):
     address_by_key = {build_source_cell_key(cell): cell.address for cell in cells}
     measures_by_mark: dict[str, set[str]] = {COMBINED: set(), CAUTION: set()}
     for fact in facts:
-        ((letters, row_number),) = [
-            (letters, int(row))
-            for letters, row in (
-                ADDRESS.fullmatch(address_by_key[key]).groups()
-                for key in fact.source_cell_keys
-            )
-            if int(row) in ROWS
+        addresses = [
+            ADDRESS.fullmatch(address_by_key[key]).groups()
+            for key in fact.source_cell_keys
         ]
-        if mark := _mark(year, row_number, letters):
-            measures_by_mark[mark].add(fact.layout.measure_id)
+        column = addresses[0][0]
+        rows = [int(n) for col, n in addresses if col == column and int(n) in ROWS]
+        assert rows
+        for number in rows:
+            if mark := _mark(year, number, column):
+                measures_by_mark[mark].add(fact.layout.measure_id)
+                if mark == COMBINED:
+                    assert len(rows) > 1
+                    assert fact.filters["income_range"] != ROWS[number]
+                    assert all(_mark(year, n, column) == COMBINED for n in rows)
     assert not measures_by_mark[COMBINED] & set(LINES), year
     assert not measures_by_mark[CAUTION] & set(LINES), year
-    assert measures_by_mark[COMBINED] <= MEASURES_ON_COMBINED_CELLS, year
 
 
 def test_the_two_lines_left_out_have_combined_cells():
