@@ -29,6 +29,22 @@ entry marked `storage.local: false` keeps its bytes in R2 only and never in Git:
 both commands accept it without a local copy, so its absence is not an error to
 fix by downloading, and `uv run chronicle verify-raw` checks the R2 object.
 
+All three commands scan for `manifest.yaml` by default. Their JSON reports
+list unmatched `manifest*.yaml` and `manifest*.yml` files in `skipped_manifests`,
+sorted by path relative to `--root`, with the total in
+`counts.skipped_manifest_count`. A custom `--manifest` glob changes which files
+are read. Skips leave inventory and publish exit codes unchanged.
+
+The default `verify-raw --root db/data` fails because it skips 40 manifests.
+Run it again with the quoted glob to read all 628, including those 40.
+For an intentional partial audit, `--allow-skipped-manifests` keeps the list
+and count and still fails on verification errors.
+
+```bash
+uv run chronicle verify-raw --root db/data
+uv run chronicle verify-raw --root db/data --manifest 'manifest*.yaml'
+```
+
 Builds do not require production raw bytes to be committed to Git. Source
 packages first read packaged fixture bytes, then
 `LEDGER_SOURCE_ARTIFACT_CACHE_DIR` (defaulting to
@@ -961,7 +977,9 @@ A measure may list `years`. A build at one of those years includes it; a build
 at any other year compiles the record set without it, so that year's record
 layout, and its hash, match a package without the measure. Table 1.4 uses this
 for its partnership and S corporation legs, which SOI publishes separately from
-TY2021 and combined in TY2020.
+TY2021 and combined in TY2020. It also uses it for farm net loss from TY2021:
+in TY2020, SOI combines that line's classes from $500,000 up to avoid
+disclosure.
 
 The list must be non-empty and hold unique integers, and every `*_by_year` map
 the measure declares (`column_by_year`, `expected_column_header_by_year`) must

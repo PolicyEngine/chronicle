@@ -1311,6 +1311,7 @@ SOURCE_PACKAGE_ALIASES = {
     "eurostat-spr-exp-func-2024": Path("eurostat/spr_exp_func_2024"),
     "eurostat-nasa-10-nf-tr": Path("eurostat/nasa_10_nf_tr"),
     "eurostat-ilc-li02": Path("eurostat/ilc_li02"),
+    "eurostat-lfst-hhindws-2025": Path("eurostat/lfst_hhindws_2025"),
     "eurostat-ilc-di01": Path("eurostat/ilc_di01"),
     "kff-marketplace-effectuated-enrollment": Path(
         "kff/marketplace_effectuated_enrollment"

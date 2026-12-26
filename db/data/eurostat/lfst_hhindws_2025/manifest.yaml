@@ -1,0 +1,34 @@
+source_id: eurostat
+package_id: eurostat-lfst-hhindws-2025
+source_name: Eurostat lfst_hhindws
+publisher: Eurostat
+source_page: https://ec.europa.eu/eurostat/databrowser/view/lfst_hhindws/default/table?lang=en
+license: Eurostat allows reuse of its statistical data, commercial or not, if the source is named
+license_evidence: The copyright notice puts the site's editorial content under CC BY 4.0.
+license_evidence_url: https://ec.europa.eu/eurostat/help/copyright-notice
+license_verified_at: '2026-12-25'
+attribution: 'Source: Eurostat, lfst_hhindws (https://doi.org/10.2908/LFST_HHINDWS), table updated 2026-12-10; retrieved 2026-12-25.'
+files:
+  2025:
+    filename: lfst_hhindws_2025.json
+    source_url: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lfst_hhindws?format=JSON&lang=en&freq=A&unit=THS_PER&sex=F&sex=M&age=Y25-49&wstatus=POP&wstatus=EMP&phhcomp=TOTAL&phhcomp=A1_CH&phhcomp=A_CPL_CH&phhcomp=A_OTH_CH&phhcomp=A_CH&phhcomp=A_NCH&geo=BE&time=2025
+    source_table: Eurostat lfst_hhindws Persons by household composition and labour status for Belgium
+    sha256: e5e1813246730609b1ab1c452f3d2c744581e637f9a0420a6eb6f6e7707f42d0
+    size_bytes: 4136
+    retrieved_at: '2026-12-25T15:46Z'
+    storage:
+      r2:
+        provider: r2
+        bucket: ledger-raw
+        key: raw/eurostat/eurostat-lfst-hhindws-2025/2025/e5e1813246730609b1ab1c452f3d2c744581e637f9a0420a6eb6f6e7707f42d0/lfst_hhindws_2025.json
+        uri: r2://ledger-raw/raw/eurostat/eurostat-lfst-hhindws-2025/2025/e5e1813246730609b1ab1c452f3d2c744581e637f9a0420a6eb6f6e7707f42d0/lfst_hhindws_2025.json
+    source_urls:
+    - https://ec.europa.eu/eurostat/databrowser/view/lfst_hhindws/default/table?lang=en
+    - https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lfst_hhindws?format=JSON&lang=en&freq=A&unit=THS_PER&sex=F&sex=M&age=Y25-49&wstatus=POP&wstatus=EMP&phhcomp=TOTAL&phhcomp=A1_CH&phhcomp=A_CPL_CH&phhcomp=A_OTH_CH&phhcomp=A_CH&phhcomp=A_NCH&geo=BE&time=2025
+    - https://ec.europa.eu/eurostat/cache/metadata/en/lfst_hh_esms.htm
+    - https://ec.europa.eu/eurostat/documents/203647/20621087/EU+Labour+Force+Survey+Database+User+Guide+2024+release.pdf/fc4c83e5-0988-b1bd-ae1a-8e19b3f3e87a?t=1733991490699
+    notes: >-
+      Eurostat's own bytes for the request in source_url. The file says the table was updated on
+      2026-12-10. The last two addresses are Eurostat's notes on household statistics and its survey
+      user guide, which define a child and an adult. Different bytes at the endpoint are a new vintage,
+      never a pin update.
