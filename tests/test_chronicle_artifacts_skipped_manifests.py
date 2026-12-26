@@ -1,0 +1,108 @@
+"""Check scan coverage independently of remote storage."""
+
+import json
+
+import pytest
+
+from chronicle.artifacts import (
+    inventory_source_artifacts,
+    publish_source_artifacts,
+    verify_raw_artifacts,
+)
+from chronicle.harness import main
+from tests.test_chronicle_artifacts import _logging_wrangler
+from tests.test_chronicle_verify_raw import FakeWrangler, _add_artifact
+
+
+@pytest.fixture
+def manifests(tmp_path):
+    root = tmp_path / "data"
+    fake = FakeWrangler(tmp_path / "fake")
+    objects = {}
+    for year, name in enumerate(("manifest.yaml", "manifest-nz.yaml"), 2024):
+        path, key = _add_artifact(root, year=year, manifest_filename=name)
+        objects[f"ledger-raw/{key}"] = b"official NZ source bytes"
+    fake.set_remote(objects)
+    (path.parent / "notes.yaml").write_text("[")
+    return root, fake
+
+
+@pytest.mark.parametrize(
+    "pattern, skipped, count",
+    [
+        ("manifest.yaml", ["ird/ird-wff/manifest-nz.yaml"], 1),
+        ("manifest-nz.yaml", ["ird/ird-wff/manifest.yaml"], 1),
+        ("manifest*.yaml", [], 2),
+    ],
+)
+def test_scan_reports(manifests, tmp_path, pattern, skipped, count):
+    root, fake = manifests
+    publisher, log = _logging_wrangler(tmp_path)
+    inventory = inventory_source_artifacts(root, manifest_filename=pattern)
+    verification = verify_raw_artifacts(
+        root, manifest_filename=pattern, wrangler_command=fake.command
+    )
+    publication = publish_source_artifacts(
+        root, manifest_filename=pattern, wrangler_command=str(publisher)
+    )
+    for report in (inventory, verification, publication):
+        assert report.skipped_manifests == tuple(skipped)
+        payload = report.to_dict()
+        assert payload["skipped_manifests"] == skipped
+        assert payload["counts"]["skipped_manifest_count"] == len(skipped)
+        assert report.counts["manifest_count"] == count
+        assert report.counts["artifact_count"] == count
+    assert len(fake.commands) == len(log.read_text().splitlines()) == count
+
+
+@pytest.mark.parametrize(
+    "command, options, expected",
+    [
+        ("inventory-artifacts", [], 0),
+        ("publish-raw", [], 0),
+        ("verify-raw", [], 1),
+        ("verify-raw", ["--allow-skipped-manifests"], 0),
+    ],
+)
+def test_cli_skips(manifests, tmp_path, capsys, command, options, expected):
+    root, fake = manifests
+    args = [command, "--root", str(root), *options]
+    if command == "verify-raw":
+        args.extend(["--wrangler-command", fake.command])
+    elif command == "publish-raw":
+        publisher, _ = _logging_wrangler(tmp_path)
+        args.extend(["--wrangler-command", str(publisher)])
+    assert main(args) == expected
+    payload = json.loads(capsys.readouterr().out)
+    assert payload["valid"] == (expected == 0)
+    assert payload["skipped_manifests"] == ["ird/ird-wff/manifest-nz.yaml"]
+    assert payload["counts"]["skipped_manifest_count"] == 1
+    assert payload["counts"]["artifact_count"] == 1
+
+
+def test_allow_skips_preserves_failures(manifests, capsys):
+    root, fake = manifests
+    fake.set_remote({})
+    args = ["verify-raw", "--root", str(root), "--wrangler-command", fake.command]
+    assert main([*args, "--allow-skipped-manifests"]) == 1
+    assert json.loads(capsys.readouterr().out)["counts"]["missing_remote_count"] == 1
+
+
+def test_sorted_relative_paths(tmp_path):
+    for name in ("manifest_z.yml", "manifest.txt", "manifest_a.yaml"):
+        (tmp_path / name).touch()
+    (tmp_path / "manifest_dir.yaml").mkdir()
+    report = inventory_source_artifacts(tmp_path)
+    assert report.skipped_manifests == ("manifest_a.yaml", "manifest_z.yml")
+
+
+def test_empty_root(tmp_path):
+    for scan in (
+        inventory_source_artifacts,
+        publish_source_artifacts,
+        verify_raw_artifacts,
+    ):
+        report = scan(tmp_path)
+        assert report.valid
+        assert report.to_dict()["skipped_manifests"] == []
+        assert report.counts["skipped_manifest_count"] == 0

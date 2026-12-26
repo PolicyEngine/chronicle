@@ -1,0 +1,1 @@
+Add Eurostat's count of women and men aged 25 to 49 in Belgium in 2025, and of those in work, by the kind of household they live in, such as one adult with children (`eurostat-lfst-hhindws-2025`, from table `lfst_hhindws`).

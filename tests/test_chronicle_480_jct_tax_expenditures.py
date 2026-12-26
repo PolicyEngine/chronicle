@@ -32,7 +32,7 @@ import pytest
 import yaml
 from pypdf import PdfReader
 
-from chronicle.core import validate_facts
+from chronicle.core import AggregateConstraint, validate_facts
 from chronicle.source_package import SOURCE_PACKAGE_ALIASES, load_source_package
 from chronicle.sources.cells import validate_source_cells
 
@@ -474,9 +474,9 @@ def test_the_first_five_entries_are_corporations_and_the_next_five_individuals(
     pdf_text,
 ):
     """Table 1 prints the Corporations block first and the Individuals block
-    second (checked by eye on the rendered pages). Two control lines show the
-    same order in the text: only corporations claim the orphan drug credit and
-    only individuals claim the earned income credit."""
+    second (checked by eye on the rendered pages). JCT fills only the
+    Corporations block for orphan drug research and only the Individuals
+    block for the earned income credit."""
     orphan_drug = _table_1_entries(pdf_text[32], "Credit for orphan drug research")
     earned_income = _table_1_entries(pdf_text[33], "Earned income credit [2]")
 
@@ -590,6 +590,40 @@ def test_every_table_3_cell_is_its_printed_entry(pdf_text, csv_rows, table_3_csv
                 assert abs(sum(values) - total) <= 2, (item, column)
 
 
+def _table_3_constraints(item, income_class):
+    shared = [
+        dict(
+            variable="distribution_item",
+            operator="==",
+            value=item,
+            label="JCT Table 3 item",
+        )
+    ]
+    detail = []
+    if income_class != "all":
+        detail.append(
+            dict(
+                variable="income_class",
+                operator="==",
+                value=income_class,
+                label="JCT income class",
+            )
+        )
+        _, lower, upper = INCOME_CLASSES[income_class]
+        for bound, operator, value in (("lower", ">=", lower), ("upper", "<", upper)):
+            if value is not None:
+                detail.append(
+                    dict(
+                        variable="jct_classification_income",
+                        operator=operator,
+                        value=value,
+                        unit="usd",
+                        label=f"JCT classification income {bound} bound",
+                    )
+                )
+    return shared, detail
+
+
 def test_facts_are_the_published_values(built, table_3_csv):
     _, facts = built
     by_id = {fact.source_record_id: fact for fact in facts}
@@ -644,22 +678,18 @@ def test_facts_are_the_published_values(built, table_3_csv):
     for record_id in distribution:
         fact = by_id[record_id]
         _, _, _, item, income_class, measure = record_id.split(".")
-        _, lower, upper = INCOME_CLASSES[income_class]
+        heading = table_3_csv[item, income_class]["jct_table_3_item_label"]
+        assert fact.dimension_value_labels["distribution_item"][item] == heading
         assert fact.filters == {
             "distribution_item": item,
             "income_class": income_class,
         }
         assert fact.measure.concept == f"jct.individual_tax_expenditure_{measure}"
         assert fact.measure.unit == TABLE_3_MEASURES[measure][1]
-        bounds = {
-            (c.operator, c.value)
-            for c in fact.constraints
-            if c.variable == "jct_classification_income"
-        }
-        assert bounds == {
-            *([(">=", lower)] if lower is not None else []),
-            *([("<", upper)] if upper is not None else []),
-        }
+        shared, detail = _table_3_constraints(item, income_class)
+        assert fact.constraints == tuple(
+            AggregateConstraint(**c) for c in shared + detail
+        ), record_id
     assert {(fact.geography.id, fact.geography.level) for fact in facts} == {
         ("0100000US", "country")
     }
@@ -830,7 +860,7 @@ def test_table_3_record_sets_declare_a_row_for_each_printed_number(table_3_csv):
         assert [row["value_id"] for row in record_set["rows"]] == printed
         for row in record_set["rows"]:
             income_class = row["value_id"]
-            label, lower, upper = INCOME_CLASSES[income_class]
+            label = INCOME_CLASSES[income_class][0]
             assert row["row_number"] == csv_row_numbers[(item, income_class)]
             assert row["label"] == label
             assert row["guard_cells"] == [
@@ -845,15 +875,9 @@ def test_table_3_record_sets_declare_a_row_for_each_printed_number(table_3_csv):
             assert row["table_record_kind"] == (
                 "total" if income_class == "all" else "detail"
             )
-            bounds = [
-                (c["operator"], c["value"])
-                for c in row.get("constraints", [])
-                if c["variable"] == "jct_classification_income"
-            ]
-            assert bounds == [
-                *([(">=", lower)] if lower is not None else []),
-                *([("<", upper)] if upper is not None else []),
-            ]
+            shared, detail = _table_3_constraints(item, income_class)
+            assert record_set["shared_constraints"] == shared
+            assert row.get("constraints", []) == detail
         (declared,) = record_set["measures"]
         assert (declared["column"], declared["source_column_id"]) == (
             {"returns_thousands": "O", "amount_millions_usd": "P"}[column],
@@ -892,14 +916,27 @@ TABLE_3_FOOTNOTES = {
 
 
 def test_table_3_facts_carry_its_universe_and_item_footnotes(pdf_text, built):
-    """Footnote 1 (the universe) and the item footnotes 3, 5 and 7 reach every
+    """Footnotes 1 and 2 and the item footnotes 3, 5 and 7 reach every
     Table 3 fact through its measure's evidence notes; no constraint encodes
     them."""
     _, facts = built
+    # Table 3, printed page 42. The measure spells out all nine additions.
+    income_definition = (
+        "Footnote 2: returns are placed into classes by adjusted gross income plus "
+        "tax-exempt interest, employer contributions for health plans and life "
+        "insurance, the employer share of FICA tax, workers' compensation, "
+        "nontaxable Social Security benefits, the insurance value of Medicare "
+        "benefits, alternative minimum tax preference items, excluded income of "
+        "U.S. citizens living abroad, and individuals' share of business taxes "
+        "(jct_classification_income)."
+    )
     notes = {}
     for fact in facts:
         if fact.source_record_id.startswith("jct.tax_expenditure_distribution."):
             item = fact.filters["distribution_item"]
+            assert income_definition in fact.measure.concept_evidence_notes, (
+                fact.source_record_id
+            )
             notes.setdefault(item, set()).add(fact.measure.concept_evidence_notes)
 
     assert set(notes) == set(TABLE_3_ITEMS)

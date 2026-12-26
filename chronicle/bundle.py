@@ -587,6 +587,7 @@ BE_BUNDLE_SOURCES = (
     "eurostat-gov-10a-taxag-november-2026",
     "eurostat-ilc-di01",
     "eurostat-ilc-li02",
+    "eurostat-lfst-hhindws-2025",
     "eurostat-nasa-10-nf-tr",
     "eurostat-spr-exp-func",
     "eurostat-spr-exp-func-2024",
