@@ -29,6 +29,22 @@ entry marked `storage.local: false` keeps its bytes in R2 only and never in Git:
 both commands accept it without a local copy, so its absence is not an error to
 fix by downloading, and `uv run chronicle verify-raw` checks the R2 object.
 
+All three commands scan for `manifest.yaml` by default. Their JSON reports
+list unmatched `manifest*.yaml` and `manifest*.yml` files in `skipped_manifests`,
+sorted by path relative to `--root`, with the total in
+`counts.skipped_manifest_count`. A custom `--manifest` glob changes which files
+are read. Skips leave inventory and publish exit codes unchanged.
+
+The default `verify-raw --root db/data` fails because it skips 40 manifests.
+Run it again with the quoted glob to read all 628, including those 40.
+For an intentional partial audit, `--allow-skipped-manifests` keeps the list
+and count and still fails on verification errors.
+
+```bash
+uv run chronicle verify-raw --root db/data
+uv run chronicle verify-raw --root db/data --manifest 'manifest*.yaml'
+```
+
 Builds do not require production raw bytes to be committed to Git. Source
 packages first read packaged fixture bytes, then
 `LEDGER_SOURCE_ARTIFACT_CACHE_DIR` (defaulting to

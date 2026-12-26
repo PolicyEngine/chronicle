@@ -208,6 +208,7 @@ class ArtifactInventoryReport:
     counts: dict[str, int]
     entries: tuple[ArtifactInventoryEntry, ...]
     errors: tuple[str, ...] = ()
+    skipped_manifests: tuple[str, ...] = ()
 
     @property
     def valid(self) -> bool:
@@ -220,6 +221,7 @@ class ArtifactInventoryReport:
             "valid": self.valid,
             "root": self.root,
             "counts": self.counts,
+            "skipped_manifests": list(self.skipped_manifests),
             "entries": [entry.to_dict() for entry in self.entries],
             "errors": list(self.errors),
         }
@@ -275,6 +277,7 @@ class RawArtifactPublishReport:
     root: str
     entries: tuple[RawArtifactPublishEntry, ...]
     errors: tuple[str, ...] = ()
+    skipped_manifests: tuple[str, ...] = ()
 
     @property
     def valid(self) -> bool:
@@ -286,6 +289,7 @@ class RawArtifactPublishReport:
         """Return summary counts."""
         manifest_paths = {entry.manifest_path for entry in self.entries}
         return {
+            "skipped_manifest_count": len(self.skipped_manifests),
             "manifest_count": len(manifest_paths),
             "artifact_count": len(self.entries),
             "uploaded_count": sum(
@@ -304,6 +308,7 @@ class RawArtifactPublishReport:
             "valid": self.valid,
             "root": self.root,
             "counts": self.counts,
+            "skipped_manifests": list(self.skipped_manifests),
             "entries": [entry.to_dict() for entry in self.entries],
             "errors": list(self.errors),
         }
@@ -379,16 +384,23 @@ class RawArtifactVerifyReport:
     root: str
     entries: tuple[RawArtifactVerifyEntry, ...]
     errors: tuple[str, ...] = ()
+    skipped_manifests: tuple[str, ...] = ()
+    allow_skipped_manifests: bool = False
 
     @property
     def valid(self) -> bool:
-        """Whether every entry was verified and every manifest was readable."""
-        return not self.errors and all(entry.valid for entry in self.entries)
+        """Whether verification succeeded with the requested scan coverage."""
+        return (
+            (self.allow_skipped_manifests or not self.skipped_manifests)
+            and not self.errors
+            and all(entry.valid for entry in self.entries)
+        )
 
     @property
     def counts(self) -> dict[str, int]:
         """Count each closed status separately, including missing R2 metadata."""
         return {
+            "skipped_manifest_count": len(self.skipped_manifests),
             "manifest_count": len({entry.manifest_path for entry in self.entries}),
             "artifact_count": len(self.entries),
             "r2_link_count": sum(
@@ -407,6 +419,7 @@ class RawArtifactVerifyReport:
             "valid": self.valid,
             "root": self.root,
             "counts": self.counts,
+            "skipped_manifests": list(self.skipped_manifests),
             "entries": [entry.to_dict() for entry in self.entries],
             "errors": list(self.errors),
         }
@@ -736,6 +749,20 @@ def publish_derived_artifacts(
     return report
 
 
+def _scan_manifests(root: Path, pattern: str) -> tuple[list[Path], tuple[str, ...]]:
+    """Keep the selected scan intact and report other manifest YAML files."""
+    selected = sorted(root.rglob(pattern))
+    matched = set(selected)
+    skipped = sorted(
+        path.relative_to(root).as_posix()
+        for path in root.rglob("manifest*")
+        if path not in matched
+        and path.suffix.lower() in {".yaml", ".yml"}
+        and path.is_file()
+    )
+    return selected, tuple(skipped)
+
+
 def publish_source_artifacts(
     root: str | Path,
     *,
@@ -757,7 +784,8 @@ def publish_source_artifacts(
 
     entries: list[RawArtifactPublishEntry] = []
     errors: list[str] = []
-    for manifest_path in sorted(root_path.rglob(manifest_filename)):
+    manifests, skipped = _scan_manifests(root_path, manifest_filename)
+    for manifest_path in manifests:
         try:
             manifest = safe_load_yaml(manifest_path.read_text(encoding="utf-8")) or {}
         except (OSError, yaml.YAMLError) as exc:
@@ -814,6 +842,7 @@ def publish_source_artifacts(
 
     return RawArtifactPublishReport(
         root=str(root_path),
+        skipped_manifests=skipped,
         entries=tuple(entries),
         errors=tuple(errors),
     )
@@ -823,6 +852,7 @@ def verify_raw_artifacts(
     root: str | Path,
     *,
     manifest_filename: str = "manifest.yaml",
+    allow_skipped_manifests: bool = False,
     source_id: str | None = None,
     package_id: str | None = None,
     r2_bucket: str = DEFAULT_R2_RAW_BUCKET,
@@ -845,7 +875,8 @@ def verify_raw_artifacts(
 
     entries: list[RawArtifactVerifyEntry] = []
     errors: list[str] = []
-    for manifest_path in sorted(root_path.rglob(manifest_filename)):
+    manifests, skipped = _scan_manifests(root_path, manifest_filename)
+    for manifest_path in manifests:
         try:
             manifest = safe_load_yaml(manifest_path.read_text(encoding="utf-8"))
         except (OSError, UnicodeError, yaml.YAMLError) as exc:
@@ -894,7 +925,11 @@ def verify_raw_artifacts(
                 )
             )
     return RawArtifactVerifyReport(
-        root=str(root_path), entries=tuple(entries), errors=tuple(errors)
+        root=str(root_path),
+        entries=tuple(entries),
+        errors=tuple(errors),
+        skipped_manifests=skipped,
+        allow_skipped_manifests=allow_skipped_manifests,
     )
 
 
@@ -1155,6 +1190,7 @@ def inventory_source_artifacts(
             root=str(root_path),
             counts={
                 "manifest_count": 0,
+                "skipped_manifest_count": 0,
                 "artifact_count": 0,
                 "missing_count": 0,
                 "r2_only_count": 0,
@@ -1165,7 +1201,7 @@ def inventory_source_artifacts(
             errors=(f"Root does not exist: {root_path}",),
         )
 
-    manifests = sorted(root_path.rglob(manifest_filename))
+    manifests, skipped = _scan_manifests(root_path, manifest_filename)
     for manifest_path in manifests:
         try:
             manifest = safe_load_yaml(manifest_path.read_text(encoding="utf-8")) or {}
@@ -1181,6 +1217,7 @@ def inventory_source_artifacts(
 
     counts = {
         "manifest_count": len(manifests),
+        "skipped_manifest_count": len(skipped),
         "artifact_count": len(entries),
         # R2-only entries are absent by design, so they never count as missing.
         "missing_count": sum(
@@ -1195,6 +1232,7 @@ def inventory_source_artifacts(
     return ArtifactInventoryReport(
         root=str(root_path),
         counts=counts,
+        skipped_manifests=skipped,
         entries=tuple(entries),
         errors=tuple(errors),
     )
