@@ -194,11 +194,13 @@ def test_package_cells_and_contract(facts):
         value = by_address[f"M{row}"]
         assert by_address[f"A{row}"].raw_value == fact.layout.groupby_value_id
         assert value.raw_value == fact.value
-        words = by_address[f"J{row}"], by_address[f"K{row}"]
-        assert tuple(w.raw_value for w in words) == WORDS[key(fact)[3]]
+        # Statbel's code and its two words, each in a column of its own.
+        status = [by_address[f"{column}{row}"] for column in "IJK"]
+        code = key(fact)[3]
+        assert [cell.raw_value for cell in status] == [code, *WORDS[code]]
         assert set(fact.source_cell_keys) == {
             header,
-            *map(build_source_cell_key, (*words, value)),
+            *map(build_source_cell_key, (*status, value)),
         }
 
 
