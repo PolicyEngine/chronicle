@@ -977,7 +977,9 @@ A measure may list `years`. A build at one of those years includes it; a build
 at any other year compiles the record set without it, so that year's record
 layout, and its hash, match a package without the measure. Table 1.4 uses this
 for its partnership and S corporation legs, which SOI publishes separately from
-TY2021 and combined in TY2020.
+TY2021 and combined in TY2020. It also uses it for farm net loss from TY2021:
+in TY2020, SOI combines that line's classes from $500,000 up to avoid
+disclosure.
 
 The list must be non-empty and hold unique integers, and every `*_by_year` map
 the measure declares (`column_by_year`, `expected_column_header_by_year`) must

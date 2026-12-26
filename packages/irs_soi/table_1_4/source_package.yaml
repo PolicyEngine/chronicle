@@ -1670,3 +1670,333 @@ record_sets:
         unit: usd
         aggregation: sum
         value_scale: 1000
+      # Table 1.4 (#346). Exclude royalty net loss and both farm rental
+      # lines in every year, plus farm net loss in 2020 (classes from
+      # $500,000 up). Rows 9-28 contain ** (combined classes) or * (use
+      # with caution) on those lines. The stored numbers omit these marks.
+      # Rent and royalty are not additive components of the total.
+      - measure_id: rent_net_income_returns
+        label: Returns with rent net income (gain only)
+        ordinal: 68
+        column: AZ
+        column_by_year:
+          2020: AN
+          2021: AN
+          2022: AZ
+          2023: AZ
+        expected_column_header_row: 8
+        expected_column_header_by_year:
+          2020: 39
+          2021: 39
+          2022: 51
+          2023: 51
+        concept: irs_soi.returns_with_rent_net_gain
+        unit: count
+        aggregation: sum
+        concept_evidence_notes: >
+          IRS SOI Table 1.4 heads this column "Rent", "Net income", and has
+          separate columns for net loss. So it covers only returns with a gain
+          from rent.
+      - measure_id: rent_net_income_amount
+        label: Rent net income (gain only)
+        ordinal: 69
+        column: BA
+        column_by_year:
+          2020: AO
+          2021: AO
+          2022: BA
+          2023: BA
+        expected_column_header_row: 8
+        expected_column_header_by_year:
+          2020: 40
+          2021: 40
+          2022: 52
+          2023: 52
+        concept: irs_soi.rent_net_gain
+        unit: usd
+        aggregation: sum
+        value_scale: 1000
+        concept_evidence_notes: >
+          IRS SOI Table 1.4 heads this column "Rent", "Net income", and has
+          separate columns for net loss. So it covers only returns with a gain
+          from rent.
+      - measure_id: rent_net_loss_returns
+        label: Returns with rent net loss (includes nondeductible loss)
+        ordinal: 70
+        column: BB
+        column_by_year:
+          2020: AP
+          2021: AP
+          2022: BB
+          2023: BB
+        expected_column_header_row: 8
+        expected_column_header_by_year:
+          2020: 41
+          2021: 41
+          2022: 53
+          2023: 53
+        concept: irs_soi.returns_with_rent_net_loss
+        unit: count
+        aggregation: sum
+        concept_evidence_notes: >
+          IRS SOI Table 1.4 heads this column "Rent", "Net loss (includes
+          nondeductible loss)". The workbook has no note on this line.
+          chronicle#346 says that this loss precedes the passive loss limit.
+      - measure_id: rent_net_loss_amount
+        label: Rent net loss (includes nondeductible loss, positive magnitude)
+        ordinal: 71
+        column: BC
+        column_by_year:
+          2020: AQ
+          2021: AQ
+          2022: BC
+          2023: BC
+        expected_column_header_row: 8
+        expected_column_header_by_year:
+          2020: 42
+          2021: 42
+          2022: 54
+          2023: 54
+        concept: irs_soi.rent_net_loss
+        unit: usd
+        aggregation: sum
+        value_scale: 1000
+        concept_evidence_notes: >
+          IRS SOI Table 1.4 heads this column "Rent", "Net loss (includes
+          nondeductible loss)". The workbook has no note on this line.
+          chronicle#346 says that this loss precedes the passive loss limit.
+      - measure_id: royalty_net_income_returns
+        label: Returns with royalty net income (gain only)
+        ordinal: 72
+        column: BD
+        column_by_year:
+          2020: AR
+          2021: AR
+          2022: BD
+          2023: BD
+        expected_column_header_row: 8
+        expected_column_header_by_year:
+          2020: 43
+          2021: 43
+          2022: 55
+          2023: 55
+        concept: irs_soi.returns_with_royalty_net_gain
+        unit: count
+        aggregation: sum
+        concept_evidence_notes: >
+          IRS SOI Table 1.4 heads this column "Royalty", "Net income", and has
+          separate columns for net loss. So it covers only returns with a gain
+          from royalties.
+      - measure_id: royalty_net_income_amount
+        label: Royalty net income (gain only)
+        ordinal: 73
+        column: BE
+        column_by_year:
+          2020: AS
+          2021: AS
+          2022: BE
+          2023: BE
+        expected_column_header_row: 8
+        expected_column_header_by_year:
+          2020: 44
+          2021: 44
+          2022: 56
+          2023: 56
+        concept: irs_soi.royalty_net_gain
+        unit: usd
+        aggregation: sum
+        value_scale: 1000
+        concept_evidence_notes: >
+          IRS SOI Table 1.4 heads this column "Royalty", "Net income", and has
+          separate columns for net loss. So it covers only returns with a gain
+          from royalties.
+      - measure_id: total_rental_royalty_net_income_returns
+        label: Returns with total rental and royalty net income (gain only)
+        ordinal: 74
+        column: BL
+        column_by_year:
+          2020: AZ
+          2021: AZ
+          2022: BL
+          2023: BL
+        expected_column_header_row: 8
+        expected_column_header_by_year:
+          2020: 51
+          2021: 51
+          2022: 63
+          2023: 63
+        concept: irs_soi.returns_with_total_rental_royalty_net_gain
+        unit: count
+        aggregation: sum
+        concept_evidence_notes: >
+          IRS SOI Table 1.4 heads this column "Total rental and royalty", "Net
+          income". The workbook has no note on this line. chronicle#346 says
+          that it follows the passive loss limit and includes farm rental
+          (Form 4835), and that Historic Table 2's A25870 excludes farm
+          rental.
+      - measure_id: total_rental_royalty_net_income_amount
+        label: Total rental and royalty net income (gain only)
+        ordinal: 75
+        column: BM
+        column_by_year:
+          2020: BA
+          2021: BA
+          2022: BM
+          2023: BM
+        expected_column_header_row: 8
+        expected_column_header_by_year:
+          2020: 52
+          2021: 52
+          2022: 64
+          2023: 64
+        concept: irs_soi.total_rental_royalty_net_gain
+        unit: usd
+        aggregation: sum
+        value_scale: 1000
+        concept_evidence_notes: >
+          IRS SOI Table 1.4 heads this column "Total rental and royalty", "Net
+          income". The workbook has no note on this line. chronicle#346 says
+          that it follows the passive loss limit and includes farm rental
+          (Form 4835), and that Historic Table 2's A25870 excludes farm
+          rental.
+      - measure_id: total_rental_royalty_net_loss_returns
+        label: Returns with total rental and royalty net loss
+        ordinal: 76
+        column: BN
+        column_by_year:
+          2020: BB
+          2021: BB
+          2022: BN
+          2023: BN
+        expected_column_header_row: 8
+        expected_column_header_by_year:
+          2020: 53
+          2021: 53
+          2022: 65
+          2023: 65
+        concept: irs_soi.returns_with_total_rental_royalty_net_loss
+        unit: count
+        aggregation: sum
+        concept_evidence_notes: >
+          IRS SOI Table 1.4 heads this column "Total rental and royalty", "Net
+          loss". The workbook has no note on this line. chronicle#346 says
+          that it follows the passive loss limit and includes farm rental
+          (Form 4835), and that Historic Table 2's A25870 excludes farm
+          rental.
+      - measure_id: total_rental_royalty_net_loss_amount
+        label: Total rental and royalty net loss (positive magnitude)
+        ordinal: 77
+        column: BO
+        column_by_year:
+          2020: BC
+          2021: BC
+          2022: BO
+          2023: BO
+        expected_column_header_row: 8
+        expected_column_header_by_year:
+          2020: 54
+          2021: 54
+          2022: 66
+          2023: 66
+        concept: irs_soi.total_rental_royalty_net_loss
+        unit: usd
+        aggregation: sum
+        value_scale: 1000
+        concept_evidence_notes: >
+          IRS SOI Table 1.4 heads this column "Total rental and royalty", "Net
+          loss". The workbook has no note on this line. chronicle#346 says
+          that it follows the passive loss limit and includes farm rental
+          (Form 4835), and that Historic Table 2's A25870 excludes farm
+          rental.
+      - measure_id: farm_net_income_returns
+        label: Returns with farm net income (gain only)
+        ordinal: 78
+        column: CB
+        column_by_year:
+          2020: BL
+          2021: BP
+          2022: CB
+          2023: CB
+        expected_column_header_row: 8
+        expected_column_header_by_year:
+          2020: 63
+          2021: 67
+          2022: 79
+          2023: 79
+        concept: irs_soi.returns_with_farm_net_gain
+        unit: count
+        aggregation: sum
+        concept_evidence_notes: >
+          IRS SOI Table 1.4 heads this column "Farm", "Net income". Net loss
+          and farm rental have separate columns, so it covers only returns
+          with a gain, and no farm rental. The IRS's filing season tables name
+          the farm line "Farm income / losses (Schedule F)".
+      - measure_id: farm_net_income_amount
+        label: Farm net income (gain only)
+        ordinal: 79
+        column: CC
+        column_by_year:
+          2020: BM
+          2021: BQ
+          2022: CC
+          2023: CC
+        expected_column_header_row: 8
+        expected_column_header_by_year:
+          2020: 64
+          2021: 68
+          2022: 80
+          2023: 80
+        concept: irs_soi.farm_net_gain
+        unit: usd
+        aggregation: sum
+        value_scale: 1000
+        concept_evidence_notes: >
+          IRS SOI Table 1.4 heads this column "Farm", "Net income". Net loss
+          and farm rental have separate columns, so it covers only returns
+          with a gain, and no farm rental. The IRS's filing season tables name
+          the farm line "Farm income / losses (Schedule F)".
+      - measure_id: farm_net_loss_returns
+        label: Returns with farm net loss
+        ordinal: 80
+        years: [2021, 2022, 2023]
+        column: CD
+        column_by_year:
+          2021: BR
+          2022: CD
+          2023: CD
+        expected_column_header_row: 8
+        expected_column_header_by_year:
+          2021: 69
+          2022: 81
+          2023: 81
+        concept: irs_soi.returns_with_farm_net_loss
+        unit: count
+        aggregation: sum
+        concept_evidence_notes: >
+          IRS SOI Table 1.4 heads this column "Farm", "Net loss". Net income
+          and farm rental have separate columns, so it covers only returns
+          with a loss, and no farm rental. The IRS's filing season tables name
+          the farm line "Farm income / losses (Schedule F)".
+      - measure_id: farm_net_loss_amount
+        label: Farm net loss (positive magnitude)
+        ordinal: 81
+        years: [2021, 2022, 2023]
+        column: CE
+        column_by_year:
+          2021: BS
+          2022: CE
+          2023: CE
+        expected_column_header_row: 8
+        expected_column_header_by_year:
+          2021: 70
+          2022: 82
+          2023: 82
+        concept: irs_soi.farm_net_loss
+        unit: usd
+        aggregation: sum
+        value_scale: 1000
+        concept_evidence_notes: >
+          IRS SOI Table 1.4 heads this column "Farm", "Net loss". Net income
+          and farm rental have separate columns, so it covers only returns
+          with a loss, and no farm rental. The IRS's filing season tables name
+          the farm line "Farm income / losses (Schedule F)".
