@@ -20,7 +20,8 @@
 # INASTI's income statistics hold no negative income (annex, page 11, note 2). So "Inkomen <= 0"
 # holds real zeros and losses alike.
 #
-# The classes. The tables name the edges and print no amounts, so the facts carry the names too.
+# The classes. The tables print the edges 0 and 0.01 euro. The other edges are contribution
+# thresholds, which the tables name without their amounts, so the facts carry the names too.
 # Each class says which of its edges is in the class. The amounts for 2022 are in
 # inasti-self-employed-contribution-schedule-2022; joining the two is the reader's own step. The
 # main table starts its second class at 0.01 euro, the side table just above 0.
