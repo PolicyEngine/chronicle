@@ -1,0 +1,5 @@
+row_id,pdf_page,section,source_text,schedule_item,amount_eur
+side_threshold,4,"III, B","voor beroepsinkomsten van het bijdragejaar lager dan 1.621,72 EUR: 0",side_activity_threshold,1621.72
+main_minimum,2,"I, B, 2","op een minimuminkomen van 14.658,44 EUR",main_activity_minimum,14658.44
+intermediate_ceiling,2,"I, B, 2","op het gedeelte van de beroepsinkomsten van het bijdragejaar dat 63.297,86 EUR niet overschrijdt",intermediate_ceiling,63297.86
+maximum_ceiling,2,"I, B, 2","op het gedeelte van de beroepsinkomsten van het bijdragejaar hoger dan 63.297,86 EUR zonder 93.281,02 EUR te overschrijden",maximum_ceiling,93281.02

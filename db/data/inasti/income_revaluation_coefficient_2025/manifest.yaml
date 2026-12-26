@@ -1,0 +1,51 @@
+source_id: belgium
+package_id: inasti-income-revaluation-coefficient-2025
+source_name: 'INASTI folder Bijdragen 2025, revaluation coefficient of incomes of 2022'
+publisher: 'National Institute for the Social Security of the Self-employed (INASTI/RSVZ, Belgium)'
+source_page: 'https://www.rsvz.be/sites/rsvz/files/2024-01/folder_sociale_bijdragen.pdf'
+license: >-
+  Creative Commons 0 by the page's title: INASTI says the information on its site is free of
+  rights and may be reused without condition, commercially or not
+license_evidence: >-
+  Conditions de réutilisation (licence Creative Commons-0), inasti.be. It recommends naming
+  the source and the date. Pictures, sound and video need permission first.
+license_evidence_url: 'https://www.inasti.be/fr/conditions-de-reutilisation-licence-creative-commons-0'
+license_verified_at: '2026-12-26'
+attribution: >-
+  Source: INASTI/RSVZ, folder Bijdragen 2025, January 2025; Internet Archive copy of January
+  16, 2025.
+files:
+  2025:
+    filename: inasti_income_revaluation_coefficient_2025.csv
+    source_url: 'https://web.archive.org/web/20250116214602id_/https://www.rsvz.be/sites/rsvz/files/2024-01/folder_sociale_bijdragen.pdf'
+    source_table: >-
+      Revaluation coefficient for incomes of 2022 in the provisional contributions of
+      2025, Belgium
+    sha256: e05af28a3102611668108bbae490ba28835b106f863176cd87a31e4c2396838a
+    size_bytes: 186
+    retrieved_at: '2026-12-26T03:49Z'
+    storage:
+      r2:
+        provider: r2
+        bucket: ledger-raw
+        key: raw/belgium/inasti-income-revaluation-coefficient-2025/2025/e05af28a3102611668108bbae490ba28835b106f863176cd87a31e4c2396838a/inasti_income_revaluation_coefficient_2025.csv
+        uri: 'r2://ledger-raw/raw/belgium/inasti-income-revaluation-coefficient-2025/2025/e05af28a3102611668108bbae490ba28835b106f863176cd87a31e4c2396838a/inasti_income_revaluation_coefficient_2025.csv'
+    source_urls:
+    - 'https://web.archive.org/web/20250116214602id_/https://www.rsvz.be/sites/rsvz/files/2024-01/folder_sociale_bijdragen.pdf'
+    - 'https://www.rsvz.be/sites/rsvz/files/2024-01/folder_sociale_bijdragen.pdf'
+    - 'https://www.inasti.be/fr/conditions-de-reutilisation-licence-creative-commons-0'
+    notes: >-
+      The CSV is a transcription of one printed figure. The PDF is not in the repository;
+      source_documents pins the copy that the Internet Archive took on January 16, 2025. On
+      December 26, 2026 the publisher's own address served the folder for 2026, with the
+      coefficient 1,07236269 for incomes of 2023, so it no longer shows this figure.
+source_documents:
+- document: folder
+  title: 'Bijdragen 2025, Voornaamste categorieën van verzekeringsplichtigen, januari 2025'
+  source_url: 'https://web.archive.org/web/20250116214602id_/https://www.rsvz.be/sites/rsvz/files/2024-01/folder_sociale_bijdragen.pdf'
+  publisher_url: 'https://www.rsvz.be/sites/rsvz/files/2024-01/folder_sociale_bijdragen.pdf'
+  sha256: '3338593b8c44997ff46fc90f9062af1b2b568c0da138c2b3358248abd8f82eec'
+  size_bytes: 244742
+  pages: 10
+  retrieved_at: '2026-12-26T03:49Z'
+  used_for: Heading of PDF page 1

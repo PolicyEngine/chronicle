@@ -1,0 +1,64 @@
+source_id: belgium
+package_id: inasti-self-employed-income-classes-2022
+source_name: >-
+  INASTI statistics on self-employed people by class of income, in report 2025/01 of the
+  general management committee
+publisher: >-
+  National Institute for the Social Security of the Self-employed (INASTI/RSVZ, Belgium),
+  Statistics Service
+source_page: 'https://www.abc-cgg.be/fr/publications'
+license: >-
+  The committee's site says its information is free of rights and may be reused without
+  condition, commercially or not; it asks reusers to name the source and the date
+license_evidence: >-
+  Conditions de réutilisation, abc-cgg.be. The page names no Creative Commons licence. The two
+  PDFs carry no terms of their own.
+license_evidence_url: 'https://www.abc-cgg.be/fr/conditions-de-reutilisation'
+license_verified_at: '2026-12-26'
+attribution: >-
+  Source: INASTI/RSVZ, Statistics Service, in report 2025/01 of the Comité général de gestion
+  pour le statut social des travailleurs indépendants, April 16, 2025.
+files:
+  2022:
+    filename: inasti_self_employed_income_classes_2022.csv
+    source_url: 'https://www.abc-cgg.be/sites/abc/files/2025-04/R202501%20Bijlage_0.pdf'
+    source_table: >-
+      Self-employed people by class of final income, main and side activity, Belgium,
+      December 31, 2022
+    sha256: e0fa9f560b602cacc858d4f7f6d8ad88d97ac455a6221ee35be2ddcfa008ddcb
+    size_bytes: 2206
+    retrieved_at: '2026-12-26T03:32Z'
+    storage:
+      r2:
+        provider: r2
+        bucket: ledger-raw
+        key: raw/belgium/inasti-self-employed-income-classes-2022/2022/e0fa9f560b602cacc858d4f7f6d8ad88d97ac455a6221ee35be2ddcfa008ddcb/inasti_self_employed_income_classes_2022.csv
+        uri: 'r2://ledger-raw/raw/belgium/inasti-self-employed-income-classes-2022/2022/e0fa9f560b602cacc858d4f7f6d8ad88d97ac455a6221ee35be2ddcfa008ddcb/inasti_self_employed_income_classes_2022.csv'
+    source_urls:
+    - 'https://www.abc-cgg.be/sites/abc/files/2025-04/R202501%20Bijlage_0.pdf'
+    - 'https://www.abc-cgg.be/sites/abc/files/2025-04/R202501_%20statut%20compl%C3%A9mentaire.pdf'
+    - 'https://www.abc-cgg.be/fr/conditions-de-reutilisation'
+    notes: >-
+      The CSV is a transcription of 15 printed counts, each with its document, PDF page,
+      table and row as printed. It holds no sum of our own. The two PDFs are not in the
+      repository; source_documents pins them. Different bytes at an address are a new
+      vintage, never a pin update.
+source_documents:
+- document: annex
+  title: 'Bijlage bij verslag 2025/01, Het statuut bijberoep: kader van een hervorming'
+  source_url: 'https://www.abc-cgg.be/sites/abc/files/2025-04/R202501%20Bijlage_0.pdf'
+  sha256: a7580ee2a86e4303fed977b43e8417b52dd05e02f7ca53b54c4de0a419f29b8c
+  size_bytes: 848797
+  pages: 32
+  retrieved_at: '2026-12-26T03:32Z'
+  used_for: 'Tabel A 5 (PDF page 6), Tabel A 9 and Tabel A 10 (PDF page 10), note 2 (PDF page 11)'
+- document: report
+  title: 'Rapport 2025/01, Le statut de l’indépendant à titre complémentaire: cadre d’une réforme'
+  source_url: 'https://www.abc-cgg.be/sites/abc/files/2025-04/R202501_%20statut%20compl%C3%A9mentaire.pdf'
+  sha256: '65d5cefd5635eac10a288ef3efcbe8a6b4c32d6ef1dc53ef7610c555e69d24a8'
+  size_bytes: 987560
+  pages: 45
+  retrieved_at: '2026-12-26T03:32Z'
+  used_for: >-
+    Tableau 7 and Tableau 8 (PDF page 14), the income that contributions are paid on (PDF
+    page 41 and its note 115)

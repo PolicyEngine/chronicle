@@ -1,0 +1,162 @@
+# Belgium, 2022: the four yearly incomes at which the social contributions of self-employed
+# people change. Published by INASTI/RSVZ, the federal institute of the scheme. 4 amounts in euros.
+#
+# Where each amount stands (folder "Bijdragen 2022", April 2022, PDF pages, the lines on final
+# contributions, "Definitieve bijdragen"):
+# - 1,621.72: page 4, section III, B, side activity. Below it nothing is due. Whoever reaches it
+#   ("die 1.621,72 EUR bereiken") pays, from the first euro of income;
+# - 14,658.44: page 2, section I, B, 2, main activity. Contributions are paid on at least this
+#   income;
+# - 63,297.86: page 2, same section. 20.50% is due on the part of the income up to it;
+# - 93,281.02: page 2, same section. 14.16% is due on the part above 63,297.86 up to it. The
+#   folder names no rate for the part above it, and the highest contribution it prints is the
+#   one at this income. Section III, B prints the same two ceilings.
+#
+# What the income is. The folder says only "beroepsinkomsten". It is the final taxable
+# professional income that contributions are paid on: after professional costs and social
+# contributions, before income tax (report 2025/01 of the general management committee for the
+# social status of the self-employed, PDF page 41 and its note 115). For final contributions the
+# folder uses the income of 2022 itself; for provisional ones the income of 2019, brought to
+# 2022 by a coefficient.
+#
+# A schedule by the Federal Public Service Social Security prints the same four amounts.
+#
+# Not here: the lower minimums for starters and assisting spouses, the thresholds for students
+# and pensioners, the rates, and the contributions per quarter, all of which the folder prints
+# too.
+#
+# Which file. The copy that the Internet Archive took on August 2, 2022. The archive is only the
+# host; INASTI is the publisher.
+#
+# Aggregation. Chronicle has no kind for a legal amount. "mean" is what its poverty threshold
+# packages use; the amount is the same for everybody.
+schema_version: ledger.source_package.v1
+package_id: inasti-self-employed-contribution-schedule-2022
+label: >-
+  INASTI income thresholds of the contributions of self-employed people, Belgium, 2022
+dimension_labels:
+  inasti.schedule_item: Line of the contribution schedule
+dimension_value_labels:
+  inasti.schedule_item:
+    side_activity_threshold: 'Side activity: nothing is due below this income, contributions are due from it on'
+    main_activity_minimum: 'Main activity: contributions are paid on at least this income'
+    intermediate_ceiling: The first rate applies up to this income
+    maximum_ceiling: 'The second rate applies up to this income; none is paid on income above it'
+artifact:
+  source_name: inasti_self_employed
+  source_table: 'Income thresholds of the contribution schedule of the self-employed, Belgium, 2022'
+  resource_package: db
+  resource_directory: data/inasti/self_employed_contribution_schedule_2022
+  manifest: manifest.yaml
+  vintage: bijdragen_2022_april_2022
+  extracted_at: '2026-12-26'
+  extraction_method: >-
+    transcription of printed amounts into a CSV; PDF page and section are in the file
+  parser: delimited_text_full_rows
+  artifact_year: 2022
+  sheet_name: inasti_contribution_schedule_2022
+record_sets:
+- record_set_id: inasti.self_employed_contribution_schedule.cy2022.income_thresholds
+  provenance_class: administrative
+  record_set_spec_id: inasti.self_employed_contribution_schedule.income_thresholds.v1
+  source_record_id_prefix: inasti.self_employed_contribution_schedule.cy2022.income_thresholds
+  sheet_name: inasti_contribution_schedule_2022
+  period_type: calendar_year
+  period: 2022
+  period_coverage:
+    start_date: '2022-01-01'
+    end_date: '2022-12-31'
+    basis: calendar
+    source_period_label: 'Bijdragen 2022'
+    notes: The schedule for contributions of the year 2022.
+  geography_id: BE
+  geography_level: country
+  geography_name: Belgium
+  geography_vintage: current
+  entity: person
+  entity_role: self_employed_contributor
+  domain: social_security_contributions
+  groupby_dimension: inasti.schedule_item
+  rows:
+  - value_id: side_activity_threshold
+    label: 'Side activity: nothing is due below this income, contributions are due from it on'
+    ordinal: 0
+    row_number: 2
+    expected_row_header_column: A
+    expected_row_header: side_threshold
+    table_record_kind: detail
+    guard_cells:
+    - {column: B, expected_value: 4, label: PDF page}
+    - {column: C, expected_value: 'III, B', label: section of the folder}
+    - {column: D, expected_value: 'voor beroepsinkomsten van het bijdragejaar lager dan 1.621,72 EUR: 0', label: text of the folder}
+    filters:
+      inasti.schedule_item: side_activity_threshold
+    constraints:
+    - {variable: inasti.schedule_item, operator: '==', value: side_activity_threshold, label: Line of the contribution schedule}
+  - value_id: main_activity_minimum
+    label: 'Main activity: contributions are paid on at least this income'
+    ordinal: 1
+    row_number: 3
+    expected_row_header_column: A
+    expected_row_header: main_minimum
+    table_record_kind: detail
+    guard_cells:
+    - {column: B, expected_value: 2, label: PDF page}
+    - {column: C, expected_value: 'I, B, 2', label: section of the folder}
+    - {column: D, expected_value: 'op een minimuminkomen van 14.658,44 EUR', label: text of the folder}
+    filters:
+      inasti.schedule_item: main_activity_minimum
+    constraints:
+    - {variable: inasti.schedule_item, operator: '==', value: main_activity_minimum, label: Line of the contribution schedule}
+  - value_id: intermediate_ceiling
+    label: The first rate applies up to this income
+    ordinal: 2
+    row_number: 4
+    expected_row_header_column: A
+    expected_row_header: intermediate_ceiling
+    table_record_kind: detail
+    guard_cells:
+    - {column: B, expected_value: 2, label: PDF page}
+    - {column: C, expected_value: 'I, B, 2', label: section of the folder}
+    - {column: D, expected_value: 'op het gedeelte van de beroepsinkomsten van het bijdragejaar dat 63.297,86 EUR niet overschrijdt', label: text of the folder}
+    filters:
+      inasti.schedule_item: intermediate_ceiling
+    constraints:
+    - {variable: inasti.schedule_item, operator: '==', value: intermediate_ceiling, label: Line of the contribution schedule}
+  - value_id: maximum_ceiling
+    label: 'The second rate applies up to this income; none is paid on income above it'
+    ordinal: 3
+    row_number: 5
+    expected_row_header_column: A
+    expected_row_header: maximum_ceiling
+    table_record_kind: detail
+    guard_cells:
+    - {column: B, expected_value: 2, label: PDF page}
+    - {column: C, expected_value: 'I, B, 2', label: section of the folder}
+    - {column: D, expected_value: 'op het gedeelte van de beroepsinkomsten van het bijdragejaar hoger dan 63.297,86 EUR zonder 93.281,02 EUR te overschrijden', label: text of the folder}
+    filters:
+      inasti.schedule_item: maximum_ceiling
+    constraints:
+    - {variable: inasti.schedule_item, operator: '==', value: maximum_ceiling, label: Line of the contribution schedule}
+  measures:
+  - measure_id: income_threshold
+    label: Yearly income threshold of the contribution schedule
+    ordinal: 0
+    column: F
+    source_column_id: amount_eur
+    expected_column_header_row: 1
+    expected_column_header: amount_eur
+    concept: inasti.self_employed_contribution_income_threshold
+    source_concept: inasti.bijdragen_2022.beroepsinkomsten
+    concept_relation: source_label
+    concept_authority: inasti
+    concept_evidence_url: 'https://web.archive.org/web/20220802084203id_/https://www.rsvz.be/sites/rsvz.be/files/publication/folder_sociale_bijdragen_2022_03.pdf'
+    concept_evidence_notes: >-
+      Euros a year. The income is the final taxable professional income of the insured
+      person: after professional costs and social contributions, before income tax. One
+      legal amount for everybody, not an average of people. For final contributions it
+      applies to the income of 2022 itself; for provisional ones to the income of 2019
+      brought to 2022.
+    unit: eur
+    aggregation: mean
+    expected_cell_type: number

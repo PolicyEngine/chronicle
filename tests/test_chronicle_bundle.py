@@ -249,6 +249,16 @@ def test_build_bundle_dir_be_suite_uses_curated_sources(tmp_path, fake_build_bun
         "eurostat-gov-10a-taxag-2025",
         "eurostat-gov-10a-taxag-november-2026",
         "eurostat-lfst-hhindws-2025",
+        "eurostat-lfsa-egaps-2025",
+        "eurostat-lfsa-pganws-2025",
+        "eurostat-lfst-hhacwnc-2025",
+        "eurostat-lfst-hhsety-2025",
+        "eurostat-lfst-r-lfe2estat-2025",
+        "eurostat-lfst-r-lfsd2pop-2025",
+        "fps-social-security-actuarial-study-self-employed-2019",
+        "inasti-income-revaluation-coefficient-2025",
+        "inasti-self-employed-contribution-schedule-2022",
+        "inasti-self-employed-income-classes-2022",
     ):
         assert alias in call["sources"]
     # A comparison statistic: the suite leaves it out while decision d1822 is open.
@@ -788,7 +798,10 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         # 59 add 54: no new geography or period key and no new warning.
         # Eurostat's people aged 25 to 49 by household composition and work add 24,
         # with no new geography or period key and no new warning.
-        "fact_count": 2489646,
+        # Belgium's self-employed add 133: 101 from six Eurostat tables, 20 from INASTI
+        # and 12 from FPS Social Security. No new geography or period key and no new
+        # warning.
+        "fact_count": 2489779,
         # The same change adds 82,064 geography keys: 46,363 Scottish 2022
         # output areas (UV404), 35,673 LSOA-level keys from the DESNZ LSOA
         # workbooks (Scotland's data zones already exist), the 26 Northern
@@ -961,7 +974,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         # chronicle#501 adds the Welsh Revenue Authority (wra) and Revenue
         # Scotland (revenue_scotland).
         # RSZ's employment by residence package adds rsz_employment_by_residence.
-        "source_count": 72,
+        "source_count": 74,
         # chronicle#326/#339/#356/#357/#358 add 28 packages and retire the three
         # all-claims UC area packages. chronicle#381 adds four and replaces the
         # 30 June Consumer Trends package with the 30 September one. GSGB 2025
@@ -1019,7 +1032,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         # November 2026 tax table, then RSZ's employment by residence and Statbel's
         # residents aged 15 to 59, then Eurostat's people by household composition
         # and work.
-        "source_package_count": 600,
+        "source_package_count": 610,
         # 1 semantic-duplicate warning, plus the publisher wording Chronicle
         # keeps as published: values two packages word differently, groupby
         # rows that drift inside one package (chronicle#265, #266), and the
@@ -1073,14 +1086,14 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
             assert row["semantic_fact_key"].startswith("ledger.semantic_fact.v2:")
     # The same count as the summary's and the coverage's fact_count pins.
     # Historic Table 2 adds six US EITC totals per year for 2022 and 2023.
-    assert row_count == 2489646
+    assert row_count == 2489779
     assert provenance_classes <= {
         "administrative",
         "census",
         "model_output",
         "survey_aggregate",
     }
-    assert source_packages["source_package_count"] == 600
+    assert source_packages["source_package_count"] == 610
     # chronicle#449 adds jct-tax-expenditures-2025 (JCX-45-25, fiscal year
     # 2025), which has no artifact for 2023, like its predecessor. NY DTF's PIT
     # Summary Dataset 2 package has only a tax year 2024 artifact, and
@@ -1140,7 +1153,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         "usda-snap-household-characteristics-2024",
     ]
     # Historic Table 2 adds six US EITC totals per year for 2022 and 2023.
-    assert coverage["fact_count"] == 2489646
+    assert coverage["fact_count"] == 2489779
     assert coverage["counts"]["by_source"] == {
         "bea": 446,
         "bfp_economic_outlook": 5,
@@ -1161,15 +1174,17 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         "dfi_ni": 33,
         "dft": 2834,
         "dwp": 274652,
-        "eurostat": 310,
+        "eurostat": 411,
         "federal_reserve": 1,
         "fpb_economic_outlook": 1000,
+        "fps_social_security_self_employed": 12,
         "gambling_commission": 2459,
         "hhs_acf_liheap": 3,
         "hhs_acf_tanf": 168,
         "hmrc": 41521,
         "hud": 2652,
         "ici": 12,
+        "inasti_self_employed": 20,
         "ird": 4362,
         # Historic Table 2 adds six US EITC totals per year for 2022 and 2023.
         "irs_soi": 147754,
@@ -1264,7 +1279,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     # The National Bank's income tax split adds one, and Eurostat's November 2026
     # tax table one. RSZ's employment by residence adds one, and Eurostat's people by
     # household composition and work one.
-    assert len(table_counts) == 526
+    assert len(table_counts) == 536
     assert (
         table_counts[
             "hmrc:Benefits in kind statistics: July 2026, Tables 1 to 4: company car "
@@ -2090,6 +2105,30 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         ]
         == 24
     )
+    for table, count in {
+        "eurostat:Eurostat lfsa_egaps Employed persons by professional status for "
+        "Belgium": 33,
+        "eurostat:Eurostat lfsa_pganws Population in private households by "
+        "citizenship and labour status for Belgium": 33,
+        "eurostat:Eurostat lfst_hhacwnc Adults by number of children, age of youngest "
+        "child and labour status for Belgium": 10,
+        "eurostat:Eurostat lfst_hhsety Percentage of self-employed persons by "
+        "household composition for Belgium": 9,
+        "eurostat:Eurostat lfst_r_lfe2estat Employed persons by professional status "
+        "and NUTS 2 region for Belgium and its regions": 8,
+        "eurostat:Eurostat lfst_r_lfsd2pop Population in private households by "
+        "educational attainment level and NUTS 2 region for Belgium and its "
+        "regions": 8,
+        "inasti_self_employed:Self-employed people by class of final income, main "
+        "and side activity, Belgium, December 31, 2022": 15,
+        "inasti_self_employed:Income thresholds of the contribution schedule of the "
+        "self-employed, Belgium, 2022": 4,
+        "inasti_self_employed:Revaluation coefficient for incomes of 2022 in the "
+        "provisional contributions of 2025, Belgium": 1,
+        "fps_social_security_self_employed:Mean incomes, people and class edges of "
+        "the self-employed, incomes of 2019 in euros of 2021, Belgium": 12,
+    }.items():
+        assert table_counts[table] == count, table
     assert (
         table_counts[
             "eurostat:Eurostat spr_exp_func Expenditure on social benefits by "
@@ -2986,6 +3025,12 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     expected_period_counts["calendar_year:2025"] += 54
     # Eurostat's people aged 25 to 49 by household composition, sex and work.
     expected_period_counts["calendar_year:2025"] += 24
+    # Belgium's self-employed: six Eurostat tables and INASTI's coefficient for 2025,
+    # INASTI's income classes and contribution thresholds for 2022, and FPS Social
+    # Security's study of incomes of 2019.
+    expected_period_counts["calendar_year:2025"] += 101 + 1
+    expected_period_counts["calendar_year:2022"] += 15 + 4
+    expected_period_counts["calendar_year:2019"] += 12
     # RSZ employed workers by district of residence, at each 2025 quarter end.
     for quarter in range(1, 5):
         expected_period_counts[f"quarter:2025-Q{quarter}"] += 1128
@@ -3659,12 +3704,12 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         coverage["counts"]["by_geography"]["statistical_scope:nz-mbie-location-na"]
         == 84
     )
-    assert coverage["counts"]["by_geography"]["country:BE"] == 54735
+    assert coverage["counts"]["by_geography"]["country:BE"] == 54856
     assert coverage["counts"]["by_geography"]["country:DE"] == 36
     assert coverage["counts"]["by_geography"]["country:FR"] == 36
-    assert coverage["counts"]["by_geography"]["nuts1:BE1"] == 8609
-    assert coverage["counts"]["by_geography"]["nuts1:BE2"] == 9489
-    assert coverage["counts"]["by_geography"]["nuts1:BE3"] == 9351
+    assert coverage["counts"]["by_geography"]["nuts1:BE1"] == 8613
+    assert coverage["counts"]["by_geography"]["nuts1:BE2"] == 9493
+    assert coverage["counts"]["by_geography"]["nuts1:BE3"] == 9355
     assert coverage["counts"]["by_geography"]["commune:11002"] == 10
     assert (
         coverage["counts"]["by_geography"][
@@ -3946,7 +3991,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         "household": 747082,
         "institutional_sector": 10118,
         "pension_plan": 2,
-        "person": 742926,
+        "person": 743059,
         "return": 19048,
         "social_protection_scheme": 36,
         # chronicle#447 adds 30,222 district-file tax units: 7,200 (item 2.2),
@@ -4089,6 +4134,16 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         "eurostat-gov-10a-taxag-2025",
         "eurostat-gov-10a-taxag-november-2026",
         "eurostat-lfst-hhindws-2025",
+        "eurostat-lfsa-egaps-2025",
+        "eurostat-lfsa-pganws-2025",
+        "eurostat-lfst-hhacwnc-2025",
+        "eurostat-lfst-hhsety-2025",
+        "eurostat-lfst-r-lfe2estat-2025",
+        "eurostat-lfst-r-lfsd2pop-2025",
+        "fps-social-security-actuarial-study-self-employed-2019",
+        "inasti-income-revaluation-coefficient-2025",
+        "inasti-self-employed-contribution-schedule-2022",
+        "inasti-self-employed-income-classes-2022",
         "nbb-income-tax-by-collection-2025",
         "eurostat-spr-exp-func-2024",
         "fpb-economic-outlook-2026-2031-june-2026",

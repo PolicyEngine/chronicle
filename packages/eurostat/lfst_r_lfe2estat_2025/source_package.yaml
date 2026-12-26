@@ -1,0 +1,257 @@
+# Eurostat lfst_r_lfe2estat for Belgium and its three regions, 2025: self-employed persons aged
+# 15 to 64 by sex. All eight cells of the file.
+#
+# What the words mean, from Eurostat's own pages:
+# - SELF, "Self-employed persons", is employers and own-account workers. Contributing family
+#   workers have their own code, CFAM, and are left out. (Code labels of Eurostat's table
+#   lfsa_egaps, which uses the same codes.)
+# - The status is the one in the main job. People whose only self-employed work is a second job
+#   are not counted. (EU Labour Force Survey Database User Guide, December 2024, STAPRO; its
+#   address is in the manifest.)
+# - The region is where people live, not where they work. (User guide, REGION.) BE1 is Brussels,
+#   BE2 Flanders and BE3 Wallonia.
+# - These are averages for 2025 from a sample survey, the EU Labour Force Survey, whose survey
+#   weeks are spread over the whole year. They are not a count on one day.
+# - The survey covers people in private households. It leaves out collective households.
+# - BE is the sum of the three regions. Never add it to them. It carries table_record_kind total;
+#   the regions are details. Published figures are rounded, so parts can miss a total by 0.1
+#   thousand: the men of the regions sum to 452.7, and the published total is 452.8.
+#
+# Eurostat publishes thousands with one decimal. The facts hold persons: the published figure
+# times 1,000. No cell of the file carries a flag.
+#
+# Licence: Eurostat allows reuse of its statistical data, commercial or not, if the source is
+# named: https://ec.europa.eu/eurostat/help/copyright-notice (read on 26 December 2026).
+schema_version: ledger.source_package.v1
+package_id: eurostat-lfst-r-lfe2estat-2025
+label: Eurostat lfst_r_lfe2estat self-employed persons aged 15 to 64 in Belgium by sex and region, 2025
+# Eurostat calls the age field "Age class" here. Chronicle has one label for each field, and the
+# other packages say "Age".
+dimension_labels:
+  age: Age
+  freq: Time frequency
+  geo: Geopolitical entity (reporting)
+  sex: Sex
+  time: Time
+  unit: Unit of measure
+  wstatus: Labour force and employment status
+# Eurostat's own wording, from the file.
+dimension_value_labels:
+  age: {Y15-64: From 15 to 64 years}
+  freq: {A: Annual}
+  sex: {M: Males, F: Females}
+  unit: {THS_PER: Thousand persons}
+  wstatus: {SELF: Self-employed persons}
+artifact:
+  source_name: eurostat
+  source_table: Eurostat lfst_r_lfe2estat Employed persons by professional status and NUTS 2 region for Belgium and its regions
+  resource_package: db
+  resource_directory: data/eurostat/lfst_r_lfe2estat_2025
+  manifest: manifest.yaml
+  vintage: eurostat_lfst_r_lfe2estat_2026_12_10
+  extracted_at: '2026-12-26'
+  extraction_method: >-
+    Eurostat dissemination API v1.0 JSON-stat 2.0 full-cube row parse of
+    the filtered request recorded in the manifest source_url
+  parser: json_stat_2_full_rows
+  artifact_year: 2025
+  sheet_name: lfst_r_lfe2estat
+record_sets:
+- record_set_id: eurostat.lfst_r_lfe2estat.cy2025.male.self_employed.by_region
+  provenance_class: survey_aggregate
+  survey_instrument: EU Labour Force Survey
+  record_set_spec_id: eurostat.lfst_r_lfe2estat.male.self_employed.by_region.v1
+  source_record_id_prefix: eurostat.lfst_r_lfe2estat.cy2025.male.self_employed.by_region
+  sheet_name: lfst_r_lfe2estat
+  period_type: calendar_year
+  period: 2025
+  period_coverage: &coverage
+    start_date: '2025-01-01'
+    end_date: '2025-12-31'
+    basis: survey_reference
+    source_period_label: '2025'
+    notes: Average for the year; the survey weeks are spread over the whole of 2025.
+  geography_id: BE
+  geography_level: country
+  geography_name: Belgium
+  geography_vintage: current
+  entity: person
+  entity_role: self_employed_private_household_resident
+  domain: employment
+  groupby_dimension: geo
+  shared_filters: {freq: A, wstatus: SELF, sex: M, age: Y15-64, unit: THS_PER, time: '2025'}
+  shared_constraints:
+  - {variable: freq, operator: '==', value: A, label: Eurostat frequency}
+  - {variable: wstatus, operator: '==', value: SELF, label: Eurostat labour status}
+  - {variable: sex, operator: '==', value: M, label: Eurostat sex}
+  - {variable: age, operator: '==', value: Y15-64, label: Eurostat age class}
+  - {variable: unit, operator: '==', value: THS_PER, label: Eurostat source unit}
+  - {variable: time, operator: '==', value: '2025', label: Eurostat time}
+  rows:
+  - value_id: BE
+    label: Belgium
+    ordinal: 0
+    row_number: 2
+    expected_row_header_column: F
+    expected_row_header: BE
+    table_record_kind: total
+    guard_cells: &guards_M
+    - {column: A, expected_value: A, label: Eurostat freq dimension}
+    - {column: B, expected_value: SELF, label: Eurostat labour status dimension}
+    - {column: C, expected_value: M, label: Eurostat sex dimension}
+    - {column: D, expected_value: Y15-64, label: Eurostat age dimension}
+    - {column: E, expected_value: THS_PER, label: Eurostat unit dimension}
+    - {column: G, expected_value: '2025', label: Eurostat time dimension}
+    filters: {geo: BE}
+    constraints:
+    - {variable: geo, operator: '==', value: BE, label: Eurostat geography}
+  - value_id: BE1
+    label: Région de Bruxelles-Capitale/Brussels Hoofdstedelijk Gewest
+    ordinal: 1
+    row_number: 3
+    expected_row_header_column: F
+    expected_row_header: BE1
+    geography_id: BE1
+    geography_level: nuts1
+    geography_name: Brussels Capital Region
+    geography_vintage: NUTS_2024
+    guard_cells: *guards_M
+    filters: {geo: BE1}
+    constraints:
+    - {variable: geo, operator: '==', value: BE1, label: Eurostat geography}
+  - value_id: BE2
+    label: Vlaams Gewest
+    ordinal: 2
+    row_number: 4
+    expected_row_header_column: F
+    expected_row_header: BE2
+    geography_id: BE2
+    geography_level: nuts1
+    geography_name: Flemish Region
+    geography_vintage: NUTS_2024
+    guard_cells: *guards_M
+    filters: {geo: BE2}
+    constraints:
+    - {variable: geo, operator: '==', value: BE2, label: Eurostat geography}
+  - value_id: BE3
+    label: Région wallonne
+    ordinal: 3
+    row_number: 5
+    expected_row_header_column: F
+    expected_row_header: BE3
+    geography_id: BE3
+    geography_level: nuts1
+    geography_name: Walloon Region
+    geography_vintage: NUTS_2024
+    guard_cells: *guards_M
+    filters: {geo: BE3}
+    constraints:
+    - {variable: geo, operator: '==', value: BE3, label: Eurostat geography}
+  measures: &self_employed_people
+  - measure_id: self_employed_people
+    label: Self-employed persons
+    ordinal: 0
+    column: H
+    source_column_id: value
+    expected_column_header_row: 1
+    expected_column_header: value
+    concept: eurostat.lfst_r_lfe2estat.self_employed_persons
+    source_concept: eurostat.lfst_r_lfe2estat.SELF
+    concept_relation: source_label
+    concept_authority: eurostat
+    concept_evidence_url: https://ec.europa.eu/eurostat/databrowser/view/lfst_r_lfe2estat/default/table?lang=en
+    concept_evidence_notes: >-
+      Self-employed persons are employers and own-account workers, by their main job. Contributing
+      family workers are left out. People in private households, by the region where they live.
+      Average of 2025 from the EU Labour Force Survey. Published in thousands with one decimal; the
+      fact is that figure times 1,000.
+    unit: count
+    aggregation: sum
+    value_scale: 1000
+    expected_cell_type: number
+- record_set_id: eurostat.lfst_r_lfe2estat.cy2025.female.self_employed.by_region
+  provenance_class: survey_aggregate
+  survey_instrument: EU Labour Force Survey
+  record_set_spec_id: eurostat.lfst_r_lfe2estat.female.self_employed.by_region.v1
+  source_record_id_prefix: eurostat.lfst_r_lfe2estat.cy2025.female.self_employed.by_region
+  sheet_name: lfst_r_lfe2estat
+  period_type: calendar_year
+  period: 2025
+  period_coverage: *coverage
+  geography_id: BE
+  geography_level: country
+  geography_name: Belgium
+  geography_vintage: current
+  entity: person
+  entity_role: self_employed_private_household_resident
+  domain: employment
+  groupby_dimension: geo
+  shared_filters: {freq: A, wstatus: SELF, sex: F, age: Y15-64, unit: THS_PER, time: '2025'}
+  shared_constraints:
+  - {variable: freq, operator: '==', value: A, label: Eurostat frequency}
+  - {variable: wstatus, operator: '==', value: SELF, label: Eurostat labour status}
+  - {variable: sex, operator: '==', value: F, label: Eurostat sex}
+  - {variable: age, operator: '==', value: Y15-64, label: Eurostat age class}
+  - {variable: unit, operator: '==', value: THS_PER, label: Eurostat source unit}
+  - {variable: time, operator: '==', value: '2025', label: Eurostat time}
+  rows:
+  - value_id: BE
+    label: Belgium
+    ordinal: 0
+    row_number: 6
+    expected_row_header_column: F
+    expected_row_header: BE
+    table_record_kind: total
+    guard_cells: &guards_F
+    - {column: A, expected_value: A, label: Eurostat freq dimension}
+    - {column: B, expected_value: SELF, label: Eurostat labour status dimension}
+    - {column: C, expected_value: F, label: Eurostat sex dimension}
+    - {column: D, expected_value: Y15-64, label: Eurostat age dimension}
+    - {column: E, expected_value: THS_PER, label: Eurostat unit dimension}
+    - {column: G, expected_value: '2025', label: Eurostat time dimension}
+    filters: {geo: BE}
+    constraints:
+    - {variable: geo, operator: '==', value: BE, label: Eurostat geography}
+  - value_id: BE1
+    label: Région de Bruxelles-Capitale/Brussels Hoofdstedelijk Gewest
+    ordinal: 1
+    row_number: 7
+    expected_row_header_column: F
+    expected_row_header: BE1
+    geography_id: BE1
+    geography_level: nuts1
+    geography_name: Brussels Capital Region
+    geography_vintage: NUTS_2024
+    guard_cells: *guards_F
+    filters: {geo: BE1}
+    constraints:
+    - {variable: geo, operator: '==', value: BE1, label: Eurostat geography}
+  - value_id: BE2
+    label: Vlaams Gewest
+    ordinal: 2
+    row_number: 8
+    expected_row_header_column: F
+    expected_row_header: BE2
+    geography_id: BE2
+    geography_level: nuts1
+    geography_name: Flemish Region
+    geography_vintage: NUTS_2024
+    guard_cells: *guards_F
+    filters: {geo: BE2}
+    constraints:
+    - {variable: geo, operator: '==', value: BE2, label: Eurostat geography}
+  - value_id: BE3
+    label: Région wallonne
+    ordinal: 3
+    row_number: 9
+    expected_row_header_column: F
+    expected_row_header: BE3
+    geography_id: BE3
+    geography_level: nuts1
+    geography_name: Walloon Region
+    geography_vintage: NUTS_2024
+    guard_cells: *guards_F
+    filters: {geo: BE3}
+    constraints:
+    - {variable: geo, operator: '==', value: BE3, label: Eurostat geography}
+  measures: *self_employed_people

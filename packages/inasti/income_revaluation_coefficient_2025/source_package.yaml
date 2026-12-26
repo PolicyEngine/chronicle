@@ -1,0 +1,102 @@
+# Belgium: the coefficient that INASTI applied to incomes of 2022 to compute the provisional
+# contributions of self-employed people for 2025. One figure, 1.09233053, with all eight
+# decimals.
+#
+# Where it stands. Page 1 of the folder "Bijdragen 2025" (January 2025), in the heading:
+# "Refertejaar 2022 – Herwaarderingscoëfficiënt: 1,09233053".
+#
+# What it is. A price factor, not the growth of incomes. Provisional contributions are computed
+# on the income of three years earlier, times a ratio of consumer price indices: the index
+# expected for the contribution year over the index of the income year (FPS Social Security,
+# Vade Mecum des données de la protection sociale en Belgique, statistics part, 2025, PDF pages
+# 92 and 97, table 1.5, which names INASTI as its source and stops at 2023).
+#
+# What the income is. The taxable professional income that contributions are paid on: after
+# professional costs and social contributions, before income tax.
+#
+# Which file. The copy that the Internet Archive took on January 16, 2025. The publisher keeps
+# one address for every edition: on December 26, 2026 it served the folder for 2026, with
+# another coefficient for another year. The archive is only the host; INASTI is the publisher.
+schema_version: ledger.source_package.v1
+package_id: inasti-income-revaluation-coefficient-2025
+label: >-
+  INASTI revaluation coefficient of incomes of 2022 for provisional contributions, Belgium,
+  2025
+dimension_labels:
+  inasti.income_reference_year: Year of the income
+dimension_value_labels:
+  inasti.income_reference_year:
+    '2022': Incomes of 2022
+artifact:
+  source_name: inasti_self_employed
+  source_table: >-
+    Revaluation coefficient for incomes of 2022 in the provisional contributions of 2025,
+    Belgium
+  resource_package: db
+  resource_directory: data/inasti/income_revaluation_coefficient_2025
+  manifest: manifest.yaml
+  vintage: bijdragen_2025_january_2025
+  extracted_at: '2026-12-26'
+  extraction_method: 'transcription of a printed figure into a CSV; the PDF page is in the file'
+  parser: delimited_text_full_rows
+  artifact_year: 2025
+  sheet_name: inasti_income_revaluation_coefficient_2025
+record_sets:
+- record_set_id: inasti.income_revaluation_coefficient.cy2025.reference_year_2022
+  provenance_class: administrative
+  record_set_spec_id: inasti.income_revaluation_coefficient.by_reference_year.v1
+  source_record_id_prefix: inasti.income_revaluation_coefficient.cy2025.reference_year_2022
+  sheet_name: inasti_income_revaluation_coefficient_2025
+  period_type: calendar_year
+  period: 2025
+  period_coverage:
+    start_date: '2025-01-01'
+    end_date: '2025-12-31'
+    basis: calendar
+    source_period_label: 'Bijdragen 2025, Refertejaar 2022'
+    notes: Used for the provisional contributions of 2025.
+  geography_id: BE
+  geography_level: country
+  geography_name: Belgium
+  geography_vintage: current
+  entity: person
+  entity_role: self_employed_contributor
+  domain: social_security_contributions
+  groupby_dimension: inasti.income_reference_year
+  rows:
+  - value_id: '2022'
+    label: Incomes of 2022
+    ordinal: 0
+    row_number: 2
+    expected_row_header_column: A
+    expected_row_header: reference_year_2022
+    table_record_kind: detail
+    guard_cells:
+    - {column: B, expected_value: 1, label: PDF page}
+    - {column: C, expected_value: 'Refertejaar 2022 – Herwaarderingscoëfficiënt: 1,09233053', label: text as printed}
+    - {column: E, expected_value: 2025, label: contribution year}
+    filters:
+      inasti.income_reference_year: 2022
+    constraints:
+    - {variable: inasti.income_reference_year, operator: '==', value: 2022, label: Year of the income}
+  measures:
+  - measure_id: revaluation_coefficient
+    label: Coefficient that brings an income of 2022 to 2025
+    ordinal: 0
+    column: F
+    source_column_id: coefficient
+    expected_column_header_row: 1
+    expected_column_header: coefficient
+    concept: inasti.income_revaluation_coefficient
+    source_concept: inasti.herwaarderingscoefficient
+    concept_relation: source_label
+    concept_authority: inasti
+    concept_evidence_url: 'https://web.archive.org/web/20250116214602id_/https://www.rsvz.be/sites/rsvz/files/2024-01/folder_sociale_bijdragen.pdf'
+    concept_evidence_notes: >-
+      A price factor for provisional contributions, not the growth of incomes. The
+      provisional contributions of 2025 are computed on the taxable professional income of
+      2022, after professional costs and social contributions and before income tax, times
+      this coefficient.
+    unit: ratio
+    aggregation: ratio
+    expected_cell_type: number
