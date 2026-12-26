@@ -48,6 +48,7 @@ from chronicle.sources.rows import (
 )
 
 LEDGER_DB_SCHEMA_VERSION = schema_id("relational", Epoch.LEDGER)
+_ROW_VALUE_BATCH_SIZE = 10_000
 SOURCE_DATE_EPOCH_ENV = "SOURCE_DATE_EPOCH"
 _MAX_SOURCE_DATE_EPOCH = 253_402_300_799  # 9999-12-31T23:59:59Z
 # Unix seconds as ``date +%s`` prints them: no sign, no leading zeros.
@@ -137,7 +138,8 @@ def build_chronicle_db(
         artifacts.setdefault(cell.artifact.sha256, cell.artifact)
 
     facts = sorted(facts, key=lambda fact: build_fact_key(fact, epoch=emit_epoch))
-    # The lowest fact key supplies conflicting record counts or alignment evidence.
+    # The lowest fact key supplies conflicting record counts. For alignment
+    # evidence it breaks ties only after table position and source record ID.
     records = {}
     constraints_count = 0
     for fact in facts:
@@ -743,7 +745,7 @@ def _insert_source_row_values(
                 _numeric_value(value),
             )
         )
-        if len(batch) >= 10_000:
+        if len(batch) >= _ROW_VALUE_BATCH_SIZE:
             connection.executemany(insert_sql, batch)
             batch = []
     if batch:
@@ -918,6 +920,13 @@ def _insert_facts(
             )
 
 
+def _evidence_order(fact: AggregateFact) -> tuple:
+    group = fact.layout.groupby_ordinal if fact.layout else None
+    measure = fact.layout.measure_ordinal if fact.layout else None
+    record = fact.source_record_id
+    return (group is None, group, measure is None, measure, record is None, record)
+
+
 def _insert_concept_alignments(
     connection: sqlite3.Connection,
     facts: list[AggregateFact],
@@ -936,7 +945,11 @@ def _insert_concept_alignments(
             fact.period.type,
             str(fact.period.value),
         )
-        alignments.setdefault(key, fact)
+        # Facts arrive in fact-key order, so keep the first on an exact tie.
+        if key not in alignments or _evidence_order(fact) < _evidence_order(
+            alignments[key]
+        ):
+            alignments[key] = fact
 
     # SQLite sorts NULL legal vintages before all text, including empty strings.
     def alignment_order(key):

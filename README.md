@@ -215,10 +215,13 @@ manifests, parsers, and checked-in specs; a hosted copy, if one is ever
 reintroduced, should mirror this schema rather than become the unreproducible
 origin of source-backed facts.
 
-On the same Python and SQLite build, identical inputs write a byte-identical
-`ledger.db`, so a rebuilt suite's `ledger.db`, `datapackage.json` and
-`ro-crate-metadata.json` can be checked against published ones by sha256. (The
-SQLite file header records the library version that wrote it.) Writing
+With the same Chronicle version and Python and SQLite builds, identical inputs
+write a byte-identical `ledger.db`. You can then compare a rebuilt suite's
+`ledger.db`, `datapackage.json` and `ro-crate-metadata.json` with the published
+files by sha256.
+This release changed the order of rows in `ledger.db`, so the same inputs can
+give a different sha256 across Chronicle versions. (The SQLite file header
+records the library version that wrote it.) Writing
 `ledger.db` never reads the clock:
 `ledger_builds.created_at` is taken from
 [`SOURCE_DATE_EPOCH`](https://reproducible-builds.org/specs/source-date-epoch/)

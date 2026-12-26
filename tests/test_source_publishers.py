@@ -183,6 +183,16 @@ def test_source_folders_are_the_ones_git_tracks(tmp_path):
 
 
 @pytest.mark.usefixtures("isolated_git")
+@pytest.mark.parametrize("folder", ["_publisher", "two\nlines"])
+def test_tracked_folder_name_is_preserved(tmp_path, folder):
+    _git(tmp_path, "init", "--quiet")
+    _write(tmp_path, f"packages/{folder}/source_package.yaml")
+    _git(tmp_path, "add", "packages")
+
+    assert _source_folders(tmp_path) == {folder}
+
+
+@pytest.mark.usefixtures("isolated_git")
 def test_source_folders_come_from_disk_outside_a_checkout(tmp_path):
     _write(tmp_path, "packages/__init__.py", "packages/one/a.yaml", "db/data/two/b.csv")
 
