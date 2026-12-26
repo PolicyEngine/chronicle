@@ -27,6 +27,12 @@
 # rows on pages 12, 15, 20 and 23 print 1.533, while the class just below them there still ends
 # at 1.553. The package keeps 1,553.
 #
+# Counts that differ by one person. The main activity tables print these counts on page 4 and
+# again on page 36. The four classes of men add up to 469,606; the printed total is 469,605. Men
+# and women in the class from 14,042 to 60,638 euros add up to 400,911; the table for both prints
+# 400,910. In the class above it they add up to 31,903; that table prints 31,902. The study does
+# not say why. The package keeps the printed counts.
+#
 # Comparison figures. The six figures by sex (two means, two counts below 14,042 euros, two
 # counts of all people) are here to compare with. Chronicle has no mark for that, so this
 # comment and the notes of each fact say it.

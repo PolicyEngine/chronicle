@@ -5,6 +5,7 @@ The figures below were typed from pages 4 and 5 of the PDF, not read from the pa
 
 import csv
 import json
+import re
 from hashlib import sha256
 from pathlib import Path
 
@@ -119,6 +120,10 @@ def test_the_manifest_pins_the_file_and_the_pdf():
         "85cf9cfed0b54fd5321cc047cbe577817e5c980b6699c47ea58da0ebc27f812f"
     )
     assert not list(DATA.glob("*.pdf"))
+    # The study states no licence, and neither site's terms settle how it may be reused.
+    assert manifest["license"] == "None stated"
+    assert "The study states no licence" in manifest["license_evidence"]
+    assert "neither settles it" in manifest["license_evidence"]
 
 
 def test_the_12_figures_are_the_published_ones(facts, by_measure):
@@ -160,6 +165,11 @@ def test_the_figures_agree_with_the_rest_of_the_two_pages(by_measure):
     """The other columns and rows typed here are printed beside the package's figures.
 
     A gap is the study's own: what those columns give, less the mean it prints.
+
+    Some counts differ by one person in the study itself, on page 4 and again on page 36.
+    The four classes of men add up to 469,606, and the printed total is 469,605. Men and
+    women in the middle class add up to 400,911, and the table for both prints 400,910.
+    They are typed here as printed.
     """
     means = {_cell(fact): fact.value for fact in by_measure["mean_income"]}
     people = {_cell(fact): fact.value for fact in by_measure["people"]}
@@ -217,10 +227,15 @@ def test_the_first_edge_is_the_one_of_section_1(by_measure):
     assert rows["edge_1553"]["pdf_page"] == "5"
     assert rows["edge_1553"]["source_row"] == "1.553 € <=R < 14.042 €"
     assert {row["pdf_page"] for row in rows.values()} == {"4", "5"}
+    # Which end of the interval in its row each edge is.
+    ends = {"edge_1553": "lower", "edge_14042": "lower", "edge_60638": "upper"}
+    assert len(by_measure["income_class_edge"]) == len(ends)
     for fact in by_measure["income_class_edge"]:
-        row = rows[fact.filters[f"{SPACE}class_edge"]]
-        printed = f"{fact.value:,}".replace(",", ".")
-        assert f"{printed} €" in row["source_row"]
+        edge = fact.filters[f"{SPACE}class_edge"]
+        interval = re.fullmatch(
+            r"(?P<lower>[\d.]+) € <= ?R < (?P<upper>[\d.]+) €", rows[edge]["source_row"]
+        )
+        assert int(interval[ends[edge]].replace(".", "")) == fact.value, edge
 
 
 def test_labels_say_what_each_value_is(facts):
