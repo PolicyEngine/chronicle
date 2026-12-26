@@ -1,0 +1,1428 @@
+table,pdf_page,line,row_label,category,number_thousands,percent
+A.14,79,12,Total,Households,21595,100.0
+A.14,79,12,Total,Participants,40168,100.0
+A.14,79,12,Total,Monthly benefits,7366534,100.0
+A.14,79,14,"Children, elderly individuals, or individuals with a disability",Households,16970,78.6
+A.14,79,14,"Children, elderly individuals, or individuals with a disability",Participants,35166,87.5
+A.14,79,14,"Children, elderly individuals, or individuals with a disability",Monthly benefits,6119854,83.1
+A.14,79,15,Children,Households,7327,33.9
+A.14,79,15,Children,Participants,24202,60.3
+A.14,79,15,Children,Monthly benefits,4347701,59.0
+A.14,79,16,Children / Single-adult household,Households,4459,20.6
+A.14,79,16,Children / Single-adult household,Participants,13367,33.3
+A.14,79,16,Children / Single-adult household,Monthly benefits,2539138,34.5
+A.14,79,17,Children / Single-adult household / Male adult,Households,426,2.0
+A.14,79,17,Children / Single-adult household / Male adult,Participants,1208,3.0
+A.14,79,17,Children / Single-adult household / Male adult,Monthly benefits,234236,3.2
+A.14,79,18,Children / Single-adult household / Female adult,Households,4033,18.7
+A.14,79,18,Children / Single-adult household / Female adult,Participants,12160,30.3
+A.14,79,18,Children / Single-adult household / Female adult,Monthly benefits,2304901,31.3
+A.14,79,19,Children / Multiple-adult household,Households,1983,9.2
+A.14,79,19,Children / Multiple-adult household,Participants,8804,21.9
+A.14,79,19,Children / Multiple-adult household,Monthly benefits,1386945,18.8
+A.14,79,20,Children / Multiple-adult household / Married-head,Households,1175,5.4
+A.14,79,20,Children / Multiple-adult household / Married-head,Participants,5415,13.5
+A.14,79,20,Children / Multiple-adult household / Married-head,Monthly benefits,836642,11.4
+A.14,79,21,Children / Multiple-adult household / Non-married-head,Households,808,3.7
+A.14,79,21,Children / Multiple-adult household / Non-married-head,Participants,3389,8.4
+A.14,79,21,Children / Multiple-adult household / Non-married-head,Monthly benefits,550303,7.5
+A.14,79,22,Children / Children only,Households,816,3.8
+A.14,79,22,Children / Children only,Participants,1803,4.5
+A.14,79,22,Children / Children only,Monthly benefits,378551,5.1
+A.14,79,23,Elderly individuals,Households,7219,33.4
+A.14,79,23,Elderly individuals,Participants,8784,21.9
+A.14,79,23,Elderly individuals,Monthly benefits,1387897,18.8
+A.14,79,24,Elderly individuals / Living alone,Households,5968,27.6
+A.14,79,24,Elderly individuals / Living alone,Participants,5968,14.9
+A.14,79,24,Elderly individuals / Living alone,Monthly benefits,1008580,13.7
+A.14,79,25,Elderly individuals / Living with only elderly individuals,Households,715,3.3
+A.14,79,25,Elderly individuals / Living with only elderly individuals,Participants,1430,3.6
+A.14,79,25,Elderly individuals / Living with only elderly individuals,Monthly benefits,173289,2.4
+A.14,79,27,Elderly individuals / Living with at least one non-elderly individual,Households,537,2.5
+A.14,79,27,Elderly individuals / Living with at least one non-elderly individual,Participants,1386,3.5
+A.14,79,27,Elderly individuals / Living with at least one non-elderly individual,Monthly benefits,206029,2.8
+A.14,79,28,Non-elderly individuals with a disability,Households,3675,17.0
+A.14,79,28,Non-elderly individuals with a disability,Participants,6420,16.0
+A.14,79,28,Non-elderly individuals with a disability,Monthly benefits,1009678,13.7
+A.14,79,29,Non-elderly individuals with a disability / Living alone,Households,2458,11.4
+A.14,79,29,Non-elderly individuals with a disability / Living alone,Participants,2458,6.1
+A.14,79,29,Non-elderly individuals with a disability / Living alone,Monthly benefits,420060,5.7
+A.14,79,30,Non-elderly individuals with a disability / Living with others,Households,1217,5.6
+A.14,79,30,Non-elderly individuals with a disability / Living with others,Participants,3962,9.9
+A.14,79,30,Non-elderly individuals with a disability / Living with others,Monthly benefits,589618,8.0
+A.14,79,32,Elderly individuals or individuals with a disability,Households,10790,50.0
+A.14,79,32,Elderly individuals or individuals with a disability,Participants,14933,37.2
+A.14,79,32,Elderly individuals or individuals with a disability,Monthly benefits,2369519,32.2
+A.14,79,33,Elderly individuals or individuals with a disability / Living alone,Households,8426,39.0
+A.14,79,33,Elderly individuals or individuals with a disability / Living alone,Participants,8426,21.0
+A.14,79,33,Elderly individuals or individuals with a disability / Living alone,Monthly benefits,1428640,19.4
+A.14,79,34,Elderly individuals or individuals with a disability / Living with others,Households,2364,10.9
+A.14,79,34,Elderly individuals or individuals with a disability / Living with others,Participants,6507,16.2
+A.14,79,34,Elderly individuals or individuals with a disability / Living with others,Monthly benefits,940878,12.8
+A.14,79,35,Other households,Households,4625,21.4
+A.14,79,35,Other households,Participants,5002,12.5
+A.14,79,35,Other households,Monthly benefits,1246680,16.9
+A.14,79,36,Other households / Single-person,Households,4311,20.0
+A.14,79,36,Other households / Single-person,Participants,4311,10.7
+A.14,79,36,Other households / Single-person,Monthly benefits,1112243,15.1
+A.14,79,37,Other households / Multi-person,Households,314,1.5
+A.14,79,37,Other households / Multi-person,Participants,691,1.7
+A.14,79,37,Other households / Multi-person,Monthly benefits,134438,1.8
+A.14,79,39,Adults age 18–52 without a disability in childless households,Households,4045,18.7
+A.14,79,39,Adults age 18–52 without a disability in childless households,Participants,4732,11.8
+A.14,79,39,Adults age 18–52 without a disability in childless households,Monthly benefits,1120324,15.2
+A.14,79,40,Adults age 18–52 without a disability in childless households / Living alone,Households,3502,16.2
+A.14,79,40,Adults age 18–52 without a disability in childless households / Living alone,Participants,3502,8.7
+A.14,79,40,Adults age 18–52 without a disability in childless households / Living alone,Monthly benefits,899628,12.2
+A.14,79,41,Adults age 18–52 without a disability in childless households / Living with others,Households,543,2.5
+A.14,79,41,Adults age 18–52 without a disability in childless households / Living with others,Participants,1229,3.1
+A.14,79,41,Adults age 18–52 without a disability in childless households / Living with others,Monthly benefits,220696,3.0
+A.14,79,42,Single-person households,Households,13004,60.2
+A.14,79,42,Single-person households,Participants,13004,32.4
+A.14,79,42,Single-person households,Monthly benefits,2610850,35.4
+A.17,82,60,Total,All households,21595,100.0
+A.17,82,60,Total,Children,7327,100.0
+A.17,82,60,Total,School-age children,5957,100.0
+A.17,82,60,Total,Preschool-age children,3344,100.0
+A.17,82,60,Total,Elderly individuals,7219,100.0
+A.17,82,60,Total,Non-elderly individuals with a disability,3675,100.0
+A.17,82,60,Total,Elderly individuals or individuals with a disability,10790,100.0
+A.17,82,62,Household composition / Children,All households,7327,33.9
+A.17,82,62,Household composition / Children,Children,7327,100.0
+A.17,82,62,Household composition / Children,School-age children,5957,100.0
+A.17,82,62,Household composition / Children,Preschool-age children,3344,100.0
+A.17,82,62,Household composition / Children,Elderly individuals,230,3.2
+A.17,82,62,Household composition / Children,Non-elderly individuals with a disability,935,25.4
+A.17,82,62,Household composition / Children,Elderly individuals or individuals with a disability,1147,10.6
+A.17,82,63,Household composition / School-age,All households,5957,27.6
+A.17,82,63,Household composition / School-age,Children,5957,81.3
+A.17,82,63,Household composition / School-age,School-age children,5957,100.0
+A.17,82,63,Household composition / School-age,Preschool-age children,1973,59.0
+A.17,82,63,Household composition / School-age,Elderly individuals,212,2.9
+A.17,82,63,Household composition / School-age,Non-elderly individuals with a disability,853,23.2
+A.17,82,63,Household composition / School-age,Elderly individuals or individuals with a disability,1047,9.7
+A.17,82,64,Household composition / Preschool-age,All households,3344,15.5
+A.17,82,64,Household composition / Preschool-age,Children,3344,45.6
+A.17,82,64,Household composition / Preschool-age,School-age children,1973,33.1
+A.17,82,64,Household composition / Preschool-age,Preschool-age children,3344,100.0
+A.17,82,64,Household composition / Preschool-age,Elderly individuals,36,0.5
+A.17,82,64,Household composition / Preschool-age,Non-elderly individuals with a disability,300,8.2
+A.17,82,64,Household composition / Preschool-age,Elderly individuals or individuals with a disability,332,3.1
+A.17,82,65,Household composition / Elderly individuals,All households,7219,33.4
+A.17,82,65,Household composition / Elderly individuals,Children,230,3.1
+A.17,82,65,Household composition / Elderly individuals,School-age children,212,3.6
+A.17,82,65,Household composition / Elderly individuals,Preschool-age children,36,1.1
+A.17,82,65,Household composition / Elderly individuals,Elderly individuals,7219,100.0
+A.17,82,65,Household composition / Elderly individuals,Non-elderly individuals with a disability,104,2.8
+A.17,82,65,Household composition / Elderly individuals,Elderly individuals or individuals with a disability,7219,66.9
+A.17,82,67,Household composition / Non-elderly individuals with a disability,All households,3675,17.0
+A.17,82,67,Household composition / Non-elderly individuals with a disability,Children,935,12.8
+A.17,82,67,Household composition / Non-elderly individuals with a disability,School-age children,853,14.3
+A.17,82,67,Household composition / Non-elderly individuals with a disability,Preschool-age children,300,9.0
+A.17,82,67,Household composition / Non-elderly individuals with a disability,Elderly individuals,104,1.4
+A.17,82,67,Household composition / Non-elderly individuals with a disability,Non-elderly individuals with a disability,3675,100.0
+A.17,82,67,Household composition / Non-elderly individuals with a disability,Elderly individuals or individuals with a disability,3675,34.1
+A.17,82,69,Countable income source / Gross income,All households,17441,80.8
+A.17,82,69,Countable income source / Gross income,Children,6172,84.2
+A.17,82,69,Countable income source / Gross income,School-age children,5167,86.7
+A.17,82,69,Countable income source / Gross income,Preschool-age children,2722,81.4
+A.17,82,69,Countable income source / Gross income,Elderly individuals,6721,93.1
+A.17,82,69,Countable income source / Gross income,Non-elderly individuals with a disability,3673,100.0
+A.17,82,69,Countable income source / Gross income,Elderly individuals or individuals with a disability,10290,95.4
+A.17,82,70,Countable income source / No gross income,All households,4153,19.2
+A.17,82,70,Countable income source / No gross income,Children,1155,15.8
+A.17,82,70,Countable income source / No gross income,School-age children,789,13.3
+A.17,82,70,Countable income source / No gross income,Preschool-age children,622,18.6
+A.17,82,70,Countable income source / No gross income,Elderly individuals,498,6.9
+A.17,82,70,Countable income source / No gross income,Non-elderly individuals with a disability,1,0.0
+A.17,82,70,Countable income source / No gross income,Elderly individuals or individuals with a disability,500,4.6
+A.17,82,71,Countable income source / Net income,All households,13355,61.8
+A.17,82,71,Countable income source / Net income,Children,4855,66.3
+A.17,82,71,Countable income source / Net income,School-age children,4153,69.7
+A.17,82,71,Countable income source / Net income,Preschool-age children,2117,63.3
+A.17,82,71,Countable income source / Net income,Elderly individuals,5444,75.4
+A.17,82,71,Countable income source / Net income,Non-elderly individuals with a disability,3070,83.5
+A.17,82,71,Countable income source / Net income,Elderly individuals or individuals with a disability,8414,78.0
+A.17,82,72,Countable income source / No net income,All households,7937,36.8
+A.17,82,72,Countable income source / No net income,Children,2449,33.4
+A.17,82,72,Countable income source / No net income,School-age children,1788,30.0
+A.17,82,72,Countable income source / No net income,Preschool-age children,1215,36.3
+A.17,82,72,Countable income source / No net income,Elderly individuals,1588,22.0
+A.17,82,72,Countable income source / No net income,Non-elderly individuals with a disability,522,14.2
+A.17,82,72,Countable income source / No net income,Elderly individuals or individuals with a disability,2106,19.5
+A.17,82,73,Countable income source / Not applicable,All households,302,1.4
+A.17,82,73,Countable income source / Not applicable,Children,22,0.3
+A.17,82,73,Countable income source / Not applicable,School-age children,15,0.2
+A.17,82,73,Countable income source / Not applicable,Preschool-age children,12,0.4
+A.17,82,73,Countable income source / Not applicable,Elderly individuals,187,2.6
+A.17,82,73,Countable income source / Not applicable,Non-elderly individuals with a disability,82,2.2
+A.17,82,73,Countable income source / Not applicable,Elderly individuals or individuals with a disability,270,2.5
+A.17,82,74,Countable income source / Earned income,All households,5950,27.6
+A.17,82,74,Countable income source / Earned income,Children,3973,54.2
+A.17,82,74,Countable income source / Earned income,School-age children,3319,55.7
+A.17,82,74,Countable income source / Earned income,Preschool-age children,1860,55.6
+A.17,82,74,Countable income source / Earned income,Elderly individuals,512,7.1
+A.17,82,74,Countable income source / Earned income,Non-elderly individuals with a disability,451,12.3
+A.17,82,74,Countable income source / Earned income,Elderly individuals or individuals with a disability,950,8.8
+A.17,82,75,Countable income source / Unearned income,All households,13426,62.2
+A.17,82,75,Countable income source / Unearned income,Children,3540,48.3
+A.17,82,75,Countable income source / Unearned income,School-age children,3040,51.0
+A.17,82,75,Countable income source / Unearned income,Preschool-age children,1434,42.9
+A.17,82,75,Countable income source / Unearned income,Elderly individuals,6525,90.4
+A.17,82,75,Countable income source / Unearned income,Non-elderly individuals with a disability,3672,99.9
+A.17,82,75,Countable income source / Unearned income,Elderly individuals or individuals with a disability,10093,93.5
+A.17,82,76,Countable income source / TANF,All households,665,3.1
+A.17,82,76,Countable income source / TANF,Children,600,8.2
+A.17,82,76,Countable income source / TANF,School-age children,476,8.0
+A.17,82,76,Countable income source / TANF,Preschool-age children,278,8.3
+A.17,82,76,Countable income source / TANF,Elderly individuals,34,0.5
+A.17,82,76,Countable income source / TANF,Non-elderly individuals with a disability,106,2.9
+A.17,82,76,Countable income source / TANF,Elderly individuals or individuals with a disability,137,1.3
+A.17,82,77,Countable income source / GA,All households,909,4.2
+A.17,82,77,Countable income source / GA,Children,272,3.7
+A.17,82,77,Countable income source / GA,School-age children,234,3.9
+A.17,82,77,Countable income source / GA,Preschool-age children,121,3.6
+A.17,82,77,Countable income source / GA,Elderly individuals,196,2.7
+A.17,82,77,Countable income source / GA,Non-elderly individuals with a disability,118,3.2
+A.17,82,77,Countable income source / GA,Elderly individuals or individuals with a disability,309,2.9
+A.17,82,78,Countable income source / SSI,All households,4770,22.1
+A.17,82,78,Countable income source / SSI,Children,819,11.2
+A.17,82,78,Countable income source / SSI,School-age children,750,12.6
+A.17,82,78,Countable income source / SSI,Preschool-age children,271,8.1
+A.17,82,78,Countable income source / SSI,Elderly individuals,2417,33.5
+A.17,82,78,Countable income source / SSI,Non-elderly individuals with a disability,2425,66.0
+A.17,82,78,Countable income source / SSI,Elderly individuals or individuals with a disability,4765,44.2
+A.17,82,79,Countable income source / Social Security,All households,7048,32.6
+A.17,82,79,Countable income source / Social Security,Children,644,8.8
+A.17,82,79,Countable income source / Social Security,School-age children,595,10.0
+A.17,82,79,Countable income source / Social Security,Preschool-age children,152,4.6
+A.17,82,79,Countable income source / Social Security,Elderly individuals,5085,70.4
+A.17,82,79,Countable income source / Social Security,Non-elderly individuals with a disability,1799,48.9
+A.17,82,79,Countable income source / Social Security,Elderly individuals or individuals with a disability,6807,63.1
+A.17,82,80,Countable income source / Countable resources,All households,348,1.6
+A.17,82,80,Countable income source / Countable resources,Children,173,2.4
+A.17,82,80,Countable income source / Countable resources,School-age children,149,2.5
+A.17,82,80,Countable income source / Countable resources,Preschool-age children,83,2.5
+A.17,82,80,Countable income source / Countable resources,Elderly individuals,102,1.4
+A.17,82,80,Countable income source / Countable resources,Non-elderly individuals with a disability,58,1.6
+A.17,82,80,Countable income source / Countable resources,Elderly individuals or individuals with a disability,159,1.5
+A.17,82,82,Deductions / Total deduction,All households,21297,98.6
+A.17,82,82,Deductions / Total deduction,Children,7309,99.8
+A.17,82,82,Deductions / Total deduction,School-age children,5945,99.8
+A.17,82,82,Deductions / Total deduction,Preschool-age children,3335,99.7
+A.17,82,82,Deductions / Total deduction,Elderly individuals,7032,97.4
+A.17,82,82,Deductions / Total deduction,Non-elderly individuals with a disability,3592,97.8
+A.17,82,82,Deductions / Total deduction,Elderly individuals or individuals with a disability,10520,97.5
+A.17,82,83,Deductions / Standard deduction,All households,21292,98.6
+A.17,82,83,Deductions / Standard deduction,Children,7304,99.7
+A.17,82,83,Deductions / Standard deduction,School-age children,5942,99.8
+A.17,82,83,Deductions / Standard deduction,Preschool-age children,3332,99.6
+A.17,82,83,Deductions / Standard deduction,Elderly individuals,7032,97.4
+A.17,82,83,Deductions / Standard deduction,Non-elderly individuals with a disability,3592,97.8
+A.17,82,83,Deductions / Standard deduction,Elderly individuals or individuals with a disability,10520,97.5
+A.17,82,84,Deductions / Earned income deduction,All households,5931,27.5
+A.17,82,84,Deductions / Earned income deduction,Children,3965,54.1
+A.17,82,84,Deductions / Earned income deduction,School-age children,3312,55.6
+A.17,82,84,Deductions / Earned income deduction,Preschool-age children,1853,55.4
+A.17,82,84,Deductions / Earned income deduction,Elderly individuals,509,7.1
+A.17,82,84,Deductions / Earned income deduction,Non-elderly individuals with a disability,447,12.2
+A.17,82,84,Deductions / Earned income deduction,Elderly individuals or individuals with a disability,942,8.7
+A.17,82,85,Deductions / Dependent care deduction,All households,455,2.1
+A.17,82,85,Deductions / Dependent care deduction,Children,454,6.2
+A.17,82,85,Deductions / Dependent care deduction,School-age children,346,5.8
+A.17,82,85,Deductions / Dependent care deduction,Preschool-age children,304,9.1
+A.17,82,85,Deductions / Dependent care deduction,Elderly individuals,1,0.0
+A.17,82,85,Deductions / Dependent care deduction,Non-elderly individuals with a disability,31,0.8
+A.17,82,85,Deductions / Dependent care deduction,Elderly individuals or individuals with a disability,32,0.3
+A.17,82,86,Deductions / Medical expense deduction,All households,1224,5.7
+A.17,82,86,Deductions / Medical expense deduction,Children,78,1.1
+A.17,82,86,Deductions / Medical expense deduction,School-age children,70,1.2
+A.17,82,86,Deductions / Medical expense deduction,Preschool-age children,14,0.4
+A.17,82,86,Deductions / Medical expense deduction,Elderly individuals,995,13.8
+A.17,82,86,Deductions / Medical expense deduction,Non-elderly individuals with a disability,241,6.6
+A.17,82,86,Deductions / Medical expense deduction,Elderly individuals or individuals with a disability,1224,11.3
+A.17,82,87,Deductions / Child support payment deduction,All households,263,1.2
+A.17,82,87,Deductions / Child support payment deduction,Children,103,1.4
+A.17,82,87,Deductions / Child support payment deduction,School-age children,90,1.5
+A.17,82,87,Deductions / Child support payment deduction,Preschool-age children,37,1.1
+A.17,82,87,Deductions / Child support payment deduction,Elderly individuals,58,0.8
+A.17,82,87,Deductions / Child support payment deduction,Non-elderly individuals with a disability,64,1.8
+A.17,82,87,Deductions / Child support payment deduction,Elderly individuals or individuals with a disability,121,1.1
+A.17,82,88,Deductions / Excess shelter expense deduction,All households,14735,68.2
+A.17,82,88,Deductions / Excess shelter expense deduction,Children,5200,71.0
+A.17,82,88,Deductions / Excess shelter expense deduction,School-age children,4305,72.3
+A.17,82,88,Deductions / Excess shelter expense deduction,Preschool-age children,2254,67.4
+A.17,82,88,Deductions / Excess shelter expense deduction,Elderly individuals,5620,77.9
+A.17,82,88,Deductions / Excess shelter expense deduction,Non-elderly individuals with a disability,2913,79.3
+A.17,82,88,Deductions / Excess shelter expense deduction,Elderly individuals or individuals with a disability,8461,78.4
+A.17,83,106,SNAP benefit (dollars) / Minimum benefit or less,All households,1982,9.2
+A.17,83,106,SNAP benefit (dollars) / Minimum benefit or less,Children,168,2.3
+A.17,83,106,SNAP benefit (dollars) / Minimum benefit or less,School-age children,120,2.0
+A.17,83,106,SNAP benefit (dollars) / Minimum benefit or less,Preschool-age children,52,1.5
+A.17,83,106,SNAP benefit (dollars) / Minimum benefit or less,Elderly individuals,1186,16.4
+A.17,83,106,SNAP benefit (dollars) / Minimum benefit or less,Non-elderly individuals with a disability,326,8.9
+A.17,83,106,SNAP benefit (dollars) / Minimum benefit or less,Elderly individuals or individuals with a disability,1498,13.9
+A.17,83,107,SNAP benefit (dollars) / Greater than the minimum to 100,All households,1660,7.7
+A.17,83,107,SNAP benefit (dollars) / Greater than the minimum to 100,Children,166,2.3
+A.17,83,107,SNAP benefit (dollars) / Greater than the minimum to 100,School-age children,142,2.4
+A.17,83,107,SNAP benefit (dollars) / Greater than the minimum to 100,Preschool-age children,44,1.3
+A.17,83,107,SNAP benefit (dollars) / Greater than the minimum to 100,Elderly individuals,971,13.4
+A.17,83,107,SNAP benefit (dollars) / Greater than the minimum to 100,Non-elderly individuals with a disability,483,13.1
+A.17,83,107,SNAP benefit (dollars) / Greater than the minimum to 100,Elderly individuals or individuals with a disability,1442,13.4
+A.17,83,108,SNAP benefit (dollars) / 101 to 200,All households,2990,13.8
+A.17,83,108,SNAP benefit (dollars) / 101 to 200,Children,319,4.3
+A.17,83,108,SNAP benefit (dollars) / 101 to 200,School-age children,252,4.2
+A.17,83,108,SNAP benefit (dollars) / 101 to 200,Preschool-age children,119,3.6
+A.17,83,108,SNAP benefit (dollars) / 101 to 200,Elderly individuals,1763,24.4
+A.17,83,108,SNAP benefit (dollars) / 101 to 200,Non-elderly individuals with a disability,794,21.6
+A.17,83,108,SNAP benefit (dollars) / 101 to 200,Elderly individuals or individuals with a disability,2538,23.5
+A.17,83,109,SNAP benefit (dollars) / 201 to 300,All households,8105,37.5
+A.17,83,109,SNAP benefit (dollars) / 201 to 300,Children,683,9.3
+A.17,83,109,SNAP benefit (dollars) / 201 to 300,School-age children,489,8.2
+A.17,83,109,SNAP benefit (dollars) / 201 to 300,Preschool-age children,275,8.2
+A.17,83,109,SNAP benefit (dollars) / 201 to 300,Elderly individuals,2674,37.0
+A.17,83,109,SNAP benefit (dollars) / 201 to 300,Non-elderly individuals with a disability,1202,32.7
+A.17,83,109,SNAP benefit (dollars) / 201 to 300,Elderly individuals or individuals with a disability,3860,35.8
+A.17,83,110,SNAP benefit (dollars) / Greater than 300,All households,6858,31.8
+A.17,83,110,SNAP benefit (dollars) / Greater than 300,Children,5991,81.8
+A.17,83,110,SNAP benefit (dollars) / Greater than 300,School-age children,4954,83.2
+A.17,83,110,SNAP benefit (dollars) / Greater than 300,Preschool-age children,2854,85.4
+A.17,83,110,SNAP benefit (dollars) / Greater than 300,Elderly individuals,626,8.7
+A.17,83,110,SNAP benefit (dollars) / Greater than 300,Non-elderly individuals with a disability,869,23.7
+A.17,83,110,SNAP benefit (dollars) / Greater than 300,Elderly individuals or individuals with a disability,1453,13.5
+A.17,83,111,SNAP benefit (dollars) / Minimum benefit,All households,1964,9.1
+A.17,83,111,SNAP benefit (dollars) / Minimum benefit,Children,151,2.1
+A.17,83,111,SNAP benefit (dollars) / Minimum benefit,School-age children,107,1.8
+A.17,83,111,SNAP benefit (dollars) / Minimum benefit,Preschool-age children,45,1.3
+A.17,83,111,SNAP benefit (dollars) / Minimum benefit,Elderly individuals,1184,16.4
+A.17,83,111,SNAP benefit (dollars) / Minimum benefit,Non-elderly individuals with a disability,320,8.7
+A.17,83,111,SNAP benefit (dollars) / Minimum benefit,Elderly individuals or individuals with a disability,1490,13.8
+A.17,83,112,SNAP benefit (dollars) / Maximum benefit,All households,8006,37.1
+A.17,83,112,SNAP benefit (dollars) / Maximum benefit,Children,2449,33.4
+A.17,83,112,SNAP benefit (dollars) / Maximum benefit,School-age children,1788,30.0
+A.17,83,112,SNAP benefit (dollars) / Maximum benefit,Preschool-age children,1215,36.3
+A.17,83,112,SNAP benefit (dollars) / Maximum benefit,Elderly individuals,1622,22.5
+A.17,83,112,SNAP benefit (dollars) / Maximum benefit,Non-elderly individuals with a disability,557,15.2
+A.17,83,112,SNAP benefit (dollars) / Maximum benefit,Elderly individuals or individuals with a disability,2174,20.2
+A.17,83,114,Household size / 1 person,All households,13004,60.2
+A.17,83,114,Household size / 1 person,Children,279,3.8
+A.17,83,114,Household size / 1 person,School-age children,140,2.3
+A.17,83,114,Household size / 1 person,Preschool-age children,140,4.2
+A.17,83,114,Household size / 1 person,Elderly individuals,5968,82.7
+A.17,83,114,Household size / 1 person,Non-elderly individuals with a disability,2458,66.9
+A.17,83,114,Household size / 1 person,Elderly individuals or individuals with a disability,8426,78.1
+A.17,83,115,Household size / 2 people,All households,3587,16.6
+A.17,83,115,Household size / 2 people,Children,2167,29.6
+A.17,83,115,Household size / 2 people,School-age children,1442,24.2
+A.17,83,115,Household size / 2 people,Preschool-age children,794,23.8
+A.17,83,115,Household size / 2 people,Elderly individuals,1071,14.8
+A.17,83,115,Household size / 2 people,Non-elderly individuals with a disability,487,13.3
+A.17,83,115,Household size / 2 people,Elderly individuals or individuals with a disability,1485,13.8
+A.17,83,116,Household size / 3 people,All households,2232,10.3
+A.17,83,116,Household size / 3 people,Children,2134,29.1
+A.17,83,116,Household size / 3 people,School-age children,1782,29.9
+A.17,83,116,Household size / 3 people,Preschool-age children,908,27.2
+A.17,83,116,Household size / 3 people,Elderly individuals,100,1.4
+A.17,83,116,Household size / 3 people,Non-elderly individuals with a disability,304,8.3
+A.17,83,116,Household size / 3 people,Elderly individuals or individuals with a disability,387,3.6
+A.17,83,117,Household size / 4 people,All households,1466,6.8
+A.17,83,117,Household size / 4 people,Children,1443,19.7
+A.17,83,117,Household size / 4 people,School-age children,1311,22.0
+A.17,83,117,Household size / 4 people,Preschool-age children,689,20.6
+A.17,83,117,Household size / 4 people,Elderly individuals,50,0.7
+A.17,83,117,Household size / 4 people,Non-elderly individuals with a disability,215,5.8
+A.17,83,117,Household size / 4 people,Elderly individuals or individuals with a disability,258,2.4
+A.17,83,118,Household size / 5 people,All households,765,3.5
+A.17,83,118,Household size / 5 people,Children,761,10.4
+A.17,83,118,Household size / 5 people,School-age children,743,12.5
+A.17,83,118,Household size / 5 people,Preschool-age children,441,13.2
+A.17,83,118,Household size / 5 people,Elderly individuals,21,0.3
+A.17,83,118,Household size / 5 people,Non-elderly individuals with a disability,114,3.1
+A.17,83,118,Household size / 5 people,Elderly individuals or individuals with a disability,131,1.2
+A.17,83,119,Household size / 6 or more people,All households,541,2.5
+A.17,83,119,Household size / 6 or more people,Children,541,7.4
+A.17,83,119,Household size / 6 or more people,School-age children,538,9.0
+A.17,83,119,Household size / 6 or more people,Preschool-age children,371,11.1
+A.17,83,119,Household size / 6 or more people,Elderly individuals,10,0.1
+A.17,83,119,Household size / 6 or more people,Non-elderly individuals with a disability,97,2.6
+A.17,83,119,Household size / 6 or more people,Elderly individuals or individuals with a disability,102,0.9
+B.3,109,134,Total,All households,21595,
+B.3,109,134,Total,Zero gross income,4153,19.2
+B.3,109,134,Total,1 to 50 percent,3477,16.1
+B.3,109,134,Total,51 to 100 percent,8588,39.8
+B.3,109,134,Total,101 percent or more,5376,24.9
+B.3,109,135,Alabama,All households,367,
+B.3,109,135,Alabama,Zero gross income,67,18.2
+B.3,109,135,Alabama,1 to 50 percent,63,17.3
+B.3,109,135,Alabama,51 to 100 percent,175,47.8
+B.3,109,135,Alabama,101 percent or more,62,16.8
+B.3,109,136,Alaska,All households,26,
+B.3,109,136,Alaska,Zero gross income,8,32.2
+B.3,109,136,Alaska,1 to 50 percent,6,21.7
+B.3,109,136,Alaska,51 to 100 percent,9,36.4
+B.3,109,136,Alaska,101 percent or more,2,9.7
+B.3,109,137,Arizona,All households,442,
+B.3,109,137,Arizona,Zero gross income,144,32.5
+B.3,109,137,Arizona,1 to 50 percent,79,17.8
+B.3,109,137,Arizona,51 to 100 percent,116,26.1
+B.3,109,137,Arizona,101 percent or more,104,23.5
+B.3,109,138,Arkansas,All households,119,
+B.3,109,138,Arkansas,Zero gross income,24,20.0
+B.3,109,138,Arkansas,1 to 50 percent,23,19.2
+B.3,109,138,Arkansas,51 to 100 percent,62,52.0
+B.3,109,138,Arkansas,101 percent or more,11,8.9
+B.3,109,139,California,All households,3080,
+B.3,109,139,California,Zero gross income,566,18.4
+B.3,109,139,California,1 to 50 percent,519,16.9
+B.3,109,139,California,51 to 100 percent,1176,38.2
+B.3,109,139,California,101 percent or more,819,26.6
+B.3,109,140,Colorado,All households,305,
+B.3,109,140,Colorado,Zero gross income,77,25.3
+B.3,109,140,Colorado,1 to 50 percent,56,18.4
+B.3,109,140,Colorado,51 to 100 percent,98,32.3
+B.3,109,140,Colorado,101 percent or more,73,24.0
+B.3,109,141,Connecticut,All households,226,
+B.3,109,141,Connecticut,Zero gross income,40,17.6
+B.3,109,141,Connecticut,1 to 50 percent,27,11.9
+B.3,109,141,Connecticut,51 to 100 percent,84,37.3
+B.3,109,141,Connecticut,101 percent or more,75,33.2
+B.3,109,142,Delaware,All households,57,
+B.3,109,142,Delaware,Zero gross income,12,20.6
+B.3,109,142,Delaware,1 to 50 percent,12,20.9
+B.3,109,142,Delaware,51 to 100 percent,18,31.7
+B.3,109,142,Delaware,101 percent or more,15,26.8
+B.3,109,143,District of Columbia,All households,82,
+B.3,109,143,District of Columbia,Zero gross income,30,36.8
+B.3,109,143,District of Columbia,1 to 50 percent,14,17.5
+B.3,109,143,District of Columbia,51 to 100 percent,24,28.8
+B.3,109,143,District of Columbia,101 percent or more,14,17.0
+B.3,109,144,Florida,All households,1595,
+B.3,109,144,Florida,Zero gross income,288,18.0
+B.3,109,144,Florida,1 to 50 percent,229,14.4
+B.3,109,144,Florida,51 to 100 percent,720,45.1
+B.3,109,144,Florida,101 percent or more,358,22.4
+B.3,109,145,Georgia,All households,659,
+B.3,109,145,Georgia,Zero gross income,119,18.1
+B.3,109,145,Georgia,1 to 50 percent,107,16.3
+B.3,109,145,Georgia,51 to 100 percent,274,41.5
+B.3,109,145,Georgia,101 percent or more,159,24.1
+B.3,109,146,Guam,All households,12,
+B.3,109,146,Guam,Zero gross income,3,22.4
+B.3,109,146,Guam,1 to 50 percent,3,29.7
+B.3,109,146,Guam,51 to 100 percent,3,27.2
+B.3,109,146,Guam,101 percent or more,2,20.6
+B.3,109,147,Hawaii,All households,83,
+B.3,109,147,Hawaii,Zero gross income,13,16.2
+B.3,109,147,Hawaii,1 to 50 percent,22,26.1
+B.3,109,147,Hawaii,51 to 100 percent,36,43.9
+B.3,109,147,Hawaii,101 percent or more,11,13.8
+B.3,109,148,Idaho,All households,65,
+B.3,109,148,Idaho,Zero gross income,10,15.6
+B.3,109,148,Idaho,1 to 50 percent,12,18.7
+B.3,109,148,Idaho,51 to 100 percent,32,49.7
+B.3,109,148,Idaho,101 percent or more,10,16.0
+B.3,109,149,Illinois,All households,1045,
+B.3,109,149,Illinois,Zero gross income,295,28.2
+B.3,109,149,Illinois,1 to 50 percent,111,10.7
+B.3,109,149,Illinois,51 to 100 percent,358,34.3
+B.3,109,149,Illinois,101 percent or more,281,26.9
+B.3,109,150,Indiana,All households,285,
+B.3,109,150,Indiana,Zero gross income,68,23.8
+B.3,109,150,Indiana,1 to 50 percent,60,21.1
+B.3,109,150,Indiana,51 to 100 percent,121,42.5
+B.3,109,150,Indiana,101 percent or more,36,12.7
+B.3,109,151,Iowa,All households,127,
+B.3,109,151,Iowa,Zero gross income,22,17.5
+B.3,109,151,Iowa,1 to 50 percent,19,14.8
+B.3,109,151,Iowa,51 to 100 percent,55,43.5
+B.3,109,151,Iowa,101 percent or more,31,24.2
+B.3,109,152,Kansas,All households,87,
+B.3,109,152,Kansas,Zero gross income,14,15.5
+B.3,109,152,Kansas,1 to 50 percent,14,16.6
+B.3,109,152,Kansas,51 to 100 percent,44,50.1
+B.3,109,152,Kansas,101 percent or more,16,17.8
+B.3,109,153,Kentucky,All households,265,
+B.3,109,153,Kentucky,Zero gross income,60,22.8
+B.3,109,153,Kentucky,1 to 50 percent,45,17.0
+B.3,109,153,Kentucky,51 to 100 percent,109,41.0
+B.3,109,153,Kentucky,101 percent or more,51,19.3
+B.3,109,154,Louisiana,All households,414,
+B.3,109,154,Louisiana,Zero gross income,85,20.4
+B.3,109,154,Louisiana,1 to 50 percent,71,17.1
+B.3,109,154,Louisiana,51 to 100 percent,183,44.2
+B.3,109,154,Louisiana,101 percent or more,76,18.3
+B.3,109,155,Maine,All households,98,
+B.3,109,155,Maine,Zero gross income,15,14.9
+B.3,109,155,Maine,1 to 50 percent,9,9.7
+B.3,109,155,Maine,51 to 100 percent,39,40.0
+B.3,109,155,Maine,101 percent or more,35,35.5
+B.3,109,156,Maryland,All households,363,
+B.3,109,156,Maryland,Zero gross income,70,19.2
+B.3,109,156,Maryland,1 to 50 percent,56,15.6
+B.3,109,156,Maryland,51 to 100 percent,143,39.5
+B.3,109,156,Maryland,101 percent or more,93,25.7
+B.3,109,157,Massachusetts,All households,662,
+B.3,109,157,Massachusetts,Zero gross income,125,18.9
+B.3,109,157,Massachusetts,1 to 50 percent,84,12.7
+B.3,109,157,Massachusetts,51 to 100 percent,225,33.9
+B.3,109,157,Massachusetts,101 percent or more,228,34.4
+B.3,109,158,Michigan,All households,762,
+B.3,109,158,Michigan,Zero gross income,131,17.2
+B.3,109,158,Michigan,1 to 50 percent,80,10.4
+B.3,109,158,Michigan,51 to 100 percent,303,39.7
+B.3,109,158,Michigan,101 percent or more,249,32.6
+B.3,109,159,Minnesota,All households,233,
+B.3,109,159,Minnesota,Zero gross income,27,11.8
+B.3,109,159,Minnesota,1 to 50 percent,51,21.7
+B.3,109,159,Minnesota,51 to 100 percent,85,36.5
+B.3,109,159,Minnesota,101 percent or more,70,30.0
+B.3,109,160,Mississippi,All households,184,
+B.3,109,160,Mississippi,Zero gross income,40,21.7
+B.3,109,160,Mississippi,1 to 50 percent,34,18.6
+B.3,109,160,Mississippi,51 to 100 percent,87,47.5
+B.3,109,160,Mississippi,101 percent or more,22,12.2
+B.3,109,161,Missouri,All households,306,
+B.3,109,161,Missouri,Zero gross income,66,21.6
+B.3,109,161,Missouri,1 to 50 percent,48,15.8
+B.3,109,161,Missouri,51 to 100 percent,140,45.9
+B.3,109,161,Missouri,101 percent or more,51,16.6
+B.3,109,162,Montana,All households,40,
+B.3,109,162,Montana,Zero gross income,6,16.0
+B.3,109,162,Montana,1 to 50 percent,6,15.0
+B.3,109,162,Montana,51 to 100 percent,18,43.6
+B.3,109,162,Montana,101 percent or more,10,25.4
+B.3,109,163,Nebraska,All households,74,
+B.3,109,163,Nebraska,Zero gross income,14,18.2
+B.3,109,163,Nebraska,1 to 50 percent,13,17.9
+B.3,109,163,Nebraska,51 to 100 percent,31,41.0
+B.3,109,163,Nebraska,101 percent or more,17,22.9
+B.3,109,164,Nevada,All households,264,
+B.3,109,164,Nevada,Zero gross income,70,26.4
+B.3,109,164,Nevada,1 to 50 percent,33,12.7
+B.3,109,164,Nevada,51 to 100 percent,80,30.4
+B.3,109,164,Nevada,101 percent or more,80,30.5
+B.3,109,165,New Hampshire,All households,41,
+B.3,109,165,New Hampshire,Zero gross income,5,13.1
+B.3,109,165,New Hampshire,1 to 50 percent,3,6.5
+B.3,109,165,New Hampshire,51 to 100 percent,18,44.5
+B.3,109,165,New Hampshire,101 percent or more,15,35.9
+B.3,109,166,New Jersey,All households,420,
+B.3,109,166,New Jersey,Zero gross income,49,11.7
+B.3,109,166,New Jersey,1 to 50 percent,60,14.2
+B.3,109,166,New Jersey,51 to 100 percent,177,42.2
+B.3,109,166,New Jersey,101 percent or more,134,31.9
+B.3,109,167,New Mexico,All households,233,
+B.3,109,167,New Mexico,Zero gross income,56,23.9
+B.3,109,167,New Mexico,1 to 50 percent,43,18.6
+B.3,109,167,New Mexico,51 to 100 percent,79,33.8
+B.3,109,167,New Mexico,101 percent or more,55,23.7
+B.3,109,168,New York,All households,1627,
+B.3,109,168,New York,Zero gross income,163,10.0
+B.3,109,168,New York,1 to 50 percent,362,22.2
+B.3,109,168,New York,51 to 100 percent,708,43.5
+B.3,109,168,New York,101 percent or more,394,24.2
+B.3,109,169,North Carolina,All households,693,
+B.3,109,169,North Carolina,Zero gross income,117,16.9
+B.3,109,169,North Carolina,1 to 50 percent,106,15.3
+B.3,109,169,North Carolina,51 to 100 percent,235,33.9
+B.3,109,169,North Carolina,101 percent or more,235,34.0
+B.3,109,170,North Dakota,All households,24,
+B.3,109,170,North Dakota,Zero gross income,5,19.2
+B.3,109,170,North Dakota,1 to 50 percent,4,16.1
+B.3,109,170,North Dakota,51 to 100 percent,10,40.3
+B.3,109,170,North Dakota,101 percent or more,6,24.5
+B.3,109,171,Ohio,All households,696,
+B.3,109,171,Ohio,Zero gross income,115,16.6
+B.3,109,171,Ohio,1 to 50 percent,107,15.4
+B.3,109,171,Ohio,51 to 100 percent,319,45.9
+B.3,109,171,Ohio,101 percent or more,154,22.1
+B.3,109,172,Oklahoma,All households,325,
+B.3,109,172,Oklahoma,Zero gross income,73,22.4
+B.3,109,172,Oklahoma,1 to 50 percent,67,20.7
+B.3,109,172,Oklahoma,51 to 100 percent,134,41.1
+B.3,109,172,Oklahoma,101 percent or more,51,15.8
+B.3,109,173,Oregon,All households,419,
+B.3,109,173,Oregon,Zero gross income,92,22.0
+B.3,109,173,Oregon,1 to 50 percent,66,15.7
+B.3,109,173,Oregon,51 to 100 percent,130,31.0
+B.3,109,173,Oregon,101 percent or more,131,31.3
+B.3,109,174,Pennsylvania,All households,1048,
+B.3,109,174,Pennsylvania,Zero gross income,158,15.1
+B.3,109,174,Pennsylvania,1 to 50 percent,109,10.4
+B.3,109,174,Pennsylvania,51 to 100 percent,429,40.9
+B.3,109,174,Pennsylvania,101 percent or more,351,33.5
+B.3,109,175,Rhode Island,All households,89,
+B.3,109,175,Rhode Island,Zero gross income,10,11.5
+B.3,109,175,Rhode Island,1 to 50 percent,10,11.6
+B.3,109,175,Rhode Island,51 to 100 percent,39,43.9
+B.3,109,175,Rhode Island,101 percent or more,29,33.0
+B.3,109,176,South Carolina,All households,273,
+B.3,109,176,South Carolina,Zero gross income,51,18.7
+B.3,109,176,South Carolina,1 to 50 percent,50,18.3
+B.3,109,176,South Carolina,51 to 100 percent,125,46.0
+B.3,109,176,South Carolina,101 percent or more,46,17.0
+B.3,109,177,South Dakota,All households,37,
+B.3,109,177,South Dakota,Zero gross income,9,25.1
+B.3,109,177,South Dakota,1 to 50 percent,5,14.3
+B.3,109,177,South Dakota,51 to 100 percent,14,39.1
+B.3,109,177,South Dakota,101 percent or more,8,21.4
+B.3,109,178,Tennessee,All households,333,
+B.3,109,178,Tennessee,Zero gross income,67,20.2
+B.3,109,178,Tennessee,1 to 50 percent,64,19.2
+B.3,109,178,Tennessee,51 to 100 percent,162,48.6
+B.3,109,178,Tennessee,101 percent or more,40,12.0
+B.3,109,179,Texas,All households,1442,
+B.3,109,179,Texas,Zero gross income,366,25.4
+B.3,109,179,Texas,1 to 50 percent,258,17.9
+B.3,109,179,Texas,51 to 100 percent,559,38.8
+B.3,109,179,Texas,101 percent or more,259,18.0
+B.3,109,180,Utah,All households,82,
+B.3,109,180,Utah,Zero gross income,21,25.6
+B.3,109,180,Utah,1 to 50 percent,17,20.6
+B.3,109,180,Utah,51 to 100 percent,32,38.9
+B.3,109,180,Utah,101 percent or more,12,14.9
+B.3,109,181,Vermont,All households,39,
+B.3,109,181,Vermont,Zero gross income,4,10.9
+B.3,109,181,Vermont,1 to 50 percent,4,9.5
+B.3,109,181,Vermont,51 to 100 percent,16,41.7
+B.3,109,181,Vermont,101 percent or more,15,37.8
+B.3,109,182,Virgin Islands,All households,11,
+B.3,109,182,Virgin Islands,Zero gross income,2,18.7
+B.3,109,182,Virgin Islands,1 to 50 percent,4,36.1
+B.3,109,182,Virgin Islands,51 to 100 percent,3,25.6
+B.3,109,182,Virgin Islands,101 percent or more,2,19.6
+B.3,109,183,Virginia,All households,412,
+B.3,109,183,Virginia,Zero gross income,75,18.1
+B.3,109,183,Virginia,1 to 50 percent,72,17.4
+B.3,109,183,Virginia,51 to 100 percent,162,39.2
+B.3,109,183,Virginia,101 percent or more,104,25.3
+B.3,109,184,Washington,All households,504,
+B.3,109,184,Washington,Zero gross income,100,19.9
+B.3,109,184,Washington,1 to 50 percent,93,18.5
+B.3,109,184,Washington,51 to 100 percent,198,39.2
+B.3,109,184,Washington,101 percent or more,113,22.4
+B.3,109,185,West Virginia,All households,141,
+B.3,109,185,West Virginia,Zero gross income,32,22.4
+B.3,109,185,West Virginia,1 to 50 percent,18,12.6
+B.3,109,185,West Virginia,51 to 100 percent,59,42.2
+B.3,109,185,West Virginia,101 percent or more,32,22.8
+B.3,109,186,Wisconsin,All households,366,
+B.3,109,186,Wisconsin,Zero gross income,71,19.5
+B.3,109,186,Wisconsin,1 to 50 percent,44,12.0
+B.3,109,186,Wisconsin,51 to 100 percent,126,34.5
+B.3,109,186,Wisconsin,101 percent or more,125,34.0
+B.3,109,187,Wyoming,All households,13,
+B.3,109,187,Wyoming,Zero gross income,3,21.0
+B.3,109,187,Wyoming,1 to 50 percent,2,17.2
+B.3,109,187,Wyoming,51 to 100 percent,6,45.6
+B.3,109,187,Wyoming,101 percent or more,2,16.3
+B.5,111,205,Total,Children,7327,33.9
+B.5,111,205,Total,Elderly individuals,7219,33.4
+B.5,111,205,Total,Non-elderly individuals with a disability,3675,17.0
+B.5,111,205,Total,Elderly individuals or individuals with a disability,10790,50.0
+B.5,111,205,Total,Single adults with children,4459,20.6
+B.5,111,205,Total,Adults age 18–52 without a disability in childless households,4045,18.7
+B.5,111,206,Alabama,Children,154,42.0
+B.5,111,206,Alabama,Elderly individuals,106,28.9
+B.5,111,206,Alabama,Non-elderly individuals with a disability,77,20.9
+B.5,111,206,Alabama,Elderly individuals or individuals with a disability,181,49.4
+B.5,111,206,Alabama,Single adults with children,114,31.1
+B.5,111,206,Alabama,Adults age 18–52 without a disability in childless households,47,12.7
+B.5,111,207,Alaska,Children,9,33.8
+B.5,111,207,Alaska,Elderly individuals,7,29.2
+B.5,111,207,Alaska,Non-elderly individuals with a disability,3,10.9
+B.5,111,207,Alaska,Elderly individuals or individuals with a disability,10,39.9
+B.5,111,207,Alaska,Single adults with children,4,14.7
+B.5,111,207,Alaska,Adults age 18–52 without a disability in childless households,7,29.2
+B.5,111,208,Arizona,Children,165,37.2
+B.5,111,208,Arizona,Elderly individuals,118,26.7
+B.5,111,208,Arizona,Non-elderly individuals with a disability,50,11.3
+B.5,111,208,Arizona,Elderly individuals or individuals with a disability,164,37.1
+B.5,111,208,Arizona,Single adults with children,105,23.8
+B.5,111,208,Arizona,Adults age 18–52 without a disability in childless households,117,26.4
+B.5,111,209,Arkansas,Children,41,34.6
+B.5,111,209,Arkansas,Elderly individuals,35,29.6
+B.5,111,209,Arkansas,Non-elderly individuals with a disability,32,26.8
+B.5,111,209,Arkansas,Elderly individuals or individuals with a disability,67,56.1
+B.5,111,209,Arkansas,Single adults with children,26,21.3
+B.5,111,209,Arkansas,Adults age 18–52 without a disability in childless households,18,15.0
+B.5,111,210,California,Children,843,27.4
+B.5,111,210,California,Elderly individuals,1136,36.9
+B.5,111,210,California,Non-elderly individuals with a disability,276,9.0
+B.5,111,210,California,Elderly individuals or individuals with a disability,1405,45.6
+B.5,111,210,California,Single adults with children,444,14.4
+B.5,111,210,California,Adults age 18–52 without a disability in childless households,832,27.0
+B.5,111,211,Colorado,Children,104,34.2
+B.5,111,211,Colorado,Elderly individuals,85,28.0
+B.5,111,211,Colorado,Non-elderly individuals with a disability,38,12.5
+B.5,111,211,Colorado,Elderly individuals or individuals with a disability,123,40.3
+B.5,111,211,Colorado,Single adults with children,66,21.7
+B.5,111,211,Colorado,Adults age 18–52 without a disability in childless households,84,27.5
+B.5,111,212,Connecticut,Children,57,25.4
+B.5,111,212,Connecticut,Elderly individuals,81,36.0
+B.5,111,212,Connecticut,Non-elderly individuals with a disability,45,19.7
+B.5,111,212,Connecticut,Elderly individuals or individuals with a disability,125,55.1
+B.5,111,212,Connecticut,Single adults with children,34,15.2
+B.5,111,212,Connecticut,Adults age 18–52 without a disability in childless households,45,19.8
+B.5,111,213,Delaware,Children,23,40.6
+B.5,111,213,Delaware,Elderly individuals,17,29.3
+B.5,111,213,Delaware,Non-elderly individuals with a disability,7,12.5
+B.5,111,213,Delaware,Elderly individuals or individuals with a disability,23,41.4
+B.5,111,213,Delaware,Single adults with children,17,29.3
+B.5,111,213,Delaware,Adults age 18–52 without a disability in childless households,11,19.2
+B.5,111,215,District of Columbia,Children,24,28.8
+B.5,111,215,District of Columbia,Elderly individuals,23,28.2
+B.5,111,215,District of Columbia,Non-elderly individuals with a disability,11,13.8
+B.5,111,215,District of Columbia,Elderly individuals or individuals with a disability,34,42.0
+B.5,111,215,District of Columbia,Single adults with children,19,22.7
+B.5,111,215,District of Columbia,Adults age 18–52 without a disability in childless households,25,30.0
+B.5,111,216,Florida,Children,516,32.3
+B.5,111,216,Florida,Elderly individuals,650,40.8
+B.5,111,216,Florida,Non-elderly individuals with a disability,217,13.6
+B.5,111,216,Florida,Elderly individuals or individuals with a disability,859,53.9
+B.5,111,216,Florida,Single adults with children,240,15.0
+B.5,111,216,Florida,Adults age 18–52 without a disability in childless households,243,15.2
+B.5,111,217,Georgia,Children,262,39.7
+B.5,111,217,Georgia,Elderly individuals,226,34.4
+B.5,111,217,Georgia,Non-elderly individuals with a disability,116,17.6
+B.5,111,217,Georgia,Elderly individuals or individuals with a disability,339,51.5
+B.5,111,217,Georgia,Single adults with children,183,27.7
+B.5,111,217,Georgia,Adults age 18–52 without a disability in childless households,79,12.0
+B.5,111,218,Guam,Children,6,48.0
+B.5,111,218,Guam,Elderly individuals,3,29.0
+B.5,111,218,Guam,Non-elderly individuals with a disability,1,4.9
+B.5,111,218,Guam,Elderly individuals or individuals with a disability,4,34.0
+B.5,111,218,Guam,Single adults with children,3,22.7
+B.5,111,218,Guam,Adults age 18–52 without a disability in childless households,2,18.3
+B.5,111,219,Hawaii,Children,26,31.1
+B.5,111,219,Hawaii,Elderly individuals,34,40.5
+B.5,111,219,Hawaii,Non-elderly individuals with a disability,9,11.0
+B.5,111,219,Hawaii,Elderly individuals or individuals with a disability,43,51.3
+B.5,111,219,Hawaii,Single adults with children,17,20.5
+B.5,111,219,Hawaii,Adults age 18–52 without a disability in childless households,14,16.6
+B.5,111,220,Idaho,Children,24,37.0
+B.5,111,220,Idaho,Elderly individuals,19,28.5
+B.5,111,220,Idaho,Non-elderly individuals with a disability,15,23.4
+B.5,111,220,Idaho,Elderly individuals or individuals with a disability,33,51.3
+B.5,111,220,Idaho,Single adults with children,14,21.9
+B.5,111,220,Idaho,Adults age 18–52 without a disability in childless households,9,14.6
+B.5,111,221,Illinois,Children,358,34.2
+B.5,111,221,Illinois,Elderly individuals,313,30.0
+B.5,111,221,Illinois,Non-elderly individuals with a disability,148,14.2
+B.5,111,221,Illinois,Elderly individuals or individuals with a disability,455,43.5
+B.5,111,221,Illinois,Single adults with children,224,21.4
+B.5,111,221,Illinois,Adults age 18–52 without a disability in childless households,245,23.4
+B.5,111,222,Indiana,Children,115,40.3
+B.5,111,222,Indiana,Elderly individuals,65,22.9
+B.5,111,222,Indiana,Non-elderly individuals with a disability,60,21.1
+B.5,111,222,Indiana,Elderly individuals or individuals with a disability,124,43.6
+B.5,111,222,Indiana,Single adults with children,81,28.6
+B.5,111,222,Indiana,Adults age 18–52 without a disability in childless households,56,19.7
+B.5,111,223,Iowa,Children,47,36.7
+B.5,111,223,Iowa,Elderly individuals,33,26.1
+B.5,111,223,Iowa,Non-elderly individuals with a disability,31,24.5
+B.5,111,223,Iowa,Elderly individuals or individuals with a disability,63,49.7
+B.5,111,223,Iowa,Single adults with children,28,22.4
+B.5,111,223,Iowa,Adults age 18–52 without a disability in childless households,23,18.1
+B.5,111,224,Kansas,Children,33,37.7
+B.5,111,224,Kansas,Elderly individuals,24,27.8
+B.5,111,224,Kansas,Non-elderly individuals with a disability,23,26.6
+B.5,111,224,Kansas,Elderly individuals or individuals with a disability,47,53.9
+B.5,111,224,Kansas,Single adults with children,19,21.8
+B.5,111,224,Kansas,Adults age 18–52 without a disability in childless households,11,12.5
+B.5,111,225,Kentucky,Children,108,40.7
+B.5,111,225,Kentucky,Elderly individuals,74,27.9
+B.5,111,225,Kentucky,Non-elderly individuals with a disability,64,24.2
+B.5,111,225,Kentucky,Elderly individuals or individuals with a disability,136,51.2
+B.5,111,225,Kentucky,Single adults with children,66,24.9
+B.5,111,225,Kentucky,Adults age 18–52 without a disability in childless households,43,16.3
+B.5,111,226,Louisiana,Children,177,42.9
+B.5,111,226,Louisiana,Elderly individuals,118,28.6
+B.5,111,226,Louisiana,Non-elderly individuals with a disability,77,18.7
+B.5,111,226,Louisiana,Elderly individuals or individuals with a disability,195,47.1
+B.5,111,226,Louisiana,Single adults with children,146,35.3
+B.5,111,226,Louisiana,Adults age 18–52 without a disability in childless households,64,15.4
+B.5,111,227,Maine,Children,26,26.1
+B.5,111,227,Maine,Elderly individuals,35,35.9
+B.5,111,227,Maine,Non-elderly individuals with a disability,25,25.2
+B.5,111,227,Maine,Elderly individuals or individuals with a disability,59,60.3
+B.5,111,227,Maine,Single adults with children,14,14.2
+B.5,111,227,Maine,Adults age 18–52 without a disability in childless households,18,18.3
+B.5,111,228,Maryland,Children,127,35.1
+B.5,111,228,Maryland,Elderly individuals,137,37.7
+B.5,111,228,Maryland,Non-elderly individuals with a disability,59,16.3
+B.5,111,228,Maryland,Elderly individuals or individuals with a disability,195,53.8
+B.5,111,228,Maryland,Single adults with children,80,22.1
+B.5,111,228,Maryland,Adults age 18–52 without a disability in childless households,46,12.6
+B.5,111,229,Massachusetts,Children,166,25.1
+B.5,111,229,Massachusetts,Elderly individuals,236,35.7
+B.5,111,229,Massachusetts,Non-elderly individuals with a disability,133,20.1
+B.5,111,229,Massachusetts,Elderly individuals or individuals with a disability,368,55.6
+B.5,111,229,Massachusetts,Single adults with children,104,15.7
+B.5,111,229,Massachusetts,Adults age 18–52 without a disability in childless households,140,21.2
+B.5,111,230,Michigan,Children,230,30.2
+B.5,111,230,Michigan,Elderly individuals,230,30.1
+B.5,111,230,Michigan,Non-elderly individuals with a disability,173,22.7
+B.5,111,230,Michigan,Elderly individuals or individuals with a disability,396,51.9
+B.5,111,230,Michigan,Single adults with children,132,17.3
+B.5,111,230,Michigan,Adults age 18–52 without a disability in childless households,160,20.9
+B.5,111,231,Minnesota,Children,75,32.1
+B.5,111,231,Minnesota,Elderly individuals,73,31.5
+B.5,111,231,Minnesota,Non-elderly individuals with a disability,44,18.7
+B.5,111,231,Minnesota,Elderly individuals or individuals with a disability,117,50.1
+B.5,111,231,Minnesota,Single adults with children,40,17.3
+B.5,111,231,Minnesota,Adults age 18–52 without a disability in childless households,45,19.4
+B.5,111,232,Mississippi,Children,75,41.0
+B.5,111,232,Mississippi,Elderly individuals,48,26.1
+B.5,111,232,Mississippi,Non-elderly individuals with a disability,44,23.9
+B.5,111,232,Mississippi,Elderly individuals or individuals with a disability,91,49.5
+B.5,111,232,Mississippi,Single adults with children,41,22.2
+B.5,111,232,Mississippi,Adults age 18–52 without a disability in childless households,25,13.8
+B.5,111,233,Missouri,Children,124,40.6
+B.5,111,233,Missouri,Elderly individuals,82,26.7
+B.5,111,233,Missouri,Non-elderly individuals with a disability,82,26.9
+B.5,111,233,Missouri,Elderly individuals or individuals with a disability,163,53.3
+B.5,111,233,Missouri,Single adults with children,92,30.2
+B.5,111,233,Missouri,Adults age 18–52 without a disability in childless households,38,12.4
+B.5,111,234,Montana,Children,14,35.4
+B.5,111,234,Montana,Elderly individuals,15,37.5
+B.5,111,234,Montana,Non-elderly individuals with a disability,7,17.9
+B.5,111,234,Montana,Elderly individuals or individuals with a disability,22,54.6
+B.5,111,234,Montana,Single adults with children,10,24.4
+B.5,111,234,Montana,Adults age 18–52 without a disability in childless households,6,14.1
+B.5,111,235,Nebraska,Children,27,36.3
+B.5,111,235,Nebraska,Elderly individuals,20,26.7
+B.5,111,235,Nebraska,Non-elderly individuals with a disability,14,18.3
+B.5,111,235,Nebraska,Elderly individuals or individuals with a disability,33,44.8
+B.5,111,235,Nebraska,Single adults with children,17,22.7
+B.5,111,235,Nebraska,Adults age 18–52 without a disability in childless households,15,20.7
+B.5,111,236,Nevada,Children,88,33.4
+B.5,111,236,Nevada,Elderly individuals,72,27.2
+B.5,111,236,Nevada,Non-elderly individuals with a disability,30,11.3
+B.5,111,236,Nevada,Elderly individuals or individuals with a disability,100,37.9
+B.5,111,236,Nevada,Single adults with children,58,22.2
+B.5,111,236,Nevada,Adults age 18–52 without a disability in childless households,76,28.9
+B.5,111,237,New Hampshire,Children,13,31.3
+B.5,111,237,New Hampshire,Elderly individuals,14,34.5
+B.5,111,237,New Hampshire,Non-elderly individuals with a disability,13,30.9
+B.5,111,237,New Hampshire,Elderly individuals or individuals with a disability,27,65.0
+B.5,111,237,New Hampshire,Single adults with children,9,21.4
+B.5,111,237,New Hampshire,Adults age 18–52 without a disability in childless households,5,12.0
+B.5,111,238,New Jersey,Children,157,37.3
+B.5,111,238,New Jersey,Elderly individuals,179,42.6
+B.5,111,238,New Jersey,Non-elderly individuals with a disability,62,14.7
+B.5,111,238,New Jersey,Elderly individuals or individuals with a disability,238,56.8
+B.5,111,238,New Jersey,Single adults with children,91,21.6
+B.5,111,238,New Jersey,Adults age 18–52 without a disability in childless households,44,10.5
+B.5,111,239,New Mexico,Children,73,31.3
+B.5,111,239,New Mexico,Elderly individuals,58,24.9
+B.5,111,239,New Mexico,Non-elderly individuals with a disability,30,13.0
+B.5,111,239,New Mexico,Elderly individuals or individuals with a disability,88,37.6
+B.5,111,239,New Mexico,Single adults with children,48,20.6
+B.5,111,239,New Mexico,Adults age 18–52 without a disability in childless households,70,30.2
+B.5,111,240,New York,Children,413,25.4
+B.5,111,240,New York,Elderly individuals,694,42.7
+B.5,111,240,New York,Non-elderly individuals with a disability,284,17.4
+B.5,111,240,New York,Elderly individuals or individuals with a disability,966,59.4
+B.5,111,240,New York,Single adults with children,245,15.1
+B.5,111,240,New York,Adults age 18–52 without a disability in childless households,281,17.3
+B.5,111,241,North Carolina,Children,286,41.3
+B.5,111,241,North Carolina,Elderly individuals,216,31.2
+B.5,111,241,North Carolina,Non-elderly individuals with a disability,130,18.8
+B.5,111,241,North Carolina,Elderly individuals or individuals with a disability,345,49.8
+B.5,111,241,North Carolina,Single adults with children,182,26.3
+B.5,111,241,North Carolina,Adults age 18–52 without a disability in childless households,92,13.3
+B.5,111,242,North Dakota,Children,9,39.0
+B.5,111,242,North Dakota,Elderly individuals,6,25.3
+B.5,111,242,North Dakota,Non-elderly individuals with a disability,5,22.5
+B.5,111,242,North Dakota,Elderly individuals or individuals with a disability,12,47.4
+B.5,111,242,North Dakota,Single adults with children,6,26.3
+B.5,111,242,North Dakota,Adults age 18–52 without a disability in childless households,4,15.6
+B.5,111,243,Ohio,Children,243,34.9
+B.5,111,243,Ohio,Elderly individuals,225,32.4
+B.5,111,243,Ohio,Non-elderly individuals with a disability,181,25.9
+B.5,111,243,Ohio,Elderly individuals or individuals with a disability,399,57.4
+B.5,111,243,Ohio,Single adults with children,166,23.9
+B.5,111,243,Ohio,Adults age 18–52 without a disability in childless households,100,14.4
+B.5,111,244,Oklahoma,Children,126,38.9
+B.5,111,244,Oklahoma,Elderly individuals,79,24.4
+B.5,111,244,Oklahoma,Non-elderly individuals with a disability,54,16.7
+B.5,111,244,Oklahoma,Elderly individuals or individuals with a disability,132,40.5
+B.5,111,244,Oklahoma,Single adults with children,80,24.7
+B.5,111,244,Oklahoma,Adults age 18–52 without a disability in childless households,75,23.0
+B.5,111,245,Oregon,Children,115,27.3
+B.5,111,245,Oregon,Elderly individuals,130,31.1
+B.5,111,245,Oregon,Non-elderly individuals with a disability,55,13.1
+B.5,111,245,Oregon,Elderly individuals or individuals with a disability,182,43.5
+B.5,111,245,Oregon,Single adults with children,72,17.1
+B.5,111,245,Oregon,Adults age 18–52 without a disability in childless households,114,27.2
+B.5,111,246,Pennsylvania,Children,321,30.6
+B.5,111,246,Pennsylvania,Elderly individuals,365,34.8
+B.5,111,246,Pennsylvania,Non-elderly individuals with a disability,241,23.0
+B.5,111,246,Pennsylvania,Elderly individuals or individuals with a disability,598,57.1
+B.5,111,246,Pennsylvania,Single adults with children,204,19.5
+B.5,111,246,Pennsylvania,Adults age 18–52 without a disability in childless households,185,17.6
+B.5,111,247,Rhode Island,Children,23,25.8
+B.5,111,247,Rhode Island,Elderly individuals,33,37.2
+B.5,111,247,Rhode Island,Non-elderly individuals with a disability,23,26.1
+B.5,111,247,Rhode Island,Elderly individuals or individuals with a disability,55,62.4
+B.5,111,247,Rhode Island,Single adults with children,16,17.7
+B.5,111,247,Rhode Island,Adults age 18–52 without a disability in childless households,13,14.9
+B.5,111,248,South Carolina,Children,121,44.4
+B.5,111,248,South Carolina,Elderly individuals,88,32.2
+B.5,111,248,South Carolina,Non-elderly individuals with a disability,53,19.6
+B.5,111,248,South Carolina,Elderly individuals or individuals with a disability,140,51.2
+B.5,111,248,South Carolina,Single adults with children,90,32.9
+B.5,111,248,South Carolina,Adults age 18–52 without a disability in childless households,25,9.2
+B.5,111,249,South Dakota,Children,15,39.7
+B.5,111,249,South Dakota,Elderly individuals,10,26.1
+B.5,111,249,South Dakota,Non-elderly individuals with a disability,8,21.1
+B.5,111,249,South Dakota,Elderly individuals or individuals with a disability,17,46.6
+B.5,111,249,South Dakota,Single adults with children,7,19.0
+B.5,111,249,South Dakota,Adults age 18–52 without a disability in childless households,6,17.6
+B.5,111,250,Tennessee,Children,136,40.9
+B.5,111,250,Tennessee,Elderly individuals,93,27.9
+B.5,111,250,Tennessee,Non-elderly individuals with a disability,79,23.8
+B.5,111,250,Tennessee,Elderly individuals or individuals with a disability,170,51.0
+B.5,111,250,Tennessee,Single adults with children,104,31.1
+B.5,111,250,Tennessee,Adults age 18–52 without a disability in childless households,50,14.9
+B.5,111,251,Texas,Children,704,48.8
+B.5,111,251,Texas,Elderly individuals,432,30.0
+B.5,111,251,Texas,Non-elderly individuals with a disability,240,16.6
+B.5,111,251,Texas,Elderly individuals or individuals with a disability,670,46.5
+B.5,111,251,Texas,Single adults with children,374,26.0
+B.5,111,251,Texas,Adults age 18–52 without a disability in childless households,139,9.7
+B.5,111,252,Utah,Children,30,36.7
+B.5,111,252,Utah,Elderly individuals,18,22.3
+B.5,111,252,Utah,Non-elderly individuals with a disability,15,17.8
+B.5,111,252,Utah,Elderly individuals or individuals with a disability,32,39.6
+B.5,111,252,Utah,Single adults with children,20,24.0
+B.5,111,252,Utah,Adults age 18–52 without a disability in childless households,21,25.6
+B.5,111,253,Vermont,Children,10,25.1
+B.5,111,253,Vermont,Elderly individuals,16,41.3
+B.5,111,253,Vermont,Non-elderly individuals with a disability,10,25.8
+B.5,111,253,Vermont,Elderly individuals or individuals with a disability,26,65.8
+B.5,111,253,Vermont,Single adults with children,5,14.1
+B.5,111,253,Vermont,Adults age 18–52 without a disability in childless households,5,13.0
+B.5,111,254,Virgin Islands,Children,4,40.4
+B.5,111,254,Virgin Islands,Elderly individuals,4,36.6
+B.5,111,254,Virgin Islands,Non-elderly individuals with a disability,0,2.4
+B.5,111,254,Virgin Islands,Elderly individuals or individuals with a disability,4,39.0
+B.5,111,254,Virgin Islands,Single adults with children,3,29.6
+B.5,111,254,Virgin Islands,Adults age 18–52 without a disability in childless households,2,17.1
+B.5,111,255,Virginia,Children,163,39.5
+B.5,111,255,Virginia,Elderly individuals,131,31.9
+B.5,111,255,Virginia,Non-elderly individuals with a disability,76,18.5
+B.5,111,255,Virginia,Elderly individuals or individuals with a disability,206,50.0
+B.5,111,255,Virginia,Single adults with children,102,24.8
+B.5,111,255,Virginia,Adults age 18–52 without a disability in childless households,52,12.6
+B.5,111,256,Washington,Children,145,28.7
+B.5,111,256,Washington,Elderly individuals,157,31.2
+B.5,111,256,Washington,Non-elderly individuals with a disability,98,19.5
+B.5,111,256,Washington,Elderly individuals or individuals with a disability,253,50.1
+B.5,111,256,Washington,Single adults with children,85,16.8
+B.5,111,256,Washington,Adults age 18–52 without a disability in childless households,118,23.4
+B.5,111,257,West Virginia,Children,42,29.6
+B.5,111,257,West Virginia,Elderly individuals,48,34.0
+B.5,111,257,West Virginia,Non-elderly individuals with a disability,34,24.1
+B.5,111,257,West Virginia,Elderly individuals or individuals with a disability,81,57.2
+B.5,111,257,West Virginia,Single adults with children,25,17.5
+B.5,111,257,West Virginia,Adults age 18–52 without a disability in childless households,25,17.6
+B.5,111,258,Wisconsin,Children,130,35.4
+B.5,111,258,Wisconsin,Elderly individuals,102,27.8
+B.5,111,258,Wisconsin,Non-elderly individuals with a disability,70,19.0
+B.5,111,258,Wisconsin,Elderly individuals or individuals with a disability,170,46.4
+B.5,111,258,Wisconsin,Single adults with children,83,22.7
+B.5,111,258,Wisconsin,Adults age 18–52 without a disability in childless households,75,20.3
+B.5,111,259,Wyoming,Children,6,44.0
+B.5,111,259,Wyoming,Elderly individuals,3,22.9
+B.5,111,259,Wyoming,Non-elderly individuals with a disability,3,20.2
+B.5,111,259,Wyoming,Elderly individuals or individuals with a disability,6,42.7
+B.5,111,259,Wyoming,Single adults with children,4,31.4
+B.5,111,259,Wyoming,Adults age 18–52 without a disability in childless households,2,14.8
+B.11,117,274,Total,All households,21595,
+B.11,117,274,Total,Heating/cooling SUA,13617,63.1
+B.11,117,274,Total,Another SUA,1843,8.5
+B.11,117,274,Total,No SUA,5832,27.0
+B.11,117,275,Alabama,All households,367,
+B.11,117,275,Alabama,Heating/cooling SUA,244,66.4
+B.11,117,275,Alabama,Another SUA,20,5.5
+B.11,117,275,Alabama,No SUA,103,28.1
+B.11,117,276,Alaska,All households,26,
+B.11,117,276,Alaska,Heating/cooling SUA,8,33.2
+B.11,117,276,Alaska,Another SUA,7,26.3
+B.11,117,276,Alaska,No SUA,10,40.5
+B.11,117,277,Arizona,All households,442,
+B.11,117,277,Arizona,Heating/cooling SUA,195,44.0
+B.11,117,277,Arizona,Another SUA,69,15.6
+B.11,117,277,Arizona,No SUA,177,40.1
+B.11,117,278,Arkansas,All households,119,
+B.11,117,278,Arkansas,Heating/cooling SUA,69,58.0
+B.11,117,278,Arkansas,Another SUA,4,3.5
+B.11,117,278,Arkansas,No SUA,46,38.5
+B.11,117,279,California,All households,3080,
+B.11,117,279,California,Heating/cooling SUA,2199,71.4
+B.11,117,279,California,Another SUA,168,5.4
+B.11,117,279,California,No SUA,714,23.2
+B.11,117,280,Colorado,All households,305,
+B.11,117,280,Colorado,Heating/cooling SUA,147,48.1
+B.11,117,280,Colorado,Another SUA,53,17.4
+B.11,117,280,Colorado,No SUA,105,34.5
+B.11,117,281,Connecticut,All households,226,
+B.11,117,281,Connecticut,Heating/cooling SUA,182,80.4
+B.11,117,281,Connecticut,Another SUA,3,1.4
+B.11,117,281,Connecticut,No SUA,41,18.2
+B.11,117,282,Delaware,All households,57,
+B.11,117,282,Delaware,Heating/cooling SUA,26,46.2
+B.11,117,282,Delaware,Another SUA,2,3.8
+B.11,117,282,Delaware,No SUA,28,50.0
+B.11,117,283,District of Columbia,All households,82,
+B.11,117,283,District of Columbia,Heating/cooling SUA,43,53.2
+B.11,117,283,District of Columbia,Another SUA,1,0.7
+B.11,117,283,District of Columbia,No SUA,38,46.0
+B.11,117,284,Florida,All households,1595,
+B.11,117,284,Florida,Heating/cooling SUA,736,46.2
+B.11,117,284,Florida,Another SUA,260,16.3
+B.11,117,284,Florida,No SUA,599,37.5
+B.11,117,285,Georgia,All households,659,
+B.11,117,285,Georgia,Heating/cooling SUA,386,58.6
+B.11,117,285,Georgia,Another SUA,44,6.7
+B.11,117,285,Georgia,No SUA,229,34.7
+B.11,117,286,Guam,All households,12,
+B.11,117,286,Guam,Heating/cooling SUA,0,0.1
+B.11,117,286,Guam,Another SUA,6,47.9
+B.11,117,286,Guam,No SUA,6,52.0
+B.11,117,287,Hawaii,All households,83,
+B.11,117,287,Hawaii,Heating/cooling SUA,1,1.1
+B.11,117,287,Hawaii,Another SUA,34,41.5
+B.11,117,287,Hawaii,No SUA,48,57.4
+B.11,117,288,Idaho,All households,65,
+B.11,117,288,Idaho,Heating/cooling SUA,43,65.8
+B.11,117,288,Idaho,Another SUA,7,11.3
+B.11,117,288,Idaho,No SUA,15,23.0
+B.11,117,289,Illinois,All households,1045,
+B.11,117,289,Illinois,Heating/cooling SUA,528,50.5
+B.11,117,289,Illinois,Another SUA,152,14.5
+B.11,117,289,Illinois,No SUA,366,35.0
+B.11,117,290,Indiana,All households,285,
+B.11,117,290,Indiana,Heating/cooling SUA,152,53.3
+B.11,117,290,Indiana,Another SUA,8,2.7
+B.11,117,290,Indiana,No SUA,125,44.0
+B.11,117,291,Iowa,All households,127,
+B.11,117,291,Iowa,Heating/cooling SUA,76,59.8
+B.11,117,291,Iowa,Another SUA,10,8.1
+B.11,117,291,Iowa,No SUA,41,32.0
+B.11,117,292,Kansas,All households,87,
+B.11,117,292,Kansas,Heating/cooling SUA,59,67.5
+B.11,117,292,Kansas,Another SUA,9,10.2
+B.11,117,292,Kansas,No SUA,19,22.3
+B.11,117,293,Kentucky,All households,265,
+B.11,117,293,Kentucky,Heating/cooling SUA,166,62.6
+B.11,117,293,Kentucky,Another SUA,11,4.2
+B.11,117,293,Kentucky,No SUA,80,30.2
+B.11,117,294,Louisiana,All households,414,
+B.11,117,294,Louisiana,Heating/cooling SUA,268,64.9
+B.11,117,294,Louisiana,Another SUA,26,6.3
+B.11,117,294,Louisiana,No SUA,119,28.8
+B.11,117,295,Maine,All households,98,
+B.11,117,295,Maine,Heating/cooling SUA,60,61.7
+B.11,117,295,Maine,Another SUA,16,16.5
+B.11,117,295,Maine,No SUA,21,21.8
+B.11,117,296,Maryland,All households,363,
+B.11,117,296,Maryland,Heating/cooling SUA,286,79.0
+B.11,117,296,Maryland,Another SUA,7,1.9
+B.11,117,296,Maryland,No SUA,57,15.8
+B.11,117,297,Massachusetts,All households,662,
+B.11,117,297,Massachusetts,Heating/cooling SUA,394,59.5
+B.11,117,297,Massachusetts,Another SUA,108,16.3
+B.11,117,297,Massachusetts,No SUA,160,24.2
+B.11,117,298,Michigan,All households,762,
+B.11,117,298,Michigan,Heating/cooling SUA,549,72.0
+B.11,117,298,Michigan,Another SUA,45,5.9
+B.11,117,298,Michigan,No SUA,155,20.3
+B.11,117,299,Minnesota,All households,233,
+B.11,117,299,Minnesota,Heating/cooling SUA,128,55.0
+B.11,117,299,Minnesota,Another SUA,33,14.1
+B.11,117,299,Minnesota,No SUA,49,20.9
+B.11,117,300,Mississippi,All households,184,
+B.11,117,300,Mississippi,Heating/cooling SUA,79,42.9
+B.11,117,300,Mississippi,Another SUA,2,1.0
+B.11,117,300,Mississippi,No SUA,74,40.1
+B.11,117,301,Missouri,All households,306,
+B.11,117,301,Missouri,Heating/cooling SUA,201,65.7
+B.11,117,301,Missouri,Another SUA,24,8.0
+B.11,117,301,Missouri,No SUA,80,26.3
+B.11,117,302,Montana,All households,40,
+B.11,117,302,Montana,Heating/cooling SUA,23,58.1
+B.11,117,302,Montana,Another SUA,2,5.3
+B.11,117,302,Montana,No SUA,15,36.6
+B.11,117,303,Nebraska,All households,74,
+B.11,117,303,Nebraska,Heating/cooling SUA,51,67.9
+B.11,117,303,Nebraska,Another SUA,8,10.3
+B.11,117,303,Nebraska,No SUA,16,21.8
+B.11,117,304,Nevada,All households,264,
+B.11,117,304,Nevada,Heating/cooling SUA,123,46.6
+B.11,117,304,Nevada,Another SUA,22,8.3
+B.11,117,304,Nevada,No SUA,119,45.1
+B.11,117,305,New Hampshire,All households,41,
+B.11,117,305,New Hampshire,Heating/cooling SUA,27,65.4
+B.11,117,305,New Hampshire,Another SUA,6,14.1
+B.11,117,305,New Hampshire,No SUA,9,20.5
+B.11,117,306,New Jersey,All households,420,
+B.11,117,306,New Jersey,Heating/cooling SUA,369,87.9
+B.11,117,306,New Jersey,Another SUA,3,0.8
+B.11,117,306,New Jersey,No SUA,44,10.5
+B.11,117,307,New Mexico,All households,233,
+B.11,117,307,New Mexico,Heating/cooling SUA,136,58.2
+B.11,117,307,New Mexico,Another SUA,16,7.0
+B.11,117,307,New Mexico,No SUA,81,34.8
+B.11,117,308,New York,All households,1627,
+B.11,117,308,New York,Heating/cooling SUA,1273,78.3
+B.11,117,308,New York,Another SUA,87,5.3
+B.11,117,308,New York,No SUA,195,12.0
+B.11,117,309,North Carolina,All households,693,
+B.11,117,309,North Carolina,Heating/cooling SUA,437,63.0
+B.11,117,309,North Carolina,Another SUA,56,8.1
+B.11,117,309,North Carolina,No SUA,179,25.8
+B.11,117,310,North Dakota,All households,24,
+B.11,117,310,North Dakota,Heating/cooling SUA,16,64.1
+B.11,117,310,North Dakota,Another SUA,3,12.3
+B.11,117,310,North Dakota,No SUA,6,23.5
+B.11,117,311,Ohio,All households,696,
+B.11,117,311,Ohio,Heating/cooling SUA,429,61.6
+B.11,117,311,Ohio,Another SUA,38,5.4
+B.11,117,311,Ohio,No SUA,229,32.9
+B.11,117,312,Oklahoma,All households,325,
+B.11,117,312,Oklahoma,Heating/cooling SUA,189,58.3
+B.11,117,312,Oklahoma,Another SUA,19,5.8
+B.11,117,312,Oklahoma,No SUA,117,35.9
+B.11,117,313,Oregon,All households,419,
+B.11,117,313,Oregon,Heating/cooling SUA,282,67.3
+B.11,117,313,Oregon,Another SUA,23,5.4
+B.11,117,313,Oregon,No SUA,115,27.3
+B.11,117,314,Pennsylvania,All households,1048,
+B.11,117,314,Pennsylvania,Heating/cooling SUA,876,83.6
+B.11,117,314,Pennsylvania,Another SUA,18,1.7
+B.11,117,314,Pennsylvania,No SUA,138,13.2
+B.11,117,315,Rhode Island,All households,89,
+B.11,117,315,Rhode Island,Heating/cooling SUA,83,93.5
+B.11,117,315,Rhode Island,Another SUA,0,0.2
+B.11,117,315,Rhode Island,No SUA,6,6.3
+B.11,117,316,South Carolina,All households,273,
+B.11,117,316,South Carolina,Heating/cooling SUA,146,53.7
+B.11,117,316,South Carolina,Another SUA,2,0.8
+B.11,117,316,South Carolina,No SUA,102,37.4
+B.11,117,317,South Dakota,All households,37,
+B.11,117,317,South Dakota,Heating/cooling SUA,22,59.2
+B.11,117,317,South Dakota,Another SUA,1,2.6
+B.11,117,317,South Dakota,No SUA,12,32.5
+B.11,117,318,Tennessee,All households,333,
+B.11,117,318,Tennessee,Heating/cooling SUA,174,52.3
+B.11,117,318,Tennessee,Another SUA,9,2.7
+B.11,117,318,Tennessee,No SUA,150,45.0
+B.11,117,319,Texas,All households,1442,
+B.11,117,319,Texas,Heating/cooling SUA,821,57.0
+B.11,117,319,Texas,Another SUA,164,11.3
+B.11,117,319,Texas,No SUA,383,26.5
+B.11,117,320,Utah,All households,82,
+B.11,117,320,Utah,Heating/cooling SUA,35,43.3
+B.11,117,320,Utah,Another SUA,11,13.5
+B.11,117,320,Utah,No SUA,35,43.2
+B.11,117,321,Vermont,All households,39,
+B.11,117,321,Vermont,Heating/cooling SUA,38,99.1
+B.11,117,321,Vermont,Another SUA,0,0.7
+B.11,117,321,Vermont,No SUA,0,0.2
+B.11,117,322,Virgin Islands,All households,11,
+B.11,117,322,Virgin Islands,Heating/cooling SUA,-,-
+B.11,117,322,Virgin Islands,Another SUA,0,1.2
+B.11,117,322,Virgin Islands,No SUA,11,98.8
+B.11,117,323,Virginia,All households,412,
+B.11,117,323,Virginia,Heating/cooling SUA,201,48.8
+B.11,117,323,Virginia,Another SUA,50,12.2
+B.11,117,323,Virginia,No SUA,157,38.1
+B.11,117,324,Washington,All households,504,
+B.11,117,324,Washington,Heating/cooling SUA,327,64.9
+B.11,117,324,Washington,Another SUA,94,18.7
+B.11,117,324,Washington,No SUA,83,16.4
+B.11,117,325,West Virginia,All households,141,
+B.11,117,325,West Virginia,Heating/cooling SUA,98,69.4
+B.11,117,325,West Virginia,Another SUA,7,4.7
+B.11,117,325,West Virginia,No SUA,36,25.9
+B.11,117,326,Wisconsin,All households,366,
+B.11,117,326,Wisconsin,Heating/cooling SUA,206,56.2
+B.11,117,326,Wisconsin,Another SUA,74,20.3
+B.11,117,326,Wisconsin,No SUA,86,23.5
+B.11,117,327,Wyoming,All households,13,
+B.11,117,327,Wyoming,Heating/cooling SUA,8,57.1
+B.11,117,327,Wyoming,Another SUA,1,11.0
+B.11,117,327,Wyoming,No SUA,4,31.8
+B.14,120,341,Total,Preschool-age children,4397,10.9
+B.14,120,341,Total,School-age children,11163,27.8
+B.14,120,341,Total,Total children,15560,38.7
+B.14,120,341,Total,Non-elderly adults,16633,41.4
+B.14,120,341,Total,Elderly adults,7976,19.9
+B.14,120,342,Alabama,Preschool-age children,101,13.8
+B.14,120,342,Alabama,School-age children,219,30.0
+B.14,120,342,Alabama,Total children,320,43.8
+B.14,120,342,Alabama,Non-elderly adults,299,41.0
+B.14,120,342,Alabama,Elderly adults,111,15.2
+B.14,120,343,Alaska,Preschool-age children,6,11.0
+B.14,120,343,Alaska,School-age children,16,28.5
+B.14,120,343,Alaska,Total children,23,39.5
+B.14,120,343,Alaska,Non-elderly adults,27,46.7
+B.14,120,343,Alaska,Elderly adults,8,13.8
+B.14,120,344,Arizona,Preschool-age children,102,11.4
+B.14,120,344,Arizona,School-age children,262,29.4
+B.14,120,344,Arizona,Total children,364,40.8
+B.14,120,344,Arizona,Non-elderly adults,400,44.8
+B.14,120,344,Arizona,Elderly adults,128,14.4
+B.14,120,345,Arkansas,Preschool-age children,32,14.0
+B.14,120,345,Arkansas,School-age children,63,27.7
+B.14,120,345,Arkansas,Total children,95,41.7
+B.14,120,345,Arkansas,Non-elderly adults,97,42.4
+B.14,120,345,Arkansas,Elderly adults,36,15.9
+B.14,120,346,California,Preschool-age children,497,9.5
+B.14,120,346,California,School-age children,1269,24.2
+B.14,120,346,California,Total children,1766,33.7
+B.14,120,346,California,Non-elderly adults,2160,41.2
+B.14,120,346,California,Elderly adults,1321,25.2
+B.14,120,347,Colorado,Preschool-age children,70,12.3
+B.14,120,347,Colorado,School-age children,148,26.0
+B.14,120,347,Colorado,Total children,217,38.3
+B.14,120,347,Colorado,Non-elderly adults,258,45.6
+B.14,120,347,Colorado,Elderly adults,91,16.1
+B.14,120,348,Connecticut,Preschool-age children,35,9.0
+B.14,120,348,Connecticut,School-age children,88,23.0
+B.14,120,348,Connecticut,Total children,122,32.0
+B.14,120,348,Connecticut,Non-elderly adults,171,44.8
+B.14,120,348,Connecticut,Elderly adults,89,23.3
+B.14,120,349,Delaware,Preschool-age children,13,11.5
+B.14,120,349,Delaware,School-age children,34,31.1
+B.14,120,349,Delaware,Total children,47,42.7
+B.14,120,349,Delaware,Non-elderly adults,45,41.0
+B.14,120,349,Delaware,Elderly adults,18,16.3
+B.14,120,350,District of Columbia,Preschool-age children,13,10.0
+B.14,120,350,District of Columbia,School-age children,31,23.7
+B.14,120,350,District of Columbia,Total children,44,33.7
+B.14,120,350,District of Columbia,Non-elderly adults,64,48.4
+B.14,120,350,District of Columbia,Elderly adults,24,17.9
+B.14,120,351,Florida,Preschool-age children,275,9.7
+B.14,120,351,Florida,School-age children,772,27.3
+B.14,120,351,Florida,Total children,1046,37.0
+B.14,120,351,Florida,Non-elderly adults,1056,37.4
+B.14,120,351,Florida,Elderly adults,724,25.6
+B.14,120,352,Georgia,Preschool-age children,171,12.7
+B.14,120,352,Georgia,School-age children,432,32.0
+B.14,120,352,Georgia,Total children,603,44.7
+B.14,120,352,Georgia,Non-elderly adults,500,37.0
+B.14,120,352,Georgia,Elderly adults,247,18.3
+B.14,120,353,Guam,Preschool-age children,4,13.9
+B.14,120,353,Guam,School-age children,11,34.0
+B.14,120,353,Guam,Total children,15,47.8
+B.14,120,353,Guam,Non-elderly adults,12,37.9
+B.14,120,353,Guam,Elderly adults,4,14.3
+B.14,120,354,Hawaii,Preschool-age children,16,10.5
+B.14,120,354,Hawaii,School-age children,41,26.9
+B.14,120,354,Hawaii,Total children,57,37.4
+B.14,120,354,Hawaii,Non-elderly adults,58,38.2
+B.14,120,354,Hawaii,Elderly adults,37,24.5
+B.14,120,355,Idaho,Preschool-age children,15,11.9
+B.14,120,355,Idaho,School-age children,40,30.5
+B.14,120,355,Idaho,Total children,55,42.4
+B.14,120,355,Idaho,Non-elderly adults,55,42.4
+B.14,120,355,Idaho,Elderly adults,20,15.2
+B.14,120,356,Illinois,Preschool-age children,216,11.5
+B.14,120,356,Illinois,School-age children,499,26.5
+B.14,120,356,Illinois,Total children,715,38.0
+B.14,120,356,Illinois,Non-elderly adults,816,43.4
+B.14,120,356,Illinois,Elderly adults,351,18.6
+B.14,120,357,Indiana,Preschool-age children,83,14.2
+B.14,120,357,Indiana,School-age children,171,29.2
+B.14,120,357,Indiana,Total children,255,43.4
+B.14,120,357,Indiana,Non-elderly adults,263,44.8
+B.14,120,357,Indiana,Elderly adults,69,11.8
+B.14,120,358,Iowa,Preschool-age children,27,10.5
+B.14,120,358,Iowa,School-age children,78,30.7
+B.14,120,358,Iowa,Total children,105,41.2
+B.14,120,358,Iowa,Non-elderly adults,113,44.7
+B.14,120,358,Iowa,Elderly adults,36,14.1
+B.14,120,359,Kansas,Preschool-age children,22,12.6
+B.14,120,359,Kansas,School-age children,58,33.0
+B.14,120,359,Kansas,Total children,80,45.6
+B.14,120,359,Kansas,Non-elderly adults,70,40.0
+B.14,120,359,Kansas,Elderly adults,25,14.3
+B.14,120,360,Kentucky,Preschool-age children,70,12.3
+B.14,120,360,Kentucky,School-age children,169,29.7
+B.14,120,360,Kentucky,Total children,239,42.0
+B.14,120,360,Kentucky,Non-elderly adults,247,43.3
+B.14,120,360,Kentucky,Elderly adults,84,14.7
+B.14,120,361,Louisiana,Preschool-age children,97,11.6
+B.14,120,361,Louisiana,School-age children,280,33.4
+B.14,120,361,Louisiana,Total children,377,45.0
+B.14,120,361,Louisiana,Non-elderly adults,336,40.1
+B.14,120,361,Louisiana,Elderly adults,124,14.8
+B.14,120,362,Maine,Preschool-age children,12,7.6
+B.14,120,362,Maine,School-age children,34,20.6
+B.14,120,362,Maine,Total children,46,28.2
+B.14,120,362,Maine,Non-elderly adults,79,48.1
+B.14,120,362,Maine,Elderly adults,39,23.7
+B.14,120,363,Maryland,Preschool-age children,80,12.0
+B.14,120,363,Maryland,School-age children,186,27.9
+B.14,120,363,Maryland,Total children,265,39.9
+B.14,120,363,Maryland,Non-elderly adults,250,37.6
+B.14,120,363,Maryland,Elderly adults,150,22.5
+B.14,120,364,Massachusetts,Preschool-age children,80,7.6
+B.14,120,364,Massachusetts,School-age children,227,21.6
+B.14,120,364,Massachusetts,Total children,307,29.1
+B.14,120,364,Massachusetts,Non-elderly adults,491,46.6
+B.14,120,364,Massachusetts,Elderly adults,256,24.3
+B.14,120,365,Michigan,Preschool-age children,147,10.3
+B.14,120,365,Michigan,School-age children,360,25.3
+B.14,120,365,Michigan,Total children,507,35.6
+B.14,120,365,Michigan,Non-elderly adults,666,46.8
+B.14,120,365,Michigan,Elderly adults,249,17.5
+B.14,120,366,Minnesota,Preschool-age children,54,11.9
+B.14,120,366,Minnesota,School-age children,132,29.2
+B.14,120,366,Minnesota,Total children,185,41.1
+B.14,120,366,Minnesota,Non-elderly adults,185,41.1
+B.14,120,366,Minnesota,Elderly adults,80,17.7
+B.14,120,367,Mississippi,Preschool-age children,45,12.2
+B.14,120,367,Mississippi,School-age children,130,35.2
+B.14,120,367,Mississippi,Total children,175,47.4
+B.14,120,367,Mississippi,Non-elderly adults,145,39.3
+B.14,120,367,Mississippi,Elderly adults,49,13.3
+B.14,120,368,Missouri,Preschool-age children,86,13.8
+B.14,120,368,Missouri,School-age children,192,30.6
+B.14,120,368,Missouri,Total children,278,44.4
+B.14,120,368,Missouri,Non-elderly adults,263,42.0
+B.14,120,368,Missouri,Elderly adults,85,13.5
+B.14,120,369,Montana,Preschool-age children,6,8.2
+B.14,120,369,Montana,School-age children,24,30.7
+B.14,120,369,Montana,Total children,31,39.0
+B.14,120,369,Montana,Non-elderly adults,31,39.9
+B.14,120,369,Montana,Elderly adults,17,21.1
+B.14,120,370,Nebraska,Preschool-age children,18,12.1
+B.14,120,370,Nebraska,School-age children,47,31.3
+B.14,120,370,Nebraska,Total children,65,43.4
+B.14,120,370,Nebraska,Non-elderly adults,64,42.5
+B.14,120,370,Nebraska,Elderly adults,21,14.2
+B.14,120,371,Nevada,Preschool-age children,46,9.5
+B.14,120,371,Nevada,School-age children,143,29.2
+B.14,120,371,Nevada,Total children,189,38.7
+B.14,120,371,Nevada,Non-elderly adults,223,45.5
+B.14,120,371,Nevada,Elderly adults,77,15.8
+B.14,120,372,New Hampshire,Preschool-age children,6,8.6
+B.14,120,372,New Hampshire,School-age children,20,27.2
+B.14,120,372,New Hampshire,Total children,27,35.8
+B.14,120,372,New Hampshire,Non-elderly adults,32,43.5
+B.14,120,372,New Hampshire,Elderly adults,15,20.7
+B.14,120,373,New Jersey,Preschool-age children,99,12.6
+B.14,120,373,New Jersey,School-age children,236,29.9
+B.14,120,373,New Jersey,Total children,336,42.5
+B.14,120,373,New Jersey,Non-elderly adults,254,32.1
+B.14,120,373,New Jersey,Elderly adults,201,25.4
+B.14,120,374,New Mexico,Preschool-age children,45,10.6
+B.14,120,374,New Mexico,School-age children,99,23.5
+B.14,120,374,New Mexico,Total children,144,34.2
+B.14,120,374,New Mexico,Non-elderly adults,215,51.0
+B.14,120,374,New Mexico,Elderly adults,62,14.8
+B.14,120,375,New York,Preschool-age children,212,7.8
+B.14,120,375,New York,School-age children,647,23.8
+B.14,120,375,New York,Total children,859,31.5
+B.14,120,375,New York,Non-elderly adults,1084,39.8
+B.14,120,375,New York,Elderly adults,780,28.7
+B.14,120,376,North Carolina,Preschool-age children,154,11.1
+B.14,120,376,North Carolina,School-age children,425,30.8
+B.14,120,376,North Carolina,Total children,578,41.9
+B.14,120,376,North Carolina,Non-elderly adults,567,41.1
+B.14,120,376,North Carolina,Elderly adults,235,17.0
+B.14,120,377,North Dakota,Preschool-age children,7,14.8
+B.14,120,377,North Dakota,School-age children,12,25.7
+B.14,120,377,North Dakota,Total children,19,40.5
+B.14,120,377,North Dakota,Non-elderly adults,22,45.7
+B.14,120,377,North Dakota,Elderly adults,7,13.8
+B.14,120,378,Ohio,Preschool-age children,139,10.5
+B.14,120,378,Ohio,School-age children,373,28.1
+B.14,120,378,Ohio,Total children,512,38.7
+B.14,120,378,Ohio,Non-elderly adults,567,42.8
+B.14,120,378,Ohio,Elderly adults,246,18.5
+B.14,120,379,Oklahoma,Preschool-age children,80,12.2
+B.14,120,379,Oklahoma,School-age children,191,29.0
+B.14,120,379,Oklahoma,Total children,272,41.2
+B.14,120,379,Oklahoma,Non-elderly adults,304,46.0
+B.14,120,379,Oklahoma,Elderly adults,84,12.8
+B.14,120,380,Oregon,Preschool-age children,68,9.6
+B.14,120,380,Oregon,School-age children,168,23.7
+B.14,120,380,Oregon,Total children,236,33.3
+B.14,120,380,Oregon,Non-elderly adults,331,46.7
+B.14,120,380,Oregon,Elderly adults,141,19.9
+B.14,120,381,Pennsylvania,Preschool-age children,157,8.2
+B.14,120,381,Pennsylvania,School-age children,479,25.0
+B.14,120,381,Pennsylvania,Total children,636,33.1
+B.14,120,381,Pennsylvania,Non-elderly adults,887,46.2
+B.14,120,381,Pennsylvania,Elderly adults,397,20.7
+B.14,120,382,Rhode Island,Preschool-age children,12,8.4
+B.14,120,382,Rhode Island,School-age children,32,22.6
+B.14,120,382,Rhode Island,Total children,43,31.0
+B.14,120,382,Rhode Island,Non-elderly adults,61,43.7
+B.14,120,382,Rhode Island,Elderly adults,35,25.3
+B.14,120,383,South Carolina,Preschool-age children,74,13.0
+B.14,120,383,South Carolina,School-age children,192,33.6
+B.14,120,383,South Carolina,Total children,266,46.6
+B.14,120,383,South Carolina,Non-elderly adults,213,37.4
+B.14,120,383,South Carolina,Elderly adults,91,16.0
+B.14,120,384,South Dakota,Preschool-age children,9,12.5
+B.14,120,384,South Dakota,School-age children,24,32.1
+B.14,120,384,South Dakota,Total children,33,44.6
+B.14,120,384,South Dakota,Non-elderly adults,30,41.4
+B.14,120,384,South Dakota,Elderly adults,10,14.0
+B.14,120,385,Tennessee,Preschool-age children,85,12.7
+B.14,120,385,Tennessee,School-age children,214,31.8
+B.14,120,385,Tennessee,Total children,299,44.5
+B.14,120,385,Tennessee,Non-elderly adults,276,41.1
+B.14,120,385,Tennessee,Elderly adults,97,14.4
+B.14,120,386,Texas,Preschool-age children,491,15.6
+B.14,120,386,Texas,School-age children,1116,35.4
+B.14,120,386,Texas,Total children,1607,51.0
+B.14,120,386,Texas,Non-elderly adults,1062,33.7
+B.14,120,386,Texas,Elderly adults,480,15.2
+B.14,120,387,Utah,Preschool-age children,22,13.3
+B.14,120,387,Utah,School-age children,49,30.1
+B.14,120,387,Utah,Total children,71,43.4
+B.14,120,387,Utah,Non-elderly adults,73,44.7
+B.14,120,387,Utah,Elderly adults,19,11.8
+B.14,120,388,Vermont,Preschool-age children,5,8.2
+B.14,120,388,Vermont,School-age children,14,21.6
+B.14,120,388,Vermont,Total children,19,29.8
+B.14,120,388,Vermont,Non-elderly adults,29,44.1
+B.14,120,388,Vermont,Elderly adults,17,26.1
+B.14,120,389,Virgin Islands,Preschool-age children,2,10.2
+B.14,120,389,Virgin Islands,School-age children,7,32.1
+B.14,120,389,Virgin Islands,Total children,9,42.3
+B.14,120,389,Virgin Islands,Non-elderly adults,8,37.8
+B.14,120,389,Virgin Islands,Elderly adults,4,20.0
+B.14,120,390,Virginia,Preschool-age children,110,13.7
+B.14,120,390,Virginia,School-age children,219,27.2
+B.14,120,390,Virginia,Total children,329,40.9
+B.14,120,390,Virginia,Non-elderly adults,331,41.1
+B.14,120,390,Virginia,Elderly adults,145,18.0
+B.14,120,391,Washington,Preschool-age children,74,8.5
+B.14,120,391,Washington,School-age children,220,25.4
+B.14,120,391,Washington,Total children,294,33.9
+B.14,120,391,Washington,Non-elderly adults,399,46.0
+B.14,120,391,Washington,Elderly adults,174,20.1
+B.14,120,392,West Virginia,Preschool-age children,24,9.3
+B.14,120,392,West Virginia,School-age children,62,23.8
+B.14,120,392,West Virginia,Total children,86,33.1
+B.14,120,392,West Virginia,Non-elderly adults,121,46.7
+B.14,120,392,West Virginia,Elderly adults,53,20.3
+B.14,120,393,Wisconsin,Preschool-age children,77,11.2
+B.14,120,393,Wisconsin,School-age children,201,29.0
+B.14,120,393,Wisconsin,Total children,278,40.1
+B.14,120,393,Wisconsin,Non-elderly adults,308,44.5
+B.14,120,393,Wisconsin,Elderly adults,107,15.4
+B.14,120,394,Wyoming,Preschool-age children,3,11.9
+B.14,120,394,Wyoming,School-age children,9,33.5
+B.14,120,394,Wyoming,Total children,13,45.4
+B.14,120,394,Wyoming,Non-elderly adults,12,43.6
+B.14,120,394,Wyoming,Elderly adults,3,11.0
