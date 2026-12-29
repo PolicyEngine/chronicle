@@ -1,0 +1,26 @@
+source_id: census_acs
+package_id: census-acs1-b25003-state-2024
+dataset: census_acs1_b25003_state_2024
+source_page: https://api.census.gov/data/2024/acs/acs1.html
+vintage: 2024 ACS 1-year detailed tables
+reference_period: '2024'
+table: B25003 Tenure
+notes: Fetched unchanged from the U.S. Census Bureau API with a key omitted from source_url.
+  Puerto Rico is separate from the United States total.
+files:
+  2024:
+    filename: acs1_2024_B25003_state.json
+    source_url: https://api.census.gov/data/2024/acs/acs1?get=NAME,group(B25003)&for=state:*
+    sha256: 2f5defdfa3ee5cd2feb468aa62048260da6f8a72d594e4386a8e9ad8e01bbc04
+    size_bytes: 6784
+    fetched_at: '2026-12-29'
+    source_table: ACS 2024 1-year detailed table B25003 state estimates and margins
+      of error
+    year: 2024
+    storage:
+      r2:
+        provider: r2
+        bucket: ledger-raw
+        key: raw/census_acs/census-acs1-b25003-state-2024/2024/2f5defdfa3ee5cd2feb468aa62048260da6f8a72d594e4386a8e9ad8e01bbc04/acs1_2024_B25003_state.json
+        uri: r2://ledger-raw/raw/census_acs/census-acs1-b25003-state-2024/2024/2f5defdfa3ee5cd2feb468aa62048260da6f8a72d594e4386a8e9ad8e01bbc04/acs1_2024_B25003_state.json
+        verified: false

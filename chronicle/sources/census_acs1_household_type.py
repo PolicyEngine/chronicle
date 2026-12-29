@@ -1,6 +1,6 @@
 """Generate ACS 2024 1-year household packages from pinned publisher API bytes.
 
-Also generates national and state B09021, B11007 and B12002 from Census labels.
+Also generates national and state B09021, B11007, B12002 and owner costs.
 Run ``python -m chronicle.sources.census_acs1_household_type [--check]``. It
 declares every estimate and margin-of-error cell of B11001 (household type,
 including living alone), B11003 (family type by presence and age of own
@@ -35,17 +35,19 @@ import yaml
 from chronicle.dimension_labels import canonical_value_label
 from chronicle.epoch import schema_id
 from chronicle.sources import census_acs1_age_marital_living as demographic
+from chronicle.sources import census_acs1_owner_costs as owner
 from chronicle.sources.census_acs5_county import INCOME_BRACKETS
 from chronicle.yaml_io import safe_load
 
 ROOT = Path(__file__).resolve().parents[2]
 YEAR = 2024
 TABLES = ("B11001", "B11003", "B19001")
-ALL_TABLES = (*TABLES, *demographic.COUNTS)
+LABEL_TABLES = (*demographic.COUNTS, *owner.COUNTS)
+ALL_TABLES = (*TABLES, *LABEL_TABLES)
 GEOGRAPHIES = ("national", "state", "district")
 #: The geographies each table is packaged at.
 TABLE_GEOGRAPHIES = {
-    **dict.fromkeys(demographic.COUNTS, ("national", "state")),
+    **dict.fromkeys(LABEL_TABLES, ("national", "state")),
     "B11001": ("national", "state", "district"),
     "B11003": ("national", "state"),
     "B19001": ("national", "state", "district"),
@@ -142,6 +144,7 @@ OWN_CHILDREN_LABELS = {
 }
 DIMENSION_LABELS = {
     **demographic.DIMENSIONS,
+    **owner.DIMENSIONS,
     "household_type": "Household type",
     "own_children": "Own children of the householder under 18",
     "income_range": "Income range",
@@ -291,6 +294,11 @@ def _measure(
         bounds.append(
             (INCOME_RANGE_VARIABLE, lower, upper, "USD", INCOME_RANGE_BOUND_LABEL)
         )
+    elif table in owner.COUNTS:
+        for field, lower, upper in owner.bounds(table, categories):
+            bounds.append(
+                (field, lower, upper, "USD", field.replace("_", " ").capitalize())
+            )
     elif table in demographic.COUNTS:
         for field, lower, upper in demographic.bounds(table, categories):
             unit = "years" if field == "age" else "count"
@@ -332,7 +340,7 @@ def _measure(
             if is_moe
             else "Publisher estimate, without period alignment or adjustment."
         ),
-        "unit": "count",
+        "unit": "USD" if table == "B25090" else "count",
         "aggregation": "sum",
         "expected_cell_type": "number",
         "filters": filters,
@@ -420,8 +428,20 @@ def build_package(table: str, geography: str, root: Path = ROOT) -> dict[str, An
     header = list(dict.fromkeys(raw_header))
     columns = {name: get_column_letter(i) for i, name in enumerate(header, start=1)}
     extra_labels = {}
-    if table in demographic.COUNTS:
+    if table in LABEL_TABLES:
         title, table_cells, extra_labels = demographic.lines(root, table)
+        notes = f"Universe: {next(iter(extra_labels['acs_universe'].values()))}"
+    if table in owner.COUNTS:
+        entity = "dwelling"
+        domain = "housing"
+        concept = (
+            "aggregate_real_estate_taxes_paid"
+            if table == "B25090"
+            else "housing_unit_count"
+        )
+        if table in owner.NOTES:
+            notes += ". " + owner.NOTES[table]
+    elif table in demographic.COUNTS:
         entity = "household" if table == "B11007" else "person"
         concept = f"{entity}_count"
         domain = {
@@ -429,7 +449,6 @@ def build_package(table: str, geography: str, root: Path = ROOT) -> dict[str, An
             "B11007": "household_type",
             "B12002": "marital_status",
         }[table]
-        notes = f"Universe: {next(iter(extra_labels['acs_universe'].values()))}"
     else:
         title, entity, domain, concept = TABLE_METADATA[table]
         notes = TABLE_PERIOD_NOTES[table]
@@ -451,10 +470,8 @@ def build_package(table: str, geography: str, root: Path = ROOT) -> dict[str, An
             f"Unexpected source columns in {table}: "
             f"missing={sorted(missing)}, extra={sorted(extra)}"
         )
-    # The three label-driven tables also refuse any other or repeated column.
-    if table in demographic.COUNTS and sorted(raw_header) != sorted(
-        [*required, "NAME"]
-    ):
+    # The label-driven tables also refuse any other or repeated column.
+    if table in LABEL_TABLES and sorted(raw_header) != sorted([*required, "NAME"]):
         raise ValueError(f"Unexpected source columns in {table}")
     measures = [
         _measure(table, index, categories, label, suffix, columns, title, concept)

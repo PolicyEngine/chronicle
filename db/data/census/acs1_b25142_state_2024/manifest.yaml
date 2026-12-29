@@ -1,0 +1,26 @@
+source_id: census_acs
+package_id: census-acs1-b25142-state-2024
+dataset: census_acs1_b25142_state_2024
+source_page: https://api.census.gov/data/2024/acs/acs1.html
+vintage: 2024 ACS 1-year detailed tables
+reference_period: '2024'
+table: B25142 Monthly Homeowners Association and/or Condominium Fee
+notes: Fetched unchanged from the U.S. Census Bureau API with a key omitted from source_url.
+  Puerto Rico is separate from the United States total.
+files:
+  2024:
+    filename: acs1_2024_B25142_state.json
+    source_url: https://api.census.gov/data/2024/acs/acs1?get=NAME,group(B25142)&for=state:*
+    sha256: d8610cfa621f0b66860c3ad408c29d3eb02a481348bbb0cf78aa7a83775361d8
+    size_bytes: 23861
+    fetched_at: '2026-12-29'
+    source_table: ACS 2024 1-year detailed table B25142 state estimates and margins
+      of error
+    year: 2024
+    storage:
+      r2:
+        provider: r2
+        bucket: ledger-raw
+        key: raw/census_acs/census-acs1-b25142-state-2024/2024/d8610cfa621f0b66860c3ad408c29d3eb02a481348bbb0cf78aa7a83775361d8/acs1_2024_B25142_state.json
+        uri: r2://ledger-raw/raw/census_acs/census-acs1-b25142-state-2024/2024/d8610cfa621f0b66860c3ad408c29d3eb02a481348bbb0cf78aa7a83775361d8/acs1_2024_B25142_state.json
+        verified: false

@@ -1,8 +1,10 @@
-"""Interpret the Census line hierarchy for three 2024 ACS detailed tables."""
+"""Interpret the Census line hierarchy for 2024 ACS detailed tables."""
 
 import csv
 import re
 from pathlib import Path
+
+from chronicle.sources import census_acs1_owner_costs as owner
 
 COUNTS = {"B09021": 28, "B11007": 11, "B12002": 187}
 DIMENSIONS = {
@@ -55,12 +57,15 @@ def category(table: str, label: str) -> tuple[str, str]:
 
 def lines(root: Path, table: str):
     """Walk the indentation stack, retaining every ancestor of each line."""
-    path = root / "db/data/census/acs1_age_marital_living_2024/table_labels.txt"
+    housing = table in owner.COUNTS
+    family = "owner_costs" if housing else "age_marital_living"
+    counts = owner.COUNTS if housing else COUNTS
+    path = root / f"db/data/census/acs1_{family}_2024/table_labels.txt"
     with path.open(encoding="utf-8") as file:
         rows = [
             r for r in csv.DictReader(file, delimiter="|") if r["Table ID"] == table
         ]
-    if len(rows) != COUNTS[table]:
+    if len(rows) != counts[table]:
         raise ValueError(f"Unexpected label count for {table}")
     cells = []
     labels = {}
@@ -84,8 +89,16 @@ def lines(root: Path, table: str):
 
         add("acs_universe", universe.lower().replace(" ", "_"), universe)
         add("acs_line_kind", kind, kind.title())
-        for label in stack[1:]:
-            add(*category(table, label), label)
+        for level, label in enumerate(stack[1:], 1):
+            if housing:
+                dimension, value = owner.category(table, label, level)
+                # Keep the table wording in the measure path, and B25081's
+                # broader description on the shared mortgage dimension.
+                if dimension == "mortgage_status":
+                    label = owner.STATUS[value]
+                add(dimension, value, label)
+            else:
+                add(*category(table, label), label)
         cells.append((index, filters, ": ".join(stack[1:] or stack)))
     return rows[0]["Title"], cells, labels
 
