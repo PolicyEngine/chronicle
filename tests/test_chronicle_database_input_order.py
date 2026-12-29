@@ -257,3 +257,31 @@ def test_alignment_ties_and_missing_positions(tmp_path):
             assert db.execute(
                 "SELECT evidence_notes FROM concept_alignments"
             ).fetchall() == [(expected.measure.concept_evidence_notes,)], name
+
+
+@pytest.mark.parametrize(
+    "later", [(10, 1), (2, 10), None], ids=["row", "column", "no-layout"]
+)
+def test_alignment_prefers_earlier_numeric_position(tmp_path, later):
+    fact = _inputs()[0][0]
+
+    def candidate(record, position):
+        layout = None
+        if position is not None:
+            group, column = position
+            layout = replace(fact.layout, groupby_ordinal=group, measure_ordinal=column)
+        return replace(
+            fact,
+            layout=layout,
+            source_record_id=record,
+            source_cell_keys=(),
+            source_row_keys=(),
+            measure=replace(fact.measure, concept_evidence_notes=record),
+        )
+
+    path = tmp_path / "alignment.db"
+    build_chronicle_db([candidate("a", later), candidate("z", (2, 2))], path)
+    with closing(sqlite3.connect(path)) as db:
+        assert db.execute(
+            "SELECT evidence_notes FROM concept_alignments"
+        ).fetchall() == [("z",)]
