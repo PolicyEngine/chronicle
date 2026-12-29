@@ -1,0 +1,62 @@
+source_id: belgium
+package_id: fps-social-security-actuarial-study-self-employed-2019
+source_name: >-
+  FPS Social Security actuarial study of solidarity in the scheme of the self-employed,
+  October 3, 2022
+publisher: >-
+  Federal Public Service Social Security (SPF Sécurité sociale / FOD Sociale Zekerheid,
+  Belgium)
+source_page: 'https://www.rsvz.be/sites/rsvz/files/publication/Solidarit%C3%A9_%C3%A9tude%20Actuariat_0.pdf'
+license: None stated
+license_evidence: >-
+  FPS Social Security made the study. The study states no licence, and no statement by FPS
+  Social Security on its reuse was found. Two sites have terms, and neither settles it. (1)
+  INASTI's site holds the file. INASTI says that, unless stated otherwise, the information
+  published on its site is free of rights and may be reused without condition, under a title
+  that names Creative Commons 0
+  (https://www.inasti.be/fr/conditions-de-reutilisation-licence-creative-commons-0). Those are
+  the host's terms; whether they hold for a work that FPS Social Security made is not settled.
+  (2) FPS Social Security calls the texts, tables, figures and statistics on its own site free
+  of rights, but allows their use only for private purposes and with the source named
+  (https://socialsecurity.belgium.be/fr/conditions-dutilisation). The study was not found on
+  that site. The PDF is not in the repository; the CSV holds 12 figures typed from it, cited
+  with attribution.
+license_verified_at: '2026-12-26'
+attribution: >-
+  Source: SPF Sécurité sociale, actuarial study of October 3, 2022, published on the site of
+  INASTI/RSVZ.
+files:
+  2019:
+    filename: fps_social_security_actuarial_study_incomes_2019.csv
+    source_url: 'https://www.rsvz.be/sites/rsvz/files/publication/Solidarit%C3%A9_%C3%A9tude%20Actuariat_0.pdf'
+    source_table: >-
+      Mean incomes, people and class edges of the self-employed, incomes of 2019 in euros
+      of 2021, Belgium
+    sha256: '23f5b2a800eef510ab05950c5d8a472d61b69bc3a9efa24f619a2c5e6cbc2e16'
+    size_bytes: 2159
+    retrieved_at: '2026-12-26T03:32Z'
+    storage:
+      r2:
+        provider: r2
+        bucket: ledger-raw
+        key: raw/belgium/fps-social-security-actuarial-study-self-employed-2019/2019/23f5b2a800eef510ab05950c5d8a472d61b69bc3a9efa24f619a2c5e6cbc2e16/fps_social_security_actuarial_study_incomes_2019.csv
+        uri: 'r2://ledger-raw/raw/belgium/fps-social-security-actuarial-study-self-employed-2019/2019/23f5b2a800eef510ab05950c5d8a472d61b69bc3a9efa24f619a2c5e6cbc2e16/fps_social_security_actuarial_study_incomes_2019.csv'
+    source_urls:
+    - 'https://www.rsvz.be/sites/rsvz/files/publication/Solidarit%C3%A9_%C3%A9tude%20Actuariat_0.pdf'
+    - 'https://www.inasti.be/fr/conditions-de-reutilisation-licence-creative-commons-0'
+    - 'https://socialsecurity.belgium.be/fr/conditions-dutilisation'
+    notes: >-
+      The CSV is a transcription of 12 printed figures, each with its PDF page, panel, row
+      and column as printed. The URL is the address of the PDF that it was typed from; the
+      sha256 and size here are those of the CSV, which is in the repository. The PDF is not;
+      source_documents pins it. Different bytes at the address are a new vintage, never a pin
+      update.
+source_documents:
+- document: study
+  title: 'Etude actuarielle sur la solidarité du régime indépendants, 03/10/2022'
+  source_url: 'https://www.rsvz.be/sites/rsvz/files/publication/Solidarit%C3%A9_%C3%A9tude%20Actuariat_0.pdf'
+  sha256: '85cf9cfed0b54fd5321cc047cbe577817e5c980b6699c47ea58da0ebc27f812f'
+  size_bytes: 1303232
+  pages: 42
+  retrieved_at: '2026-12-26T03:32Z'
+  used_for: 'Section 1, PDF pages 4 and 5'

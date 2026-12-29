@@ -73,12 +73,15 @@ NZ_CENSUS_MEMBERS = tuple(
     for root in NZ_CENSUS_ROOTS
     for alias in (root, *(f"{root}-rc-{code}" for code in NZ_CENSUS_REGION_CODES))
 )
-# Belgian publishers: Statbel, the Federal Planning Bureau (fpb and bfp), the
+# Belgian publishers: Statbel, the Federal Planning Bureau (fpb and bfp), FPS
+# Social Security, INASTI/RSVZ, the
 # National Bank, ONEM/RVA, ONSS and RSZ, Opgroeien, Ostbelgien, the Federal
 # Pensions Service and SPF Finances.
 BE_PUBLISHER_DIRECTORIES = (
     "bfp",
     "fpb",
+    "fps_social_security",
+    "inasti",
     "nbb",
     "onem_rva",
     "onss",
@@ -89,7 +92,7 @@ BE_PUBLISHER_DIRECTORIES = (
     "spf_finances",
     "statbel",
 )
-# Every package now under packages/eurostat/ covers Belgium: nine report for
+# Every package now under packages/eurostat/ covers Belgium: fifteen report for
 # the country BE (four of them for Germany and France too) and one reads the
 # euro's US dollar rate.
 BE_EUROSTAT_MEMBERS = (
@@ -99,7 +102,13 @@ BE_EUROSTAT_MEMBERS = (
     "eurostat-gov-10a-taxag-november-2026",
     "eurostat-ilc-di01",
     "eurostat-ilc-li02",
+    "eurostat-lfsa-egaps-2025",
+    "eurostat-lfsa-pganws-2025",
+    "eurostat-lfst-hhacwnc-2025",
     "eurostat-lfst-hhindws-2025",
+    "eurostat-lfst-hhsety-2025",
+    "eurostat-lfst-r-lfe2estat-2025",
+    "eurostat-lfst-r-lfsd2pop-2025",
     "eurostat-nasa-10-nf-tr",
     "eurostat-spr-exp-func",
     "eurostat-spr-exp-func-2024",
@@ -422,7 +431,7 @@ def test_be_bundle_sources_match_belgian_aliases():
     )
 
     assert BE_BUNDLE_SOURCE_PREFIXES == BE_PUBLISHER_DIRECTORIES
-    assert len(BE_BUNDLE_SOURCES) == 42
+    assert len(BE_BUNDLE_SOURCES) == 52
     assert BE_BUNDLE_SOURCES == expected == be_bundle_sources_from_aliases()
     assert be_eurostat_bundle_sources_from_packages() == BE_EUROSTAT_MEMBERS
     assert_be_bundle_sources_match_aliases()
@@ -438,7 +447,7 @@ def test_be_bundle_sources_cover_every_belgian_publisher_package_on_disk():
     }
     members = {SOURCE_PACKAGE_ALIASES[alias] for alias in BE_BUNDLE_SOURCES}
 
-    assert len(on_disk) == 32
+    assert len(on_disk) == 36
     assert on_disk == {path for path in members if path.parts[0] != "eurostat"}
 
 

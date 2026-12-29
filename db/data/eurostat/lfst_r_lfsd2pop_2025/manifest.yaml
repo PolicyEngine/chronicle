@@ -1,0 +1,33 @@
+source_id: eurostat
+package_id: eurostat-lfst-r-lfsd2pop-2025
+source_name: Eurostat lfst_r_lfsd2pop
+publisher: Eurostat
+source_page: https://ec.europa.eu/eurostat/databrowser/view/lfst_r_lfsd2pop/default/table?lang=en
+license: Eurostat allows reuse of its statistical data, commercial or not, if the source is named
+license_evidence: The copyright notice puts the site's editorial content under CC BY 4.0.
+license_evidence_url: https://ec.europa.eu/eurostat/help/copyright-notice
+license_verified_at: '2026-12-26'
+attribution: 'Source: Eurostat, lfst_r_lfsd2pop (https://doi.org/10.2908/LFST_R_LFSD2POP), table updated 2026-12-10; retrieved 2026-12-26.'
+files:
+  2025:
+    filename: lfst_r_lfsd2pop_2025.json
+    source_url: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lfst_r_lfsd2pop?format=JSON&lang=en&freq=A&unit=THS_PER&isced11=TOTAL&age=Y15-64&sex=M&sex=F&geo=BE&geo=BE1&geo=BE2&geo=BE3&time=2025
+    source_table: Eurostat lfst_r_lfsd2pop Population in private households by educational attainment level and NUTS 2 region for Belgium and its regions
+    sha256: 4e261c8eae13dcd7cc100b6cda778f71d53afc72be0de0cda46bce48ffae9517
+    size_bytes: 3704
+    retrieved_at: '2026-12-26T04:20Z'
+    storage:
+      r2:
+        provider: r2
+        bucket: ledger-raw
+        key: raw/eurostat/eurostat-lfst-r-lfsd2pop-2025/2025/4e261c8eae13dcd7cc100b6cda778f71d53afc72be0de0cda46bce48ffae9517/lfst_r_lfsd2pop_2025.json
+        uri: r2://ledger-raw/raw/eurostat/eurostat-lfst-r-lfsd2pop-2025/2025/4e261c8eae13dcd7cc100b6cda778f71d53afc72be0de0cda46bce48ffae9517/lfst_r_lfsd2pop_2025.json
+    source_urls:
+    - https://ec.europa.eu/eurostat/databrowser/view/lfst_r_lfsd2pop/default/table?lang=en
+    - https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lfst_r_lfsd2pop?format=JSON&lang=en&freq=A&unit=THS_PER&isced11=TOTAL&age=Y15-64&sex=M&sex=F&geo=BE&geo=BE1&geo=BE2&geo=BE3&time=2025
+    - https://ec.europa.eu/eurostat/cache/metadata/en/reg_lmk_esms.htm
+    - https://ec.europa.eu/eurostat/documents/203647/20621087/EU+Labour+Force+Survey+Database+User+Guide+2024+release.pdf/fc4c83e5-0988-b1bd-ae1a-8e19b3f3e87a?t=1733991490699
+    notes: >-
+      Eurostat's own bytes for the request in source_url. The file says the table was updated on
+      2026-12-10. The last two addresses are Eurostat's notes on regional labour market statistics and
+      its survey user guide. Different bytes at the endpoint are a new vintage, never a pin update.

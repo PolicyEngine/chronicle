@@ -541,13 +541,16 @@ NZ_BUNDLE_SOURCES = (
     "treasury-prefu26-economic-assumptions",
 )
 # Every package under these publisher directories is a Belgian package: Statbel,
-# the Federal Planning Bureau (fpb, and bfp for its French initials), the
+# the Federal Planning Bureau (fpb, and bfp for its French initials), FPS Social
+# Security, INASTI/RSVZ, the
 # National Bank of Belgium, ONEM/RVA, ONSS and RSZ (the social security office's
 # French and Dutch initials), Opgroeien, Ostbelgien, the Federal Pensions
 # Service (sfpd) and SPF Finances. None of these names another country.
 BE_BUNDLE_SOURCE_PREFIXES = (
     "bfp",
     "fpb",
+    "fps_social_security",
+    "inasti",
     "nbb",
     "onem_rva",
     "onss",
@@ -587,11 +590,21 @@ BE_BUNDLE_SOURCES = (
     "eurostat-gov-10a-taxag-november-2026",
     "eurostat-ilc-di01",
     "eurostat-ilc-li02",
+    "eurostat-lfsa-egaps-2025",
+    "eurostat-lfsa-pganws-2025",
+    "eurostat-lfst-hhacwnc-2025",
     "eurostat-lfst-hhindws-2025",
+    "eurostat-lfst-hhsety-2025",
+    "eurostat-lfst-r-lfe2estat-2025",
+    "eurostat-lfst-r-lfsd2pop-2025",
     "eurostat-nasa-10-nf-tr",
     "eurostat-spr-exp-func",
     "eurostat-spr-exp-func-2024",
     "fpb-economic-outlook-2026-2031-june-2026",
+    "fps-social-security-actuarial-study-self-employed-2019",
+    "inasti-income-revaluation-coefficient-2025",
+    "inasti-self-employed-contribution-schedule-2022",
+    "inasti-self-employed-income-classes-2022",
     "nbb-income-tax-by-collection-2025",
     "nbb-national-accounts-household-disposable-income-2024",
     "onem-rva-unemployment-2024",

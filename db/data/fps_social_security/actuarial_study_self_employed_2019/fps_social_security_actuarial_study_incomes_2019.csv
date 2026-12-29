@@ -1,0 +1,13 @@
+row_id,pdf_page,panel,source_row,source_column,statistic,activity,sex,income_class,class_edge,income_lower_bound,income_upper_bound,income_year,index_year,value
+edge_1553,5,Les indépendants à titre complémentaire – Hommes et Femmes,1.553 € <=R < 14.042 €,Catégorie de revenus,class_edge,side,men_and_women,,edge_1553,,,2019,2021,1553
+edge_14042,4,Les indépendants à titre principal – Hommes et Femmes,14.042 € <= R < 60.638 €,Catégorie de revenus,class_edge,main,men_and_women,,edge_14042,,,2019,2021,14042
+edge_60638,4,Les indépendants à titre principal – Hommes et Femmes,14.042 € <= R < 60.638 €,Catégorie de revenus,class_edge,main,men_and_women,,edge_60638,,,2019,2021,60638
+main_mean_14042_60638,4,Les indépendants à titre principal – Hommes et Femmes,14.042 € <= R < 60.638 €,[A] Revenu moyen,mean_income,main,men_and_women,from_14042_to_60638,,14042,60638,2019,2021,31106
+side_mean_1553_14042,5,Les indépendants à titre complémentaire – Hommes et Femmes,1.553 € <=R < 14.042 €,[A] Revenu moyen,mean_income,side,men_and_women,from_1553_to_14042,,1553,14042,2019,2021,5805
+side_mean_14042_60638,5,Les indépendants à titre complémentaire – Hommes et Femmes,14.042 € <= R < 60.638 €,[A] Revenu moyen,mean_income,side,men_and_women,from_14042_to_60638,,14042,60638,2019,2021,25155
+main_mean_men,4,Les indépendants à titre principal - Hommes,Total,[A] Revenu moyen,mean_income,main,men,all,,,,2019,2021,31051
+main_mean_women,4,Les indépendants à titre principal - Femmes,Total,[A] Revenu moyen,mean_income,main,women,all,,,,2019,2021,24220
+main_people_below_14042_men,4,Les indépendants à titre principal - Hommes,R < 14.042 €,[C] # ind.,people,main,men,below_14042,,,14042,2019,2021,141919
+main_people_below_14042_women,4,Les indépendants à titre principal - Femmes,R < 14.042 €,[C] # ind.,people,main,women,below_14042,,,14042,2019,2021,98401
+main_people_men,4,Les indépendants à titre principal - Hommes,Total,[C] # ind.,people,main,men,all,,,,2019,2021,469605
+main_people_women,4,Les indépendants à titre principal - Femmes,Total,[C] # ind.,people,main,women,all,,,,2019,2021,228068

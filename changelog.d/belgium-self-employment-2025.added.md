@@ -1,0 +1,1 @@
+Added 101 Eurostat figures on self-employed people in Belgium in 2025, from six Labour Force Survey tables: self-employed people and population by sex and age and by region, the self-employed share of people in work by kind of household, and women aged 25 to 49 by age of the youngest child.
