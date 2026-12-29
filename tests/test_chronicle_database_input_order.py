@@ -257,3 +257,47 @@ def test_alignment_ties_and_missing_positions(tmp_path):
             assert db.execute(
                 "SELECT evidence_notes FROM concept_alignments"
             ).fetchall() == [(expected.measure.concept_evidence_notes,)], name
+
+
+@pytest.mark.parametrize(
+    "later", [(10, 1), (2, 10), None], ids=["row", "column", "no-layout"]
+)
+def test_alignment_prefers_earlier_numeric_position(tmp_path, later):
+    fact = _inputs()[0][0]
+
+    def candidate(record, position):
+        layout = None
+        if position is not None:
+            group, column = position
+            layout = replace(fact.layout, groupby_ordinal=group, measure_ordinal=column)
+        return replace(
+            fact,
+            layout=layout,
+            source_record_id=record,
+            source_cell_keys=(),
+            source_row_keys=(),
+            measure=replace(fact.measure, concept_evidence_notes=record),
+        )
+
+    path = tmp_path / "alignment.db"
+    build_chronicle_db([candidate("a", later), candidate("z", (2, 2))], path)
+    with closing(sqlite3.connect(path)) as db:
+        assert db.execute(
+            "SELECT evidence_notes FROM concept_alignments"
+        ).fetchall() == [("z",)]
+
+
+def test_record_count_prefers_lower_fact_key_over_table_position(tmp_path):
+    facts, cells, rows = _inputs()
+    low, high = sorted((facts[0], facts[2]), key=build_fact_key)
+    first = replace(high, layout=replace(high.layout, groupby_ordinal=1))
+    second = replace(low, layout=replace(low.layout, groupby_ordinal=2))
+    assert build_fact_key(second) < build_fact_key(first)
+    assert len(second.source_cell_keys) != len(first.source_cell_keys)
+
+    path = tmp_path / "records.db"
+    build_chronicle_db([first, second], path, source_cells=cells, source_rows=rows)
+    with closing(sqlite3.connect(path)) as db:
+        assert db.execute(
+            "SELECT source_cell_count FROM source_records WHERE source_record_id='z'"
+        ).fetchone() == (len(second.source_cell_keys),)

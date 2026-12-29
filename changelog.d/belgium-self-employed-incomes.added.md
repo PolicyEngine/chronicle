@@ -1,0 +1,1 @@
+Added 32 Belgian figures on what the self-employed earn, from INASTI and FPS Social Security: people by class of income in 2022, the income thresholds of the 2022 contribution schedule, the coefficient that brings incomes of 2022 to 2025, and mean incomes of 2019.

@@ -133,9 +133,11 @@
       "quant_inc=d8",
       "quant_inc=d9",
       "salary_sacrifice_threshold_position=all",
+      "sex=T",
       "sex=female",
       "sex=male",
       "soc2020_major_group=3",
+      "unit=PC",
       "us:statutes/26/62#adjusted_gross_income=all",
       "us:statutes/26/62#adjusted_gross_income=under_1"
     ]
@@ -3500,6 +3502,19 @@
       "89": "89",
       "9": "9",
       "90_plus": "90 and over",
+      "Y15-24": "From 15 to 24 years",
+      "Y15-64": "From 15 to 64 years",
+      "Y25-29": "From 25 to 29 years",
+      "Y25-49": "From 25 to 49 years",
+      "Y30-34": "From 30 to 34 years",
+      "Y35-39": "From 35 to 39 years",
+      "Y40-44": "From 40 to 44 years",
+      "Y45-49": "From 45 to 49 years",
+      "Y50-54": "From 50 to 54 years",
+      "Y55-59": "From 55 to 59 years",
+      "Y60-64": "From 60 to 64 years",
+      "Y_GE15": "15 years or over",
+      "Y_GE65": "65 years or over",
       "age_0": "Age 0",
       "age_0_to_4": "Age 0 to 4",
       "age_1": "Age 1",
@@ -13202,6 +13217,13 @@
       "female": "female",
       "male": "male"
     },
+    "phhcomp": {
+      "A1_CH": "One adult with resident children",
+      "A_CH": "Adult with resident children",
+      "A_CPL_CH": "Adult living in a couple with resident children",
+      "A_NCH": "Adult without resident children",
+      "TOTAL": "Total"
+    },
     "pip_claim_rules": {
       "normal_rules": "Normal rules (special rules for end of life excluded)"
     },
@@ -13628,8 +13650,11 @@
       "metro_glider": "Metro / Glider"
     },
     "sex": {
+      "F": "Females",
       "Female": "Female",
+      "M": "Males",
       "Male": "Male",
+      "T": "Total",
       "all": "All",
       "female": "Female",
       "male": "Male"
@@ -13982,7 +14007,9 @@
       "true": "True"
     },
     "unit": {
-      "MIO_EUR": "MIO_EUR"
+      "MIO_EUR": "MIO_EUR",
+      "PC": "Percentage",
+      "THS_PER": "Thousand persons"
     },
     "us.tax.earned_income_credit_qualifying_children": {
       "no_qualifying_children": "No qualifying children",
@@ -14194,6 +14221,11 @@
       "all": "Full-time and part-time",
       "full_time": "Full-time",
       "part_time": "Part-time"
+    },
+    "wstatus": {
+      "EMP": "Employed persons",
+      "POP": "Population",
+      "SELF": "Self-employed persons"
     }
   }
 }

@@ -1,0 +1,539 @@
+# Eurostat lfsa_egaps for Belgium, 2025: self-employed persons by sex and age. All 33 cells of
+# the file.
+#
+# What the words mean, from Eurostat's own pages:
+# - SELF, "Self-employed persons", is employers (SELF_S) and own-account workers (SELF_NS).
+#   Contributing family workers have their own code, CFAM, and are left out. For Belgium in 2025,
+#   15 years or over, the table prints SELF 740.8, SELF_S 188.8, SELF_NS 552.1 and CFAM 34.3
+#   thousand.
+# - The status is the one in the main job. People whose only self-employed work is a second job
+#   are not counted. (EU Labour Force Survey Database User Guide, December 2024, STAPRO; its
+#   address is in the manifest.) So the figures do not compare in level with a register of
+#   everybody who has self-employed work.
+# - These are averages for 2025 from a sample survey, the EU Labour Force Survey, whose survey
+#   weeks are spread over the whole year. They are not a count on one day.
+# - The survey covers people in private households. It leaves out collective households. It asks
+#   about work from 15 to 89 years.
+# - T is M plus F. Y_GE15 is the sum of the ten age classes. Never add a total to its parts. The
+#   rows of T and of Y_GE15 carry table_record_kind total. The other twenty are details and add
+#   up to everybody once. Published figures are rounded, so parts can miss a total by 0.1
+#   thousand: the ages of men sum to 485.3, and the published total is 485.2.
+#
+# Eurostat publishes thousands with one decimal. The facts hold persons: the published figure
+# times 1,000. No cell of the file carries a flag.
+#
+# Licence: Eurostat allows reuse of its statistical data, commercial or not, if the source is
+# named: https://ec.europa.eu/eurostat/help/copyright-notice (read on 26 December 2026).
+schema_version: ledger.source_package.v1
+package_id: eurostat-lfsa-egaps-2025
+label: Eurostat lfsa_egaps self-employed persons in Belgium by sex and age, 2025
+# Eurostat calls the age field "Age class" here. Chronicle has one label for each field, and the
+# other packages say "Age".
+dimension_labels:
+  age: Age
+  freq: Time frequency
+  geo: Geopolitical entity (reporting)
+  sex: Sex
+  time: Time
+  unit: Unit of measure
+  wstatus: Labour force and employment status
+# Eurostat's own wording, from the file.
+dimension_value_labels:
+  age:
+    Y15-24: From 15 to 24 years
+    Y_GE15: 15 years or over
+    Y25-29: From 25 to 29 years
+    Y30-34: From 30 to 34 years
+    Y35-39: From 35 to 39 years
+    Y40-44: From 40 to 44 years
+    Y45-49: From 45 to 49 years
+    Y50-54: From 50 to 54 years
+    Y55-59: From 55 to 59 years
+    Y60-64: From 60 to 64 years
+    Y_GE65: 65 years or over
+  freq: {A: Annual}
+  sex: {T: Total, M: Males, F: Females}
+  unit: {THS_PER: Thousand persons}
+  wstatus: {SELF: Self-employed persons}
+artifact:
+  source_name: eurostat
+  source_table: Eurostat lfsa_egaps Employed persons by professional status for Belgium
+  resource_package: db
+  resource_directory: data/eurostat/lfsa_egaps_2025
+  manifest: manifest.yaml
+  vintage: eurostat_lfsa_egaps_2026_12_10
+  extracted_at: '2026-12-26'
+  extraction_method: >-
+    Eurostat dissemination API v1.0 JSON-stat 2.0 full-cube row parse of
+    the filtered request recorded in the manifest source_url
+  parser: json_stat_2_full_rows
+  artifact_year: 2025
+  sheet_name: lfsa_egaps
+record_sets:
+- record_set_id: eurostat.lfsa_egaps.cy2025.both_sexes.self_employed.by_age
+  provenance_class: survey_aggregate
+  survey_instrument: EU Labour Force Survey
+  record_set_spec_id: eurostat.lfsa_egaps.both_sexes.self_employed.by_age.v1
+  source_record_id_prefix: eurostat.lfsa_egaps.cy2025.both_sexes.self_employed.by_age
+  sheet_name: lfsa_egaps
+  period_type: calendar_year
+  period: 2025
+  period_coverage: &coverage
+    start_date: '2025-01-01'
+    end_date: '2025-12-31'
+    basis: survey_reference
+    source_period_label: '2025'
+    notes: Average for the year; the survey weeks are spread over the whole of 2025.
+  geography_id: BE
+  geography_level: country
+  geography_name: Belgium
+  geography_vintage: current
+  entity: person
+  entity_role: self_employed_private_household_resident
+  domain: employment
+  groupby_dimension: age
+  shared_filters: {freq: A, unit: THS_PER, sex: T, wstatus: SELF, geo: BE, time: '2025'}
+  shared_constraints:
+  - {variable: freq, operator: '==', value: A, label: Eurostat frequency}
+  - {variable: unit, operator: '==', value: THS_PER, label: Eurostat source unit}
+  - {variable: sex, operator: '==', value: T, label: Eurostat sex}
+  - {variable: wstatus, operator: '==', value: SELF, label: Eurostat labour status}
+  - {variable: geo, operator: '==', value: BE, label: Eurostat geography}
+  - {variable: time, operator: '==', value: '2025', label: Eurostat time}
+  rows:
+  - value_id: Y15-24
+    label: From 15 to 24 years
+    ordinal: 0
+    row_number: 2
+    expected_row_header_column: D
+    expected_row_header: Y15-24
+    table_record_kind: total
+    guard_cells: &guards_T
+    - {column: A, expected_value: A, label: Eurostat freq dimension}
+    - {column: B, expected_value: THS_PER, label: Eurostat unit dimension}
+    - {column: C, expected_value: T, label: Eurostat sex dimension}
+    - {column: E, expected_value: SELF, label: Eurostat labour status dimension}
+    - {column: F, expected_value: BE, label: Eurostat geo dimension}
+    - {column: G, expected_value: '2025', label: Eurostat time dimension}
+    filters: {age: Y15-24}
+    constraints:
+    - {variable: age, operator: '==', value: Y15-24, label: Eurostat age class}
+  - value_id: Y_GE15
+    label: 15 years or over
+    ordinal: 1
+    row_number: 3
+    expected_row_header_column: D
+    expected_row_header: Y_GE15
+    table_record_kind: total
+    guard_cells: *guards_T
+    filters: {age: Y_GE15}
+    constraints:
+    - {variable: age, operator: '==', value: Y_GE15, label: Eurostat age class}
+  - value_id: Y25-29
+    label: From 25 to 29 years
+    ordinal: 2
+    row_number: 4
+    expected_row_header_column: D
+    expected_row_header: Y25-29
+    table_record_kind: total
+    guard_cells: *guards_T
+    filters: {age: Y25-29}
+    constraints:
+    - {variable: age, operator: '==', value: Y25-29, label: Eurostat age class}
+  - value_id: Y30-34
+    label: From 30 to 34 years
+    ordinal: 3
+    row_number: 5
+    expected_row_header_column: D
+    expected_row_header: Y30-34
+    table_record_kind: total
+    guard_cells: *guards_T
+    filters: {age: Y30-34}
+    constraints:
+    - {variable: age, operator: '==', value: Y30-34, label: Eurostat age class}
+  - value_id: Y35-39
+    label: From 35 to 39 years
+    ordinal: 4
+    row_number: 6
+    expected_row_header_column: D
+    expected_row_header: Y35-39
+    table_record_kind: total
+    guard_cells: *guards_T
+    filters: {age: Y35-39}
+    constraints:
+    - {variable: age, operator: '==', value: Y35-39, label: Eurostat age class}
+  - value_id: Y40-44
+    label: From 40 to 44 years
+    ordinal: 5
+    row_number: 7
+    expected_row_header_column: D
+    expected_row_header: Y40-44
+    table_record_kind: total
+    guard_cells: *guards_T
+    filters: {age: Y40-44}
+    constraints:
+    - {variable: age, operator: '==', value: Y40-44, label: Eurostat age class}
+  - value_id: Y45-49
+    label: From 45 to 49 years
+    ordinal: 6
+    row_number: 8
+    expected_row_header_column: D
+    expected_row_header: Y45-49
+    table_record_kind: total
+    guard_cells: *guards_T
+    filters: {age: Y45-49}
+    constraints:
+    - {variable: age, operator: '==', value: Y45-49, label: Eurostat age class}
+  - value_id: Y50-54
+    label: From 50 to 54 years
+    ordinal: 7
+    row_number: 9
+    expected_row_header_column: D
+    expected_row_header: Y50-54
+    table_record_kind: total
+    guard_cells: *guards_T
+    filters: {age: Y50-54}
+    constraints:
+    - {variable: age, operator: '==', value: Y50-54, label: Eurostat age class}
+  - value_id: Y55-59
+    label: From 55 to 59 years
+    ordinal: 8
+    row_number: 10
+    expected_row_header_column: D
+    expected_row_header: Y55-59
+    table_record_kind: total
+    guard_cells: *guards_T
+    filters: {age: Y55-59}
+    constraints:
+    - {variable: age, operator: '==', value: Y55-59, label: Eurostat age class}
+  - value_id: Y60-64
+    label: From 60 to 64 years
+    ordinal: 9
+    row_number: 11
+    expected_row_header_column: D
+    expected_row_header: Y60-64
+    table_record_kind: total
+    guard_cells: *guards_T
+    filters: {age: Y60-64}
+    constraints:
+    - {variable: age, operator: '==', value: Y60-64, label: Eurostat age class}
+  - value_id: Y_GE65
+    label: 65 years or over
+    ordinal: 10
+    row_number: 12
+    expected_row_header_column: D
+    expected_row_header: Y_GE65
+    table_record_kind: total
+    guard_cells: *guards_T
+    filters: {age: Y_GE65}
+    constraints:
+    - {variable: age, operator: '==', value: Y_GE65, label: Eurostat age class}
+  measures: &self_employed_people
+  - measure_id: self_employed_people
+    label: Self-employed persons
+    ordinal: 0
+    column: H
+    source_column_id: value
+    expected_column_header_row: 1
+    expected_column_header: value
+    concept: eurostat.lfsa_egaps.self_employed_persons
+    source_concept: eurostat.lfsa_egaps.SELF
+    concept_relation: source_label
+    concept_authority: eurostat
+    concept_evidence_url: https://ec.europa.eu/eurostat/databrowser/view/lfsa_egaps/default/table?lang=en
+    concept_evidence_notes: >-
+      Self-employed persons are employers and own-account workers, by their main job. Contributing
+      family workers are left out. People in private households. Average of 2025 from the EU Labour
+      Force Survey. Published in thousands with one decimal; the fact is that figure times 1,000.
+    unit: count
+    aggregation: sum
+    value_scale: 1000
+    expected_cell_type: number
+- record_set_id: eurostat.lfsa_egaps.cy2025.male.self_employed.by_age
+  provenance_class: survey_aggregate
+  survey_instrument: EU Labour Force Survey
+  record_set_spec_id: eurostat.lfsa_egaps.male.self_employed.by_age.v1
+  source_record_id_prefix: eurostat.lfsa_egaps.cy2025.male.self_employed.by_age
+  sheet_name: lfsa_egaps
+  period_type: calendar_year
+  period: 2025
+  period_coverage: *coverage
+  geography_id: BE
+  geography_level: country
+  geography_name: Belgium
+  geography_vintage: current
+  entity: person
+  entity_role: self_employed_private_household_resident
+  domain: employment
+  groupby_dimension: age
+  shared_filters: {freq: A, unit: THS_PER, sex: M, wstatus: SELF, geo: BE, time: '2025'}
+  shared_constraints:
+  - {variable: freq, operator: '==', value: A, label: Eurostat frequency}
+  - {variable: unit, operator: '==', value: THS_PER, label: Eurostat source unit}
+  - {variable: sex, operator: '==', value: M, label: Eurostat sex}
+  - {variable: wstatus, operator: '==', value: SELF, label: Eurostat labour status}
+  - {variable: geo, operator: '==', value: BE, label: Eurostat geography}
+  - {variable: time, operator: '==', value: '2025', label: Eurostat time}
+  rows:
+  - value_id: Y15-24
+    label: From 15 to 24 years
+    ordinal: 0
+    row_number: 13
+    expected_row_header_column: D
+    expected_row_header: Y15-24
+    guard_cells: &guards_M
+    - {column: A, expected_value: A, label: Eurostat freq dimension}
+    - {column: B, expected_value: THS_PER, label: Eurostat unit dimension}
+    - {column: C, expected_value: M, label: Eurostat sex dimension}
+    - {column: E, expected_value: SELF, label: Eurostat labour status dimension}
+    - {column: F, expected_value: BE, label: Eurostat geo dimension}
+    - {column: G, expected_value: '2025', label: Eurostat time dimension}
+    filters: {age: Y15-24}
+    constraints:
+    - {variable: age, operator: '==', value: Y15-24, label: Eurostat age class}
+  - value_id: Y_GE15
+    label: 15 years or over
+    ordinal: 1
+    row_number: 14
+    expected_row_header_column: D
+    expected_row_header: Y_GE15
+    table_record_kind: total
+    guard_cells: *guards_M
+    filters: {age: Y_GE15}
+    constraints:
+    - {variable: age, operator: '==', value: Y_GE15, label: Eurostat age class}
+  - value_id: Y25-29
+    label: From 25 to 29 years
+    ordinal: 2
+    row_number: 15
+    expected_row_header_column: D
+    expected_row_header: Y25-29
+    guard_cells: *guards_M
+    filters: {age: Y25-29}
+    constraints:
+    - {variable: age, operator: '==', value: Y25-29, label: Eurostat age class}
+  - value_id: Y30-34
+    label: From 30 to 34 years
+    ordinal: 3
+    row_number: 16
+    expected_row_header_column: D
+    expected_row_header: Y30-34
+    guard_cells: *guards_M
+    filters: {age: Y30-34}
+    constraints:
+    - {variable: age, operator: '==', value: Y30-34, label: Eurostat age class}
+  - value_id: Y35-39
+    label: From 35 to 39 years
+    ordinal: 4
+    row_number: 17
+    expected_row_header_column: D
+    expected_row_header: Y35-39
+    guard_cells: *guards_M
+    filters: {age: Y35-39}
+    constraints:
+    - {variable: age, operator: '==', value: Y35-39, label: Eurostat age class}
+  - value_id: Y40-44
+    label: From 40 to 44 years
+    ordinal: 5
+    row_number: 18
+    expected_row_header_column: D
+    expected_row_header: Y40-44
+    guard_cells: *guards_M
+    filters: {age: Y40-44}
+    constraints:
+    - {variable: age, operator: '==', value: Y40-44, label: Eurostat age class}
+  - value_id: Y45-49
+    label: From 45 to 49 years
+    ordinal: 6
+    row_number: 19
+    expected_row_header_column: D
+    expected_row_header: Y45-49
+    guard_cells: *guards_M
+    filters: {age: Y45-49}
+    constraints:
+    - {variable: age, operator: '==', value: Y45-49, label: Eurostat age class}
+  - value_id: Y50-54
+    label: From 50 to 54 years
+    ordinal: 7
+    row_number: 20
+    expected_row_header_column: D
+    expected_row_header: Y50-54
+    guard_cells: *guards_M
+    filters: {age: Y50-54}
+    constraints:
+    - {variable: age, operator: '==', value: Y50-54, label: Eurostat age class}
+  - value_id: Y55-59
+    label: From 55 to 59 years
+    ordinal: 8
+    row_number: 21
+    expected_row_header_column: D
+    expected_row_header: Y55-59
+    guard_cells: *guards_M
+    filters: {age: Y55-59}
+    constraints:
+    - {variable: age, operator: '==', value: Y55-59, label: Eurostat age class}
+  - value_id: Y60-64
+    label: From 60 to 64 years
+    ordinal: 9
+    row_number: 22
+    expected_row_header_column: D
+    expected_row_header: Y60-64
+    guard_cells: *guards_M
+    filters: {age: Y60-64}
+    constraints:
+    - {variable: age, operator: '==', value: Y60-64, label: Eurostat age class}
+  - value_id: Y_GE65
+    label: 65 years or over
+    ordinal: 10
+    row_number: 23
+    expected_row_header_column: D
+    expected_row_header: Y_GE65
+    guard_cells: *guards_M
+    filters: {age: Y_GE65}
+    constraints:
+    - {variable: age, operator: '==', value: Y_GE65, label: Eurostat age class}
+  measures: *self_employed_people
+- record_set_id: eurostat.lfsa_egaps.cy2025.female.self_employed.by_age
+  provenance_class: survey_aggregate
+  survey_instrument: EU Labour Force Survey
+  record_set_spec_id: eurostat.lfsa_egaps.female.self_employed.by_age.v1
+  source_record_id_prefix: eurostat.lfsa_egaps.cy2025.female.self_employed.by_age
+  sheet_name: lfsa_egaps
+  period_type: calendar_year
+  period: 2025
+  period_coverage: *coverage
+  geography_id: BE
+  geography_level: country
+  geography_name: Belgium
+  geography_vintage: current
+  entity: person
+  entity_role: self_employed_private_household_resident
+  domain: employment
+  groupby_dimension: age
+  shared_filters: {freq: A, unit: THS_PER, sex: F, wstatus: SELF, geo: BE, time: '2025'}
+  shared_constraints:
+  - {variable: freq, operator: '==', value: A, label: Eurostat frequency}
+  - {variable: unit, operator: '==', value: THS_PER, label: Eurostat source unit}
+  - {variable: sex, operator: '==', value: F, label: Eurostat sex}
+  - {variable: wstatus, operator: '==', value: SELF, label: Eurostat labour status}
+  - {variable: geo, operator: '==', value: BE, label: Eurostat geography}
+  - {variable: time, operator: '==', value: '2025', label: Eurostat time}
+  rows:
+  - value_id: Y15-24
+    label: From 15 to 24 years
+    ordinal: 0
+    row_number: 24
+    expected_row_header_column: D
+    expected_row_header: Y15-24
+    guard_cells: &guards_F
+    - {column: A, expected_value: A, label: Eurostat freq dimension}
+    - {column: B, expected_value: THS_PER, label: Eurostat unit dimension}
+    - {column: C, expected_value: F, label: Eurostat sex dimension}
+    - {column: E, expected_value: SELF, label: Eurostat labour status dimension}
+    - {column: F, expected_value: BE, label: Eurostat geo dimension}
+    - {column: G, expected_value: '2025', label: Eurostat time dimension}
+    filters: {age: Y15-24}
+    constraints:
+    - {variable: age, operator: '==', value: Y15-24, label: Eurostat age class}
+  - value_id: Y_GE15
+    label: 15 years or over
+    ordinal: 1
+    row_number: 25
+    expected_row_header_column: D
+    expected_row_header: Y_GE15
+    table_record_kind: total
+    guard_cells: *guards_F
+    filters: {age: Y_GE15}
+    constraints:
+    - {variable: age, operator: '==', value: Y_GE15, label: Eurostat age class}
+  - value_id: Y25-29
+    label: From 25 to 29 years
+    ordinal: 2
+    row_number: 26
+    expected_row_header_column: D
+    expected_row_header: Y25-29
+    guard_cells: *guards_F
+    filters: {age: Y25-29}
+    constraints:
+    - {variable: age, operator: '==', value: Y25-29, label: Eurostat age class}
+  - value_id: Y30-34
+    label: From 30 to 34 years
+    ordinal: 3
+    row_number: 27
+    expected_row_header_column: D
+    expected_row_header: Y30-34
+    guard_cells: *guards_F
+    filters: {age: Y30-34}
+    constraints:
+    - {variable: age, operator: '==', value: Y30-34, label: Eurostat age class}
+  - value_id: Y35-39
+    label: From 35 to 39 years
+    ordinal: 4
+    row_number: 28
+    expected_row_header_column: D
+    expected_row_header: Y35-39
+    guard_cells: *guards_F
+    filters: {age: Y35-39}
+    constraints:
+    - {variable: age, operator: '==', value: Y35-39, label: Eurostat age class}
+  - value_id: Y40-44
+    label: From 40 to 44 years
+    ordinal: 5
+    row_number: 29
+    expected_row_header_column: D
+    expected_row_header: Y40-44
+    guard_cells: *guards_F
+    filters: {age: Y40-44}
+    constraints:
+    - {variable: age, operator: '==', value: Y40-44, label: Eurostat age class}
+  - value_id: Y45-49
+    label: From 45 to 49 years
+    ordinal: 6
+    row_number: 30
+    expected_row_header_column: D
+    expected_row_header: Y45-49
+    guard_cells: *guards_F
+    filters: {age: Y45-49}
+    constraints:
+    - {variable: age, operator: '==', value: Y45-49, label: Eurostat age class}
+  - value_id: Y50-54
+    label: From 50 to 54 years
+    ordinal: 7
+    row_number: 31
+    expected_row_header_column: D
+    expected_row_header: Y50-54
+    guard_cells: *guards_F
+    filters: {age: Y50-54}
+    constraints:
+    - {variable: age, operator: '==', value: Y50-54, label: Eurostat age class}
+  - value_id: Y55-59
+    label: From 55 to 59 years
+    ordinal: 8
+    row_number: 32
+    expected_row_header_column: D
+    expected_row_header: Y55-59
+    guard_cells: *guards_F
+    filters: {age: Y55-59}
+    constraints:
+    - {variable: age, operator: '==', value: Y55-59, label: Eurostat age class}
+  - value_id: Y60-64
+    label: From 60 to 64 years
+    ordinal: 9
+    row_number: 33
+    expected_row_header_column: D
+    expected_row_header: Y60-64
+    guard_cells: *guards_F
+    filters: {age: Y60-64}
+    constraints:
+    - {variable: age, operator: '==', value: Y60-64, label: Eurostat age class}
+  - value_id: Y_GE65
+    label: 65 years or over
+    ordinal: 10
+    row_number: 34
+    expected_row_header_column: D
+    expected_row_header: Y_GE65
+    guard_cells: *guards_F
+    filters: {age: Y_GE65}
+    constraints:
+    - {variable: age, operator: '==', value: Y_GE65, label: Eurostat age class}
+  measures: *self_employed_people

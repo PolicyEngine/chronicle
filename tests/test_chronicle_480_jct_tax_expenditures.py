@@ -824,6 +824,8 @@ def test_the_outlay_record_set_reads_the_same_rows_in_its_own_column():
     (measure,) = outlay_set["measures"]
     assert measure["column"] == "G"
     assert measure["source_column_id"] == "individual_outlay_effect_2026"
+    assert measure["label"] == "Outlay effect of refundability"
+    assert measure["source_concept"] == "jct.refundability_outlay_effect"
     assert measure["concept"] == "jct.individual_tax_expenditure_outlay_effect"
     assert measure["unit"] == "usd"
 
