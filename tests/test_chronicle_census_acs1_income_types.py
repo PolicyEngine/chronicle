@@ -34,6 +34,18 @@ NATIONAL = {
 }
 
 
+#: What each type of income covers, by the last digit of its two tables.
+COVERS = {
+    "2": (),
+    "3": ("net of business expenses", "A loss lowers the total"),
+    "4": ("net royalties", "estates and trusts", "Rental losses"),
+    "5": ("Railroad Retirement", "Households report", "agency payments"),
+    "6": ("Households report", "agency payments", "not federally administered"),
+    "7": ("cash", "TANF", "excludes SNAP"),
+    "9": ("survivor and disability pensions", "401(k)s", "excludes Social Security"),
+}
+
+
 def response(table, level):
     area = "us" if level == "national" else "state"
     folder = DATA / f"acs1_{table.lower()}_{level}_2024"
@@ -54,20 +66,23 @@ def test_generator_semantics(table):
     name = re.sub("[^a-z]+", "_", income.removesuffix(" (SSI)").lower())
     domain = "household_" + name
     for level in ("national", "state"):
-        (record,) = generator.build_package(table, level)["record_sets"]
+        package = generator.build_package(table, level)
+        (record,) = package["record_sets"]
         assert record["domain"] == domain
         assert record["entity"] == "household"
         coverage = record["period_coverage"]
         assert coverage["basis"] == "survey_reference"
         notes = coverage["notes"]
         assert "past 12 months at the interview" in notes
-        assert "2024 inflation-adjusted dollars" in notes
-        if table[-1] == "4":
-            assert "Rental losses" in notes
-        if table[-1] in "56":
-            assert "Households report" in notes and "agency payments" in notes
-        if table[-1] == "7":
-            assert "cash" in notes and "excludes SNAP" in notes
+        assert ("2024 inflation-adjusted dollars" in notes) == dollars
+        assert "aged 15 and over" in notes
+        for words in COVERS[table[-1]]:
+            assert words in notes
+        assert "Puerto Rico's estimate is separate from the United States" in notes
+        if not dollars:
+            label = package["dimension_labels"][name + "_status"]
+            assert label.lower() == income.removesuffix(" (SSI)").lower() + " status"
+            assert ("Security" in label) == ("Security" in income)
         expected = {r["Unique ID"] + s: r for r in lines for s in "EM"}
         for measure in record["measures"]:
             key = measure["source_column_id"]
@@ -131,7 +146,10 @@ def test_published_cells(table, level, tmp_path):
         == len(remaining)
         == (6 if table in NATIONAL else 2) * (52 if level == "state" else 1)
     )
+    places = {r["GEO_ID"]: r["NAME"] for r in rows(path)}
     for fact in facts:
+        assert fact.geography.name == places[fact.geography.id]
+        assert fact.geography.level == ("country" if level == "national" else "state")
         key = fact.layout.source_column_id
         assert fact.value == remaining.pop((fact.geography.id, key))
         assert values[fact.source_cell_keys[0]] == fact.value

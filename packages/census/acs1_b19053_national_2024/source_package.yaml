@@ -9,7 +9,7 @@ dimension_labels:
   statistic: Statistic
   acs_universe: ACS universe
   acs_line_kind: ACS line kind
-  self_employment_income_status: Self employment income status
+  self_employment_income_status: Self-employment income status
 dimension_value_labels:
   statistic:
     estimate: Estimate
@@ -54,9 +54,11 @@ record_sets:
     end_date: '2024-12-31'
     basis: survey_reference
     source_period_label: 2024 ACS 1-year
-    notes: 'Single-year estimate from interviews throughout 2024. Universe: Households. Household
-      income refers to the past 12 months at the interview, in 2024 inflation-adjusted dollars;
-      Puerto Rico''s estimate is separate from the United States total.'
+    notes: 'Single-year estimate from interviews throughout 2024. Universe: Households. Income
+      refers to the past 12 months at the interview. It covers household members aged 15 and
+      over. Self-employment income is net of business expenses, from farm and nonfarm work.
+      A loss lowers the total; Puerto Rico''s estimate is separate from the United States
+      total.'
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -201,7 +203,7 @@ record_sets:
     - variable: self_employment_income_status
       operator: ==
       value: with_self_employment_income
-      label: Self employment income status
+      label: Self-employment income status
   - measure_id: B19053_002M
     label: 'With self-employment income: Margin of error'
     ordinal: 3
@@ -246,7 +248,7 @@ record_sets:
     - variable: self_employment_income_status
       operator: ==
       value: with_self_employment_income
-      label: Self employment income status
+      label: Self-employment income status
   - measure_id: B19053_003E
     label: 'No self-employment income: Estimate'
     ordinal: 4
@@ -289,7 +291,7 @@ record_sets:
     - variable: self_employment_income_status
       operator: ==
       value: without_self_employment_income
-      label: Self employment income status
+      label: Self-employment income status
   - measure_id: B19053_003M
     label: 'No self-employment income: Margin of error'
     ordinal: 5
@@ -334,4 +336,4 @@ record_sets:
     - variable: self_employment_income_status
       operator: ==
       value: without_self_employment_income
-      label: Self employment income status
+      label: Self-employment income status

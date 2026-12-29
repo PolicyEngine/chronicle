@@ -454,9 +454,7 @@ def build_package(table: str, geography: str, root: Path = ROOT) -> dict[str, An
         concept = (
             f"aggregate_{domain}" if table in income.AGGREGATES else "household_count"
         )
-        notes += ". " + TABLE_PERIOD_NOTES["B19001"]
-        if name in income.NOTES:
-            notes += ". " + income.NOTES[name]
+        notes += ". " + income.notes(table)
     elif table in owner.COUNTS:
         entity = "dwelling"
         domain = "housing"

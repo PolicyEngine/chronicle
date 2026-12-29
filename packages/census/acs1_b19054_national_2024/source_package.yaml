@@ -9,7 +9,7 @@ dimension_labels:
   statistic: Statistic
   acs_universe: ACS universe
   acs_line_kind: ACS line kind
-  interest_dividends_or_net_rental_income_status: Interest dividends or net rental income
+  interest_dividends_or_net_rental_income_status: Interest, dividends, or net rental income
     status
 dimension_value_labels:
   statistic:
@@ -57,10 +57,11 @@ record_sets:
     end_date: '2024-12-31'
     basis: survey_reference
     source_period_label: 2024 ACS 1-year
-    notes: 'Single-year estimate from interviews throughout 2024. Universe: Households. Household
-      income refers to the past 12 months at the interview, in 2024 inflation-adjusted dollars.
-      Interest, dividends, or net rental income form one group. Rental losses reduce net rental
-      income; Puerto Rico''s estimate is separate from the United States total.'
+    notes: 'Single-year estimate from interviews throughout 2024. Universe: Households. Income
+      refers to the past 12 months at the interview. It covers household members aged 15 and
+      over. Interest, dividends, or net rental income form one group, with net royalties and
+      payments from estates and trusts. Rental losses reduce net rental income; Puerto Rico''s
+      estimate is separate from the United States total.'
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -207,7 +208,7 @@ record_sets:
     - variable: interest_dividends_or_net_rental_income_status
       operator: ==
       value: with_interest_dividends_or_net_rental_income
-      label: Interest dividends or net rental income status
+      label: Interest, dividends, or net rental income status
   - measure_id: B19054_002M
     label: 'With interest, dividends, or net rental income: Margin of error'
     ordinal: 3
@@ -252,7 +253,7 @@ record_sets:
     - variable: interest_dividends_or_net_rental_income_status
       operator: ==
       value: with_interest_dividends_or_net_rental_income
-      label: Interest dividends or net rental income status
+      label: Interest, dividends, or net rental income status
   - measure_id: B19054_003E
     label: 'No interest, dividends, or net rental income: Estimate'
     ordinal: 4
@@ -295,7 +296,7 @@ record_sets:
     - variable: interest_dividends_or_net_rental_income_status
       operator: ==
       value: without_interest_dividends_or_net_rental_income
-      label: Interest dividends or net rental income status
+      label: Interest, dividends, or net rental income status
   - measure_id: B19054_003M
     label: 'No interest, dividends, or net rental income: Margin of error'
     ordinal: 5
@@ -340,4 +341,4 @@ record_sets:
     - variable: interest_dividends_or_net_rental_income_status
       operator: ==
       value: without_interest_dividends_or_net_rental_income
-      label: Interest dividends or net rental income status
+      label: Interest, dividends, or net rental income status
