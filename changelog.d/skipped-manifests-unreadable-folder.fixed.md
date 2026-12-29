@@ -1,0 +1,1 @@
+Raw artifact scans no longer stop at or silently skip a requested manifest in a directory that can be listed but not entered. They report a read error for each requested manifest there and list other manifests as skipped. Scans also ignore self-referential links when checking for skipped manifests.

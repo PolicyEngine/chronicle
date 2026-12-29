@@ -30,6 +30,8 @@ db/data/ons/oa11_oa21_lad22_exact_fit_lookup_v3/ew_oa11_oa21_lad22_exact_fit_v3.
 # The VOA's 2026 small-area stock zips (chronicle#408) are raw-only registrations that
 # no build parses, 4-96 MB each; R2 holds them.
 db/data/voa/ctsop*_lsoa_2026/CTSOP_*.zip
+# R2 holds this raw-only USDA SNAP report. No build reads the PDF.
+db/data/usda_snap/household_characteristics_2024_raw_only/snap-fy2024householdcharacteristics-report.pdf
 # Tax Policy Associates' model files (chronicle#408) are a raw-only registration that no
 # build parses; config.py is third-party Python source. R2 holds them.
 db/data/tpa/lvt_model_2026/config.py
