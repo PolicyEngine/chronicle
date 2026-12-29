@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import errno
 import hashlib
 import json
 import mimetypes
@@ -752,34 +753,50 @@ def publish_derived_artifacts(
 
 def _scan_manifests(root: Path, pattern: str) -> tuple[list[Path], tuple[str, ...]]:
     """Keep the selected scan intact and report other manifest YAML files."""
-    selected = sorted(root.rglob(pattern))
+    selected = list(root.rglob(pattern))
+    parts = Path(pattern).parts
+    # Path.match cannot reliably handle parent traversal or recursive globs.
+    # If the directory match is uncertain, err on the side of reading the file.
+    fallback = parts[-1] if ".." in parts or "**" in parts else pattern
+
+    def unreadable_id(path: Path) -> Path:
+        # A selected path may spell the same directory with "..".
+        return path.parent.resolve() / path.name
 
     def file_id(path: Path) -> tuple[int, int] | Path:
         """Match alternate spellings without changing the paths callers read."""
         try:
             info = path.stat()
+        except PermissionError:
+            return unreadable_id(path)
         except OSError:
             return path  # Leave read errors to the caller.
         return info.st_dev, info.st_ino
 
     matched = {file_id(path) for path in selected}
 
-    def is_skipped(path: Path) -> bool:
+    skipped = []
+    for path in root.rglob("manifest*"):
+        if path.suffix.lower() not in {".yaml", ".yml"}:
+            continue
         try:
             info = path.stat()
         except PermissionError:
-            # The directory can be listed even when its entries cannot be opened.
-            return path not in matched
-        except (FileNotFoundError, NotADirectoryError):
-            return False
-        return stat.S_ISREG(info.st_mode) and (info.st_dev, info.st_ino) not in matched
-
-    skipped = sorted(
-        path.relative_to(root).as_posix()
-        for path in root.rglob("manifest*")
-        if path.suffix.lower() in {".yaml", ".yml"} and is_skipped(path)
-    )
-    return selected, tuple(skipped)
+            if unreadable_id(path) in matched:
+                continue
+            # A literal rglob can miss entries in a listable directory.
+            if path.relative_to(root).match(fallback):
+                selected.append(path)
+                continue
+        except OSError as error:
+            if error.errno in {errno.ENOENT, errno.ENOTDIR, errno.EBADF, errno.ELOOP}:
+                continue
+            raise
+        else:
+            if not stat.S_ISREG(info.st_mode) or (info.st_dev, info.st_ino) in matched:
+                continue
+        skipped.append(path.relative_to(root).as_posix())
+    return sorted(selected), tuple(sorted(skipped))
 
 
 def publish_source_artifacts(

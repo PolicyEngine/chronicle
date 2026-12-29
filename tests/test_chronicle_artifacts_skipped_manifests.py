@@ -158,3 +158,54 @@ def test_manifest_links_follow_their_targets(manifests):
         "ird/ird-wff/manifest-nz.yaml",
         "ird/ird-wff/manifest-other.yaml",
     )
+
+
+@pytest.mark.skipif(os.geteuid() == 0, reason="Root can enter a mode 0400 directory")
+@pytest.mark.parametrize(
+    "pattern", ["manifest.yaml", "manifest*.yaml", "ird/../ird/ird-wff/manifest.yaml"]
+)
+def test_requested_manifest_without_search_permission(tmp_path, pattern):
+    root = tmp_path / "data"
+    folder = root / "ird/ird-wff"
+    folder.mkdir(parents=True)
+    (folder / "manifest.yaml").touch()
+    (folder / "manifest-other.yml").touch()
+    fake = FakeWrangler(tmp_path / "fake")
+    publisher, log = _logging_wrangler(tmp_path)
+    folder.chmod(0o400)
+    try:
+        reports = [
+            inventory_source_artifacts(root, manifest_filename=pattern),
+            publish_source_artifacts(
+                root, manifest_filename=pattern, wrangler_command=str(publisher)
+            ),
+        ]
+        for allow in (False, True):
+            reports.append(
+                verify_raw_artifacts(
+                    root,
+                    manifest_filename=pattern,
+                    wrangler_command=fake.command,
+                    allow_skipped_manifests=allow,
+                )
+            )
+    finally:
+        folder.chmod(0o700)
+    for report in reports:
+        assert not report.valid
+        assert report.skipped_manifests == ("ird/ird-wff/manifest-other.yml",)
+        (error,) = report.errors
+        assert error.startswith("Could not read ")
+        assert "/ird-wff/manifest.yaml:" in error
+    assert not fake.commands
+    assert not log.exists()
+
+
+def test_manifest_symlink_loop_is_ignored(manifests):
+    root, _ = manifests
+    loop = root / "ird/ird-wff/manifest-loop.yaml"
+    loop.symlink_to(loop.name)
+    report = inventory_source_artifacts(root)
+    assert report.valid
+    assert report.counts["artifact_count"] == 1
+    assert report.skipped_manifests == ("ird/ird-wff/manifest-nz.yaml",)
