@@ -61,6 +61,8 @@ record_sets:
   entity_role: filing_unit
   domain: individual_income_tax_returns_with_earned_income_credit
   groupby_dimension: us:statutes/26/62#adjusted_gross_income
+  combined_agi_rows:
+    - {year: 2023, measures: [eitc_returns, eitc_total], rows: [31, 32]}
   rows:
   - value_id: under_1
     label: No adjusted gross income
@@ -3469,6 +3471,8 @@ record_sets:
   entity_role: filing_unit
   domain: individual_income_tax_returns_with_earned_income_credit
   groupby_dimension: us:statutes/26/62#adjusted_gross_income
+  combined_agi_rows:
+    - {year: 2023, measures: [eitc_returns, eitc_total], rows: [32, 33]}
   rows:
   - value_id: under_1
     label: No adjusted gross income

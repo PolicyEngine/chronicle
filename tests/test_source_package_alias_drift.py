@@ -89,7 +89,7 @@ BE_PUBLISHER_DIRECTORIES = (
     "spf_finances",
     "statbel",
 )
-# Every package now under packages/eurostat/ covers Belgium: eight report for
+# Every package now under packages/eurostat/ covers Belgium: nine report for
 # the country BE (four of them for Germany and France too) and one reads the
 # euro's US dollar rate.
 BE_EUROSTAT_MEMBERS = (
@@ -99,6 +99,7 @@ BE_EUROSTAT_MEMBERS = (
     "eurostat-gov-10a-taxag-november-2026",
     "eurostat-ilc-di01",
     "eurostat-ilc-li02",
+    "eurostat-lfst-hhindws-2025",
     "eurostat-nasa-10-nf-tr",
     "eurostat-spr-exp-func",
     "eurostat-spr-exp-func-2024",
@@ -421,7 +422,7 @@ def test_be_bundle_sources_match_belgian_aliases():
     )
 
     assert BE_BUNDLE_SOURCE_PREFIXES == BE_PUBLISHER_DIRECTORIES
-    assert len(BE_BUNDLE_SOURCES) == 39
+    assert len(BE_BUNDLE_SOURCES) == 42
     assert BE_BUNDLE_SOURCES == expected == be_bundle_sources_from_aliases()
     assert be_eurostat_bundle_sources_from_packages() == BE_EUROSTAT_MEMBERS
     assert_be_bundle_sources_match_aliases()
@@ -437,7 +438,7 @@ def test_be_bundle_sources_cover_every_belgian_publisher_package_on_disk():
     }
     members = {SOURCE_PACKAGE_ALIASES[alias] for alias in BE_BUNDLE_SOURCES}
 
-    assert len(on_disk) == 30
+    assert len(on_disk) == 32
     assert on_disk == {path for path in members if path.parts[0] != "eurostat"}
 
 

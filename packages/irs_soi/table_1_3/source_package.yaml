@@ -44,8 +44,8 @@ record_sets:
     ordinal: 0
     row_number: 8
     column: B
-    expected_column_header_row: 5
-    expected_column_header: 'Number of
+    expected_column_header_row: 3
+    expected_column_header: 'All
 
       returns'
     expected_row_header_column: A
@@ -55,21 +55,21 @@ record_sets:
       income_range: all
     guard_cells:
     - column: B
-      row: 3
-      expected_value: 'All
+      row: 5
+      expected_value: 'Number of
 
         returns'
-      label: filing-status block
+      label: measure header
     table_record_kind: total
   - value_id: married_filing_jointly_surviving_spouse
     label: Married filing jointly and surviving spouses
     ordinal: 1
     row_number: 8
     column: D
-    expected_column_header_row: 5
-    expected_column_header: 'Number of
+    expected_column_header_row: 3
+    expected_column_header: 'Returns of married persons filing jointly
 
-      returns'
+      and returns of surviving spouses'
     expected_row_header_column: A
     expected_row_header: Adjusted gross income less deficit
     filters:
@@ -77,11 +77,11 @@ record_sets:
       income_range: all
     guard_cells:
     - column: D
-      row: 3
-      expected_value: 'Returns of married persons filing jointly
+      row: 5
+      expected_value: 'Number of
 
-        and returns of surviving spouses'
-      label: filing-status block
+        returns'
+      label: measure header
     table_record_kind: detail
     constraints:
     - variable: filing_status
@@ -93,10 +93,10 @@ record_sets:
     ordinal: 2
     row_number: 8
     column: F
-    expected_column_header_row: 5
-    expected_column_header: 'Number of
+    expected_column_header_row: 3
+    expected_column_header: 'Returns of married
 
-      returns'
+      persons filing separately'
     expected_row_header_column: A
     expected_row_header: Adjusted gross income less deficit
     filters:
@@ -104,11 +104,11 @@ record_sets:
       income_range: all
     guard_cells:
     - column: F
-      row: 3
-      expected_value: 'Returns of married
+      row: 5
+      expected_value: 'Number of
 
-        persons filing separately'
-      label: filing-status block
+        returns'
+      label: measure header
     table_record_kind: detail
     constraints:
     - variable: filing_status
@@ -120,10 +120,10 @@ record_sets:
     ordinal: 3
     row_number: 8
     column: H
-    expected_column_header_row: 5
-    expected_column_header: 'Number of
+    expected_column_header_row: 3
+    expected_column_header: 'Returns of heads
 
-      returns'
+      of households'
     expected_row_header_column: A
     expected_row_header: Adjusted gross income less deficit
     filters:
@@ -131,11 +131,11 @@ record_sets:
       income_range: all
     guard_cells:
     - column: H
-      row: 3
-      expected_value: 'Returns of heads
+      row: 5
+      expected_value: 'Number of
 
-        of households'
-      label: filing-status block
+        returns'
+      label: measure header
     table_record_kind: detail
     constraints:
     - variable: filing_status
@@ -147,10 +147,10 @@ record_sets:
     ordinal: 4
     row_number: 8
     column: J
-    expected_column_header_row: 5
-    expected_column_header: 'Number of
+    expected_column_header_row: 3
+    expected_column_header: 'Returns of
 
-      returns'
+      single persons'
     expected_row_header_column: A
     expected_row_header: Adjusted gross income less deficit
     filters:
@@ -158,11 +158,11 @@ record_sets:
       income_range: all
     guard_cells:
     - column: J
-      row: 3
-      expected_value: 'Returns of
+      row: 5
+      expected_value: 'Number of
 
-        single persons'
-      label: filing-status block
+        returns'
+      label: measure header
     table_record_kind: detail
     constraints:
     - variable: filing_status
@@ -364,8 +364,8 @@ record_sets:
     ordinal: 0
     row_number: 70
     column: B
-    expected_column_header_row: 5
-    expected_column_header: 'Number of
+    expected_column_header_row: 3
+    expected_column_header: 'All
 
       returns'
     expected_row_header_column: A
@@ -375,21 +375,21 @@ record_sets:
       income_range: all
     guard_cells:
     - column: B
-      row: 3
-      expected_value: 'All
+      row: 5
+      expected_value: 'Number of
 
         returns'
-      label: filing-status block
+      label: measure header
     table_record_kind: total
   - value_id: married_filing_jointly_surviving_spouse
     label: Married filing jointly and surviving spouses
     ordinal: 1
     row_number: 70
     column: D
-    expected_column_header_row: 5
-    expected_column_header: 'Number of
+    expected_column_header_row: 3
+    expected_column_header: 'Returns of married persons filing jointly
 
-      returns'
+      and returns of surviving spouses'
     expected_row_header_column: A
     expected_row_header: Nonrefundable child and other dependent tax credit
     filters:
@@ -397,11 +397,11 @@ record_sets:
       income_range: all
     guard_cells:
     - column: D
-      row: 3
-      expected_value: 'Returns of married persons filing jointly
+      row: 5
+      expected_value: 'Number of
 
-        and returns of surviving spouses'
-      label: filing-status block
+        returns'
+      label: measure header
     table_record_kind: detail
     constraints:
     - variable: filing_status
@@ -413,10 +413,10 @@ record_sets:
     ordinal: 2
     row_number: 70
     column: F
-    expected_column_header_row: 5
-    expected_column_header: 'Number of
+    expected_column_header_row: 3
+    expected_column_header: 'Returns of married
 
-      returns'
+      persons filing separately'
     expected_row_header_column: A
     expected_row_header: Nonrefundable child and other dependent tax credit
     filters:
@@ -424,11 +424,11 @@ record_sets:
       income_range: all
     guard_cells:
     - column: F
-      row: 3
-      expected_value: 'Returns of married
+      row: 5
+      expected_value: 'Number of
 
-        persons filing separately'
-      label: filing-status block
+        returns'
+      label: measure header
     table_record_kind: detail
     constraints:
     - variable: filing_status
@@ -440,10 +440,10 @@ record_sets:
     ordinal: 3
     row_number: 70
     column: H
-    expected_column_header_row: 5
-    expected_column_header: 'Number of
+    expected_column_header_row: 3
+    expected_column_header: 'Returns of heads
 
-      returns'
+      of households'
     expected_row_header_column: A
     expected_row_header: Nonrefundable child and other dependent tax credit
     filters:
@@ -451,11 +451,11 @@ record_sets:
       income_range: all
     guard_cells:
     - column: H
-      row: 3
-      expected_value: 'Returns of heads
+      row: 5
+      expected_value: 'Number of
 
-        of households'
-      label: filing-status block
+        returns'
+      label: measure header
     table_record_kind: detail
     constraints:
     - variable: filing_status
@@ -467,10 +467,10 @@ record_sets:
     ordinal: 4
     row_number: 70
     column: J
-    expected_column_header_row: 5
-    expected_column_header: 'Number of
+    expected_column_header_row: 3
+    expected_column_header: 'Returns of
 
-      returns'
+      single persons'
     expected_row_header_column: A
     expected_row_header: Nonrefundable child and other dependent tax credit
     filters:
@@ -478,11 +478,11 @@ record_sets:
       income_range: all
     guard_cells:
     - column: J
-      row: 3
-      expected_value: 'Returns of
+      row: 5
+      expected_value: 'Number of
 
-        single persons'
-      label: filing-status block
+        returns'
+      label: measure header
     table_record_kind: detail
     constraints:
     - variable: filing_status

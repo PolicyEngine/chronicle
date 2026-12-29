@@ -976,6 +976,8 @@ def test_line_7_and_refund_columns_keep_one_identity():
 # state rows too, but a district row also nests under the Historic Table 2
 # state row only if both carry one measure id, concept and label.
 DISTRICT_STATE_TWIN_COLUMNS = (
+    "N85300",
+    "A85300",
     "N00200",
     "A00200",
     "N02650",
@@ -1110,6 +1112,8 @@ def test_congressional_district_us_row_is_a_subset_of_historic_table_2(
     }
 
     assert {
+        "net_investment_income_tax_returns",
+        "net_investment_income_tax_amount",
         "limited_state_local_taxes_returns",
         "limited_state_local_taxes_amount",
         "premium_tax_credit_returns",
@@ -1140,7 +1144,7 @@ def test_congressional_district_us_row_is_a_subset_of_historic_table_2(
         if HT2_TO_DISTRICT_IDS.get(measure_id, measure_id) not in district
     }
     assert missing == NOT_READ_BY_DISTRICT[year]
-    assert len(pairs) == {2022: 57, 2023: 61}[year] - len(missing)
+    assert len(pairs) == {2022: 59, 2023: 63}[year] - len(missing)
     # None of the compared US cells is a fact of the district package.
     assert not {
         HT2_TO_DISTRICT_IDS.get(measure_id, measure_id) for measure_id in pairs
@@ -1148,7 +1152,7 @@ def test_congressional_district_us_row_is_a_subset_of_historic_table_2(
     # The US totals that no other package gives: Table 1.4 supplies four in
     # chronicle#492 and three in #504, and Historic Table 2 gives the two
     # education credit pairs for TY2023 only.
-    assert len(us_facts) == {2022: 23, 2023: 19}[year]
+    assert len(us_facts) == {2022: 21, 2023: 17}[year]
     assert {
         measure_id: round(cd / ht2_value, 4)
         for measure_id, (cd, ht2_value) in pairs.items()

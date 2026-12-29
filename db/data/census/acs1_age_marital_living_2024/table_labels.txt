@@ -1,0 +1,227 @@
+Table ID|Line|Indent|Unique ID|Label|Title|Universe|Type
+B09021|1.0|0|B09021_001|Total:|Living Arrangements of Adults 18 Years and Over by Age|Population 18 years and over in households|int
+B09021|2.0|1|B09021_002|Lives alone|Living Arrangements of Adults 18 Years and Over by Age|Population 18 years and over in households|int
+B09021|3.0|1|B09021_003|Householder living with spouse or spouse of householder|Living Arrangements of Adults 18 Years and Over by Age|Population 18 years and over in households|int
+B09021|4.0|1|B09021_004|Householder living with unmarried partner or unmarried partner of householder|Living Arrangements of Adults 18 Years and Over by Age|Population 18 years and over in households|int
+B09021|5.0|1|B09021_005|Child of householder|Living Arrangements of Adults 18 Years and Over by Age|Population 18 years and over in households|int
+B09021|6.0|1|B09021_006|Other relatives|Living Arrangements of Adults 18 Years and Over by Age|Population 18 years and over in households|int
+B09021|7.0|1|B09021_007|Other nonrelatives|Living Arrangements of Adults 18 Years and Over by Age|Population 18 years and over in households|int
+B09021|8.0|1|B09021_008|18 to 34 years:|Living Arrangements of Adults 18 Years and Over by Age|Population 18 years and over in households|int
+B09021|9.0|2|B09021_009|Lives alone|Living Arrangements of Adults 18 Years and Over by Age|Population 18 years and over in households|int
+B09021|10.0|2|B09021_010|Householder living with spouse or spouse of householder|Living Arrangements of Adults 18 Years and Over by Age|Population 18 years and over in households|int
+B09021|11.0|2|B09021_011|Householder living with unmarried partner or unmarried partner of householder|Living Arrangements of Adults 18 Years and Over by Age|Population 18 years and over in households|int
+B09021|12.0|2|B09021_012|Child of householder|Living Arrangements of Adults 18 Years and Over by Age|Population 18 years and over in households|int
+B09021|13.0|2|B09021_013|Other relatives|Living Arrangements of Adults 18 Years and Over by Age|Population 18 years and over in households|int
+B09021|14.0|2|B09021_014|Other nonrelatives|Living Arrangements of Adults 18 Years and Over by Age|Population 18 years and over in households|int
+B09021|15.0|1|B09021_015|35 to 64 years:|Living Arrangements of Adults 18 Years and Over by Age|Population 18 years and over in households|int
+B09021|16.0|2|B09021_016|Lives alone|Living Arrangements of Adults 18 Years and Over by Age|Population 18 years and over in households|int
+B09021|17.0|2|B09021_017|Householder living with spouse or spouse of householder|Living Arrangements of Adults 18 Years and Over by Age|Population 18 years and over in households|int
+B09021|18.0|2|B09021_018|Householder living with unmarried partner or unmarried partner of householder|Living Arrangements of Adults 18 Years and Over by Age|Population 18 years and over in households|int
+B09021|19.0|2|B09021_019|Child of householder|Living Arrangements of Adults 18 Years and Over by Age|Population 18 years and over in households|int
+B09021|20.0|2|B09021_020|Other relatives|Living Arrangements of Adults 18 Years and Over by Age|Population 18 years and over in households|int
+B09021|21.0|2|B09021_021|Other nonrelatives|Living Arrangements of Adults 18 Years and Over by Age|Population 18 years and over in households|int
+B09021|22.0|1|B09021_022|65 years and over:|Living Arrangements of Adults 18 Years and Over by Age|Population 18 years and over in households|int
+B09021|23.0|2|B09021_023|Lives alone|Living Arrangements of Adults 18 Years and Over by Age|Population 18 years and over in households|int
+B09021|24.0|2|B09021_024|Householder living with spouse or spouse of householder|Living Arrangements of Adults 18 Years and Over by Age|Population 18 years and over in households|int
+B09021|25.0|2|B09021_025|Householder living with unmarried partner or unmarried partner of householder|Living Arrangements of Adults 18 Years and Over by Age|Population 18 years and over in households|int
+B09021|26.0|2|B09021_026|Child of householder|Living Arrangements of Adults 18 Years and Over by Age|Population 18 years and over in households|int
+B09021|27.0|2|B09021_027|Other relatives|Living Arrangements of Adults 18 Years and Over by Age|Population 18 years and over in households|int
+B09021|28.0|2|B09021_028|Other nonrelatives|Living Arrangements of Adults 18 Years and Over by Age|Population 18 years and over in households|int
+B11007|1.0|0|B11007_001|Total:|Households by Presence of People 65 Years and Over, Household Size and Household Type|Households|int
+B11007|2.0|1|B11007_002|Households with one or more people 65 years and over:|Households by Presence of People 65 Years and Over, Household Size and Household Type|Households|int
+B11007|3.0|2|B11007_003|1-person household|Households by Presence of People 65 Years and Over, Household Size and Household Type|Households|int
+B11007|4.0|2|B11007_004|2-or-more-person household:|Households by Presence of People 65 Years and Over, Household Size and Household Type|Households|int
+B11007|5.0|3|B11007_005|Family households|Households by Presence of People 65 Years and Over, Household Size and Household Type|Households|int
+B11007|6.0|3|B11007_006|Nonfamily households|Households by Presence of People 65 Years and Over, Household Size and Household Type|Households|int
+B11007|7.0|1|B11007_007|Households with no people 65 years and over:|Households by Presence of People 65 Years and Over, Household Size and Household Type|Households|int
+B11007|8.0|2|B11007_008|1-person households|Households by Presence of People 65 Years and Over, Household Size and Household Type|Households|int
+B11007|9.0|2|B11007_009|2-or-more-person household:|Households by Presence of People 65 Years and Over, Household Size and Household Type|Households|int
+B11007|10.0|3|B11007_010|Family households|Households by Presence of People 65 Years and Over, Household Size and Household Type|Households|int
+B11007|11.0|3|B11007_011|Nonfamily households|Households by Presence of People 65 Years and Over, Household Size and Household Type|Households|int
+B12002|1.0|0|B12002_001|Total:|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|2.0|1|B12002_002|Male:|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|3.0|2|B12002_003|Never married:|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|4.0|3|B12002_004|15 to 17 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|5.0|3|B12002_005|18 and 19 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|6.0|3|B12002_006|20 to 24 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|7.0|3|B12002_007|25 to 29 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|8.0|3|B12002_008|30 to 34 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|9.0|3|B12002_009|35 to 39 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|10.0|3|B12002_010|40 to 44 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|11.0|3|B12002_011|45 to 49 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|12.0|3|B12002_012|50 to 54 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|13.0|3|B12002_013|55 to 59 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|14.0|3|B12002_014|60 to 64 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|15.0|3|B12002_015|65 to 74 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|16.0|3|B12002_016|75 to 84 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|17.0|3|B12002_017|85 years and over|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|18.0|2|B12002_018|Now married:|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|19.0|3|B12002_019|Married, spouse present:|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|20.0|4|B12002_020|15 to 17 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|21.0|4|B12002_021|18 and 19 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|22.0|4|B12002_022|20 to 24 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|23.0|4|B12002_023|25 to 29 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|24.0|4|B12002_024|30 to 34 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|25.0|4|B12002_025|35 to 39 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|26.0|4|B12002_026|40 to 44 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|27.0|4|B12002_027|45 to 49 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|28.0|4|B12002_028|50 to 54 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|29.0|4|B12002_029|55 to 59 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|30.0|4|B12002_030|60 to 64 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|31.0|4|B12002_031|65 to 74 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|32.0|4|B12002_032|75 to 84 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|33.0|4|B12002_033|85 years and over|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|34.0|3|B12002_034|Married, spouse absent:|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|35.0|4|B12002_035|Separated:|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|36.0|5|B12002_036|15 to 17 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|37.0|5|B12002_037|18 and 19 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|38.0|5|B12002_038|20 to 24 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|39.0|5|B12002_039|25 to 29 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|40.0|5|B12002_040|30 to 34 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|41.0|5|B12002_041|35 to 39 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|42.0|5|B12002_042|40 to 44 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|43.0|5|B12002_043|45 to 49 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|44.0|5|B12002_044|50 to 54 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|45.0|5|B12002_045|55 to 59 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|46.0|5|B12002_046|60 to 64 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|47.0|5|B12002_047|65 to 74 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|48.0|5|B12002_048|75 to 84 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|49.0|5|B12002_049|85 years and over|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|50.0|4|B12002_050|Other:|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|51.0|5|B12002_051|15 to 17 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|52.0|5|B12002_052|18 and 19 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|53.0|5|B12002_053|20 to 24 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|54.0|5|B12002_054|25 to 29 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|55.0|5|B12002_055|30 to 34 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|56.0|5|B12002_056|35 to 39 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|57.0|5|B12002_057|40 to 44 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|58.0|5|B12002_058|45 to 49 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|59.0|5|B12002_059|50 to 54 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|60.0|5|B12002_060|55 to 59 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|61.0|5|B12002_061|60 to 64 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|62.0|5|B12002_062|65 to 74 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|63.0|5|B12002_063|75 to 84 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|64.0|5|B12002_064|85 years and over|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|65.0|2|B12002_065|Widowed:|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|66.0|3|B12002_066|15 to 17 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|67.0|3|B12002_067|18 and 19 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|68.0|3|B12002_068|20 to 24 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|69.0|3|B12002_069|25 to 29 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|70.0|3|B12002_070|30 to 34 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|71.0|3|B12002_071|35 to 39 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|72.0|3|B12002_072|40 to 44 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|73.0|3|B12002_073|45 to 49 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|74.0|3|B12002_074|50 to 54 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|75.0|3|B12002_075|55 to 59 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|76.0|3|B12002_076|60 to 64 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|77.0|3|B12002_077|65 to 74 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|78.0|3|B12002_078|75 to 84 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|79.0|3|B12002_079|85 years and over|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|80.0|2|B12002_080|Divorced:|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|81.0|3|B12002_081|15 to 17 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|82.0|3|B12002_082|18 and 19 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|83.0|3|B12002_083|20 to 24 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|84.0|3|B12002_084|25 to 29 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|85.0|3|B12002_085|30 to 34 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|86.0|3|B12002_086|35 to 39 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|87.0|3|B12002_087|40 to 44 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|88.0|3|B12002_088|45 to 49 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|89.0|3|B12002_089|50 to 54 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|90.0|3|B12002_090|55 to 59 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|91.0|3|B12002_091|60 to 64 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|92.0|3|B12002_092|65 to 74 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|93.0|3|B12002_093|75 to 84 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|94.0|3|B12002_094|85 years and over|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|95.0|1|B12002_095|Female:|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|96.0|2|B12002_096|Never married:|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|97.0|3|B12002_097|15 to 17 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|98.0|3|B12002_098|18 and 19 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|99.0|3|B12002_099|20 to 24 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|100.0|3|B12002_100|25 to 29 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|101.0|3|B12002_101|30 to 34 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|102.0|3|B12002_102|35 to 39 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|103.0|3|B12002_103|40 to 44 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|104.0|3|B12002_104|45 to 49 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|105.0|3|B12002_105|50 to 54 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|106.0|3|B12002_106|55 to 59 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|107.0|3|B12002_107|60 to 64 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|108.0|3|B12002_108|65 to 74 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|109.0|3|B12002_109|75 to 84 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|110.0|3|B12002_110|85 years and over|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|111.0|2|B12002_111|Now married:|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|112.0|3|B12002_112|Married, spouse present:|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|113.0|4|B12002_113|15 to 17 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|114.0|4|B12002_114|18 and 19 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|115.0|4|B12002_115|20 to 24 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|116.0|4|B12002_116|25 to 29 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|117.0|4|B12002_117|30 to 34 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|118.0|4|B12002_118|35 to 39 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|119.0|4|B12002_119|40 to 44 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|120.0|4|B12002_120|45 to 49 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|121.0|4|B12002_121|50 to 54 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|122.0|4|B12002_122|55 to 59 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|123.0|4|B12002_123|60 to 64 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|124.0|4|B12002_124|65 to 74 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|125.0|4|B12002_125|75 to 84 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|126.0|4|B12002_126|85 years and over|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|127.0|3|B12002_127|Married, spouse absent:|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|128.0|4|B12002_128|Separated:|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|129.0|5|B12002_129|15 to 17 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|130.0|5|B12002_130|18 and 19 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|131.0|5|B12002_131|20 to 24 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|132.0|5|B12002_132|25 to 29 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|133.0|5|B12002_133|30 to 34 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|134.0|5|B12002_134|35 to 39 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|135.0|5|B12002_135|40 to 44 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|136.0|5|B12002_136|45 to 49 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|137.0|5|B12002_137|50 to 54 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|138.0|5|B12002_138|55 to 59 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|139.0|5|B12002_139|60 to 64 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|140.0|5|B12002_140|65 to 74 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|141.0|5|B12002_141|75 to 84 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|142.0|5|B12002_142|85 years and over|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|143.0|4|B12002_143|Other:|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|144.0|5|B12002_144|15 to 17 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|145.0|5|B12002_145|18 and 19 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|146.0|5|B12002_146|20 to 24 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|147.0|5|B12002_147|25 to 29 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|148.0|5|B12002_148|30 to 34 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|149.0|5|B12002_149|35 to 39 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|150.0|5|B12002_150|40 to 44 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|151.0|5|B12002_151|45 to 49 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|152.0|5|B12002_152|50 to 54 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|153.0|5|B12002_153|55 to 59 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|154.0|5|B12002_154|60 to 64 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|155.0|5|B12002_155|65 to 74 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|156.0|5|B12002_156|75 to 84 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|157.0|5|B12002_157|85 years and over|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|158.0|2|B12002_158|Widowed:|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|159.0|3|B12002_159|15 to 17 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|160.0|3|B12002_160|18 and 19 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|161.0|3|B12002_161|20 to 24 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|162.0|3|B12002_162|25 to 29 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|163.0|3|B12002_163|30 to 34 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|164.0|3|B12002_164|35 to 39 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|165.0|3|B12002_165|40 to 44 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|166.0|3|B12002_166|45 to 49 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|167.0|3|B12002_167|50 to 54 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|168.0|3|B12002_168|55 to 59 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|169.0|3|B12002_169|60 to 64 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|170.0|3|B12002_170|65 to 74 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|171.0|3|B12002_171|75 to 84 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|172.0|3|B12002_172|85 years and over|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|173.0|2|B12002_173|Divorced:|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|174.0|3|B12002_174|15 to 17 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|175.0|3|B12002_175|18 and 19 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|176.0|3|B12002_176|20 to 24 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|177.0|3|B12002_177|25 to 29 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|178.0|3|B12002_178|30 to 34 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|179.0|3|B12002_179|35 to 39 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|180.0|3|B12002_180|40 to 44 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|181.0|3|B12002_181|45 to 49 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|182.0|3|B12002_182|50 to 54 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|183.0|3|B12002_183|55 to 59 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|184.0|3|B12002_184|60 to 64 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|185.0|3|B12002_185|65 to 74 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|186.0|3|B12002_186|75 to 84 years|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int
+B12002|187.0|3|B12002_187|85 years and over|Sex by Marital Status by Age for the Population 15 Years and Over|Population 15 years and over|int

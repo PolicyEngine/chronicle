@@ -28586,29 +28586,6 @@ record_sets:
     aggregation: sum
     value_scale: 1000
     expected_cell_type: number
-  - measure_id: net_investment_income_tax_returns
-    label: Returns with net investment income tax
-    ordinal: 81
-    column: FB
-    source_column_id: N85300
-    expected_column_header_row: 1
-    expected_column_header: N85300
-    concept: irs_soi.returns_with_net_investment_income_tax
-    unit: count
-    aggregation: sum
-    expected_cell_type: number
-  - measure_id: net_investment_income_tax_amount
-    label: Net investment income tax
-    ordinal: 82
-    column: FC
-    source_column_id: A85300
-    expected_column_header_row: 1
-    expected_column_header: A85300
-    concept: irs_soi.net_investment_income_tax
-    unit: usd
-    aggregation: sum
-    value_scale: 1000
-    expected_cell_type: number
   - measure_id: alternative_minimum_tax_returns
     label: Returns with alternative minimum tax
     ordinal: 83
@@ -28983,29 +28960,6 @@ record_sets:
     expected_column_header_row: 1
     expected_column_header: A09400
     concept: irs_soi.self_employment_tax
-    unit: usd
-    aggregation: sum
-    value_scale: 1000
-    expected_cell_type: number
-  - measure_id: net_investment_income_tax_returns
-    label: Returns with net investment income tax
-    ordinal: 81
-    column: FB
-    source_column_id: N85300
-    expected_column_header_row: 1
-    expected_column_header: N85300
-    concept: irs_soi.returns_with_net_investment_income_tax
-    unit: count
-    aggregation: sum
-    expected_cell_type: number
-  - measure_id: net_investment_income_tax_amount
-    label: Net investment income tax
-    ordinal: 82
-    column: FC
-    source_column_id: A85300
-    expected_column_header_row: 1
-    expected_column_header: A85300
-    concept: irs_soi.net_investment_income_tax
     unit: usd
     aggregation: sum
     value_scale: 1000

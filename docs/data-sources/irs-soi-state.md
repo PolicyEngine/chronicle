@@ -345,9 +345,9 @@ lineage. The state-grain packages are:
 - `soi-historic-table-2-state-eitc-2022`: EITC claims and amounts by state and
   number of qualifying children
 - `soi-congressional-district-2022`: facts for the 436 congressional districts
-  of the 117th Congress; the 15 columns whose state twin
+  of the 117th Congress; the 17 columns whose state twin
   `soi-historic-table-2-state-broad-2022` reads, under the twin's measure ids;
-  30 more columns (deductions, credits and taxes such as the standard
+  28 more columns (deductions, credits and taxes such as the standard
   deduction, self-employment tax, the education credits and total tax
   liability); and returns and AGI in the nine AGI classes of
   `soi-historic-table-2-state-agi-2022` (chronicle#447). The file's United

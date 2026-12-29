@@ -1,6 +1,7 @@
 """Independent checks of Statbel resident counts on 1 January 2025."""
 
 import csv
+import importlib.util
 from collections import Counter
 from hashlib import sha256
 from io import TextIOWrapper
@@ -67,6 +68,29 @@ def test_manifest_hashes_and_lf():
     assert sha256(data).hexdigest() == entry["sha256"]
     assert len(data) == entry["size_bytes"]
     assert "\r" not in data.decode("utf-8")
+
+
+def test_build_script_returns_the_committed_csv_bytes(tmp_path, monkeypatch):
+    script = (
+        Path(__file__).resolve().parents[1]
+        / "scripts/build_statbel_population_60_plus_package.py"
+    )
+    spec = importlib.util.spec_from_file_location("statbel_60_plus_builder", script)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    monkeypatch.setattr(module, "OUTPUT", tmp_path)
+    module.main()
+    (built,) = tmp_path.iterdir()
+    assert built.read_bytes() == (DATA / built.name).read_bytes()
+
+
+def test_each_fact_declares_the_same_measure(facts):
+    for f in facts:
+        assert f.entity.name == "person"
+        assert f.measure.concept == "people"
+        assert f.measure.source_concept == "statbel.population_structure.population"
+        assert f.measure.unit == "count"
+        assert f.aggregation.method == "sum"
 
 
 def test_package_cells_and_contract(facts):
