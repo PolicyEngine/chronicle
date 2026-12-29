@@ -61,8 +61,9 @@ record_sets:
     basis: survey_reference
     source_period_label: 2024 ACS 1-year
     notes: 'Single-year estimate from interviews throughout 2024. Universe: Owner-occupied
-      housing units. No real estate taxes paid is a line of its own, so Less than $800 starts
-      above zero. The table says With a mortgage and Not mortgaged; their mortgage_status
+      housing units. No real estate taxes paid is a line of its own. Chronicle infers from
+      it that this line''s amount is zero and that Less than $800 starts above zero; the Bureau
+      prints neither. The table says With a mortgage and Not mortgaged; their mortgage_status
       values carry B25081''s wording; Puerto Rico''s estimate is separate from the United
       States total.'
   geography_id: 0100000US
@@ -260,7 +261,7 @@ record_sets:
       acs_line_kind: detail
       mortgage_status: with_debt
       annual_real_estate_taxes_band: less_than_800
-      annual_real_estate_taxes_exclusive_lower_bound: 0
+      annual_real_estate_taxes_lower_bound_exclusive: 0
       annual_real_estate_taxes_upper_bound: 800
     expected_column_header_row: 1
     expected_column_header: B25102_003E
@@ -321,7 +322,7 @@ record_sets:
       acs_line_kind: detail
       mortgage_status: with_debt
       annual_real_estate_taxes_band: less_than_800
-      annual_real_estate_taxes_exclusive_lower_bound: 0
+      annual_real_estate_taxes_lower_bound_exclusive: 0
       annual_real_estate_taxes_upper_bound: 800
     expected_column_header_row: 1
     expected_column_header: B25102_003M
@@ -868,7 +869,7 @@ record_sets:
       acs_line_kind: detail
       mortgage_status: with_debt
       annual_real_estate_taxes_band: no_real_estate_taxes_paid
-      annual_real_estate_taxes_exact_amount: 0
+      annual_real_estate_taxes: 0
     expected_column_header_row: 1
     expected_column_header: B25102_008E
     concept: census_acs.housing_unit_count
@@ -923,7 +924,7 @@ record_sets:
       acs_line_kind: detail
       mortgage_status: with_debt
       annual_real_estate_taxes_band: no_real_estate_taxes_paid
-      annual_real_estate_taxes_exact_amount: 0
+      annual_real_estate_taxes: 0
     expected_column_header_row: 1
     expected_column_header: B25102_008M
     concept: census_acs.housing_unit_count_margin_of_error
@@ -1066,7 +1067,7 @@ record_sets:
       acs_line_kind: detail
       mortgage_status: without_mortgage
       annual_real_estate_taxes_band: less_than_800
-      annual_real_estate_taxes_exclusive_lower_bound: 0
+      annual_real_estate_taxes_lower_bound_exclusive: 0
       annual_real_estate_taxes_upper_bound: 800
     expected_column_header_row: 1
     expected_column_header: B25102_010E
@@ -1127,7 +1128,7 @@ record_sets:
       acs_line_kind: detail
       mortgage_status: without_mortgage
       annual_real_estate_taxes_band: less_than_800
-      annual_real_estate_taxes_exclusive_lower_bound: 0
+      annual_real_estate_taxes_lower_bound_exclusive: 0
       annual_real_estate_taxes_upper_bound: 800
     expected_column_header_row: 1
     expected_column_header: B25102_010M
@@ -1674,7 +1675,7 @@ record_sets:
       acs_line_kind: detail
       mortgage_status: without_mortgage
       annual_real_estate_taxes_band: no_real_estate_taxes_paid
-      annual_real_estate_taxes_exact_amount: 0
+      annual_real_estate_taxes: 0
     expected_column_header_row: 1
     expected_column_header: B25102_015E
     concept: census_acs.housing_unit_count
@@ -1729,7 +1730,7 @@ record_sets:
       acs_line_kind: detail
       mortgage_status: without_mortgage
       annual_real_estate_taxes_band: no_real_estate_taxes_paid
-      annual_real_estate_taxes_exact_amount: 0
+      annual_real_estate_taxes: 0
     expected_column_header_row: 1
     expected_column_header: B25102_015M
     concept: census_acs.housing_unit_count_margin_of_error

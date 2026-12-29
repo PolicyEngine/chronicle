@@ -133,7 +133,8 @@ def test_the_chosen_labels_are_the_registers_labels():
     # Market Value Survey 2024 packages, and chronicle#449's three B01001 female
     # age bands (age_15_to_17, age_18_to_19, age_22_to_24) in the register's
     # "Age ..." wording.
-    assert len(script.CHOSEN_LABELS) == 67
+    # Eurostat's sex=T and unit=PC make two more.
+    assert len(script.CHOSEN_LABELS) == 69
     for (dimension_id, value_id), label in script.CHOSEN_LABELS.items():
         assert register[dimension_id][value_id] == label
 
@@ -147,6 +148,7 @@ def test_the_register_records_what_it_was_built_from():
     assert sources["built_at_chronicle_commit"].startswith("dece5e9")
     assert sources["default_build_year"] == 2023
     assert _script().build_year("usda-snap-household-characteristics-2024") == 2024
+    assert sources["build_years"] == _script().BUILD_YEARS
     assert sources["build_years"] == {
         "census-acs-s0101-congressional-district-age-2024": 2024,
         "census-acs-s0101-national-age-2024": 2024,

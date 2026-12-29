@@ -889,6 +889,9 @@ SOURCE_PACKAGE_ALIASES = {
     "statbel-population-structure-60-plus-2025": Path(
         "statbel/population_structure_60_plus_2025"
     ),
+    "statbel-population-structure-60-plus-marital-status-2025": Path(
+        "statbel/population_structure_60_plus_marital_status_2025"
+    ),
     "statbel-population-structure-commune-2025": Path(
         "statbel/population_structure_commune_2025"
     ),
@@ -939,6 +942,18 @@ SOURCE_PACKAGE_ALIASES = {
     "bfp-economic-outlook-2026-06": Path("bfp/economic_outlook_2026_06"),
     "fpb-economic-outlook-2026-2031-june-2026": Path(
         "fpb/economic_outlook_2026_2031_june_2026"
+    ),
+    "fps-social-security-actuarial-study-self-employed-2019": Path(
+        "fps_social_security/actuarial_study_self_employed_2019"
+    ),
+    "inasti-income-revaluation-coefficient-2025": Path(
+        "inasti/income_revaluation_coefficient_2025"
+    ),
+    "inasti-self-employed-contribution-schedule-2022": Path(
+        "inasti/self_employed_contribution_schedule_2022"
+    ),
+    "inasti-self-employed-income-classes-2022": Path(
+        "inasti/self_employed_income_classes_2022"
     ),
     "dfe-funded-early-education-childcare-2026": Path(
         "dfe/funded_early_education_childcare_2026"
@@ -1060,6 +1075,9 @@ SOURCE_PACKAGE_ALIASES = {
     "dwp-uc-two-child-limit-2025": Path("dwp/uc_two_child_limit_2025"),
     "cbo-revenue-projections-income-by-source-2026-02": Path(
         "cbo/revenue_projections_income_by_source_2026_02"
+    ),
+    "cbo-individual-income-tax-details-2026-02": Path(
+        "cbo/individual_income_tax_details_2026_02"
     ),
     "cbo-individual-income-tax-receipts-2026-02": Path(
         "cbo/individual_income_tax_receipts_2026_02"
@@ -1257,6 +1275,10 @@ SOURCE_PACKAGE_ALIASES = {
         for week in (21, 30)
         for year in (2024, 2025)
     },
+    "soi-filing-season-week47-2023": Path("irs_soi/filing_season_week47_2023"),
+    "soi-filing-season-week47-2024": Path(
+        "irs_soi/filing_season_week47_2024_other_lines"
+    ),
     "soi-filing-season-week47-2024-eitc-total": Path(
         "irs_soi/filing_season_week47_2024"
     ),
@@ -1351,7 +1373,13 @@ SOURCE_PACKAGE_ALIASES = {
     "eurostat-spr-exp-func-2024": Path("eurostat/spr_exp_func_2024"),
     "eurostat-nasa-10-nf-tr": Path("eurostat/nasa_10_nf_tr"),
     "eurostat-ilc-li02": Path("eurostat/ilc_li02"),
+    "eurostat-lfsa-egaps-2025": Path("eurostat/lfsa_egaps_2025"),
+    "eurostat-lfsa-pganws-2025": Path("eurostat/lfsa_pganws_2025"),
+    "eurostat-lfst-hhacwnc-2025": Path("eurostat/lfst_hhacwnc_2025"),
     "eurostat-lfst-hhindws-2025": Path("eurostat/lfst_hhindws_2025"),
+    "eurostat-lfst-hhsety-2025": Path("eurostat/lfst_hhsety_2025"),
+    "eurostat-lfst-r-lfe2estat-2025": Path("eurostat/lfst_r_lfe2estat_2025"),
+    "eurostat-lfst-r-lfsd2pop-2025": Path("eurostat/lfst_r_lfsd2pop_2025"),
     "eurostat-ilc-di01": Path("eurostat/ilc_di01"),
     "kff-marketplace-effectuated-enrollment": Path(
         "kff/marketplace_effectuated_enrollment"

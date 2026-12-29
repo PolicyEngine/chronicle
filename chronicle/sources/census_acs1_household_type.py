@@ -143,12 +143,13 @@ OWN_CHILDREN_LABELS = {
     "own_children_6_to_17_only": "6 to 17 years only",
     "no_own_children_under_18": "No own children of the householder under 18 years",
 }
-#: The name of a numeric limit among a column's dimensions.
-BOUND_NAMES = {
-    ">=": "lower_bound",
-    ">": "exclusive_lower_bound",
-    "<": "upper_bound",
-    "==": "exact_amount",
+#: What a numeric limit adds to its variable's name among a column's dimensions.
+#: An exact amount is the variable's own value.
+BOUND_SUFFIXES = {
+    ">=": "_lower_bound",
+    ">": "_lower_bound_exclusive",
+    "<": "_upper_bound",
+    "==": "",
 }
 DIMENSION_LABELS = {
     **demographic.DIMENSIONS,
@@ -333,7 +334,7 @@ def _measure(
                     "label": bound_label,
                 }
             )
-            column_dimensions[f"{field}_{BOUND_NAMES[operator]}"] = bound
+            column_dimensions[f"{field}{BOUND_SUFFIXES[operator]}"] = bound
     return {
         "measure_id": variable,
         "label": f"{label}: {'Margin of error' if is_moe else 'Estimate'}",

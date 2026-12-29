@@ -1,0 +1,646 @@
+# Self-employed people insured in Belgium on December 31, 2022, by class of final income of
+# 2022, in main activity and in side activity. 15 counts.
+#
+# Who produced them. Each table names INASTI's Statistics Service as its source ("Bron: Dienst
+# Statistieken, RSVZ"). They are printed in report 2025/01 (April 16, 2025) of the general
+# management committee for the social status of the self-employed (CGG/ABC) and in its annex.
+# INASTI runs that committee's secretariat. So the publisher here is INASTI, and the committee's
+# site is where the record is held.
+#
+# Where each figure stands (PDF pages):
+# - main activity, classes and people with a known income: annex, page 10, Tabel A 10;
+# - main activity, income not known: annex, page 10, Tabel A 9;
+# - side activity, classes and people with a known income: annex, page 6, Tabel A 5, column
+#   "Totaal". The report prints the same counts on page 14, Tableau 8;
+# - side activity, income not known: report, page 14, Tableau 7.
+#
+# What the income is. The tables say only "Definitieve inkomens". It is read here as the final
+# taxable professional income that contributions are paid on: after professional costs and social
+# contributions, before income tax (report, page 41 and its note 115). A loss counts as zero:
+# INASTI's income statistics hold no negative income (annex, page 11, note 2). So "Inkomen <= 0"
+# holds real zeros and losses alike.
+#
+# The classes. The tables print the edges 0 and 0.01 euro. The other edges are contribution
+# thresholds, which the tables name without their amounts, so the facts carry the names too.
+# Each class says which of its edges is in the class. The amounts for 2022 are in
+# inasti-self-employed-contribution-schedule-2022; joining the two is the reader's own step. The
+# main table starts its second class at 0.01 euro, the side table just above 0.
+#
+# People with an unknown income are not a class. They stand apart (inasti.income_status:
+# unknown), and the published class shares are over the known incomes only.
+#
+# Totals. "all" is the total of its classes; the other rows are details. Never add the two. The
+# tables also print everybody insured, known and unknown together: 795,281 in main activity and
+# 323,494 in side activity. Those two sums are not facts here.
+#
+# Date. The annex says "geteld op 31/12" for the classes of 2022 in Tabel A 4 and Tabel A 10.
+# The other tables say 2022 and carry the same totals or shares.
+schema_version: ledger.source_package.v1
+package_id: inasti-self-employed-income-classes-2022
+label: 'INASTI self-employed people in Belgium by class of income of 2022, main and side activity'
+dimension_labels:
+  inasti.activity: Main or side activity
+  inasti.income_status: Whether INASTI knows the income
+  inasti.income_class: Class of final income of 2022
+  inasti.lower_edge: Lower edge of the class
+  inasti.lower_edge_included: Lower edge in the class
+  inasti.upper_edge: Upper edge of the class
+  inasti.upper_edge_included: Upper edge in the class
+dimension_value_labels:
+  inasti.activity:
+    main: Main activity (hoofdberoep)
+    side: Side activity (bijberoep)
+  inasti.income_status:
+    known: Income known (Inkomensgegevens beschikbaar)
+    unknown: Income not known (Inkomensgegevens niet beschikbaar)
+  inasti.income_class:
+    all: All people whose income is known
+    zero_or_less: Income of zero or less
+    positive_below_main_minimum: >-
+      From 0.01 euro to below the minimum threshold of the main activity
+    positive_below_side_threshold: 'Above zero, below the threshold of the side activity'
+    side_threshold_to_main_minimum: >-
+      From the threshold of the side activity to below the minimum threshold of the main
+      activity
+    main_minimum_to_intermediate: >-
+      From the minimum threshold of the main activity to the intermediate threshold, both
+      included
+    intermediate_to_maximum: >-
+      Above the intermediate threshold, up to and including the maximum threshold
+    above_maximum: Above the maximum threshold of the main activity
+  inasti.lower_edge:
+    zero: '0 euro'
+    one_cent: '0.01 euro'
+    side_threshold: Threshold of the side activity (Drempel bijberoep)
+    main_minimum: Minimum threshold of the main activity (Minimumdrempel hoofdberoep)
+    intermediate_threshold: Intermediate threshold (Tussendrempel)
+    main_maximum: Maximum threshold of the main activity (Maximale drempel hoofdberoep)
+  inasti.upper_edge:
+    zero: '0 euro'
+    side_threshold: Threshold of the side activity (Drempel bijberoep)
+    main_minimum: Minimum threshold of the main activity (Minimumdrempel hoofdberoep)
+    intermediate_threshold: Intermediate threshold (Tussendrempel)
+    main_maximum: Maximum threshold of the main activity (Maximale drempel hoofdberoep)
+  inasti.lower_edge_included:
+    'yes': The lower edge is in the class
+    'no': The lower edge is not in the class
+  inasti.upper_edge_included:
+    'yes': The upper edge is in the class
+    'no': The upper edge is not in the class
+artifact:
+  source_name: inasti_self_employed
+  source_table: >-
+    Self-employed people by class of final income, main and side activity, Belgium, December
+    31, 2022
+  resource_package: db
+  resource_directory: data/inasti/self_employed_income_classes_2022
+  manifest: manifest.yaml
+  vintage: cgg_report_2025_01
+  extracted_at: '2026-12-26'
+  extraction_method: >-
+    transcription of printed table cells into a CSV; PDF page, table and row are in the file
+  parser: delimited_text_full_rows
+  artifact_year: 2022
+  sheet_name: inasti_self_employed_income_classes_2022
+record_sets:
+- record_set_id: inasti.self_employed_income_classes.cy2022.main_activity.income_known
+  provenance_class: administrative
+  record_set_spec_id: inasti.self_employed_income_classes.main_activity.income_known.v1
+  source_record_id_prefix: inasti.self_employed_income_classes.cy2022.main_activity.income_known
+  sheet_name: inasti_self_employed_income_classes_2022
+  period_type: calendar_year
+  period: 2022
+  period_coverage:
+    start_date: '2022-12-31'
+    end_date: '2022-12-31'
+    basis: calendar
+    source_period_label: '2022, geteld op 31/12'
+    notes: 'People insured on December 31, 2022, by their final income of the whole year 2022.'
+  geography_id: BE
+  geography_level: country
+  geography_name: Belgium
+  geography_vintage: current
+  entity: person
+  entity_role: self_employed_insured
+  domain: self_employment_income
+  groupby_dimension: inasti.income_class
+  shared_filters:
+    inasti.activity: main
+    inasti.income_status: known
+  shared_constraints:
+  - {variable: inasti.activity, operator: '==', value: main, label: Main or side activity}
+  - {variable: inasti.income_status, operator: '==', value: known, label: Whether the income is known}
+  rows:
+  - value_id: zero_or_less
+    label: Income of zero or less
+    ordinal: 0
+    row_number: 2
+    expected_row_header_column: A
+    expected_row_header: main_zero_or_less
+    table_record_kind: detail
+    guard_cells:
+    - {column: B, expected_value: annex, label: document}
+    - {column: C, expected_value: 10, label: PDF page}
+    - {column: D, expected_value: Tabel A 10, label: table as printed}
+    - {column: E, expected_value: 'Inkomen ≤ 0', label: row as printed}
+    - {column: F, expected_value: main, label: activity}
+    - {column: G, expected_value: known, label: income known or not}
+    filters:
+      inasti.income_class: zero_or_less
+      inasti.upper_edge: zero
+      inasti.upper_edge_included: 'yes'
+    constraints:
+    - {variable: inasti.income_class, operator: '==', value: zero_or_less, label: Class of income}
+    - {variable: inasti.upper_edge, operator: '==', value: zero, label: Upper edge}
+    - {variable: inasti.upper_edge_included, operator: '==', value: 'yes', label: Upper edge in the class}
+  - value_id: positive_below_main_minimum
+    label: From 0.01 euro to below the minimum threshold of the main activity
+    ordinal: 1
+    row_number: 3
+    expected_row_header_column: A
+    expected_row_header: main_positive_below_minimum
+    table_record_kind: detail
+    guard_cells:
+    - {column: B, expected_value: annex, label: document}
+    - {column: C, expected_value: 10, label: PDF page}
+    - {column: D, expected_value: Tabel A 10, label: table as printed}
+    - {column: E, expected_value: '0,01 ≤ Inkomen < Minimumdrempel hoofdberoep', label: row as printed}
+    - {column: F, expected_value: main, label: activity}
+    - {column: G, expected_value: known, label: income known or not}
+    filters:
+      inasti.income_class: positive_below_main_minimum
+      inasti.lower_edge: one_cent
+      inasti.lower_edge_included: 'yes'
+      inasti.upper_edge: main_minimum
+      inasti.upper_edge_included: 'no'
+    constraints:
+    - {variable: inasti.income_class, operator: '==', value: positive_below_main_minimum, label: Class of income}
+    - {variable: inasti.lower_edge, operator: '==', value: one_cent, label: Lower edge}
+    - {variable: inasti.lower_edge_included, operator: '==', value: 'yes', label: Lower edge in the class}
+    - {variable: inasti.upper_edge, operator: '==', value: main_minimum, label: Upper edge}
+    - {variable: inasti.upper_edge_included, operator: '==', value: 'no', label: Upper edge in the class}
+  - value_id: main_minimum_to_intermediate
+    label: >-
+      From the minimum threshold of the main activity to the intermediate threshold, both
+      included
+    ordinal: 2
+    row_number: 4
+    expected_row_header_column: A
+    expected_row_header: main_minimum_to_intermediate
+    table_record_kind: detail
+    guard_cells:
+    - {column: B, expected_value: annex, label: document}
+    - {column: C, expected_value: 10, label: PDF page}
+    - {column: D, expected_value: Tabel A 10, label: table as printed}
+    - {column: E, expected_value: 'Minimumdrempel hoofdberoep ≤ Inkomen ≤ Tussendrempel', label: row as printed}
+    - {column: F, expected_value: main, label: activity}
+    - {column: G, expected_value: known, label: income known or not}
+    filters:
+      inasti.income_class: main_minimum_to_intermediate
+      inasti.lower_edge: main_minimum
+      inasti.lower_edge_included: 'yes'
+      inasti.upper_edge: intermediate_threshold
+      inasti.upper_edge_included: 'yes'
+    constraints:
+    - {variable: inasti.income_class, operator: '==', value: main_minimum_to_intermediate, label: Class of income}
+    - {variable: inasti.lower_edge, operator: '==', value: main_minimum, label: Lower edge}
+    - {variable: inasti.lower_edge_included, operator: '==', value: 'yes', label: Lower edge in the class}
+    - {variable: inasti.upper_edge, operator: '==', value: intermediate_threshold, label: Upper edge}
+    - {variable: inasti.upper_edge_included, operator: '==', value: 'yes', label: Upper edge in the class}
+  - value_id: intermediate_to_maximum
+    label: 'Above the intermediate threshold, up to and including the maximum threshold'
+    ordinal: 3
+    row_number: 5
+    expected_row_header_column: A
+    expected_row_header: main_intermediate_to_maximum
+    table_record_kind: detail
+    guard_cells:
+    - {column: B, expected_value: annex, label: document}
+    - {column: C, expected_value: 10, label: PDF page}
+    - {column: D, expected_value: Tabel A 10, label: table as printed}
+    - {column: E, expected_value: 'Tussendrempel < Inkomen ≤ Maximale drempel hoofdberoep', label: row as printed}
+    - {column: F, expected_value: main, label: activity}
+    - {column: G, expected_value: known, label: income known or not}
+    filters:
+      inasti.income_class: intermediate_to_maximum
+      inasti.lower_edge: intermediate_threshold
+      inasti.lower_edge_included: 'no'
+      inasti.upper_edge: main_maximum
+      inasti.upper_edge_included: 'yes'
+    constraints:
+    - {variable: inasti.income_class, operator: '==', value: intermediate_to_maximum, label: Class of income}
+    - {variable: inasti.lower_edge, operator: '==', value: intermediate_threshold, label: Lower edge}
+    - {variable: inasti.lower_edge_included, operator: '==', value: 'no', label: Lower edge in the class}
+    - {variable: inasti.upper_edge, operator: '==', value: main_maximum, label: Upper edge}
+    - {variable: inasti.upper_edge_included, operator: '==', value: 'yes', label: Upper edge in the class}
+  - value_id: above_maximum
+    label: Above the maximum threshold of the main activity
+    ordinal: 4
+    row_number: 6
+    expected_row_header_column: A
+    expected_row_header: main_above_maximum
+    table_record_kind: detail
+    guard_cells:
+    - {column: B, expected_value: annex, label: document}
+    - {column: C, expected_value: 10, label: PDF page}
+    - {column: D, expected_value: Tabel A 10, label: table as printed}
+    - {column: E, expected_value: 'Maximale drempel hoofdberoep < Inkomen', label: row as printed}
+    - {column: F, expected_value: main, label: activity}
+    - {column: G, expected_value: known, label: income known or not}
+    filters:
+      inasti.income_class: above_maximum
+      inasti.lower_edge: main_maximum
+      inasti.lower_edge_included: 'no'
+    constraints:
+    - {variable: inasti.income_class, operator: '==', value: above_maximum, label: Class of income}
+    - {variable: inasti.lower_edge, operator: '==', value: main_maximum, label: Lower edge}
+    - {variable: inasti.lower_edge_included, operator: '==', value: 'no', label: Lower edge in the class}
+  - value_id: all
+    label: All people whose income is known
+    ordinal: 5
+    row_number: 7
+    expected_row_header_column: A
+    expected_row_header: main_income_known
+    table_record_kind: total
+    guard_cells:
+    - {column: B, expected_value: annex, label: document}
+    - {column: C, expected_value: 10, label: PDF page}
+    - {column: D, expected_value: Tabel A 10, label: table as printed}
+    - {column: E, expected_value: Totaal, label: row as printed}
+    - {column: F, expected_value: main, label: activity}
+    - {column: G, expected_value: known, label: income known or not}
+    filters:
+      inasti.income_class: all
+  measures:
+  - measure_id: people
+    label: 'Self-employed people insured on December 31, 2022'
+    ordinal: 0
+    column: M
+    source_column_id: people
+    expected_column_header_row: 1
+    expected_column_header: people
+    concept: inasti.self_employed_people
+    source_concept: inasti.statistics_service.assujettis
+    concept_relation: source_label
+    concept_authority: inasti
+    concept_evidence_url: 'https://www.abc-cgg.be/sites/abc/files/2025-04/R202501%20Bijlage_0.pdf'
+    concept_evidence_notes: >-
+      People insured as self-employed whose final income of 2022 INASTI holds. The
+      tables say only "Definitieve inkomens". That this is the taxable professional
+      income that contributions are paid on, after professional costs and social
+      contributions and before income tax, is taken from the report's own text (PDF page
+      41 and note 115). A loss counts as zero. The published class shares are shares of
+      the people with a known income only. The classes add up to the total; never add
+      the total to them.
+    unit: count
+    aggregation: sum
+    expected_cell_type: number
+- record_set_id: inasti.self_employed_income_classes.cy2022.main_activity.income_unknown
+  provenance_class: administrative
+  record_set_spec_id: inasti.self_employed_income_classes.main_activity.income_unknown.v1
+  source_record_id_prefix: inasti.self_employed_income_classes.cy2022.main_activity.income_unknown
+  sheet_name: inasti_self_employed_income_classes_2022
+  period_type: calendar_year
+  period: 2022
+  period_coverage:
+    start_date: '2022-12-31'
+    end_date: '2022-12-31'
+    basis: calendar
+    source_period_label: '2022, geteld op 31/12'
+    notes: 'People insured on December 31, 2022, by their final income of the whole year 2022.'
+  geography_id: BE
+  geography_level: country
+  geography_name: Belgium
+  geography_vintage: current
+  entity: person
+  entity_role: self_employed_insured
+  domain: self_employment_income
+  groupby_dimension: inasti.income_status
+  shared_filters:
+    inasti.activity: main
+  shared_constraints:
+  - {variable: inasti.activity, operator: '==', value: main, label: Main or side activity}
+  rows:
+  - value_id: unknown
+    label: Income not known (Inkomensgegevens niet beschikbaar)
+    ordinal: 0
+    row_number: 8
+    expected_row_header_column: A
+    expected_row_header: main_income_unknown
+    table_record_kind: detail
+    guard_cells:
+    - {column: B, expected_value: annex, label: document}
+    - {column: C, expected_value: 10, label: PDF page}
+    - {column: D, expected_value: Tabel A 9, label: table as printed}
+    - {column: E, expected_value: Inkomensgegevens niet beschikbaar, label: row as printed}
+    - {column: F, expected_value: main, label: activity}
+    - {column: G, expected_value: unknown, label: income known or not}
+    filters:
+      inasti.income_status: unknown
+    constraints:
+    - {variable: inasti.income_status, operator: '==', value: unknown, label: Whether the income is known}
+  measures:
+  - measure_id: people
+    label: 'Self-employed people insured on December 31, 2022'
+    ordinal: 0
+    column: M
+    source_column_id: people
+    expected_column_header_row: 1
+    expected_column_header: people
+    concept: inasti.self_employed_people
+    source_concept: inasti.statistics_service.assujettis
+    concept_relation: source_label
+    concept_authority: inasti
+    concept_evidence_url: 'https://www.abc-cgg.be/sites/abc/files/2025-04/R202501%20Bijlage_0.pdf'
+    concept_evidence_notes: >-
+      People insured as self-employed for whom INASTI holds no income of 2022. The
+      report says of the side activity that FPS Finance sent none (PDF page 13, note
+      45); for the main activity its annex gives no reason. They are not a class of
+      income and are in no class count or class share.
+    unit: count
+    aggregation: sum
+    expected_cell_type: number
+- record_set_id: inasti.self_employed_income_classes.cy2022.side_activity.income_known
+  provenance_class: administrative
+  record_set_spec_id: inasti.self_employed_income_classes.side_activity.income_known.v1
+  source_record_id_prefix: inasti.self_employed_income_classes.cy2022.side_activity.income_known
+  sheet_name: inasti_self_employed_income_classes_2022
+  period_type: calendar_year
+  period: 2022
+  period_coverage:
+    start_date: '2022-12-31'
+    end_date: '2022-12-31'
+    basis: calendar
+    source_period_label: '2022, geteld op 31/12'
+    notes: 'People insured on December 31, 2022, by their final income of the whole year 2022.'
+  geography_id: BE
+  geography_level: country
+  geography_name: Belgium
+  geography_vintage: current
+  entity: person
+  entity_role: self_employed_insured
+  domain: self_employment_income
+  groupby_dimension: inasti.income_class
+  shared_filters:
+    inasti.activity: side
+    inasti.income_status: known
+  shared_constraints:
+  - {variable: inasti.activity, operator: '==', value: side, label: Main or side activity}
+  - {variable: inasti.income_status, operator: '==', value: known, label: Whether the income is known}
+  rows:
+  - value_id: zero_or_less
+    label: Income of zero or less
+    ordinal: 0
+    row_number: 9
+    expected_row_header_column: A
+    expected_row_header: side_zero_or_less
+    table_record_kind: detail
+    guard_cells:
+    - {column: B, expected_value: annex, label: document}
+    - {column: C, expected_value: 6, label: PDF page}
+    - {column: D, expected_value: Tabel A 5, label: table as printed}
+    - {column: E, expected_value: 'Inkomen ≤ 0', label: row as printed}
+    - {column: F, expected_value: side, label: activity}
+    - {column: G, expected_value: known, label: income known or not}
+    filters:
+      inasti.income_class: zero_or_less
+      inasti.upper_edge: zero
+      inasti.upper_edge_included: 'yes'
+    constraints:
+    - {variable: inasti.income_class, operator: '==', value: zero_or_less, label: Class of income}
+    - {variable: inasti.upper_edge, operator: '==', value: zero, label: Upper edge}
+    - {variable: inasti.upper_edge_included, operator: '==', value: 'yes', label: Upper edge in the class}
+  - value_id: positive_below_side_threshold
+    label: 'Above zero, below the threshold of the side activity'
+    ordinal: 1
+    row_number: 10
+    expected_row_header_column: A
+    expected_row_header: side_positive_below_threshold
+    table_record_kind: detail
+    guard_cells:
+    - {column: B, expected_value: annex, label: document}
+    - {column: C, expected_value: 6, label: PDF page}
+    - {column: D, expected_value: Tabel A 5, label: table as printed}
+    - {column: E, expected_value: '0 < Inkomen < Drempel bijberoep', label: row as printed}
+    - {column: F, expected_value: side, label: activity}
+    - {column: G, expected_value: known, label: income known or not}
+    filters:
+      inasti.income_class: positive_below_side_threshold
+      inasti.lower_edge: zero
+      inasti.lower_edge_included: 'no'
+      inasti.upper_edge: side_threshold
+      inasti.upper_edge_included: 'no'
+    constraints:
+    - {variable: inasti.income_class, operator: '==', value: positive_below_side_threshold, label: Class of income}
+    - {variable: inasti.lower_edge, operator: '==', value: zero, label: Lower edge}
+    - {variable: inasti.lower_edge_included, operator: '==', value: 'no', label: Lower edge in the class}
+    - {variable: inasti.upper_edge, operator: '==', value: side_threshold, label: Upper edge}
+    - {variable: inasti.upper_edge_included, operator: '==', value: 'no', label: Upper edge in the class}
+  - value_id: side_threshold_to_main_minimum
+    label: >-
+      From the threshold of the side activity to below the minimum threshold of the main
+      activity
+    ordinal: 2
+    row_number: 11
+    expected_row_header_column: A
+    expected_row_header: side_threshold_to_main_minimum
+    table_record_kind: detail
+    guard_cells:
+    - {column: B, expected_value: annex, label: document}
+    - {column: C, expected_value: 6, label: PDF page}
+    - {column: D, expected_value: Tabel A 5, label: table as printed}
+    - {column: E, expected_value: 'Drempel bijberoep ≤ Inkomen < Minimumdrempel hoofdberoep', label: row as printed}
+    - {column: F, expected_value: side, label: activity}
+    - {column: G, expected_value: known, label: income known or not}
+    filters:
+      inasti.income_class: side_threshold_to_main_minimum
+      inasti.lower_edge: side_threshold
+      inasti.lower_edge_included: 'yes'
+      inasti.upper_edge: main_minimum
+      inasti.upper_edge_included: 'no'
+    constraints:
+    - {variable: inasti.income_class, operator: '==', value: side_threshold_to_main_minimum, label: Class of income}
+    - {variable: inasti.lower_edge, operator: '==', value: side_threshold, label: Lower edge}
+    - {variable: inasti.lower_edge_included, operator: '==', value: 'yes', label: Lower edge in the class}
+    - {variable: inasti.upper_edge, operator: '==', value: main_minimum, label: Upper edge}
+    - {variable: inasti.upper_edge_included, operator: '==', value: 'no', label: Upper edge in the class}
+  - value_id: main_minimum_to_intermediate
+    label: >-
+      From the minimum threshold of the main activity to the intermediate threshold, both
+      included
+    ordinal: 3
+    row_number: 12
+    expected_row_header_column: A
+    expected_row_header: side_minimum_to_intermediate
+    table_record_kind: detail
+    guard_cells:
+    - {column: B, expected_value: annex, label: document}
+    - {column: C, expected_value: 6, label: PDF page}
+    - {column: D, expected_value: Tabel A 5, label: table as printed}
+    - {column: E, expected_value: 'Minimumdrempel hoofdberoep ≤ Inkomen ≤ Tussendrempel hoofdberoep', label: row as printed}
+    - {column: F, expected_value: side, label: activity}
+    - {column: G, expected_value: known, label: income known or not}
+    filters:
+      inasti.income_class: main_minimum_to_intermediate
+      inasti.lower_edge: main_minimum
+      inasti.lower_edge_included: 'yes'
+      inasti.upper_edge: intermediate_threshold
+      inasti.upper_edge_included: 'yes'
+    constraints:
+    - {variable: inasti.income_class, operator: '==', value: main_minimum_to_intermediate, label: Class of income}
+    - {variable: inasti.lower_edge, operator: '==', value: main_minimum, label: Lower edge}
+    - {variable: inasti.lower_edge_included, operator: '==', value: 'yes', label: Lower edge in the class}
+    - {variable: inasti.upper_edge, operator: '==', value: intermediate_threshold, label: Upper edge}
+    - {variable: inasti.upper_edge_included, operator: '==', value: 'yes', label: Upper edge in the class}
+  - value_id: intermediate_to_maximum
+    label: 'Above the intermediate threshold, up to and including the maximum threshold'
+    ordinal: 4
+    row_number: 13
+    expected_row_header_column: A
+    expected_row_header: side_intermediate_to_maximum
+    table_record_kind: detail
+    guard_cells:
+    - {column: B, expected_value: annex, label: document}
+    - {column: C, expected_value: 6, label: PDF page}
+    - {column: D, expected_value: Tabel A 5, label: table as printed}
+    - {column: E, expected_value: 'Tussendrempel hoofdberoep < Inkomen ≤ Maximale drempel hoofdberoep', label: row as printed}
+    - {column: F, expected_value: side, label: activity}
+    - {column: G, expected_value: known, label: income known or not}
+    filters:
+      inasti.income_class: intermediate_to_maximum
+      inasti.lower_edge: intermediate_threshold
+      inasti.lower_edge_included: 'no'
+      inasti.upper_edge: main_maximum
+      inasti.upper_edge_included: 'yes'
+    constraints:
+    - {variable: inasti.income_class, operator: '==', value: intermediate_to_maximum, label: Class of income}
+    - {variable: inasti.lower_edge, operator: '==', value: intermediate_threshold, label: Lower edge}
+    - {variable: inasti.lower_edge_included, operator: '==', value: 'no', label: Lower edge in the class}
+    - {variable: inasti.upper_edge, operator: '==', value: main_maximum, label: Upper edge}
+    - {variable: inasti.upper_edge_included, operator: '==', value: 'yes', label: Upper edge in the class}
+  - value_id: above_maximum
+    label: Above the maximum threshold of the main activity
+    ordinal: 5
+    row_number: 14
+    expected_row_header_column: A
+    expected_row_header: side_above_maximum
+    table_record_kind: detail
+    guard_cells:
+    - {column: B, expected_value: annex, label: document}
+    - {column: C, expected_value: 6, label: PDF page}
+    - {column: D, expected_value: Tabel A 5, label: table as printed}
+    - {column: E, expected_value: 'Maximale drempel hoofdberoep < Inkomen', label: row as printed}
+    - {column: F, expected_value: side, label: activity}
+    - {column: G, expected_value: known, label: income known or not}
+    filters:
+      inasti.income_class: above_maximum
+      inasti.lower_edge: main_maximum
+      inasti.lower_edge_included: 'no'
+    constraints:
+    - {variable: inasti.income_class, operator: '==', value: above_maximum, label: Class of income}
+    - {variable: inasti.lower_edge, operator: '==', value: main_maximum, label: Lower edge}
+    - {variable: inasti.lower_edge_included, operator: '==', value: 'no', label: Lower edge in the class}
+  - value_id: all
+    label: All people whose income is known
+    ordinal: 6
+    row_number: 15
+    expected_row_header_column: A
+    expected_row_header: side_income_known
+    table_record_kind: total
+    guard_cells:
+    - {column: B, expected_value: annex, label: document}
+    - {column: C, expected_value: 6, label: PDF page}
+    - {column: D, expected_value: Tabel A 5, label: table as printed}
+    - {column: E, expected_value: Totaal, label: row as printed}
+    - {column: F, expected_value: side, label: activity}
+    - {column: G, expected_value: known, label: income known or not}
+    filters:
+      inasti.income_class: all
+  measures:
+  - measure_id: people
+    label: 'Self-employed people insured on December 31, 2022'
+    ordinal: 0
+    column: M
+    source_column_id: people
+    expected_column_header_row: 1
+    expected_column_header: people
+    concept: inasti.self_employed_people
+    source_concept: inasti.statistics_service.assujettis
+    concept_relation: source_label
+    concept_authority: inasti
+    concept_evidence_url: 'https://www.abc-cgg.be/sites/abc/files/2025-04/R202501%20Bijlage_0.pdf'
+    concept_evidence_notes: >-
+      People insured as self-employed whose final income of 2022 INASTI holds. The
+      tables say only "Definitieve inkomens". That this is the taxable professional
+      income that contributions are paid on, after professional costs and social
+      contributions and before income tax, is taken from the report's own text (PDF page
+      41 and note 115). A loss counts as zero. The published class shares are shares of
+      the people with a known income only. The classes add up to the total; never add
+      the total to them.
+    unit: count
+    aggregation: sum
+    expected_cell_type: number
+- record_set_id: inasti.self_employed_income_classes.cy2022.side_activity.income_unknown
+  provenance_class: administrative
+  record_set_spec_id: inasti.self_employed_income_classes.side_activity.income_unknown.v1
+  source_record_id_prefix: inasti.self_employed_income_classes.cy2022.side_activity.income_unknown
+  sheet_name: inasti_self_employed_income_classes_2022
+  period_type: calendar_year
+  period: 2022
+  period_coverage:
+    start_date: '2022-12-31'
+    end_date: '2022-12-31'
+    basis: calendar
+    source_period_label: '2022, geteld op 31/12'
+    notes: 'People insured on December 31, 2022, by their final income of the whole year 2022.'
+  geography_id: BE
+  geography_level: country
+  geography_name: Belgium
+  geography_vintage: current
+  entity: person
+  entity_role: self_employed_insured
+  domain: self_employment_income
+  groupby_dimension: inasti.income_status
+  shared_filters:
+    inasti.activity: side
+  shared_constraints:
+  - {variable: inasti.activity, operator: '==', value: side, label: Main or side activity}
+  rows:
+  - value_id: unknown
+    label: Income not known (Inkomensgegevens niet beschikbaar)
+    ordinal: 0
+    row_number: 16
+    expected_row_header_column: A
+    expected_row_header: side_income_unknown
+    table_record_kind: detail
+    guard_cells:
+    - {column: B, expected_value: report, label: document}
+    - {column: C, expected_value: 14, label: PDF page}
+    - {column: D, expected_value: Tableau 7, label: table as printed}
+    - {column: E, expected_value: Revenu non rempli, label: row as printed}
+    - {column: F, expected_value: side, label: activity}
+    - {column: G, expected_value: unknown, label: income known or not}
+    filters:
+      inasti.income_status: unknown
+    constraints:
+    - {variable: inasti.income_status, operator: '==', value: unknown, label: Whether the income is known}
+  measures:
+  - measure_id: people
+    label: 'Self-employed people insured on December 31, 2022'
+    ordinal: 0
+    column: M
+    source_column_id: people
+    expected_column_header_row: 1
+    expected_column_header: people
+    concept: inasti.self_employed_people
+    source_concept: inasti.statistics_service.assujettis
+    concept_relation: source_label
+    concept_authority: inasti
+    concept_evidence_url: 'https://www.abc-cgg.be/sites/abc/files/2025-04/R202501%20Bijlage_0.pdf'
+    concept_evidence_notes: >-
+      People insured as self-employed for whom INASTI holds no income of 2022. The
+      report says that FPS Finance sent none (PDF page 13, note 45). They are not a
+      class of income and are in no class count or class share.
+    unit: count
+    aggregation: sum
+    expected_cell_type: number

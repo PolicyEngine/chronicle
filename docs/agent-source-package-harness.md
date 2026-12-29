@@ -754,7 +754,8 @@ The US off-year bundle behavior is unchanged and out of scope here.
 uses year-independent declarations.
 
 `--suite be` builds the curated Belgian suite: every package under
-`packages/bfp`, `fpb`, `nbb`, `onem_rva`, `onss`, `opgroeien`, `ostbelgien`,
+`packages/bfp`, `fpb`, `fps_social_security`, `inasti`, `nbb`, `onem_rva`,
+`onss`, `opgroeien`, `ostbelgien`,
 `rsz`, `sfpd`, `spf_finances` and `statbel`, plus each Eurostat package whose
 rows report for Belgium or a Belgian NUTS region, or which reads a euro
 exchange-rate series (`ert_bil_eur_*`). `packages/eurostat/` can hold

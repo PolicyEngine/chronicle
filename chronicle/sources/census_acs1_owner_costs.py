@@ -36,9 +36,10 @@ NOTES = {
         "their mortgage_status values carry B25081's wording"
     ),
     "B25102": (
-        "No real estate taxes paid is a line of its own, so Less than $800 starts "
-        "above zero. The table says With a mortgage and Not mortgaged; their "
-        "mortgage_status values carry B25081's wording"
+        "No real estate taxes paid is a line of its own. Chronicle infers from it "
+        "that this line's amount is zero and that Less than $800 starts above zero; "
+        "the Bureau prints neither. The table says With a mortgage and Not "
+        "mortgaged; their mortgage_status values carry B25081's wording"
     ),
     "B25141": (
         "Less than $100 includes homes paying no insurance. The table says With a "

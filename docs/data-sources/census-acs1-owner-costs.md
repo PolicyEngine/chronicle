@@ -29,9 +29,10 @@ The first includes home equity loans without a primary mortgage. B25090 says
 “With a mortgage” and “Not mortgaged”. Each measure keeps its own label path.
 B25081, B25102 and B25141 publish the same counts for both groups.
 
-Dollar bounds include the lower limit and exclude the upper limit.
-“No real estate taxes paid” is a line of its own. So its amount is zero, and
-“Less than $800” starts above zero. The Bureau prints neither bound.
+Dollar bounds include the lower limit and exclude the upper limit, with one
+exception. In B25102 “No real estate taxes paid” is a line of its own. Chronicle
+infers from it that this line’s amount is zero and that “Less than $800” starts
+above zero, with zero left out. The Bureau prints the $800 but neither zero.
 “Housing units with no fee required” is separate from “Less than $25”.
 For insurance “Less than $100” includes homes paying nothing.
 Use the category filters with the bounds to preserve these distinctions.

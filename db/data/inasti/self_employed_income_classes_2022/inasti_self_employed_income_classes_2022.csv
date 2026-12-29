@@ -1,0 +1,16 @@
+row_id,document,pdf_page,table,source_row,activity,income_status,income_class,lower_edge,lower_edge_included,upper_edge,upper_edge_included,people
+main_zero_or_less,annex,10,Tabel A 10,Inkomen ≤ 0,main,known,zero_or_less,,,zero,yes,37104
+main_positive_below_minimum,annex,10,Tabel A 10,"0,01 ≤ Inkomen < Minimumdrempel hoofdberoep",main,known,positive_below_main_minimum,one_cent,yes,main_minimum,no,168623
+main_minimum_to_intermediate,annex,10,Tabel A 10,Minimumdrempel hoofdberoep ≤ Inkomen ≤ Tussendrempel,main,known,main_minimum_to_intermediate,main_minimum,yes,intermediate_threshold,yes,439342
+main_intermediate_to_maximum,annex,10,Tabel A 10,Tussendrempel < Inkomen ≤ Maximale drempel hoofdberoep,main,known,intermediate_to_maximum,intermediate_threshold,no,main_maximum,yes,33225
+main_above_maximum,annex,10,Tabel A 10,Maximale drempel hoofdberoep < Inkomen,main,known,above_maximum,main_maximum,no,,,22884
+main_income_known,annex,10,Tabel A 10,Totaal,main,known,all,,,,,701178
+main_income_unknown,annex,10,Tabel A 9,Inkomensgegevens niet beschikbaar,main,unknown,,,,,,94103
+side_zero_or_less,annex,6,Tabel A 5,Inkomen ≤ 0,side,known,zero_or_less,,,zero,yes,73229
+side_positive_below_threshold,annex,6,Tabel A 5,0 < Inkomen < Drempel bijberoep,side,known,positive_below_side_threshold,zero,no,side_threshold,no,63215
+side_threshold_to_main_minimum,annex,6,Tabel A 5,Drempel bijberoep ≤ Inkomen < Minimumdrempel hoofdberoep,side,known,side_threshold_to_main_minimum,side_threshold,yes,main_minimum,no,70463
+side_minimum_to_intermediate,annex,6,Tabel A 5,Minimumdrempel hoofdberoep ≤ Inkomen ≤ Tussendrempel hoofdberoep,side,known,main_minimum_to_intermediate,main_minimum,yes,intermediate_threshold,yes,17181
+side_intermediate_to_maximum,annex,6,Tabel A 5,Tussendrempel hoofdberoep < Inkomen ≤ Maximale drempel hoofdberoep,side,known,intermediate_to_maximum,intermediate_threshold,no,main_maximum,yes,545
+side_above_maximum,annex,6,Tabel A 5,Maximale drempel hoofdberoep < Inkomen,side,known,above_maximum,main_maximum,no,,,329
+side_income_known,annex,6,Tabel A 5,Totaal,side,known,all,,,,,224962
+side_income_unknown,report,14,Tableau 7,Revenu non rempli,side,unknown,,,,,,98532

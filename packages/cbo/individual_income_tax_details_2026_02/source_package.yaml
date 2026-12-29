@@ -1,0 +1,235 @@
+schema_version: ledger.source_package.v1
+package_id: cbo-individual-income-tax-details-2026-02
+label: CBO February 2026 projections of taxable Social Security benefits, the EITC and the child tax credit
+dimension_labels:
+  'cbo.income_source': 'Income source'
+  'cbo.tax_credit': 'Tax credit'
+# Three lines of the workbook's sheet that no other package reads. Six other
+# lines of the same sheet are in cbo-revenue-projections-income-by-source-2026-02,
+# whose ids, period type and concept names these follow. CBO heads the columns
+# "Calendar year"; both packages record them as tax years.
+artifact:
+  source_name: cbo
+  source_table: Revenue Projections, by Category, February 2026, sheet 3.Individual Income Tax Details
+  resource_package: db
+  resource_directory: data/cbo/individual_income_tax_details_2026_02
+  manifest: manifest.yaml
+  vintage: cbo_2026_02_baseline
+  extracted_at: "2026-12-24"
+  extraction_method: openpyxl used-range cell parse of sheet 3.Individual Income Tax Details
+  parser: xlsx_used_range
+  sheets:
+    - 3.Individual Income Tax Details
+  artifact_year: 2026
+record_sets:
+  - record_set_id: cbo.revenue_projection.ty{year}.income_by_source.taxable_social_security_benefits
+    provenance_class: model_output
+    record_set_spec_id: cbo.revenue_projection.income_by_source.taxable_social_security_benefits.v1
+    assertion: source_projection
+    source_record_id_prefix: cbo.revenue_projection.ty{year}.income_by_source
+    sheet_name: 3.Individual Income Tax Details
+    period_type: tax_year
+    period: "{year}"
+    geography_id: 0100000US
+    geography_level: country
+    geography_name: United States
+    geography_vintage: current
+    entity: tax_unit
+    entity_role: filing_unit
+    domain: individual_income_tax_returns
+    groupby_dimension: cbo.income_source
+    rows:
+      - value_id: taxable_social_security_benefits
+        label: Taxable Social Security benefits
+        ordinal: 0
+        row_number: 18
+        table_record_kind: total
+        expected_row_header_column: A
+        expected_row_header: "Taxable Social Security benefits        "
+        guard_cells:
+          - column: A
+            row: 5
+            expected_value: 3. Detailed Individual Income Tax Projections in CBO's February 2026 Baseline
+            label: table title
+          - column: A
+            row: 6
+            expected_value: Billions of dollars
+            label: published dollar scale
+          - column: D
+            row: 8
+            expected_value: Projected
+            label: first projected column
+          - column: A
+            row: 11
+            expected_value: Calculation of adjusted gross income (AGI)
+            label: block heading
+    measures:
+      - measure_id: projected_amount
+        label: CBO projected taxable Social Security benefits
+        ordinal: 0
+        column_by_year: &projection_year_columns
+          2023: D
+          2024: E
+          2025: F
+          2026: G
+          2027: H
+          2028: I
+          2029: J
+          2030: K
+          2031: L
+          2032: M
+          2033: "N"
+          2034: O
+          2035: P
+          2036: Q
+        source_column_id: year_{year}
+        expected_column_header_row: 9
+        expected_column_header: "{year}"
+        concept: cbo.taxable_social_security_benefits_projection
+        source_concept: cbo.taxable_social_security_benefits
+        concept_relation: source_label
+        concept_authority: cbo
+        concept_evidence_url: https://www.cbo.gov/system/files/2026-02/51138-2026-02-Revenue.xlsx
+        concept_evidence_notes: >-
+          CBO Revenue Projections, by Category, February 2026, sheet
+          3.Individual Income Tax Details, row 18. Benefits included in adjusted gross income, one of the income lines that
+          add up to CBO's "Total income".
+        unit: usd
+        aggregation: sum
+        value_scale: 1000000000
+        expected_cell_type: number
+  - record_set_id: cbo.revenue_projection.ty{year}.tax_credits.earned_income_tax_credit
+    provenance_class: model_output
+    record_set_spec_id: cbo.revenue_projection.tax_credits.earned_income_tax_credit.v1
+    assertion: source_projection
+    source_record_id_prefix: cbo.revenue_projection.ty{year}.tax_credits
+    sheet_name: 3.Individual Income Tax Details
+    period_type: tax_year
+    period: "{year}"
+    geography_id: 0100000US
+    geography_level: country
+    geography_name: United States
+    geography_vintage: current
+    entity: tax_unit
+    entity_role: filing_unit
+    domain: individual_income_tax_returns
+    groupby_dimension: cbo.tax_credit
+    rows:
+      - value_id: earned_income_tax_credit
+        label: Earned income tax credit
+        ordinal: 0
+        row_number: 75
+        table_record_kind: total
+        expected_row_header_column: A
+        expected_row_header: Earned income tax credito
+        guard_cells:
+          - column: A
+            row: 5
+            expected_value: 3. Detailed Individual Income Tax Projections in CBO's February 2026 Baseline
+            label: table title
+          - column: A
+            row: 6
+            expected_value: Billions of dollars
+            label: published dollar scale
+          - column: D
+            row: 8
+            expected_value: Projected
+            label: first projected column
+          - column: A
+            row: 68
+            expected_value: "Addendum:"
+            label: block heading
+          - column: A
+            row: 105
+            expected_value: o. Includes both the outlay portion of the credit and the portion offsetting tax liabilities.
+            label: footnote o
+    measures:
+      - measure_id: projected_amount
+        label: CBO projected earned income tax credit
+        ordinal: 0
+        column_by_year: *projection_year_columns
+        source_column_id: year_{year}
+        expected_column_header_row: 9
+        expected_column_header: "{year}"
+        concept: cbo.earned_income_tax_credit_projection
+        source_concept: cbo.earned_income_tax_credit
+        concept_relation: source_label
+        concept_authority: cbo
+        concept_evidence_url: https://www.cbo.gov/system/files/2026-02/51138-2026-02-Revenue.xlsx
+        concept_evidence_notes: >-
+          CBO Revenue Projections, by Category, February 2026, sheet
+          3.Individual Income Tax Details, row 75. The "o" that ends CBO's row label is its footnote letter: the amount
+          includes both the outlay portion of the credit and the portion
+          offsetting tax liabilities.
+        unit: usd
+        aggregation: sum
+        value_scale: 1000000000
+        expected_cell_type: number
+  - record_set_id: cbo.revenue_projection.ty{year}.tax_credits.child_tax_credit_and_credit_for_other_dependents
+    provenance_class: model_output
+    record_set_spec_id: cbo.revenue_projection.tax_credits.child_tax_credit_and_credit_for_other_dependents.v1
+    assertion: source_projection
+    source_record_id_prefix: cbo.revenue_projection.ty{year}.tax_credits
+    sheet_name: 3.Individual Income Tax Details
+    period_type: tax_year
+    period: "{year}"
+    geography_id: 0100000US
+    geography_level: country
+    geography_name: United States
+    geography_vintage: current
+    entity: tax_unit
+    entity_role: filing_unit
+    domain: individual_income_tax_returns
+    groupby_dimension: cbo.tax_credit
+    rows:
+      - value_id: child_tax_credit_and_credit_for_other_dependents
+        label: Child tax credit/credit for other dependents
+        ordinal: 0
+        row_number: 76
+        table_record_kind: total
+        expected_row_header_column: A
+        expected_row_header: Child tax credit/credit for other dependentso
+        guard_cells:
+          - column: A
+            row: 5
+            expected_value: 3. Detailed Individual Income Tax Projections in CBO's February 2026 Baseline
+            label: table title
+          - column: A
+            row: 6
+            expected_value: Billions of dollars
+            label: published dollar scale
+          - column: D
+            row: 8
+            expected_value: Projected
+            label: first projected column
+          - column: A
+            row: 68
+            expected_value: "Addendum:"
+            label: block heading
+          - column: A
+            row: 105
+            expected_value: o. Includes both the outlay portion of the credit and the portion offsetting tax liabilities.
+            label: footnote o
+    measures:
+      - measure_id: projected_amount
+        label: CBO projected child tax credit/credit for other dependents
+        ordinal: 0
+        column_by_year: *projection_year_columns
+        source_column_id: year_{year}
+        expected_column_header_row: 9
+        expected_column_header: "{year}"
+        concept: cbo.child_tax_credit_and_credit_for_other_dependents_projection
+        source_concept: cbo.child_tax_credit_and_credit_for_other_dependents
+        concept_relation: source_label
+        concept_authority: cbo
+        concept_evidence_url: https://www.cbo.gov/system/files/2026-02/51138-2026-02-Revenue.xlsx
+        concept_evidence_notes: >-
+          CBO Revenue Projections, by Category, February 2026, sheet
+          3.Individual Income Tax Details, row 76. The "o" that ends CBO's row label is its footnote letter: the amount
+          includes both the outlay portion of the credit and the portion
+          offsetting tax liabilities. CBO gives the child tax credit and the
+          credit for other dependents as one line.
+        unit: usd
+        aggregation: sum
+        value_scale: 1000000000
+        expected_cell_type: number
