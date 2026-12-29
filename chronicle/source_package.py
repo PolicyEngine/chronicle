@@ -889,6 +889,9 @@ SOURCE_PACKAGE_ALIASES = {
     "statbel-population-structure-60-plus-2025": Path(
         "statbel/population_structure_60_plus_2025"
     ),
+    "statbel-population-structure-60-plus-marital-status-2025": Path(
+        "statbel/population_structure_60_plus_marital_status_2025"
+    ),
     "statbel-population-structure-commune-2025": Path(
         "statbel/population_structure_commune_2025"
     ),

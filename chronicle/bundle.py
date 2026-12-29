@@ -634,6 +634,7 @@ BE_BUNDLE_SOURCES = (
     "statbel-population-structure-2025",
     "statbel-population-structure-2026",
     "statbel-population-structure-60-plus-2025",
+    "statbel-population-structure-60-plus-marital-status-2025",
     "statbel-population-structure-commune-2025",
 )
 BUNDLE_SUITES = ("be", "nz", "uk")
