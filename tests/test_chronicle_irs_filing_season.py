@@ -140,6 +140,9 @@ def test_published_cells_and_partial_return_universe(year, week, cutoff, digest)
         if str(value).startswith("[1]")
     )
 
+    # The title names the week and the day that the table runs to.
+    title = " ".join(sheet[1, 1].split())
+
     # Every file publishes the rectangle in the same order.
     # Read the money/count captions independently of Chronicle's selectors.
     for record_index, row in enumerate(rows):
@@ -163,6 +166,8 @@ def test_published_cells_and_partial_return_universe(year, week, cutoff, digest)
         # The label's own words name the same week and day.
         assert f"filing season week={week}," in row["label"]
         assert f"processing cutoff={cutoff.replace('-', ' ')})" in row["label"]
+        period_label = row["period_coverage"]["source_period_label"]
+        assert f"(through {period_label})" in title
         assert row["period_coverage"]["notes"] == footnote
         assert row["period_coverage"]["basis"] == "tax"
         assert bool(row["lineage"]["source_cell_keys"])
