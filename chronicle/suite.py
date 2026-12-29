@@ -1336,7 +1336,11 @@ def _wide_table_constraint_evidenced_by_source_column(
         constraint,
     ):
         return True
-    bound = {">=": "lower_bound", "<": "upper_bound"}.get(constraint.operator)
+    bound = {
+        ">=": "lower_bound",
+        ">": "exclusive_lower_bound",
+        "<": "upper_bound",
+    }.get(constraint.operator)
     if bound is None:
         return False
     return _declared_dimension_evidences(

@@ -16,6 +16,7 @@ from chronicle.core import validate_facts
 from chronicle.source_package import load_source_package
 from chronicle.sources import census_acs1_household_type as generator
 from chronicle.sources.cells import build_source_cell_key
+from chronicle.suite import build_source_suite
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "db/data/census"
@@ -269,10 +270,28 @@ def test_an_amount_of_zero_belongs_to_one_property_tax_line():
 def test_band_labels_are_the_census_labels():
     for table, field in FIELDS.items():
         spec = generator.build_package(table, "national")
+        texts = {row["Unique ID"]: row["Label"].rstrip(":") for row in labels(table)}
+        names = spec["dimension_value_labels"][field + "_band"]
         bands = {
-            row["Label"].rstrip(":") for row in labels(table) if row["Indent"] == "2"
+            measure["filters"][field + "_band"]: texts[
+                measure["source_column_id"].removesuffix("E")
+            ]
+            for measure in spec["record_sets"][0]["measures"]
+            if field + "_band" in measure["filters"]
+            and measure["filters"]["statistic"] == "estimate"
         }
-        assert set(spec["dimension_value_labels"][field + "_band"].values()) == bands
+        assert names == bands
+
+
+@pytest.mark.parametrize("area", ["national", "state"])
+@pytest.mark.parametrize("table", TABLES)
+def test_every_fact_passes_the_acceptance_check(tmp_path, table, area):
+    """The suite finds each fact's categories and limits in its source column."""
+    report = build_source_suite(
+        f"census-acs1-{table.lower()}-{area}-2024", tmp_path / "suite", year=2024
+    )
+    assert report.agent_acceptance.errors == ()
+    assert report.valid
 
 
 @pytest.mark.parametrize("fault", ["extra", "missing", "duplicate"])
