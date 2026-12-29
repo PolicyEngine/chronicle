@@ -13,6 +13,7 @@ import posixpath
 import re
 import shlex
 import sqlite3
+import stat
 import subprocess
 from threading import Thread
 from typing import Any, BinaryIO, Iterator, Literal, get_args
@@ -763,12 +764,21 @@ def _scan_manifests(root: Path, pattern: str) -> tuple[list[Path], tuple[str, ..
 
     matched = {file_id(path) for path in selected}
 
+    def is_skipped(path: Path) -> bool:
+        try:
+            info = path.stat()
+        except PermissionError:
+            # The directory can be listed even when its entries cannot be opened.
+            return path not in matched
+        except (FileNotFoundError, NotADirectoryError):
+            return False
+        return stat.S_ISREG(info.st_mode) and (info.st_dev, info.st_ino) not in matched
+
     skipped = sorted(
         path.relative_to(root).as_posix()
         for path in root.rglob("manifest*")
         if path.suffix.lower() in {".yaml", ".yml"}
-        and path.is_file()
-        and file_id(path) not in matched
+        and is_skipped(path)
     )
     return selected, tuple(skipped)
 

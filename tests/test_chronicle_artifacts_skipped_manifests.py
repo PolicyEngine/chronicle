@@ -1,6 +1,7 @@
 """Check scan coverage independently of remote storage."""
 
 import json
+import os
 
 import pytest
 
@@ -129,3 +130,31 @@ def test_empty_root(tmp_path):
         assert report.valid
         assert report.to_dict()["skipped_manifests"] == []
         assert report.counts["skipped_manifest_count"] == 0
+
+
+@pytest.mark.skipif(os.geteuid() == 0, reason="Requires a non-root user")
+def test_listable_directory_without_search_permission(tmp_path):
+    folder = tmp_path / "restricted"
+    folder.mkdir()
+    (folder / "manifest-extra.yaml").touch()
+    (tmp_path / "manifest-other.yml").touch()
+    folder.chmod(0o400)
+    try:
+        report = inventory_source_artifacts(tmp_path)
+    finally:
+        folder.chmod(0o700)
+    assert report.skipped_manifests == (
+        "manifest-other.yml",
+        "restricted/manifest-extra.yaml",
+    )
+
+
+def test_manifest_links_follow_their_targets(manifests):
+    root, _ = manifests
+    folder = root / "ird" / "ird-wff"
+    (folder / "manifest-selected.yaml").symlink_to("manifest.yaml")
+    (folder / "manifest-other.yaml").symlink_to("notes.yaml")
+    assert inventory_source_artifacts(root).skipped_manifests == (
+        "ird/ird-wff/manifest-nz.yaml",
+        "ird/ird-wff/manifest-other.yaml",
+    )
