@@ -42,7 +42,7 @@ NOTES = {
     TYPES["B19056"]: REPORTED + ". SSI is not federally administered in Puerto Rico, "
     "so answers there probably do not mean the same",
     TYPES["B19057"]: "Public assistance covers cash payments, from TANF and general "
-    "assistance, and excludes SNAP",
+    "assistance, and excludes SNAP and SSI",
     TYPES["B19059"]: "Retirement income includes survivor and disability pensions and "
     "regular payments from IRAs and 401(k)s. It excludes Social Security",
 }

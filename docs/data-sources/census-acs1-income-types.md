@@ -35,7 +35,7 @@ say what each type covers:
 - SSI is not federally administered in Puerto Rico, so answers there probably
   do not mean the same as in the United States.
 - Public assistance covers cash, from TANF and general assistance, and excludes
-  SNAP.
+  SNAP and SSI.
 - Retirement income includes survivor and disability pensions and regular
   payments from IRAs and 401(k)s. It excludes Social Security.
 

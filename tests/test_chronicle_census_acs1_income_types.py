@@ -41,7 +41,7 @@ COVERS = {
     "4": ("net royalties", "estates and trusts", "Rental losses"),
     "5": ("Railroad Retirement", "Households report", "agency payments"),
     "6": ("Households report", "agency payments", "not federally administered"),
-    "7": ("cash", "TANF", "excludes SNAP"),
+    "7": ("cash", "TANF", "excludes SNAP and SSI"),
     "9": ("survivor and disability pensions", "401(k)s", "excludes Social Security"),
 }
 

@@ -51,7 +51,7 @@ record_sets:
     notes: 'Single-year estimate from interviews throughout 2024. Universe: Households. Income
       refers to the past 12 months at the interview, in 2024 inflation-adjusted dollars. It
       covers household members aged 15 and over. Public assistance covers cash payments, from
-      TANF and general assistance, and excludes SNAP; Puerto Rico''s estimate is separate
+      TANF and general assistance, and excludes SNAP and SSI; Puerto Rico''s estimate is separate
       from the United States total.'
   geography_id: 0100000US
   geography_level: country
