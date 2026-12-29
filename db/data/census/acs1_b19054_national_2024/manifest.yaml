@@ -18,3 +18,9 @@ files:
     source_table: ACS 2024 1-year detailed table B19054 national estimates and margins
       of error
     year: 2024
+    storage:
+      r2:
+        provider: r2
+        bucket: ledger-raw
+        key: raw/census_acs/census-acs1-b19054-national-2024/2024/530d548115387b61c4085e4623dabff3348564fb5c50022160e8abc67b41a48b/acs1_2024_B19054_us.json
+        uri: r2://ledger-raw/raw/census_acs/census-acs1-b19054-national-2024/2024/530d548115387b61c4085e4623dabff3348564fb5c50022160e8abc67b41a48b/acs1_2024_B19054_us.json

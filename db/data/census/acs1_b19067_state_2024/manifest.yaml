@@ -18,3 +18,9 @@ files:
     source_table: ACS 2024 1-year detailed table B19067 state estimates and margins
       of error
     year: 2024
+    storage:
+      r2:
+        provider: r2
+        bucket: ledger-raw
+        key: raw/census_acs/census-acs1-b19067-state-2024/2024/f69012d50e245174ab2f1ef3797e1860aa63eb208a60b4aad265bbcae9f98d1f/acs1_2024_B19067_state.json
+        uri: r2://ledger-raw/raw/census_acs/census-acs1-b19067-state-2024/2024/f69012d50e245174ab2f1ef3797e1860aa63eb208a60b4aad265bbcae9f98d1f/acs1_2024_B19067_state.json
