@@ -160,6 +160,9 @@ def test_published_cells_and_partial_return_universe(year, week, cutoff, digest)
         assert row["period"] == {"type": "tax_year", "value": year}
         assert row["dimensions"]["filing_season_week"] == week
         assert row["dimensions"]["processing_cutoff"] == cutoff
+        # The label's own words name the same week and day.
+        assert f"filing season week={week}," in row["label"]
+        assert f"processing cutoff={cutoff.replace('-', ' ')})" in row["label"]
         assert row["period_coverage"]["notes"] == footnote
         assert row["period_coverage"]["basis"] == "tax"
         assert bool(row["lineage"]["source_cell_keys"])
@@ -234,6 +237,7 @@ def test_week_47_uses_the_ids_and_wording_of_week_30(year):
         )
         assert row["dimension_value_labels"]["filing_season_week"] == {"47": "47"}
         assert row["provenance_class"] == other["provenance_class"]
+        assert row["assertion"] == other["assertion"]
         # The domain and the income bounds are week 30's.
         universe = other["universe_constraints"]
         assert row["universe_constraints"] == {
