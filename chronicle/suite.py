@@ -1338,7 +1338,7 @@ def _wide_table_constraint_evidenced_by_source_column(
         return True
     bound = {
         ">=": "lower_bound",
-        ">": "exclusive_lower_bound",
+        ">": "lower_bound_exclusive",
         "<": "upper_bound",
     }.get(constraint.operator)
     if bound is None:

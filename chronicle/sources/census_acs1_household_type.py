@@ -146,7 +146,7 @@ OWN_CHILDREN_LABELS = {
 #: An exact amount is the variable's own value.
 BOUND_SUFFIXES = {
     ">=": "_lower_bound",
-    ">": "_exclusive_lower_bound",
+    ">": "_lower_bound_exclusive",
     "<": "_upper_bound",
     "==": "",
 }
