@@ -23,4 +23,3 @@ files:
         bucket: ledger-raw
         key: raw/census_acs/census-acs1-b25102-state-2024/2024/56264780f44140df228d1ba851a029b5fc2a05f5886f632d211188df62d33745/acs1_2024_B25102_state.json
         uri: r2://ledger-raw/raw/census_acs/census-acs1-b25102-state-2024/2024/56264780f44140df228d1ba851a029b5fc2a05f5886f632d211188df62d33745/acs1_2024_B25102_state.json
-        verified: false

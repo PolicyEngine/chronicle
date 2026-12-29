@@ -27,13 +27,16 @@ contract to purchase, or similar debt” and “Housing units without a mortgage
 The first includes home equity loans without a primary mortgage. B25090 says
 “units with a mortgage” and “units without a mortgage”. B25102 and B25141 say
 “With a mortgage” and “Not mortgaged”. Each measure keeps its own label path.
+B25081, B25102 and B25141 publish the same counts for both groups.
 
 Dollar bounds include the lower limit and exclude the upper limit.
-“No real estate taxes paid” is separate from “Less than $800”.
+“No real estate taxes paid” is a line of its own. So its amount is zero, and
+“Less than $800” starts above zero. The Bureau prints neither bound.
 “Housing units with no fee required” is separate from “Less than $25”.
 For insurance “Less than $100” includes homes paying nothing.
 Use the category filters with the bounds to preserve these distinctions.
 
 Run `python -m chronicle.sources.census_acs1_household_type --check` to check
 the generated package files against the local API captures and label extract.
-The manifest R2 addresses are content-derived and unverified.
+The packages hold 2024 only, so build them with `--year 2024`.
+The twelve files are stored in R2 and were read back on 2026-12-29.

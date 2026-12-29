@@ -3383,7 +3383,7 @@
     "acs_universe": {
       "households": "Households",
       "occupied_housing_units": "Occupied housing units",
-      "owner-occupied_housing_units": "Owner-occupied housing units",
+      "owner_occupied_housing_units": "Owner-occupied housing units",
       "population_15_years_and_over": "Population 15 years and over",
       "population_18_years_and_over_in_households": "Population 18 years and over in households"
     },

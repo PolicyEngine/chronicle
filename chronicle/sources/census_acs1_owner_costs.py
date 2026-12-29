@@ -31,8 +31,20 @@ STATUS = {
     "without_mortgage": "Housing units without a mortgage",
 }
 NOTES = {
-    "B25102": "No real estate taxes paid is separate from Less than $800",
-    "B25141": "Less than $100 includes homes paying no insurance",
+    "B25090": (
+        "The table says units with a mortgage and units without a mortgage; "
+        "their mortgage_status values carry B25081's wording"
+    ),
+    "B25102": (
+        "No real estate taxes paid is a line of its own, so Less than $800 starts "
+        "above zero. The table says With a mortgage and Not mortgaged; their "
+        "mortgage_status values carry B25081's wording"
+    ),
+    "B25141": (
+        "Less than $100 includes homes paying no insurance. The table says With a "
+        "mortgage and Not mortgaged; their mortgage_status values carry B25081's "
+        "wording"
+    ),
     "B25142": "Housing units with no fee required is separate from Less than $25",
 }
 
@@ -53,16 +65,20 @@ def category(table: str, label: str, depth: int) -> tuple[str, str]:
 
 
 def bounds(table: str, categories: dict[str, str]):
+    """Yield the band's amount as (field, operator, dollars)."""
     field = AMOUNTS.get(table)
-    if not field:
+    band = categories.get(f"{field}_band")
+    if not band:
         return
-    band = categories.get(field + "_band")
-    if not band or band == "no_real_estate_taxes_paid":
-        return
-    if band.startswith("less_than_"):
-        yield field, None, int(band.removeprefix("less_than_"))
+    if band == "no_real_estate_taxes_paid":
+        yield field, "==", 0
+    elif band.startswith("less_than_"):
+        if table == "B25102":
+            yield field, ">", 0
+        yield field, "<", int(band.removeprefix("less_than_"))
     elif band.endswith("_or_more"):
-        yield field, int(band.removesuffix("_or_more")), None
+        yield field, ">=", int(band.removesuffix("_or_more"))
     else:
         low, high = band.split("_to_")
-        yield field, int(low), int(high) + 1
+        yield field, ">=", int(low)
+        yield field, "<", int(high) + 1

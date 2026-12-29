@@ -142,6 +142,13 @@ OWN_CHILDREN_LABELS = {
     "own_children_6_to_17_only": "6 to 17 years only",
     "no_own_children_under_18": "No own children of the householder under 18 years",
 }
+#: The name of a numeric limit among a column's dimensions.
+BOUND_NAMES = {
+    ">=": "lower_bound",
+    ">": "exclusive_lower_bound",
+    "<": "upper_bound",
+    "==": "exact_amount",
+}
 DIMENSION_LABELS = {
     **demographic.DIMENSIONS,
     **owner.DIMENSIONS,
@@ -291,33 +298,40 @@ def _measure(
         # As the ACS 5-year county package declares the same brackets: bounds
         # on household income, not an equality on the income_range value.
         lower, upper = _income_bounds(index)
-        bounds.append(
-            (INCOME_RANGE_VARIABLE, lower, upper, "USD", INCOME_RANGE_BOUND_LABEL)
-        )
-    elif table in owner.COUNTS:
-        for field, lower, upper in owner.bounds(table, categories):
+        for operator, bound in ((">=", lower), ("<", upper)):
             bounds.append(
-                (field, lower, upper, "USD", field.replace("_", " ").capitalize())
+                (
+                    INCOME_RANGE_VARIABLE,
+                    operator,
+                    bound,
+                    "USD",
+                    INCOME_RANGE_BOUND_LABEL,
+                )
+            )
+    elif table in owner.COUNTS:
+        for field, operator, bound in owner.bounds(table, categories):
+            bounds.append(
+                (field, operator, bound, "USD", field.replace("_", " ").capitalize())
             )
     elif table in demographic.COUNTS:
         for field, lower, upper in demographic.bounds(table, categories):
             unit = "years" if field == "age" else "count"
-            bounds.append(
-                (field, lower, upper, unit, field.replace("_", " ").capitalize())
-            )
-    for field, lower, upper, unit, bound_label in bounds:
-        for operator, bound, name in ((">=", lower, "lower"), ("<", upper, "upper")):
-            if bound is not None:
-                constraints.append(
-                    {
-                        "variable": field,
-                        "operator": operator,
-                        "value": bound,
-                        "unit": unit,
-                        "label": bound_label,
-                    }
+            for operator, bound in ((">=", lower), ("<", upper)):
+                bounds.append(
+                    (field, operator, bound, unit, field.replace("_", " ").capitalize())
                 )
-                column_dimensions[f"{field}_{name}_bound"] = bound
+    for field, operator, bound, unit, bound_label in bounds:
+        if bound is not None:
+            constraints.append(
+                {
+                    "variable": field,
+                    "operator": operator,
+                    "value": bound,
+                    "unit": unit,
+                    "label": bound_label,
+                }
+            )
+            column_dimensions[f"{field}_{BOUND_NAMES[operator]}"] = bound
     return {
         "measure_id": variable,
         "label": f"{label}: {'Margin of error' if is_moe else 'Estimate'}",

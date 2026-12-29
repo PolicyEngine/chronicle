@@ -16,7 +16,7 @@ dimension_value_labels:
     estimate: Estimate
     margin_of_error: Margin of error
   acs_universe:
-    owner-occupied_housing_units: Owner-occupied housing units
+    owner_occupied_housing_units: Owner-occupied housing units
   acs_line_kind:
     total: Total
     subtotal: Subtotal
@@ -919,7 +919,7 @@ record_sets:
     source_column_id: B25142_001E
     source_column_dimensions:
       statistic: estimate
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: total
     expected_column_header_row: 1
     expected_column_header: B25142_001E
@@ -933,7 +933,7 @@ record_sets:
     expected_cell_type: number
     filters:
       statistic: estimate
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: total
     constraints:
     - variable: statistic
@@ -942,7 +942,7 @@ record_sets:
       label: Statistic
     - variable: acs_universe
       operator: ==
-      value: owner-occupied_housing_units
+      value: owner_occupied_housing_units
       label: ACS universe
     - variable: acs_line_kind
       operator: ==
@@ -955,7 +955,7 @@ record_sets:
     source_column_id: B25142_001M
     source_column_dimensions:
       statistic: margin_of_error
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: total
     expected_column_header_row: 1
     expected_column_header: B25142_001M
@@ -971,7 +971,7 @@ record_sets:
     expected_cell_type: number
     filters:
       statistic: margin_of_error
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: total
     constraints:
     - variable: statistic
@@ -980,7 +980,7 @@ record_sets:
       label: Statistic
     - variable: acs_universe
       operator: ==
-      value: owner-occupied_housing_units
+      value: owner_occupied_housing_units
       label: ACS universe
     - variable: acs_line_kind
       operator: ==
@@ -993,7 +993,7 @@ record_sets:
     source_column_id: B25142_002E
     source_column_dimensions:
       statistic: estimate
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: subtotal
       fee_requirement: required
     expected_column_header_row: 1
@@ -1009,7 +1009,7 @@ record_sets:
     expected_cell_type: number
     filters:
       statistic: estimate
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: subtotal
       fee_requirement: required
     constraints:
@@ -1019,7 +1019,7 @@ record_sets:
       label: Statistic
     - variable: acs_universe
       operator: ==
-      value: owner-occupied_housing_units
+      value: owner_occupied_housing_units
       label: ACS universe
     - variable: acs_line_kind
       operator: ==
@@ -1036,7 +1036,7 @@ record_sets:
     source_column_id: B25142_002M
     source_column_dimensions:
       statistic: margin_of_error
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: subtotal
       fee_requirement: required
     expected_column_header_row: 1
@@ -1054,7 +1054,7 @@ record_sets:
     expected_cell_type: number
     filters:
       statistic: margin_of_error
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: subtotal
       fee_requirement: required
     constraints:
@@ -1064,7 +1064,7 @@ record_sets:
       label: Statistic
     - variable: acs_universe
       operator: ==
-      value: owner-occupied_housing_units
+      value: owner_occupied_housing_units
       label: ACS universe
     - variable: acs_line_kind
       operator: ==
@@ -1081,7 +1081,7 @@ record_sets:
     source_column_id: B25142_003E
     source_column_dimensions:
       statistic: estimate
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       fee_requirement: required
       monthly_association_or_condominium_fee_band: less_than_25
@@ -1099,7 +1099,7 @@ record_sets:
     expected_cell_type: number
     filters:
       statistic: estimate
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       fee_requirement: required
       monthly_association_or_condominium_fee_band: less_than_25
@@ -1110,7 +1110,7 @@ record_sets:
       label: Statistic
     - variable: acs_universe
       operator: ==
-      value: owner-occupied_housing_units
+      value: owner_occupied_housing_units
       label: ACS universe
     - variable: acs_line_kind
       operator: ==
@@ -1136,7 +1136,7 @@ record_sets:
     source_column_id: B25142_003M
     source_column_dimensions:
       statistic: margin_of_error
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       fee_requirement: required
       monthly_association_or_condominium_fee_band: less_than_25
@@ -1156,7 +1156,7 @@ record_sets:
     expected_cell_type: number
     filters:
       statistic: margin_of_error
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       fee_requirement: required
       monthly_association_or_condominium_fee_band: less_than_25
@@ -1167,7 +1167,7 @@ record_sets:
       label: Statistic
     - variable: acs_universe
       operator: ==
-      value: owner-occupied_housing_units
+      value: owner_occupied_housing_units
       label: ACS universe
     - variable: acs_line_kind
       operator: ==
@@ -1193,7 +1193,7 @@ record_sets:
     source_column_id: B25142_004E
     source_column_dimensions:
       statistic: estimate
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       fee_requirement: required
       monthly_association_or_condominium_fee_band: 25_to_49
@@ -1212,7 +1212,7 @@ record_sets:
     expected_cell_type: number
     filters:
       statistic: estimate
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       fee_requirement: required
       monthly_association_or_condominium_fee_band: 25_to_49
@@ -1223,7 +1223,7 @@ record_sets:
       label: Statistic
     - variable: acs_universe
       operator: ==
-      value: owner-occupied_housing_units
+      value: owner_occupied_housing_units
       label: ACS universe
     - variable: acs_line_kind
       operator: ==
@@ -1254,7 +1254,7 @@ record_sets:
     source_column_id: B25142_004M
     source_column_dimensions:
       statistic: margin_of_error
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       fee_requirement: required
       monthly_association_or_condominium_fee_band: 25_to_49
@@ -1275,7 +1275,7 @@ record_sets:
     expected_cell_type: number
     filters:
       statistic: margin_of_error
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       fee_requirement: required
       monthly_association_or_condominium_fee_band: 25_to_49
@@ -1286,7 +1286,7 @@ record_sets:
       label: Statistic
     - variable: acs_universe
       operator: ==
-      value: owner-occupied_housing_units
+      value: owner_occupied_housing_units
       label: ACS universe
     - variable: acs_line_kind
       operator: ==
@@ -1317,7 +1317,7 @@ record_sets:
     source_column_id: B25142_005E
     source_column_dimensions:
       statistic: estimate
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       fee_requirement: required
       monthly_association_or_condominium_fee_band: 50_to_74
@@ -1336,7 +1336,7 @@ record_sets:
     expected_cell_type: number
     filters:
       statistic: estimate
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       fee_requirement: required
       monthly_association_or_condominium_fee_band: 50_to_74
@@ -1347,7 +1347,7 @@ record_sets:
       label: Statistic
     - variable: acs_universe
       operator: ==
-      value: owner-occupied_housing_units
+      value: owner_occupied_housing_units
       label: ACS universe
     - variable: acs_line_kind
       operator: ==
@@ -1378,7 +1378,7 @@ record_sets:
     source_column_id: B25142_005M
     source_column_dimensions:
       statistic: margin_of_error
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       fee_requirement: required
       monthly_association_or_condominium_fee_band: 50_to_74
@@ -1399,7 +1399,7 @@ record_sets:
     expected_cell_type: number
     filters:
       statistic: margin_of_error
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       fee_requirement: required
       monthly_association_or_condominium_fee_band: 50_to_74
@@ -1410,7 +1410,7 @@ record_sets:
       label: Statistic
     - variable: acs_universe
       operator: ==
-      value: owner-occupied_housing_units
+      value: owner_occupied_housing_units
       label: ACS universe
     - variable: acs_line_kind
       operator: ==
@@ -1441,7 +1441,7 @@ record_sets:
     source_column_id: B25142_006E
     source_column_dimensions:
       statistic: estimate
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       fee_requirement: required
       monthly_association_or_condominium_fee_band: 75_to_99
@@ -1460,7 +1460,7 @@ record_sets:
     expected_cell_type: number
     filters:
       statistic: estimate
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       fee_requirement: required
       monthly_association_or_condominium_fee_band: 75_to_99
@@ -1471,7 +1471,7 @@ record_sets:
       label: Statistic
     - variable: acs_universe
       operator: ==
-      value: owner-occupied_housing_units
+      value: owner_occupied_housing_units
       label: ACS universe
     - variable: acs_line_kind
       operator: ==
@@ -1502,7 +1502,7 @@ record_sets:
     source_column_id: B25142_006M
     source_column_dimensions:
       statistic: margin_of_error
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       fee_requirement: required
       monthly_association_or_condominium_fee_band: 75_to_99
@@ -1523,7 +1523,7 @@ record_sets:
     expected_cell_type: number
     filters:
       statistic: margin_of_error
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       fee_requirement: required
       monthly_association_or_condominium_fee_band: 75_to_99
@@ -1534,7 +1534,7 @@ record_sets:
       label: Statistic
     - variable: acs_universe
       operator: ==
-      value: owner-occupied_housing_units
+      value: owner_occupied_housing_units
       label: ACS universe
     - variable: acs_line_kind
       operator: ==
@@ -1565,7 +1565,7 @@ record_sets:
     source_column_id: B25142_007E
     source_column_dimensions:
       statistic: estimate
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       fee_requirement: required
       monthly_association_or_condominium_fee_band: 100_to_149
@@ -1584,7 +1584,7 @@ record_sets:
     expected_cell_type: number
     filters:
       statistic: estimate
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       fee_requirement: required
       monthly_association_or_condominium_fee_band: 100_to_149
@@ -1595,7 +1595,7 @@ record_sets:
       label: Statistic
     - variable: acs_universe
       operator: ==
-      value: owner-occupied_housing_units
+      value: owner_occupied_housing_units
       label: ACS universe
     - variable: acs_line_kind
       operator: ==
@@ -1626,7 +1626,7 @@ record_sets:
     source_column_id: B25142_007M
     source_column_dimensions:
       statistic: margin_of_error
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       fee_requirement: required
       monthly_association_or_condominium_fee_band: 100_to_149
@@ -1647,7 +1647,7 @@ record_sets:
     expected_cell_type: number
     filters:
       statistic: margin_of_error
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       fee_requirement: required
       monthly_association_or_condominium_fee_band: 100_to_149
@@ -1658,7 +1658,7 @@ record_sets:
       label: Statistic
     - variable: acs_universe
       operator: ==
-      value: owner-occupied_housing_units
+      value: owner_occupied_housing_units
       label: ACS universe
     - variable: acs_line_kind
       operator: ==
@@ -1689,7 +1689,7 @@ record_sets:
     source_column_id: B25142_008E
     source_column_dimensions:
       statistic: estimate
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       fee_requirement: required
       monthly_association_or_condominium_fee_band: 150_to_199
@@ -1708,7 +1708,7 @@ record_sets:
     expected_cell_type: number
     filters:
       statistic: estimate
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       fee_requirement: required
       monthly_association_or_condominium_fee_band: 150_to_199
@@ -1719,7 +1719,7 @@ record_sets:
       label: Statistic
     - variable: acs_universe
       operator: ==
-      value: owner-occupied_housing_units
+      value: owner_occupied_housing_units
       label: ACS universe
     - variable: acs_line_kind
       operator: ==
@@ -1750,7 +1750,7 @@ record_sets:
     source_column_id: B25142_008M
     source_column_dimensions:
       statistic: margin_of_error
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       fee_requirement: required
       monthly_association_or_condominium_fee_band: 150_to_199
@@ -1771,7 +1771,7 @@ record_sets:
     expected_cell_type: number
     filters:
       statistic: margin_of_error
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       fee_requirement: required
       monthly_association_or_condominium_fee_band: 150_to_199
@@ -1782,7 +1782,7 @@ record_sets:
       label: Statistic
     - variable: acs_universe
       operator: ==
-      value: owner-occupied_housing_units
+      value: owner_occupied_housing_units
       label: ACS universe
     - variable: acs_line_kind
       operator: ==
@@ -1813,7 +1813,7 @@ record_sets:
     source_column_id: B25142_009E
     source_column_dimensions:
       statistic: estimate
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       fee_requirement: required
       monthly_association_or_condominium_fee_band: 200_to_299
@@ -1832,7 +1832,7 @@ record_sets:
     expected_cell_type: number
     filters:
       statistic: estimate
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       fee_requirement: required
       monthly_association_or_condominium_fee_band: 200_to_299
@@ -1843,7 +1843,7 @@ record_sets:
       label: Statistic
     - variable: acs_universe
       operator: ==
-      value: owner-occupied_housing_units
+      value: owner_occupied_housing_units
       label: ACS universe
     - variable: acs_line_kind
       operator: ==
@@ -1874,7 +1874,7 @@ record_sets:
     source_column_id: B25142_009M
     source_column_dimensions:
       statistic: margin_of_error
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       fee_requirement: required
       monthly_association_or_condominium_fee_band: 200_to_299
@@ -1895,7 +1895,7 @@ record_sets:
     expected_cell_type: number
     filters:
       statistic: margin_of_error
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       fee_requirement: required
       monthly_association_or_condominium_fee_band: 200_to_299
@@ -1906,7 +1906,7 @@ record_sets:
       label: Statistic
     - variable: acs_universe
       operator: ==
-      value: owner-occupied_housing_units
+      value: owner_occupied_housing_units
       label: ACS universe
     - variable: acs_line_kind
       operator: ==
@@ -1937,7 +1937,7 @@ record_sets:
     source_column_id: B25142_010E
     source_column_dimensions:
       statistic: estimate
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       fee_requirement: required
       monthly_association_or_condominium_fee_band: 300_to_399
@@ -1956,7 +1956,7 @@ record_sets:
     expected_cell_type: number
     filters:
       statistic: estimate
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       fee_requirement: required
       monthly_association_or_condominium_fee_band: 300_to_399
@@ -1967,7 +1967,7 @@ record_sets:
       label: Statistic
     - variable: acs_universe
       operator: ==
-      value: owner-occupied_housing_units
+      value: owner_occupied_housing_units
       label: ACS universe
     - variable: acs_line_kind
       operator: ==
@@ -1998,7 +1998,7 @@ record_sets:
     source_column_id: B25142_010M
     source_column_dimensions:
       statistic: margin_of_error
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       fee_requirement: required
       monthly_association_or_condominium_fee_band: 300_to_399
@@ -2019,7 +2019,7 @@ record_sets:
     expected_cell_type: number
     filters:
       statistic: margin_of_error
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       fee_requirement: required
       monthly_association_or_condominium_fee_band: 300_to_399
@@ -2030,7 +2030,7 @@ record_sets:
       label: Statistic
     - variable: acs_universe
       operator: ==
-      value: owner-occupied_housing_units
+      value: owner_occupied_housing_units
       label: ACS universe
     - variable: acs_line_kind
       operator: ==
@@ -2061,7 +2061,7 @@ record_sets:
     source_column_id: B25142_011E
     source_column_dimensions:
       statistic: estimate
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       fee_requirement: required
       monthly_association_or_condominium_fee_band: 400_to_499
@@ -2080,7 +2080,7 @@ record_sets:
     expected_cell_type: number
     filters:
       statistic: estimate
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       fee_requirement: required
       monthly_association_or_condominium_fee_band: 400_to_499
@@ -2091,7 +2091,7 @@ record_sets:
       label: Statistic
     - variable: acs_universe
       operator: ==
-      value: owner-occupied_housing_units
+      value: owner_occupied_housing_units
       label: ACS universe
     - variable: acs_line_kind
       operator: ==
@@ -2122,7 +2122,7 @@ record_sets:
     source_column_id: B25142_011M
     source_column_dimensions:
       statistic: margin_of_error
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       fee_requirement: required
       monthly_association_or_condominium_fee_band: 400_to_499
@@ -2143,7 +2143,7 @@ record_sets:
     expected_cell_type: number
     filters:
       statistic: margin_of_error
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       fee_requirement: required
       monthly_association_or_condominium_fee_band: 400_to_499
@@ -2154,7 +2154,7 @@ record_sets:
       label: Statistic
     - variable: acs_universe
       operator: ==
-      value: owner-occupied_housing_units
+      value: owner_occupied_housing_units
       label: ACS universe
     - variable: acs_line_kind
       operator: ==
@@ -2185,7 +2185,7 @@ record_sets:
     source_column_id: B25142_012E
     source_column_dimensions:
       statistic: estimate
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       fee_requirement: required
       monthly_association_or_condominium_fee_band: 500_to_749
@@ -2204,7 +2204,7 @@ record_sets:
     expected_cell_type: number
     filters:
       statistic: estimate
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       fee_requirement: required
       monthly_association_or_condominium_fee_band: 500_to_749
@@ -2215,7 +2215,7 @@ record_sets:
       label: Statistic
     - variable: acs_universe
       operator: ==
-      value: owner-occupied_housing_units
+      value: owner_occupied_housing_units
       label: ACS universe
     - variable: acs_line_kind
       operator: ==
@@ -2246,7 +2246,7 @@ record_sets:
     source_column_id: B25142_012M
     source_column_dimensions:
       statistic: margin_of_error
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       fee_requirement: required
       monthly_association_or_condominium_fee_band: 500_to_749
@@ -2267,7 +2267,7 @@ record_sets:
     expected_cell_type: number
     filters:
       statistic: margin_of_error
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       fee_requirement: required
       monthly_association_or_condominium_fee_band: 500_to_749
@@ -2278,7 +2278,7 @@ record_sets:
       label: Statistic
     - variable: acs_universe
       operator: ==
-      value: owner-occupied_housing_units
+      value: owner_occupied_housing_units
       label: ACS universe
     - variable: acs_line_kind
       operator: ==
@@ -2309,7 +2309,7 @@ record_sets:
     source_column_id: B25142_013E
     source_column_dimensions:
       statistic: estimate
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       fee_requirement: required
       monthly_association_or_condominium_fee_band: 750_to_999
@@ -2328,7 +2328,7 @@ record_sets:
     expected_cell_type: number
     filters:
       statistic: estimate
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       fee_requirement: required
       monthly_association_or_condominium_fee_band: 750_to_999
@@ -2339,7 +2339,7 @@ record_sets:
       label: Statistic
     - variable: acs_universe
       operator: ==
-      value: owner-occupied_housing_units
+      value: owner_occupied_housing_units
       label: ACS universe
     - variable: acs_line_kind
       operator: ==
@@ -2370,7 +2370,7 @@ record_sets:
     source_column_id: B25142_013M
     source_column_dimensions:
       statistic: margin_of_error
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       fee_requirement: required
       monthly_association_or_condominium_fee_band: 750_to_999
@@ -2391,7 +2391,7 @@ record_sets:
     expected_cell_type: number
     filters:
       statistic: margin_of_error
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       fee_requirement: required
       monthly_association_or_condominium_fee_band: 750_to_999
@@ -2402,7 +2402,7 @@ record_sets:
       label: Statistic
     - variable: acs_universe
       operator: ==
-      value: owner-occupied_housing_units
+      value: owner_occupied_housing_units
       label: ACS universe
     - variable: acs_line_kind
       operator: ==
@@ -2433,7 +2433,7 @@ record_sets:
     source_column_id: B25142_014E
     source_column_dimensions:
       statistic: estimate
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       fee_requirement: required
       monthly_association_or_condominium_fee_band: 1000_to_1499
@@ -2452,7 +2452,7 @@ record_sets:
     expected_cell_type: number
     filters:
       statistic: estimate
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       fee_requirement: required
       monthly_association_or_condominium_fee_band: 1000_to_1499
@@ -2463,7 +2463,7 @@ record_sets:
       label: Statistic
     - variable: acs_universe
       operator: ==
-      value: owner-occupied_housing_units
+      value: owner_occupied_housing_units
       label: ACS universe
     - variable: acs_line_kind
       operator: ==
@@ -2494,7 +2494,7 @@ record_sets:
     source_column_id: B25142_014M
     source_column_dimensions:
       statistic: margin_of_error
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       fee_requirement: required
       monthly_association_or_condominium_fee_band: 1000_to_1499
@@ -2515,7 +2515,7 @@ record_sets:
     expected_cell_type: number
     filters:
       statistic: margin_of_error
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       fee_requirement: required
       monthly_association_or_condominium_fee_band: 1000_to_1499
@@ -2526,7 +2526,7 @@ record_sets:
       label: Statistic
     - variable: acs_universe
       operator: ==
-      value: owner-occupied_housing_units
+      value: owner_occupied_housing_units
       label: ACS universe
     - variable: acs_line_kind
       operator: ==
@@ -2557,7 +2557,7 @@ record_sets:
     source_column_id: B25142_015E
     source_column_dimensions:
       statistic: estimate
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       fee_requirement: required
       monthly_association_or_condominium_fee_band: 1500_or_more
@@ -2575,7 +2575,7 @@ record_sets:
     expected_cell_type: number
     filters:
       statistic: estimate
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       fee_requirement: required
       monthly_association_or_condominium_fee_band: 1500_or_more
@@ -2586,7 +2586,7 @@ record_sets:
       label: Statistic
     - variable: acs_universe
       operator: ==
-      value: owner-occupied_housing_units
+      value: owner_occupied_housing_units
       label: ACS universe
     - variable: acs_line_kind
       operator: ==
@@ -2612,7 +2612,7 @@ record_sets:
     source_column_id: B25142_015M
     source_column_dimensions:
       statistic: margin_of_error
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       fee_requirement: required
       monthly_association_or_condominium_fee_band: 1500_or_more
@@ -2632,7 +2632,7 @@ record_sets:
     expected_cell_type: number
     filters:
       statistic: margin_of_error
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       fee_requirement: required
       monthly_association_or_condominium_fee_band: 1500_or_more
@@ -2643,7 +2643,7 @@ record_sets:
       label: Statistic
     - variable: acs_universe
       operator: ==
-      value: owner-occupied_housing_units
+      value: owner_occupied_housing_units
       label: ACS universe
     - variable: acs_line_kind
       operator: ==
@@ -2669,7 +2669,7 @@ record_sets:
     source_column_id: B25142_016E
     source_column_dimensions:
       statistic: estimate
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       fee_requirement: none
     expected_column_header_row: 1
@@ -2685,7 +2685,7 @@ record_sets:
     expected_cell_type: number
     filters:
       statistic: estimate
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       fee_requirement: none
     constraints:
@@ -2695,7 +2695,7 @@ record_sets:
       label: Statistic
     - variable: acs_universe
       operator: ==
-      value: owner-occupied_housing_units
+      value: owner_occupied_housing_units
       label: ACS universe
     - variable: acs_line_kind
       operator: ==
@@ -2712,7 +2712,7 @@ record_sets:
     source_column_id: B25142_016M
     source_column_dimensions:
       statistic: margin_of_error
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       fee_requirement: none
     expected_column_header_row: 1
@@ -2730,7 +2730,7 @@ record_sets:
     expected_cell_type: number
     filters:
       statistic: margin_of_error
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       fee_requirement: none
     constraints:
@@ -2740,7 +2740,7 @@ record_sets:
       label: Statistic
     - variable: acs_universe
       operator: ==
-      value: owner-occupied_housing_units
+      value: owner_occupied_housing_units
       label: ACS universe
     - variable: acs_line_kind
       operator: ==

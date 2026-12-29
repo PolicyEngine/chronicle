@@ -15,7 +15,7 @@ dimension_value_labels:
     estimate: Estimate
     margin_of_error: Margin of error
   acs_universe:
-    owner-occupied_housing_units: Owner-occupied housing units
+    owner_occupied_housing_units: Owner-occupied housing units
   acs_line_kind:
     total: Total
     subtotal: Subtotal
@@ -112,8 +112,10 @@ record_sets:
     basis: survey_reference
     source_period_label: 2024 ACS 1-year
     notes: 'Single-year estimate from interviews throughout 2024. Universe: Owner-occupied
-      housing units. No real estate taxes paid is separate from Less than $800; Puerto Rico''s
-      estimate is separate from the United States total.'
+      housing units. No real estate taxes paid is a line of its own, so Less than $800 starts
+      above zero. The table says With a mortgage and Not mortgaged; their mortgage_status
+      values carry B25081''s wording; Puerto Rico''s estimate is separate from the United
+      States total.'
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -910,7 +912,7 @@ record_sets:
     source_column_id: B25102_001E
     source_column_dimensions:
       statistic: estimate
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: total
     expected_column_header_row: 1
     expected_column_header: B25102_001E
@@ -924,7 +926,7 @@ record_sets:
     expected_cell_type: number
     filters:
       statistic: estimate
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: total
     constraints:
     - variable: statistic
@@ -933,7 +935,7 @@ record_sets:
       label: Statistic
     - variable: acs_universe
       operator: ==
-      value: owner-occupied_housing_units
+      value: owner_occupied_housing_units
       label: ACS universe
     - variable: acs_line_kind
       operator: ==
@@ -946,7 +948,7 @@ record_sets:
     source_column_id: B25102_001M
     source_column_dimensions:
       statistic: margin_of_error
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: total
     expected_column_header_row: 1
     expected_column_header: B25102_001M
@@ -962,7 +964,7 @@ record_sets:
     expected_cell_type: number
     filters:
       statistic: margin_of_error
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: total
     constraints:
     - variable: statistic
@@ -971,7 +973,7 @@ record_sets:
       label: Statistic
     - variable: acs_universe
       operator: ==
-      value: owner-occupied_housing_units
+      value: owner_occupied_housing_units
       label: ACS universe
     - variable: acs_line_kind
       operator: ==
@@ -984,7 +986,7 @@ record_sets:
     source_column_id: B25102_002E
     source_column_dimensions:
       statistic: estimate
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: subtotal
       mortgage_status: with_debt
     expected_column_header_row: 1
@@ -999,7 +1001,7 @@ record_sets:
     expected_cell_type: number
     filters:
       statistic: estimate
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: subtotal
       mortgage_status: with_debt
     constraints:
@@ -1009,7 +1011,7 @@ record_sets:
       label: Statistic
     - variable: acs_universe
       operator: ==
-      value: owner-occupied_housing_units
+      value: owner_occupied_housing_units
       label: ACS universe
     - variable: acs_line_kind
       operator: ==
@@ -1026,7 +1028,7 @@ record_sets:
     source_column_id: B25102_002M
     source_column_dimensions:
       statistic: margin_of_error
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: subtotal
       mortgage_status: with_debt
     expected_column_header_row: 1
@@ -1043,7 +1045,7 @@ record_sets:
     expected_cell_type: number
     filters:
       statistic: margin_of_error
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: subtotal
       mortgage_status: with_debt
     constraints:
@@ -1053,7 +1055,7 @@ record_sets:
       label: Statistic
     - variable: acs_universe
       operator: ==
-      value: owner-occupied_housing_units
+      value: owner_occupied_housing_units
       label: ACS universe
     - variable: acs_line_kind
       operator: ==
@@ -1070,10 +1072,11 @@ record_sets:
     source_column_id: B25102_003E
     source_column_dimensions:
       statistic: estimate
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       mortgage_status: with_debt
       annual_real_estate_taxes_band: less_than_800
+      annual_real_estate_taxes_exclusive_lower_bound: 0
       annual_real_estate_taxes_upper_bound: 800
     expected_column_header_row: 1
     expected_column_header: B25102_003E
@@ -1088,7 +1091,7 @@ record_sets:
     expected_cell_type: number
     filters:
       statistic: estimate
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       mortgage_status: with_debt
       annual_real_estate_taxes_band: less_than_800
@@ -1099,7 +1102,7 @@ record_sets:
       label: Statistic
     - variable: acs_universe
       operator: ==
-      value: owner-occupied_housing_units
+      value: owner_occupied_housing_units
       label: ACS universe
     - variable: acs_line_kind
       operator: ==
@@ -1114,6 +1117,11 @@ record_sets:
       value: less_than_800
       label: Annual real estate taxes band
     - variable: annual_real_estate_taxes
+      operator: '>'
+      value: 0
+      unit: USD
+      label: Annual real estate taxes
+    - variable: annual_real_estate_taxes
       operator: <
       value: 800
       unit: USD
@@ -1125,10 +1133,11 @@ record_sets:
     source_column_id: B25102_003M
     source_column_dimensions:
       statistic: margin_of_error
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       mortgage_status: with_debt
       annual_real_estate_taxes_band: less_than_800
+      annual_real_estate_taxes_exclusive_lower_bound: 0
       annual_real_estate_taxes_upper_bound: 800
     expected_column_header_row: 1
     expected_column_header: B25102_003M
@@ -1145,7 +1154,7 @@ record_sets:
     expected_cell_type: number
     filters:
       statistic: margin_of_error
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       mortgage_status: with_debt
       annual_real_estate_taxes_band: less_than_800
@@ -1156,7 +1165,7 @@ record_sets:
       label: Statistic
     - variable: acs_universe
       operator: ==
-      value: owner-occupied_housing_units
+      value: owner_occupied_housing_units
       label: ACS universe
     - variable: acs_line_kind
       operator: ==
@@ -1171,6 +1180,11 @@ record_sets:
       value: less_than_800
       label: Annual real estate taxes band
     - variable: annual_real_estate_taxes
+      operator: '>'
+      value: 0
+      unit: USD
+      label: Annual real estate taxes
+    - variable: annual_real_estate_taxes
       operator: <
       value: 800
       unit: USD
@@ -1182,7 +1196,7 @@ record_sets:
     source_column_id: B25102_004E
     source_column_dimensions:
       statistic: estimate
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       mortgage_status: with_debt
       annual_real_estate_taxes_band: 800_to_1499
@@ -1201,7 +1215,7 @@ record_sets:
     expected_cell_type: number
     filters:
       statistic: estimate
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       mortgage_status: with_debt
       annual_real_estate_taxes_band: 800_to_1499
@@ -1212,7 +1226,7 @@ record_sets:
       label: Statistic
     - variable: acs_universe
       operator: ==
-      value: owner-occupied_housing_units
+      value: owner_occupied_housing_units
       label: ACS universe
     - variable: acs_line_kind
       operator: ==
@@ -1243,7 +1257,7 @@ record_sets:
     source_column_id: B25102_004M
     source_column_dimensions:
       statistic: margin_of_error
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       mortgage_status: with_debt
       annual_real_estate_taxes_band: 800_to_1499
@@ -1264,7 +1278,7 @@ record_sets:
     expected_cell_type: number
     filters:
       statistic: margin_of_error
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       mortgage_status: with_debt
       annual_real_estate_taxes_band: 800_to_1499
@@ -1275,7 +1289,7 @@ record_sets:
       label: Statistic
     - variable: acs_universe
       operator: ==
-      value: owner-occupied_housing_units
+      value: owner_occupied_housing_units
       label: ACS universe
     - variable: acs_line_kind
       operator: ==
@@ -1306,7 +1320,7 @@ record_sets:
     source_column_id: B25102_005E
     source_column_dimensions:
       statistic: estimate
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       mortgage_status: with_debt
       annual_real_estate_taxes_band: 1500_to_1999
@@ -1325,7 +1339,7 @@ record_sets:
     expected_cell_type: number
     filters:
       statistic: estimate
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       mortgage_status: with_debt
       annual_real_estate_taxes_band: 1500_to_1999
@@ -1336,7 +1350,7 @@ record_sets:
       label: Statistic
     - variable: acs_universe
       operator: ==
-      value: owner-occupied_housing_units
+      value: owner_occupied_housing_units
       label: ACS universe
     - variable: acs_line_kind
       operator: ==
@@ -1367,7 +1381,7 @@ record_sets:
     source_column_id: B25102_005M
     source_column_dimensions:
       statistic: margin_of_error
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       mortgage_status: with_debt
       annual_real_estate_taxes_band: 1500_to_1999
@@ -1388,7 +1402,7 @@ record_sets:
     expected_cell_type: number
     filters:
       statistic: margin_of_error
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       mortgage_status: with_debt
       annual_real_estate_taxes_band: 1500_to_1999
@@ -1399,7 +1413,7 @@ record_sets:
       label: Statistic
     - variable: acs_universe
       operator: ==
-      value: owner-occupied_housing_units
+      value: owner_occupied_housing_units
       label: ACS universe
     - variable: acs_line_kind
       operator: ==
@@ -1430,7 +1444,7 @@ record_sets:
     source_column_id: B25102_006E
     source_column_dimensions:
       statistic: estimate
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       mortgage_status: with_debt
       annual_real_estate_taxes_band: 2000_to_2999
@@ -1449,7 +1463,7 @@ record_sets:
     expected_cell_type: number
     filters:
       statistic: estimate
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       mortgage_status: with_debt
       annual_real_estate_taxes_band: 2000_to_2999
@@ -1460,7 +1474,7 @@ record_sets:
       label: Statistic
     - variable: acs_universe
       operator: ==
-      value: owner-occupied_housing_units
+      value: owner_occupied_housing_units
       label: ACS universe
     - variable: acs_line_kind
       operator: ==
@@ -1491,7 +1505,7 @@ record_sets:
     source_column_id: B25102_006M
     source_column_dimensions:
       statistic: margin_of_error
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       mortgage_status: with_debt
       annual_real_estate_taxes_band: 2000_to_2999
@@ -1512,7 +1526,7 @@ record_sets:
     expected_cell_type: number
     filters:
       statistic: margin_of_error
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       mortgage_status: with_debt
       annual_real_estate_taxes_band: 2000_to_2999
@@ -1523,7 +1537,7 @@ record_sets:
       label: Statistic
     - variable: acs_universe
       operator: ==
-      value: owner-occupied_housing_units
+      value: owner_occupied_housing_units
       label: ACS universe
     - variable: acs_line_kind
       operator: ==
@@ -1554,7 +1568,7 @@ record_sets:
     source_column_id: B25102_007E
     source_column_dimensions:
       statistic: estimate
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       mortgage_status: with_debt
       annual_real_estate_taxes_band: 3000_or_more
@@ -1572,7 +1586,7 @@ record_sets:
     expected_cell_type: number
     filters:
       statistic: estimate
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       mortgage_status: with_debt
       annual_real_estate_taxes_band: 3000_or_more
@@ -1583,7 +1597,7 @@ record_sets:
       label: Statistic
     - variable: acs_universe
       operator: ==
-      value: owner-occupied_housing_units
+      value: owner_occupied_housing_units
       label: ACS universe
     - variable: acs_line_kind
       operator: ==
@@ -1609,7 +1623,7 @@ record_sets:
     source_column_id: B25102_007M
     source_column_dimensions:
       statistic: margin_of_error
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       mortgage_status: with_debt
       annual_real_estate_taxes_band: 3000_or_more
@@ -1629,7 +1643,7 @@ record_sets:
     expected_cell_type: number
     filters:
       statistic: margin_of_error
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       mortgage_status: with_debt
       annual_real_estate_taxes_band: 3000_or_more
@@ -1640,7 +1654,7 @@ record_sets:
       label: Statistic
     - variable: acs_universe
       operator: ==
-      value: owner-occupied_housing_units
+      value: owner_occupied_housing_units
       label: ACS universe
     - variable: acs_line_kind
       operator: ==
@@ -1666,10 +1680,11 @@ record_sets:
     source_column_id: B25102_008E
     source_column_dimensions:
       statistic: estimate
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       mortgage_status: with_debt
       annual_real_estate_taxes_band: no_real_estate_taxes_paid
+      annual_real_estate_taxes_exact_amount: 0
     expected_column_header_row: 1
     expected_column_header: B25102_008E
     concept: census_acs.housing_unit_count
@@ -1683,7 +1698,7 @@ record_sets:
     expected_cell_type: number
     filters:
       statistic: estimate
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       mortgage_status: with_debt
       annual_real_estate_taxes_band: no_real_estate_taxes_paid
@@ -1694,7 +1709,7 @@ record_sets:
       label: Statistic
     - variable: acs_universe
       operator: ==
-      value: owner-occupied_housing_units
+      value: owner_occupied_housing_units
       label: ACS universe
     - variable: acs_line_kind
       operator: ==
@@ -1708,6 +1723,11 @@ record_sets:
       operator: ==
       value: no_real_estate_taxes_paid
       label: Annual real estate taxes band
+    - variable: annual_real_estate_taxes
+      operator: ==
+      value: 0
+      unit: USD
+      label: Annual real estate taxes
   - measure_id: B25102_008M
     label: 'With a mortgage: No real estate taxes paid: Margin of error'
     ordinal: 15
@@ -1715,10 +1735,11 @@ record_sets:
     source_column_id: B25102_008M
     source_column_dimensions:
       statistic: margin_of_error
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       mortgage_status: with_debt
       annual_real_estate_taxes_band: no_real_estate_taxes_paid
+      annual_real_estate_taxes_exact_amount: 0
     expected_column_header_row: 1
     expected_column_header: B25102_008M
     concept: census_acs.housing_unit_count_margin_of_error
@@ -1734,7 +1755,7 @@ record_sets:
     expected_cell_type: number
     filters:
       statistic: margin_of_error
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       mortgage_status: with_debt
       annual_real_estate_taxes_band: no_real_estate_taxes_paid
@@ -1745,7 +1766,7 @@ record_sets:
       label: Statistic
     - variable: acs_universe
       operator: ==
-      value: owner-occupied_housing_units
+      value: owner_occupied_housing_units
       label: ACS universe
     - variable: acs_line_kind
       operator: ==
@@ -1759,6 +1780,11 @@ record_sets:
       operator: ==
       value: no_real_estate_taxes_paid
       label: Annual real estate taxes band
+    - variable: annual_real_estate_taxes
+      operator: ==
+      value: 0
+      unit: USD
+      label: Annual real estate taxes
   - measure_id: B25102_009E
     label: 'Not mortgaged: Estimate'
     ordinal: 16
@@ -1766,7 +1792,7 @@ record_sets:
     source_column_id: B25102_009E
     source_column_dimensions:
       statistic: estimate
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: subtotal
       mortgage_status: without_mortgage
     expected_column_header_row: 1
@@ -1781,7 +1807,7 @@ record_sets:
     expected_cell_type: number
     filters:
       statistic: estimate
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: subtotal
       mortgage_status: without_mortgage
     constraints:
@@ -1791,7 +1817,7 @@ record_sets:
       label: Statistic
     - variable: acs_universe
       operator: ==
-      value: owner-occupied_housing_units
+      value: owner_occupied_housing_units
       label: ACS universe
     - variable: acs_line_kind
       operator: ==
@@ -1808,7 +1834,7 @@ record_sets:
     source_column_id: B25102_009M
     source_column_dimensions:
       statistic: margin_of_error
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: subtotal
       mortgage_status: without_mortgage
     expected_column_header_row: 1
@@ -1825,7 +1851,7 @@ record_sets:
     expected_cell_type: number
     filters:
       statistic: margin_of_error
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: subtotal
       mortgage_status: without_mortgage
     constraints:
@@ -1835,7 +1861,7 @@ record_sets:
       label: Statistic
     - variable: acs_universe
       operator: ==
-      value: owner-occupied_housing_units
+      value: owner_occupied_housing_units
       label: ACS universe
     - variable: acs_line_kind
       operator: ==
@@ -1852,10 +1878,11 @@ record_sets:
     source_column_id: B25102_010E
     source_column_dimensions:
       statistic: estimate
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       mortgage_status: without_mortgage
       annual_real_estate_taxes_band: less_than_800
+      annual_real_estate_taxes_exclusive_lower_bound: 0
       annual_real_estate_taxes_upper_bound: 800
     expected_column_header_row: 1
     expected_column_header: B25102_010E
@@ -1870,7 +1897,7 @@ record_sets:
     expected_cell_type: number
     filters:
       statistic: estimate
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       mortgage_status: without_mortgage
       annual_real_estate_taxes_band: less_than_800
@@ -1881,7 +1908,7 @@ record_sets:
       label: Statistic
     - variable: acs_universe
       operator: ==
-      value: owner-occupied_housing_units
+      value: owner_occupied_housing_units
       label: ACS universe
     - variable: acs_line_kind
       operator: ==
@@ -1896,6 +1923,11 @@ record_sets:
       value: less_than_800
       label: Annual real estate taxes band
     - variable: annual_real_estate_taxes
+      operator: '>'
+      value: 0
+      unit: USD
+      label: Annual real estate taxes
+    - variable: annual_real_estate_taxes
       operator: <
       value: 800
       unit: USD
@@ -1907,10 +1939,11 @@ record_sets:
     source_column_id: B25102_010M
     source_column_dimensions:
       statistic: margin_of_error
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       mortgage_status: without_mortgage
       annual_real_estate_taxes_band: less_than_800
+      annual_real_estate_taxes_exclusive_lower_bound: 0
       annual_real_estate_taxes_upper_bound: 800
     expected_column_header_row: 1
     expected_column_header: B25102_010M
@@ -1927,7 +1960,7 @@ record_sets:
     expected_cell_type: number
     filters:
       statistic: margin_of_error
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       mortgage_status: without_mortgage
       annual_real_estate_taxes_band: less_than_800
@@ -1938,7 +1971,7 @@ record_sets:
       label: Statistic
     - variable: acs_universe
       operator: ==
-      value: owner-occupied_housing_units
+      value: owner_occupied_housing_units
       label: ACS universe
     - variable: acs_line_kind
       operator: ==
@@ -1953,6 +1986,11 @@ record_sets:
       value: less_than_800
       label: Annual real estate taxes band
     - variable: annual_real_estate_taxes
+      operator: '>'
+      value: 0
+      unit: USD
+      label: Annual real estate taxes
+    - variable: annual_real_estate_taxes
       operator: <
       value: 800
       unit: USD
@@ -1964,7 +2002,7 @@ record_sets:
     source_column_id: B25102_011E
     source_column_dimensions:
       statistic: estimate
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       mortgage_status: without_mortgage
       annual_real_estate_taxes_band: 800_to_1499
@@ -1983,7 +2021,7 @@ record_sets:
     expected_cell_type: number
     filters:
       statistic: estimate
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       mortgage_status: without_mortgage
       annual_real_estate_taxes_band: 800_to_1499
@@ -1994,7 +2032,7 @@ record_sets:
       label: Statistic
     - variable: acs_universe
       operator: ==
-      value: owner-occupied_housing_units
+      value: owner_occupied_housing_units
       label: ACS universe
     - variable: acs_line_kind
       operator: ==
@@ -2025,7 +2063,7 @@ record_sets:
     source_column_id: B25102_011M
     source_column_dimensions:
       statistic: margin_of_error
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       mortgage_status: without_mortgage
       annual_real_estate_taxes_band: 800_to_1499
@@ -2046,7 +2084,7 @@ record_sets:
     expected_cell_type: number
     filters:
       statistic: margin_of_error
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       mortgage_status: without_mortgage
       annual_real_estate_taxes_band: 800_to_1499
@@ -2057,7 +2095,7 @@ record_sets:
       label: Statistic
     - variable: acs_universe
       operator: ==
-      value: owner-occupied_housing_units
+      value: owner_occupied_housing_units
       label: ACS universe
     - variable: acs_line_kind
       operator: ==
@@ -2088,7 +2126,7 @@ record_sets:
     source_column_id: B25102_012E
     source_column_dimensions:
       statistic: estimate
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       mortgage_status: without_mortgage
       annual_real_estate_taxes_band: 1500_to_1999
@@ -2107,7 +2145,7 @@ record_sets:
     expected_cell_type: number
     filters:
       statistic: estimate
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       mortgage_status: without_mortgage
       annual_real_estate_taxes_band: 1500_to_1999
@@ -2118,7 +2156,7 @@ record_sets:
       label: Statistic
     - variable: acs_universe
       operator: ==
-      value: owner-occupied_housing_units
+      value: owner_occupied_housing_units
       label: ACS universe
     - variable: acs_line_kind
       operator: ==
@@ -2149,7 +2187,7 @@ record_sets:
     source_column_id: B25102_012M
     source_column_dimensions:
       statistic: margin_of_error
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       mortgage_status: without_mortgage
       annual_real_estate_taxes_band: 1500_to_1999
@@ -2170,7 +2208,7 @@ record_sets:
     expected_cell_type: number
     filters:
       statistic: margin_of_error
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       mortgage_status: without_mortgage
       annual_real_estate_taxes_band: 1500_to_1999
@@ -2181,7 +2219,7 @@ record_sets:
       label: Statistic
     - variable: acs_universe
       operator: ==
-      value: owner-occupied_housing_units
+      value: owner_occupied_housing_units
       label: ACS universe
     - variable: acs_line_kind
       operator: ==
@@ -2212,7 +2250,7 @@ record_sets:
     source_column_id: B25102_013E
     source_column_dimensions:
       statistic: estimate
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       mortgage_status: without_mortgage
       annual_real_estate_taxes_band: 2000_to_2999
@@ -2231,7 +2269,7 @@ record_sets:
     expected_cell_type: number
     filters:
       statistic: estimate
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       mortgage_status: without_mortgage
       annual_real_estate_taxes_band: 2000_to_2999
@@ -2242,7 +2280,7 @@ record_sets:
       label: Statistic
     - variable: acs_universe
       operator: ==
-      value: owner-occupied_housing_units
+      value: owner_occupied_housing_units
       label: ACS universe
     - variable: acs_line_kind
       operator: ==
@@ -2273,7 +2311,7 @@ record_sets:
     source_column_id: B25102_013M
     source_column_dimensions:
       statistic: margin_of_error
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       mortgage_status: without_mortgage
       annual_real_estate_taxes_band: 2000_to_2999
@@ -2294,7 +2332,7 @@ record_sets:
     expected_cell_type: number
     filters:
       statistic: margin_of_error
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       mortgage_status: without_mortgage
       annual_real_estate_taxes_band: 2000_to_2999
@@ -2305,7 +2343,7 @@ record_sets:
       label: Statistic
     - variable: acs_universe
       operator: ==
-      value: owner-occupied_housing_units
+      value: owner_occupied_housing_units
       label: ACS universe
     - variable: acs_line_kind
       operator: ==
@@ -2336,7 +2374,7 @@ record_sets:
     source_column_id: B25102_014E
     source_column_dimensions:
       statistic: estimate
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       mortgage_status: without_mortgage
       annual_real_estate_taxes_band: 3000_or_more
@@ -2354,7 +2392,7 @@ record_sets:
     expected_cell_type: number
     filters:
       statistic: estimate
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       mortgage_status: without_mortgage
       annual_real_estate_taxes_band: 3000_or_more
@@ -2365,7 +2403,7 @@ record_sets:
       label: Statistic
     - variable: acs_universe
       operator: ==
-      value: owner-occupied_housing_units
+      value: owner_occupied_housing_units
       label: ACS universe
     - variable: acs_line_kind
       operator: ==
@@ -2391,7 +2429,7 @@ record_sets:
     source_column_id: B25102_014M
     source_column_dimensions:
       statistic: margin_of_error
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       mortgage_status: without_mortgage
       annual_real_estate_taxes_band: 3000_or_more
@@ -2411,7 +2449,7 @@ record_sets:
     expected_cell_type: number
     filters:
       statistic: margin_of_error
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       mortgage_status: without_mortgage
       annual_real_estate_taxes_band: 3000_or_more
@@ -2422,7 +2460,7 @@ record_sets:
       label: Statistic
     - variable: acs_universe
       operator: ==
-      value: owner-occupied_housing_units
+      value: owner_occupied_housing_units
       label: ACS universe
     - variable: acs_line_kind
       operator: ==
@@ -2448,10 +2486,11 @@ record_sets:
     source_column_id: B25102_015E
     source_column_dimensions:
       statistic: estimate
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       mortgage_status: without_mortgage
       annual_real_estate_taxes_band: no_real_estate_taxes_paid
+      annual_real_estate_taxes_exact_amount: 0
     expected_column_header_row: 1
     expected_column_header: B25102_015E
     concept: census_acs.housing_unit_count
@@ -2465,7 +2504,7 @@ record_sets:
     expected_cell_type: number
     filters:
       statistic: estimate
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       mortgage_status: without_mortgage
       annual_real_estate_taxes_band: no_real_estate_taxes_paid
@@ -2476,7 +2515,7 @@ record_sets:
       label: Statistic
     - variable: acs_universe
       operator: ==
-      value: owner-occupied_housing_units
+      value: owner_occupied_housing_units
       label: ACS universe
     - variable: acs_line_kind
       operator: ==
@@ -2490,6 +2529,11 @@ record_sets:
       operator: ==
       value: no_real_estate_taxes_paid
       label: Annual real estate taxes band
+    - variable: annual_real_estate_taxes
+      operator: ==
+      value: 0
+      unit: USD
+      label: Annual real estate taxes
   - measure_id: B25102_015M
     label: 'Not mortgaged: No real estate taxes paid: Margin of error'
     ordinal: 29
@@ -2497,10 +2541,11 @@ record_sets:
     source_column_id: B25102_015M
     source_column_dimensions:
       statistic: margin_of_error
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       mortgage_status: without_mortgage
       annual_real_estate_taxes_band: no_real_estate_taxes_paid
+      annual_real_estate_taxes_exact_amount: 0
     expected_column_header_row: 1
     expected_column_header: B25102_015M
     concept: census_acs.housing_unit_count_margin_of_error
@@ -2516,7 +2561,7 @@ record_sets:
     expected_cell_type: number
     filters:
       statistic: margin_of_error
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       mortgage_status: without_mortgage
       annual_real_estate_taxes_band: no_real_estate_taxes_paid
@@ -2527,7 +2572,7 @@ record_sets:
       label: Statistic
     - variable: acs_universe
       operator: ==
-      value: owner-occupied_housing_units
+      value: owner_occupied_housing_units
       label: ACS universe
     - variable: acs_line_kind
       operator: ==
@@ -2541,3 +2586,8 @@ record_sets:
       operator: ==
       value: no_real_estate_taxes_paid
       label: Annual real estate taxes band
+    - variable: annual_real_estate_taxes
+      operator: ==
+      value: 0
+      unit: USD
+      label: Annual real estate taxes

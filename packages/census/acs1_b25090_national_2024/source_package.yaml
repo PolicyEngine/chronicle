@@ -15,7 +15,7 @@ dimension_value_labels:
     estimate: Estimate
     margin_of_error: Margin of error
   acs_universe:
-    owner-occupied_housing_units: Owner-occupied housing units
+    owner_occupied_housing_units: Owner-occupied housing units
   acs_line_kind:
     total: Total
     detail: Detail
@@ -54,7 +54,9 @@ record_sets:
     basis: survey_reference
     source_period_label: 2024 ACS 1-year
     notes: 'Single-year estimate from interviews throughout 2024. Universe: Owner-occupied
-      housing units; Puerto Rico''s estimate is separate from the United States total.'
+      housing units. The table says units with a mortgage and units without a mortgage; their
+      mortgage_status values carry B25081''s wording; Puerto Rico''s estimate is separate
+      from the United States total.'
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -86,7 +88,7 @@ record_sets:
     source_column_id: B25090_001E
     source_column_dimensions:
       statistic: estimate
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: total
     expected_column_header_row: 1
     expected_column_header: B25090_001E
@@ -101,7 +103,7 @@ record_sets:
     expected_cell_type: number
     filters:
       statistic: estimate
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: total
     constraints:
     - variable: statistic
@@ -110,7 +112,7 @@ record_sets:
       label: Statistic
     - variable: acs_universe
       operator: ==
-      value: owner-occupied_housing_units
+      value: owner_occupied_housing_units
       label: ACS universe
     - variable: acs_line_kind
       operator: ==
@@ -123,7 +125,7 @@ record_sets:
     source_column_id: B25090_001M
     source_column_dimensions:
       statistic: margin_of_error
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: total
     expected_column_header_row: 1
     expected_column_header: B25090_001M
@@ -140,7 +142,7 @@ record_sets:
     expected_cell_type: number
     filters:
       statistic: margin_of_error
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: total
     constraints:
     - variable: statistic
@@ -149,7 +151,7 @@ record_sets:
       label: Statistic
     - variable: acs_universe
       operator: ==
-      value: owner-occupied_housing_units
+      value: owner_occupied_housing_units
       label: ACS universe
     - variable: acs_line_kind
       operator: ==
@@ -162,7 +164,7 @@ record_sets:
     source_column_id: B25090_002E
     source_column_dimensions:
       statistic: estimate
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       mortgage_status: with_debt
     expected_column_header_row: 1
@@ -178,7 +180,7 @@ record_sets:
     expected_cell_type: number
     filters:
       statistic: estimate
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       mortgage_status: with_debt
     constraints:
@@ -188,7 +190,7 @@ record_sets:
       label: Statistic
     - variable: acs_universe
       operator: ==
-      value: owner-occupied_housing_units
+      value: owner_occupied_housing_units
       label: ACS universe
     - variable: acs_line_kind
       operator: ==
@@ -206,7 +208,7 @@ record_sets:
     source_column_id: B25090_002M
     source_column_dimensions:
       statistic: margin_of_error
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       mortgage_status: with_debt
     expected_column_header_row: 1
@@ -224,7 +226,7 @@ record_sets:
     expected_cell_type: number
     filters:
       statistic: margin_of_error
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       mortgage_status: with_debt
     constraints:
@@ -234,7 +236,7 @@ record_sets:
       label: Statistic
     - variable: acs_universe
       operator: ==
-      value: owner-occupied_housing_units
+      value: owner_occupied_housing_units
       label: ACS universe
     - variable: acs_line_kind
       operator: ==
@@ -251,7 +253,7 @@ record_sets:
     source_column_id: B25090_003E
     source_column_dimensions:
       statistic: estimate
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       mortgage_status: without_mortgage
     expected_column_header_row: 1
@@ -267,7 +269,7 @@ record_sets:
     expected_cell_type: number
     filters:
       statistic: estimate
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       mortgage_status: without_mortgage
     constraints:
@@ -277,7 +279,7 @@ record_sets:
       label: Statistic
     - variable: acs_universe
       operator: ==
-      value: owner-occupied_housing_units
+      value: owner_occupied_housing_units
       label: ACS universe
     - variable: acs_line_kind
       operator: ==
@@ -295,7 +297,7 @@ record_sets:
     source_column_id: B25090_003M
     source_column_dimensions:
       statistic: margin_of_error
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       mortgage_status: without_mortgage
     expected_column_header_row: 1
@@ -313,7 +315,7 @@ record_sets:
     expected_cell_type: number
     filters:
       statistic: margin_of_error
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       mortgage_status: without_mortgage
     constraints:
@@ -323,7 +325,7 @@ record_sets:
       label: Statistic
     - variable: acs_universe
       operator: ==
-      value: owner-occupied_housing_units
+      value: owner_occupied_housing_units
       label: ACS universe
     - variable: acs_line_kind
       operator: ==

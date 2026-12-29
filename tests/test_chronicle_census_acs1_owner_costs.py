@@ -49,7 +49,9 @@ def labels(table):
 
 
 def responses(table, area):
-    header, *rows = json.loads((SOURCE / f"acs1_2024_{table}_{area}.json").read_bytes())
+    level = "national" if area == "us" else "state"
+    folder = DATA / f"acs1_{table.lower()}_{level}_2024"
+    header, *rows = json.loads((folder / f"acs1_2024_{table}_{area}.json").read_bytes())
     return [dict(zip(header, row, strict=True)) for row in rows]
 
 
@@ -63,7 +65,7 @@ def expected(table):
         path = [parents[i] for i in range(1, depth + 1)]
         kind = "subtotal" if row["Label"].endswith(":") else "detail"
         filters = {
-            "acs_universe": row["Universe"].lower().replace(" ", "_"),
+            "acs_universe": re.sub("[ -]", "_", row["Universe"].lower()),
             "acs_line_kind": kind if depth else "total",
         }
         bounds = set()
@@ -92,6 +94,11 @@ def expected(table):
                 bounds.add((field, ">=", amounts[0], "USD"))
             if label.startswith("Less"):
                 bounds.add((field, "<", amounts[0], "USD"))
+            # Homes that pay no property tax have a line of their own.
+            if label.startswith("Less") and table == "B25102":
+                bounds.add((field, ">", 0, "USD"))
+            if label == "No real estate taxes paid":
+                bounds.add((field, "==", 0, "USD"))
             if len(amounts) == 2:
                 bounds.add((field, "<", amounts[1] + 1, "USD"))
         for suffix, statistic in (("E", "estimate"), ("M", "margin_of_error")):
@@ -114,7 +121,7 @@ def test_generator_categories(table):
         assert {
             (c["variable"], c["operator"], c["value"], c["unit"])
             for c in measure["constraints"]
-            if c["operator"] != "=="
+            if c["variable"] in FIELDS.values()
         } == bounds
         assert measure["unit"] == ("USD" if table == "B25090" else "count")
     assert not remaining
@@ -129,7 +136,6 @@ def test_source_cells(table, level, area):
     artifact = manifest["files"][2024]
     name = f"acs1_2024_{table}_{area}.json"
     raw = (data / name).read_bytes()
-    assert raw == (SOURCE / name).read_bytes()
     digest = hashlib.sha256(raw).hexdigest()
     url = artifact["source_url"]
     assert "key=" not in url
@@ -182,14 +188,11 @@ def test_source_cells(table, level, area):
         filters, bounds, path = categories[key]
         assert fact.filters == filters
         assert fact.layout.measure_label.startswith(path + ": ")
-        assert {
-            (c.variable, c.operator, c.value, c.unit)
-            for c in fact.constraints
-            if c.operator != "=="
-        } == bounds
-        assert {
-            (c.variable, c.value) for c in fact.constraints if c.operator == "=="
-        } == set(filters.items())
+        amounts = {c for c in fact.constraints if c.variable in FIELDS.values()}
+        assert {(c.variable, c.operator, c.value, c.unit) for c in amounts} == bounds
+        others = [c for c in fact.constraints if c not in amounts]
+        assert all(c.operator == "==" for c in others)
+        assert {(c.variable, c.value) for c in others} == set(filters.items())
         if status := filters.get("mortgage_status"):
             index = 1 if status == "with_debt" else 8
             assert fact.dimension_value_labels["mortgage_status"][status] == debt[
@@ -233,6 +236,43 @@ def test_national_estimates():
         (row,) = responses(table, "us")
         for line, value in estimates.items():
             assert int(row[f"{table}_{line:03d}E"]) == value
+
+
+def test_an_amount_of_zero_belongs_to_one_property_tax_line():
+    """Homes that pay nothing: 4,524,733 of them, beside 9,061,949 below $800."""
+    (row,) = responses("B25102", "us")
+    spec = generator.build_package("B25102", "national")
+    checks = {
+        "==": lambda x, y: x == y,
+        ">": lambda x, y: x > y,
+        ">=": lambda x, y: x >= y,
+        "<": lambda x, y: x < y,
+    }
+
+    def homes(amount):
+        return sum(
+            int(row[measure["source_column_id"]])
+            for measure in spec["record_sets"][0]["measures"]
+            if measure["filters"]["statistic"] == "estimate"
+            and measure["filters"]["acs_line_kind"] == "detail"
+            and all(
+                checks[c["operator"]](amount, c["value"])
+                for c in measure["constraints"]
+                if c["variable"] == FIELDS["B25102"]
+            )
+        )
+
+    assert homes(0) == 1_906_778 + 2_617_955
+    assert homes(1) == homes(799) == 9_061_949
+
+
+def test_band_labels_are_the_census_labels():
+    for table, field in FIELDS.items():
+        spec = generator.build_package(table, "national")
+        bands = {
+            row["Label"].rstrip(":") for row in labels(table) if row["Indent"] == "2"
+        }
+        assert set(spec["dimension_value_labels"][field + "_band"].values()) == bands
 
 
 @pytest.mark.parametrize("fault", ["extra", "missing", "duplicate"])

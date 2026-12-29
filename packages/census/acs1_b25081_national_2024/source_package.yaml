@@ -16,7 +16,7 @@ dimension_value_labels:
     estimate: Estimate
     margin_of_error: Margin of error
   acs_universe:
-    owner-occupied_housing_units: Owner-occupied housing units
+    owner_occupied_housing_units: Owner-occupied housing units
   acs_line_kind:
     total: Total
     subtotal: Subtotal
@@ -97,7 +97,7 @@ record_sets:
     source_column_id: B25081_001E
     source_column_dimensions:
       statistic: estimate
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: total
     expected_column_header_row: 1
     expected_column_header: B25081_001E
@@ -111,7 +111,7 @@ record_sets:
     expected_cell_type: number
     filters:
       statistic: estimate
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: total
     constraints:
     - variable: statistic
@@ -120,7 +120,7 @@ record_sets:
       label: Statistic
     - variable: acs_universe
       operator: ==
-      value: owner-occupied_housing_units
+      value: owner_occupied_housing_units
       label: ACS universe
     - variable: acs_line_kind
       operator: ==
@@ -133,7 +133,7 @@ record_sets:
     source_column_id: B25081_001M
     source_column_dimensions:
       statistic: margin_of_error
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: total
     expected_column_header_row: 1
     expected_column_header: B25081_001M
@@ -149,7 +149,7 @@ record_sets:
     expected_cell_type: number
     filters:
       statistic: margin_of_error
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: total
     constraints:
     - variable: statistic
@@ -158,7 +158,7 @@ record_sets:
       label: Statistic
     - variable: acs_universe
       operator: ==
-      value: owner-occupied_housing_units
+      value: owner_occupied_housing_units
       label: ACS universe
     - variable: acs_line_kind
       operator: ==
@@ -171,7 +171,7 @@ record_sets:
     source_column_id: B25081_002E
     source_column_dimensions:
       statistic: estimate
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: subtotal
       mortgage_status: with_debt
     expected_column_header_row: 1
@@ -187,7 +187,7 @@ record_sets:
     expected_cell_type: number
     filters:
       statistic: estimate
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: subtotal
       mortgage_status: with_debt
     constraints:
@@ -197,7 +197,7 @@ record_sets:
       label: Statistic
     - variable: acs_universe
       operator: ==
-      value: owner-occupied_housing_units
+      value: owner_occupied_housing_units
       label: ACS universe
     - variable: acs_line_kind
       operator: ==
@@ -215,7 +215,7 @@ record_sets:
     source_column_id: B25081_002M
     source_column_dimensions:
       statistic: margin_of_error
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: subtotal
       mortgage_status: with_debt
     expected_column_header_row: 1
@@ -233,7 +233,7 @@ record_sets:
     expected_cell_type: number
     filters:
       statistic: margin_of_error
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: subtotal
       mortgage_status: with_debt
     constraints:
@@ -243,7 +243,7 @@ record_sets:
       label: Statistic
     - variable: acs_universe
       operator: ==
-      value: owner-occupied_housing_units
+      value: owner_occupied_housing_units
       label: ACS universe
     - variable: acs_line_kind
       operator: ==
@@ -261,7 +261,7 @@ record_sets:
     source_column_id: B25081_003E
     source_column_dimensions:
       statistic: estimate
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       mortgage_status: with_debt
       mortgage_type: housing_units_with_no_second_mortgage_and_no_home_equity_loan
@@ -278,7 +278,7 @@ record_sets:
     expected_cell_type: number
     filters:
       statistic: estimate
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       mortgage_status: with_debt
       mortgage_type: housing_units_with_no_second_mortgage_and_no_home_equity_loan
@@ -289,7 +289,7 @@ record_sets:
       label: Statistic
     - variable: acs_universe
       operator: ==
-      value: owner-occupied_housing_units
+      value: owner_occupied_housing_units
       label: ACS universe
     - variable: acs_line_kind
       operator: ==
@@ -311,7 +311,7 @@ record_sets:
     source_column_id: B25081_003M
     source_column_dimensions:
       statistic: margin_of_error
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       mortgage_status: with_debt
       mortgage_type: housing_units_with_no_second_mortgage_and_no_home_equity_loan
@@ -330,7 +330,7 @@ record_sets:
     expected_cell_type: number
     filters:
       statistic: margin_of_error
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       mortgage_status: with_debt
       mortgage_type: housing_units_with_no_second_mortgage_and_no_home_equity_loan
@@ -341,7 +341,7 @@ record_sets:
       label: Statistic
     - variable: acs_universe
       operator: ==
-      value: owner-occupied_housing_units
+      value: owner_occupied_housing_units
       label: ACS universe
     - variable: acs_line_kind
       operator: ==
@@ -363,7 +363,7 @@ record_sets:
     source_column_id: B25081_004E
     source_column_dimensions:
       statistic: estimate
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: subtotal
       mortgage_status: with_debt
       mortgage_type: housing_units_with_multiple_mortgages
@@ -380,7 +380,7 @@ record_sets:
     expected_cell_type: number
     filters:
       statistic: estimate
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: subtotal
       mortgage_status: with_debt
       mortgage_type: housing_units_with_multiple_mortgages
@@ -391,7 +391,7 @@ record_sets:
       label: Statistic
     - variable: acs_universe
       operator: ==
-      value: owner-occupied_housing_units
+      value: owner_occupied_housing_units
       label: ACS universe
     - variable: acs_line_kind
       operator: ==
@@ -413,7 +413,7 @@ record_sets:
     source_column_id: B25081_004M
     source_column_dimensions:
       statistic: margin_of_error
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: subtotal
       mortgage_status: with_debt
       mortgage_type: housing_units_with_multiple_mortgages
@@ -432,7 +432,7 @@ record_sets:
     expected_cell_type: number
     filters:
       statistic: margin_of_error
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: subtotal
       mortgage_status: with_debt
       mortgage_type: housing_units_with_multiple_mortgages
@@ -443,7 +443,7 @@ record_sets:
       label: Statistic
     - variable: acs_universe
       operator: ==
-      value: owner-occupied_housing_units
+      value: owner_occupied_housing_units
       label: ACS universe
     - variable: acs_line_kind
       operator: ==
@@ -466,7 +466,7 @@ record_sets:
     source_column_id: B25081_005E
     source_column_dimensions:
       statistic: estimate
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       mortgage_status: with_debt
       mortgage_type: housing_units_with_multiple_mortgages
@@ -485,7 +485,7 @@ record_sets:
     expected_cell_type: number
     filters:
       statistic: estimate
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       mortgage_status: with_debt
       mortgage_type: housing_units_with_multiple_mortgages
@@ -497,7 +497,7 @@ record_sets:
       label: Statistic
     - variable: acs_universe
       operator: ==
-      value: owner-occupied_housing_units
+      value: owner_occupied_housing_units
       label: ACS universe
     - variable: acs_line_kind
       operator: ==
@@ -524,7 +524,7 @@ record_sets:
     source_column_id: B25081_005M
     source_column_dimensions:
       statistic: margin_of_error
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       mortgage_status: with_debt
       mortgage_type: housing_units_with_multiple_mortgages
@@ -545,7 +545,7 @@ record_sets:
     expected_cell_type: number
     filters:
       statistic: margin_of_error
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       mortgage_status: with_debt
       mortgage_type: housing_units_with_multiple_mortgages
@@ -557,7 +557,7 @@ record_sets:
       label: Statistic
     - variable: acs_universe
       operator: ==
-      value: owner-occupied_housing_units
+      value: owner_occupied_housing_units
       label: ACS universe
     - variable: acs_line_kind
       operator: ==
@@ -583,7 +583,7 @@ record_sets:
     source_column_id: B25081_006E
     source_column_dimensions:
       statistic: estimate
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       mortgage_status: with_debt
       mortgage_type: housing_units_with_multiple_mortgages
@@ -602,7 +602,7 @@ record_sets:
     expected_cell_type: number
     filters:
       statistic: estimate
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       mortgage_status: with_debt
       mortgage_type: housing_units_with_multiple_mortgages
@@ -614,7 +614,7 @@ record_sets:
       label: Statistic
     - variable: acs_universe
       operator: ==
-      value: owner-occupied_housing_units
+      value: owner_occupied_housing_units
       label: ACS universe
     - variable: acs_line_kind
       operator: ==
@@ -640,7 +640,7 @@ record_sets:
     source_column_id: B25081_006M
     source_column_dimensions:
       statistic: margin_of_error
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       mortgage_status: with_debt
       mortgage_type: housing_units_with_multiple_mortgages
@@ -661,7 +661,7 @@ record_sets:
     expected_cell_type: number
     filters:
       statistic: margin_of_error
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       mortgage_status: with_debt
       mortgage_type: housing_units_with_multiple_mortgages
@@ -673,7 +673,7 @@ record_sets:
       label: Statistic
     - variable: acs_universe
       operator: ==
-      value: owner-occupied_housing_units
+      value: owner_occupied_housing_units
       label: ACS universe
     - variable: acs_line_kind
       operator: ==
@@ -699,7 +699,7 @@ record_sets:
     source_column_id: B25081_007E
     source_column_dimensions:
       statistic: estimate
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       mortgage_status: with_debt
       mortgage_type: housing_units_with_multiple_mortgages
@@ -718,7 +718,7 @@ record_sets:
     expected_cell_type: number
     filters:
       statistic: estimate
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       mortgage_status: with_debt
       mortgage_type: housing_units_with_multiple_mortgages
@@ -730,7 +730,7 @@ record_sets:
       label: Statistic
     - variable: acs_universe
       operator: ==
-      value: owner-occupied_housing_units
+      value: owner_occupied_housing_units
       label: ACS universe
     - variable: acs_line_kind
       operator: ==
@@ -756,7 +756,7 @@ record_sets:
     source_column_id: B25081_007M
     source_column_dimensions:
       statistic: margin_of_error
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       mortgage_status: with_debt
       mortgage_type: housing_units_with_multiple_mortgages
@@ -777,7 +777,7 @@ record_sets:
     expected_cell_type: number
     filters:
       statistic: margin_of_error
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       mortgage_status: with_debt
       mortgage_type: housing_units_with_multiple_mortgages
@@ -789,7 +789,7 @@ record_sets:
       label: Statistic
     - variable: acs_universe
       operator: ==
-      value: owner-occupied_housing_units
+      value: owner_occupied_housing_units
       label: ACS universe
     - variable: acs_line_kind
       operator: ==
@@ -815,7 +815,7 @@ record_sets:
     source_column_id: B25081_008E
     source_column_dimensions:
       statistic: estimate
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       mortgage_status: with_debt
       mortgage_type: home_equity_loan_without_a_primary_mortgage
@@ -832,7 +832,7 @@ record_sets:
     expected_cell_type: number
     filters:
       statistic: estimate
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       mortgage_status: with_debt
       mortgage_type: home_equity_loan_without_a_primary_mortgage
@@ -843,7 +843,7 @@ record_sets:
       label: Statistic
     - variable: acs_universe
       operator: ==
-      value: owner-occupied_housing_units
+      value: owner_occupied_housing_units
       label: ACS universe
     - variable: acs_line_kind
       operator: ==
@@ -865,7 +865,7 @@ record_sets:
     source_column_id: B25081_008M
     source_column_dimensions:
       statistic: margin_of_error
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       mortgage_status: with_debt
       mortgage_type: home_equity_loan_without_a_primary_mortgage
@@ -884,7 +884,7 @@ record_sets:
     expected_cell_type: number
     filters:
       statistic: margin_of_error
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       mortgage_status: with_debt
       mortgage_type: home_equity_loan_without_a_primary_mortgage
@@ -895,7 +895,7 @@ record_sets:
       label: Statistic
     - variable: acs_universe
       operator: ==
-      value: owner-occupied_housing_units
+      value: owner_occupied_housing_units
       label: ACS universe
     - variable: acs_line_kind
       operator: ==
@@ -916,7 +916,7 @@ record_sets:
     source_column_id: B25081_009E
     source_column_dimensions:
       statistic: estimate
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       mortgage_status: without_mortgage
     expected_column_header_row: 1
@@ -931,7 +931,7 @@ record_sets:
     expected_cell_type: number
     filters:
       statistic: estimate
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       mortgage_status: without_mortgage
     constraints:
@@ -941,7 +941,7 @@ record_sets:
       label: Statistic
     - variable: acs_universe
       operator: ==
-      value: owner-occupied_housing_units
+      value: owner_occupied_housing_units
       label: ACS universe
     - variable: acs_line_kind
       operator: ==
@@ -958,7 +958,7 @@ record_sets:
     source_column_id: B25081_009M
     source_column_dimensions:
       statistic: margin_of_error
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       mortgage_status: without_mortgage
     expected_column_header_row: 1
@@ -975,7 +975,7 @@ record_sets:
     expected_cell_type: number
     filters:
       statistic: margin_of_error
-      acs_universe: owner-occupied_housing_units
+      acs_universe: owner_occupied_housing_units
       acs_line_kind: detail
       mortgage_status: without_mortgage
     constraints:
@@ -985,7 +985,7 @@ record_sets:
       label: Statistic
     - variable: acs_universe
       operator: ==
-      value: owner-occupied_housing_units
+      value: owner_occupied_housing_units
       label: ACS universe
     - variable: acs_line_kind
       operator: ==

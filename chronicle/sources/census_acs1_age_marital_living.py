@@ -87,7 +87,8 @@ def lines(root: Path, table: str):
             filters[dimension] = value
             labels.setdefault(dimension, {}).setdefault(value, label)
 
-        add("acs_universe", universe.lower().replace(" ", "_"), universe)
+        universe_value = re.sub(r"[ -]", "_", universe.lower())
+        add("acs_universe", universe_value, universe)
         add("acs_line_kind", kind, kind.title())
         for level, label in enumerate(stack[1:], 1):
             if housing:
