@@ -548,6 +548,10 @@ uv run chronicle build-suite soi-table-1-4 --year 2023 --out /tmp/chronicle-suit
 uv run chronicle build-suite packages/irs_soi/table_1_4 --year 2023 --out /tmp/chronicle-suite-1-4 --replace
 ```
 
+[IRS SOI Table 3.4](docs/data-sources/irs-soi-table-3-4.md) groups returns
+by their highest marginal rate. Build it with `uv run chronicle build-suite
+soi-table-3-4 --year 2023 --out /tmp/chronicle-suite-3-4` or select 2022.
+
 To load the deterministic SQLite artifact into another store, export each
 relational table to JSONL plus a checksummed manifest:
 

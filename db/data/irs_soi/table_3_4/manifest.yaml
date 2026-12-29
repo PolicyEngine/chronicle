@@ -1,0 +1,31 @@
+source_id: irs_soi
+package_id: soi-table-3-4
+dataset: irs_soi_soi-table-3-4
+table: Publication 1304 Table 3.4
+files:
+  2022:
+    filename: 22in34tr.xls
+    source_url: https://www.irs.gov/pub/irs-soi/22in34tr.xls
+    sha256: 8d19815d2ddff3b932d4c7eebd9310ff68320f9ee56cdc514a236b084aa547d8
+    size_bytes: 46592
+    fetched_at: '2026-12-25'
+    # Canonical storage address only. Remote presence has not been verified.
+    storage:
+      r2:
+        provider: r2
+        bucket: ledger-raw
+        key: raw/irs_soi/soi-table-3-4/2022/8d19815d2ddff3b932d4c7eebd9310ff68320f9ee56cdc514a236b084aa547d8/22in34tr.xls
+        uri: r2://ledger-raw/raw/irs_soi/soi-table-3-4/2022/8d19815d2ddff3b932d4c7eebd9310ff68320f9ee56cdc514a236b084aa547d8/22in34tr.xls
+  2023:
+    filename: 23in34tr.xls
+    source_url: https://www.irs.gov/pub/irs-soi/23in34tr.xls
+    sha256: 12af304fa3a999b1591a1358e8879e950cc64ba3cc9661ecaaaf21bbe5b2598a
+    size_bytes: 47104
+    fetched_at: '2026-12-25'
+    # Canonical storage address only. Remote presence has not been verified.
+    storage:
+      r2:
+        provider: r2
+        bucket: ledger-raw
+        key: raw/irs_soi/soi-table-3-4/2023/12af304fa3a999b1591a1358e8879e950cc64ba3cc9661ecaaaf21bbe5b2598a/23in34tr.xls
+        uri: r2://ledger-raw/raw/irs_soi/soi-table-3-4/2023/12af304fa3a999b1591a1358e8879e950cc64ba3cc9661ecaaaf21bbe5b2598a/23in34tr.xls

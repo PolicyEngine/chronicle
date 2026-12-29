@@ -1220,6 +1220,7 @@ SOURCE_PACKAGE_ALIASES = {
     "soi-filing-season-week47-2024-eitc-total": Path(
         "irs_soi/filing_season_week47_2024"
     ),
+    "soi-table-3-4": Path("irs_soi/table_3_4"),
     "soi-table-4-3": Path("irs_soi/table_4_3"),
     "soi-state-2022": Path("irs_soi/state_2022"),
     "soi-state-2023": Path("irs_soi/state_2023"),
@@ -2432,9 +2433,53 @@ def _combined_agi_row(rows: list[SourceRecordSetRow]) -> SourceRecordSetRow:
     )
 
 
-def _package_record_specs(record_set: SourceRecordSetSpec) -> list[SourceRecordSpec]:
+def _table_3_4_records(
+    specs: list[SourceRecordSpec], content: bytes
+) -> list[SourceRecordSpec]:
+    """Read the marks hidden by the ordinary numeric cell parse."""
+    import xlrd
+
+    book = xlrd.open_workbook(file_contents=content, formatting_info=True)
+    if book.sheet_names() != ["TBL34"]:
+        raise ValueError("Expected the single Table 3.4 sheet TBL34")
+    sheet = book.sheet_by_index(0)
+    published = []
+    for spec in specs:
+        address = spec.selector.address
+        cell = sheet.cell(int(address[1:]) - 1, ord(address[0]) - ord("A"))
+        fmt = book.format_map[book.xf_list[cell.xf_index].format_key].format_str
+        if fmt.startswith('"** '):
+            if cell.value == 0:
+                # The zero section displays only **, with no numeric estimate.
+                continue
+            if spec.period != 2023 or address not in {"K24", "L24"}:
+                raise ValueError(f"Unknown Table 3.4 disclosure group at {address}")
+            note = (
+                "** Data combined to prevent disclosure of specific taxpayer "
+                "information. This alternative minimum tax figure includes "
+                "Form 8615 returns."
+            )
+        elif fmt.startswith('"* '):
+            note = (
+                "* Estimate should be used with caution because of the small "
+                "number of sample returns on which it is based."
+            )
+        else:
+            published.append(spec)
+            continue
+        evidence = " ".join(filter(None, (spec.concept_evidence_notes, note)))
+        published.append(replace(spec, concept_evidence_notes=evidence))
+    return published
+
+
+def _package_record_specs(
+    record_set: SourceRecordSetSpec, artifact: SourceArtifactSpec
+) -> list[SourceRecordSpec]:
     """Retain the rectangular source region but replace grouped cells at expansion."""
     specs = compile_source_record_set_specs(record_set)
+    if record_set.record_set_spec_id == "irs_soi.table_3_4.all_returns.v1":
+        content, *_ = artifact._artifact_content(int(record_set.period))
+        return _table_3_4_records(specs, content)
     if not isinstance(record_set, _CombinedAGIRecordSet):
         return specs
 
@@ -2557,7 +2602,7 @@ class SourcePackage:
         """Build atomic source-record specs for this package."""
         specs: list[SourceRecordSpec] = []
         for record_set in self.build_source_record_set_specs(year):
-            specs.extend(_package_record_specs(record_set))
+            specs.extend(_package_record_specs(record_set, self.artifact))
         return specs
 
     def build_source_records(
@@ -3264,7 +3309,7 @@ def validate_source_package(
                 )
             )
         try:
-            specs = _package_record_specs(record_set)
+            specs = _package_record_specs(record_set, package.artifact)
         except (KeyError, TypeError, ValueError) as exc:
             errors.append(
                 SourcePackageIssue(
