@@ -285,3 +285,19 @@ def test_alignment_prefers_earlier_numeric_position(tmp_path, later):
         assert db.execute(
             "SELECT evidence_notes FROM concept_alignments"
         ).fetchall() == [("z",)]
+
+
+def test_record_count_prefers_lower_fact_key_over_table_position(tmp_path):
+    facts, cells, rows = _inputs()
+    low, high = sorted((facts[0], facts[2]), key=build_fact_key)
+    first = replace(high, layout=replace(high.layout, groupby_ordinal=1))
+    second = replace(low, layout=replace(low.layout, groupby_ordinal=2))
+    assert build_fact_key(second) < build_fact_key(first)
+    assert len(second.source_cell_keys) != len(first.source_cell_keys)
+
+    path = tmp_path / "records.db"
+    build_chronicle_db([first, second], path, source_cells=cells, source_rows=rows)
+    with closing(sqlite3.connect(path)) as db:
+        assert db.execute(
+            "SELECT source_cell_count FROM source_records WHERE source_record_id='z'"
+        ).fetchone() == (len(second.source_cell_keys),)
