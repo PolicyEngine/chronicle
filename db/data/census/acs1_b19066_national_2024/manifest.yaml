@@ -1,0 +1,20 @@
+source_id: census_acs
+package_id: census-acs1-b19066-national-2024
+dataset: census_acs1_b19066_national_2024
+source_page: https://api.census.gov/data/2024/acs/acs1.html
+vintage: 2024 ACS 1-year detailed tables
+reference_period: '2024'
+table: B19066 Aggregate Supplemental Security Income (SSI) in the Past 12 Months (in
+  2024 Inflation-Adjusted Dollars) for Households
+notes: Fetched unchanged from the U.S. Census Bureau API with a key omitted from source_url.
+  Puerto Rico is separate from the United States total.
+files:
+  2024:
+    filename: acs1_2024_B19066_us.json
+    source_url: https://api.census.gov/data/2024/acs/acs1?get=NAME,group(B19066)&for=us:1
+    sha256: 95a00d270c30c99678d8872ddcc0129cdb6340a519a76d94e1adf914cfac5b12
+    size_bytes: 176
+    fetched_at: '2026-12-29'
+    source_table: ACS 2024 1-year detailed table B19066 national estimates and margins
+      of error
+    year: 2024

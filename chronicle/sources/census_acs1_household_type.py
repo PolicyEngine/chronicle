@@ -1,6 +1,6 @@
 """Generate ACS 2024 1-year household packages from pinned publisher API bytes.
 
-Also generates national and state B09021, B11007, B12002 and owner costs.
+Also generates national and state B09021, B11007, B12002, owner costs and income by type.
 Run ``python -m chronicle.sources.census_acs1_household_type [--check]``. It
 declares every estimate and margin-of-error cell of B11001 (household type,
 including living alone), B11003 (family type by presence and age of own
@@ -35,6 +35,7 @@ import yaml
 from chronicle.dimension_labels import canonical_value_label
 from chronicle.epoch import schema_id
 from chronicle.sources import census_acs1_age_marital_living as demographic
+from chronicle.sources import census_acs1_income_types as income
 from chronicle.sources import census_acs1_owner_costs as owner
 from chronicle.sources.census_acs5_county import INCOME_BRACKETS
 from chronicle.yaml_io import safe_load
@@ -42,7 +43,7 @@ from chronicle.yaml_io import safe_load
 ROOT = Path(__file__).resolve().parents[2]
 YEAR = 2024
 TABLES = ("B11001", "B11003", "B19001")
-LABEL_TABLES = (*demographic.COUNTS, *owner.COUNTS)
+LABEL_TABLES = (*demographic.COUNTS, *owner.COUNTS, *income.COUNTS)
 ALL_TABLES = (*TABLES, *LABEL_TABLES)
 GEOGRAPHIES = ("national", "state", "district")
 #: The geographies each table is packaged at.
@@ -152,6 +153,7 @@ BOUND_NAMES = {
 DIMENSION_LABELS = {
     **demographic.DIMENSIONS,
     **owner.DIMENSIONS,
+    **income.DIMENSIONS,
     "household_type": "Household type",
     "own_children": "Own children of the householder under 18",
     "income_range": "Income range",
@@ -354,7 +356,7 @@ def _measure(
             if is_moe
             else "Publisher estimate, without period alignment or adjustment."
         ),
-        "unit": "USD" if table == "B25090" else "count",
+        "unit": "USD" if table == "B25090" or table in income.AGGREGATES else "count",
         "aggregation": "sum",
         "expected_cell_type": "number",
         "filters": filters,
@@ -445,7 +447,17 @@ def build_package(table: str, geography: str, root: Path = ROOT) -> dict[str, An
     if table in LABEL_TABLES:
         title, table_cells, extra_labels = demographic.lines(root, table)
         notes = f"Universe: {next(iter(extra_labels['acs_universe'].values()))}"
-    if table in owner.COUNTS:
+    if table in income.COUNTS:
+        entity = "household"
+        name = income.INCOME[table]
+        domain = f"household_{name}"
+        concept = (
+            f"aggregate_{domain}" if table in income.AGGREGATES else "household_count"
+        )
+        notes += ". " + TABLE_PERIOD_NOTES["B19001"]
+        if name in income.NOTES:
+            notes += ". " + income.NOTES[name]
+    elif table in owner.COUNTS:
         entity = "dwelling"
         domain = "housing"
         concept = (

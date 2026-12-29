@@ -710,6 +710,7 @@ normalized_fact = convert_units(fact, 1000, "count")
 |--------|----------|-------------|
 | IRS SOI | National, state, AGI brackets | Tax return aggregates |
 | Census | Demographics, poverty, districts | Population statistics |
+| [Census ACS household income by type](docs/data-sources/census-acs1-income-types.md) | US and states, 2024 | Household counts and aggregate dollars for seven income types |
 | [Census ACS owner costs](docs/data-sources/census-acs1-owner-costs.md) | US and states, 2024 | Tenure, loans, property taxes, insurance and association fees |
 | BLS | Labor market and price data | Employment and index series |
 | CBO | Federal projections | Budget and economic projections |

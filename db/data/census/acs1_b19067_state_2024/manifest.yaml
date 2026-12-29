@@ -1,0 +1,20 @@
+source_id: census_acs
+package_id: census-acs1-b19067-state-2024
+dataset: census_acs1_b19067_state_2024
+source_page: https://api.census.gov/data/2024/acs/acs1.html
+vintage: 2024 ACS 1-year detailed tables
+reference_period: '2024'
+table: B19067 Aggregate Public Assistance Income in the Past 12 Months (in 2024 Inflation-Adjusted
+  Dollars) for Households
+notes: Fetched unchanged from the U.S. Census Bureau API with a key omitted from source_url.
+  Puerto Rico is separate from the United States total.
+files:
+  2024:
+    filename: acs1_2024_B19067_state.json
+    source_url: https://api.census.gov/data/2024/acs/acs1?get=NAME,group(B19067)&for=state:*
+    sha256: f69012d50e245174ab2f1ef3797e1860aa63eb208a60b4aad265bbcae9f98d1f
+    size_bytes: 4138
+    fetched_at: '2026-12-29'
+    source_table: ACS 2024 1-year detailed table B19067 state estimates and margins
+      of error
+    year: 2024

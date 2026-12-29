@@ -28,6 +28,34 @@
       "census-acs1-b19001-state-2024": 2024,
       "census-acs1-b19013-district-2024": 2024,
       "census-acs1-b19013-state-2024": 2024,
+      "census-acs1-b19052-national-2024": 2024,
+      "census-acs1-b19052-state-2024": 2024,
+      "census-acs1-b19053-national-2024": 2024,
+      "census-acs1-b19053-state-2024": 2024,
+      "census-acs1-b19054-national-2024": 2024,
+      "census-acs1-b19054-state-2024": 2024,
+      "census-acs1-b19055-national-2024": 2024,
+      "census-acs1-b19055-state-2024": 2024,
+      "census-acs1-b19056-national-2024": 2024,
+      "census-acs1-b19056-state-2024": 2024,
+      "census-acs1-b19057-national-2024": 2024,
+      "census-acs1-b19057-state-2024": 2024,
+      "census-acs1-b19059-national-2024": 2024,
+      "census-acs1-b19059-state-2024": 2024,
+      "census-acs1-b19062-national-2024": 2024,
+      "census-acs1-b19062-state-2024": 2024,
+      "census-acs1-b19063-national-2024": 2024,
+      "census-acs1-b19063-state-2024": 2024,
+      "census-acs1-b19064-national-2024": 2024,
+      "census-acs1-b19064-state-2024": 2024,
+      "census-acs1-b19065-national-2024": 2024,
+      "census-acs1-b19065-state-2024": 2024,
+      "census-acs1-b19066-national-2024": 2024,
+      "census-acs1-b19066-state-2024": 2024,
+      "census-acs1-b19067-national-2024": 2024,
+      "census-acs1-b19067-state-2024": 2024,
+      "census-acs1-b19069-national-2024": 2024,
+      "census-acs1-b19069-state-2024": 2024,
       "census-acs1-b25003-national-2024": 2024,
       "census-acs1-b25003-state-2024": 2024,
       "census-acs1-b25081-national-2024": 2024,
@@ -8523,6 +8551,11 @@
       "under_1": "No adjusted gross income",
       "under_10000": "Less than $10,000"
     },
+    "interest_dividends_or_net_rental_income_status": {
+      "all": "Total",
+      "with_interest_dividends_or_net_rental_income": "With interest, dividends, or net rental income",
+      "without_interest_dividends_or_net_rental_income": "No interest, dividends, or net rental income"
+    },
     "irs_soi.congressional_district": {
       "ak_00": "Alaska Congressional District (at Large)",
       "ak_total": "Alaska all congressional districts",
@@ -13254,6 +13287,11 @@
       "semi_detached": "Semi detached",
       "terraced": "Terraced"
     },
+    "public_assistance_income_status": {
+      "all": "Total",
+      "with_public_assistance_income": "With public assistance income",
+      "without_public_assistance_income": "No public assistance income"
+    },
     "publication_status": {
       "preliminary": "Preliminary",
       "provisional": "Provisional"
@@ -13498,6 +13536,11 @@
       "age_98": "Aged 98 years",
       "age_99": "Aged 99 years"
     },
+    "retirement_income_status": {
+      "all": "Total",
+      "with_retirement_income": "With retirement income",
+      "without_retirement_income": "No retirement income"
+    },
     "revenue_scotland.lbtt_month": {
       "2025_04": "April 2025",
       "2025_05": "May 2025",
@@ -13624,6 +13667,11 @@
       "Public sector occupational scheme": "Public sector occupational scheme",
       "all": "Total"
     },
+    "self_employment_income_status": {
+      "all": "Total",
+      "with_self_employment_income": "With self-employment income",
+      "without_self_employment_income": "No self-employment income"
+    },
     "service": {
       "metro_glider": "Metro / Glider"
     },
@@ -13744,6 +13792,11 @@
       "91": "Elementary trades and related occupations",
       "92": "Elementary administration and service occupations"
     },
+    "social_security_income_status": {
+      "all": "Total",
+      "with_social_security_income": "With Social Security income",
+      "without_social_security_income": "No Social Security income"
+    },
     "spdeps": {
       "SPR": "SPR"
     },
@@ -13785,6 +13838,11 @@
       "margin_of_error": "Margin of error",
       "mean": "Mean",
       "median": "Median"
+    },
+    "supplemental_security_income_status": {
+      "all": "Total",
+      "with_supplemental_security_income": "With Supplemental Security Income (SSI)",
+      "without_supplemental_security_income": "No Supplemental Security Income (SSI)"
     },
     "tariff_type": {
       "all": "All tariffs",
@@ -14154,6 +14212,11 @@
     },
     "voa.geography_row": {
       "unmatched": "Unmatched (properties not matched to a constituency)"
+    },
+    "wage_or_salary_income_status": {
+      "all": "Total",
+      "with_wage_or_salary_income": "With wage or salary income",
+      "without_wage_or_salary_income": "No wage or salary income"
     },
     "weekly_earnings_band": {
       "Less than £100": "Less than £100",
