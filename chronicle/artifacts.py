@@ -777,8 +777,7 @@ def _scan_manifests(root: Path, pattern: str) -> tuple[list[Path], tuple[str, ..
     skipped = sorted(
         path.relative_to(root).as_posix()
         for path in root.rglob("manifest*")
-        if path.suffix.lower() in {".yaml", ".yml"}
-        and is_skipped(path)
+        if path.suffix.lower() in {".yaml", ".yml"} and is_skipped(path)
     )
     return selected, tuple(skipped)
 
