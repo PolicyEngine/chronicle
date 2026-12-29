@@ -1,0 +1,291 @@
+# National Bank of Belgium: what general government receives in income tax from natural
+# persons or households (D51A), and the nine parts the bank splits it into, 2023 to 2025.
+#
+# Each fact is one OBS_VALUE cell of the bank's own CSV. The file also holds 2022, which
+# this package does not select.
+#
+# Names. The bank gives each line a code and a name in English, French and Dutch. The
+# English names are in the CSV. The French and Dutch ones come from the bank's code list
+# (concept_evidence_url), read on 2026-12-24. "(PP)" and "(Nat P)" mark natural persons.
+#
+# What a line covers. Neither the CSV nor the code list defines the lines, so the names are
+# all the bank says here. Its English name for D51A_2 is a loose translation: "Précompte
+# professionnel" and "Bedrijfsvoorheffing" are the tax withheld on pay, pensions and
+# benefits. That reading is ours.
+#
+# Unit. The CSV states no unit (UNIT_MULT is empty). It is read as EUR million, because D51A
+# equals Eurostat's D51A_C1 in MIO_EUR for each of the four years in the file
+# (eurostat-gov-10a-taxag-november-2026).
+#
+# No subtotal is a fact. Adding D51A_2, D51A_3 and D51A_4, for example, is the reader's own
+# sum: the bank's file has no such line and gives it no name.
+schema_version: ledger.source_package.v1
+package_id: nbb-income-tax-by-collection-2025
+label: NBB income taxes of natural persons or households (D.51 A) and its nine parts, Belgium, 2023 to 2025
+dimension_labels:
+  nbb.item: NBB category (ITEM)
+artifact:
+  source_name: nbb_national_accounts
+  source_table: Income taxes of natural persons or households (D.51 A) and its nine parts, general government,
+    Belgium
+  resource_package: db
+  resource_directory: data/nbb/income_tax_by_collection_2025
+  manifest: manifest.yaml
+  vintage: DF_NFGOVTSC_DISS_retrieved_2026_12_24
+  extracted_at: '2026-12-24'
+  extraction_method: direct CSV extract from NBB SDMX REST API
+  parser: delimited_text_full_rows
+  artifact_year: 2025
+  sheet_name: nbb_income_tax_parts_2022_2025
+record_sets:
+- &cy2023
+  record_set_id: nbb.national_accounts.cy2023.income_tax_by_collection.country
+  provenance_class: administrative
+  record_set_spec_id: nbb.national_accounts.income_tax_by_collection.country.v1
+  source_record_id_prefix: nbb.national_accounts.cy2023.income_tax_by_collection.country
+  sheet_name: nbb_income_tax_parts_2022_2025
+  period_type: calendar_year
+  period: 2023
+  period_coverage:
+    start_date: '2023-01-01'
+    end_date: '2023-12-31'
+    basis: calendar
+    source_period_label: '2023'
+    notes: 'The bank marks the observation ''A: Normal''.'
+  geography_id: BE
+  geography_level: country
+  geography_name: Belgium
+  geography_vintage: current
+  entity: government
+  entity_role: general_government
+  domain: taxes_and_social_contributions
+  groupby_dimension: nbb.item
+  rows:
+  - &d51a
+    value_id: D51A
+    label: 'D51A: Income taxes of natural persons or households (D.51 A) / Impôts sur le revenu des personnes
+      physiques ou des ménages (D.51 A) / Belastingen op het inkomen van natuurlijke personen of huishoudens
+      (D.51 A)'
+    ordinal: 0
+    row_number: 31
+    expected_row_header_column: C
+    expected_row_header: 'D51A: Income taxes of natural persons or households (D.51 A)'
+    table_record_kind: total
+    filters: {nbb.item: D51A}
+    source_row_dimensions: {nbb.item: D51A}
+    constraints:
+    - {variable: nbb.item, operator: '==', value: D51A, label: NBB category (ITEM)}
+    guard_cells: &guards_2023
+    - {column: A, expected_value: 'BE2:DF_NFGOVTSC_DISS(1.0)', label: dataflow}
+    - {column: B, expected_value: 'A: Annual', label: frequency}
+    - {column: D, expected_value: 'S1300: General government', label: institutional sector}
+    - {column: E, expected_value: 2023, label: year}
+    - {column: G, expected_value: 'A: Normal', label: observation status}
+  - &d51a_1
+    value_id: D51A_1
+    label: 'D51A_1: Advance tax payment on movable property (PP) / Précompte mobilier (PP) / Roerende voorheffing
+      (Nat P)'
+    ordinal: 1
+    row_number: 8
+    expected_row_header_column: C
+    expected_row_header: 'D51A_1: Advance tax payment on movable property (PP)'
+    table_record_kind: detail
+    filters: {nbb.item: D51A_1}
+    source_row_dimensions: {nbb.item: D51A_1}
+    constraints:
+    - {variable: nbb.item, operator: '==', value: D51A_1, label: NBB category (ITEM)}
+    guard_cells: *guards_2023
+  - &d51a_2
+    value_id: D51A_2
+    label: 'D51A_2: Business'' advance tax payment (PP) / Précompte professionnel (PP) / Bedrijfsvoorheffing
+      (Nat P)'
+    ordinal: 2
+    row_number: 19
+    expected_row_header_column: C
+    expected_row_header: 'D51A_2: Business'' advance tax payment (PP)'
+    table_record_kind: detail
+    filters: {nbb.item: D51A_2}
+    source_row_dimensions: {nbb.item: D51A_2}
+    constraints:
+    - {variable: nbb.item, operator: '==', value: D51A_2, label: NBB category (ITEM)}
+    guard_cells: *guards_2023
+  - &d51a_3
+    value_id: D51A_3
+    label: 'D51A_3: Advance payments (PP) / Versements anticipés (PP) / Voorafbetalingen (Nat P)'
+    ordinal: 3
+    row_number: 27
+    expected_row_header_column: C
+    expected_row_header: 'D51A_3: Advance payments (PP)'
+    table_record_kind: detail
+    filters: {nbb.item: D51A_3}
+    source_row_dimensions: {nbb.item: D51A_3}
+    constraints:
+    - {variable: nbb.item, operator: '==', value: D51A_3, label: NBB category (ITEM)}
+    guard_cells: *guards_2023
+  - &d51a_4
+    value_id: D51A_4
+    label: 'D51A_4: Assessments (PP) / Rôles (PP) / Inkohiering (Nat P)'
+    ordinal: 4
+    row_number: 3
+    expected_row_header_column: C
+    expected_row_header: 'D51A_4: Assessments (PP)'
+    table_record_kind: detail
+    filters: {nbb.item: D51A_4}
+    source_row_dimensions: {nbb.item: D51A_4}
+    constraints:
+    - {variable: nbb.item, operator: '==', value: D51A_4, label: NBB category (ITEM)}
+    guard_cells: *guards_2023
+  - &d51a_5
+    value_id: D51A_5
+    label: 'D51A_5: Annual tax on profit sharing / Taxe annuelle sur les participations bénéficiaires / Jaarlijkse
+      taks op winstdeelnemingen'
+    ordinal: 5
+    row_number: 23
+    expected_row_header_column: C
+    expected_row_header: 'D51A_5: Annual tax on profit sharing'
+    table_record_kind: detail
+    filters: {nbb.item: D51A_5}
+    source_row_dimensions: {nbb.item: D51A_5}
+    constraints:
+    - {variable: nbb.item, operator: '==', value: D51A_5, label: NBB category (ITEM)}
+    guard_cells: *guards_2023
+  - &d51a_6
+    value_id: D51A_6
+    label: 'D51A_6: Special social contributions / Cotisation spéciale de sécurité sociale / Bijzondere bijdrage
+      sociale zekerheid'
+    ordinal: 6
+    row_number: 4
+    expected_row_header_column: C
+    expected_row_header: 'D51A_6: Special social contributions'
+    table_record_kind: detail
+    filters: {nbb.item: D51A_6}
+    source_row_dimensions: {nbb.item: D51A_6}
+    constraints:
+    - {variable: nbb.item, operator: '==', value: D51A_6, label: NBB category (ITEM)}
+    guard_cells: *guards_2023
+  - &d51a_7
+    value_id: D51A_7
+    label: 'D51A_7: Contribution large incomes / Cotisation sur les hauts revenus / Bijdrage hoge inkomens'
+    ordinal: 7
+    row_number: 39
+    expected_row_header_column: C
+    expected_row_header: 'D51A_7: Contribution large incomes'
+    table_record_kind: detail
+    filters: {nbb.item: D51A_7}
+    source_row_dimensions: {nbb.item: D51A_7}
+    constraints:
+    - {variable: nbb.item, operator: '==', value: D51A_7, label: NBB category (ITEM)}
+    guard_cells: *guards_2023
+  - &d51a_8
+    value_id: D51A_8
+    label: 'D51A_8: Tax on the worker''s participation in the benefit or the capital of the company / Taxe
+      sur la participation des travailleurs aux bénéfices ou au capital de la société / Belasting op de deelname
+      van de werknemers in de winst of in het kapitaal van de vennootschap'
+    ordinal: 8
+    row_number: 35
+    expected_row_header_column: C
+    expected_row_header: 'D51A_8: Tax on the worker''s participation in the benefit or the capital of the
+      company'
+    table_record_kind: detail
+    filters: {nbb.item: D51A_8}
+    source_row_dimensions: {nbb.item: D51A_8}
+    constraints:
+    - {variable: nbb.item, operator: '==', value: D51A_8, label: NBB category (ITEM)}
+    guard_cells: *guards_2023
+  - &d51a_9
+    value_id: D51A_9
+    label: 'D51A_9: Other income taxes / Autres impôts sur le revenu / Overige belastingen op inkomen'
+    ordinal: 9
+    row_number: 15
+    expected_row_header_column: C
+    expected_row_header: 'D51A_9: Other income taxes'
+    table_record_kind: detail
+    filters: {nbb.item: D51A_9}
+    source_row_dimensions: {nbb.item: D51A_9}
+    constraints:
+    - {variable: nbb.item, operator: '==', value: D51A_9, label: NBB category (ITEM)}
+    guard_cells: *guards_2023
+  measures:
+  - measure_id: income_tax_revenue
+    label: Income tax revenue of general government
+    ordinal: 0
+    column: F
+    source_column_id: OBS_VALUE
+    expected_column_header_row: 1
+    expected_column_header: OBS_VALUE
+    concept: nbb.national_accounts.income_tax_revenue
+    source_concept: nbb.df_nfgovtsc_diss.obs_value
+    concept_relation: source_label
+    concept_authority: nbb
+    concept_evidence_url: https://nsidisseminate-stat.nbb.be/rest/dataflow/BE2/DF_NFGOVTSC_DISS/1.0?references=all
+    concept_evidence_notes: >-
+      Dataflow DF_NFGOVTSC_DISS, general government (S1300). The bank names each line but does not define
+      it in the data response or the code list. Its English name for D51A_2 is a loose translation: the
+      French and Dutch names are the tax withheld on pay, pensions and benefits, which is our reading of
+      them. The nine parts add up to D51A in each year of the file. Don't add D51A to them. The file
+      states no unit; it is read as EUR million because D51A equals Eurostat's D51A_C1 in MIO_EUR.
+    unit: eur
+    aggregation: sum
+    value_scale: 1000000
+    expected_cell_type: number
+- &cy2024
+  <<: *cy2023
+  provenance_class: administrative
+  record_set_id: nbb.national_accounts.cy2024.income_tax_by_collection.country
+  source_record_id_prefix: nbb.national_accounts.cy2024.income_tax_by_collection.country
+  period: 2024
+  period_coverage:
+    start_date: '2024-01-01'
+    end_date: '2024-12-31'
+    basis: calendar
+    source_period_label: '2024'
+    notes: 'The bank marks the observation ''A: Normal''.'
+  rows:
+  - <<: *d51a
+    row_number: 32
+    guard_cells: &guards_2024
+    - {column: A, expected_value: 'BE2:DF_NFGOVTSC_DISS(1.0)', label: dataflow}
+    - {column: B, expected_value: 'A: Annual', label: frequency}
+    - {column: D, expected_value: 'S1300: General government', label: institutional sector}
+    - {column: E, expected_value: 2024, label: year}
+    - {column: G, expected_value: 'A: Normal', label: observation status}
+  - {<<: *d51a_1, row_number: 9, guard_cells: *guards_2024}
+  - {<<: *d51a_2, row_number: 20, guard_cells: *guards_2024}
+  - {<<: *d51a_3, row_number: 28, guard_cells: *guards_2024}
+  - {<<: *d51a_4, row_number: 12, guard_cells: *guards_2024}
+  - {<<: *d51a_5, row_number: 24, guard_cells: *guards_2024}
+  - {<<: *d51a_6, row_number: 5, guard_cells: *guards_2024}
+  - {<<: *d51a_7, row_number: 40, guard_cells: *guards_2024}
+  - {<<: *d51a_8, row_number: 36, guard_cells: *guards_2024}
+  - {<<: *d51a_9, row_number: 16, guard_cells: *guards_2024}
+- <<: *cy2023
+  provenance_class: administrative
+  record_set_id: nbb.national_accounts.cy2025.income_tax_by_collection.country
+  source_record_id_prefix: nbb.national_accounts.cy2025.income_tax_by_collection.country
+  period: 2025
+  period_coverage:
+    start_date: '2025-01-01'
+    end_date: '2025-12-31'
+    basis: calendar
+    source_period_label: '2025, P: Provisional value'
+    notes: >-
+      Provisional: the bank marks the observation 'P: Provisional value'. It prints 0 for D51A_7 and D51A_9
+      and does not say whether those are final.
+  rows:
+  - <<: *d51a
+    row_number: 33
+    guard_cells: &guards_2025
+    - {column: A, expected_value: 'BE2:DF_NFGOVTSC_DISS(1.0)', label: dataflow}
+    - {column: B, expected_value: 'A: Annual', label: frequency}
+    - {column: D, expected_value: 'S1300: General government', label: institutional sector}
+    - {column: E, expected_value: 2025, label: year}
+    - {column: G, expected_value: 'P: Provisional value', label: observation status}
+  - {<<: *d51a_1, row_number: 10, guard_cells: *guards_2025}
+  - {<<: *d51a_2, row_number: 21, guard_cells: *guards_2025}
+  - {<<: *d51a_3, row_number: 11, guard_cells: *guards_2025}
+  - {<<: *d51a_4, row_number: 13, guard_cells: *guards_2025}
+  - {<<: *d51a_5, row_number: 25, guard_cells: *guards_2025}
+  - {<<: *d51a_6, row_number: 6, guard_cells: *guards_2025}
+  - {<<: *d51a_7, row_number: 41, guard_cells: *guards_2025}
+  - {<<: *d51a_8, row_number: 37, guard_cells: *guards_2025}
+  - {<<: *d51a_9, row_number: 17, guard_cells: *guards_2025}

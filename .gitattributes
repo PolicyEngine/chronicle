@@ -37,3 +37,4 @@ db/data/cbo/ss_area_population_2026_01_raw_only/ss_area_population_2026-01.csv b
 db/data/ssa/trustees_population_tr2024_raw_only/SSPopJul_TR2024.csv binary
 db/data/wra/residential_ltt_by_transaction_value_2018_19_to_2025_26/statswales_ltt_residential_by_transaction_value.csv binary
 db/data/onem_rva/unemployment_2025/chomage-complet.html -diff -text
+db/data/nbb/income_tax_by_collection_2025/nbb_income_tax_parts_2022_2025.csv -diff -text

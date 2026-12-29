@@ -159,8 +159,24 @@ def test_the_total_follows_the_2024_package(facts):
     assert total.measure.source_concept == earlier.measure.source_concept
     assert total.measure.unit == earlier.measure.unit
     assert total.geography.id == earlier.geography.id == "BE"
-    # ONEM counts payments, so the 2025 package doesn't call the match exact.
+    # ONEM averages monthly payments, so neither year calls the match exact.
     assert total.measure.concept_relation == "approximate"
+    assert earlier.measure.concept_relation == "approximate"
+    for fact in (earlier, total):
+        assert "payments, not people" in fact.measure.concept_evidence_notes
+
+
+def test_onems_2025_page_prints_the_2024_total_in_the_same_column(facts):
+    """So what the 2025 package says of the column holds for the 2024 figure too."""
+    package = load_source_package(TOTAL)
+    cells = {
+        cell.address: cell.raw_value
+        for cell in package.build_source_cells(2025)
+        if cell.sheet_name == "table_1"
+    }
+    assert (cells["E1"], cells["A5"], cells["A6"]) == ("Total", 2024, 2025)
+    (earlier,) = load_source_package("onem-rva-unemployment-2024").build_facts(2024)
+    assert round(cells["E5"] * 1000) == earlier.value == 323_029
 
 
 @pytest.mark.parametrize(

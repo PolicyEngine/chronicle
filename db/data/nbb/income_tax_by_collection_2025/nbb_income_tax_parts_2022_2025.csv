@@ -1,0 +1,41 @@
+DATAFLOW,FREQ: Frequency,ITEM: Category,SECTOR: Institutional sector,TIME_PERIOD: Time period,OBS_VALUE,OBS_STATUS: Observation status,CONF_STATUS: Confidential Status,UNIT_MULT: Unit multiplier,DECIMALS: Decimals
+BE2:DF_NFGOVTSC_DISS(1.0),A: Annual,D51A_4: Assessments (PP),S1300: General government,2022,1257.3,A: Normal,F: Free (free for publication),,1: One
+BE2:DF_NFGOVTSC_DISS(1.0),A: Annual,D51A_4: Assessments (PP),S1300: General government,2023,1183.6,A: Normal,F: Free (free for publication),,1: One
+BE2:DF_NFGOVTSC_DISS(1.0),A: Annual,D51A_6: Special social contributions,S1300: General government,2023,1366.4,A: Normal,F: Free (free for publication),,1: One
+BE2:DF_NFGOVTSC_DISS(1.0),A: Annual,D51A_6: Special social contributions,S1300: General government,2024,1370.5,A: Normal,F: Free (free for publication),,1: One
+BE2:DF_NFGOVTSC_DISS(1.0),A: Annual,D51A_6: Special social contributions,S1300: General government,2025,1422.8,P: Provisional value,F: Free (free for publication),,1: One
+BE2:DF_NFGOVTSC_DISS(1.0),A: Annual,D51A_1: Advance tax payment on movable property (PP),S1300: General government,2022,4375.7,A: Normal,F: Free (free for publication),,1: One
+BE2:DF_NFGOVTSC_DISS(1.0),A: Annual,D51A_1: Advance tax payment on movable property (PP),S1300: General government,2023,4993.8,A: Normal,F: Free (free for publication),,1: One
+BE2:DF_NFGOVTSC_DISS(1.0),A: Annual,D51A_1: Advance tax payment on movable property (PP),S1300: General government,2024,6655.9,A: Normal,F: Free (free for publication),,1: One
+BE2:DF_NFGOVTSC_DISS(1.0),A: Annual,D51A_1: Advance tax payment on movable property (PP),S1300: General government,2025,6843.9,P: Provisional value,F: Free (free for publication),,1: One
+BE2:DF_NFGOVTSC_DISS(1.0),A: Annual,D51A_3: Advance payments (PP),S1300: General government,2025,1602.4,P: Provisional value,F: Free (free for publication),,1: One
+BE2:DF_NFGOVTSC_DISS(1.0),A: Annual,D51A_4: Assessments (PP),S1300: General government,2024,1486.9,A: Normal,F: Free (free for publication),,1: One
+BE2:DF_NFGOVTSC_DISS(1.0),A: Annual,D51A_4: Assessments (PP),S1300: General government,2025,1852.2,P: Provisional value,F: Free (free for publication),,1: One
+BE2:DF_NFGOVTSC_DISS(1.0),A: Annual,D51A_9: Other income taxes,S1300: General government,2022,19.9,A: Normal,F: Free (free for publication),,1: One
+BE2:DF_NFGOVTSC_DISS(1.0),A: Annual,D51A_9: Other income taxes,S1300: General government,2023,22.3,A: Normal,F: Free (free for publication),,1: One
+BE2:DF_NFGOVTSC_DISS(1.0),A: Annual,D51A_9: Other income taxes,S1300: General government,2024,42.2,A: Normal,F: Free (free for publication),,1: One
+BE2:DF_NFGOVTSC_DISS(1.0),A: Annual,D51A_9: Other income taxes,S1300: General government,2025,0,P: Provisional value,F: Free (free for publication),,1: One
+BE2:DF_NFGOVTSC_DISS(1.0),A: Annual,D51A_2: Business' advance tax payment (PP),S1300: General government,2022,57379.1,A: Normal,F: Free (free for publication),,1: One
+BE2:DF_NFGOVTSC_DISS(1.0),A: Annual,D51A_2: Business' advance tax payment (PP),S1300: General government,2023,60412.8,A: Normal,F: Free (free for publication),,1: One
+BE2:DF_NFGOVTSC_DISS(1.0),A: Annual,D51A_2: Business' advance tax payment (PP),S1300: General government,2024,62486.8,A: Normal,F: Free (free for publication),,1: One
+BE2:DF_NFGOVTSC_DISS(1.0),A: Annual,D51A_2: Business' advance tax payment (PP),S1300: General government,2025,63890.7,P: Provisional value,F: Free (free for publication),,1: One
+BE2:DF_NFGOVTSC_DISS(1.0),A: Annual,D51A_5: Annual tax on profit sharing,S1300: General government,2022,27.2,A: Normal,F: Free (free for publication),,1: One
+BE2:DF_NFGOVTSC_DISS(1.0),A: Annual,D51A_5: Annual tax on profit sharing,S1300: General government,2023,37.4,A: Normal,F: Free (free for publication),,1: One
+BE2:DF_NFGOVTSC_DISS(1.0),A: Annual,D51A_5: Annual tax on profit sharing,S1300: General government,2024,40.1,A: Normal,F: Free (free for publication),,1: One
+BE2:DF_NFGOVTSC_DISS(1.0),A: Annual,D51A_5: Annual tax on profit sharing,S1300: General government,2025,48.5,P: Provisional value,F: Free (free for publication),,1: One
+BE2:DF_NFGOVTSC_DISS(1.0),A: Annual,D51A_3: Advance payments (PP),S1300: General government,2022,1482.3,A: Normal,F: Free (free for publication),,1: One
+BE2:DF_NFGOVTSC_DISS(1.0),A: Annual,D51A_3: Advance payments (PP),S1300: General government,2023,1495.9,A: Normal,F: Free (free for publication),,1: One
+BE2:DF_NFGOVTSC_DISS(1.0),A: Annual,D51A_3: Advance payments (PP),S1300: General government,2024,1618.1,A: Normal,F: Free (free for publication),,1: One
+BE2:DF_NFGOVTSC_DISS(1.0),A: Annual,D51A_6: Special social contributions,S1300: General government,2022,1346.8,A: Normal,F: Free (free for publication),,1: One
+BE2:DF_NFGOVTSC_DISS(1.0),A: Annual,D51A: Income taxes of natural persons or households (D.51 A),S1300: General government,2022,65901.3,A: Normal,F: Free (free for publication),,1: One
+BE2:DF_NFGOVTSC_DISS(1.0),A: Annual,D51A: Income taxes of natural persons or households (D.51 A),S1300: General government,2023,69524.9,A: Normal,F: Free (free for publication),,1: One
+BE2:DF_NFGOVTSC_DISS(1.0),A: Annual,D51A: Income taxes of natural persons or households (D.51 A),S1300: General government,2024,73712.3,A: Normal,F: Free (free for publication),,1: One
+BE2:DF_NFGOVTSC_DISS(1.0),A: Annual,D51A: Income taxes of natural persons or households (D.51 A),S1300: General government,2025,75672.7,P: Provisional value,F: Free (free for publication),,1: One
+BE2:DF_NFGOVTSC_DISS(1.0),A: Annual,D51A_8: Tax on the worker's participation in the benefit or the capital of the company,S1300: General government,2022,12.9,A: Normal,F: Free (free for publication),,1: One
+BE2:DF_NFGOVTSC_DISS(1.0),A: Annual,D51A_8: Tax on the worker's participation in the benefit or the capital of the company,S1300: General government,2023,12.5,A: Normal,F: Free (free for publication),,1: One
+BE2:DF_NFGOVTSC_DISS(1.0),A: Annual,D51A_8: Tax on the worker's participation in the benefit or the capital of the company,S1300: General government,2024,11.7,A: Normal,F: Free (free for publication),,1: One
+BE2:DF_NFGOVTSC_DISS(1.0),A: Annual,D51A_8: Tax on the worker's participation in the benefit or the capital of the company,S1300: General government,2025,12.2,P: Provisional value,F: Free (free for publication),,1: One
+BE2:DF_NFGOVTSC_DISS(1.0),A: Annual,D51A_7: Contribution large incomes,S1300: General government,2022,0.1,A: Normal,F: Free (free for publication),,1: One
+BE2:DF_NFGOVTSC_DISS(1.0),A: Annual,D51A_7: Contribution large incomes,S1300: General government,2023,0.2,A: Normal,F: Free (free for publication),,1: One
+BE2:DF_NFGOVTSC_DISS(1.0),A: Annual,D51A_7: Contribution large incomes,S1300: General government,2024,0.1,A: Normal,F: Free (free for publication),,1: One
+BE2:DF_NFGOVTSC_DISS(1.0),A: Annual,D51A_7: Contribution large incomes,S1300: General government,2025,0,P: Provisional value,F: Free (free for publication),,1: One

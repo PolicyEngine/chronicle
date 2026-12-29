@@ -1,0 +1,640 @@
+# Belgium: incomes of self-employed people in 2019, in euros of 2021, from section 1 of an
+# actuarial study of October 3, 2022. 12 figures.
+#
+# Who produced it. The actuarial unit of the Federal Public Service Social Security; its name
+# and logo are on the title page. INASTI's site holds the file. So the publisher here is FPS
+# Social Security, and INASTI is the host.
+#
+# Where the figures stand. PDF page 4 (main activity) and PDF page 5 (side activity), with one
+# table for men and women together, one for men and one for women. The study repeats the main
+# activity tables on page 36.
+#
+# What the income is. The slides say only "Revenu" and do not define it. They compute the
+# contributions on it (20.5% in the class from 14,042 to 60,638 euros), so it is read here as the
+# professional income that contributions are paid on. That this one is taken after professional
+# costs and social contributions and before income tax comes from report 2025/01 of the general
+# management committee for the social status of the self-employed, PDF page 41 and its note 115. "Revenus 2019
+# indexés à l'année 2021": the study brought incomes of 2019 to 2021, and its class edges are in
+# the same euros. The slides do not say how a loss is counted.
+#
+# The classes. "14.042 € <= R < 60.638 €": the lower edge is in the class, the upper edge is
+# not. The edge 1,553 is in the side activity tables only.
+#
+# Two differences inside the study. Its class means and counts give a mean of 24,208 euros for
+# all women, not the 24,220 it prints; the printed totals for both sexes and for men give
+# 24,205. The other totals agree with their classes to within a euro or two. The package keeps
+# 24,220. And section 1 (page 5) prints 1.553 for the first edge of the side activity. The same
+# rows on pages 12, 15, 20 and 23 print 1.533, while the class just below them there still ends
+# at 1.553. The package keeps 1,553.
+#
+# Counts that differ by one person. The main activity tables print these counts on page 4 and
+# again on page 36. The four classes of men add up to 469,606; the printed total is 469,605. Men
+# and women in the class from 14,042 to 60,638 euros add up to 400,911; the table for both prints
+# 400,910. In the class above it they add up to 31,903; that table prints 31,902. The study does
+# not say why. The package keeps the printed counts.
+#
+# Comparison figures. The six figures by sex (two means, two counts below 14,042 euros, two
+# counts of all people) are here to compare with. Chronicle has no mark for that, so this
+# comment and the notes of each fact say it.
+#
+# Totals. "all" is the total of the income classes. Never add it to a class.
+#
+# Not here: the class from 60,638 to 89,361 euros, the class above it, the contributions, and
+# the later sections.
+schema_version: ledger.source_package.v1
+package_id: fps-social-security-actuarial-study-self-employed-2019
+label: >-
+  FPS Social Security actuarial study, incomes of self-employed people of 2019 in euros of
+  2021, Belgium
+dimension_labels:
+  fps_social_security.activity: Main or side activity
+  fps_social_security.sex: Sex
+  fps_social_security.income_class: Class of income
+  fps_social_security.class_edge: Edge between two classes of income
+  fps_social_security.income_year: Year of the income
+  fps_social_security.index_year: Year of the prices
+dimension_value_labels:
+  fps_social_security.activity:
+    main: 'Main activity (à titre principal)'
+    side: 'Side activity (à titre complémentaire)'
+  fps_social_security.sex:
+    men_and_women: Men and women
+    men: Men (Hommes)
+    women: Women (Femmes)
+  fps_social_security.income_class:
+    all: All incomes
+    below_14042: 'Below 14,042 euros'
+    from_1553_to_14042: 'From 1,553 to below 14,042 euros'
+    from_14042_to_60638: 'From 14,042 to below 60,638 euros'
+  fps_social_security.class_edge:
+    edge_1553: 'Edge at 1,553 euros, side activity only'
+    edge_14042: 'Edge at 14,042 euros'
+    edge_60638: 'Edge at 60,638 euros'
+artifact:
+  source_name: fps_social_security_self_employed
+  source_table: >-
+    Mean incomes, people and class edges of the self-employed, incomes of 2019 in euros of
+    2021, Belgium
+  resource_package: db
+  resource_directory: data/fps_social_security/actuarial_study_self_employed_2019
+  manifest: manifest.yaml
+  vintage: actuarial_study_2022_10_03
+  extracted_at: '2026-12-26'
+  extraction_method: >-
+    transcription of printed table cells into a CSV; PDF page, panel, row and column are in
+    the file
+  parser: delimited_text_full_rows
+  artifact_year: 2019
+  sheet_name: fps_social_security_actuarial_study_incomes_2019
+record_sets:
+- record_set_id: fps_social_security.actuarial_study_2022.cy2019.class_edges
+  provenance_class: administrative
+  record_set_spec_id: fps_social_security.actuarial_study.class_edges.v1
+  source_record_id_prefix: fps_social_security.actuarial_study_2022.cy2019.class_edges
+  sheet_name: fps_social_security_actuarial_study_incomes_2019
+  period_type: calendar_year
+  period: 2019
+  period_coverage:
+    start_date: '2019-01-01'
+    end_date: '2019-12-31'
+    basis: calendar
+    source_period_label: 'Revenus 2019 indexés à l’année 2021'
+    notes: 'Incomes of 2019, brought to 2021 by the study.'
+  geography_id: BE
+  geography_level: country
+  geography_name: Belgium
+  geography_vintage: current
+  entity: person
+  entity_role: self_employed_insured
+  domain: self_employment_income
+  groupby_dimension: fps_social_security.class_edge
+  shared_filters:
+    fps_social_security.income_year: 2019
+    fps_social_security.index_year: 2021
+  shared_constraints:
+  - {variable: fps_social_security.income_year, operator: '==', value: 2019, label: Year of the income}
+  - {variable: fps_social_security.index_year, operator: '==', value: 2021, label: Year of the prices}
+  rows:
+  - value_id: edge_1553
+    label: 'Edge at 1,553 euros, side activity only'
+    ordinal: 0
+    row_number: 2
+    expected_row_header_column: A
+    expected_row_header: edge_1553
+    table_record_kind: detail
+    guard_cells:
+    - {column: B, expected_value: 5, label: PDF page}
+    - {column: C, expected_value: 'Les indépendants à titre complémentaire – Hommes et Femmes', label: panel as printed}
+    - {column: D, expected_value: '1.553 € <=R < 14.042 €', label: row as printed}
+    - {column: E, expected_value: 'Catégorie de revenus', label: column as printed}
+    - {column: F, expected_value: class_edge, label: statistic}
+    filters:
+      fps_social_security.class_edge: edge_1553
+    constraints:
+    - {variable: fps_social_security.class_edge, operator: '==', value: edge_1553, label: Edge between two classes}
+  - value_id: edge_14042
+    label: 'Edge at 14,042 euros'
+    ordinal: 1
+    row_number: 3
+    expected_row_header_column: A
+    expected_row_header: edge_14042
+    table_record_kind: detail
+    guard_cells:
+    - {column: B, expected_value: 4, label: PDF page}
+    - {column: C, expected_value: 'Les indépendants à titre principal – Hommes et Femmes', label: panel as printed}
+    - {column: D, expected_value: '14.042 € <= R < 60.638 €', label: row as printed}
+    - {column: E, expected_value: 'Catégorie de revenus', label: column as printed}
+    - {column: F, expected_value: class_edge, label: statistic}
+    filters:
+      fps_social_security.class_edge: edge_14042
+    constraints:
+    - {variable: fps_social_security.class_edge, operator: '==', value: edge_14042, label: Edge between two classes}
+  - value_id: edge_60638
+    label: 'Edge at 60,638 euros'
+    ordinal: 2
+    row_number: 4
+    expected_row_header_column: A
+    expected_row_header: edge_60638
+    table_record_kind: detail
+    guard_cells:
+    - {column: B, expected_value: 4, label: PDF page}
+    - {column: C, expected_value: 'Les indépendants à titre principal – Hommes et Femmes', label: panel as printed}
+    - {column: D, expected_value: '14.042 € <= R < 60.638 €', label: row as printed}
+    - {column: E, expected_value: 'Catégorie de revenus', label: column as printed}
+    - {column: F, expected_value: class_edge, label: statistic}
+    filters:
+      fps_social_security.class_edge: edge_60638
+    constraints:
+    - {variable: fps_social_security.class_edge, operator: '==', value: edge_60638, label: Edge between two classes}
+  measures:
+  - measure_id: income_class_edge
+    label: Edge of a class of income
+    ordinal: 0
+    column: O
+    source_column_id: value
+    expected_column_header_row: 1
+    expected_column_header: value
+    concept: fps_social_security.self_employed_income_class_edge
+    source_concept: fps_social_security.actuarial_study_2022.categorie_de_revenus
+    concept_relation: source_label
+    concept_authority: fps_social_security
+    concept_evidence_url: 'https://www.rsvz.be/sites/rsvz/files/publication/Solidarit%C3%A9_%C3%A9tude%20Actuariat_0.pdf'
+    concept_evidence_notes: >-
+      Edge between two classes of income of the study. The class above an edge includes
+      it, the class below does not. The study writes only "Revenu" and does not define
+      it. That this is the professional income that contributions are computed on, after
+      professional costs and social contributions and before income tax, is inferred:
+      the study's own contributions are 20.5% of it in the class from 14,042 to 60,638
+      euros, and report 2025/01 of the general management committee of the scheme says
+      that contributions are paid on net taxable income (PDF page 41 and note 115). The
+      study does not say how it counts a loss. Incomes of 2019, which the study brought
+      to 2021, in euros of 2021.
+    unit: eur
+    aggregation: mean
+    expected_cell_type: number
+- record_set_id: fps_social_security.actuarial_study_2022.cy2019.main_activity.mean_income_by_class
+  provenance_class: administrative
+  record_set_spec_id: fps_social_security.actuarial_study.main_activity.mean_income_by_class.v1
+  source_record_id_prefix: fps_social_security.actuarial_study_2022.cy2019.main_activity.mean_income_by_class
+  sheet_name: fps_social_security_actuarial_study_incomes_2019
+  period_type: calendar_year
+  period: 2019
+  period_coverage:
+    start_date: '2019-01-01'
+    end_date: '2019-12-31'
+    basis: calendar
+    source_period_label: 'Revenus 2019 indexés à l’année 2021'
+    notes: 'Incomes of 2019, brought to 2021 by the study.'
+  geography_id: BE
+  geography_level: country
+  geography_name: Belgium
+  geography_vintage: current
+  entity: person
+  entity_role: self_employed_insured
+  domain: self_employment_income
+  groupby_dimension: fps_social_security.income_class
+  shared_filters:
+    fps_social_security.activity: main
+    fps_social_security.sex: men_and_women
+    fps_social_security.income_year: 2019
+    fps_social_security.index_year: 2021
+  shared_constraints:
+  - {variable: fps_social_security.activity, operator: '==', value: main, label: Main or side activity}
+  - {variable: fps_social_security.sex, operator: '==', value: men_and_women, label: Sex}
+  - {variable: fps_social_security.income_year, operator: '==', value: 2019, label: Year of the income}
+  - {variable: fps_social_security.index_year, operator: '==', value: 2021, label: Year of the prices}
+  rows:
+  - value_id: from_14042_to_60638
+    label: 'From 14,042 to below 60,638 euros'
+    ordinal: 0
+    row_number: 5
+    expected_row_header_column: A
+    expected_row_header: main_mean_14042_60638
+    table_record_kind: detail
+    guard_cells:
+    - {column: B, expected_value: 4, label: PDF page}
+    - {column: C, expected_value: 'Les indépendants à titre principal – Hommes et Femmes', label: panel as printed}
+    - {column: D, expected_value: '14.042 € <= R < 60.638 €', label: row as printed}
+    - {column: E, expected_value: '[A] Revenu moyen', label: column as printed}
+    - {column: F, expected_value: mean_income, label: statistic}
+    filters:
+      fps_social_security.income_class: from_14042_to_60638
+    constraints:
+    - {variable: fps_social_security.income_class, operator: '==', value: from_14042_to_60638, label: Class of income}
+    - {variable: fps_social_security.income, operator: '>=', value: 14042, unit: eur, label: Income from}
+    - {variable: fps_social_security.income, operator: '<', value: 60638, unit: eur, label: Income below}
+  measures:
+  - measure_id: mean_income
+    label: Mean income
+    ordinal: 0
+    column: O
+    source_column_id: value
+    expected_column_header_row: 1
+    expected_column_header: value
+    concept: fps_social_security.self_employed_mean_income
+    source_concept: fps_social_security.actuarial_study_2022.revenu_moyen
+    concept_relation: source_label
+    concept_authority: fps_social_security
+    concept_evidence_url: 'https://www.rsvz.be/sites/rsvz/files/publication/Solidarit%C3%A9_%C3%A9tude%20Actuariat_0.pdf'
+    concept_evidence_notes: >-
+      Mean income of the people in the class. The study writes only "Revenu" and does
+      not define it. That this is the professional income that contributions are
+      computed on, after professional costs and social contributions and before income
+      tax, is inferred: the study's own contributions are 20.5% of it in the class from
+      14,042 to 60,638 euros, and report 2025/01 of the general management committee of
+      the scheme says that contributions are paid on net taxable income (PDF page 41 and
+      note 115). The study does not say how it counts a loss. Incomes of 2019, which the
+      study brought to 2021, in euros of 2021.
+    unit: eur
+    aggregation: mean
+    expected_cell_type: number
+- record_set_id: fps_social_security.actuarial_study_2022.cy2019.side_activity.mean_income_by_class
+  provenance_class: administrative
+  record_set_spec_id: fps_social_security.actuarial_study.side_activity.mean_income_by_class.v1
+  source_record_id_prefix: fps_social_security.actuarial_study_2022.cy2019.side_activity.mean_income_by_class
+  sheet_name: fps_social_security_actuarial_study_incomes_2019
+  period_type: calendar_year
+  period: 2019
+  period_coverage:
+    start_date: '2019-01-01'
+    end_date: '2019-12-31'
+    basis: calendar
+    source_period_label: 'Revenus 2019 indexés à l’année 2021'
+    notes: 'Incomes of 2019, brought to 2021 by the study.'
+  geography_id: BE
+  geography_level: country
+  geography_name: Belgium
+  geography_vintage: current
+  entity: person
+  entity_role: self_employed_insured
+  domain: self_employment_income
+  groupby_dimension: fps_social_security.income_class
+  shared_filters:
+    fps_social_security.activity: side
+    fps_social_security.sex: men_and_women
+    fps_social_security.income_year: 2019
+    fps_social_security.index_year: 2021
+  shared_constraints:
+  - {variable: fps_social_security.activity, operator: '==', value: side, label: Main or side activity}
+  - {variable: fps_social_security.sex, operator: '==', value: men_and_women, label: Sex}
+  - {variable: fps_social_security.income_year, operator: '==', value: 2019, label: Year of the income}
+  - {variable: fps_social_security.index_year, operator: '==', value: 2021, label: Year of the prices}
+  rows:
+  - value_id: from_1553_to_14042
+    label: 'From 1,553 to below 14,042 euros'
+    ordinal: 0
+    row_number: 6
+    expected_row_header_column: A
+    expected_row_header: side_mean_1553_14042
+    table_record_kind: detail
+    guard_cells:
+    - {column: B, expected_value: 5, label: PDF page}
+    - {column: C, expected_value: 'Les indépendants à titre complémentaire – Hommes et Femmes', label: panel as printed}
+    - {column: D, expected_value: '1.553 € <=R < 14.042 €', label: row as printed}
+    - {column: E, expected_value: '[A] Revenu moyen', label: column as printed}
+    - {column: F, expected_value: mean_income, label: statistic}
+    filters:
+      fps_social_security.income_class: from_1553_to_14042
+    constraints:
+    - {variable: fps_social_security.income_class, operator: '==', value: from_1553_to_14042, label: Class of income}
+    - {variable: fps_social_security.income, operator: '>=', value: 1553, unit: eur, label: Income from}
+    - {variable: fps_social_security.income, operator: '<', value: 14042, unit: eur, label: Income below}
+  - value_id: from_14042_to_60638
+    label: 'From 14,042 to below 60,638 euros'
+    ordinal: 1
+    row_number: 7
+    expected_row_header_column: A
+    expected_row_header: side_mean_14042_60638
+    table_record_kind: detail
+    guard_cells:
+    - {column: B, expected_value: 5, label: PDF page}
+    - {column: C, expected_value: 'Les indépendants à titre complémentaire – Hommes et Femmes', label: panel as printed}
+    - {column: D, expected_value: '14.042 € <= R < 60.638 €', label: row as printed}
+    - {column: E, expected_value: '[A] Revenu moyen', label: column as printed}
+    - {column: F, expected_value: mean_income, label: statistic}
+    filters:
+      fps_social_security.income_class: from_14042_to_60638
+    constraints:
+    - {variable: fps_social_security.income_class, operator: '==', value: from_14042_to_60638, label: Class of income}
+    - {variable: fps_social_security.income, operator: '>=', value: 14042, unit: eur, label: Income from}
+    - {variable: fps_social_security.income, operator: '<', value: 60638, unit: eur, label: Income below}
+  measures:
+  - measure_id: mean_income
+    label: Mean income
+    ordinal: 0
+    column: O
+    source_column_id: value
+    expected_column_header_row: 1
+    expected_column_header: value
+    concept: fps_social_security.self_employed_mean_income
+    source_concept: fps_social_security.actuarial_study_2022.revenu_moyen
+    concept_relation: source_label
+    concept_authority: fps_social_security
+    concept_evidence_url: 'https://www.rsvz.be/sites/rsvz/files/publication/Solidarit%C3%A9_%C3%A9tude%20Actuariat_0.pdf'
+    concept_evidence_notes: >-
+      Mean income of the people in the class. The study writes only "Revenu" and does
+      not define it. That this is the professional income that contributions are
+      computed on, after professional costs and social contributions and before income
+      tax, is inferred: the study's own contributions are 20.5% of it in the class from
+      14,042 to 60,638 euros, and report 2025/01 of the general management committee of
+      the scheme says that contributions are paid on net taxable income (PDF page 41 and
+      note 115). The study does not say how it counts a loss. Incomes of 2019, which the
+      study brought to 2021, in euros of 2021.
+    unit: eur
+    aggregation: mean
+    expected_cell_type: number
+- record_set_id: fps_social_security.actuarial_study_2022.cy2019.main_activity.mean_income_by_sex
+  provenance_class: administrative
+  record_set_spec_id: fps_social_security.actuarial_study.main_activity.mean_income_by_sex.v1
+  source_record_id_prefix: fps_social_security.actuarial_study_2022.cy2019.main_activity.mean_income_by_sex
+  sheet_name: fps_social_security_actuarial_study_incomes_2019
+  period_type: calendar_year
+  period: 2019
+  period_coverage:
+    start_date: '2019-01-01'
+    end_date: '2019-12-31'
+    basis: calendar
+    source_period_label: 'Revenus 2019 indexés à l’année 2021'
+    notes: 'Incomes of 2019, brought to 2021 by the study.'
+  geography_id: BE
+  geography_level: country
+  geography_name: Belgium
+  geography_vintage: current
+  entity: person
+  entity_role: self_employed_insured
+  domain: self_employment_income
+  groupby_dimension: fps_social_security.sex
+  shared_filters:
+    fps_social_security.activity: main
+    fps_social_security.income_class: all
+    fps_social_security.income_year: 2019
+    fps_social_security.index_year: 2021
+  shared_constraints:
+  - {variable: fps_social_security.activity, operator: '==', value: main, label: Main or side activity}
+  - {variable: fps_social_security.income_year, operator: '==', value: 2019, label: Year of the income}
+  - {variable: fps_social_security.index_year, operator: '==', value: 2021, label: Year of the prices}
+  rows:
+  - value_id: men
+    label: Men (Hommes)
+    ordinal: 0
+    row_number: 8
+    expected_row_header_column: A
+    expected_row_header: main_mean_men
+    table_record_kind: total
+    guard_cells:
+    - {column: B, expected_value: 4, label: PDF page}
+    - {column: C, expected_value: 'Les indépendants à titre principal - Hommes', label: panel as printed}
+    - {column: D, expected_value: Total, label: row as printed}
+    - {column: E, expected_value: '[A] Revenu moyen', label: column as printed}
+    - {column: F, expected_value: mean_income, label: statistic}
+    filters:
+      fps_social_security.sex: men
+    constraints:
+    - {variable: fps_social_security.sex, operator: '==', value: men, label: Sex}
+  - value_id: women
+    label: Women (Femmes)
+    ordinal: 1
+    row_number: 9
+    expected_row_header_column: A
+    expected_row_header: main_mean_women
+    table_record_kind: total
+    guard_cells:
+    - {column: B, expected_value: 4, label: PDF page}
+    - {column: C, expected_value: 'Les indépendants à titre principal - Femmes', label: panel as printed}
+    - {column: D, expected_value: Total, label: row as printed}
+    - {column: E, expected_value: '[A] Revenu moyen', label: column as printed}
+    - {column: F, expected_value: mean_income, label: statistic}
+    filters:
+      fps_social_security.sex: women
+    constraints:
+    - {variable: fps_social_security.sex, operator: '==', value: women, label: Sex}
+  measures:
+  - measure_id: mean_income
+    label: Mean income
+    ordinal: 0
+    column: O
+    source_column_id: value
+    expected_column_header_row: 1
+    expected_column_header: value
+    concept: fps_social_security.self_employed_mean_income
+    source_concept: fps_social_security.actuarial_study_2022.revenu_moyen
+    concept_relation: source_label
+    concept_authority: fps_social_security
+    concept_evidence_url: 'https://www.rsvz.be/sites/rsvz/files/publication/Solidarit%C3%A9_%C3%A9tude%20Actuariat_0.pdf'
+    concept_evidence_notes: >-
+      Mean income over all classes of income. The study writes only "Revenu" and does
+      not define it. That this is the professional income that contributions are
+      computed on, after professional costs and social contributions and before income
+      tax, is inferred: the study's own contributions are 20.5% of it in the class from
+      14,042 to 60,638 euros, and report 2025/01 of the general management committee of
+      the scheme says that contributions are paid on net taxable income (PDF page 41 and
+      note 115). The study does not say how it counts a loss. Incomes of 2019, which the
+      study brought to 2021, in euros of 2021. A comparison figure. For women the study
+      prints 24,220 euros, while its own classes give 24,208.
+    unit: eur
+    aggregation: mean
+    expected_cell_type: number
+- record_set_id: fps_social_security.actuarial_study_2022.cy2019.main_activity.people_below_14042_by_sex
+  provenance_class: administrative
+  record_set_spec_id: fps_social_security.actuarial_study.main_activity.people_below_14042_by_sex.v1
+  source_record_id_prefix: fps_social_security.actuarial_study_2022.cy2019.main_activity.people_below_14042_by_sex
+  sheet_name: fps_social_security_actuarial_study_incomes_2019
+  period_type: calendar_year
+  period: 2019
+  period_coverage:
+    start_date: '2019-01-01'
+    end_date: '2019-12-31'
+    basis: calendar
+    source_period_label: 'Revenus 2019 indexés à l’année 2021'
+    notes: 'Incomes of 2019, brought to 2021 by the study.'
+  geography_id: BE
+  geography_level: country
+  geography_name: Belgium
+  geography_vintage: current
+  entity: person
+  entity_role: self_employed_insured
+  domain: self_employment_income
+  groupby_dimension: fps_social_security.sex
+  shared_filters:
+    fps_social_security.activity: main
+    fps_social_security.income_class: below_14042
+    fps_social_security.income_year: 2019
+    fps_social_security.index_year: 2021
+  shared_constraints:
+  - {variable: fps_social_security.activity, operator: '==', value: main, label: Main or side activity}
+  - {variable: fps_social_security.income_class, operator: '==', value: below_14042, label: Class of income}
+  - {variable: fps_social_security.income_year, operator: '==', value: 2019, label: Year of the income}
+  - {variable: fps_social_security.index_year, operator: '==', value: 2021, label: Year of the prices}
+  - {variable: fps_social_security.income, operator: '<', value: 14042, unit: eur, label: Income below}
+  rows:
+  - value_id: men
+    label: Men (Hommes)
+    ordinal: 0
+    row_number: 10
+    expected_row_header_column: A
+    expected_row_header: main_people_below_14042_men
+    table_record_kind: detail
+    guard_cells:
+    - {column: B, expected_value: 4, label: PDF page}
+    - {column: C, expected_value: 'Les indépendants à titre principal - Hommes', label: panel as printed}
+    - {column: D, expected_value: 'R < 14.042 €', label: row as printed}
+    - {column: E, expected_value: '[C] # ind.', label: column as printed}
+    - {column: F, expected_value: people, label: statistic}
+    filters:
+      fps_social_security.sex: men
+    constraints:
+    - {variable: fps_social_security.sex, operator: '==', value: men, label: Sex}
+  - value_id: women
+    label: Women (Femmes)
+    ordinal: 1
+    row_number: 11
+    expected_row_header_column: A
+    expected_row_header: main_people_below_14042_women
+    table_record_kind: detail
+    guard_cells:
+    - {column: B, expected_value: 4, label: PDF page}
+    - {column: C, expected_value: 'Les indépendants à titre principal - Femmes', label: panel as printed}
+    - {column: D, expected_value: 'R < 14.042 €', label: row as printed}
+    - {column: E, expected_value: '[C] # ind.', label: column as printed}
+    - {column: F, expected_value: people, label: statistic}
+    filters:
+      fps_social_security.sex: women
+    constraints:
+    - {variable: fps_social_security.sex, operator: '==', value: women, label: Sex}
+  measures:
+  - measure_id: people
+    label: People
+    ordinal: 0
+    column: O
+    source_column_id: value
+    expected_column_header_row: 1
+    expected_column_header: value
+    concept: fps_social_security.self_employed_people
+    source_concept: fps_social_security.actuarial_study_2022.nombre_independants
+    concept_relation: source_label
+    concept_authority: fps_social_security
+    concept_evidence_url: 'https://www.rsvz.be/sites/rsvz/files/publication/Solidarit%C3%A9_%C3%A9tude%20Actuariat_0.pdf'
+    concept_evidence_notes: >-
+      People in main activity in the lowest class of income. The study writes only
+      "Revenu" and does not define it. That this is the professional income that
+      contributions are computed on, after professional costs and social contributions
+      and before income tax, is inferred: the study's own contributions are 20.5% of it
+      in the class from 14,042 to 60,638 euros, and report 2025/01 of the general
+      management committee of the scheme says that contributions are paid on net taxable
+      income (PDF page 41 and note 115). The study does not say how it counts a loss.
+      Incomes of 2019, which the study brought to 2021, in euros of 2021. A comparison
+      figure.
+    unit: count
+    aggregation: sum
+    expected_cell_type: number
+- record_set_id: fps_social_security.actuarial_study_2022.cy2019.main_activity.people_by_sex
+  provenance_class: administrative
+  record_set_spec_id: fps_social_security.actuarial_study.main_activity.people_by_sex.v1
+  source_record_id_prefix: fps_social_security.actuarial_study_2022.cy2019.main_activity.people_by_sex
+  sheet_name: fps_social_security_actuarial_study_incomes_2019
+  period_type: calendar_year
+  period: 2019
+  period_coverage:
+    start_date: '2019-01-01'
+    end_date: '2019-12-31'
+    basis: calendar
+    source_period_label: 'Revenus 2019 indexés à l’année 2021'
+    notes: 'Incomes of 2019, brought to 2021 by the study.'
+  geography_id: BE
+  geography_level: country
+  geography_name: Belgium
+  geography_vintage: current
+  entity: person
+  entity_role: self_employed_insured
+  domain: self_employment_income
+  groupby_dimension: fps_social_security.sex
+  shared_filters:
+    fps_social_security.activity: main
+    fps_social_security.income_class: all
+    fps_social_security.income_year: 2019
+    fps_social_security.index_year: 2021
+  shared_constraints:
+  - {variable: fps_social_security.activity, operator: '==', value: main, label: Main or side activity}
+  - {variable: fps_social_security.income_year, operator: '==', value: 2019, label: Year of the income}
+  - {variable: fps_social_security.index_year, operator: '==', value: 2021, label: Year of the prices}
+  rows:
+  - value_id: men
+    label: Men (Hommes)
+    ordinal: 0
+    row_number: 12
+    expected_row_header_column: A
+    expected_row_header: main_people_men
+    table_record_kind: total
+    guard_cells:
+    - {column: B, expected_value: 4, label: PDF page}
+    - {column: C, expected_value: 'Les indépendants à titre principal - Hommes', label: panel as printed}
+    - {column: D, expected_value: Total, label: row as printed}
+    - {column: E, expected_value: '[C] # ind.', label: column as printed}
+    - {column: F, expected_value: people, label: statistic}
+    filters:
+      fps_social_security.sex: men
+    constraints:
+    - {variable: fps_social_security.sex, operator: '==', value: men, label: Sex}
+  - value_id: women
+    label: Women (Femmes)
+    ordinal: 1
+    row_number: 13
+    expected_row_header_column: A
+    expected_row_header: main_people_women
+    table_record_kind: total
+    guard_cells:
+    - {column: B, expected_value: 4, label: PDF page}
+    - {column: C, expected_value: 'Les indépendants à titre principal - Femmes', label: panel as printed}
+    - {column: D, expected_value: Total, label: row as printed}
+    - {column: E, expected_value: '[C] # ind.', label: column as printed}
+    - {column: F, expected_value: people, label: statistic}
+    filters:
+      fps_social_security.sex: women
+    constraints:
+    - {variable: fps_social_security.sex, operator: '==', value: women, label: Sex}
+  measures:
+  - measure_id: people
+    label: People
+    ordinal: 0
+    column: O
+    source_column_id: value
+    expected_column_header_row: 1
+    expected_column_header: value
+    concept: fps_social_security.self_employed_people
+    source_concept: fps_social_security.actuarial_study_2022.nombre_independants
+    concept_relation: source_label
+    concept_authority: fps_social_security
+    concept_evidence_url: 'https://www.rsvz.be/sites/rsvz/files/publication/Solidarit%C3%A9_%C3%A9tude%20Actuariat_0.pdf'
+    concept_evidence_notes: >-
+      People in main activity in all classes of income. The study writes only "Revenu"
+      and does not define it. That this is the professional income that contributions
+      are computed on, after professional costs and social contributions and before
+      income tax, is inferred: the study's own contributions are 20.5% of it in the
+      class from 14,042 to 60,638 euros, and report 2025/01 of the general management
+      committee of the scheme says that contributions are paid on net taxable income
+      (PDF page 41 and note 115). The study does not say how it counts a loss. Incomes
+      of 2019, which the study brought to 2021, in euros of 2021. A comparison figure.
+      Never add it to the count of a class.
+    unit: count
+    aggregation: sum
+    expected_cell_type: number

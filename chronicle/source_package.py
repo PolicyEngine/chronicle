@@ -10,7 +10,7 @@ from io import BytesIO
 from pathlib import Path
 import re
 import time
-from collections.abc import Mapping, Sequence
+from collections.abc import Iterator, Mapping, Sequence
 from typing import Any
 from urllib.parse import unquote, urlparse
 from zipfile import ZipFile
@@ -878,12 +878,19 @@ SOURCE_PACKAGE_ALIASES = {
     "rsz-employment-daily-wage-class-2023-2026": Path(
         "rsz/employment_daily_wage_class_2023_2026"
     ),
+    "rsz-employment-by-residence-2025": Path("rsz/employment_by_residence_2025"),
     "rsz-annual-wages-key-figures-2020-2025": Path(
         "rsz/annual_wages_key_figures_2020_2025"
     ),
     "statbel-population-structure-2025": Path("statbel/population_structure_2025"),
+    "statbel-population-structure-15-to-59-2025": Path(
+        "statbel/population_structure_15_to_59_2025"
+    ),
     "statbel-population-structure-60-plus-2025": Path(
         "statbel/population_structure_60_plus_2025"
+    ),
+    "statbel-population-structure-60-plus-marital-status-2025": Path(
+        "statbel/population_structure_60_plus_marital_status_2025"
     ),
     "statbel-population-structure-commune-2025": Path(
         "statbel/population_structure_commune_2025"
@@ -921,6 +928,7 @@ SOURCE_PACKAGE_ALIASES = {
     ),
     "onem-rva-unemployment-spending-2025": Path("onem_rva/unemployment_spending_2025"),
     "onem-rva-unemployment-status-2025": Path("onem_rva/unemployment_status_2025"),
+    "nbb-income-tax-by-collection-2025": Path("nbb/income_tax_by_collection_2025"),
     "nbb-national-accounts-household-disposable-income-2024": Path(
         "nbb/national_accounts_household_disposable_income_2024"
     ),
@@ -934,6 +942,18 @@ SOURCE_PACKAGE_ALIASES = {
     "bfp-economic-outlook-2026-06": Path("bfp/economic_outlook_2026_06"),
     "fpb-economic-outlook-2026-2031-june-2026": Path(
         "fpb/economic_outlook_2026_2031_june_2026"
+    ),
+    "fps-social-security-actuarial-study-self-employed-2019": Path(
+        "fps_social_security/actuarial_study_self_employed_2019"
+    ),
+    "inasti-income-revaluation-coefficient-2025": Path(
+        "inasti/income_revaluation_coefficient_2025"
+    ),
+    "inasti-self-employed-contribution-schedule-2022": Path(
+        "inasti/self_employed_contribution_schedule_2022"
+    ),
+    "inasti-self-employed-income-classes-2022": Path(
+        "inasti/self_employed_income_classes_2022"
     ),
     "dfe-funded-early-education-childcare-2026": Path(
         "dfe/funded_early_education_childcare_2026"
@@ -1085,6 +1105,12 @@ SOURCE_PACKAGE_ALIASES = {
             f"census/acs1_{table}_{geography}_2024"
         )
         for table, geography in (
+            ("b09021", "national"),
+            ("b09021", "state"),
+            ("b11007", "national"),
+            ("b11007", "state"),
+            ("b12002", "national"),
+            ("b12002", "state"),
             ("b11001", "national"),
             ("b11001", "state"),
             ("b11001", "district"),
@@ -1300,10 +1326,20 @@ SOURCE_PACKAGE_ALIASES = {
     "eurostat-ert-bil-eur-a-usd": Path("eurostat/ert_bil_eur_a_usd"),
     "eurostat-gov-10a-taxag": Path("eurostat/gov_10a_taxag"),
     "eurostat-gov-10a-taxag-2025": Path("eurostat/gov_10a_taxag_2025"),
+    "eurostat-gov-10a-taxag-november-2026": Path(
+        "eurostat/gov_10a_taxag_november_2026"
+    ),
     "eurostat-spr-exp-func": Path("eurostat/spr_exp_func"),
     "eurostat-spr-exp-func-2024": Path("eurostat/spr_exp_func_2024"),
     "eurostat-nasa-10-nf-tr": Path("eurostat/nasa_10_nf_tr"),
     "eurostat-ilc-li02": Path("eurostat/ilc_li02"),
+    "eurostat-lfsa-egaps-2025": Path("eurostat/lfsa_egaps_2025"),
+    "eurostat-lfsa-pganws-2025": Path("eurostat/lfsa_pganws_2025"),
+    "eurostat-lfst-hhacwnc-2025": Path("eurostat/lfst_hhacwnc_2025"),
+    "eurostat-lfst-hhindws-2025": Path("eurostat/lfst_hhindws_2025"),
+    "eurostat-lfst-hhsety-2025": Path("eurostat/lfst_hhsety_2025"),
+    "eurostat-lfst-r-lfe2estat-2025": Path("eurostat/lfst_r_lfe2estat_2025"),
+    "eurostat-lfst-r-lfsd2pop-2025": Path("eurostat/lfst_r_lfsd2pop_2025"),
     "eurostat-ilc-di01": Path("eurostat/ilc_di01"),
     "kff-marketplace-effectuated-enrollment": Path(
         "kff/marketplace_effectuated_enrollment"
@@ -1525,6 +1561,9 @@ SOURCE_PACKAGE_ALIASES = {
     "usda-fns-school-food-program-costs": Path("usda_fns/school_food_program_costs"),
     "usda-fns-wic-program-participation-costs": Path(
         "usda_fns/wic_program_participation_costs"
+    ),
+    "usda-snap-household-characteristics-2024": Path(
+        "usda_snap/household_characteristics_2024"
     ),
     "usda-snap-fy69-to-current": Path("usda_snap/fy69_to_current"),
     "usda-snap-fy69-to-current-fy2025": Path("usda_snap/fy69_to_current_fy2025"),
@@ -2253,7 +2292,7 @@ class DeclarativeRecordSet:
             for measure in _required(self.payload, "measures", "record_set")
             if _mapping_applies_to_year(measure, year=year, context="measure")
         )
-        return SourceRecordSetSpec(
+        spec = SourceRecordSetSpec(
             record_set_id=_render_required_string(
                 self.payload,
                 "record_set_id",
@@ -2309,6 +2348,175 @@ class DeclarativeRecordSet:
                 year=year,
             ),
         )
+        if "combined_agi_rows" not in self.payload:
+            return spec
+        groups = tuple(_agi_groups(self.payload, spec.period, rows, measures))
+        return _CombinedAGIRecordSet(**vars(spec), groups=groups)
+
+
+@dataclass(frozen=True)
+class _CombinedAGIRecordSet(SourceRecordSetSpec):
+    # Include the active selections in the existing layout hash.
+    groups: tuple[tuple[str, int, int], ...] = ()
+
+
+def _agi_groups(
+    payload: dict[str, Any],
+    year: int | str,
+    rows: tuple[SourceRecordSetRow, ...],
+    measures: tuple[SourceRecordSetMeasure, ...],
+) -> Iterator[tuple[str, int, int]]:
+    """Select by the published period, including when a later build pins it."""
+    groups = payload["combined_agi_rows"]
+    if not isinstance(groups, list) or not groups:
+        raise ValueError("combined_agi_rows must be a non-empty list")
+    declared = {m["measure_id"]: m for m in payload["measures"]}
+    active = {m.measure_id for m in measures}
+    available = {row.row_number for row in rows if row.table_record_kind == "detail"}
+    seen = set()
+    for group in groups:
+        if not isinstance(group, dict) or set(group) != {"year", "measures", "rows"}:
+            raise ValueError("combined_agi_rows requires year, measures and rows")
+        period, names, span = group["year"], group["measures"], group["rows"]
+        if (
+            type(period) is not int
+            or not isinstance(names, list)
+            or not names
+            or not isinstance(span, list)
+            or len(span) != 2
+            or any(type(n) is not int or n not in available for n in span)
+            or span[0] >= span[1]
+        ):
+            raise ValueError(f"Invalid combined_agi_rows entry: {group}")
+        start, end = span
+        for name in names:
+            if not isinstance(name, str) or name not in declared:
+                raise ValueError(f"Unknown combined_agi_rows measure: {name}")
+            if period not in declared[name].get("column_by_year", [payload["period"]]):
+                raise ValueError(f"Invalid combined_agi_rows year for {name}: {period}")
+            for number in range(start, end + 1):
+                key = (period, name, number)
+                if number not in available or key in seen:
+                    raise ValueError(f"Missing or overlapping combined_agi_rows: {key}")
+                seen.add(key)
+            if period == year:
+                if name not in active:
+                    raise ValueError(f"Inactive combined_agi_rows measure: {name}")
+                yield name, start, end
+
+
+def _combined_agi_row(rows: list[SourceRecordSetRow]) -> SourceRecordSetRow:
+    first, last = rows[0], rows[-1]
+    for left, right in zip(rows, rows[1:]):
+        upper = [c.value for c in left.constraints if c.operator == "<"]
+        lower = [c.value for c in right.constraints if c.operator == ">="]
+        if len(upper) != 1 or upper != lower:
+            raise ValueError("combined_agi_rows must be contiguous AGI classes")
+    if any(
+        r.row_end_number is not None
+        or r.filters.get("income_range") != r.value_id
+        or not r.constraints
+        or any(
+            c.variable != "us:statutes/26/62#adjusted_gross_income"
+            or c.operator not in {">=", "<"}
+            for c in r.constraints
+        )
+        for r in rows
+    ):
+        raise ValueError("combined_agi_rows requires single AGI detail rows")
+    bounds = tuple(c for c in first.constraints if c.operator == ">=") + tuple(
+        c for c in last.constraints if c.operator == "<"
+    )
+    if not bounds or (
+        len(bounds) == 1
+        and not (first.value_id.startswith("under_") or last.value_id.endswith("_plus"))
+    ):
+        raise ValueError("combined_agi_rows needs at least one outer bound")
+    low = first.value_id.split("_to_")[0]
+    high = last.value_id.split("_to_")[-1]
+    if first.value_id.startswith("under_"):
+        value_id = f"under_{high}"
+        label = f"Under ${bounds[0].value:,}"
+    elif last.value_id.endswith("_plus"):
+        value_id = f"{low}_plus"
+        label = f"${bounds[0].value:,} or more"
+    else:
+        value_id = f"{low}_to_{high}"
+        label = f"${bounds[0].value:,} under ${bounds[1].value:,}"
+    filters = dict(first.filters, income_range=value_id)
+    filters.pop("agi_upper_usd", None)
+    if "agi_upper_usd" in last.filters:
+        filters["agi_upper_usd"] = last.filters["agi_upper_usd"]
+    headers = tuple(r.expected_row_header or r.label for r in rows)
+    return replace(
+        first,
+        value_id=value_id,
+        label=label,
+        row_end_number=last.row_number,
+        filters=filters,
+        constraints=bounds,
+        expected_row_header=headers[0],
+        range_label_guards=(SourceRecordSetRangeLabelGuard("A", headers),),
+    )
+
+
+def _package_record_specs(record_set: SourceRecordSetSpec) -> list[SourceRecordSpec]:
+    """Retain the rectangular source region but replace grouped cells at expansion."""
+    specs = compile_source_record_set_specs(record_set)
+    if not isinstance(record_set, _CombinedAGIRecordSet):
+        return specs
+
+    rows = {r.row_number: r for r in record_set.rows}
+    measures = {m.measure_id: m for m in record_set.measures}
+    replacements = {}
+    for name, start, end in record_set.groups:
+        members = [rows[i] for i in range(start, end + 1)]
+        measure = measures[name]
+        row = _combined_agi_row(members)
+        # The IRS stores the published sum first. Refuse a range if a later
+        # cell is no longer a zero placeholder.
+        row = replace(
+            row,
+            guard_cells=row.guard_cells
+            + tuple(
+                SourceRecordSetRowGuard(
+                    measure.column, 0, r.row_number, "combined class zero"
+                )
+                for r in members[1:]
+            ),
+        )
+        note = (
+            "IRS ** combined these AGI classes to prevent disclosure: "
+            + ", ".join(r.label for r in members)
+            + ". The split is not published."
+        )
+        evidence = " ".join(filter(None, (measure.concept_evidence_notes, note)))
+        (combined,) = compile_source_record_set_specs(
+            replace(
+                record_set,
+                rows=(row,),
+                measures=(replace(measure, concept_evidence_notes=evidence),),
+            )
+        )
+        for member in members:
+            replacements[member.value_id, name] = None
+        replacements[members[0].value_id, name] = replace(
+            combined,
+            layout=replace(
+                combined.layout,
+                record_set_spec_hash=specs[0].layout.record_set_spec_hash,
+            ),
+        )
+    return [
+        result
+        for spec in specs
+        if (
+            result := replacements.get(
+                (spec.layout.groupby_value_id, spec.layout.measure_id), spec
+            )
+        )
+        is not None
+    ]
 
 
 @dataclass(frozen=True)
@@ -2377,7 +2585,7 @@ class SourcePackage:
         """Build atomic source-record specs for this package."""
         specs: list[SourceRecordSpec] = []
         for record_set in self.build_source_record_set_specs(year):
-            specs.extend(compile_source_record_set_specs(record_set))
+            specs.extend(_package_record_specs(record_set))
         return specs
 
     def build_source_records(
@@ -2431,10 +2639,21 @@ class SourcePackage:
                 f"Source package {self.package_id!r} declares labels no fact "
                 f"uses: {unused}."
             )
+        labels = self.dimension_value_labels
+        if any("combined_agi_rows" in rs.payload for rs in self.record_sets):
+            labels = dict(labels or {})
+            income = dict(labels.get("income_range", {}))
+            for fact in facts:
+                if "income_range" not in fact.filters:
+                    continue
+                income.setdefault(
+                    fact.filters["income_range"], fact.layout.groupby_value_label
+                )
+            labels["income_range"] = income
         return label_facts(
             facts,
             dimension_labels=self.dimension_labels,
-            dimension_value_labels=self.dimension_value_labels,
+            dimension_value_labels=labels,
             field_labels=self.artifact.source_column_labels(year),
             source_rows=source_rows,
         )
@@ -3073,7 +3292,7 @@ def validate_source_package(
                 )
             )
         try:
-            specs = compile_source_record_set_specs(record_set)
+            specs = _package_record_specs(record_set)
         except (KeyError, TypeError, ValueError) as exc:
             errors.append(
                 SourcePackageIssue(

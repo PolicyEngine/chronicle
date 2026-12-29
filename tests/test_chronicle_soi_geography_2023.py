@@ -390,10 +390,10 @@ def test_ty2023_district_cells():
         record.startswith(f"{PREFIX}.agi_") and ".us." in record for record in facts
     )
     # 106 measures and two for each of nine classes at 436 districts, then the
-    # totals that stay: 36 measures and the top class's two at 51 states, and
-    # 19 measures for the United States after chronicle#492 and #504, and after
+    # totals that stay: 34 measures and the top class's two at 51 states, and
+    # 17 measures for the United States after chronicle#492 and #504, and after
     # Historic Table 2 gave the two education credit pairs.
-    assert len(facts) == (106 + 2 * 9) * 436 + (36 + 2) * 51 + 19 == 56_021
+    assert len(facts) == (106 + 2 * 9) * 436 + (34 + 2) * 51 + 17 == 55_917
 
 
 EITC_AMOUNT_COLUMNS = ("A59660", "A59661", "A59662", "A59663", "A59664")

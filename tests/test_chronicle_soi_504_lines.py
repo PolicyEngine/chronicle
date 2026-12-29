@@ -161,7 +161,7 @@ def test_table_1_4_business_income_and_loss(year):
     path = DATA / "table_1_4" / f"{year % 100}in14ar.xls"
     sheet = xlrd.open_workbook(str(path), formatting_info=True).sheet_by_name("TBL14")
     facts, addresses = _built("soi-table-1-4", year)
-    assert len(facts) == (1200 if year == 2020 else 1360)
+    assert len(facts) == {2020: 1424, 2021: 1628, 2022: 1624, 2023: 1618}[year]
     lines = {
         "business_net_income": ("Net income", "business_or_profession_net_profit"),
         "business_net_loss": ("Net loss", "business_or_profession_net_loss"),
@@ -347,12 +347,12 @@ def test_table_1_4_keeps_district_identities_and_replaces_only_us_totals(year):
     assert (
         sum(len(rs.rows) * len(rs.measures) for rs in sets)
         == {
-            2022: 56_359,
-            2023: 56_021,
+            2022: 56_255,
+            2023: 55_917,
         }[year]
     )
     us = by_set["all_returns_us_total"]
-    assert len(us) == {2022: 23, 2023: 19}[year]
+    assert len(us) == {2022: 21, 2023: 17}[year]
     for mid, variable in {
         "ira_deduction_returns": "N03150",
         "ira_deduction_amount": "A03150",

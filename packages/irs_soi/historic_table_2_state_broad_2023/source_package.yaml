@@ -873,6 +873,29 @@ record_sets:
     expected_column_header_row: 1
     expected_column_header: A19700
     value_scale: 1000
+  - measure_id: net_investment_income_tax_returns
+    label: Returns with net investment income tax
+    ordinal: 61
+    column: EZ
+    source_column_id: N85300
+    concept: irs_soi.returns_with_net_investment_income_tax
+    unit: count
+    aggregation: sum
+    expected_cell_type: number
+    expected_column_header_row: 1
+    expected_column_header: N85300
+  - measure_id: net_investment_income_tax_amount
+    label: Net investment income tax
+    ordinal: 62
+    column: FA
+    source_column_id: A85300
+    concept: irs_soi.net_investment_income_tax
+    unit: usd
+    aggregation: sum
+    expected_cell_type: number
+    expected_column_header_row: 1
+    expected_column_header: A85300
+    value_scale: 1000
 - record_set_id: irs_soi.ty2023.historic_table_2.state_broad.ak
   provenance_class: administrative
   record_set_spec_id: irs_soi.historic_table_2.state_broad_totals.v1

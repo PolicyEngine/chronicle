@@ -73,13 +73,12 @@ record_sets:
     concept_relation: approximate
     concept_authority: ledger-be
     concept_evidence_url: https://rapportannuel.onem.be/accueil/une-evolution-des-allocations/chomage-complet/
-    concept_evidence_notes: 'Same column and concept as onem-rva-unemployment-2024: the total of jobseekers
-      (CCI-DE), people not registered as jobseekers (CCI-NDE) and specific exemptions (study, training
-      and similar). Marked approximate because it is a monthly average of payments, not a count of everyone
-      who received a benefit in the year. The 2024 package marks the same series exact; that is an older
-      inconsistency, to be corrected there. ONEM''s ''unités physiques'' count payments, not people: one
-      person can have more than one payment in a month. The page writes thousands with a dot, so the parser
-      reads 288.077 and value_scale 1000 restores the printed whole number.'
+    concept_evidence_notes: 'Same column, concept and relation as onem-rva-unemployment-2024: the total
+      of jobseekers (CCI-DE), people not registered as jobseekers (CCI-NDE) and specific exemptions (study,
+      training and similar). Marked approximate because it is a monthly average of payments, not a count
+      of everyone who received a benefit in the year. ONEM''s ''unités physiques'' count payments, not
+      people: one person can have more than one payment in a month. The page writes thousands with a dot,
+      so the parser reads 288.077 and value_scale 1000 restores the printed whole number.'
     unit: count
     aggregation: sum
     value_scale: 1000

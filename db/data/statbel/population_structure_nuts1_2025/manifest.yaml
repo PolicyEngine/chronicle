@@ -2,7 +2,13 @@ source_id: belgium
 package_id: statbel-population-structure-2025
 source_name: Statbel population structure 2025
 publisher: Statbel
-source_page: https://data.gov.be/en/datasets/nodeid5468
+source_page: https://data.gov.be/en/datasets/nodeid6953
+license: CC BY 4.0
+license_url: https://creativecommons.org/licenses/by/4.0/
+license_evidence: >-
+  The EU open data portal's record for the 2025 file (nodeid6953) names CC BY 4.0. The
+  owner read it on data.europa.eu on 2026-12-24.
+license_verified_at: '2026-12-24'
 files:
   2025:
     filename: statbel_population_structure_nuts1_2025.csv
@@ -18,10 +24,15 @@ files:
         key: raw/belgium/statbel-population-structure-2025/2025/2243aa1be7600535dba7e3d804ef482b6edac07c1e3813f4882c3bf4a34ff2ad/statbel_population_structure_nuts1_2025.csv
         uri: r2://ledger-raw/raw/belgium/statbel-population-structure-2025/2025/2243aa1be7600535dba7e3d804ef482b6edac07c1e3813f4882c3bf4a34ff2ad/statbel_population_structure_nuts1_2025.csv
     source_urls:
-    - https://data.gov.be/en/datasets/nodeid5468
+    - https://data.gov.be/en/datasets/nodeid6953
     - https://statbel.fgov.be/sites/default/files/files/opendata/bevolking%20naar%20woonplaats%2C%20nationaliteit%20burgelijke%20staat%20%2C%20leeftijd%20en%20geslacht/TF_SOC_POP_STRUCT_2025.zip
-    notes: Curated NUTS1 extract aggregated from the official Statbel 2025 population
+    notes: >-
+      Curated NUTS1 extract aggregated from the official Statbel 2025 population
       structure text file over municipalities, nationality and marital status.
+      source_url is the portal page cited when the extract was made, on 2026-08-23.
+      That page now describes the 2026 edition; the 2025 file is under nodeid6953.
+      The address is part of the aggregate key of this package's 18 facts, so it
+      stays as it is.
   source_capture:
     filename: TF_SOC_POP_STRUCT_2025.zip
     source_url: https://statbel.fgov.be/sites/default/files/files/opendata/bevolking%20naar%20woonplaats%2C%20nationaliteit%20burgelijke%20staat%20%2C%20leeftijd%20en%20geslacht/TF_SOC_POP_STRUCT_2025.zip

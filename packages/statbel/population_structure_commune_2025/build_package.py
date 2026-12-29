@@ -41,7 +41,8 @@ PACKAGE_ID = "statbel-population-structure-commune-2025"
 MEMBER = "TF_SOC_POP_STRUCT_2025.txt"
 RAW_SHA256 = "33910ea36437e39cfffd82ad82c759a2a8d1f2ab7662d45ce71c8ec9f336716c"
 EXTRACTED_AT = "2026-10-23"
-LANDING_PAGE = "https://data.gov.be/en/datasets/nodeid5468"
+# The portal page of the 2025 file. nodeid5468 describes the 2026 edition.
+LANDING_PAGE = "https://data.gov.be/en/datasets/nodeid6953"
 SOURCE_TABLE = (
     "Population by place of residence, nationality, marital status, age and sex, "
     "2025, NIS 2025 communes"
@@ -386,6 +387,13 @@ def render_outputs() -> dict[Path, bytes]:
         "source_name": "Statbel commune population structure 2025",
         "publisher": "Statbel",
         "source_page": LANDING_PAGE,
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "license_evidence": (
+            "The EU open data portal's record for the 2025 file (nodeid6953) names CC BY 4.0. "
+            "The owner read it on data.europa.eu on 2026-12-24."
+        ),
+        "license_verified_at": "2026-12-24",
         "files": {
             2025: {
                 "filename": CSV_FILENAME,

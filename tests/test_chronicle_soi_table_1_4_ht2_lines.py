@@ -339,7 +339,7 @@ def test_no_two_measures_read_one_column(year):
         assert letters not in columns, (year, measure["measure_id"], columns[letters])
         columns[letters] = measure["measure_id"]
 
-    assert len(columns) == {2020: 60, 2021: 68, 2022: 68, 2023: 68}[year]
+    assert len(columns) == {2020: 72, 2021: 82, 2022: 82, 2023: 82}[year]
     assert {columns[line.columns[year]] for line in LINES.values()} == set(LINES)
 
 

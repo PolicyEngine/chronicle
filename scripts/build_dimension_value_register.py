@@ -71,11 +71,17 @@ BUILD_YEARS = {
     "census-acs-s0101-state-age-2024": 2024,
     "census-acs-s1501-state-attainment-2024": 2024,
     "census-acs-s2201-congressional-district-snap-2024": 2024,
+    "census-acs1-b09021-national-2024": 2024,
+    "census-acs1-b09021-state-2024": 2024,
     "census-acs1-b11001-district-2024": 2024,
     "census-acs1-b11001-national-2024": 2024,
     "census-acs1-b11001-state-2024": 2024,
     "census-acs1-b11003-national-2024": 2024,
     "census-acs1-b11003-state-2024": 2024,
+    "census-acs1-b11007-national-2024": 2024,
+    "census-acs1-b11007-state-2024": 2024,
+    "census-acs1-b12002-national-2024": 2024,
+    "census-acs1-b12002-state-2024": 2024,
     "census-acs1-b19001-district-2024": 2024,
     "census-acs1-b19001-national-2024": 2024,
     "census-acs1-b19001-state-2024": 2024,
@@ -109,6 +115,7 @@ BUILD_YEARS = {
     "jct-tax-expenditures-2025": 2025,
     "jct-tax-expenditures-2026": 2026,
     "ny-dtf-pit-summary-dataset-2": 2024,
+    "usda-snap-household-characteristics-2024": 2024,
 }
 
 AGI = "us:statutes/26/62#adjusted_gross_income"
@@ -240,12 +247,16 @@ CHOSEN_LABELS: dict[tuple[str, str], str] = {
     # "National Insurance contributions forgone through salary sacrifice for
     # pensions": each names the measure, not the threshold position.
     ("salary_sacrifice_threshold_position", "all"): "All threshold positions",
+    # Eurostat's own label; the older ilc_li02 package carries the bare code.
+    ("sex", "T"): "Total",
     ("sex", "female"): "Female",
     ("sex", "male"): "Male",
     # SOC 2020's name for major group 3, as ASHE Table 2 and Nomis APS218 print it
     # (the chronicle#407 packages); the ASHE pension tables print SOC 2010's
     # "Associate professional and technical occupations".
     ("soc2020_major_group", "3"): "Associate professional occupations",
+    # Eurostat's own label; the older ilc_li02 package carries the bare code.
+    ("unit", "PC"): "Percentage",
 }
 
 DESCRIPTION = (

@@ -50,11 +50,17 @@ record_sets:
     expected_column_header: value
     concept: receives_unemployment_benefit
     source_concept: onem_rva.complete_unemployment.monthly_average_recipients
-    concept_relation: exact
+    concept_relation: approximate
     concept_authority: ledger-be
     concept_evidence_url: https://rapportannuel.onem.be/accueil/une-evolution-des-allocations/chomage-complet/
-    concept_evidence_notes: ONEM/RVA annual report table totals complete-unemployment benefit
+    concept_evidence_notes: >-
+      ONEM/RVA annual report table totals complete-unemployment benefit
       recipient monthly averages across CCI-DE, CCI-NDE and specific exemption categories.
+      Marked approximate because it is a monthly average of payments, not a count of
+      everyone who received a benefit in the year. ONEM's 'unités physiques' count
+      payments, not people: one person can have more than one payment in a month.
+      onem-rva-unemployment-2025 reads the same column of the same table and is marked
+      approximate for the same reasons.
     unit: count
     aggregation: sum
     expected_cell_type: number
