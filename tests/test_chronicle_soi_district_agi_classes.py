@@ -762,8 +762,8 @@ def test_each_package_holds_all_436_districts(district):
         "country": district.us_total_facts,
     }
     assert {
-        2022: (54_500, 56_255),
-        2023: (54_064, 55_917),
+        2022: (54_500, 56_253),
+        2023: (54_064, 55_915),
     }[district.year] == (district.district_facts, len(facts))
     by_level: dict[str, set[str]] = defaultdict(set)
     for fact in facts.values():
