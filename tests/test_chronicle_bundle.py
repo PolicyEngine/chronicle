@@ -814,7 +814,10 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         # or entity key, duplicate key or warning.
         # Table 3.4 adds 174 TY2023 facts. Its AMT keys displace two US
         # totals from each district file (TY2022 and TY2023).
-        "fact_count": 2496516,
+        # Monthly SNAP replaces 636 facts with 1,944 for FY2025 and adds
+        # 1,782 for FY2026. The 3,090 added facts use existing keys for
+        # geography and period.
+        "fact_count": 2499606,
         # The same change adds 82,064 geography keys: 46,363 Scottish 2022
         # output areas (UV404), 35,673 LSOA-level keys from the DESNZ LSOA
         # workbooks (Scotland's data zones already exist), the 26 Northern
@@ -1054,7 +1057,8 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         # The IRS filing-season tables of week 47 add two and CBO's individual
         # income tax details one.
         # Census's PINC-08 adds ten, one per workbook.
-        "source_package_count": 625,
+        # The FY2026 monthly SNAP workbook adds one package.
+        "source_package_count": 626,
         # 1 semantic-duplicate warning, plus the publisher wording Chronicle
         # keeps as published: values two packages word differently, groupby
         # rows that drift inside one package (chronicle#265, #266), and the
@@ -1108,14 +1112,14 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
             assert row["semantic_fact_key"].startswith("ledger.semantic_fact.v2:")
     # The same count as the summary's and the coverage's fact_count pins.
     # Historic Table 2 adds six US EITC totals per year for 2022 and 2023.
-    assert row_count == 2496516
+    assert row_count == 2499606
     assert provenance_classes <= {
         "administrative",
         "census",
         "model_output",
         "survey_aggregate",
     }
-    assert source_packages["source_package_count"] == 625
+    assert source_packages["source_package_count"] == 626
     # chronicle#449 adds jct-tax-expenditures-2025 (JCX-45-25, fiscal year
     # 2025), which has no artifact for 2023, like its predecessor. NY DTF's PIT
     # Summary Dataset 2 package has only a tax year 2024 artifact, and
@@ -1227,7 +1231,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         "usda-snap-household-characteristics-2024",
     ]
     # Historic Table 2 adds six US EITC totals per year for 2022 and 2023.
-    assert coverage["fact_count"] == 2496516
+    assert coverage["fact_count"] == 2499606
     assert coverage["counts"]["by_source"] == {
         "bea": 446,
         "bfp_economic_outlook": 5,
@@ -1303,7 +1307,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         "treasury": 176,
         "stats_nz": 2060,
         "usda_fns": 1924,
-        "usda_snap": 1068,
+        "usda_snap": 4158,
         "voa": 225589,
         # chronicle#502 adds 88: the CTRS reports' 22 billing authority rows.
         "welshgov": 13120,
@@ -1354,7 +1358,8 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     # tax table one. RSZ's employment by residence adds one, and Eurostat's people by
     # household composition and work one.
     # Census's PINC-08 adds two, one per income year.
-    assert len(table_counts) == 539
+    # The FY2026 monthly SNAP package adds one table.
+    assert len(table_counts) == 540
     assert table_counts["irs_soi:Publication 1304 Table 3.4"] == 174
     assert (
         table_counts[
@@ -1776,7 +1781,8 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         ]
         == 288
     )
-    assert table_counts["usda_snap:SNAP FY2025 Monthly State Participation"] == 636
+    assert table_counts["usda_snap:SNAP FY2025 Monthly State Participation"] == 1944
+    assert table_counts["usda_snap:SNAP FY2026 Monthly State Participation"] == 1782
     assert (
         table_counts[
             "welshgov:Council Tax Reduction Scheme: annual report 2024 to 2025, "
@@ -3760,6 +3766,12 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     # Both district files drop the US minimum tax pair under rule 1 of #449.
     expected_period_counts["tax_year:2022"] -= 2
     expected_period_counts["tax_year:2023"] -= 2
+    # Monthly SNAP covers 53 states and territories plus the US Summary
+    # for three measures. The first six months already had 53 x 2 facts.
+    for offset in range(23):
+        year, month = divmod(2024 * 12 + 9 + offset, 12)
+        period = f"month:{year}-{month + 1:02d}"
+        expected_period_counts[period] += 162 - (106 if offset < 6 else 0)
     assert coverage["counts"]["by_period"] == expected_period_counts
     # country:NZ: 330 WFF (#209) + 5 national population (#211) + 27 Treasury
     # (#321) + 3,522 IRD I1 (#318) + 510 IRD I2 (#210) + 103 MSD (#319)
@@ -3866,7 +3878,8 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     # The filing-season tables of week 47 add 3,910, and CBO's individual
     # income tax details 3.
     # Census's PINC-08 adds 2,510.
-    assert coverage["counts"]["by_geography"]["country:0100000US"] == 20781
+    # SNAP's US Summary adds 23 months of three measures each.
+    assert coverage["counts"]["by_geography"]["country:0100000US"] == 20850
     assert coverage["counts"]["by_geography"]["statistical_scope:ssa:all_areas"] == 4
     # HUD's Picture state file puts its XX rows ("XX Missing") at a scope.
     assert (
@@ -3892,7 +3905,8 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     # the S236/BMIR cells HUD codes as missing.
     # FNS's NSLP and SBP state cash payments add 10: two programs, FY2021
     # to FY2025.
-    assert coverage["counts"]["by_geography"]["state:0400000US06"] == 475
+    # California's 12 monthly SNAP facts become 36 for FY2025 and 33 for FY2026.
+    assert coverage["counts"]["by_geography"]["state:0400000US06"] == 532
     assert (
         coverage["counts"]["by_geography"]["congressional_district:5001700US0601"]
         == 125
@@ -4080,11 +4094,13 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         "dwelling": 740723,
         "family": 2243,
         "firm": 1927,
-        "government": 42837,
-        "household": 747082,
+        # SNAP adds 1,242 monthly benefit costs and replaces 318 counts
+        # each for households and persons with 1,242 each.
+        "government": 44079,
+        "household": 748006,
         "institutional_sector": 10118,
         "pension_plan": 2,
-        "person": 745713,
+        "person": 746637,
         "return": 19048,
         "social_protection_scheme": 36,
         # chronicle#447 adds 30,222 district-file tax units: 7,200 (item 2.2),
@@ -4312,6 +4328,12 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         output_dir
         / "sources"
         / "usda-snap-fy2025-monthly-state-caseloads"
+        / "consumer_facts.jsonl"
+    ).exists()
+    assert (
+        output_dir
+        / "sources"
+        / "usda-snap-fy2026-monthly-state-caseloads"
         / "consumer_facts.jsonl"
     ).exists()
     assert (
