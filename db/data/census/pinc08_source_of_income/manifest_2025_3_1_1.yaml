@@ -9,3 +9,9 @@ files:
     sha256: b070def66742cd59c917cc5dad258ca64da1b61168cc93f5fb35b02933a2b142
     size_bytes: 17949
     fetched_at: '2026-12-29'
+    storage:
+      r2:
+        provider: r2
+        bucket: ledger-raw
+        key: raw/census_cps_asec/census-pinc08-2025-3-1-1/2025/b070def66742cd59c917cc5dad258ca64da1b61168cc93f5fb35b02933a2b142/asec2026_pinc08_3_1_1.xlsx
+        uri: r2://ledger-raw/raw/census_cps_asec/census-pinc08-2025-3-1-1/2025/b070def66742cd59c917cc5dad258ca64da1b61168cc93f5fb35b02933a2b142/asec2026_pinc08_3_1_1.xlsx
