@@ -1076,6 +1076,9 @@ SOURCE_PACKAGE_ALIASES = {
     "cbo-revenue-projections-income-by-source-2026-02": Path(
         "cbo/revenue_projections_income_by_source_2026_02"
     ),
+    "cbo-individual-income-tax-details-2026-02": Path(
+        "cbo/individual_income_tax_details_2026_02"
+    ),
     "cbo-individual-income-tax-receipts-2026-02": Path(
         "cbo/individual_income_tax_receipts_2026_02"
     ),
@@ -1232,6 +1235,10 @@ SOURCE_PACKAGE_ALIASES = {
         for week in (21, 30)
         for year in (2024, 2025)
     },
+    "soi-filing-season-week47-2023": Path("irs_soi/filing_season_week47_2023"),
+    "soi-filing-season-week47-2024": Path(
+        "irs_soi/filing_season_week47_2024_other_lines"
+    ),
     "soi-filing-season-week47-2024-eitc-total": Path(
         "irs_soi/filing_season_week47_2024"
     ),

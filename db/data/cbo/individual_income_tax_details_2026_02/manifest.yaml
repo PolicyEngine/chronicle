@@ -1,0 +1,37 @@
+source_id: cbo
+package_id: cbo-individual-income-tax-details-2026-02
+dataset: cbo_individual_income_tax_details_2026_02
+source_page: https://www.cbo.gov/data/budget-economic-data
+table: Revenue Projections, by Category, February 2026 (publisher workbook)
+registration_kind: source_facts
+provenance_notes: >-
+  CBO's workbook of revenue projections for the February 2026 baseline,
+  unchanged. The maintainer downloaded it in a browser on 2026-11-27 from the
+  link on CBO's Budget and Economic Data page, because cbo.gov answers automated
+  requests with a DataDome HTTP 403, and the browser saved it as
+  51138-2026-02-Revenue.xlsx. The file's address was not requested again from
+  here; CRS Insight IN12690 of 2026-05-06 links the same address. Its Contents
+  sheet says "This file was reposted on February 26, 2026, to correct values in
+  Tables 7a and 7b for the revenue effects of the 2025 reconciliation act", and
+  the file was last saved on 2026-02-26. Chronicle first registered it raw-only
+  (chronicle#449). Since 2026-12-24 cbo-individual-income-tax-details-2026-02
+  reads three lines of its sheet "3.Individual Income Tax Details" (billions of
+  dollars, calendar years).
+  cbo-revenue-projections-income-by-source-2026-02 reads six other lines of that
+  sheet from a CSV extract; tests/test_chronicle_449_cbo_revenue_projections.py
+  checks that each of the CSV's 84 values (six rows, 2023 to 2036), which are in
+  dollars, equals its workbook cell times 10^9, rounded to the cell's one
+  decimal.
+files:
+  2026:
+    filename: 51138-2026-02-Revenue.xlsx
+    source_url: https://www.cbo.gov/system/files/2026-02/51138-2026-02-Revenue.xlsx
+    sha256: 8f5bf6db9b40b4d997ea3932a340515f92b08e035f69e5e603e15791f3ce258c
+    size_bytes: 916083
+    fetched_at: '2026-11-27T00:00:00+00:00'
+    storage:
+      r2:
+        provider: r2
+        bucket: ledger-raw
+        key: raw/cbo/cbo-individual-income-tax-details-2026-02/2026/8f5bf6db9b40b4d997ea3932a340515f92b08e035f69e5e603e15791f3ce258c/51138-2026-02-Revenue.xlsx
+        uri: r2://ledger-raw/raw/cbo/cbo-individual-income-tax-details-2026-02/2026/8f5bf6db9b40b4d997ea3932a340515f92b08e035f69e5e603e15791f3ce258c/51138-2026-02-Revenue.xlsx
