@@ -40,5 +40,16 @@ K24 and L24 give the figures for `37_percent_or_form_8615`, with no rate
 constraint. K25 and L25 display only `**` and yield no separate facts.
 Ordinary zeros remain. Rounding can affect class sums.
 
+The IRS tabulates Table 3.4 and Historic Table 2 separately, so their
+national totals differ slightly. Use one table for each total and never
+add the two figures together.
+
+| 2023 total | Table 3.4 | Historic Table 2 |
+|---|---:|---:|
+| Returns | 160,602,107 | 159,949,000 |
+| Adjusted gross income less deficit | $15,286,017,359,000 | $15,234,086,106,000 |
+| Returns with net investment income tax | 8,104,840 | 8,100,650 |
+| Net investment income tax | $39,330,017,000 | $39,129,479,000 |
+
 The merged bundle builds Table 3.4 for tax year 2023 and includes its
 174 facts. A build for 2022 produces 176 facts.

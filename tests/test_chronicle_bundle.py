@@ -788,8 +788,9 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         # 59 add 54: no new geography or period key and no new warning.
         # Eurostat's people aged 25 to 49 by household composition and work add 24,
         # with no new geography or period key and no new warning.
-        # IRS SOI Table 3.4 adds 174 facts for tax year 2023.
-        "fact_count": 2489820,
+        # Table 3.4 adds 174 TY2023 facts. Its AMT keys displace two US
+        # totals from each district file (TY2022 and TY2023).
+        "fact_count": 2489816,
         # The same change adds 82,064 geography keys: 46,363 Scottish 2022
         # output areas (UV404), 35,673 LSOA-level keys from the DESNZ LSOA
         # workbooks (Scotland's data zones already exist), the 26 Northern
@@ -929,7 +930,10 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         # Eurostat's November 2026 tax table prints 20 cells for Belgium that the
         # two July 2026 packages hold. Eleven are revised; Chronicle keeps both
         # vintages.
-        "semantic_duplicate_key_count": 3426,
+        # Table 3.4 shares income tax after credits with Table 1.2 and two
+        # NIIT keys with Historic Table 2. Keep both tabulations as printed:
+        # 8,104,840 vs 8,100,650 returns and $39,330,017,000 vs $39,129,479,000.
+        "semantic_duplicate_key_count": 3429,
         # chronicle#310's six FSA portfolio packages (FY2026 files) and the
         # ACS 2024 S1501 state package have no 2023 artifact, so the 2023
         # bundle skips them (10 -> 17); no fact or key count moves.
@@ -1074,7 +1078,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
             assert row["semantic_fact_key"].startswith("ledger.semantic_fact.v2:")
     # The same count as the summary's and the coverage's fact_count pins.
     # Historic Table 2 adds six US EITC totals per year for 2022 and 2023.
-    assert row_count == 2489820
+    assert row_count == 2489816
     assert provenance_classes <= {
         "administrative",
         "census",
@@ -1141,7 +1145,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         "usda-snap-household-characteristics-2024",
     ]
     # Historic Table 2 adds six US EITC totals per year for 2022 and 2023.
-    assert coverage["fact_count"] == 2489820
+    assert coverage["fact_count"] == 2489816
     assert coverage["counts"]["by_source"] == {
         "bea": 446,
         "bfp_economic_outlook": 5,
@@ -1173,7 +1177,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         "ici": 12,
         "ird": 4362,
         # Historic Table 2 adds six US EITC totals per year for 2022 and 2023.
-        "irs_soi": 147928,
+        "irs_soi": 147924,
         "isc": 4,
         "jrc_euromod_be": 90,
         "kff": 52,
@@ -1761,18 +1765,18 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     # item 2.1 adds 8,622: two measures for nine AGI classes at 479 rows;
     # item 2.3 adds 14,400: 30 columns without a state twin at 480 rows.
     # chronicle#449: 54,500 district facts (436 districts), and the totals no
-    # other package gives, now 1,734 state and 21 United States facts after
-    # Table 1.4 added seven national totals in chronicle#492 and #504.
-    assert table_counts["irs_soi:Congressional District Data 2022"] == 56255
+    # other package gives, now 1,734 state and 19 United States facts after
+    # Table 3.4 supplied both AMT totals.
+    assert table_counts["irs_soi:Congressional District Data 2022"] == 56253
     assert table_counts["irs_soi:IRS SOI County Data 2022"] == 6286
     # chronicle#444: the TY2023 district file (118th Congress districts, with
     # chronicle#448's record sets and without the file's EITC total), the
     # TY2023 county file, the four filing-season snapshots beside the week 47
     # snapshot already there (34), and W-2 TY2023. The district file gives
     # 54,064 district facts (436 districts), and the totals no other package
-    # gives, now 1,836 state and 17 United States facts, after Historic Table 2
-    # gave the two education credit pairs too.
-    assert table_counts["irs_soi:Congressional District Data 2023"] == 55917
+    # gives, now 1,836 state and 15 United States facts after Table 3.4
+    # supplied both AMT totals.
+    assert table_counts["irs_soi:Congressional District Data 2023"] == 55915
     assert table_counts["irs_soi:IRS SOI County Data 2023"] == 6286
     assert table_counts["irs_soi:Filing Season Statistics Table 1"] == 7922
     assert (
@@ -3628,6 +3632,9 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         expected_period_counts[f"fiscal_year:{year}"] += 22
     # IRS combined classes remove 22 Table 1.4 and four Table 2.5 zeros.
     expected_period_counts["tax_year:2023"] -= 26
+    # Both district files drop the US minimum tax pair under rule 1 of #449.
+    expected_period_counts["tax_year:2022"] -= 2
+    expected_period_counts["tax_year:2023"] -= 2
     assert coverage["counts"]["by_period"] == expected_period_counts
     # country:NZ: 330 WFF (#209) + 5 national population (#211) + 27 Treasury
     # (#321) + 3,522 IRD I1 (#318) + 510 IRD I2 (#210) + 103 MSD (#319)
@@ -3731,7 +3738,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     # Historic Table 2's education credits add 44 (four measures at 11 rows),
     # and the TY2023 district file's four US totals of them go: 40 more.
     # Historic Table 2 adds six US EITC totals per year for 2022 and 2023.
-    assert coverage["counts"]["by_geography"]["country:0100000US"] == 14362
+    assert coverage["counts"]["by_geography"]["country:0100000US"] == 14358
     assert coverage["counts"]["by_geography"]["statistical_scope:ssa:all_areas"] == 4
     # HUD's Picture state file puts its XX rows ("XX Missing") at a scope.
     assert (
@@ -3970,11 +3977,11 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         # Historic Table 2's education credits add 44, and the TY2023 district
         # file's four US totals of them go: 40 more.
         # Historic Table 2 adds six US EITC totals per year for 2022 and 2023.
-        "tax_unit": 149233,
+        "tax_unit": 149229,
     }
     assert not coverage["duplicates"]["aggregate_fact_keys"]
-    # The same count as the summary's semantic_duplicate_key_count pin.
-    assert len(coverage["duplicates"]["semantic_fact_keys"]) == 3426
+    # Includes the three Table 3.4 pairs detailed in the summary pin.
+    assert len(coverage["duplicates"]["semantic_fact_keys"]) == 3429
     assert Counter(warning["code"] for warning in summary["warnings"]) == {
         "conflicting_geography_name_across_packages": 91,
         "duplicate_semantic_fact_key": 1,
