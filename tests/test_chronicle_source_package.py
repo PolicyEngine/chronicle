@@ -4376,11 +4376,11 @@ def test_usda_snap_fy2025_monthly_package_alias_validates_counts():
 
     assert report.valid
     assert report.counts == {
-        "record_set_count": 84,
-        "row_count": 636,
-        "measure_count": 84,
-        "source_record_count": 636,
-        "source_region_count": 84,
+        "record_set_count": 288,
+        "row_count": 1944,
+        "measure_count": 288,
+        "source_record_count": 1944,
+        "source_region_count": 288,
     }
 
 
@@ -4394,34 +4394,34 @@ def test_usda_snap_fy2025_monthly_package_builds_state_caseload_facts():
 
     assert len(cells) == 6_288
     assert validate_source_cells(cells).valid
-    assert len(facts) == 636
+    assert len(facts) == 1944
     assert validate_facts(facts).valid
     assert validate_consumer_fact_contract(facts).valid
     assert all(fact.source_cell_keys for fact in facts)
     assert all(fact.source.raw_r2_uri for fact in facts)
     assert {fact.provenance_class for fact in facts} == {"administrative"}
-    assert {fact.geography.level for fact in facts} == {"state"}
-    assert {fact.measure.unit for fact in facts} == {"count"}
+    assert {fact.geography.level for fact in facts} == {"state", "country"}
+    assert {fact.measure.unit for fact in facts} == {"count", "usd"}
     assert {fact.aggregation.method for fact in facts} == {"sum"}
     assert {fact.period.value for fact in facts} == {
         "2024-10",
         "2024-11",
         "2024-12",
-        "2025-01",
-        "2025-02",
-        "2025-03",
+        *(f"2025-{month:02d}" for month in range(1, 10)),
     }
     assert {fact.measure.concept for fact in facts} == {
         "usda_snap.monthly_participating_households",
         "usda_snap.monthly_participating_persons",
+        "usda_snap.monthly_benefits",
     }
 
     for period in {fact.period.value for fact in facts}:
-        for entity in ("household", "person"):
+        for entity in ("household", "person", "government"):
             assert (
                 sum(
                     fact.period.value == period and fact.entity.name == entity
                     for fact in facts
+                    if fact.geography.level == "state"
                 )
                 == 53
             )
@@ -4451,7 +4451,7 @@ def test_usda_snap_fy2025_monthly_package_builds_state_caseload_facts():
     assert values_by_record[tx_persons].value == 3_489_678
     assert values_by_record[tx_persons].entity.role == "snap_participant"
     assert values_by_record[tx_persons].source.source_file == (
-        "snap-zip-fy69tocurrent-6.zip!FY25.xlsx"
+        "snap-zip-fy69tocurrent-11.zip!FY25.xlsx"
     )
 
 

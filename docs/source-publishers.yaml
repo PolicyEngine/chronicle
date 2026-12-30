@@ -335,6 +335,7 @@ folders:
     publisher: USDA Food and Nutrition Service
     status: government
   usda_snap:
+    # Includes the FY2025 and FY2026 monthly participation and benefit summaries.
     publisher: USDA Food and Nutrition Service
     status: government
   voa:

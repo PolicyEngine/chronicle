@@ -74,28 +74,23 @@ def test_snap_generator_emits_only_numeric_publisher_months():
     assert package["package_id"] == SNAP_PACKAGE_ID
     assert package["fixture"] is False
     assert package["artifact"]["artifact_year"] == 2025
-    assert package["label"].endswith("through March 2025")
-    assert len(package["record_sets"]) == 84
-    assert sum(len(record_set["rows"]) for record_set in package["record_sets"]) == 636
+    assert package["label"].endswith("through September 2025")
+    assert len(package["record_sets"]) == 288
+    assert sum(len(record_set["rows"]) for record_set in package["record_sets"]) == 1944
     assert {record_set["period"] for record_set in package["record_sets"]} == {
         "2024-10",
         "2024-11",
         "2024-12",
-        "2025-01",
-        "2025-02",
-        "2025-03",
+        *(f"2025-{month:02d}" for month in range(1, 10)),
     }
-    assert all(
-        record_set["period"] not in {
-            "2025-04",
-            "2025-05",
-            "2025-06",
-            "2025-07",
-            "2025-08",
-            "2025-09",
-        }
-        for record_set in package["record_sets"]
-    )
+    partial = build_usda_snap_monthly_package(fiscal_year=2026)
+    assert len(partial["record_sets"]) == 264
+    assert {item["period"] for item in partial["record_sets"]} == {
+        "2025-10",
+        "2025-11",
+        "2025-12",
+        *(f"2026-{month:02d}" for month in range(1, 9)),
+    }
 
 
 @pytest.mark.parametrize(
