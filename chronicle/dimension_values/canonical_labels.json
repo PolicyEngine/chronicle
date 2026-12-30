@@ -3668,6 +3668,9 @@
       "Aged under 1 year": "Aged under 1 year",
       "All ages": "All ages"
     },
+    "agechild": {
+      "Y_LT6": "Less than 6 years"
+    },
     "agi_lower_usd": {
       "1": "1",
       "10000": "10000",
@@ -12705,6 +12708,11 @@
     "mvs_market_value_band": {
       "gbp_1m_to_2m": "£1,000,000 to £2,000,000",
       "gbp_2m_or_more": "£2,000,000 or more"
+    },
+    "n_child": {
+      "1": "1 child",
+      "2": "2 children",
+      "GE3": "3 children or more"
     },
     "na_item": {
       "D2": "D2",

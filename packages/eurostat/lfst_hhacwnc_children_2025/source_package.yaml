@@ -140,6 +140,8 @@ record_sets:
     expected_cell_type: number
 - <<: *residents
   record_set_id: eurostat.lfst_hhacwnc.cy2025.female.employed.by_number_of_children
+  provenance_class: survey_aggregate
+  survey_instrument: EU Labour Force Survey
   record_set_spec_id: eurostat.lfst_hhacwnc.female.employed.by_number_of_children.v1
   source_record_id_prefix: eurostat.lfst_hhacwnc.cy2025.female.employed.by_number_of_children
   entity_role: employed_private_household_resident
