@@ -6,12 +6,16 @@ from pathlib import Path
 import pytest
 import xlrd
 
-from chronicle.consumer_contract import validate_consumer_fact_contract
+from chronicle.consumer_contract import (
+    consumer_fact_row,
+    validate_consumer_fact_contract,
+)
 from chronicle.core import validate_facts
 from chronicle.source_package import load_source_package, validate_source_package
 from chronicle.sources.cells import build_source_cell_key, validate_source_cells
 
 DATA = Path(__file__).resolve().parents[1] / "db/data/irs_soi/table_3_4"
+JOINT = "37_percent_or_form_8615"
 DIMENSION = "highest_marginal_tax_rate_class"
 COLUMNS = {
     "B": "return_count",
@@ -80,26 +84,20 @@ def test_each_published_cell_and_mark(built):
                 withheld.add(address)
                 assert (key, measure) not in remaining
                 continue
-            fact = remaining.pop((key, measure))
+            expected = JOINT if stars == "**" else key
+            fact = remaining.pop((expected, measure))
             assert fact.period.value == year
-            assert fact.filters == {DIMENSION: key}
+            assert fact.filters == {DIMENSION: expected}
             assert fact.layout.groupby_dimension == DIMENSION
             assert fact.layout.table_record_kind == ("total" if row == 10 else "detail")
             assert address in {addresses[k] for k in fact.source_cell_keys}
             count = column in "BKM"
             assert fact.measure.unit == ("count" if count else "usd")
             assert fact.value == cell.value * (1 if count else 1000)
-            notes = fact.measure.concept_evidence_notes or ""
-            assert notes.count("*") == len(stars)
-            if stars:
-                footnote = next(
-                    t.strip()
-                    for t in sheet.col_values(0)
-                    if t.strip().startswith(stars + " ")
-                )
-                assert footnote in notes
             if stars == "**":
-                assert "includes Form 8615 returns" in notes
+                notes = fact.measure.concept_evidence_notes
+                assert "IRS ** combined" in notes and "Form 8615" in notes
+                assert f"{column}25" in {addresses[k] for k in fact.source_cell_keys}
     assert not remaining
     assert withheld == ({"K25", "L25"} if year == 2023 else set())
 
@@ -118,7 +116,7 @@ def test_highest_marginal_rate_labels_and_constraints(built):
             for c in fact.constraints
             if c.variable == "highest_marginal_tax_rate"
         ]
-        if row in {"All tax rates", "Form 8615"}:
+        if row in {"All tax rates", "Form 8615"} or layout.groupby_value_id == JOINT:
             assert not rates
         else:
             assert rates == [("==", int(row.split()[0]), "percent")]
@@ -156,3 +154,23 @@ def test_rejects_changed_layout(built, address):
     ]
     with pytest.raises(ValueError, match=address):
         load_source_package("soi-table-3-4").build_facts(year, cells=changed)
+
+
+def test_exported_minimum_tax_class():
+    facts = load_source_package("soi-table-3-4").build_facts(2023)
+    joint = {}
+    for fact in facts:
+        if fact.layout.measure_id not in (COLUMNS["K"], COLUMNS["L"]):
+            continue
+        row = consumer_fact_row(fact)
+        assert row["dimensions"][DIMENSION] != "37_percent"
+        if row["dimensions"][DIMENSION] != JOINT:
+            continue
+        joint[fact.layout.measure_id] = row["value"]
+        assert row["dimension_value_labels"][DIMENSION][JOINT] == (
+            "Returns by highest marginal rate: 37 percent or Form 8615"
+        )
+        assert row["universe_constraints"]["constraints"] == [
+            {"variable": DIMENSION, "operator": "==", "value": JOINT, "role": "filter"}
+        ]
+    assert joint == {COLUMNS["K"]: 11_751, COLUMNS["L"]: 546_451_000}

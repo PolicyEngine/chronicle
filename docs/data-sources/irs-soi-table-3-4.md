@@ -6,6 +6,10 @@ column E covers only modified taxable income taxed at 12 percent on returns
 whose highest marginal rate was 12 percent. Returns in higher classes may
 also have income taxed at 12 percent. This table cannot give that full amount.
 
+Chronicle reads the IRS heading differently for the top rate. No rate is
+higher than 37 percent, so column E of the 37 percent row includes all
+income taxed at 37 percent except income on Form 8615 returns.
+
 The [package](../../packages/irs_soi/table_3_4/source_package.yaml) reads the
 [2022 and 2023 workbooks](../../db/data/irs_soi/table_3_4/manifest.yaml)
 from Publication 1304. It selects the All returns block of TBL34, rows 10–25.
@@ -25,7 +29,16 @@ their highest marginal rate. H gives total income tax after credits.
 K and L give returns and amounts for alternative minimum tax, M and N for
 net investment income tax. Chronicle converts thousands of dollars to dollars.
 
-The measure evidence notes preserve `*` for small samples and `**` for combined
-data. In 2023 K24 and L24 include Form 8615 returns. K25 and L25 display
-only `**` and yield no facts. Ordinary zeros remain. The package produces
-176 facts for 2022 and 174 for 2023. Rounding can affect class sums.
+The IRS marks K14, L14, M14, N14, K25 and L25 in 2022 and K14, L14, M14
+and N14 in 2023 with a single star. The exported rows omit this mark.
+The IRS explains it as follows.
+
+> \* Estimate should be used with caution because of the small number of sample returns on which it is based.
+
+In 2023 the IRS combines rows 24 and 25 in K and L to prevent disclosure.
+K24 and L24 give the figures for `37_percent_or_form_8615`, with no rate
+constraint. K25 and L25 display only `**` and yield no separate facts.
+Ordinary zeros remain. Rounding can affect class sums.
+
+The merged bundle builds Table 3.4 for tax year 2023 and includes its
+174 facts. A build for 2022 produces 176 facts.

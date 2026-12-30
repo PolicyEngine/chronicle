@@ -2327,10 +2327,13 @@ class DeclarativeRecordSet:
         return _CombinedAGIRecordSet(**vars(spec), groups=groups)
 
 
+_Group = tuple[str, int, int] | tuple[str, int, int, str, str]
+
+
 @dataclass(frozen=True)
 class _CombinedAGIRecordSet(SourceRecordSetSpec):
     # Include the active selections in the existing layout hash.
-    groups: tuple[tuple[str, int, int], ...] = ()
+    groups: tuple[_Group, ...] = ()
 
 
 def _agi_groups(
@@ -2338,7 +2341,7 @@ def _agi_groups(
     year: int | str,
     rows: tuple[SourceRecordSetRow, ...],
     measures: tuple[SourceRecordSetMeasure, ...],
-) -> Iterator[tuple[str, int, int]]:
+) -> Iterator[_Group]:
     """Select by the published period, including when a later build pins it."""
     groups = payload["combined_agi_rows"]
     if not isinstance(groups, list) or not groups:
@@ -2348,7 +2351,10 @@ def _agi_groups(
     available = {row.row_number for row in rows if row.table_record_kind == "detail"}
     seen = set()
     for group in groups:
-        if not isinstance(group, dict) or set(group) != {"year", "measures", "rows"}:
+        fields = {"year", "measures", "rows"}
+        if payload["groupby_dimension"] != "us:statutes/26/62#adjusted_gross_income":
+            fields.update({"value_id", "label"})
+        if not isinstance(group, dict) or set(group) != fields:
             raise ValueError("combined_agi_rows requires year, measures and rows")
         period, names, span = group["year"], group["measures"], group["rows"]
         if (
@@ -2361,6 +2367,12 @@ def _agi_groups(
             or span[0] >= span[1]
         ):
             raise ValueError(f"Invalid combined_agi_rows entry: {group}")
+        if any(
+            not isinstance(group[k], str) or not group[k].strip()
+            for k in ("value_id", "label")
+            if k in group
+        ):
+            raise ValueError("Invalid combined_agi_rows class")
         start, end = span
         for name in names:
             if not isinstance(name, str) or name not in declared:
@@ -2375,7 +2387,10 @@ def _agi_groups(
             if period == year:
                 if name not in active:
                     raise ValueError(f"Inactive combined_agi_rows measure: {name}")
-                yield name, start, end
+                if "value_id" in group:
+                    yield name, start, end, group["value_id"], group["label"]
+                else:
+                    yield name, start, end
 
 
 def _combined_agi_row(rows: list[SourceRecordSetRow]) -> SourceRecordSetRow:
@@ -2433,63 +2448,40 @@ def _combined_agi_row(rows: list[SourceRecordSetRow]) -> SourceRecordSetRow:
     )
 
 
-def _table_3_4_records(
-    specs: list[SourceRecordSpec], content: bytes
-) -> list[SourceRecordSpec]:
-    """Read the marks hidden by the ordinary numeric cell parse."""
-    import xlrd
-
-    book = xlrd.open_workbook(file_contents=content, formatting_info=True)
-    if book.sheet_names() != ["TBL34"]:
-        raise ValueError("Expected the single Table 3.4 sheet TBL34")
-    sheet = book.sheet_by_index(0)
-    published = []
-    for spec in specs:
-        address = spec.selector.address
-        cell = sheet.cell(int(address[1:]) - 1, ord(address[0]) - ord("A"))
-        fmt = book.format_map[book.xf_list[cell.xf_index].format_key].format_str
-        if fmt.startswith('"** '):
-            if cell.value == 0:
-                # The zero section displays only **, with no numeric estimate.
-                continue
-            if spec.period != 2023 or address not in {"K24", "L24"}:
-                raise ValueError(f"Unknown Table 3.4 disclosure group at {address}")
-            note = (
-                "** Data combined to prevent disclosure of specific taxpayer "
-                "information. This alternative minimum tax figure includes "
-                "Form 8615 returns."
-            )
-        elif fmt.startswith('"* '):
-            note = (
-                "* Estimate should be used with caution because of the small "
-                "number of sample returns on which it is based."
-            )
-        else:
-            published.append(spec)
-            continue
-        evidence = " ".join(filter(None, (spec.concept_evidence_notes, note)))
-        published.append(replace(spec, concept_evidence_notes=evidence))
-    return published
-
-
-def _package_record_specs(
-    record_set: SourceRecordSetSpec, artifact: SourceArtifactSpec
-) -> list[SourceRecordSpec]:
+def _package_record_specs(record_set: SourceRecordSetSpec) -> list[SourceRecordSpec]:
     """Retain the rectangular source region but replace grouped cells at expansion."""
     specs = compile_source_record_set_specs(record_set)
-    if record_set.record_set_spec_id == "irs_soi.table_3_4.all_returns.v1":
-        content, *_ = artifact._artifact_content(int(record_set.period))
-        return _table_3_4_records(specs, content)
     if not isinstance(record_set, _CombinedAGIRecordSet):
         return specs
 
     rows = {r.row_number: r for r in record_set.rows}
     measures = {m.measure_id: m for m in record_set.measures}
     replacements = {}
-    for name, start, end in record_set.groups:
+    for name, start, end, *joint in record_set.groups:
         members = [rows[i] for i in range(start, end + 1)]
         measure = measures[name]
-        row = _combined_agi_row(members)
+        if joint:
+            value_id, label = joint
+            dimension = record_set.groupby_dimension
+            if any(
+                r.row_end_number is not None or r.filters != {dimension: r.value_id}
+                for r in members
+            ):
+                raise ValueError("combined_agi_rows requires single class rows")
+            headers = tuple(r.expected_row_header or r.label for r in members)
+            row = replace(
+                members[0],
+                value_id=value_id,
+                label=label,
+                filters={dimension: value_id},
+                constraints=(
+                    AggregateConstraint(dimension, "==", value_id, label=label),
+                ),
+                row_end_number=end,
+                range_label_guards=(SourceRecordSetRangeLabelGuard("A", headers),),
+            )
+        else:
+            row = _combined_agi_row(members)
         # The IRS stores the published sum first. Refuse a range if a later
         # cell is no longer a zero placeholder.
         row = replace(
@@ -2503,7 +2495,9 @@ def _package_record_specs(
             ),
         )
         note = (
-            "IRS ** combined these AGI classes to prevent disclosure: "
+            "IRS ** combined these "
+            + ("" if joint else "AGI ")
+            + "classes to prevent disclosure: "
             + ", ".join(r.label for r in members)
             + ". The split is not published."
         )
@@ -2602,7 +2596,7 @@ class SourcePackage:
         """Build atomic source-record specs for this package."""
         specs: list[SourceRecordSpec] = []
         for record_set in self.build_source_record_set_specs(year):
-            specs.extend(_package_record_specs(record_set, self.artifact))
+            specs.extend(_package_record_specs(record_set))
         return specs
 
     def build_source_records(
@@ -3309,7 +3303,7 @@ def validate_source_package(
                 )
             )
         try:
-            specs = _package_record_specs(record_set, package.artifact)
+            specs = _package_record_specs(record_set)
         except (KeyError, TypeError, ValueError) as exc:
             errors.append(
                 SourcePackageIssue(

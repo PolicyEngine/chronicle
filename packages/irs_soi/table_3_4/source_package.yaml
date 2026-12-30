@@ -12,7 +12,7 @@ artifact:
   manifest: manifest.yaml
   vintage: tax_year_{year}
   extracted_at: "2026-12-25"
-  extraction_method: xlrd whole-workbook used-range parse with IRS number format marks
+  extraction_method: xlrd whole-workbook used-range parse
 record_sets:
   - record_set_id: irs_soi.ty{year}.table_3_4.all_returns
     record_set_spec_id: irs_soi.table_3_4.all_returns.v1
@@ -29,6 +29,12 @@ record_sets:
     entity_role: filing_unit
     domain: all_individual_income_tax_returns
     groupby_dimension: highest_marginal_tax_rate_class
+    combined_agi_rows:
+      - year: 2023
+        measures: [alternative_minimum_tax_returns, alternative_minimum_tax_amount]
+        rows: [24, 25]
+        value_id: 37_percent_or_form_8615
+        label: "Returns by highest marginal rate: 37 percent or Form 8615"
     rows:
       - value_id: all
         label: "All tax rates (total across highest marginal rate classes)"
@@ -328,7 +334,7 @@ record_sets:
             label: "Returns by highest marginal rate: Form 8615"
     measures:
       - measure_id: return_count
-        label: Return count for returns in this highest marginal rate class
+        label: Return count by highest marginal rate
         ordinal: 0
         column: B
         source_column_id: return_count
@@ -339,7 +345,7 @@ record_sets:
         aggregation: sum
         expected_cell_type: number
       - measure_id: adjusted_gross_income_less_deficit
-        label: Adjusted gross income less deficit for returns in this highest marginal rate class
+        label: Adjusted gross income less deficit by highest marginal rate
         ordinal: 1
         column: C
         source_column_id: adjusted_gross_income_less_deficit
@@ -351,7 +357,7 @@ record_sets:
         expected_cell_type: number
         value_scale: 1000
       - measure_id: modified_taxable_income_at_all_rates
-        label: Modified taxable income at all rates for returns in this highest marginal rate class
+        label: Modified taxable income at all rates by highest marginal rate
         ordinal: 2
         column: D
         source_column_id: modified_taxable_income_at_all_rates
@@ -367,7 +373,7 @@ record_sets:
           At marginal rate covers only that rate on those returns.
           Modified taxable income follows Publication 1304 section 6.
       - measure_id: modified_taxable_income_at_marginal_rate
-        label: Modified taxable income at marginal rate for returns in this highest marginal rate class
+        label: Modified taxable income taxed at the return's highest marginal rate
         ordinal: 3
         column: E
         source_column_id: modified_taxable_income_at_marginal_rate
@@ -383,7 +389,7 @@ record_sets:
           At marginal rate covers only that rate on those returns.
           Modified taxable income follows Publication 1304 section 6.
       - measure_id: tax_generated_at_all_rates
-        label: Tax generated at all rates for returns in this highest marginal rate class
+        label: Tax generated at all rates by highest marginal rate
         ordinal: 4
         column: F
         source_column_id: tax_generated_at_all_rates
@@ -399,7 +405,7 @@ record_sets:
           At marginal rate covers only that rate on those returns.
           Modified taxable income follows Publication 1304 section 6.
       - measure_id: tax_generated_at_marginal_rate
-        label: Tax generated at marginal rate for returns in this highest marginal rate class
+        label: Tax generated at the return's highest marginal rate
         ordinal: 5
         column: G
         source_column_id: tax_generated_at_marginal_rate
@@ -415,7 +421,7 @@ record_sets:
           At marginal rate covers only that rate on those returns.
           Modified taxable income follows Publication 1304 section 6.
       - measure_id: income_tax_after_credits
-        label: Income tax after credits for returns in this highest marginal rate class
+        label: Income tax after credits by highest marginal rate
         ordinal: 6
         column: H
         source_column_id: income_tax_after_credits
@@ -427,9 +433,9 @@ record_sets:
         expected_cell_type: number
         value_scale: 1000
       - measure_id: alternative_minimum_tax_returns
-        label: Alternative minimum tax returns for returns in this highest marginal rate class
+        label: Alternative minimum tax returns by highest marginal rate
         ordinal: 7
-        column: K
+        column_by_year: {2022: K, 2023: K}
         source_column_id: alternative_minimum_tax_returns
         expected_column_header_row: 6
         expected_column_header: "Number of\nreturns"
@@ -438,9 +444,9 @@ record_sets:
         aggregation: sum
         expected_cell_type: number
       - measure_id: alternative_minimum_tax_amount
-        label: Alternative minimum tax amount for returns in this highest marginal rate class
+        label: Alternative minimum tax amount by highest marginal rate
         ordinal: 8
-        column: L
+        column_by_year: {2022: L, 2023: L}
         source_column_id: alternative_minimum_tax_amount
         expected_column_header_row: 6
         expected_column_header: "Amount"
@@ -450,7 +456,7 @@ record_sets:
         expected_cell_type: number
         value_scale: 1000
       - measure_id: net_investment_income_tax_returns
-        label: Net investment income tax returns for returns in this highest marginal rate class
+        label: Net investment income tax returns by highest marginal rate
         ordinal: 9
         column: M
         source_column_id: net_investment_income_tax_returns
@@ -461,7 +467,7 @@ record_sets:
         aggregation: sum
         expected_cell_type: number
       - measure_id: net_investment_income_tax_amount
-        label: Net investment income tax amount for returns in this highest marginal rate class
+        label: Net investment income tax amount by highest marginal rate
         ordinal: 10
         column: N
         source_column_id: net_investment_income_tax_amount
