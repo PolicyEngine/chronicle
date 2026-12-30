@@ -103,8 +103,8 @@ record_sets:
       refers to the past 12 months at the interview, in 2024 inflation-adjusted dollars. It
       covers household members aged 15 and over. Households report this income. It does not
       measure agency payments. SSI is not federally administered in Puerto Rico, so answers
-      there probably do not mean the same; Puerto Rico''s estimate is separate from the United
-      States total.'
+      there probably do not mean the same as in the United States; Puerto Rico''s estimate
+      is separate from the United States total.'
   geography_id: 0100000US
   geography_level: country
   geography_name: United States

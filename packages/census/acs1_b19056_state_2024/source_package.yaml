@@ -108,8 +108,9 @@ record_sets:
     notes: 'Single-year estimate from interviews throughout 2024. Universe: Households. Income
       refers to the past 12 months at the interview. It covers household members aged 15 and
       over. Households report this income. It does not measure agency payments. SSI is not
-      federally administered in Puerto Rico, so answers there probably do not mean the same;
-      Puerto Rico''s estimate is separate from the United States total.'
+      federally administered in Puerto Rico, so answers there probably do not mean the same
+      as in the United States; Puerto Rico''s estimate is separate from the United States
+      total.'
   geography_id: 0100000US
   geography_level: country
   geography_name: United States

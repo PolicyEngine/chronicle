@@ -51,8 +51,8 @@ record_sets:
     notes: 'Single-year estimate from interviews throughout 2024. Universe: Households. Income
       refers to the past 12 months at the interview, in 2024 inflation-adjusted dollars. It
       covers household members aged 15 and over. Self-employment income is net of business
-      expenses, from farm and nonfarm work. A loss lowers the total; Puerto Rico''s estimate
-      is separate from the United States total.'
+      expenses, from farm and nonfarm work. Losses lower the aggregate dollars; Puerto Rico''s
+      estimate is separate from the United States total.'
   geography_id: 0100000US
   geography_level: country
   geography_name: United States

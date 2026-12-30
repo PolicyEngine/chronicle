@@ -972,7 +972,8 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         # artifact either (42 -> 43).
         # SNAP household characteristics cover FY2024 only, and six more ACS
         # 2024 packages have no 2023 artifact (43 -> 50).
-        # Twelve owner-cost packages also require 2024.
+        # Twelve owner-cost packages also require 2024 (50 -> 62), and so do 28
+        # packages on household income by type (62 -> 90).
         "skipped_source_count": 90,
         # chronicle#381 adds the Gambling Commission, and chronicle#420 item 13
         # Registers of Scotland. The US poverty gap packages add FNS (usda_fns)

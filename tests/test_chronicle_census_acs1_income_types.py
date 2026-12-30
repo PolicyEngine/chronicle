@@ -37,12 +37,27 @@ NATIONAL = {
 #: What each type of income covers, by the last digit of its two tables.
 COVERS = {
     "2": (),
-    "3": ("net of business expenses", "A loss lowers the total"),
-    "4": ("net royalties", "estates and trusts", "Rental losses"),
-    "5": ("Railroad Retirement", "Households report", "agency payments"),
-    "6": ("Households report", "agency payments", "not federally administered"),
-    "7": ("cash", "TANF", "excludes SNAP and SSI"),
-    "9": ("survivor and disability pensions", "401(k)s", "excludes Social Security"),
+    "3": (
+        "Self-employment income is net of business expenses",
+        "Losses lower the aggregate dollars",
+    ),
+    "4": (
+        "one group, with net royalties and payments from estates and trusts",
+        "Rental losses reduce net rental income",
+    ),
+    "5": ("includes U.S. Railroad Retirement", "does not measure agency payments"),
+    "6": (
+        "does not measure agency payments",
+        "SSI is not federally administered in Puerto Rico",
+    ),
+    "7": (
+        "cash payments, from TANF and general assistance, and excludes SNAP and SSI",
+    ),
+    "9": (
+        "includes survivor and disability pensions and regular payments from IRAs "
+        "and 401(k)s",
+        "It excludes Social Security",
+    ),
 }
 
 
