@@ -269,11 +269,12 @@ def test_source_stats_reads_an_initialized_store(monkeypatch, capsys, tmp_path):
 def test_append_path_scripts_load_nothing_from_the_repository_packages(tmp_path):
     """Import every append-path script the way its callers do and list modules.
 
-    The scripts run with ``scripts/`` on ``sys.path`` and the repository root
-    off it (the gate sets ``PYTHONPATH`` to the base checkout's ``scripts/``
-    and runs from the runner's temp directory; the resolver runs the staged
-    generator by path). ``-I`` drops the environment and the current directory
-    from ``sys.path``; the scripts directory is added back explicitly.
+    The resolver runs the staged generator by path, so ``scripts/`` is on
+    ``sys.path`` and the current directory is off it. The append gate starts
+    with ``python -I`` and loads ``receipt_pins.py`` by path; adding the
+    scripts directory here covers the wider of the two. ``-I`` drops the
+    environment and the current directory from ``sys.path``; the scripts
+    directory is added back explicitly.
     """
     probe = (
         "import json, sys\n"

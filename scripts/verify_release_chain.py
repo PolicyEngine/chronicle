@@ -15,20 +15,33 @@ from __future__ import annotations
 import argparse
 import pathlib
 import sys
+import types
 from datetime import datetime
 from typing import Any
 
 import receipt.release_chain as _receipt
 from receipt.snapshot import SnapshotError, TreeSnapshot
 
-try:
-    from receipt_pins import LEDGER_SPEC
-except ModuleNotFoundError as exc:
-    if exc.name != "receipt_pins":
-        raise
-    # The test suite copies the legacy three-script surface into temporary
-    # repositories. The editable consumer tree remains the sole pin owner.
-    from scripts.receipt_pins import LEDGER_SPEC
+
+def _load_receipt_pins() -> types.ModuleType:
+    """Load the trust pins from ``receipt_pins.py`` beside this file, by path.
+
+    CI starts this script with ``python -I``, which keeps its directory off
+    ``sys.path``, so no other module in ``scripts/`` can stand in for one this
+    script imports. The pins are compiled from their source rather than
+    imported, so a ``__pycache__`` entry cannot stand in for them. The append
+    gate, ``scripts/check_thesis_facts_append.py``, loads them the same way.
+    """
+
+    path = pathlib.Path(__file__).resolve().with_name("receipt_pins.py")
+    module = types.ModuleType("receipt_pins")
+    module.__file__ = str(path)
+    code = compile(path.read_bytes(), str(path), "exec", dont_inherit=True)
+    exec(code, module.__dict__)
+    return module
+
+
+LEDGER_SPEC = _load_receipt_pins().LEDGER_SPEC
 
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]

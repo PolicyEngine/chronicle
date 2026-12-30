@@ -20,11 +20,16 @@ jobs:
         if: >-
           github.event_name == 'push' &&
           github.ref == 'refs/heads/codex/thesis-ledger-facts'
-        # Runs in the repo's hash-locked env: the verifier may import
-        # packaged dependencies (receipt) once the consumption shims land.
+        # Runs in the repo's hash-locked env: the verifier imports the
+        # packaged receipt. The env does not install this project, so the
+        # checkout's root is not on sys.path, and `python -I` keeps scripts/
+        # off it too: no other module in either can stand in for one the
+        # verifier imports. It loads scripts/receipt_pins.py by path.
+        # `uv run --no-sync` keeps uv from installing the project again;
+        # the steps below install it for the tests.
         run: |
-          uv sync --locked --no-dev
-          uv run --locked --no-dev python scripts/verify_release_chain.py --full
+          uv sync --locked --no-dev --no-install-project
+          uv run --no-sync python -I scripts/verify_release_chain.py --full
 
       - name: Set up Python
         uses: actions/setup-python@v5

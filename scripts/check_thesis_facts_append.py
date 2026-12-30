@@ -44,21 +44,34 @@ import stat
 import subprocess
 import sys
 import tempfile
+import types
 from collections.abc import Iterator
 from typing import Any
 
 import receipt.append_gate as _receipt
 from receipt.release_chain import MANIFEST_RE, ReleaseChainError
 
-try:
-    from receipt_pins import APPEND_GATE_SPEC
-except ModuleNotFoundError as exc:
-    if exc.name != "receipt_pins":
-        raise
-    # The test suite copies the legacy three-script surface into temporary
-    # repositories. The editable consumer tree remains the sole pin owner.
-    from scripts.receipt_pins import APPEND_GATE_SPEC
 
+def _load_receipt_pins() -> types.ModuleType:
+    """Load the trust pins from ``receipt_pins.py`` beside this file, by path.
+
+    The append workflow starts this script with ``python -I``, which keeps its
+    directory off ``sys.path``. No other module in ``scripts/`` can then stand
+    in for one this script imports, such as a ``tempfile.py`` or a
+    ``receipt/`` package. The pins are compiled from their source here rather
+    than imported, so a ``__pycache__`` entry cannot stand in for them either.
+    ``scripts/verify_release_chain.py`` loads them the same way.
+    """
+
+    path = pathlib.Path(__file__).resolve().with_name("receipt_pins.py")
+    module = types.ModuleType("receipt_pins")
+    module.__file__ = str(path)
+    code = compile(path.read_bytes(), str(path), "exec", dont_inherit=True)
+    exec(code, module.__dict__)
+    return module
+
+
+APPEND_GATE_SPEC = _load_receipt_pins().APPEND_GATE_SPEC
 
 CODE_ROOT = pathlib.Path(__file__).resolve().parents[1]
 RELEASE_MANIFEST_PREFIX = APPEND_GATE_SPEC.release_manifest_prefix

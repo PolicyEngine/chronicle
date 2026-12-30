@@ -382,6 +382,7 @@ def test_a_rewritten_prefix_line_is_detected(tmp_path):
         "check_thesis_facts_append.py",
         "canonical_json.py",
         "verify_release_chain.py",
+        "receipt_pins.py",
     ):
         (scripts_dir / name).write_text((ROOT / "scripts" / name).read_text())
 
