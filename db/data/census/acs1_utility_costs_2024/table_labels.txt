@@ -1,0 +1,34 @@
+Table ID|Line|Indent|Unique ID|Label|Title|Universe|Type
+B25132|1.0|0|B25132_001|Total|Monthly Electricity Costs|Occupied housing units|int
+B25132|2.0|1|B25132_002|Not charged, not used, or payment included in other fees|Monthly Electricity Costs|Occupied housing units|int
+B25132|3.0|1|B25132_003|Charged for electricity|Monthly Electricity Costs|Occupied housing units|int
+B25132|4.0|2|B25132_004|Less than $50|Monthly Electricity Costs|Occupied housing units|int
+B25132|5.0|2|B25132_005|$50 to $99|Monthly Electricity Costs|Occupied housing units|int
+B25132|6.0|2|B25132_006|$100 to $149|Monthly Electricity Costs|Occupied housing units|int
+B25132|7.0|2|B25132_007|$150 to $199|Monthly Electricity Costs|Occupied housing units|int
+B25132|8.0|2|B25132_008|$200 to $249|Monthly Electricity Costs|Occupied housing units|int
+B25132|9.0|2|B25132_009|$250 or more|Monthly Electricity Costs|Occupied housing units|int
+B25133|1.0|0|B25133_001|Total|Monthly Gas Costs|Occupied housing units|int
+B25133|2.0|1|B25133_002|Not charged, not used, or payment included in other fees|Monthly Gas Costs|Occupied housing units|int
+B25133|3.0|1|B25133_003|Charged for gas|Monthly Gas Costs|Occupied housing units|int
+B25133|4.0|2|B25133_004|Less than $25|Monthly Gas Costs|Occupied housing units|int
+B25133|5.0|2|B25133_005|$25 to $49|Monthly Gas Costs|Occupied housing units|int
+B25133|6.0|2|B25133_006|$50 to $74|Monthly Gas Costs|Occupied housing units|int
+B25133|7.0|2|B25133_007|$75 to $99|Monthly Gas Costs|Occupied housing units|int
+B25133|8.0|2|B25133_008|$100 to $149|Monthly Gas Costs|Occupied housing units|int
+B25133|9.0|2|B25133_009|$150 or more|Monthly Gas Costs|Occupied housing units|int
+B25134|1.0|0|B25134_001|Total|Annual Water and Sewer Costs|Occupied housing units|int
+B25134|2.0|1|B25134_002|Not charged or payment included in other fees|Annual Water and Sewer Costs|Occupied housing units|int
+B25134|3.0|1|B25134_003|Charged for water and sewer|Annual Water and Sewer Costs|Occupied housing units|int
+B25134|4.0|2|B25134_004|Less than $125|Annual Water and Sewer Costs|Occupied housing units|int
+B25134|5.0|2|B25134_005|$125 to $249|Annual Water and Sewer Costs|Occupied housing units|int
+B25134|6.0|2|B25134_006|$250 to $499|Annual Water and Sewer Costs|Occupied housing units|int
+B25134|7.0|2|B25134_007|$500 to $749|Annual Water and Sewer Costs|Occupied housing units|int
+B25134|8.0|2|B25134_008|$750 to $999|Annual Water and Sewer Costs|Occupied housing units|int
+B25134|9.0|2|B25134_009|$1,000 or more|Annual Water and Sewer Costs|Occupied housing units|int
+B25135|1.0|0|B25135_001|Total|Annual Other Fuel Costs|Occupied housing units|int
+B25135|2.0|1|B25135_002|Not charged, not used, or payment included in other fees|Annual Other Fuel Costs|Occupied housing units|int
+B25135|3.0|1|B25135_003|Charged for other fuels|Annual Other Fuel Costs|Occupied housing units|int
+B25135|4.0|2|B25135_004|Less than $250|Annual Other Fuel Costs|Occupied housing units|int
+B25135|5.0|2|B25135_005|$250 to $749|Annual Other Fuel Costs|Occupied housing units|int
+B25135|6.0|2|B25135_006|$750 or more|Annual Other Fuel Costs|Occupied housing units|int
