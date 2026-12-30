@@ -1143,6 +1143,13 @@ SOURCE_PACKAGE_ALIASES = {
     "census-p60-290-table-1-opm": Path("census/p60_290_1"),
     "census-p60-290-table-4-spm": Path("census/p60_290_4"),
     "census-p60-290-table-6-spm-elements": Path("census/p60_290_6"),
+    **{
+        f"census-pinc08-{year}-{code.replace('_', '-')}": Path(
+            f"census/pinc08_{year}_{code}"
+        )
+        for year in (2024, 2025)
+        for code in ("1_1_1", "2_1_1", "3_1_1", "1_3_1", "1_8_1")
+    },
     "census-pep-county-population-2024": Path("census/pep_county_2024"),
     "census-pep-2024-national-age-sex": Path("census/pep_2024_national_age_sex"),
     "census-pep-2025-national-age-sex": Path("census/pep_2025_national_age_sex"),

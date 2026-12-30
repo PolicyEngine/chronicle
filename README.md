@@ -709,7 +709,7 @@ normalized_fact = convert_units(fact, 1000, "count")
 | Source | Coverage | Description |
 |--------|----------|-------------|
 | IRS SOI | National, state, AGI brackets | Tax return aggregates |
-| Census | Demographics, poverty, districts | Population statistics |
+| Census | Demographics, poverty, districts, [income by source](docs/data-sources/census-pinc08.md) | Population statistics |
 | BLS | Labor market and price data | Employment and index series |
 | CBO | Federal projections | Budget and economic projections |
 | SSA/SSI | National and state programs | Social Security data |

@@ -1,0 +1,11 @@
+source_id: census_cps_asec
+package_id: census-pinc08-2024-1-8-1
+publisher: U.S. Census Bureau
+table: PINC-08. Source of Income in 2024
+files:
+  2024:
+    filename: asec2025_pinc08_1_8_1.xlsx
+    source_url: https://www2.census.gov/programs-surveys/cps/tables/pinc-08/2025/pinc08_1_8_1.xlsx
+    sha256: d4ddccefee3aa41132d2c0352c062556ada392f350c2f4086383cfe80cdac6f1
+    size_bytes: 17752
+    fetched_at: '2026-12-29'
