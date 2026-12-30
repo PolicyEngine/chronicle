@@ -32,6 +32,8 @@ SUPPORT = {
     # names it under regression_fixtures, and test_chronicle_offline_fetch.py
     # checks its bytes.
     DATA / "usda_snap/fy69_to_current/snap-zip-fy69tocurrent-6.zip",
+    # How the ten PINC-08 workbooks were fetched and what they hold.
+    DATA / "census/pinc08_source_of_income/SOURCE.md",
 }
 
 # These specific manifest.yaml entries predate raw/uk/. Only the country
