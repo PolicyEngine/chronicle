@@ -684,12 +684,13 @@ Use [`pe-uk-source-checklist.md`](pe-uk-source-checklist.md) as the ordered
 queue for UK source-package migration against PolicyEngine UK's current target
 sources.
 
-Each `build-suite` run produces source rows/cells, source-region specs, selector
-reports, aggregate facts, a relational SQLite DB artifact, and per-stage JSON
-reports under `<output-dir>/reports`, where `<output-dir>` is the `output_dir`
-that run's JSON report prints. It also writes `datapackage.json` and
-`ro-crate-metadata.json` sidecars so the generated artifacts can be described
-with common data-package conventions while Chronicle keeps its native schema strict.
+Each `build-suite` run writes source rows/cells, source-region specs, aggregate
+facts and a relational SQLite DB artifact directly under `<output-dir>`, the
+`output_dir` that run's JSON report prints. The JSON reports for each stage, the
+selector reports among them, are under `<output-dir>/reports`. It also writes
+`datapackage.json` and `ro-crate-metadata.json` sidecars so the generated
+artifacts can be described with common data-package conventions while Chronicle
+keeps its native schema strict.
 For downstream integration, agents should use the merged year bundle after
 individual source packages pass. Build each bundle in its own fresh directory:
 concurrent agents that share an `--out` path delete each other's output.
