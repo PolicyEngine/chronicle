@@ -174,3 +174,19 @@ def test_exported_minimum_tax_class():
             {"variable": DIMENSION, "operator": "==", "value": JOINT, "role": "filter"}
         ]
     assert joint == {COLUMNS["K"]: 11_751, COLUMNS["L"]: 546_451_000}
+
+
+def test_shared_measure_concepts(built):
+    _, _, _, facts = built
+    expected = {
+        COLUMNS["B"]: "irs_soi.individual_income_tax_returns",
+        COLUMNS["C"]: "us:statutes/26/62#adjusted_gross_income",
+        COLUMNS["K"]: "irs_soi.returns_with_alternative_minimum_tax",
+        COLUMNS["L"]: "irs_soi.alternative_minimum_tax",
+        COLUMNS["M"]: "irs_soi.returns_with_net_investment_income_tax",
+        COLUMNS["N"]: "irs_soi.net_investment_income_tax",
+    }
+    for fact in facts:
+        measure = fact.layout.measure_id
+        if measure in expected:
+            assert fact.measure.concept == expected[measure]
