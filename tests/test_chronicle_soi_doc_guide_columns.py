@@ -1150,9 +1150,10 @@ def test_congressional_district_us_row_is_a_subset_of_historic_table_2(
         HT2_TO_DISTRICT_IDS.get(measure_id, measure_id) for measure_id in pairs
     } & set(us_facts)
     # The US totals that no other package gives: Table 1.4 supplies four in
-    # chronicle#492 and three in #504, and Historic Table 2 gives the two
-    # education credit pairs for TY2023 only.
-    assert len(us_facts) == {2022: 21, 2023: 17}[year]
+    # chronicle#492 and three in #504, Table 3.4 supplies the two for the
+    # alternative minimum tax, and Historic Table 2 gives the two education
+    # credit pairs for TY2023 only.
+    assert len(us_facts) == {2022: 19, 2023: 15}[year]
     assert {
         measure_id: round(cd / ht2_value, 4)
         for measure_id, (cd, ht2_value) in pairs.items()
