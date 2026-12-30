@@ -1,0 +1,1 @@
+Raw artifact scans now report read errors for requested files in listable but inaccessible directories, including requests through directory links and custom filenames. A manifest link with an overlong target is listed as skipped and the scan continues.

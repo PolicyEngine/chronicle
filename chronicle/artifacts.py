@@ -753,11 +753,20 @@ def publish_derived_artifacts(
 
 def _scan_manifests(root: Path, pattern: str) -> tuple[list[Path], tuple[str, ...]]:
     """Keep the selected scan intact and report other manifest YAML files."""
-    selected = list(root.rglob(pattern))
-    parts = Path(pattern).parts
-    # Path.match cannot reliably handle parent traversal or recursive globs.
-    # If the directory match is uncertain, err on the side of reading the file.
-    fallback = parts[-1] if ".." in parts or "**" in parts else pattern
+    name = Path(pattern).name
+    # Literal lookups can silently miss a file in a listable directory
+    # without search permission. Force a directory listing for the last
+    # component and let rglob handle the original directory pattern,
+    # including explicit links, ".." and "**".
+    if (
+        name
+        and name != ".."
+        and pattern.endswith(name)
+        and not any(char in name for char in "*?[")
+    ):
+        selected = [path for path in root.rglob(pattern + "*") if path.match(name)]
+    else:
+        selected = list(root.rglob(pattern))
 
     def unreadable_id(path: Path) -> Path:
         # A selected path may spell the same directory with "..".
@@ -784,14 +793,11 @@ def _scan_manifests(root: Path, pattern: str) -> tuple[list[Path], tuple[str, ..
         except PermissionError:
             if unreadable_id(path) in matched:
                 continue
-            # A literal rglob can miss entries in a listable directory.
-            if path.relative_to(root).match(fallback):
-                selected.append(path)
-                continue
         except OSError as error:
             if error.errno in {errno.ENOENT, errno.ENOTDIR, errno.EBADF, errno.ELOOP}:
                 continue
-            raise
+            if error.errno != errno.ENAMETOOLONG:
+                raise
         else:
             if not stat.S_ISREG(info.st_mode) or (info.st_dev, info.st_ino) in matched:
                 continue

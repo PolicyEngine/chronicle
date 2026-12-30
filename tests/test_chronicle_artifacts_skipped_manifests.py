@@ -209,3 +209,42 @@ def test_manifest_symlink_loop_is_ignored(manifests):
     assert report.valid
     assert report.counts["artifact_count"] == 1
     assert report.skipped_manifests == ("ird/ird-wff/manifest-nz.yaml",)
+
+
+@pytest.mark.skipif(os.geteuid() == 0, reason="Root can enter a mode 0400 directory")
+@pytest.mark.parametrize(
+    "pattern, filename",
+    [
+        ("link/manifest.yaml", "manifest.yaml"),
+        ("source.yaml", "source.yaml"),
+        ("ird/**/ird-wff/manifest.yaml", "manifest.yaml"),
+        ("ird/../ird/ird-wff/manifest*.yaml", "manifest-nz.yaml"),
+    ],
+)
+def test_locked_selection_reports_one_read_error(tmp_path, pattern, filename):
+    folder = tmp_path / "ird/ird-wff"
+    folder.mkdir(parents=True)
+    (tmp_path / "link").symlink_to(folder, target_is_directory=True)
+    (folder / filename).touch()
+    (folder / "manifest-other.yml").touch()
+    folder.chmod(0o400)
+    try:
+        report = inventory_source_artifacts(tmp_path, manifest_filename=pattern)
+    finally:
+        folder.chmod(0o700)
+    (error,) = report.errors
+    assert error.startswith("Could not read ")
+    assert f"/{filename}:" in error
+    assert report.skipped_manifests == ("ird/ird-wff/manifest-other.yml",)
+
+
+def test_oversized_link_target_is_skipped(manifests):
+    root, _ = manifests
+    (root / "manifest-long.yaml").symlink_to("x" * 256)
+    report = inventory_source_artifacts(root)
+    assert report.valid
+    assert report.counts["artifact_count"] == 1
+    assert report.skipped_manifests == (
+        "ird/ird-wff/manifest-nz.yaml",
+        "manifest-long.yaml",
+    )
