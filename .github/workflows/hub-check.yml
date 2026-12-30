@@ -1,0 +1,43 @@
+name: Join check (test copy)
+
+# Test-only branches named hub-tests/*. Never merged.
+on:
+  push:
+    branches: ["hub-tests/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      LEDGER_SOURCE_ARTIFACT_FETCH: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - run: uv sync --locked --all-extras
+      - run: uv run ruff check chronicle policyengine_chronicle db scripts tests
+      - run: >
+          uv run pytest -q --durations=10
+          tests/test_db_data_manifest_integrity.py
+          tests/test_chronicle_snap_monthly_fy2025_fy2026.py
+          tests/test_chronicle_offline_fetch.py
+          tests/test_etl_admin_packages.py
+          tests/test_source_publishers.py
+          tests/test_chronicle_artifacts.py
+          tests/test_chronicle_artifacts_skipped_manifests.py
+          tests/test_chronicle_census_acs1_household_type.py
+          tests/test_chronicle_soi_table_1_2.py
+          tests/test_chronicle_facts_only.py
+          tests/test_chronicle_consumer_contract.py
+      - run: >
+          uv run pytest -q --durations=10 tests/test_chronicle_source_package.py
+          tests/test_dimension_value_register.py tests/test_source_package_alias_drift.py
+          tests/test_source_eurostat_lfst_hhaceday_2025.py tests/test_source_eurostat_lfst_hhacwnc_children_2025.py
