@@ -70,6 +70,7 @@ def test_only_adult_by_number_of_children(tmp_path):
         assert {c.variable: c.value for c in fact.constraints} == fact.filters
         assert fact.layout.table_record_kind == "detail"
         assert fact.measure.concept == "eurostat.lfst_hhaceday.population"
+        assert fact.measure.source_concept == "eurostat.lfst_hhaceday.THS_PER"
         assert (fact.measure.unit, fact.aggregation.method) == ("count", "sum")
         assert fact.entity.name == "person"
         assert fact.entity.role == "private_household_resident"

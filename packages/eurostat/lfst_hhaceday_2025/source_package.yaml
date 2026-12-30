@@ -120,7 +120,7 @@ record_sets:
     expected_column_header_row: 1
     expected_column_header: value
     concept: eurostat.lfst_hhaceday.population
-    source_concept: eurostat.lfst_hhaceday.A1_CH
+    source_concept: eurostat.lfst_hhaceday.THS_PER
     concept_relation: source_label
     concept_authority: eurostat
     concept_evidence_url: https://ec.europa.eu/eurostat/databrowser/view/lfst_hhaceday/default/table?lang=en
