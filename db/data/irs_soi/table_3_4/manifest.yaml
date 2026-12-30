@@ -9,7 +9,6 @@ files:
     sha256: 8d19815d2ddff3b932d4c7eebd9310ff68320f9ee56cdc514a236b084aa547d8
     size_bytes: 46592
     fetched_at: '2026-12-25'
-    # Canonical storage address only. Remote presence has not been verified.
     storage:
       r2:
         provider: r2
@@ -22,7 +21,6 @@ files:
     sha256: 12af304fa3a999b1591a1358e8879e950cc64ba3cc9661ecaaaf21bbe5b2598a
     size_bytes: 47104
     fetched_at: '2026-12-25'
-    # Canonical storage address only. Remote presence has not been verified.
     storage:
       r2:
         provider: r2
