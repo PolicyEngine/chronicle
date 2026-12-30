@@ -219,8 +219,8 @@ With the same Chronicle version and Python and SQLite builds, identical inputs
 write a byte-identical `ledger.db`. You can then compare a rebuilt suite's
 `ledger.db`, `datapackage.json` and `ro-crate-metadata.json` with the published
 files by sha256.
-This release changed the order of rows in `ledger.db`, so the same inputs can
-give a different sha256 across Chronicle versions. (The SQLite file header
+Another version of Chronicle can write the rows in `ledger.db` in a different
+order, so the same inputs can give a different sha256. (The SQLite file header
 records the library version that wrote it.) Writing
 `ledger.db` never reads the clock:
 `ledger_builds.created_at` is taken from
@@ -710,6 +710,8 @@ normalized_fact = convert_units(fact, 1000, "count")
 |--------|----------|-------------|
 | IRS SOI | National, state, AGI brackets | Tax return aggregates |
 | Census | Demographics, poverty, districts, [income by source](docs/data-sources/census-pinc08.md) | Population statistics |
+| [Census ACS household income by type](docs/data-sources/census-acs1-income-types.md) | US and states, 2024 | Household counts and aggregate dollars for seven income types |
+| [Census ACS owner costs](docs/data-sources/census-acs1-owner-costs.md) | US and states, 2024 | Tenure, loans, property taxes, insurance and association fees |
 | BLS | Labor market and price data | Employment and index series |
 | CBO | Federal projections | Budget and economic projections |
 | SSA/SSI | National and state programs | Social Security data |

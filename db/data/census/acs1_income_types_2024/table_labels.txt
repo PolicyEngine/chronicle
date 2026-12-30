@@ -1,0 +1,29 @@
+Table ID|Line|Indent|Unique ID|Label|Title|Universe|Type
+B19052|1.0|0|B19052_001|Total:|Wage or Salary Income in the Past 12 Months for Households|Households|int
+B19052|2.0|1|B19052_002|With wage or salary income|Wage or Salary Income in the Past 12 Months for Households|Households|int
+B19052|3.0|1|B19052_003|No wage or salary income|Wage or Salary Income in the Past 12 Months for Households|Households|int
+B19053|1.0|0|B19053_001|Total:|Self-Employment Income in the Past 12 Months for Households|Households|int
+B19053|2.0|1|B19053_002|With self-employment income|Self-Employment Income in the Past 12 Months for Households|Households|int
+B19053|3.0|1|B19053_003|No self-employment income|Self-Employment Income in the Past 12 Months for Households|Households|int
+B19054|1.0|0|B19054_001|Total:|Interest, Dividends, or Net Rental Income in the Past 12 Months for Households|Households|int
+B19054|2.0|1|B19054_002|With interest, dividends, or net rental income|Interest, Dividends, or Net Rental Income in the Past 12 Months for Households|Households|int
+B19054|3.0|1|B19054_003|No interest, dividends, or net rental income|Interest, Dividends, or Net Rental Income in the Past 12 Months for Households|Households|int
+B19055|1.0|0|B19055_001|Total:|Social Security Income in the Past 12 Months for Households|Households|int
+B19055|2.0|1|B19055_002|With Social Security income|Social Security Income in the Past 12 Months for Households|Households|int
+B19055|3.0|1|B19055_003|No Social Security income|Social Security Income in the Past 12 Months for Households|Households|int
+B19056|1.0|0|B19056_001|Total:|Supplemental Security Income (SSI) in the Past 12 Months for Households|Households|int
+B19056|2.0|1|B19056_002|With Supplemental Security Income (SSI)|Supplemental Security Income (SSI) in the Past 12 Months for Households|Households|int
+B19056|3.0|1|B19056_003|No Supplemental Security Income (SSI)|Supplemental Security Income (SSI) in the Past 12 Months for Households|Households|int
+B19057|1.0|0|B19057_001|Total:|Public Assistance Income in the Past 12 Months for Households|Households|int
+B19057|2.0|1|B19057_002|With public assistance income|Public Assistance Income in the Past 12 Months for Households|Households|int
+B19057|3.0|1|B19057_003|No public assistance income|Public Assistance Income in the Past 12 Months for Households|Households|int
+B19059|1.0|0|B19059_001|Total:|Retirement Income in the Past 12 Months for Households|Households|int
+B19059|2.0|1|B19059_002|With retirement income|Retirement Income in the Past 12 Months for Households|Households|int
+B19059|3.0|1|B19059_003|No retirement income|Retirement Income in the Past 12 Months for Households|Households|int
+B19062|1.0|0|B19062_001|Aggregate wage or salary income in the past 12 months (in 2024 inflation-adjusted dollars)|Aggregate Wage or Salary Income in the Past 12 Months (in 2024 Inflation-Adjusted Dollars) for Households|Households|int
+B19063|1.0|0|B19063_001|Aggregate self-employment income in the past 12 months (in 2024 inflation-adjusted dollars)|Aggregate Self-Employment Income in the Past 12 Months (in 2024 Inflation-Adjusted Dollars) for Households|Households|int
+B19064|1.0|0|B19064_001|Aggregate interest, dividends, or net rental income in the past 12 months (in 2024 inflation-adjusted dollars)|Aggregate Interest, Dividends, or Net Rental Income in the Past 12 Months (in 2024 Inflation-Adjusted Dollars) for Households|Households|int
+B19065|1.0|0|B19065_001|Aggregate Social Security income in the past 12 months (in 2024 inflation-adjusted dollars)|Aggregate Social Security Income in the Past 12 Months (in 2024 Inflation-Adjusted Dollars) for Households|Households|int
+B19066|1.0|0|B19066_001|Aggregate Supplemental Security Income (SSI) in the past 12 months (in 2024 inflation-adjusted dollars)|Aggregate Supplemental Security Income (SSI) in the Past 12 Months (in 2024 Inflation-Adjusted Dollars) for Households|Households|int
+B19067|1.0|0|B19067_001|Aggregate public assistance income in the past 12 months (in 2024 inflation-adjusted dollars)|Aggregate Public Assistance Income in the Past 12 Months (in 2024 Inflation-Adjusted Dollars) for Households|Households|int
+B19069|1.0|0|B19069_001|Aggregate retirement income in the past 12 months (in 2024 inflation-adjusted dollars)|Aggregate Retirement Income in the Past 12 Months (in 2024 Inflation-Adjusted Dollars) for Households|Households|int

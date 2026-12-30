@@ -1076,6 +1076,9 @@ SOURCE_PACKAGE_ALIASES = {
     "cbo-revenue-projections-income-by-source-2026-02": Path(
         "cbo/revenue_projections_income_by_source_2026_02"
     ),
+    "cbo-individual-income-tax-details-2026-02": Path(
+        "cbo/individual_income_tax_details_2026_02"
+    ),
     "cbo-individual-income-tax-receipts-2026-02": Path(
         "cbo/individual_income_tax_receipts_2026_02"
     ),
@@ -1116,6 +1119,46 @@ SOURCE_PACKAGE_ALIASES = {
             ("b19001", "national"),
             ("b19001", "state"),
             ("b19001", "district"),
+            ("b19052", "national"),
+            ("b19052", "state"),
+            ("b19053", "national"),
+            ("b19053", "state"),
+            ("b19054", "national"),
+            ("b19054", "state"),
+            ("b19055", "national"),
+            ("b19055", "state"),
+            ("b19056", "national"),
+            ("b19056", "state"),
+            ("b19057", "national"),
+            ("b19057", "state"),
+            ("b19059", "national"),
+            ("b19059", "state"),
+            ("b19062", "national"),
+            ("b19062", "state"),
+            ("b19063", "national"),
+            ("b19063", "state"),
+            ("b19064", "national"),
+            ("b19064", "state"),
+            ("b19065", "national"),
+            ("b19065", "state"),
+            ("b19066", "national"),
+            ("b19066", "state"),
+            ("b19067", "national"),
+            ("b19067", "state"),
+            ("b19069", "national"),
+            ("b19069", "state"),
+            ("b25003", "national"),
+            ("b25003", "state"),
+            ("b25081", "national"),
+            ("b25081", "state"),
+            ("b25090", "national"),
+            ("b25090", "state"),
+            ("b25102", "national"),
+            ("b25102", "state"),
+            ("b25141", "national"),
+            ("b25141", "state"),
+            ("b25142", "national"),
+            ("b25142", "state"),
         )
     },
     **{
@@ -1239,6 +1282,10 @@ SOURCE_PACKAGE_ALIASES = {
         for week in (21, 30)
         for year in (2024, 2025)
     },
+    "soi-filing-season-week47-2023": Path("irs_soi/filing_season_week47_2023"),
+    "soi-filing-season-week47-2024": Path(
+        "irs_soi/filing_season_week47_2024_other_lines"
+    ),
     "soi-filing-season-week47-2024-eitc-total": Path(
         "irs_soi/filing_season_week47_2024"
     ),

@@ -1,0 +1,26 @@
+source_id: census_acs
+package_id: census-acs1-b19054-national-2024
+dataset: census_acs1_b19054_national_2024
+source_page: https://api.census.gov/data/2024/acs/acs1.html
+vintage: 2024 ACS 1-year detailed tables
+reference_period: '2024'
+table: B19054 Interest, Dividends, or Net Rental Income in the Past 12 Months for
+  Households
+notes: Fetched unchanged from the U.S. Census Bureau API with a key omitted from source_url.
+  Puerto Rico is separate from the United States total.
+files:
+  2024:
+    filename: acs1_2024_B19054_us.json
+    source_url: https://api.census.gov/data/2024/acs/acs1?get=NAME,group(B19054)&for=us:1
+    sha256: 530d548115387b61c4085e4623dabff3348564fb5c50022160e8abc67b41a48b
+    size_bytes: 347
+    fetched_at: '2026-12-29'
+    source_table: ACS 2024 1-year detailed table B19054 national estimates and margins
+      of error
+    year: 2024
+    storage:
+      r2:
+        provider: r2
+        bucket: ledger-raw
+        key: raw/census_acs/census-acs1-b19054-national-2024/2024/530d548115387b61c4085e4623dabff3348564fb5c50022160e8abc67b41a48b/acs1_2024_B19054_us.json
+        uri: r2://ledger-raw/raw/census_acs/census-acs1-b19054-national-2024/2024/530d548115387b61c4085e4623dabff3348564fb5c50022160e8abc67b41a48b/acs1_2024_B19054_us.json
