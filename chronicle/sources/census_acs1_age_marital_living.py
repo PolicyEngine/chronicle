@@ -4,6 +4,7 @@ import csv
 import re
 from pathlib import Path
 
+from chronicle.sources import census_acs1_income_types as income
 from chronicle.sources import census_acs1_owner_costs as owner
 
 COUNTS = {"B09021": 28, "B11007": 11, "B12002": 187}
@@ -60,6 +61,8 @@ def lines(root: Path, table: str):
     housing = table in owner.COUNTS
     family = "owner_costs" if housing else "age_marital_living"
     counts = owner.COUNTS if housing else COUNTS
+    if table in income.COUNTS:
+        family, counts = "income_types", income.COUNTS
     path = root / f"db/data/census/acs1_{family}_2024/table_labels.txt"
     with path.open(encoding="utf-8") as file:
         rows = [
@@ -90,8 +93,12 @@ def lines(root: Path, table: str):
         universe_value = re.sub(r"[ -]", "_", universe.lower())
         add("acs_universe", universe_value, universe)
         add("acs_line_kind", kind, kind.title())
-        for level, label in enumerate(stack[1:], 1):
-            if housing:
+        # Receipt tables give the total its own status ("all").
+        categories = stack[-1:] if table in income.TYPES else stack[1:]
+        for level, label in enumerate(categories, 1):
+            if table in income.TYPES:
+                add(*income.category(table, label), label)
+            elif housing:
                 dimension, value = owner.category(table, label, level)
                 # Keep the table wording in the measure path, and B25081's
                 # broader description on the shared mortgage dimension.

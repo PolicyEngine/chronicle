@@ -972,8 +972,9 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         # artifact either (42 -> 43).
         # SNAP household characteristics cover FY2024 only, and six more ACS
         # 2024 packages have no 2023 artifact (43 -> 50).
-        # Twelve owner-cost packages also require 2024.
-        "skipped_source_count": 62,
+        # Twelve owner-cost packages also require 2024 (50 -> 62), and so do 28
+        # packages on household income by type (62 -> 90).
+        "skipped_source_count": 90,
         # chronicle#381 adds the Gambling Commission, and chronicle#420 item 13
         # Registers of Scotland. The US poverty gap packages add FNS (usda_fns)
         # and HUD.
@@ -1110,7 +1111,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     # Summary Dataset 2 package has only a tax year 2024 artifact, and
     # chronicle#480 adds jct-tax-expenditures-2026 (JCX-56-26), which has no
     # artifact for 2023 either.
-    assert source_packages["skipped_source_count"] == 62
+    assert source_packages["skipped_source_count"] == 90
     assert sorted(item["source"] for item in source_packages["skipped_sources"]) == [
         "census-acs-s0101-congressional-district-age-2024",
         "census-acs-s0101-national-age-2024",
@@ -1133,6 +1134,34 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         "census-acs1-b19001-state-2024",
         "census-acs1-b19013-district-2024",
         "census-acs1-b19013-state-2024",
+        "census-acs1-b19052-national-2024",
+        "census-acs1-b19052-state-2024",
+        "census-acs1-b19053-national-2024",
+        "census-acs1-b19053-state-2024",
+        "census-acs1-b19054-national-2024",
+        "census-acs1-b19054-state-2024",
+        "census-acs1-b19055-national-2024",
+        "census-acs1-b19055-state-2024",
+        "census-acs1-b19056-national-2024",
+        "census-acs1-b19056-state-2024",
+        "census-acs1-b19057-national-2024",
+        "census-acs1-b19057-state-2024",
+        "census-acs1-b19059-national-2024",
+        "census-acs1-b19059-state-2024",
+        "census-acs1-b19062-national-2024",
+        "census-acs1-b19062-state-2024",
+        "census-acs1-b19063-national-2024",
+        "census-acs1-b19063-state-2024",
+        "census-acs1-b19064-national-2024",
+        "census-acs1-b19064-state-2024",
+        "census-acs1-b19065-national-2024",
+        "census-acs1-b19065-state-2024",
+        "census-acs1-b19066-national-2024",
+        "census-acs1-b19066-state-2024",
+        "census-acs1-b19067-national-2024",
+        "census-acs1-b19067-state-2024",
+        "census-acs1-b19069-national-2024",
+        "census-acs1-b19069-state-2024",
         "census-acs1-b25003-national-2024",
         "census-acs1-b25003-state-2024",
         "census-acs1-b25081-national-2024",
