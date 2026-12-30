@@ -87,6 +87,46 @@ BUILD_YEARS = {
     "census-acs1-b19001-state-2024": 2024,
     "census-acs1-b19013-district-2024": 2024,
     "census-acs1-b19013-state-2024": 2024,
+    "census-acs1-b19052-national-2024": 2024,
+    "census-acs1-b19052-state-2024": 2024,
+    "census-acs1-b19053-national-2024": 2024,
+    "census-acs1-b19053-state-2024": 2024,
+    "census-acs1-b19054-national-2024": 2024,
+    "census-acs1-b19054-state-2024": 2024,
+    "census-acs1-b19055-national-2024": 2024,
+    "census-acs1-b19055-state-2024": 2024,
+    "census-acs1-b19056-national-2024": 2024,
+    "census-acs1-b19056-state-2024": 2024,
+    "census-acs1-b19057-national-2024": 2024,
+    "census-acs1-b19057-state-2024": 2024,
+    "census-acs1-b19059-national-2024": 2024,
+    "census-acs1-b19059-state-2024": 2024,
+    "census-acs1-b19062-national-2024": 2024,
+    "census-acs1-b19062-state-2024": 2024,
+    "census-acs1-b19063-national-2024": 2024,
+    "census-acs1-b19063-state-2024": 2024,
+    "census-acs1-b19064-national-2024": 2024,
+    "census-acs1-b19064-state-2024": 2024,
+    "census-acs1-b19065-national-2024": 2024,
+    "census-acs1-b19065-state-2024": 2024,
+    "census-acs1-b19066-national-2024": 2024,
+    "census-acs1-b19066-state-2024": 2024,
+    "census-acs1-b19067-national-2024": 2024,
+    "census-acs1-b19067-state-2024": 2024,
+    "census-acs1-b19069-national-2024": 2024,
+    "census-acs1-b19069-state-2024": 2024,
+    "census-acs1-b25003-national-2024": 2024,
+    "census-acs1-b25003-state-2024": 2024,
+    "census-acs1-b25081-national-2024": 2024,
+    "census-acs1-b25081-state-2024": 2024,
+    "census-acs1-b25090-national-2024": 2024,
+    "census-acs1-b25090-state-2024": 2024,
+    "census-acs1-b25102-national-2024": 2024,
+    "census-acs1-b25102-state-2024": 2024,
+    "census-acs1-b25141-national-2024": 2024,
+    "census-acs1-b25141-state-2024": 2024,
+    "census-acs1-b25142-national-2024": 2024,
+    "census-acs1-b25142-state-2024": 2024,
     "census-acs1-s1701-district-2024": 2024,
     "census-acs1-s1701-state-2024": 2024,
     "census-acs5-b01003-county-2024": 2024,
@@ -247,12 +287,16 @@ CHOSEN_LABELS: dict[tuple[str, str], str] = {
     # "National Insurance contributions forgone through salary sacrifice for
     # pensions": each names the measure, not the threshold position.
     ("salary_sacrifice_threshold_position", "all"): "All threshold positions",
+    # Eurostat's own label; the older ilc_li02 package carries the bare code.
+    ("sex", "T"): "Total",
     ("sex", "female"): "Female",
     ("sex", "male"): "Male",
     # SOC 2020's name for major group 3, as ASHE Table 2 and Nomis APS218 print it
     # (the chronicle#407 packages); the ASHE pension tables print SOC 2010's
     # "Associate professional and technical occupations".
     ("soc2020_major_group", "3"): "Associate professional occupations",
+    # Eurostat's own label; the older ilc_li02 package carries the bare code.
+    ("unit", "PC"): "Percentage",
 }
 
 DESCRIPTION = (

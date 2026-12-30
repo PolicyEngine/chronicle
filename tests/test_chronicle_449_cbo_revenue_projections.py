@@ -2,10 +2,10 @@
 workbook (chronicle#449).
 
 The package reads a CSV extract, made when cbo.gov refused automated requests.
-CBO reposted the workbook on 2026-02-26. The repost is now registered raw-only
-beside the package, and these tests read its sheet "3.Individual Income Tax
-Details" with openpyxl: every value in the CSV equals its workbook cell, so the
-repost changed none of the package's facts.
+CBO reposted the workbook on 2026-02-26. The repost is stored beside the package
+(``cbo-individual-income-tax-details-2026-02`` reads it), and these tests read its
+sheet "3.Individual Income Tax Details" with openpyxl: every value in the CSV
+equals its workbook cell, so the repost changed none of the package's facts.
 """
 
 from __future__ import annotations
@@ -30,8 +30,9 @@ CSV_PATH = (
     / "revenue_projections_income_by_source_2026_02"
     / "cbo_revenue_projections_income_by_source_2026_02.csv"
 )
-RAW_ONLY = DATA / "revenue_projections_income_by_source_2026_02_raw_only"
-WORKBOOK = RAW_ONLY / "51138-2026-02-Revenue.xlsx"
+WORKBOOK_PACKAGE = "cbo-individual-income-tax-details-2026-02"
+WORKBOOK_DATA = DATA / "individual_income_tax_details_2026_02"
+WORKBOOK = WORKBOOK_DATA / "51138-2026-02-Revenue.xlsx"
 WORKBOOK_SHA256 = "8f5bf6db9b40b4d997ea3932a340515f92b08e035f69e5e603e15791f3ce258c"
 WORKBOOK_SIZE = 916_083
 # The workbook's address as CBO's Budget and Economic Data page links it. The
@@ -88,20 +89,20 @@ def _usd(cell_value) -> Decimal:
     return (Decimal(repr(cell_value)) * Decimal(10) ** 9).quantize(Decimal("1e8"))
 
 
-def test_the_reposted_workbook_is_registered_raw_only():
-    manifest = yaml.safe_load((RAW_ONLY / "manifest.yaml").read_text())
-    entry = manifest["files"]["workbook"]
+def test_the_reposted_workbook_is_registered():
+    manifest = yaml.safe_load((WORKBOOK_DATA / "manifest.yaml").read_text())
+    entry = manifest["files"][2026]
 
-    assert manifest["package_id"] == PACKAGE
-    assert manifest["registration_kind"] == "raw_only"
-    assert list(manifest["files"]) == ["workbook"]
+    assert manifest["package_id"] == WORKBOOK_PACKAGE
+    assert manifest["registration_kind"] == "source_facts"
+    assert list(manifest["files"]) == [2026]
     assert hashlib.sha256(WORKBOOK.read_bytes()).hexdigest() == WORKBOOK_SHA256
     assert entry["filename"] == WORKBOOK.name
     assert entry["source_url"] == WORKBOOK_URL
     assert entry["sha256"] == WORKBOOK_SHA256
     assert entry["size_bytes"] == WORKBOOK_SIZE == WORKBOOK.stat().st_size
     assert entry["storage"]["r2"]["key"] == (
-        f"raw/cbo/{PACKAGE}/workbook/{WORKBOOK_SHA256}/{WORKBOOK.name}"
+        f"raw/cbo/{WORKBOOK_PACKAGE}/2026/{WORKBOOK_SHA256}/{WORKBOOK.name}"
     )
     assert entry["storage"]["r2"]["uri"] == (
         f"r2://ledger-raw/{entry['storage']['r2']['key']}"

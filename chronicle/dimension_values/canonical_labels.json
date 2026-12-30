@@ -28,6 +28,46 @@
       "census-acs1-b19001-state-2024": 2024,
       "census-acs1-b19013-district-2024": 2024,
       "census-acs1-b19013-state-2024": 2024,
+      "census-acs1-b19052-national-2024": 2024,
+      "census-acs1-b19052-state-2024": 2024,
+      "census-acs1-b19053-national-2024": 2024,
+      "census-acs1-b19053-state-2024": 2024,
+      "census-acs1-b19054-national-2024": 2024,
+      "census-acs1-b19054-state-2024": 2024,
+      "census-acs1-b19055-national-2024": 2024,
+      "census-acs1-b19055-state-2024": 2024,
+      "census-acs1-b19056-national-2024": 2024,
+      "census-acs1-b19056-state-2024": 2024,
+      "census-acs1-b19057-national-2024": 2024,
+      "census-acs1-b19057-state-2024": 2024,
+      "census-acs1-b19059-national-2024": 2024,
+      "census-acs1-b19059-state-2024": 2024,
+      "census-acs1-b19062-national-2024": 2024,
+      "census-acs1-b19062-state-2024": 2024,
+      "census-acs1-b19063-national-2024": 2024,
+      "census-acs1-b19063-state-2024": 2024,
+      "census-acs1-b19064-national-2024": 2024,
+      "census-acs1-b19064-state-2024": 2024,
+      "census-acs1-b19065-national-2024": 2024,
+      "census-acs1-b19065-state-2024": 2024,
+      "census-acs1-b19066-national-2024": 2024,
+      "census-acs1-b19066-state-2024": 2024,
+      "census-acs1-b19067-national-2024": 2024,
+      "census-acs1-b19067-state-2024": 2024,
+      "census-acs1-b19069-national-2024": 2024,
+      "census-acs1-b19069-state-2024": 2024,
+      "census-acs1-b25003-national-2024": 2024,
+      "census-acs1-b25003-state-2024": 2024,
+      "census-acs1-b25081-national-2024": 2024,
+      "census-acs1-b25081-state-2024": 2024,
+      "census-acs1-b25090-national-2024": 2024,
+      "census-acs1-b25090-state-2024": 2024,
+      "census-acs1-b25102-national-2024": 2024,
+      "census-acs1-b25102-state-2024": 2024,
+      "census-acs1-b25141-national-2024": 2024,
+      "census-acs1-b25141-state-2024": 2024,
+      "census-acs1-b25142-national-2024": 2024,
+      "census-acs1-b25142-state-2024": 2024,
       "census-acs1-s1701-district-2024": 2024,
       "census-acs1-s1701-state-2024": 2024,
       "census-acs5-b01003-county-2024": 2024,
@@ -121,9 +161,11 @@
       "quant_inc=d8",
       "quant_inc=d9",
       "salary_sacrifice_threshold_position=all",
+      "sex=T",
       "sex=female",
       "sex=male",
       "soc2020_major_group=3",
+      "unit=PC",
       "us:statutes/26/62#adjusted_gross_income=all",
       "us:statutes/26/62#adjusted_gross_income=under_1"
     ]
@@ -3370,6 +3412,8 @@
     },
     "acs_universe": {
       "households": "Households",
+      "occupied_housing_units": "Occupied housing units",
+      "owner_occupied_housing_units": "Owner-occupied housing units",
       "population_15_years_and_over": "Population 15 years and over",
       "population_18_years_and_over_in_households": "Population 18 years and over in households"
     },
@@ -3486,6 +3530,19 @@
       "89": "89",
       "9": "9",
       "90_plus": "90 and over",
+      "Y15-24": "From 15 to 24 years",
+      "Y15-64": "From 15 to 64 years",
+      "Y25-29": "From 25 to 29 years",
+      "Y25-49": "From 25 to 49 years",
+      "Y30-34": "From 30 to 34 years",
+      "Y35-39": "From 35 to 39 years",
+      "Y40-44": "From 40 to 44 years",
+      "Y45-49": "From 45 to 49 years",
+      "Y50-54": "From 50 to 54 years",
+      "Y55-59": "From 55 to 59 years",
+      "Y60-64": "From 60 to 64 years",
+      "Y_GE15": "15 years or over",
+      "Y_GE65": "65 years or over",
       "age_0": "Age 0",
       "age_0_to_4": "Age 0 to 4",
       "age_1": "Age 1",
@@ -3526,6 +3583,7 @@
       "wales": "Wales"
     },
     "age_band": {
+      "15_and_over": "Age 15 and over",
       "16 to 21": "16 to 21",
       "16_to_17": "Age 16 to 17",
       "16_to_24": "Age 16 to 24",
@@ -3535,6 +3593,7 @@
       "22 to 29": "22 to 29",
       "22_to_29": "Age 22 to 29",
       "25_to_34": "Age 25 to 34",
+      "25_to_64": "Age 25 to 64",
       "30 to 39": "30 to 39",
       "30_to_39": "Age 30 to 39",
       "40 to 49": "40 to 49",
@@ -3669,6 +3728,28 @@
       "Actuals": "Actuals",
       "Estimated Actual": "Estimated Actual",
       "Main Estimates": "Main Estimates"
+    },
+    "annual_homeowners_insurance_band": {
+      "1000_to_1499": "$1000 to $1499",
+      "100_to_299": "$100 to $299",
+      "1500_to_1999": "$1500 to $1999",
+      "2000_to_2499": "$2000 to $2499",
+      "2500_to_2999": "$2500 to $2999",
+      "3000_to_3499": "$3000 to $3499",
+      "300_to_499": "$300 to $499",
+      "3500_to_3999": "$3500 to $3999",
+      "4000_or_more": "$4000 or more",
+      "500_to_799": "$500 to $799",
+      "800_to_999": "$800 to $999",
+      "less_than_100": "Less than $100"
+    },
+    "annual_real_estate_taxes_band": {
+      "1500_to_1999": "$1,500 to $1,999",
+      "2000_to_2999": "$2,000 to $2,999",
+      "3000_or_more": "$3,000 or more",
+      "800_to_1499": "$800 to $1,499",
+      "less_than_800": "Less than $800",
+      "no_real_estate_taxes_paid": "No real estate taxes paid"
     },
     "benefit_expense_component": {
       "Accommodation Assistance": "Accommodation Assistance",
@@ -8069,9 +8150,14 @@
       "Single, with children": "Single, with children",
       "Unknown or missing family type": "Unknown or missing family type"
     },
+    "fee_requirement": {
+      "none": "Housing units with no fee required",
+      "required": "Housing units with a required fee paid"
+    },
     "filing_season_week": {
       "21": "21",
-      "30": "30"
+      "30": "30",
+      "47": "47"
     },
     "filing_status": {
       "all": "All filing statuses"
@@ -8409,6 +8495,10 @@
       "after_housing_costs": "After housing costs",
       "before_housing_costs": "Before housing costs"
     },
+    "housing_tenure": {
+      "owner_occupied": "Owner occupied",
+      "renter_occupied": "Renter occupied"
+    },
     "income_range": {
       "100000_to_124999": "$100,000 to $124,999",
       "10000_to_14999": "$10,000 to $14,999",
@@ -8478,6 +8568,51 @@
       "all": "All income ranges",
       "under_1": "No adjusted gross income",
       "under_10000": "Less than $10,000"
+    },
+    "income_source": {
+      "alimony": "Alimony",
+      "child_support": "Child support",
+      "disability_benefits": "Disability benefits",
+      "earnings": "Earnings",
+      "earnings_farm_self_employment": "Earnings: Farm self-employment",
+      "earnings_nonfarm_self_employment": "Earnings: Nonfarm self-employment",
+      "earnings_wages_and_salary": "Earnings: Wages and salary",
+      "educational_assistance": "Educational assistance",
+      "financial_assistance_from_outside_the_household": "Financial assistance from outside the household",
+      "other_income_n_e_c": "Other income, N.E.C.",
+      "pension_income": "Pension income",
+      "pension_income_annuities": "Pension income: Annuities",
+      "pension_income_company_or_union_retirement": "Pension income: Company or union retirement",
+      "pension_income_federal_government_retirement": "Pension income: Federal government retirement",
+      "pension_income_military_retirement": "Pension income: Military retirement",
+      "pension_income_railroad_retirement": "Pension income: Railroad retirement",
+      "pension_income_state_or_local_government_retirement": "Pension income: State or local government retirement",
+      "property_income": "Property income",
+      "property_income_dividends": "Property income: Dividends",
+      "property_income_interest": "Property income: Interest",
+      "property_income_rents_royalties_estates_or_trusts": "Property income: Rents, royalties, estates or trusts",
+      "public_assistance": "Public assistance",
+      "retirement_income": "Retirement income",
+      "retirement_income_401k_403b_ira_keogh_sep_other": "Retirement income: 401K, 403b, IRA, Keogh, SEP, other",
+      "retirement_income_annuities": "Retirement income: Annuities",
+      "retirement_income_company_or_union_retirement": "Retirement income: Company or union retirement",
+      "retirement_income_federal_government_retirement": "Retirement income: Federal government retirement",
+      "retirement_income_military_retirement": "Retirement income: Military retirement",
+      "retirement_income_other_or_don_t_know": "Retirement income: Other or don't know",
+      "retirement_income_railroad_retirement": "Retirement income: Railroad retirement",
+      "retirement_income_state_or_local_government_retirement": "Retirement income: State or local government retirement",
+      "social_security": "Social Security",
+      "ssi_supplemental_security_income": "SSI (Supplemental Security Income)",
+      "survivor_benefits": "Survivor benefits",
+      "total": "Total",
+      "unemployment_compensation": "Unemployment compensation",
+      "veterans_benefits": "Veterans' benefits",
+      "workers_compensation": "Workers' compensation"
+    },
+    "interest_dividends_or_net_rental_income_status": {
+      "all": "Total",
+      "with_interest_dividends_or_net_rental_income": "With interest, dividends, or net rental income",
+      "without_interest_dividends_or_net_rental_income": "No interest, dividends, or net rental income"
     },
     "irs_soi.congressional_district": {
       "ak_00": "Alaska Congressional District (at Large)",
@@ -12559,6 +12694,30 @@
       "Unknown or missing": "Unknown or missing",
       "all": "Total"
     },
+    "monthly_association_or_condominium_fee_band": {
+      "1000_to_1499": "$1,000 to $1,499",
+      "100_to_149": "$100 to $149",
+      "1500_or_more": "$1,500 or more",
+      "150_to_199": "$150 to $199",
+      "200_to_299": "$200 to $299",
+      "25_to_49": "$25 to $49",
+      "300_to_399": "$300 to $399",
+      "400_to_499": "$400 to $499",
+      "500_to_749": "$500 to $749",
+      "50_to_74": "$50 to $74",
+      "750_to_999": "$750 to $999",
+      "75_to_99": "$75 to $99",
+      "less_than_25": "Less than $25"
+    },
+    "mortgage_status": {
+      "with_debt": "Housing units with a mortgage, contract to purchase, or similar debt",
+      "without_mortgage": "Housing units without a mortgage"
+    },
+    "mortgage_type": {
+      "home_equity_loan_without_a_primary_mortgage": "Home equity loan without a primary mortgage",
+      "housing_units_with_multiple_mortgages": "Housing units with multiple mortgages",
+      "housing_units_with_no_second_mortgage_and_no_home_equity_loan": "Housing units with no second mortgage and no home equity loan"
+    },
     "msd_main_benefit_age_group_source_label": {
       "18-24 years": "18-24 years",
       "25-39 years": "25-39 years",
@@ -12579,6 +12738,11 @@
       "accommodation_supplement": "Accommodation Supplement (AS)",
       "disability_allowance": "Disability Allowance (DA)",
       "special_benefit_or_temporary_additional_support": "Special Benefit (SPB) or Temporary Additional Support (TAS)"
+    },
+    "multiple_mortgage_type": {
+      "mortgage_with_both_second_mortgage_and_home_equity_loan": "Mortgage with both second mortgage and home equity loan",
+      "mortgage_with_only_home_equity_loan": "Mortgage, with only home equity loan",
+      "mortgage_with_only_second_mortgage": "Mortgage, with only second mortgage"
     },
     "mvs_market_value_band": {
       "gbp_1m_to_2m": "£1,000,000 to £2,000,000",
@@ -13129,6 +13293,13 @@
       "female": "female",
       "male": "male"
     },
+    "phhcomp": {
+      "A1_CH": "One adult with resident children",
+      "A_CH": "Adult with resident children",
+      "A_CPL_CH": "Adult living in a couple with resident children",
+      "A_NCH": "Adult without resident children",
+      "TOTAL": "Total"
+    },
     "pip_claim_rules": {
       "normal_rules": "Normal rules (special rules for end of life excluded)"
     },
@@ -13181,6 +13352,11 @@
       "semi_detached": "Semi detached",
       "terraced": "Terraced"
     },
+    "public_assistance_income_status": {
+      "all": "Total",
+      "with_public_assistance_income": "With public assistance income",
+      "without_public_assistance_income": "No public assistance income"
+    },
     "publication_status": {
       "preliminary": "Preliminary",
       "provisional": "Provisional"
@@ -13204,6 +13380,9 @@
     },
     "quarter": {
       "Q1": "Q1"
+    },
+    "race": {
+      "all": "All races"
     },
     "region": {
       "all_dwellings": "All dwellings",
@@ -13425,6 +13604,11 @@
       "age_98": "Aged 98 years",
       "age_99": "Aged 99 years"
     },
+    "retirement_income_status": {
+      "all": "Total",
+      "with_retirement_income": "With retirement income",
+      "without_retirement_income": "No retirement income"
+    },
     "revenue_scotland.lbtt_month": {
       "2025_04": "April 2025",
       "2025_05": "May 2025",
@@ -13551,12 +13735,20 @@
       "Public sector occupational scheme": "Public sector occupational scheme",
       "all": "Total"
     },
+    "self_employment_income_status": {
+      "all": "Total",
+      "with_self_employment_income": "With self-employment income",
+      "without_self_employment_income": "No self-employment income"
+    },
     "service": {
       "metro_glider": "Metro / Glider"
     },
     "sex": {
+      "F": "Females",
       "Female": "Female",
+      "M": "Males",
       "Male": "Male",
+      "T": "Total",
       "all": "All",
       "female": "Female",
       "male": "Male"
@@ -13671,6 +13863,11 @@
       "91": "Elementary trades and related occupations",
       "92": "Elementary administration and service occupations"
     },
+    "social_security_income_status": {
+      "all": "Total",
+      "with_social_security_income": "With Social Security income",
+      "without_social_security_income": "No Social Security income"
+    },
     "spdeps": {
       "SPR": "SPR"
     },
@@ -13711,7 +13908,13 @@
       "estimate": "Estimate",
       "margin_of_error": "Margin of error",
       "mean": "Mean",
-      "median": "Median"
+      "median": "Median",
+      "standard_error": "Standard error"
+    },
+    "supplemental_security_income_status": {
+      "all": "Total",
+      "with_supplemental_security_income": "With Supplemental Security Income (SSI)",
+      "without_supplemental_security_income": "No Supplemental Security Income (SSI)"
     },
     "tariff_type": {
       "all": "All tariffs",
@@ -13909,7 +14112,9 @@
       "true": "True"
     },
     "unit": {
-      "MIO_EUR": "MIO_EUR"
+      "MIO_EUR": "MIO_EUR",
+      "PC": "Percentage",
+      "THS_PER": "Thousand persons"
     },
     "us.tax.earned_income_credit_qualifying_children": {
       "no_qualifying_children": "No qualifying children",
@@ -14082,6 +14287,11 @@
     "voa.geography_row": {
       "unmatched": "Unmatched (properties not matched to a constituency)"
     },
+    "wage_or_salary_income_status": {
+      "all": "Total",
+      "with_wage_or_salary_income": "With wage or salary income",
+      "without_wage_or_salary_income": "No wage or salary income"
+    },
     "weekly_earnings_band": {
       "Less than £100": "Less than £100",
       "Over £600": "Over £600",
@@ -14121,6 +14331,11 @@
       "all": "Full-time and part-time",
       "full_time": "Full-time",
       "part_time": "Part-time"
+    },
+    "wstatus": {
+      "EMP": "Employed persons",
+      "POP": "Population",
+      "SELF": "Self-employed persons"
     }
   }
 }

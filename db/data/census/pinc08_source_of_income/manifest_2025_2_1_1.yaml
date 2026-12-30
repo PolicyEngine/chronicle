@@ -1,0 +1,17 @@
+source_id: census_cps_asec
+package_id: census-pinc08-2025-2-1-1
+publisher: U.S. Census Bureau
+table: PINC-08. Source of Income in 2025
+files:
+  2025:
+    filename: asec2026_pinc08_2_1_1.xlsx
+    source_url: https://www2.census.gov/programs-surveys/cps/tables/pinc-08/2026/pinc08_2_1_1.xlsx
+    sha256: d7c2a4f47b86f9f94d4362815affbf70cd20ae21c7a97d7730168411f8b36d61
+    size_bytes: 17996
+    fetched_at: '2026-12-29'
+    storage:
+      r2:
+        provider: r2
+        bucket: ledger-raw
+        key: raw/census_cps_asec/census-pinc08-2025-2-1-1/2025/d7c2a4f47b86f9f94d4362815affbf70cd20ae21c7a97d7730168411f8b36d61/asec2026_pinc08_2_1_1.xlsx
+        uri: r2://ledger-raw/raw/census_cps_asec/census-pinc08-2025-2-1-1/2025/d7c2a4f47b86f9f94d4362815affbf70cd20ae21c7a97d7730168411f8b36d61/asec2026_pinc08_2_1_1.xlsx

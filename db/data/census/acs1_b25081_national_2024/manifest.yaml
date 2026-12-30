@@ -1,0 +1,25 @@
+source_id: census_acs
+package_id: census-acs1-b25081-national-2024
+dataset: census_acs1_b25081_national_2024
+source_page: https://api.census.gov/data/2024/acs/acs1.html
+vintage: 2024 ACS 1-year detailed tables
+reference_period: '2024'
+table: B25081 Mortgage Status
+notes: Fetched unchanged from the U.S. Census Bureau API with a key omitted from source_url.
+  Puerto Rico is separate from the United States total.
+files:
+  2024:
+    filename: acs1_2024_B25081_us.json
+    source_url: https://api.census.gov/data/2024/acs/acs1?get=NAME,group(B25081)&for=us:1
+    sha256: 010e2d8c12712c860473a1e9a931f21cb4c85c3e51cfa5437a5deaf698a6364e
+    size_bytes: 861
+    fetched_at: '2026-12-29'
+    source_table: ACS 2024 1-year detailed table B25081 national estimates and margins
+      of error
+    year: 2024
+    storage:
+      r2:
+        provider: r2
+        bucket: ledger-raw
+        key: raw/census_acs/census-acs1-b25081-national-2024/2024/010e2d8c12712c860473a1e9a931f21cb4c85c3e51cfa5437a5deaf698a6364e/acs1_2024_B25081_us.json
+        uri: r2://ledger-raw/raw/census_acs/census-acs1-b25081-national-2024/2024/010e2d8c12712c860473a1e9a931f21cb4c85c3e51cfa5437a5deaf698a6364e/acs1_2024_B25081_us.json

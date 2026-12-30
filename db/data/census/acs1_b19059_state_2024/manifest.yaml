@@ -1,0 +1,25 @@
+source_id: census_acs
+package_id: census-acs1-b19059-state-2024
+dataset: census_acs1_b19059_state_2024
+source_page: https://api.census.gov/data/2024/acs/acs1.html
+vintage: 2024 ACS 1-year detailed tables
+reference_period: '2024'
+table: B19059 Retirement Income in the Past 12 Months for Households
+notes: Fetched unchanged from the U.S. Census Bureau API with a key omitted from source_url.
+  Puerto Rico is separate from the United States total.
+files:
+  2024:
+    filename: acs1_2024_B19059_state.json
+    source_url: https://api.census.gov/data/2024/acs/acs1?get=NAME,group(B19059)&for=state:*
+    sha256: e948a582cbd70a1beeb5c8de7478b56476378d5f1b69d7cffb403c99a7dfb256
+    size_bytes: 6767
+    fetched_at: '2026-12-29'
+    source_table: ACS 2024 1-year detailed table B19059 state estimates and margins
+      of error
+    year: 2024
+    storage:
+      r2:
+        provider: r2
+        bucket: ledger-raw
+        key: raw/census_acs/census-acs1-b19059-state-2024/2024/e948a582cbd70a1beeb5c8de7478b56476378d5f1b69d7cffb403c99a7dfb256/acs1_2024_B19059_state.json
+        uri: r2://ledger-raw/raw/census_acs/census-acs1-b19059-state-2024/2024/e948a582cbd70a1beeb5c8de7478b56476378d5f1b69d7cffb403c99a7dfb256/acs1_2024_B19059_state.json

@@ -27,6 +27,7 @@ from chronicle.epoch import schema_id
 from chronicle.sources import census_poverty_threshold_packages
 from chronicle.sources.cells import decode_delimited_text
 from chronicle.sources.census_p60_packages import CENSUS_P60_BUILDERS
+from chronicle.sources.census_pinc08_packages import CENSUS_PINC08_BUILDERS
 from chronicle.sources.census_sehsd_hipm_packages import (
     HIPM_PACKAGE_PATHS,
     build_census_sehsd_hipm_package,
@@ -627,6 +628,7 @@ PACKAGE_BUILDERS: dict[str, tuple[Path, Callable[[Path], dict[str, Any]]]] = {
     ),
     PEP_PACKAGE_ID: (PEP_PACKAGE_PATH, build_census_pep_county_package),
     **CENSUS_P60_BUILDERS,
+    **CENSUS_PINC08_BUILDERS,
     **{
         f"{census_poverty_threshold_packages.PACKAGE_PREFIX}-{year}": (
             Path(f"packages/census/poverty_thresholds_{year}/source_package.yaml"),

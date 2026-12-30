@@ -1,0 +1,294 @@
+# Eurostat lfst_hhacwnc for Belgium, 2025, women aged 25 to 49: everybody and people in work, by
+# the age of the youngest child in the household. All ten cells of the file.
+#
+# What the words mean, from Eurostat's own pages:
+# - agechild is the age of the youngest child. Eurostat labels the field "Age of the child"; the
+#   table's title says "age of youngest child".
+# - A child is a household member under 18. An adult is a household member of 18 or over. So
+#   Y_GE12, "12 years or over", stops at 17. (EU Labour Force Survey Database User Guide,
+#   December 2024, HHPERS and HHAGEYG; its address is in the manifest.)
+# - NAP, "Not applicable", is women with no child in the household. In Eurostat's full table every
+#   woman with "No children" is in NAP, 741.5 thousand. It is also the figure for women without
+#   resident children in Eurostat's table lfst_hhindws.
+# - n_child TOTAL is women with any number of children and women with none.
+# - "Employed persons" counts employees and the self-employed, with family workers.
+# - TOTAL is the sum of the four others. Never add it to them. It carries table_record_kind total;
+#   the others are details. Published figures are rounded, so parts can miss a total by 0.1
+#   thousand: the employed sum to 1,485.5, and the published total is 1,485.6.
+# - These are yearly figures for 2025 from a sample survey, the EU Labour Force Survey. Household
+#   tables use the survey's yearly household sample, so levels can differ a little from its other
+#   tables. They are not a count on one day.
+# - The survey covers people in private households. It leaves out collective households.
+#
+# Eurostat publishes thousands with one decimal. The facts hold persons: the published figure
+# times 1,000. No cell of the file carries a flag.
+#
+# Licence: Eurostat allows reuse of its statistical data, commercial or not, if the source is
+# named: https://ec.europa.eu/eurostat/help/copyright-notice (read on 26 December 2026).
+schema_version: ledger.source_package.v1
+package_id: eurostat-lfst-hhacwnc-2025
+label: Eurostat lfst_hhacwnc women aged 25 to 49 in Belgium by age of the youngest child and work, 2025
+# Eurostat calls the age field "Age class" here. Chronicle has one label for each field, and the
+# other packages say "Age".
+dimension_labels:
+  age: Age
+  agechild: Age of the child
+  freq: Time frequency
+  geo: Geopolitical entity (reporting)
+  n_child: Number of children
+  sex: Sex
+  time: Time
+  unit: Unit of measure
+  wstatus: Labour force and employment status
+# Eurostat's own wording, from the file.
+dimension_value_labels:
+  age: {Y25-49: From 25 to 49 years}
+  agechild:
+    TOTAL: Total
+    Y_LT6: Less than 6 years
+    Y6-11: From 6 to 11 years
+    Y_GE12: 12 years or over
+    NAP: Not applicable
+  freq: {A: Annual}
+  n_child: {TOTAL: Total}
+  sex: {F: Females}
+  unit: {THS_PER: Thousand persons}
+  wstatus: {POP: Population, EMP: Employed persons}
+artifact:
+  source_name: eurostat
+  source_table: Eurostat lfst_hhacwnc Adults by number of children, age of youngest child and labour status for Belgium
+  resource_package: db
+  resource_directory: data/eurostat/lfst_hhacwnc_2025
+  manifest: manifest.yaml
+  vintage: eurostat_lfst_hhacwnc_2026_12_10
+  extracted_at: '2026-12-26'
+  extraction_method: >-
+    Eurostat dissemination API v1.0 JSON-stat 2.0 full-cube row parse of
+    the filtered request recorded in the manifest source_url
+  parser: json_stat_2_full_rows
+  artifact_year: 2025
+  sheet_name: lfst_hhacwnc
+record_sets:
+- record_set_id: eurostat.lfst_hhacwnc.cy2025.female.residents.by_age_of_youngest_child
+  provenance_class: survey_aggregate
+  survey_instrument: EU Labour Force Survey
+  record_set_spec_id: eurostat.lfst_hhacwnc.female.residents.by_age_of_youngest_child.v1
+  source_record_id_prefix: eurostat.lfst_hhacwnc.cy2025.female.residents.by_age_of_youngest_child
+  sheet_name: lfst_hhacwnc
+  period_type: calendar_year
+  period: 2025
+  period_coverage: &coverage
+    start_date: '2025-01-01'
+    end_date: '2025-12-31'
+    basis: survey_reference
+    source_period_label: '2025'
+    notes: Yearly figure from the survey's yearly household sample, which covers the whole of 2025.
+  geography_id: BE
+  geography_level: country
+  geography_name: Belgium
+  geography_vintage: current
+  entity: person
+  entity_role: private_household_resident
+  domain: household_composition
+  groupby_dimension: agechild
+  shared_filters: {freq: A, sex: F, age: Y25-49, n_child: TOTAL, wstatus: POP, unit: THS_PER, geo: BE, time: '2025'}
+  shared_constraints:
+  - {variable: freq, operator: '==', value: A, label: Eurostat frequency}
+  - {variable: sex, operator: '==', value: F, label: Eurostat sex}
+  - {variable: age, operator: '==', value: Y25-49, label: Eurostat age class}
+  - {variable: n_child, operator: '==', value: TOTAL, label: Eurostat number of children}
+  - {variable: wstatus, operator: '==', value: POP, label: Eurostat labour status}
+  - {variable: unit, operator: '==', value: THS_PER, label: Eurostat source unit}
+  - {variable: geo, operator: '==', value: BE, label: Eurostat geography}
+  - {variable: time, operator: '==', value: '2025', label: Eurostat time}
+  rows:
+  - value_id: TOTAL
+    label: Total
+    ordinal: 0
+    row_number: 2
+    expected_row_header_column: E
+    expected_row_header: TOTAL
+    table_record_kind: total
+    guard_cells: &guards_POP
+    - {column: A, expected_value: A, label: Eurostat freq dimension}
+    - {column: B, expected_value: F, label: Eurostat sex dimension}
+    - {column: C, expected_value: Y25-49, label: Eurostat age dimension}
+    - {column: D, expected_value: TOTAL, label: Eurostat number of children dimension}
+    - {column: F, expected_value: POP, label: Eurostat labour status dimension}
+    - {column: G, expected_value: THS_PER, label: Eurostat unit dimension}
+    - {column: H, expected_value: BE, label: Eurostat geo dimension}
+    - {column: I, expected_value: '2025', label: Eurostat time dimension}
+    filters: {agechild: TOTAL}
+    constraints:
+    - {variable: agechild, operator: '==', value: TOTAL, label: Eurostat age of the youngest child}
+  - value_id: Y_LT6
+    label: Less than 6 years
+    ordinal: 1
+    row_number: 4
+    expected_row_header_column: E
+    expected_row_header: Y_LT6
+    guard_cells: *guards_POP
+    filters: {agechild: Y_LT6}
+    constraints:
+    - {variable: agechild, operator: '==', value: Y_LT6, label: Eurostat age of the youngest child}
+  - value_id: Y6-11
+    label: From 6 to 11 years
+    ordinal: 2
+    row_number: 6
+    expected_row_header_column: E
+    expected_row_header: Y6-11
+    guard_cells: *guards_POP
+    filters: {agechild: Y6-11}
+    constraints:
+    - {variable: agechild, operator: '==', value: Y6-11, label: Eurostat age of the youngest child}
+  - value_id: Y_GE12
+    label: 12 years or over
+    ordinal: 3
+    row_number: 8
+    expected_row_header_column: E
+    expected_row_header: Y_GE12
+    guard_cells: *guards_POP
+    filters: {agechild: Y_GE12}
+    constraints:
+    - {variable: agechild, operator: '==', value: Y_GE12, label: Eurostat age of the youngest child}
+  - value_id: NAP
+    label: Not applicable
+    ordinal: 4
+    row_number: 10
+    expected_row_header_column: E
+    expected_row_header: NAP
+    guard_cells: *guards_POP
+    filters: {agechild: NAP}
+    constraints:
+    - {variable: agechild, operator: '==', value: NAP, label: Eurostat age of the youngest child}
+  measures:
+  - measure_id: people
+    label: Population
+    ordinal: 0
+    column: J
+    source_column_id: value
+    expected_column_header_row: 1
+    expected_column_header: value
+    concept: eurostat.lfst_hhacwnc.population
+    source_concept: eurostat.lfst_hhacwnc.POP
+    concept_relation: source_label
+    concept_authority: eurostat
+    concept_evidence_url: https://ec.europa.eu/eurostat/databrowser/view/lfst_hhacwnc/default/table?lang=en
+    concept_evidence_notes: >-
+      Population is every woman of 25 to 49 in a private household, in work or not. The age is that
+      of the youngest child in the household. A child is a household member under 18; not applicable
+      means no child. Yearly figure for 2025 from the EU Labour Force Survey. Published in thousands
+      with one decimal; the fact is that figure times 1,000.
+    unit: count
+    aggregation: sum
+    value_scale: 1000
+    expected_cell_type: number
+- record_set_id: eurostat.lfst_hhacwnc.cy2025.female.employed.by_age_of_youngest_child
+  provenance_class: survey_aggregate
+  survey_instrument: EU Labour Force Survey
+  record_set_spec_id: eurostat.lfst_hhacwnc.female.employed.by_age_of_youngest_child.v1
+  source_record_id_prefix: eurostat.lfst_hhacwnc.cy2025.female.employed.by_age_of_youngest_child
+  sheet_name: lfst_hhacwnc
+  period_type: calendar_year
+  period: 2025
+  period_coverage: *coverage
+  geography_id: BE
+  geography_level: country
+  geography_name: Belgium
+  geography_vintage: current
+  entity: person
+  entity_role: employed_private_household_resident
+  domain: household_composition
+  groupby_dimension: agechild
+  shared_filters: {freq: A, sex: F, age: Y25-49, n_child: TOTAL, wstatus: EMP, unit: THS_PER, geo: BE, time: '2025'}
+  shared_constraints:
+  - {variable: freq, operator: '==', value: A, label: Eurostat frequency}
+  - {variable: sex, operator: '==', value: F, label: Eurostat sex}
+  - {variable: age, operator: '==', value: Y25-49, label: Eurostat age class}
+  - {variable: n_child, operator: '==', value: TOTAL, label: Eurostat number of children}
+  - {variable: wstatus, operator: '==', value: EMP, label: Eurostat labour status}
+  - {variable: unit, operator: '==', value: THS_PER, label: Eurostat source unit}
+  - {variable: geo, operator: '==', value: BE, label: Eurostat geography}
+  - {variable: time, operator: '==', value: '2025', label: Eurostat time}
+  rows:
+  - value_id: TOTAL
+    label: Total
+    ordinal: 0
+    row_number: 3
+    expected_row_header_column: E
+    expected_row_header: TOTAL
+    table_record_kind: total
+    guard_cells: &guards_EMP
+    - {column: A, expected_value: A, label: Eurostat freq dimension}
+    - {column: B, expected_value: F, label: Eurostat sex dimension}
+    - {column: C, expected_value: Y25-49, label: Eurostat age dimension}
+    - {column: D, expected_value: TOTAL, label: Eurostat number of children dimension}
+    - {column: F, expected_value: EMP, label: Eurostat labour status dimension}
+    - {column: G, expected_value: THS_PER, label: Eurostat unit dimension}
+    - {column: H, expected_value: BE, label: Eurostat geo dimension}
+    - {column: I, expected_value: '2025', label: Eurostat time dimension}
+    filters: {agechild: TOTAL}
+    constraints:
+    - {variable: agechild, operator: '==', value: TOTAL, label: Eurostat age of the youngest child}
+  - value_id: Y_LT6
+    label: Less than 6 years
+    ordinal: 1
+    row_number: 5
+    expected_row_header_column: E
+    expected_row_header: Y_LT6
+    guard_cells: *guards_EMP
+    filters: {agechild: Y_LT6}
+    constraints:
+    - {variable: agechild, operator: '==', value: Y_LT6, label: Eurostat age of the youngest child}
+  - value_id: Y6-11
+    label: From 6 to 11 years
+    ordinal: 2
+    row_number: 7
+    expected_row_header_column: E
+    expected_row_header: Y6-11
+    guard_cells: *guards_EMP
+    filters: {agechild: Y6-11}
+    constraints:
+    - {variable: agechild, operator: '==', value: Y6-11, label: Eurostat age of the youngest child}
+  - value_id: Y_GE12
+    label: 12 years or over
+    ordinal: 3
+    row_number: 9
+    expected_row_header_column: E
+    expected_row_header: Y_GE12
+    guard_cells: *guards_EMP
+    filters: {agechild: Y_GE12}
+    constraints:
+    - {variable: agechild, operator: '==', value: Y_GE12, label: Eurostat age of the youngest child}
+  - value_id: NAP
+    label: Not applicable
+    ordinal: 4
+    row_number: 11
+    expected_row_header_column: E
+    expected_row_header: NAP
+    guard_cells: *guards_EMP
+    filters: {agechild: NAP}
+    constraints:
+    - {variable: agechild, operator: '==', value: NAP, label: Eurostat age of the youngest child}
+  measures:
+  - measure_id: people_in_work
+    label: Employed persons
+    ordinal: 0
+    column: J
+    source_column_id: value
+    expected_column_header_row: 1
+    expected_column_header: value
+    concept: eurostat.lfst_hhacwnc.employed_persons
+    source_concept: eurostat.lfst_hhacwnc.EMP
+    concept_relation: source_label
+    concept_authority: eurostat
+    concept_evidence_url: https://ec.europa.eu/eurostat/databrowser/view/lfst_hhacwnc/default/table?lang=en
+    concept_evidence_notes: >-
+      Employed persons are employees and the self-employed, with family workers, by the survey's own
+      definition. The age is that of the youngest child in the household. A child is a household
+      member under 18; not applicable means no child. Yearly figure for 2025 from the EU Labour
+      Force Survey. Published in thousands with one decimal; the fact is that figure times 1,000.
+    unit: count
+    aggregation: sum
+    value_scale: 1000
+    expected_cell_type: number

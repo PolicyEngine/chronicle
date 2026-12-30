@@ -1,0 +1,254 @@
+# Eurostat lfst_r_lfsd2pop for Belgium and its three regions, 2025: population aged 15 to 64 in
+# private households by sex, all levels of education together. All eight cells of the file.
+#
+# What the words mean, from Eurostat's own pages:
+# - The population is everybody of 15 to 64 who usually lives in a private household, in work or
+#   not. Collective households are left out, so the figures are lower than a count of all
+#   residents.
+# - isced11 TOTAL is every level of education together.
+# - The region is where people live. (EU Labour Force Survey Database User Guide, December 2024,
+#   REGION; its address is in the manifest.) BE1 is Brussels, BE2 Flanders and BE3 Wallonia.
+# - These are averages for 2025 from a sample survey, the EU Labour Force Survey, whose survey
+#   weeks are spread over the whole year. They are not a count on one day.
+# - BE is the sum of the three regions. Never add it to them. It carries table_record_kind total;
+#   the regions are details. Published figures are rounded, so parts can miss a total by 0.1
+#   thousand.
+#
+# Eurostat publishes thousands with one decimal. The facts hold persons: the published figure
+# times 1,000. No cell of the file carries a flag.
+#
+# Licence: Eurostat allows reuse of its statistical data, commercial or not, if the source is
+# named: https://ec.europa.eu/eurostat/help/copyright-notice (read on 26 December 2026).
+schema_version: ledger.source_package.v1
+package_id: eurostat-lfst-r-lfsd2pop-2025
+label: Eurostat lfst_r_lfsd2pop population aged 15 to 64 in Belgium by sex and region, 2025
+# Eurostat calls the age field "Age class" here. Chronicle has one label for each field, and the
+# other packages say "Age".
+dimension_labels:
+  age: Age
+  freq: Time frequency
+  geo: Geopolitical entity (reporting)
+  isced11: International Standard Classification of Education (ISCED 2011)
+  sex: Sex
+  time: Time
+  unit: Unit of measure
+# Eurostat's own wording, from the file.
+dimension_value_labels:
+  age: {Y15-64: From 15 to 64 years}
+  freq: {A: Annual}
+  isced11: {TOTAL: All ISCED 2011 levels}
+  sex: {M: Males, F: Females}
+  unit: {THS_PER: Thousand persons}
+artifact:
+  source_name: eurostat
+  source_table: Eurostat lfst_r_lfsd2pop Population in private households by educational attainment level and NUTS 2 region for Belgium and its regions
+  resource_package: db
+  resource_directory: data/eurostat/lfst_r_lfsd2pop_2025
+  manifest: manifest.yaml
+  vintage: eurostat_lfst_r_lfsd2pop_2026_12_10
+  extracted_at: '2026-12-26'
+  extraction_method: >-
+    Eurostat dissemination API v1.0 JSON-stat 2.0 full-cube row parse of
+    the filtered request recorded in the manifest source_url
+  parser: json_stat_2_full_rows
+  artifact_year: 2025
+  sheet_name: lfst_r_lfsd2pop
+record_sets:
+- record_set_id: eurostat.lfst_r_lfsd2pop.cy2025.male.residents.by_region
+  provenance_class: survey_aggregate
+  survey_instrument: EU Labour Force Survey
+  record_set_spec_id: eurostat.lfst_r_lfsd2pop.male.residents.by_region.v1
+  source_record_id_prefix: eurostat.lfst_r_lfsd2pop.cy2025.male.residents.by_region
+  sheet_name: lfst_r_lfsd2pop
+  period_type: calendar_year
+  period: 2025
+  period_coverage: &coverage
+    start_date: '2025-01-01'
+    end_date: '2025-12-31'
+    basis: survey_reference
+    source_period_label: '2025'
+    notes: Average for the year; the survey weeks are spread over the whole of 2025.
+  geography_id: BE
+  geography_level: country
+  geography_name: Belgium
+  geography_vintage: current
+  entity: person
+  entity_role: private_household_resident
+  domain: population
+  groupby_dimension: geo
+  shared_filters: {freq: A, isced11: TOTAL, sex: M, age: Y15-64, unit: THS_PER, time: '2025'}
+  shared_constraints:
+  - {variable: freq, operator: '==', value: A, label: Eurostat frequency}
+  - {variable: isced11, operator: '==', value: TOTAL, label: Eurostat education level}
+  - {variable: sex, operator: '==', value: M, label: Eurostat sex}
+  - {variable: age, operator: '==', value: Y15-64, label: Eurostat age class}
+  - {variable: unit, operator: '==', value: THS_PER, label: Eurostat source unit}
+  - {variable: time, operator: '==', value: '2025', label: Eurostat time}
+  rows:
+  - value_id: BE
+    label: Belgium
+    ordinal: 0
+    row_number: 2
+    expected_row_header_column: F
+    expected_row_header: BE
+    table_record_kind: total
+    guard_cells: &guards_M
+    - {column: A, expected_value: A, label: Eurostat freq dimension}
+    - {column: B, expected_value: TOTAL, label: Eurostat education level dimension}
+    - {column: C, expected_value: M, label: Eurostat sex dimension}
+    - {column: D, expected_value: Y15-64, label: Eurostat age dimension}
+    - {column: E, expected_value: THS_PER, label: Eurostat unit dimension}
+    - {column: G, expected_value: '2025', label: Eurostat time dimension}
+    filters: {geo: BE}
+    constraints:
+    - {variable: geo, operator: '==', value: BE, label: Eurostat geography}
+  - value_id: BE1
+    label: Région de Bruxelles-Capitale/Brussels Hoofdstedelijk Gewest
+    ordinal: 1
+    row_number: 3
+    expected_row_header_column: F
+    expected_row_header: BE1
+    geography_id: BE1
+    geography_level: nuts1
+    geography_name: Brussels Capital Region
+    geography_vintage: NUTS_2024
+    guard_cells: *guards_M
+    filters: {geo: BE1}
+    constraints:
+    - {variable: geo, operator: '==', value: BE1, label: Eurostat geography}
+  - value_id: BE2
+    label: Vlaams Gewest
+    ordinal: 2
+    row_number: 4
+    expected_row_header_column: F
+    expected_row_header: BE2
+    geography_id: BE2
+    geography_level: nuts1
+    geography_name: Flemish Region
+    geography_vintage: NUTS_2024
+    guard_cells: *guards_M
+    filters: {geo: BE2}
+    constraints:
+    - {variable: geo, operator: '==', value: BE2, label: Eurostat geography}
+  - value_id: BE3
+    label: Région wallonne
+    ordinal: 3
+    row_number: 5
+    expected_row_header_column: F
+    expected_row_header: BE3
+    geography_id: BE3
+    geography_level: nuts1
+    geography_name: Walloon Region
+    geography_vintage: NUTS_2024
+    guard_cells: *guards_M
+    filters: {geo: BE3}
+    constraints:
+    - {variable: geo, operator: '==', value: BE3, label: Eurostat geography}
+  measures: &people
+  - measure_id: people
+    label: Population
+    ordinal: 0
+    column: H
+    source_column_id: value
+    expected_column_header_row: 1
+    expected_column_header: value
+    concept: eurostat.lfst_r_lfsd2pop.population
+    source_concept: eurostat.lfst_r_lfsd2pop.THS_PER
+    concept_relation: source_label
+    concept_authority: eurostat
+    concept_evidence_url: https://ec.europa.eu/eurostat/databrowser/view/lfst_r_lfsd2pop/default/table?lang=en
+    concept_evidence_notes: >-
+      Population is everybody of 15 to 64 who lives in a private household, in work or not, of every
+      level of education, by the region where they live. Collective households are left out. Average
+      of 2025 from the EU Labour Force Survey. Published in thousands with one decimal; the fact is
+      that figure times 1,000.
+    unit: count
+    aggregation: sum
+    value_scale: 1000
+    expected_cell_type: number
+- record_set_id: eurostat.lfst_r_lfsd2pop.cy2025.female.residents.by_region
+  provenance_class: survey_aggregate
+  survey_instrument: EU Labour Force Survey
+  record_set_spec_id: eurostat.lfst_r_lfsd2pop.female.residents.by_region.v1
+  source_record_id_prefix: eurostat.lfst_r_lfsd2pop.cy2025.female.residents.by_region
+  sheet_name: lfst_r_lfsd2pop
+  period_type: calendar_year
+  period: 2025
+  period_coverage: *coverage
+  geography_id: BE
+  geography_level: country
+  geography_name: Belgium
+  geography_vintage: current
+  entity: person
+  entity_role: private_household_resident
+  domain: population
+  groupby_dimension: geo
+  shared_filters: {freq: A, isced11: TOTAL, sex: F, age: Y15-64, unit: THS_PER, time: '2025'}
+  shared_constraints:
+  - {variable: freq, operator: '==', value: A, label: Eurostat frequency}
+  - {variable: isced11, operator: '==', value: TOTAL, label: Eurostat education level}
+  - {variable: sex, operator: '==', value: F, label: Eurostat sex}
+  - {variable: age, operator: '==', value: Y15-64, label: Eurostat age class}
+  - {variable: unit, operator: '==', value: THS_PER, label: Eurostat source unit}
+  - {variable: time, operator: '==', value: '2025', label: Eurostat time}
+  rows:
+  - value_id: BE
+    label: Belgium
+    ordinal: 0
+    row_number: 6
+    expected_row_header_column: F
+    expected_row_header: BE
+    table_record_kind: total
+    guard_cells: &guards_F
+    - {column: A, expected_value: A, label: Eurostat freq dimension}
+    - {column: B, expected_value: TOTAL, label: Eurostat education level dimension}
+    - {column: C, expected_value: F, label: Eurostat sex dimension}
+    - {column: D, expected_value: Y15-64, label: Eurostat age dimension}
+    - {column: E, expected_value: THS_PER, label: Eurostat unit dimension}
+    - {column: G, expected_value: '2025', label: Eurostat time dimension}
+    filters: {geo: BE}
+    constraints:
+    - {variable: geo, operator: '==', value: BE, label: Eurostat geography}
+  - value_id: BE1
+    label: Région de Bruxelles-Capitale/Brussels Hoofdstedelijk Gewest
+    ordinal: 1
+    row_number: 7
+    expected_row_header_column: F
+    expected_row_header: BE1
+    geography_id: BE1
+    geography_level: nuts1
+    geography_name: Brussels Capital Region
+    geography_vintage: NUTS_2024
+    guard_cells: *guards_F
+    filters: {geo: BE1}
+    constraints:
+    - {variable: geo, operator: '==', value: BE1, label: Eurostat geography}
+  - value_id: BE2
+    label: Vlaams Gewest
+    ordinal: 2
+    row_number: 8
+    expected_row_header_column: F
+    expected_row_header: BE2
+    geography_id: BE2
+    geography_level: nuts1
+    geography_name: Flemish Region
+    geography_vintage: NUTS_2024
+    guard_cells: *guards_F
+    filters: {geo: BE2}
+    constraints:
+    - {variable: geo, operator: '==', value: BE2, label: Eurostat geography}
+  - value_id: BE3
+    label: Région wallonne
+    ordinal: 3
+    row_number: 9
+    expected_row_header_column: F
+    expected_row_header: BE3
+    geography_id: BE3
+    geography_level: nuts1
+    geography_name: Walloon Region
+    geography_vintage: NUTS_2024
+    guard_cells: *guards_F
+    filters: {geo: BE3}
+    constraints:
+    - {variable: geo, operator: '==', value: BE3, label: Eurostat geography}
+  measures: *people

@@ -1,0 +1,74 @@
+Table ID|Line|Indent|Unique ID|Label|Title|Universe|Type
+B25003|1.0|0|B25003_001|Total:|Tenure|Occupied housing units|int
+B25003|2.0|1|B25003_002|Owner occupied|Tenure|Occupied housing units|int
+B25003|3.0|1|B25003_003|Renter occupied|Tenure|Occupied housing units|int
+B25081|1.0|0|B25081_001|Total:|Mortgage Status|Owner-occupied housing units|int
+B25081|2.0|1|B25081_002|Housing units with a mortgage, contract to purchase, or similar debt:|Mortgage Status|Owner-occupied housing units|int
+B25081|3.0|2|B25081_003|Housing units with no second mortgage and no home equity loan|Mortgage Status|Owner-occupied housing units|int
+B25081|4.0|2|B25081_004|Housing units with multiple mortgages:|Mortgage Status|Owner-occupied housing units|int
+B25081|5.0|3|B25081_005|Mortgage with both second mortgage and home equity loan|Mortgage Status|Owner-occupied housing units|int
+B25081|6.0|3|B25081_006|Mortgage, with only home equity loan|Mortgage Status|Owner-occupied housing units|int
+B25081|7.0|3|B25081_007|Mortgage, with only second mortgage|Mortgage Status|Owner-occupied housing units|int
+B25081|8.0|2|B25081_008|Home equity loan without a primary mortgage|Mortgage Status|Owner-occupied housing units|int
+B25081|9.0|1|B25081_009|Housing units without a mortgage|Mortgage Status|Owner-occupied housing units|int
+B25090|1.0|0|B25090_001|Aggregate real estate taxes paid (dollars):|Mortgage Status by Aggregate Real Estate Taxes Paid (Dollars)|Owner-occupied housing units|int
+B25090|2.0|1|B25090_002|Aggregate real estate taxes paid for units with a mortgage (dollars)|Mortgage Status by Aggregate Real Estate Taxes Paid (Dollars)|Owner-occupied housing units|int
+B25090|3.0|1|B25090_003|Aggregate real estate taxes paid for units without a mortgage (dollars)|Mortgage Status by Aggregate Real Estate Taxes Paid (Dollars)|Owner-occupied housing units|int
+B25102|1.0|0|B25102_001|Total:|Mortgage Status by Real Estate Taxes Paid|Owner-occupied housing units|int
+B25102|2.0|1|B25102_002|With a mortgage:|Mortgage Status by Real Estate Taxes Paid|Owner-occupied housing units|int
+B25102|3.0|2|B25102_003|Less than $800|Mortgage Status by Real Estate Taxes Paid|Owner-occupied housing units|int
+B25102|4.0|2|B25102_004|$800 to $1,499|Mortgage Status by Real Estate Taxes Paid|Owner-occupied housing units|int
+B25102|5.0|2|B25102_005|$1,500 to $1,999|Mortgage Status by Real Estate Taxes Paid|Owner-occupied housing units|int
+B25102|6.0|2|B25102_006|$2,000 to $2,999|Mortgage Status by Real Estate Taxes Paid|Owner-occupied housing units|int
+B25102|7.0|2|B25102_007|$3,000 or more|Mortgage Status by Real Estate Taxes Paid|Owner-occupied housing units|int
+B25102|8.0|2|B25102_008|No real estate taxes paid|Mortgage Status by Real Estate Taxes Paid|Owner-occupied housing units|int
+B25102|9.0|1|B25102_009|Not mortgaged:|Mortgage Status by Real Estate Taxes Paid|Owner-occupied housing units|int
+B25102|10.0|2|B25102_010|Less than $800|Mortgage Status by Real Estate Taxes Paid|Owner-occupied housing units|int
+B25102|11.0|2|B25102_011|$800 to $1,499|Mortgage Status by Real Estate Taxes Paid|Owner-occupied housing units|int
+B25102|12.0|2|B25102_012|$1,500 to $1,999|Mortgage Status by Real Estate Taxes Paid|Owner-occupied housing units|int
+B25102|13.0|2|B25102_013|$2,000 to $2,999|Mortgage Status by Real Estate Taxes Paid|Owner-occupied housing units|int
+B25102|14.0|2|B25102_014|$3,000 or more|Mortgage Status by Real Estate Taxes Paid|Owner-occupied housing units|int
+B25102|15.0|2|B25102_015|No real estate taxes paid|Mortgage Status by Real Estate Taxes Paid|Owner-occupied housing units|int
+B25141|1.0|0|B25141_001|Total:|Homeowners Insurance Costs by Mortgage Status (Yearly)|Owner-occupied housing units|int
+B25141|2.0|1|B25141_002|With a mortgage:|Homeowners Insurance Costs by Mortgage Status (Yearly)|Owner-occupied housing units|int
+B25141|3.0|2|B25141_003|Less than $100|Homeowners Insurance Costs by Mortgage Status (Yearly)|Owner-occupied housing units|int
+B25141|4.0|2|B25141_004|$100 to $299|Homeowners Insurance Costs by Mortgage Status (Yearly)|Owner-occupied housing units|int
+B25141|5.0|2|B25141_005|$300 to $499|Homeowners Insurance Costs by Mortgage Status (Yearly)|Owner-occupied housing units|int
+B25141|6.0|2|B25141_006|$500 to $799|Homeowners Insurance Costs by Mortgage Status (Yearly)|Owner-occupied housing units|int
+B25141|7.0|2|B25141_007|$800 to $999|Homeowners Insurance Costs by Mortgage Status (Yearly)|Owner-occupied housing units|int
+B25141|8.0|2|B25141_008|$1000 to $1499|Homeowners Insurance Costs by Mortgage Status (Yearly)|Owner-occupied housing units|int
+B25141|9.0|2|B25141_009|$1500 to $1999|Homeowners Insurance Costs by Mortgage Status (Yearly)|Owner-occupied housing units|int
+B25141|10.0|2|B25141_010|$2000 to $2499|Homeowners Insurance Costs by Mortgage Status (Yearly)|Owner-occupied housing units|int
+B25141|11.0|2|B25141_011|$2500 to $2999|Homeowners Insurance Costs by Mortgage Status (Yearly)|Owner-occupied housing units|int
+B25141|12.0|2|B25141_012|$3000 to $3499|Homeowners Insurance Costs by Mortgage Status (Yearly)|Owner-occupied housing units|int
+B25141|13.0|2|B25141_013|$3500 to $3999|Homeowners Insurance Costs by Mortgage Status (Yearly)|Owner-occupied housing units|int
+B25141|14.0|2|B25141_014|$4000 or more|Homeowners Insurance Costs by Mortgage Status (Yearly)|Owner-occupied housing units|int
+B25141|15.0|1|B25141_015|Not mortgaged:|Homeowners Insurance Costs by Mortgage Status (Yearly)|Owner-occupied housing units|int
+B25141|16.0|2|B25141_016|Less than $100|Homeowners Insurance Costs by Mortgage Status (Yearly)|Owner-occupied housing units|int
+B25141|17.0|2|B25141_017|$100 to $299|Homeowners Insurance Costs by Mortgage Status (Yearly)|Owner-occupied housing units|int
+B25141|18.0|2|B25141_018|$300 to $499|Homeowners Insurance Costs by Mortgage Status (Yearly)|Owner-occupied housing units|int
+B25141|19.0|2|B25141_019|$500 to $799|Homeowners Insurance Costs by Mortgage Status (Yearly)|Owner-occupied housing units|int
+B25141|20.0|2|B25141_020|$800 to $999|Homeowners Insurance Costs by Mortgage Status (Yearly)|Owner-occupied housing units|int
+B25141|21.0|2|B25141_021|$1000 to $1499|Homeowners Insurance Costs by Mortgage Status (Yearly)|Owner-occupied housing units|int
+B25141|22.0|2|B25141_022|$1500 to $1999|Homeowners Insurance Costs by Mortgage Status (Yearly)|Owner-occupied housing units|int
+B25141|23.0|2|B25141_023|$2000 to $2499|Homeowners Insurance Costs by Mortgage Status (Yearly)|Owner-occupied housing units|int
+B25141|24.0|2|B25141_024|$2500 to $2999|Homeowners Insurance Costs by Mortgage Status (Yearly)|Owner-occupied housing units|int
+B25141|25.0|2|B25141_025|$3000 to $3499|Homeowners Insurance Costs by Mortgage Status (Yearly)|Owner-occupied housing units|int
+B25141|26.0|2|B25141_026|$3500 to $3999|Homeowners Insurance Costs by Mortgage Status (Yearly)|Owner-occupied housing units|int
+B25141|27.0|2|B25141_027|$4000 or more|Homeowners Insurance Costs by Mortgage Status (Yearly)|Owner-occupied housing units|int
+B25142|1.0|0|B25142_001|Total:|Monthly Homeowners Association and/or Condominium Fee|Owner-occupied housing units|int
+B25142|2.0|1|B25142_002|Housing units with a required fee paid:|Monthly Homeowners Association and/or Condominium Fee|Owner-occupied housing units|int
+B25142|3.0|2|B25142_003|Less than $25|Monthly Homeowners Association and/or Condominium Fee|Owner-occupied housing units|int
+B25142|4.0|2|B25142_004|$25 to $49|Monthly Homeowners Association and/or Condominium Fee|Owner-occupied housing units|int
+B25142|5.0|2|B25142_005|$50 to $74|Monthly Homeowners Association and/or Condominium Fee|Owner-occupied housing units|int
+B25142|6.0|2|B25142_006|$75 to $99|Monthly Homeowners Association and/or Condominium Fee|Owner-occupied housing units|int
+B25142|7.0|2|B25142_007|$100 to $149|Monthly Homeowners Association and/or Condominium Fee|Owner-occupied housing units|int
+B25142|8.0|2|B25142_008|$150 to $199|Monthly Homeowners Association and/or Condominium Fee|Owner-occupied housing units|int
+B25142|9.0|2|B25142_009|$200 to $299|Monthly Homeowners Association and/or Condominium Fee|Owner-occupied housing units|int
+B25142|10.0|2|B25142_010|$300 to $399|Monthly Homeowners Association and/or Condominium Fee|Owner-occupied housing units|int
+B25142|11.0|2|B25142_011|$400 to $499|Monthly Homeowners Association and/or Condominium Fee|Owner-occupied housing units|int
+B25142|12.0|2|B25142_012|$500 to $749|Monthly Homeowners Association and/or Condominium Fee|Owner-occupied housing units|int
+B25142|13.0|2|B25142_013|$750 to $999|Monthly Homeowners Association and/or Condominium Fee|Owner-occupied housing units|int
+B25142|14.0|2|B25142_014|$1,000 to $1,499|Monthly Homeowners Association and/or Condominium Fee|Owner-occupied housing units|int
+B25142|15.0|2|B25142_015|$1,500 or more|Monthly Homeowners Association and/or Condominium Fee|Owner-occupied housing units|int
+B25142|16.0|1|B25142_016|Housing units with no fee required|Monthly Homeowners Association and/or Condominium Fee|Owner-occupied housing units|int
