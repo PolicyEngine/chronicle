@@ -206,11 +206,13 @@ were closed on 2026-08-09 by chronicle#153:
   builder tries eligible enrichment first, then reclaims the key on the
   row's UUID if it is new to the registry. The reclaim itself needs no
   ceremony. A different, registered UUID that cannot be handed over is
-  refused at plan time. A row carrying the key's former UUID still takes
-  the existing fresh-UUID path. An alias promoted to the docket row's
-  canonical concept is removed from its alias list so the row can still
-  be found and enriched on the first observation. The enrichment
-  differential now has a docket call-site arm as well.
+  refused at plan time. A row carrying the UUID that the key held when
+  it was handed over still takes the existing fresh-UUID path. One
+  carrying an earlier, superseded UUID of the key is refused. An alias
+  promoted to the docket row's canonical concept is removed from its
+  alias list so the row can still be found and enriched on the first
+  observation. The enrichment differential now has a docket call-site
+  arm as well.
 
 ## Country geography on Colorado-scoped concepts, and one raw series id (2026-09-04)
 
