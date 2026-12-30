@@ -104,7 +104,9 @@ BE_EUROSTAT_MEMBERS = (
     "eurostat-ilc-li02",
     "eurostat-lfsa-egaps-2025",
     "eurostat-lfsa-pganws-2025",
+    "eurostat-lfst-hhaceday-2025",
     "eurostat-lfst-hhacwnc-2025",
+    "eurostat-lfst-hhacwnc-children-2025",
     "eurostat-lfst-hhindws-2025",
     "eurostat-lfst-hhsety-2025",
     "eurostat-lfst-r-lfe2estat-2025",
@@ -431,7 +433,7 @@ def test_be_bundle_sources_match_belgian_aliases():
     )
 
     assert BE_BUNDLE_SOURCE_PREFIXES == BE_PUBLISHER_DIRECTORIES
-    assert len(BE_BUNDLE_SOURCES) == 53
+    assert len(BE_BUNDLE_SOURCES) == 55
     assert BE_BUNDLE_SOURCES == expected == be_bundle_sources_from_aliases()
     assert be_eurostat_bundle_sources_from_packages() == BE_EUROSTAT_MEMBERS
     assert_be_bundle_sources_match_aliases()
