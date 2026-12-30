@@ -358,6 +358,9 @@ def _measure(
             else "Publisher estimate, without period alignment or adjustment."
         ),
         "unit": "USD" if table == "B25090" or table in income.AGGREGATES else "count",
+        # The fact format requires an aggregation method. Chronicle uses "sum"
+        # to label counts and dollar totals, never to combine these
+        # single-cell MOEs.
         "aggregation": "sum",
         "expected_cell_type": "number",
         "filters": filters,
