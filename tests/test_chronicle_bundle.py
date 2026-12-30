@@ -253,6 +253,8 @@ def test_build_bundle_dir_be_suite_uses_curated_sources(tmp_path, fake_build_bun
         "eurostat-lfsa-egaps-2025",
         "eurostat-lfsa-pganws-2025",
         "eurostat-lfst-hhacwnc-2025",
+        "eurostat-lfst-hhacwnc-children-2025",
+        "eurostat-lfst-hhaceday-2025",
         "eurostat-lfst-hhsety-2025",
         "eurostat-lfst-r-lfe2estat-2025",
         "eurostat-lfst-r-lfsd2pop-2025",
@@ -817,7 +819,8 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         # Monthly SNAP replaces 636 facts with 1,944 for FY2025 and adds
         # 1,782 for FY2026. The 3,090 added facts use existing keys for
         # geography and period.
-        "fact_count": 2499606,
+        # Eurostat adds nine Belgian counts by number of children.
+        "fact_count": 2499615,
         # The same change adds 82,064 geography keys: 46,363 Scottish 2022
         # output areas (UV404), 35,673 LSOA-level keys from the DESNZ LSOA
         # workbooks (Scotland's data zones already exist), the 26 Northern
@@ -1058,7 +1061,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         # income tax details one.
         # Census's PINC-08 adds ten, one per workbook.
         # The FY2026 monthly SNAP workbook adds one package.
-        "source_package_count": 626,
+        "source_package_count": 628,
         # 1 semantic-duplicate warning, plus the publisher wording Chronicle
         # keeps as published: values two packages word differently, groupby
         # rows that drift inside one package (chronicle#265, #266), and the
@@ -1112,14 +1115,14 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
             assert row["semantic_fact_key"].startswith("ledger.semantic_fact.v2:")
     # The same count as the summary's and the coverage's fact_count pins.
     # Historic Table 2 adds six US EITC totals per year for 2022 and 2023.
-    assert row_count == 2499606
+    assert row_count == 2499615
     assert provenance_classes <= {
         "administrative",
         "census",
         "model_output",
         "survey_aggregate",
     }
-    assert source_packages["source_package_count"] == 626
+    assert source_packages["source_package_count"] == 628
     # chronicle#449 adds jct-tax-expenditures-2025 (JCX-45-25, fiscal year
     # 2025), which has no artifact for 2023, like its predecessor. NY DTF's PIT
     # Summary Dataset 2 package has only a tax year 2024 artifact, and
@@ -1231,7 +1234,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         "usda-snap-household-characteristics-2024",
     ]
     # Historic Table 2 adds six US EITC totals per year for 2022 and 2023.
-    assert coverage["fact_count"] == 2499606
+    assert coverage["fact_count"] == 2499615
     assert coverage["counts"]["by_source"] == {
         "bea": 446,
         "bfp_economic_outlook": 5,
@@ -1252,7 +1255,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         "dfi_ni": 33,
         "dft": 2834,
         "dwp": 274652,
-        "eurostat": 411,
+        "eurostat": 420,
         "federal_reserve": 1,
         "fpb_economic_outlook": 1000,
         "fps_social_security_self_employed": 12,
@@ -1359,7 +1362,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     # household composition and work one.
     # Census's PINC-08 adds two, one per income year.
     # The FY2026 monthly SNAP package adds one table.
-    assert len(table_counts) == 540
+    assert len(table_counts) == 541
     assert table_counts["irs_soi:Publication 1304 Table 3.4"] == 174
     assert (
         table_counts[
@@ -2193,7 +2196,9 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         "eurostat:Eurostat lfsa_pganws Population in private households by "
         "citizenship and labour status for Belgium": 33,
         "eurostat:Eurostat lfst_hhacwnc Adults by number of children, age of youngest "
-        "child and labour status for Belgium": 10,
+        "child and labour status for Belgium": 16,
+        "eurostat:Eurostat lfst_hhaceday Adults by number of children, age of youngest "
+        "child and household composition for Belgium": 3,
         "eurostat:Eurostat lfst_hhsety Percentage of self-employed persons by "
         "household composition for Belgium": 9,
         "eurostat:Eurostat lfst_r_lfe2estat Employed persons by professional status "
@@ -3109,6 +3114,8 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     expected_period_counts["calendar_year:2025"] += 54
     # Eurostat's people aged 25 to 49 by household composition, sex and work.
     expected_period_counts["calendar_year:2025"] += 24
+    # Women aged 25 to 49 with a youngest child under six, by number of children.
+    expected_period_counts["calendar_year:2025"] += 6 + 3
     # Belgium's self-employed: six Eurostat tables and INASTI's coefficient for 2025,
     # INASTI's income classes and contribution thresholds for 2022, and FPS Social
     # Security's study of incomes of 2019.
@@ -3805,7 +3812,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         coverage["counts"]["by_geography"]["statistical_scope:nz-mbie-location-na"]
         == 84
     )
-    assert coverage["counts"]["by_geography"]["country:BE"] == 54856
+    assert coverage["counts"]["by_geography"]["country:BE"] == 54865
     assert coverage["counts"]["by_geography"]["country:DE"] == 36
     assert coverage["counts"]["by_geography"]["country:FR"] == 36
     assert coverage["counts"]["by_geography"]["nuts1:BE1"] == 8661
@@ -4100,7 +4107,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         "household": 748006,
         "institutional_sector": 10118,
         "pension_plan": 2,
-        "person": 746637,
+        "person": 746646,
         "return": 19048,
         "social_protection_scheme": 36,
         # chronicle#447 adds 30,222 district-file tax units: 7,200 (item 2.2),
@@ -4248,6 +4255,8 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         "eurostat-lfsa-egaps-2025",
         "eurostat-lfsa-pganws-2025",
         "eurostat-lfst-hhacwnc-2025",
+        "eurostat-lfst-hhacwnc-children-2025",
+        "eurostat-lfst-hhaceday-2025",
         "eurostat-lfst-hhsety-2025",
         "eurostat-lfst-r-lfe2estat-2025",
         "eurostat-lfst-r-lfsd2pop-2025",
