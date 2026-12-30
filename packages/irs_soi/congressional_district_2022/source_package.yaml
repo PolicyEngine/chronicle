@@ -14431,7 +14431,8 @@ artifact:
 #      The pairs are listed in tests/test_chronicle_soi_district_agi_classes.py.
 #   A total that none of the three gives stays, in the *_state_totals and
 #   *_us_total record sets, with the source record id it had before, until a
-#   package with the complete total exists.
+#   package with the complete total exists. Table 3.4 supplies both national
+#   alternative minimum tax figures under rule 1, leaving 19 US totals.
 record_sets:
 - record_set_id: irs_soi.ty2022.congressional_district_2022.all_returns
   provenance_class: administrative
@@ -28932,29 +28933,6 @@ record_sets:
     expected_column_header_row: 1
     expected_column_header: A09400
     concept: irs_soi.self_employment_tax
-    unit: usd
-    aggregation: sum
-    value_scale: 1000
-    expected_cell_type: number
-  - measure_id: alternative_minimum_tax_returns
-    label: Returns with alternative minimum tax
-    ordinal: 83
-    column: DB
-    source_column_id: N09600
-    expected_column_header_row: 1
-    expected_column_header: N09600
-    concept: irs_soi.returns_with_alternative_minimum_tax
-    unit: count
-    aggregation: sum
-    expected_cell_type: number
-  - measure_id: alternative_minimum_tax_amount
-    label: Alternative minimum tax
-    ordinal: 84
-    column: DC
-    source_column_id: A09600
-    expected_column_header_row: 1
-    expected_column_header: A09600
-    concept: irs_soi.alternative_minimum_tax
     unit: usd
     aggregation: sum
     value_scale: 1000
