@@ -1,0 +1,137 @@
+# These three cells cover a subset of Y_LT6 in eurostat-lfst-hhacwnc-2025.
+# Never add them to those figures. The EU Labour Force Survey samples private
+# households over the year. These estimates do not count people on one day.
+# No cell carries a flag. Eurostat rounds to 0.1 thousand, so sums can differ
+# from published totals by 0.1 or 0.2 thousand.
+# See the manifest for Eurostat's reuse terms and the survey user guide (HHPERS and HHAGEYG).
+schema_version: ledger.source_package.v1
+package_id: eurostat-lfst-hhaceday-2025
+label: Eurostat lfst_hhaceday women aged 25 to 49 in Belgium who are the only adult with a youngest child under 6 by number of children, 2025
+dimension_labels:
+  age: Age
+  agechild: Age of the child
+  freq: Time frequency
+  geo: Geopolitical entity (reporting)
+  n_child: Number of children
+  phhcomp: Composition of private household
+  sex: Sex
+  time: Time
+  unit: Unit of measure
+dimension_value_labels:
+  age: {Y25-49: From 25 to 49 years}
+  agechild: {Y_LT6: Less than 6 years}
+  freq: {A: Annual}
+  n_child: {'1': 1 child, '2': 2 children, GE3: 3 children or more}
+  phhcomp: {A1_CH: One adult with resident children}
+  sex: {F: Females}
+  unit: {THS_PER: Thousand persons}
+artifact:
+  source_name: eurostat
+  source_table: Eurostat lfst_hhaceday Adults by number of children, age of youngest child and household composition for Belgium
+  resource_package: db
+  resource_directory: data/eurostat/lfst_hhaceday_2025
+  manifest: manifest.yaml
+  vintage: eurostat_lfst_hhaceday_2026_12_10
+  extracted_at: '2026-12-30'
+  extraction_method: >-
+    Eurostat dissemination API v1.0 JSON-stat 2.0 full-cube row parse of
+    the filtered request recorded in the manifest source_url
+  parser: json_stat_2_full_rows
+  artifact_year: 2025
+  sheet_name: lfst_hhaceday
+record_sets:
+- record_set_id: eurostat.lfst_hhaceday.cy2025.female.residents.by_number_of_children
+  provenance_class: survey_aggregate
+  survey_instrument: EU Labour Force Survey
+  record_set_spec_id: eurostat.lfst_hhaceday.female.residents.by_number_of_children.v1
+  source_record_id_prefix: eurostat.lfst_hhaceday.cy2025.female.residents.by_number_of_children
+  sheet_name: lfst_hhaceday
+  period_type: calendar_year
+  period: 2025
+  period_coverage:
+    start_date: '2025-01-01'
+    end_date: '2025-12-31'
+    basis: survey_reference
+    source_period_label: '2025'
+    notes: Yearly figure from the survey's yearly household sample, which covers the whole of 2025.
+  geography_id: BE
+  geography_level: country
+  geography_name: Belgium
+  geography_vintage: current
+  entity: person
+  entity_role: private_household_resident
+  domain: household_composition
+  groupby_dimension: n_child
+  shared_filters: {freq: A, sex: F, age: Y25-49, agechild: Y_LT6, phhcomp: A1_CH, unit: THS_PER, geo: BE, time: '2025'}
+  shared_constraints:
+  - {variable: freq, operator: '==', value: A, label: Eurostat frequency}
+  - {variable: sex, operator: '==', value: F, label: Eurostat sex}
+  - {variable: age, operator: '==', value: Y25-49, label: Eurostat age class}
+  - {variable: agechild, operator: '==', value: Y_LT6, label: Eurostat age of the youngest child}
+  - {variable: phhcomp, operator: '==', value: A1_CH, label: Eurostat household composition}
+  - {variable: unit, operator: '==', value: THS_PER, label: Eurostat source unit}
+  - {variable: geo, operator: '==', value: BE, label: Eurostat geography}
+  - {variable: time, operator: '==', value: '2025', label: Eurostat time}
+  rows:
+  - value_id: '1'
+    label: 1 child
+    ordinal: 0
+    row_number: 2
+    expected_row_header_column: F
+    expected_row_header: '1'
+    guard_cells: &guards
+    - {column: A, expected_value: A, label: Eurostat freq dimension}
+    - {column: B, expected_value: F, label: Eurostat sex dimension}
+    - {column: C, expected_value: Y25-49, label: Eurostat age dimension}
+    - {column: D, expected_value: Y_LT6, label: Eurostat agechild dimension}
+    - {column: E, expected_value: A1_CH, label: Eurostat household composition dimension}
+    - {column: G, expected_value: THS_PER, label: Eurostat unit dimension}
+    - {column: H, expected_value: BE, label: Eurostat geo dimension}
+    - {column: I, expected_value: '2025', label: Eurostat time dimension}
+    filters: {n_child: '1'}
+    constraints:
+    - {variable: n_child, operator: '==', value: '1', label: Eurostat number of children}
+  - value_id: '2'
+    label: 2 children
+    ordinal: 1
+    row_number: 3
+    expected_row_header_column: F
+    expected_row_header: '2'
+    guard_cells: *guards
+    filters: {n_child: '2'}
+    constraints:
+    - {variable: n_child, operator: '==', value: '2', label: Eurostat number of children}
+  - value_id: GE3
+    label: 3 children or more
+    ordinal: 2
+    row_number: 4
+    expected_row_header_column: F
+    expected_row_header: GE3
+    guard_cells: *guards
+    filters: {n_child: GE3}
+    constraints:
+    - {variable: n_child, operator: '==', value: GE3, label: Eurostat number of children}
+  measures:
+  - measure_id: people
+    label: Population
+    ordinal: 0
+    column: J
+    source_column_id: value
+    expected_column_header_row: 1
+    expected_column_header: value
+    concept: eurostat.lfst_hhaceday.population
+    source_concept: eurostat.lfst_hhaceday.A1_CH
+    concept_relation: source_label
+    concept_authority: eurostat
+    concept_evidence_url: https://ec.europa.eu/eurostat/databrowser/view/lfst_hhaceday/default/table?lang=en
+    concept_evidence_notes: >-
+      Women aged 25 to 49 in private households. A1_CH means the woman is the only adult
+      at home and lives with at least one child. A child is a household member under 18
+      and an adult is 18 or over. n_child counts children (GE3 means three or more).
+      agechild gives the age of the youngest child, here under 6.
+      Yearly figure for 2025 from the EU Labour Force Survey in thousands times 1,000.
+      Never add these counts to the Y_LT6 figures in eurostat-lfst-hhacwnc-2025.
+    unit: count
+    aggregation: sum
+    value_scale: 1000
+    expected_cell_type: number

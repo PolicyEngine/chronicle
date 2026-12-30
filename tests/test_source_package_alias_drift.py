@@ -105,6 +105,8 @@ BE_EUROSTAT_MEMBERS = (
     "eurostat-lfsa-egaps-2025",
     "eurostat-lfsa-pganws-2025",
     "eurostat-lfst-hhacwnc-2025",
+    "eurostat-lfst-hhacwnc-children-2025",
+    "eurostat-lfst-hhaceday-2025",
     "eurostat-lfst-hhindws-2025",
     "eurostat-lfst-hhsety-2025",
     "eurostat-lfst-r-lfe2estat-2025",
