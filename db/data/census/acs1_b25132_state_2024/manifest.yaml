@@ -1,0 +1,14 @@
+source_id: census_acs
+package_id: census-acs1-b25132-state-2024
+dataset: census_acs1_b25132_state_2024
+table: B25132 Monthly Electricity Costs
+notes: Fetched unchanged from the U.S. Census Bureau API with a key omitted from source_url.
+files:
+  2024:
+    filename: acs1_2024_B25132_state.json
+    source_url: https://api.census.gov/data/2024/acs/acs1?get=NAME,group(B25132)&for=state:*
+    sha256: ba0115ea7fcded62c8a92fdc84ee7431f60a612598310f3a1d81ad3987f55d78
+    size_bytes: 15239
+    fetched_at: '2026-12-29'
+    source_table: ACS 2024 1-year detailed table B25132 state estimates and margins of error
+    year: 2024

@@ -1,0 +1,14 @@
+source_id: census_acs
+package_id: census-acs1-b25135-national-2024
+dataset: census_acs1_b25135_national_2024
+table: B25135 Annual Other Fuel Costs
+notes: Fetched unchanged from the U.S. Census Bureau API with a key omitted from source_url.
+files:
+  2024:
+    filename: acs1_2024_B25135_us.json
+    source_url: https://api.census.gov/data/2024/acs/acs1?get=NAME,group(B25135)&for=us:1
+    sha256: 85a9677d118767f19ff9114d240d76f21e766cd67d4858e83f58fc74b4b578c7
+    size_bytes: 604
+    fetched_at: '2026-12-29'
+    source_table: ACS 2024 1-year detailed table B25135 national estimates and margins of error
+    year: 2024

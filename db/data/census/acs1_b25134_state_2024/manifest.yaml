@@ -1,0 +1,14 @@
+source_id: census_acs
+package_id: census-acs1-b25134-state-2024
+dataset: census_acs1_b25134_state_2024
+table: B25134 Annual Water and Sewer Costs
+notes: Fetched unchanged from the U.S. Census Bureau API with a key omitted from source_url.
+files:
+  2024:
+    filename: acs1_2024_B25134_state.json
+    source_url: https://api.census.gov/data/2024/acs/acs1?get=NAME,group(B25134)&for=state:*
+    sha256: f0ca97241583a458c50a65fcea433b9d4a3d1f7d64d4df9d8c74ce9c6e67e3cf
+    size_bytes: 15223
+    fetched_at: '2026-12-29'
+    source_table: ACS 2024 1-year detailed table B25134 state estimates and margins of error
+    year: 2024

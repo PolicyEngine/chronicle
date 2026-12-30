@@ -1,0 +1,14 @@
+source_id: census_acs
+package_id: census-acs1-b25133-national-2024
+dataset: census_acs1_b25133_national_2024
+table: B25133 Monthly Gas Costs
+notes: Fetched unchanged from the U.S. Census Bureau API with a key omitted from source_url.
+files:
+  2024:
+    filename: acs1_2024_B25133_us.json
+    source_url: https://api.census.gov/data/2024/acs/acs1?get=NAME,group(B25133)&for=us:1
+    sha256: 9ab4140b2bdf4612d43922e160b62f8ccd785f7b414d52d456536eb1d5976df6
+    size_bytes: 866
+    fetched_at: '2026-12-29'
+    source_table: ACS 2024 1-year detailed table B25133 national estimates and margins of error
+    year: 2024
