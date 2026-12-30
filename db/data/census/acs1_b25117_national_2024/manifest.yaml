@@ -1,0 +1,21 @@
+source_id: census_acs
+package_id: census-acs1-b25117-national-2024
+dataset: census_acs1_b25117_national_2024
+table: B25117 Tenure by House Heating Fuel
+notes: Fetched unchanged from the U.S. Census Bureau API with a key omitted from source_url.
+files:
+  2024:
+    filename: acs1_2024_B25117_us.json
+    source_url: https://api.census.gov/data/2024/acs/acs1?get=NAME,group(B25117)&for=us:1
+    sha256: c3b596943c547b24003fc045fa1a83ee175ce5f80e944421bb9019d26fcf4e20
+    size_bytes: 1884
+    fetched_at: '2026-12-29'
+    source_table: ACS 2024 1-year detailed table B25117 national estimates and margins
+      of error
+    year: 2024
+    storage:
+      r2:
+        provider: r2
+        bucket: ledger-raw
+        key: raw/census_acs/census-acs1-b25117-national-2024/2024/c3b596943c547b24003fc045fa1a83ee175ce5f80e944421bb9019d26fcf4e20/acs1_2024_B25117_us.json
+        uri: r2://ledger-raw/raw/census_acs/census-acs1-b25117-national-2024/2024/c3b596943c547b24003fc045fa1a83ee175ce5f80e944421bb9019d26fcf4e20/acs1_2024_B25117_us.json

@@ -716,6 +716,7 @@ normalized_fact = convert_units(fact, 1000, "count")
 | Census | Demographics, poverty, districts, [income by source](docs/data-sources/census-pinc08.md) | Population statistics |
 | [Census ACS household income by type](docs/data-sources/census-acs1-income-types.md) | US and states, 2024 | Household counts and aggregate dollars for seven income types |
 | [Census ACS owner costs](docs/data-sources/census-acs1-owner-costs.md) | US and states, 2024 | Tenure, loans, property taxes, insurance and association fees |
+| [Census ACS utilities and heating](docs/data-sources/census-acs1-utilities-heating.md) | US and states, 2024 | Main heating fuel by tenure and utility charges by cost band |
 | BLS | Labor market and price data | Employment and index series |
 | CBO | Federal projections | Budget and economic projections |
 | SSA/SSI | National and state programs | Social Security data |
