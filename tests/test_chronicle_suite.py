@@ -184,6 +184,7 @@ def test_wide_table_evidence_uses_exact_typed_column_dimension_value():
     [
         ("==", "household_income", "all"),
         (">=", "household_income_lower_bound", 10_000),
+        (">", "household_income_lower_bound_exclusive", 0),
         ("<", "household_income_upper_bound", 15_000),
     ],
 )
@@ -209,6 +210,8 @@ def test_wide_table_constraints_accept_exact_declared_column_dimensions(
         ("household_income_lower_bound", 10_000, ">", 10_000),
         ("household_income_lower_bound", 10_000, "<", 10_000),
         ("household_income_lower_bound", 10_000, "==", 10_000),
+        ("household_income_lower_bound_exclusive", 0, ">", 1),
+        ("household_income_lower_bound_exclusive", 0, ">=", 0),
         ("household_income_upper_bound", 15_000, "<=", 15_000),
         ("household_income_upper_bound", 15_000, ">=", 15_000),
         ("other_income_lower_bound", 10_000, ">=", 10_000),

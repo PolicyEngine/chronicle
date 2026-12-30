@@ -1119,6 +1119,18 @@ SOURCE_PACKAGE_ALIASES = {
             ("b19001", "national"),
             ("b19001", "state"),
             ("b19001", "district"),
+            ("b25003", "national"),
+            ("b25003", "state"),
+            ("b25081", "national"),
+            ("b25081", "state"),
+            ("b25090", "national"),
+            ("b25090", "state"),
+            ("b25102", "national"),
+            ("b25102", "state"),
+            ("b25141", "national"),
+            ("b25141", "state"),
+            ("b25142", "national"),
+            ("b25142", "state"),
         )
     },
     **{

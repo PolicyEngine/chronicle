@@ -972,7 +972,8 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         # artifact either (42 -> 43).
         # SNAP household characteristics cover FY2024 only, and six more ACS
         # 2024 packages have no 2023 artifact (43 -> 50).
-        "skipped_source_count": 50,
+        # Twelve owner-cost packages also require 2024.
+        "skipped_source_count": 62,
         # chronicle#381 adds the Gambling Commission, and chronicle#420 item 13
         # Registers of Scotland. The US poverty gap packages add FNS (usda_fns)
         # and HUD.
@@ -1109,7 +1110,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     # Summary Dataset 2 package has only a tax year 2024 artifact, and
     # chronicle#480 adds jct-tax-expenditures-2026 (JCX-56-26), which has no
     # artifact for 2023 either.
-    assert source_packages["skipped_source_count"] == 50
+    assert source_packages["skipped_source_count"] == 62
     assert sorted(item["source"] for item in source_packages["skipped_sources"]) == [
         "census-acs-s0101-congressional-district-age-2024",
         "census-acs-s0101-national-age-2024",
@@ -1132,6 +1133,18 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         "census-acs1-b19001-state-2024",
         "census-acs1-b19013-district-2024",
         "census-acs1-b19013-state-2024",
+        "census-acs1-b25003-national-2024",
+        "census-acs1-b25003-state-2024",
+        "census-acs1-b25081-national-2024",
+        "census-acs1-b25081-state-2024",
+        "census-acs1-b25090-national-2024",
+        "census-acs1-b25090-state-2024",
+        "census-acs1-b25102-national-2024",
+        "census-acs1-b25102-state-2024",
+        "census-acs1-b25141-national-2024",
+        "census-acs1-b25141-state-2024",
+        "census-acs1-b25142-national-2024",
+        "census-acs1-b25142-state-2024",
         "census-acs1-s1701-district-2024",
         "census-acs1-s1701-state-2024",
         "census-acs5-b01003-county-2024",
