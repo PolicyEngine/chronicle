@@ -1289,6 +1289,7 @@ SOURCE_PACKAGE_ALIASES = {
     "soi-filing-season-week47-2024-eitc-total": Path(
         "irs_soi/filing_season_week47_2024"
     ),
+    "soi-table-3-4": Path("irs_soi/table_3_4"),
     "soi-table-4-3": Path("irs_soi/table_4_3"),
     "soi-state-2022": Path("irs_soi/state_2022"),
     "soi-state-2023": Path("irs_soi/state_2023"),
@@ -2403,10 +2404,13 @@ class DeclarativeRecordSet:
         return _CombinedAGIRecordSet(**vars(spec), groups=groups)
 
 
+_Group = tuple[str, int, int] | tuple[str, int, int, str, str]
+
+
 @dataclass(frozen=True)
 class _CombinedAGIRecordSet(SourceRecordSetSpec):
     # Include the active selections in the existing layout hash.
-    groups: tuple[tuple[str, int, int], ...] = ()
+    groups: tuple[_Group, ...] = ()
 
 
 def _agi_groups(
@@ -2414,7 +2418,7 @@ def _agi_groups(
     year: int | str,
     rows: tuple[SourceRecordSetRow, ...],
     measures: tuple[SourceRecordSetMeasure, ...],
-) -> Iterator[tuple[str, int, int]]:
+) -> Iterator[_Group]:
     """Select by the published period, including when a later build pins it."""
     groups = payload["combined_agi_rows"]
     if not isinstance(groups, list) or not groups:
@@ -2424,7 +2428,10 @@ def _agi_groups(
     available = {row.row_number for row in rows if row.table_record_kind == "detail"}
     seen = set()
     for group in groups:
-        if not isinstance(group, dict) or set(group) != {"year", "measures", "rows"}:
+        fields = {"year", "measures", "rows"}
+        if payload["groupby_dimension"] != "us:statutes/26/62#adjusted_gross_income":
+            fields.update({"value_id", "label"})
+        if not isinstance(group, dict) or set(group) != fields:
             raise ValueError("combined_agi_rows requires year, measures and rows")
         period, names, span = group["year"], group["measures"], group["rows"]
         if (
@@ -2437,6 +2444,12 @@ def _agi_groups(
             or span[0] >= span[1]
         ):
             raise ValueError(f"Invalid combined_agi_rows entry: {group}")
+        if any(
+            not isinstance(group[k], str) or not group[k].strip()
+            for k in ("value_id", "label")
+            if k in group
+        ):
+            raise ValueError("Invalid combined_agi_rows class")
         start, end = span
         for name in names:
             if not isinstance(name, str) or name not in declared:
@@ -2451,7 +2464,10 @@ def _agi_groups(
             if period == year:
                 if name not in active:
                     raise ValueError(f"Inactive combined_agi_rows measure: {name}")
-                yield name, start, end
+                if "value_id" in group:
+                    yield name, start, end, group["value_id"], group["label"]
+                else:
+                    yield name, start, end
 
 
 def _combined_agi_row(rows: list[SourceRecordSetRow]) -> SourceRecordSetRow:
@@ -2518,10 +2534,31 @@ def _package_record_specs(record_set: SourceRecordSetSpec) -> list[SourceRecordS
     rows = {r.row_number: r for r in record_set.rows}
     measures = {m.measure_id: m for m in record_set.measures}
     replacements = {}
-    for name, start, end in record_set.groups:
+    for name, start, end, *joint in record_set.groups:
         members = [rows[i] for i in range(start, end + 1)]
         measure = measures[name]
-        row = _combined_agi_row(members)
+        if joint:
+            value_id, label = joint
+            dimension = record_set.groupby_dimension
+            if any(
+                r.row_end_number is not None or r.filters != {dimension: r.value_id}
+                for r in members
+            ):
+                raise ValueError("combined_agi_rows requires single class rows")
+            headers = tuple(r.expected_row_header or r.label for r in members)
+            row = replace(
+                members[0],
+                value_id=value_id,
+                label=label,
+                filters={dimension: value_id},
+                constraints=(
+                    AggregateConstraint(dimension, "==", value_id, label=label),
+                ),
+                row_end_number=end,
+                range_label_guards=(SourceRecordSetRangeLabelGuard("A", headers),),
+            )
+        else:
+            row = _combined_agi_row(members)
         # The IRS stores the published sum first. Refuse a range if a later
         # cell is no longer a zero placeholder.
         row = replace(
@@ -2535,7 +2572,9 @@ def _package_record_specs(record_set: SourceRecordSetSpec) -> list[SourceRecordS
             ),
         )
         note = (
-            "IRS ** combined these AGI classes to prevent disclosure: "
+            "IRS ** combined these "
+            + ("" if joint else "AGI ")
+            + "classes to prevent disclosure: "
             + ", ".join(r.label for r in members)
             + ". The split is not published."
         )

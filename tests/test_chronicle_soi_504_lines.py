@@ -347,12 +347,12 @@ def test_table_1_4_keeps_district_identities_and_replaces_only_us_totals(year):
     assert (
         sum(len(rs.rows) * len(rs.measures) for rs in sets)
         == {
-            2022: 56_255,
-            2023: 55_917,
+            2022: 56_253,
+            2023: 55_915,
         }[year]
     )
     us = by_set["all_returns_us_total"]
-    assert len(us) == {2022: 21, 2023: 17}[year]
+    assert len(us) == {2022: 19, 2023: 15}[year]
     for mid, variable in {
         "ira_deduction_returns": "N03150",
         "ira_deduction_amount": "A03150",

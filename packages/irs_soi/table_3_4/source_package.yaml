@@ -1,0 +1,490 @@
+schema_version: ledger.source_package.v1
+package_id: soi-table-3-4
+label: IRS SOI Table 3.4, all returns by highest marginal rate
+# Only the All returns block. Exclude four filing-status blocks and percentages I-J.
+dimension_labels:
+  highest_marginal_tax_rate_class: Class of returns by highest marginal rate
+artifact:
+  source_name: irs_soi
+  source_table: Publication 1304 Table 3.4
+  resource_package: db
+  resource_directory: data/irs_soi/table_3_4
+  manifest: manifest.yaml
+  vintage: tax_year_{year}
+  extracted_at: "2026-12-25"
+  extraction_method: xlrd whole-workbook used-range parse
+record_sets:
+  - record_set_id: irs_soi.ty{year}.table_3_4.all_returns
+    record_set_spec_id: irs_soi.table_3_4.all_returns.v1
+    source_record_id_prefix: irs_soi.ty{year}.table_3_4.all_returns
+    provenance_class: administrative
+    sheet_name: TBL34
+    period_type: tax_year
+    period: "{year}"
+    geography_id: 0100000US
+    geography_level: country
+    geography_name: United States
+    geography_vintage: 2020_census
+    entity: tax_unit
+    entity_role: filing_unit
+    domain: all_individual_income_tax_returns
+    groupby_dimension: highest_marginal_tax_rate_class
+    combined_agi_rows:
+      - year: 2023
+        measures: [alternative_minimum_tax_returns, alternative_minimum_tax_amount]
+        rows: [24, 25]
+        value_id: 37_percent_or_form_8615
+        label: "Returns by highest marginal rate: 37 percent or Form 8615"
+    rows:
+      - value_id: all
+        label: "All tax rates (total across highest marginal rate classes)"
+        ordinal: 0
+        row_number: 10
+        expected_row_header_column: A
+        expected_row_header: All tax rates
+        filters:
+          highest_marginal_tax_rate_class: all
+        table_record_kind: total
+        guard_cells:
+          - column: A
+            row: 1
+            expected_value: "Table 3.4.  All Returns: Tax Classified by Both the Marginal Rate and Each\nRate at Which Tax Was Computed, by Filing Status, Tax Year {year} (Filing Year {filing_year})"
+          - column: A
+            row: 2
+            expected_value: (All figures are estimates based on samples—money amounts are in thousands of dollars)
+          - column: A
+            row: 3
+            expected_value: Filing status and tax rate classes
+          - column: B
+            row: 3
+            expected_value: Classified by the highest marginal rate at which tax was computed
+          - {column: D, row: 4, expected_value: "Modified taxable income [1]"}
+          - {column: F, row: 4, expected_value: Tax generated}
+          - {column: H, row: 4, expected_value: Income tax after credits}
+          - {column: I, row: 5, expected_value: As a percentage of}
+          - {column: I, row: 6, expected_value: "Adjusted gross\nincome less deficit"}
+          - {column: J, row: 6, expected_value: "Modified\ntaxable income [1]"}
+          - {column: K, row: 4, expected_value: "Alternative\nminimum tax"}
+          - {column: M, row: 4, expected_value: "Net investment\nincome tax"}
+          - {column: A, row: 9, expected_value: All returns}
+      - value_id: 0_percent
+        label: "Returns by highest marginal rate: 0 percent"
+        ordinal: 1
+        row_number: 11
+        expected_row_header_column: A
+        expected_row_header: 0 percent
+        filters:
+          highest_marginal_tax_rate_class: 0_percent
+        constraints:
+          - variable: highest_marginal_tax_rate_class
+            operator: "=="
+            value: 0_percent
+            label: "Returns by highest marginal rate: 0 percent"
+          - variable: highest_marginal_tax_rate
+            operator: "=="
+            value: 0
+            unit: percent
+            label: Highest marginal rate on these returns
+      - value_id: 0_percent_capital_gains
+        label: "Returns by highest marginal rate: 0 percent (capital gains)"
+        ordinal: 2
+        row_number: 12
+        expected_row_header_column: A
+        expected_row_header: 0 percent (capital gains)
+        filters:
+          highest_marginal_tax_rate_class: 0_percent_capital_gains
+        constraints:
+          - variable: highest_marginal_tax_rate_class
+            operator: "=="
+            value: 0_percent_capital_gains
+            label: "Returns by highest marginal rate: 0 percent (capital gains)"
+          - variable: highest_marginal_tax_rate
+            operator: "=="
+            value: 0
+            unit: percent
+            label: Highest marginal rate on these returns
+      - value_id: 10_percent
+        label: "Returns by highest marginal rate: 10 percent"
+        ordinal: 3
+        row_number: 13
+        expected_row_header_column: A
+        expected_row_header: 10 percent
+        filters:
+          highest_marginal_tax_rate_class: 10_percent
+        constraints:
+          - variable: highest_marginal_tax_rate_class
+            operator: "=="
+            value: 10_percent
+            label: "Returns by highest marginal rate: 10 percent"
+          - variable: highest_marginal_tax_rate
+            operator: "=="
+            value: 10
+            unit: percent
+            label: Highest marginal rate on these returns
+      - value_id: 10_percent_form_8814
+        label: "Returns by highest marginal rate: 10 percent (Form 8814)"
+        ordinal: 4
+        row_number: 14
+        expected_row_header_column: A
+        expected_row_header: 10 percent (Form 8814)
+        filters:
+          highest_marginal_tax_rate_class: 10_percent_form_8814
+        constraints:
+          - variable: highest_marginal_tax_rate_class
+            operator: "=="
+            value: 10_percent_form_8814
+            label: "Returns by highest marginal rate: 10 percent (Form 8814)"
+          - variable: highest_marginal_tax_rate
+            operator: "=="
+            value: 10
+            unit: percent
+            label: Highest marginal rate on these returns
+      - value_id: 12_percent
+        label: "Returns by highest marginal rate: 12 percent"
+        ordinal: 5
+        row_number: 15
+        expected_row_header_column: A
+        expected_row_header: 12 percent
+        filters:
+          highest_marginal_tax_rate_class: 12_percent
+        constraints:
+          - variable: highest_marginal_tax_rate_class
+            operator: "=="
+            value: 12_percent
+            label: "Returns by highest marginal rate: 12 percent"
+          - variable: highest_marginal_tax_rate
+            operator: "=="
+            value: 12
+            unit: percent
+            label: Highest marginal rate on these returns
+      - value_id: 15_percent_capital_gains
+        label: "Returns by highest marginal rate: 15 percent (capital gains)"
+        ordinal: 6
+        row_number: 16
+        expected_row_header_column: A
+        expected_row_header: 15 percent (capital gains)
+        filters:
+          highest_marginal_tax_rate_class: 15_percent_capital_gains
+        constraints:
+          - variable: highest_marginal_tax_rate_class
+            operator: "=="
+            value: 15_percent_capital_gains
+            label: "Returns by highest marginal rate: 15 percent (capital gains)"
+          - variable: highest_marginal_tax_rate
+            operator: "=="
+            value: 15
+            unit: percent
+            label: Highest marginal rate on these returns
+      - value_id: 20_percent_capital_gains
+        label: "Returns by highest marginal rate: 20 percent (capital gains)"
+        ordinal: 7
+        row_number: 17
+        expected_row_header_column: A
+        expected_row_header: 20 percent (capital gains)
+        filters:
+          highest_marginal_tax_rate_class: 20_percent_capital_gains
+        constraints:
+          - variable: highest_marginal_tax_rate_class
+            operator: "=="
+            value: 20_percent_capital_gains
+            label: "Returns by highest marginal rate: 20 percent (capital gains)"
+          - variable: highest_marginal_tax_rate
+            operator: "=="
+            value: 20
+            unit: percent
+            label: Highest marginal rate on these returns
+      - value_id: 22_percent
+        label: "Returns by highest marginal rate: 22 percent"
+        ordinal: 8
+        row_number: 18
+        expected_row_header_column: A
+        expected_row_header: 22 percent
+        filters:
+          highest_marginal_tax_rate_class: 22_percent
+        constraints:
+          - variable: highest_marginal_tax_rate_class
+            operator: "=="
+            value: 22_percent
+            label: "Returns by highest marginal rate: 22 percent"
+          - variable: highest_marginal_tax_rate
+            operator: "=="
+            value: 22
+            unit: percent
+            label: Highest marginal rate on these returns
+      - value_id: 24_percent
+        label: "Returns by highest marginal rate: 24 percent"
+        ordinal: 9
+        row_number: 19
+        expected_row_header_column: A
+        expected_row_header: 24 percent
+        filters:
+          highest_marginal_tax_rate_class: 24_percent
+        constraints:
+          - variable: highest_marginal_tax_rate_class
+            operator: "=="
+            value: 24_percent
+            label: "Returns by highest marginal rate: 24 percent"
+          - variable: highest_marginal_tax_rate
+            operator: "=="
+            value: 24
+            unit: percent
+            label: Highest marginal rate on these returns
+      - value_id: 25_percent_capital_gains
+        label: "Returns by highest marginal rate: 25 percent (capital gains)"
+        ordinal: 10
+        row_number: 20
+        expected_row_header_column: A
+        expected_row_header: 25 percent (capital gains)
+        filters:
+          highest_marginal_tax_rate_class: 25_percent_capital_gains
+        constraints:
+          - variable: highest_marginal_tax_rate_class
+            operator: "=="
+            value: 25_percent_capital_gains
+            label: "Returns by highest marginal rate: 25 percent (capital gains)"
+          - variable: highest_marginal_tax_rate
+            operator: "=="
+            value: 25
+            unit: percent
+            label: Highest marginal rate on these returns
+      - value_id: 28_percent_capital_gains
+        label: "Returns by highest marginal rate: 28 percent (capital gains)"
+        ordinal: 11
+        row_number: 21
+        expected_row_header_column: A
+        expected_row_header: 28 percent (capital gains)
+        filters:
+          highest_marginal_tax_rate_class: 28_percent_capital_gains
+        constraints:
+          - variable: highest_marginal_tax_rate_class
+            operator: "=="
+            value: 28_percent_capital_gains
+            label: "Returns by highest marginal rate: 28 percent (capital gains)"
+          - variable: highest_marginal_tax_rate
+            operator: "=="
+            value: 28
+            unit: percent
+            label: Highest marginal rate on these returns
+      - value_id: 32_percent
+        label: "Returns by highest marginal rate: 32 percent"
+        ordinal: 12
+        row_number: 22
+        expected_row_header_column: A
+        expected_row_header: 32 percent
+        filters:
+          highest_marginal_tax_rate_class: 32_percent
+        constraints:
+          - variable: highest_marginal_tax_rate_class
+            operator: "=="
+            value: 32_percent
+            label: "Returns by highest marginal rate: 32 percent"
+          - variable: highest_marginal_tax_rate
+            operator: "=="
+            value: 32
+            unit: percent
+            label: Highest marginal rate on these returns
+      - value_id: 35_percent
+        label: "Returns by highest marginal rate: 35 percent"
+        ordinal: 13
+        row_number: 23
+        expected_row_header_column: A
+        expected_row_header: 35 percent
+        filters:
+          highest_marginal_tax_rate_class: 35_percent
+        constraints:
+          - variable: highest_marginal_tax_rate_class
+            operator: "=="
+            value: 35_percent
+            label: "Returns by highest marginal rate: 35 percent"
+          - variable: highest_marginal_tax_rate
+            operator: "=="
+            value: 35
+            unit: percent
+            label: Highest marginal rate on these returns
+      - value_id: 37_percent
+        label: "Returns by highest marginal rate: 37 percent"
+        ordinal: 14
+        row_number: 24
+        expected_row_header_column: A
+        expected_row_header: 37 percent
+        filters:
+          highest_marginal_tax_rate_class: 37_percent
+        constraints:
+          - variable: highest_marginal_tax_rate_class
+            operator: "=="
+            value: 37_percent
+            label: "Returns by highest marginal rate: 37 percent"
+          - variable: highest_marginal_tax_rate
+            operator: "=="
+            value: 37
+            unit: percent
+            label: Highest marginal rate on these returns
+      - value_id: form_8615
+        label: "Returns by highest marginal rate: Form 8615"
+        ordinal: 15
+        row_number: 25
+        expected_row_header_column: A
+        expected_row_header: Form 8615
+        filters:
+          highest_marginal_tax_rate_class: form_8615
+        constraints:
+          - variable: highest_marginal_tax_rate_class
+            operator: "=="
+            value: form_8615
+            label: "Returns by highest marginal rate: Form 8615"
+    measures:
+      - measure_id: return_count
+        label: Return count by highest marginal rate
+        ordinal: 0
+        column: B
+        source_column_id: return_count
+        expected_column_header_row: 4
+        expected_column_header: "Number of\nreturns"
+        concept: irs_soi.individual_income_tax_returns
+        unit: count
+        aggregation: sum
+        expected_cell_type: number
+      - measure_id: adjusted_gross_income_less_deficit
+        label: Adjusted gross income less deficit by highest marginal rate
+        ordinal: 1
+        column: C
+        source_column_id: adjusted_gross_income_less_deficit
+        expected_column_header_row: 4
+        expected_column_header: "Adjusted\ngross income\nless deficit"
+        concept: us:statutes/26/62#adjusted_gross_income
+        source_concept: irs_soi.adjusted_gross_income
+        concept_relation: exact
+        concept_authority: ledger-us
+        concept_evidence_url: https://uscode.house.gov/view.xhtml?req=(title:26%20section:62%20edition:prelim)
+        concept_evidence_notes: >
+          IRS SOI Table 3.4 reports adjusted gross income less deficit for
+          individual income tax returns. IRC section 62 defines adjusted gross
+          income. This Ledger assertion treats the SOI all-returns AGI column as
+          adopting that legal concept for the tax-year source record.
+        legal_vintage: tax_year_{year}
+        unit: usd
+        aggregation: sum
+        expected_cell_type: number
+        value_scale: 1000
+      - measure_id: modified_taxable_income_at_all_rates
+        label: Modified taxable income at all rates by highest marginal rate
+        ordinal: 2
+        column: D
+        source_column_id: modified_taxable_income_at_all_rates
+        expected_column_header_row: 5
+        expected_column_header: "At all rates"
+        concept: irs_soi.modified_taxable_income_at_all_rates
+        unit: usd
+        aggregation: sum
+        expected_cell_type: number
+        value_scale: 1000
+        concept_evidence_notes: >-
+          Each return appears only in its highest marginal rate class.
+          At marginal rate covers only that rate on those returns.
+          Modified taxable income follows Publication 1304 section 6.
+      - measure_id: modified_taxable_income_at_marginal_rate
+        label: Modified taxable income taxed at the return's highest marginal rate
+        ordinal: 3
+        column: E
+        source_column_id: modified_taxable_income_at_marginal_rate
+        expected_column_header_row: 5
+        expected_column_header: "At marginal rate"
+        concept: irs_soi.modified_taxable_income_at_marginal_rate
+        unit: usd
+        aggregation: sum
+        expected_cell_type: number
+        value_scale: 1000
+        concept_evidence_notes: >-
+          Each return appears only in its highest marginal rate class.
+          At marginal rate covers only that rate on those returns.
+          Modified taxable income follows Publication 1304 section 6.
+      - measure_id: tax_generated_at_all_rates
+        label: Tax generated at all rates by highest marginal rate
+        ordinal: 4
+        column: F
+        source_column_id: tax_generated_at_all_rates
+        expected_column_header_row: 5
+        expected_column_header: "At all rates"
+        concept: irs_soi.tax_generated_at_all_rates
+        unit: usd
+        aggregation: sum
+        expected_cell_type: number
+        value_scale: 1000
+        concept_evidence_notes: >-
+          Each return appears only in its highest marginal rate class.
+          At marginal rate covers only that rate on those returns.
+          Modified taxable income follows Publication 1304 section 6.
+      - measure_id: tax_generated_at_marginal_rate
+        label: Tax generated at the return's highest marginal rate
+        ordinal: 5
+        column: G
+        source_column_id: tax_generated_at_marginal_rate
+        expected_column_header_row: 5
+        expected_column_header: "At marginal rate"
+        concept: irs_soi.tax_generated_at_marginal_rate
+        unit: usd
+        aggregation: sum
+        expected_cell_type: number
+        value_scale: 1000
+        concept_evidence_notes: >-
+          Each return appears only in its highest marginal rate class.
+          At marginal rate covers only that rate on those returns.
+          Modified taxable income follows Publication 1304 section 6.
+      - measure_id: income_tax_after_credits
+        label: Income tax after credits by highest marginal rate
+        ordinal: 6
+        column: H
+        source_column_id: income_tax_after_credits
+        expected_column_header_row: 5
+        expected_column_header: "Total"
+        concept: irs_soi.income_tax_after_credits
+        unit: usd
+        aggregation: sum
+        expected_cell_type: number
+        value_scale: 1000
+      - measure_id: alternative_minimum_tax_returns
+        label: Alternative minimum tax returns by highest marginal rate
+        ordinal: 7
+        column_by_year: {2022: K, 2023: K}
+        source_column_id: alternative_minimum_tax_returns
+        expected_column_header_row: 6
+        expected_column_header: "Number of\nreturns"
+        concept: irs_soi.returns_with_alternative_minimum_tax
+        unit: count
+        aggregation: sum
+        expected_cell_type: number
+      - measure_id: alternative_minimum_tax_amount
+        label: Alternative minimum tax amount by highest marginal rate
+        ordinal: 8
+        column_by_year: {2022: L, 2023: L}
+        source_column_id: alternative_minimum_tax_amount
+        expected_column_header_row: 6
+        expected_column_header: "Amount"
+        concept: irs_soi.alternative_minimum_tax
+        unit: usd
+        aggregation: sum
+        expected_cell_type: number
+        value_scale: 1000
+      - measure_id: net_investment_income_tax_returns
+        label: Net investment income tax returns by highest marginal rate
+        ordinal: 9
+        column: M
+        source_column_id: net_investment_income_tax_returns
+        expected_column_header_row: 6
+        expected_column_header: "Number of\nreturns"
+        concept: irs_soi.returns_with_net_investment_income_tax
+        unit: count
+        aggregation: sum
+        expected_cell_type: number
+      - measure_id: net_investment_income_tax_amount
+        label: Net investment income tax amount by highest marginal rate
+        ordinal: 10
+        column: N
+        source_column_id: net_investment_income_tax_amount
+        expected_column_header_row: 6
+        expected_column_header: "Amount"
+        concept: irs_soi.net_investment_income_tax
+        unit: usd
+        aggregation: sum
+        expected_cell_type: number
+        value_scale: 1000

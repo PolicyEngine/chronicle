@@ -270,6 +270,14 @@ uv run chronicle build-suite soi-table-1-4 --year 2023 --out "$RUN_DIR/chronicle
 uv run chronicle build-suite packages/irs_soi/table_1_4 --year 2023 --out "$RUN_DIR/chronicle-suite-1-4" --replace
 ```
 
+[IRS SOI Table 3.4](docs/data-sources/irs-soi-table-3-4.md) groups returns
+by their highest marginal rate. Tax years 2023 and 2022 are available:
+
+```bash
+RUN_DIR="$(mktemp -d)"
+uv run chronicle build-suite soi-table-3-4 --year 2023 --out "$RUN_DIR/chronicle-suite-3-4" --replace
+```
+
 The first UK source packages use the OBR March 2026 EFO receipts and
 expenditure workbooks and emit 2025-26 fiscal-year aggregate facts:
 

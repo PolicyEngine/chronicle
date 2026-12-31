@@ -66,6 +66,8 @@ def _selected(specs):
 
 
 CAUTION = {
+    ("table_3_4", 2022): 6,
+    ("table_3_4", 2023): 4,
     ("table_1_4", 2020): 22,
     ("table_1_4", 2021): 30,
     ("table_1_4", 2022): 24,
@@ -75,6 +77,7 @@ CAUTION = {
 }
 # Pin the affected columns independently of the package declarations.
 COLUMNS = {
+    ("table_3_4", 2023): "K L",
     ("table_1_4", 2020): "DD DE BJ BK",
     ("table_1_4", 2021): "R S",
     ("table_1_4", 2022): "AD AE AJ AK BZ CA",
@@ -154,13 +157,24 @@ def test_irs_number_formats(package, year, path):
         assert facts[spec.source_record_id].value == value * spec.value_scale
     for col, selections in combined.items():
         sheet = specs[0].selector.sheet_name
-        expected = _groups(read, sheet, col, 28 if sheet == "TBL14" else 37)
+        expected = _groups(read, sheet, col, {"TBL14": 28, "TBL34": 25}.get(sheet, 37))
         assert sorted((a, b) for a, b, _ in selections) == expected
         for start, end, record in selections:
             fact = facts[record]
             assert fact.period.value == year
             labels = [read(sheet, "A", n)[0] for n in range(start, end + 1)]
-            _check_bounds(fact, labels)
+            if sheet == "TBL34":
+                assert labels == ["37 percent", "Form 8615"]
+                assert [
+                    (c.variable, c.operator, c.value) for c in fact.constraints
+                ] == [
+                    ("highest_marginal_tax_rate_class", "==", "37_percent_or_form_8615")
+                ]
+                note = fact.measure.concept_evidence_notes
+                assert "IRS ** combined" in note and "split is not published" in note
+                assert all(label in note for label in labels)
+            else:
+                _check_bounds(fact, labels)
             assert fact.value == read(sheet, col, start)[0] * _unit(read, sheet, col)
 
 
@@ -192,13 +206,14 @@ def test_combined_class_sums(package, year, path):
             for spec, _, column, start, _ in _selected(specs)
             if column == col
         }
-        total = values.pop(9)
-        assert total == read(sheet, col, 9)[0] * unit
+        total_row = 10 if sheet == "TBL34" else 9
+        total = values.pop(total_row)
+        assert total == read(sheet, col, total_row)[0] * unit
         # One half-unit for each published class and for the rounded total.
         assert 2 * abs(sum(values.values()) - total) <= (len(values) + 1) * unit, col
-        last = 28 if sheet == "TBL14" else 37
+        last = {"TBL14": 28, "TBL34": 25}.get(sheet, 37)
         assert sum(values.values()) == sum(
-            read(sheet, col, row)[0] * unit for row in range(10, last + 1)
+            read(sheet, col, row)[0] * unit for row in range(total_row + 1, last + 1)
         ), col
 
 

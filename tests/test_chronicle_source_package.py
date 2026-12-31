@@ -4546,9 +4546,10 @@ def test_soi_congressional_district_2022_builds_all_return_facts():
     # Historic Table 2 state twin and 28 do not. Each district has 107
     # all-returns measures and 2 measures at each of 9 AGI classes.
     # The totals no other package gives (chronicle#449): 34 measures at the 51
-    # states and 21 for the United States. Table 1.4 supplies three more
-    # national totals under chronicle#504.
-    assert len(facts) == (107 + 2 * 9) * 436 + 34 * 51 + 21 == 56_255
+    # states and 19 for the United States. Table 1.4 supplies three more
+    # national totals under chronicle#504, and Table 3.4 supplies the two for
+    # the alternative minimum tax.
+    assert len(facts) == (107 + 2 * 9) * 436 + 34 * 51 + 19 == 56_253
     assert len(values_by_record) == len(facts)
     assert validate_source_rows(rows).valid
     assert validate_source_cells(cells).valid
@@ -4556,7 +4557,7 @@ def test_soi_congressional_district_2022_builds_all_return_facts():
     assert {
         level: sum(fact.geography.level == level for fact in facts)
         for level in {fact.geography.level for fact in facts}
-    } == {"congressional_district": 54_500, "state": 1_734, "country": 21}
+    } == {"congressional_district": 54_500, "state": 1_734, "country": 19}
     assert len({fact.geography.id for fact in facts}) == 436 + 51 + 1
     assert all(fact.source_row_keys for fact in facts)
     assert all(fact.source.raw_r2_uri for fact in facts)
@@ -4572,7 +4573,7 @@ def test_soi_congressional_district_2022_builds_all_return_facts():
 
     us_columns = columns("us")
     al_01_columns = columns("al_01")
-    assert len(us_columns) == 21
+    assert len(us_columns) == 19
     assert len(al_01_columns) == 107
     # US totals that another package gives (Historic Table 2, Publication 1304
     # or the state data): cells of the file's US row, as published, and no
@@ -4607,6 +4608,9 @@ def test_soi_congressional_district_2022_builds_all_return_facts():
         "self_employed_retirement_plans_returns": ("N03300", 958_670),
         "ira_deduction_returns": ("N03150", 2_347_180),
         "ira_deduction_amount": ("A03150", 12_520_736),
+        # Publication 1304 Table 3.4 gives the alternative minimum tax.
+        "alternative_minimum_tax_returns": ("N09600", 170_950),
+        "alternative_minimum_tax_amount": ("A09600", 3_391_437),
     }
     for measure_id, (column, published) in us_file_cells.items():
         assert measure_id not in us_columns, measure_id

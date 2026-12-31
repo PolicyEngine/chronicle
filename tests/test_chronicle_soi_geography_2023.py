@@ -391,9 +391,10 @@ def test_ty2023_district_cells():
     )
     # 106 measures and two for each of nine classes at 436 districts, then the
     # totals that stay: 34 measures and the top class's two at 51 states, and
-    # 17 measures for the United States after chronicle#492 and #504, and after
-    # Historic Table 2 gave the two education credit pairs.
-    assert len(facts) == (106 + 2 * 9) * 436 + (34 + 2) * 51 + 17 == 55_917
+    # 15 measures for the United States after chronicle#492 and #504, after
+    # Historic Table 2 gave the two education credit pairs, and after Table 3.4
+    # gave the two for the alternative minimum tax.
+    assert len(facts) == (106 + 2 * 9) * 436 + (34 + 2) * 51 + 15 == 55_915
 
 
 EITC_AMOUNT_COLUMNS = ("A59660", "A59661", "A59662", "A59663", "A59664")

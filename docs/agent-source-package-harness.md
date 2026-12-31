@@ -69,6 +69,9 @@ the published estimate unchanged. A `**` means the IRS combined classes
 to prevent disclosure. Declare each such group in the record set's
 `combined_agi_rows` with its year, measure IDs and inclusive first and last
 row numbers, and publish one fact with the full bounds and no inferred split.
+For a categorical group, also give the joint class a `value_id` and `label`.
+Table 3.4 combines rows 24–25 for K and L in 2023 under one class constraint
+without assigning a rate to Form 8615 returns.
 
 Two parsers suit large or nested publisher files:
 

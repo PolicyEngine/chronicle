@@ -143,7 +143,7 @@ TY2022 = DistrictFile(
     above_one_million=474,
     measures=107,
     state_total_facts=1_734,
-    us_total_facts=21,
+    us_total_facts=19,
 )
 TY2023 = DistrictFile(
     year=2023,
@@ -153,7 +153,7 @@ TY2023 = DistrictFile(
     above_one_million=470,
     measures=106,
     state_total_facts=1_836,
-    us_total_facts=17,
+    us_total_facts=15,
 )
 FILES = pytest.mark.parametrize(
     "district", [TY2022, TY2023], ids=lambda district: f"ty{district.year}"
@@ -762,8 +762,8 @@ def test_each_package_holds_all_436_districts(district):
         "country": district.us_total_facts,
     }
     assert {
-        2022: (54_500, 56_255),
-        2023: (54_064, 55_917),
+        2022: (54_500, 56_253),
+        2023: (54_064, 55_915),
     }[district.year] == (district.district_facts, len(facts))
     by_level: dict[str, set[str]] = defaultdict(set)
     for fact in facts.values():
@@ -1207,7 +1207,7 @@ def test_the_table_1_4_pair_is_schedule_1_line_16_on_both_sides(district):
     assert paired.value == {2022: 29_483_344_000, 2023: 30_130_848_000}[year]
 
 
-# Publication 1304 prints five more lines that the district file also has,
+# Publication 1304 prints three more lines that the district file also has,
 # in workbook columns that no package reads: district measure id, then the
 # package of the table, the workbook column (the same in TY2022 and TY2023)
 # and the heading over it. No package gives these quantities, so the district
@@ -1226,16 +1226,6 @@ PUBLICATION_1304_UNREAD_COLUMNS = {
     # Table 1.2 prints the returns with a standard deduction beside the amount
     # that ``soi-table-1-2`` reads (column G).
     "standard_deduction_returns": ("soi-table-1-2", "F", "Standard deduction"),
-    "alternative_minimum_tax_returns": (
-        "soi-table-1-4",
-        "EN",
-        "Alternative minimum tax",
-    ),
-    "alternative_minimum_tax_amount": (
-        "soi-table-1-4",
-        "EO",
-        "Alternative minimum tax",
-    ),
     "taxes_paid_deduction_returns": ("soi-table-2-1", "CA", "Taxes paid deduction"),
     "taxes_paid_deduction_amount": ("soi-table-2-1", "CB", "Taxes paid deduction"),
 }
@@ -1263,7 +1253,7 @@ def test_no_package_reads_the_other_publication_1304_columns_yet(district):
     fact. The test knows only these three tables: a package for another
     Publication 1304 table needs its own look.
     """
-    assert len(PUBLICATION_1304_UNREAD_COLUMNS) == 5
+    assert len(PUBLICATION_1304_UNREAD_COLUMNS) == 3
     year = district.year
     facts = _facts(district)
     pairs = set(PUBLICATION_1304_LINES)
@@ -1444,8 +1434,8 @@ def test_a_total_stays_only_where_no_other_package_gives_it(district):
     }
     assert kept == totals_in_package
     assert len(kept) == district.state_total_facts + district.us_total_facts
-    # 4,641 state and 86 US totals in TY2022, 4,488 and 89 in TY2023.
-    assert len(dropped) == {2022: 4_727, 2023: 4_577}[district.year]
+    # 4,641 state and 88 US totals in TY2022, 4,488 and 91 in TY2023.
+    assert len(dropped) == {2022: 4_729, 2023: 4_579}[district.year]
     # Each of the 9 pairs is needed: neither a key nor a column removes it.
     assert by_line_only == publication_1304_lines
     assert len(by_line_only) == 9
@@ -1536,3 +1526,21 @@ def test_each_guide_sends_the_reader_to_historic_table_2_for_state_totals():
             "level, see the historic table posted to Tax Stats at "
         )
         assert "historic-table-2" in footnote.lower()
+
+
+@FILES
+def test_district_minimum_tax_share_of_table_3_4(district):
+    totals = {
+        fact.layout.measure_id: fact.value
+        for fact in _other_irs_facts(district.year)["soi-table-3-4"]
+        if fact.layout.groupby_value_id == "all"
+    }
+    ratios = []
+    for measure, column, scale in (
+        ("alternative_minimum_tax_returns", "N09600", 1),
+        ("alternative_minimum_tax_amount", "A09600", 1000),
+    ):
+        ratio = _cell(district, "US", 0, 0, column) * scale / totals[measure]
+        assert 0.80 <= ratio <= 1
+        ratios.append(round(ratio, 4))
+    assert ratios == {2022: [0.8631, 0.8268], 2023: [0.8696, 0.8465]}[district.year]
