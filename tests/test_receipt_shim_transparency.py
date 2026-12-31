@@ -87,14 +87,27 @@ PREFIX_LINE_COUNT = int(
         "prefixLineCount"
     ]
 )
-RELEASE_CHAIN_OK = re.compile(
-    rb"release chain OK: "
-    + str(RELEASE_COUNT).encode("ascii")
-    + rb" releases, HEAD="
-    + re.escape(NEW_RELEASE_STEM.encode("ascii"))
-    + rb"\.json, digicert=\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z, "
-    + rb"freetsa=\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z\n"
-)
+# Receipt prints a genTime's fraction of a second when it is nonzero. FreeTSA
+# began issuing sub-second genTimes in December 2026: the release proposed in
+# chronicle#489 carried freetsa=2026-12-15T11:03:48.872000Z.
+_RECEIPT_TIME = rb"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,6})?Z"
+
+
+def _release_chain_ok(release_count: int, head_stem: str) -> re.Pattern[bytes]:
+    return re.compile(
+        rb"release chain OK: "
+        + str(release_count).encode("ascii")
+        + rb" releases, HEAD="
+        + re.escape(head_stem.encode("ascii"))
+        + rb"\.json, digicert="
+        + _RECEIPT_TIME
+        + rb", freetsa="
+        + _RECEIPT_TIME
+        + rb"\n"
+    )
+
+
+RELEASE_CHAIN_OK = _release_chain_ok(RELEASE_COUNT, NEW_RELEASE_STEM)
 APPEND_GATE_OK = (
     f"thesis-facts append check OK: {CANDIDATE_LINE_COUNT} rows, "
     f"immutable prefix {PREFIX_LINE_COUNT}, "
@@ -111,6 +124,79 @@ def _sha256(path: pathlib.Path) -> str:
 @pytest.mark.parametrize("name", sorted(ORIGINAL_HASHES))
 def test_original_oracle_fixtures_are_authenticated(name: str) -> None:
     assert _sha256(ORIGINAL_FIXTURES / name) == ORIGINAL_HASHES[name]
+
+
+def _original_surface(name: str) -> frozenset[str]:
+    """Read one surface literal from the authenticated original gate."""
+
+    import ast
+
+    module = ast.parse(
+        (ORIGINAL_FIXTURES / "check_thesis_facts_append.py").read_text(encoding="utf-8")
+    )
+    for node in module.body:
+        if (
+            isinstance(node, ast.Assign)
+            and [getattr(target, "id", None) for target in node.targets] == [name]
+            and isinstance(node.value, ast.Call)
+        ):
+            return frozenset(ast.literal_eval(node.value.args[0]))
+    raise AssertionError(f"{name} not found in the original gate")
+
+
+def test_the_shim_gate_surface_deliberately_widens_the_originals() -> None:
+    """The one place the pair is meant to disagree about classification.
+
+    The originals' GATE_SURFACE predates scripts/receipt_pins.py, where the
+    shim's trust pins now live, and never listed the files that build the
+    judge's interpreter and environment or the .gitattributes git checks it
+    out with. The shim's surface covers every original entry and adds exactly
+    those, so a proposal that changes one of them is refused as mixed (with
+    rows) or named as gate-only (alone). The original left them unclassified:
+    beside rows it did not name them. None of them is under releases/, where an
+    unclassified change is refused.
+    No case in this file changes such a file, so the byte-identity asserted
+    here is unaffected; tests/test_thesis_append_shim_isolation.py holds the
+    shim to the wider surface.
+    """
+
+    from receipt.append_gate import _matches_surface
+
+    from scripts.receipt_pins import APPEND_GATE_SPEC
+
+    original_gate = _original_surface("GATE_SURFACE")
+    shim_gate = APPEND_GATE_SPEC.gate_surface
+    for entry in original_gate:
+        if entry.endswith("/**"):
+            assert entry in shim_gate, entry
+        else:
+            assert _matches_surface(entry, shim_gate), entry
+    assert _original_surface("DATA_SURFACE") == APPEND_GATE_SPEC.data_surface
+    widened = {
+        "scripts/receipt_pins.py",
+        "scripts/sitecustomize.py",
+        "sitecustomize.py",
+        "scripts/__pycache__",
+        "scripts/__pycache__/**",
+        "pyproject.toml",
+        "uv.lock",
+        "uv.toml",
+        ".python-version",
+        ".python-versions",
+        ".venv",
+        ".venv/**",
+        "hatch.toml",
+        "hatch_build.py",
+        ".gitattributes",
+        "scripts/.gitattributes",
+        ".github/.gitattributes",
+        ".github/workflows/.gitattributes",
+    }
+    assert shim_gate - original_gate == widened
+    for entry in widened:
+        named = entry.replace("/**", "/below")
+        assert not _matches_surface(named, original_gate), entry
+        assert _matches_surface(named, shim_gate), entry
 
 
 @pytest.fixture(scope="session")
@@ -335,15 +421,33 @@ def test_shim_verifies_the_live_release_chain() -> None:
     )
     assert shim.returncode == 0, shim.stderr
     assert shim.stderr == b""
-    assert re.fullmatch(
-        rb"release chain OK: "
-        + str(len(live)).encode("ascii")
-        + rb" releases, HEAD="
-        + re.escape(live[-1].stem.encode("ascii"))
-        + rb"\.json, digicert=\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z, "
-        + rb"freetsa=\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z\n",
-        shim.stdout,
-    ), shim.stdout
+    pattern = _release_chain_ok(len(live), live[-1].stem)
+    assert pattern.fullmatch(shim.stdout), shim.stdout
+
+
+@pytest.mark.parametrize(
+    ("freetsa", "accepted"),
+    [
+        (b"2026-12-15T11:03:48.872000Z", True),
+        (b"2026-12-15T11:03:48.8Z", True),
+        (b"2026-12-15T11:03:48Z", True),
+        (b"2026-12-15T11:03:48.Z", False),
+        (b"2026-12-15T11:03:48.8720001Z", False),
+        (b"2026-12-15T11:03:48,872Z", False),
+        (b"2026-12-15T11:03:48.872000", False),
+    ],
+)
+def test_release_chain_line_takes_whole_or_subsecond_receipt_times(
+    freetsa: bytes, accepted: bool
+) -> None:
+    # What the shim printed for chronicle#489, the first release with a
+    # sub-second FreeTSA genTime, with the FreeTSA time varied.
+    line = (
+        b"release chain OK: 37 releases, HEAD=0036-6746aa3794415417.json, "
+        b"digicert=2026-12-15T11:03:48Z, freetsa=" + freetsa + b"\n"
+    )
+    pattern = _release_chain_ok(37, "0036-6746aa3794415417")
+    assert (pattern.fullmatch(line) is not None) is accepted
 
 
 def _flip_middle_byte(path: pathlib.Path) -> None:

@@ -335,9 +335,28 @@ def _append_release(environment: ReleaseEnvironment, identity: str) -> Path:
     return _write_release(environment, manifest)
 
 
+# Receipt 0.7 enforces production pins even with a custom anchor directory.
+# Only this subprocess opts into the fixture authorities. Exercise the real
+# entry point separately to ensure it still refuses those same authorities.
+_FIXTURE_GATE = """
+import sys
+from functools import partial
+
+sys.path.insert(0, sys.argv.pop(1))
+import check_thesis_facts_append as gate
+
+gate._receipt.verify_append_gate_verdict = partial(
+    gate._receipt.verify_append_gate_verdict, enforce_production_pins=False
+)
+raise SystemExit(gate.main())
+"""
+
+
 def _run_gate(
     environment: ReleaseEnvironment,
     base_ref: str,
+    *,
+    production: bool = False,
 ) -> subprocess.CompletedProcess[str]:
     """Commit whatever the fixture just wrote and judge that commit.
 
@@ -349,10 +368,16 @@ def _run_gate(
 
     _git(environment.repo, "add", "-A")
     _git(environment.repo, "commit", "-q", "--allow-empty", "-m", "candidate")
+    scripts = environment.repo / "scripts"
+    entry = (
+        [str(scripts / "check_thesis_facts_append.py")]
+        if production
+        else ["-c", _FIXTURE_GATE, str(scripts)]
+    )
     return _run(
         [
             sys.executable,
-            str(environment.repo / "scripts" / "check_thesis_facts_append.py"),
+            *entry,
             "--commit",
             _git(environment.repo, "rev-parse", "HEAD"),
             "--base-ref",
@@ -498,6 +523,18 @@ def test_legacy_no_chain_append_is_accepted(
 
     assert completed.returncode == 0, completed.stderr
     assert "release" not in completed.stdout
+
+
+def test_production_gate_refuses_fixture_keys(
+    pregenesis_environment: ReleaseEnvironment,
+):
+    base = _git(pregenesis_environment.repo, "rev-parse", "HEAD")
+    _genesis(pregenesis_environment)
+
+    completed = _run_gate(pregenesis_environment, base, production=True)
+
+    assert completed.returncode == 1
+    assert "producer public-key SPKI is not code-pinned" in completed.stderr
 
 
 def test_genesis_proposal_is_accepted(
