@@ -181,6 +181,11 @@ def test_shared_measure_concepts(built):
     expected = {
         COLUMNS["B"]: "irs_soi.individual_income_tax_returns",
         COLUMNS["C"]: "us:statutes/26/62#adjusted_gross_income",
+        COLUMNS["D"]: "irs_soi.modified_taxable_income_at_all_rates",
+        COLUMNS["E"]: "irs_soi.modified_taxable_income_at_marginal_rate",
+        COLUMNS["F"]: "irs_soi.tax_generated_at_all_rates",
+        COLUMNS["G"]: "irs_soi.tax_generated_at_marginal_rate",
+        COLUMNS["H"]: "irs_soi.income_tax_after_credits",
         COLUMNS["K"]: "irs_soi.returns_with_alternative_minimum_tax",
         COLUMNS["L"]: "irs_soi.alternative_minimum_tax",
         COLUMNS["M"]: "irs_soi.returns_with_net_investment_income_tax",
