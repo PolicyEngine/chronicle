@@ -6,7 +6,7 @@ column E covers only modified taxable income taxed at 12 percent on returns
 whose highest marginal rate was 12 percent. Returns in higher classes may
 also have income taxed at 12 percent. This table cannot give that full amount.
 
-Chronicle reads the IRS heading differently for the top rate. No rate is
+For the top rate, the figure is nearly complete. No rate is
 higher than 37 percent, so column E of the 37 percent row includes all
 income taxed at 37 percent except income on Form 8615 returns.
 
