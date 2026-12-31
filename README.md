@@ -557,6 +557,33 @@ manifest, dual RFC 3161 receipts, and an Ed25519 producer signature,
 verified by a gate that runs from the base commit's hash-locked
 environment. Verification machinery is consumed from the `receipt`
 package with this repository's trust pins committed in
-`scripts/receipt_pins.py`; see `releases/README.md` (immutable
-post-genesis, like everything under `releases/`) for the schema, offline
-verification procedure, and security limits.
+`scripts/receipt_pins.py`; see `releases/README.md` for the schema, offline
+verification procedure, and security limits. After genesis the gate accepts
+two kinds of change under `releases/`: an append adds its release's files to
+`manifests/`, and a pull request without ledger or release data can change
+files in `anchors/`. The gate surface,
+`APPEND_GATE_SPEC.gate_surface` in `scripts/receipt_pins.py`, lists the
+files in the base checkout that decide the gate's verdict:
+
+- the gate's scripts, the trust pins, the anchors, and the append workflow;
+- the files that build its interpreter and environment: `pyproject.toml`,
+  `uv.lock`, `uv.toml`, `.python-version`, `.python-versions`, `.venv`,
+  `hatch.toml`, `hatch_build.py`, `sitecustomize.py` (in `scripts/` and at
+  the root) and `scripts/__pycache__`;
+- every `.gitattributes` git applies to these files when it checks out the
+  judge: at the root, which decides the anchor bytes, and in `scripts/`,
+  `.github/` and `.github/workflows/`. Receipt already refuses `filter`,
+  `ident` and `working-tree-encoding` on the gate's scripts and the workflow,
+  and line endings do not change how Python reads a script, so these three
+  cannot change a verdict today; listing them keeps that from depending on
+  the receipt version. The gate refuses a new `releases/.gitattributes`, as
+  any stray file there, so it is not on the list.
+
+The gate refuses a pull request that changes any of them together with the
+ledger, and names them when a pull request changes only them, unless an
+earlier check refuses it, as for one of those three attributes. Not covered
+yet: a new module on the judge's import path that shadows one of its imports,
+under `scripts/` or at the root (the editable install adds the root), and the
+project's own build inputs such as `README.md`. Closing that means running the
+judge isolated (`python -I`) without installing this project, and handing it
+the trust pins, which it finds through `scripts/` today.
