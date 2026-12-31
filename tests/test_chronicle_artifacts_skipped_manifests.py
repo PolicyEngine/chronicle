@@ -256,9 +256,13 @@ def test_requested_manifest_in_a_folder_that_cannot_be_listed(manifests, mode):
     assert "/closed/manifest.yaml:" in error
 
 
-def test_requested_oversized_link_target_is_one_read_error(tmp_path):
+@pytest.mark.parametrize(
+    "pattern", ["manifest.yaml", "manifest*.yaml", "d/../manifest.yaml", "d/../man*"]
+)
+def test_requested_oversized_link_target_is_one_read_error(tmp_path, pattern):
+    (tmp_path / "d").mkdir()
     (tmp_path / "manifest.yaml").symlink_to("x" * 256)
-    report = inventory_source_artifacts(tmp_path)
+    report = inventory_source_artifacts(tmp_path, manifest_filename=pattern)
     (error,) = report.errors
     assert error.startswith("Could not read ")
     assert report.skipped_manifests == ()

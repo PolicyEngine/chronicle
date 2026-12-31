@@ -6,6 +6,7 @@ import errno
 import hashlib
 import json
 import mimetypes
+import os
 from contextlib import closing
 from dataclasses import dataclass
 from datetime import UTC, datetime
@@ -751,22 +752,47 @@ def publish_derived_artifacts(
     return report
 
 
+def _find_named(root: Path, directory: str, name: str) -> list[Path]:
+    """Find a file by its name in every folder that ``directory`` matches.
+
+    rglob alone can lose a file without an error: one Python version looks the
+    name up, which fails in a folder that can be listed but not searched, and
+    another lists, which fails in a folder that can be searched but not listed.
+    """
+    if any(char in directory for char in "*?["):
+        folders = root.rglob(directory)
+    else:
+        folders = (folder / directory for folder in root.glob("**/"))
+    found = {}
+    for folder in folders:
+        path = folder / name
+        try:
+            path.lstat()
+        except (FileNotFoundError, NotADirectoryError):
+            continue
+        except OSError:
+            try:
+                if name not in os.listdir(folder):
+                    continue
+            except OSError:
+                continue
+        found[path] = None
+    return list(found)
+
+
 def _scan_manifests(root: Path, pattern: str) -> tuple[list[Path], tuple[str, ...]]:
     """Keep the selected scan intact and report other manifest YAML files."""
     name = Path(pattern).name
-    selected = list(root.rglob(pattern))
-    # A literal lookup silently misses a file in a directory that can be listed
-    # but not searched, and a listing one in a directory that can be searched
-    # but not listed. Take both. rglob handles the directory part of the
-    # pattern, including explicit links, ".." and "**".
     if (
         name
         and name != ".."
         and pattern.endswith(name)
+        and not Path(pattern).is_absolute()
         and not any(char in name for char in "*?[")
     ):
-        listed = (path for path in root.rglob(pattern + "*") if path.match(name))
-        selected = list(dict.fromkeys([*selected, *listed]))
+        selected = _find_named(root, pattern.removesuffix(name), name)
+    else:
+        selected = list(root.rglob(pattern))
 
     def unreadable_id(path: Path) -> Path:
         # A selected path may spell the same directory with "..".
@@ -776,10 +802,8 @@ def _scan_manifests(root: Path, pattern: str) -> tuple[list[Path], tuple[str, ..
         """Match alternate spellings without changing the paths callers read."""
         try:
             info = path.stat()
-        except PermissionError:
-            return unreadable_id(path)
         except OSError:
-            return path  # Leave read errors to the caller.
+            return unreadable_id(path)  # The caller reports the read error.
         return info.st_dev, info.st_ino
 
     matched = {file_id(path) for path in selected}
@@ -798,7 +822,7 @@ def _scan_manifests(root: Path, pattern: str) -> tuple[list[Path], tuple[str, ..
                 continue
             if error.errno != errno.ENAMETOOLONG:
                 raise
-            if path in matched:
+            if unreadable_id(path) in matched:
                 continue
         else:
             if not stat.S_ISREG(info.st_mode) or (info.st_dev, info.st_ino) in matched:
