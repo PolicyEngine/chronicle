@@ -6354,7 +6354,7 @@ def test_a_curated_alias_reclaim_can_enrich_on_first_print(
     catalog = json.loads(catalog_path.read_text())
     (row,) = catalog["series"]
     assert (_key(row), row["uuid"]) == (_key(_B), U2)
-    assert row["aliases"] == ["agency.other_spelling"]
+    assert row["aliases"] == ["agency.elsewhere", "agency.other_spelling"]
     assert catalog["ambiguous_aliases"] == []
 
     # Match the reclaimed placeholder by its canonical concept at a finer
@@ -6702,3 +6702,33 @@ def test_the_anchor_continuity_cli(tmp_path: pathlib.Path) -> None:
     missing = ["--verify-anchor-move-from", str(base_path), "--anchor",
                str(tmp_path / "absent.json")]
     assert bsc.main(missing) == 0
+
+
+@pytest.mark.parametrize("regenerate", [False, True])
+@pytest.mark.parametrize("competing", [False, True])
+def test_first_print_under_former_name(tmp_path, regenerate, competing):
+    former = "agency.elsewhere"
+    rows = [dict(_docket_row(former, U2, None), aliases=[LINEAGE])]
+    docket = {"series": [_US_ENTRY]}
+    events = _b_handed_to_e() + [
+        dict(_E, uuid=U1, retired=True, note="observation withdrawn upstream"),
+    ]
+    if competing:
+        rows.append(dict(_docket_row("agency.rival", U3, None), aliases=[former]))
+        docket["series"].append({"series": "agency.rival", "cadence": "monthly"})
+        events.append(_mint("agency.rival", U3))
+    existing = {"series": rows}
+    if regenerate:
+        existing, plan = _build(tmp_path, [], existing, events, docket)
+        events.extend(_plan_events(plan))
+
+    catalog, _ = _build(tmp_path, [_row(former)], existing, events, docket)
+    (observed,) = [r for r in catalog["series"] if r["status"] == "observed"]
+    if competing:
+        assert observed["uuid"] not in {U2, U3}
+        assert former in catalog["ambiguous_aliases"]
+        assert {r["uuid"] for r in catalog["series"]
+                if r["status"] == "docket-only"} == {U2, U3}
+    else:
+        assert catalog["series"] == [observed]
+        assert observed["uuid"] == U2

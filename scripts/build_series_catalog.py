@@ -2579,6 +2579,8 @@ def build_catalog(
                 resolve_uuid(key, prior, geography, None), key
             )
             curated_aliases = set(prior.get("aliases", [])) if prior else set()
+            if prior and prior["uuid"] == row_uuid and prior["concept"] != concept:
+                curated_aliases.add(prior["concept"])
             docket_row = {
                 "uuid": row_uuid,
                 "concept": concept,
