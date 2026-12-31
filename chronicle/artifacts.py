@@ -10,6 +10,7 @@ import os
 from contextlib import closing
 from dataclasses import dataclass
 from datetime import UTC, datetime
+from fnmatch import fnmatchcase
 from pathlib import Path
 import posixpath
 import re
@@ -752,58 +753,85 @@ def publish_derived_artifacts(
     return report
 
 
-def _find_named(root: Path, directory: str, name: str) -> list[Path]:
-    """Find a file by its name in every folder that ``directory`` matches.
+def _select_manifests(root: Path, pattern: str) -> list[Path]:
+    """Return what ``root.rglob(pattern)`` means, on every Python version.
 
-    rglob alone can lose a file without an error: one Python version looks the
+    rglob loses files without an error, depending on the version: one looks a
     name up, which fails in a folder that can be listed but not searched, and
-    another lists, which fails in a folder that can be searched but not listed.
+    another lists the folder, which fails in one that can be searched but not
+    listed. It can also stop at a link that can't be followed.
     """
-    if any(char in directory for char in "*?["):
-        folders = root.rglob(directory)
-    else:
-        folders = (folder / directory for folder in root.glob("**/"))
-    found = {}
-    for folder in folders:
-        path = folder / name
+    parts = Path(pattern).parts
+    if not parts or Path(pattern).is_absolute() or parts[-1] in {"..", "**"}:
+        return list(root.rglob(pattern))
+
+    def entries(folder: Path, part: str) -> Iterator[os.DirEntry[str]]:
         try:
-            path.lstat()
+            with os.scandir(folder) as listing:
+                found = [entry for entry in listing if fnmatchcase(entry.name, part)]
+        except OSError:
+            return
+        yield from found
+
+    def is_folder(entry: os.DirEntry[str]) -> bool:
+        try:
+            return entry.is_dir()
+        except OSError:
+            return False
+
+    folders = list(root.glob("**/"))
+    for part in parts[:-1]:
+        if part == "**":
+            deeper = [below for folder in folders for below in folder.glob("**/")]
+        elif any(char in part for char in "*?["):
+            deeper = [
+                folder / entry.name
+                for folder in folders
+                for entry in entries(folder, part)
+                if is_folder(entry)
+            ]
+        else:
+            deeper = [folder / part for folder in folders]
+        folders = list(dict.fromkeys(deeper))
+
+    name = parts[-1]
+    selected: dict[Path, None] = {}
+    for folder in folders:
+        if any(char in name for char in "*?["):
+            for entry in entries(folder, name):
+                selected[folder / entry.name] = None
+            continue
+        try:
+            (folder / name).lstat()
         except (FileNotFoundError, NotADirectoryError):
             continue
         except OSError:
-            try:
-                if name not in os.listdir(folder):
-                    continue
-            except OSError:
+            # The folder can't be searched. Its listing may still show the name.
+            if not any(entry.name == name for entry in entries(folder, "*")):
                 continue
-        found[path] = None
-    return list(found)
+        selected[folder / name] = None
+    return list(selected)
 
 
 def _scan_manifests(root: Path, pattern: str) -> tuple[list[Path], tuple[str, ...]]:
     """Keep the selected scan intact and report other manifest YAML files."""
-    name = Path(pattern).name
-    if (
-        name
-        and name != ".."
-        and pattern.endswith(name)
-        and not Path(pattern).is_absolute()
-        and not any(char in name for char in "*?[")
-    ):
-        selected = _find_named(root, pattern.removesuffix(name), name)
-    else:
-        selected = list(root.rglob(pattern))
+    selected = _select_manifests(root, pattern)
 
-    def unreadable_id(path: Path) -> Path:
-        # A selected path may spell the same directory with "..".
-        return path.parent.resolve() / path.name
+    def link_id(path: Path) -> tuple[int, int] | Path:
+        """Identify the entry itself, for a link that can't be followed."""
+        try:
+            info = path.lstat()
+        except OSError:
+            # A selected path may spell the same directory with "..".
+            return path.parent.resolve() / path.name
+        return info.st_dev, info.st_ino
 
     def file_id(path: Path) -> tuple[int, int] | Path:
         """Match alternate spellings without changing the paths callers read."""
         try:
             info = path.stat()
         except OSError:
-            return unreadable_id(path)  # The caller reports the read error.
+            return link_id(path)  # The caller reports the read error.
         return info.st_dev, info.st_ino
 
     matched = {file_id(path) for path in selected}
@@ -815,14 +843,14 @@ def _scan_manifests(root: Path, pattern: str) -> tuple[list[Path], tuple[str, ..
         try:
             info = path.stat()
         except PermissionError:
-            if unreadable_id(path) in matched:
+            if link_id(path) in matched:
                 continue
         except OSError as error:
             if error.errno in {errno.ENOENT, errno.ENOTDIR, errno.EBADF, errno.ELOOP}:
                 continue
             if error.errno != errno.ENAMETOOLONG:
                 raise
-            if unreadable_id(path) in matched:
+            if link_id(path) in matched:
                 continue
         else:
             if not stat.S_ISREG(info.st_mode) or (info.st_dev, info.st_ino) in matched:
