@@ -10,7 +10,7 @@ import os
 from contextlib import closing
 from dataclasses import dataclass
 from datetime import UTC, datetime
-from fnmatch import fnmatchcase
+from fnmatch import fnmatch
 from pathlib import Path
 import posixpath
 import re
@@ -754,63 +754,39 @@ def publish_derived_artifacts(
 
 
 def _select_manifests(root: Path, pattern: str) -> list[Path]:
-    """Return what ``root.rglob(pattern)`` means, on every Python version.
+    """Find a file name, or a pattern for one, in every folder below ``root``.
 
-    rglob loses files without an error, depending on the version: one looks a
-    name up, which fails in a folder that can be listed but not searched, and
-    another lists the folder, which fails in one that can be searched but not
-    listed. It can also stop at a link that can't be followed.
+    rglob can lose such a file without an error, depending on the Python
+    version: one looks the name up, which fails in a folder that can be listed
+    but not searched, and another lists the folder, which fails in one that can
+    be searched but not listed. A pattern with a folder in it is left to rglob.
     """
-    parts = Path(pattern).parts
-    if not parts or Path(pattern).is_absolute() or parts[-1] in {"..", "**"}:
+    if Path(pattern).name != pattern or pattern in {"..", "**"}:
         return list(root.rglob(pattern))
 
-    def entries(folder: Path, part: str) -> Iterator[os.DirEntry[str]]:
+    def listed(folder: Path) -> list[str]:
         try:
-            with os.scandir(folder) as listing:
-                found = [entry for entry in listing if fnmatchcase(entry.name, part)]
+            return os.listdir(folder)
         except OSError:
-            return
-        yield from found
+            return []
 
-    def is_folder(entry: os.DirEntry[str]) -> bool:
-        try:
-            return entry.is_dir()
-        except OSError:
-            return False
-
-    folders = list(root.glob("**/"))
-    for part in parts[:-1]:
-        if part == "**":
-            deeper = [below for folder in folders for below in folder.glob("**/")]
-        elif any(char in part for char in "*?["):
-            deeper = [
-                folder / entry.name
-                for folder in folders
-                for entry in entries(folder, part)
-                if is_folder(entry)
+    selected = []
+    for folder in root.glob("**/"):
+        if any(char in pattern for char in "*?["):
+            selected += [
+                folder / name for name in listed(folder) if fnmatch(name, pattern)
             ]
-        else:
-            deeper = [folder / part for folder in folders]
-        folders = list(dict.fromkeys(deeper))
-
-    name = parts[-1]
-    selected: dict[Path, None] = {}
-    for folder in folders:
-        if any(char in name for char in "*?["):
-            for entry in entries(folder, name):
-                selected[folder / entry.name] = None
             continue
         try:
-            (folder / name).lstat()
+            (folder / pattern).lstat()
         except (FileNotFoundError, NotADirectoryError):
             continue
         except OSError:
             # The folder can't be searched. Its listing may still show the name.
-            if not any(entry.name == name for entry in entries(folder, "*")):
+            if pattern not in listed(folder):
                 continue
-        selected[folder / name] = None
-    return list(selected)
+        selected.append(folder / pattern)
+    return selected
 
 
 def _scan_manifests(root: Path, pattern: str) -> tuple[list[Path], tuple[str, ...]]:

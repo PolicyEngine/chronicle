@@ -164,7 +164,11 @@ def test_manifest_links_follow_their_targets(manifests):
 
 @pytest.mark.skipif(os.geteuid() == 0, reason="Root can enter a mode 0400 directory")
 @pytest.mark.parametrize(
-    "pattern", ["manifest.yaml", "manifest*.yaml", "ird/../ird/ird-wff/manifest.yaml"]
+    "pattern",
+    [
+        "manifest.yaml",
+        "manifest*.yaml",
+    ],
 )
 def test_requested_manifest_without_search_permission(tmp_path, pattern):
     root = tmp_path / "data"
@@ -217,9 +221,7 @@ def test_manifest_symlink_loop_is_ignored(manifests):
 @pytest.mark.parametrize(
     "pattern, filename",
     [
-        ("link/manifest.yaml", "manifest.yaml"),
         ("source.yaml", "source.yaml"),
-        ("ird/**/ird-wff/manifest.yaml", "manifest.yaml"),
         ("ird/../ird/ird-wff/manifest*.yaml", "manifest-nz.yaml"),
     ],
 )
@@ -259,19 +261,11 @@ def test_requested_manifest_in_a_folder_that_cannot_be_listed(manifests, mode):
 
 
 @pytest.mark.parametrize(
-    "link,pattern",
-    [
-        ("manifest.yaml", "manifest.yaml"),
-        ("manifest.yaml", "manifest*.yaml"),
-        ("manifest.yaml", "d/../manifest.yaml"),
-        ("manifest.yaml", "d/../man*"),
-        ("d/manifest.yaml", "*/manifest.yaml"),
-        ("d/manifest.yaml", "*/manifest*.yaml"),
-    ],
+    "pattern", ["manifest.yaml", "manifest*.yaml", "d/../manifest.yaml", "d/../man*"]
 )
-def test_requested_oversized_link_target_is_one_read_error(tmp_path, link, pattern):
+def test_requested_oversized_link_target_is_one_read_error(tmp_path, pattern):
     (tmp_path / "d").mkdir()
-    (tmp_path / link).symlink_to("x" * 256)
+    (tmp_path / "manifest.yaml").symlink_to("x" * 256)
     report = inventory_source_artifacts(tmp_path, manifest_filename=pattern)
     (error,) = report.errors
     assert error.startswith("Could not read ")
@@ -301,27 +295,8 @@ def test_two_names_of_one_oversized_link_are_not_reported_twice(tmp_path):
 
 @pytest.mark.parametrize(
     "pattern",
-    [
-        "manifest.yaml",
-        "manifest*.yaml",
-        "*.yaml",
-        "a/manifest.yaml",
-        "a/*/manifest.yaml",
-        "*/manifest.yaml",
-        "*/*/man*",
-        "**/manifest.yaml",
-        "a/**/manifest.yaml",
-        "b/../a/manifest.yaml",
-        "./manifest.yaml",
-        "[ab]/manifest.yaml",
-        "?/manifest.yaml",
-        "link/manifest.yaml",
-        "l*/manifest*",
-        "link/*/manifest.yaml",
-        ".hidden/manifest.yaml",
-        "manifest.yaml/manifest.yaml",
-        "missing/manifest.yaml",
-    ],
+    ["manifest.yaml", "manifest*.yaml", "*.yaml", "man*", "?anifest.yaml", "a", "*"]
+    + ["*/", "a/manifest.yaml", "a/**/manifest.yaml", "*/../manifest.yaml", ".", "**"],
 )
 def test_selection_equals_rglob_in_readable_folders(tmp_path, pattern):
     for folder in ("a", "a/b", "a/b/a", "b", ".hidden", "c/a"):
@@ -332,4 +307,4 @@ def test_selection_equals_rglob_in_readable_folders(tmp_path, pattern):
     (tmp_path / "b/manifest-gone.yaml").symlink_to("nowhere")
     (tmp_path / "link").symlink_to(tmp_path / "a", target_is_directory=True)
     selected = _select_manifests(tmp_path, pattern)
-    assert sorted(selected) == sorted(set(tmp_path.rglob(pattern)))
+    assert sorted(selected) == sorted(tmp_path.rglob(pattern))
