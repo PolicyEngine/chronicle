@@ -120,10 +120,15 @@ def test_the_manifest_pins_the_file_and_the_pdf():
         "85cf9cfed0b54fd5321cc047cbe577817e5c980b6699c47ea58da0ebc27f812f"
     )
     assert not list(DATA.glob("*.pdf"))
-    # The study states no licence, and neither site's terms settle how it may be reused.
+    # The study states no licence. Belgium's law supports reuse by default, no more.
     assert manifest["license"] == "None stated"
-    assert "The study states no licence" in manifest["license_evidence"]
-    assert "neither settles it" in manifest["license_evidence"]
+    evidence = " ".join(manifest["license_evidence"].split())
+    assert "free and without conditions as a rule (article 5, paragraph 1)" in evidence
+    assert "states no licence, copyright or condition on reuse" in evidence
+    assert "that is not a permission given for this study" in evidence
+    assert "whether either covers this study is not settled" in evidence
+    assert "This is our reading, not legal advice." in evidence
+    assert "only for private purposes" in evidence
 
 
 def test_the_12_figures_are_the_published_ones(facts, by_measure):

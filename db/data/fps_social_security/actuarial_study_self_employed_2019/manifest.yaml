@@ -9,19 +9,32 @@ publisher: >-
 source_page: 'https://www.rsvz.be/sites/rsvz/files/publication/Solidarit%C3%A9_%C3%A9tude%20Actuariat_0.pdf'
 license: None stated
 license_evidence: >-
-  FPS Social Security made the study. The study states no licence, and no statement by FPS
-  Social Security on its reuse was found. Two sites have terms, and neither settles it. (1)
-  INASTI's site holds the file. INASTI says that, unless stated otherwise, the information
-  published on its site is free of rights and may be reused without condition, under a title
-  that names Creative Commons 0
-  (https://www.inasti.be/fr/conditions-de-reutilisation-licence-creative-commons-0). Those are
-  the host's terms; whether they hold for a work that FPS Social Security made is not settled.
-  (2) FPS Social Security calls the texts, tables, figures and statistics on its own site free
-  of rights, but allows their use only for private purposes and with the source named
+  FPS Social Security made the study. The text of its 42 pages states no licence, copyright or
+  condition on reuse (searched on December 31, 2026), and no statement by FPS Social Security
+  on its reuse was found. Belgium's law supports reuse by default, as far as these figures fall
+  under it; that is not a permission given for this study. The law of 4 May 2016 on open data
+  and reuse, as amended by the law of 25 December 2023 (in force since 23 January 2024), makes
+  reuse free and without conditions as a rule (article 5, paragraph 1). A public body may set
+  conditions only by licence, in the general interest, and has to make them public beforehand
+  (articles 5, paragraph 1/1, and 6/1). Under the royal decree of 6 November 2025 (article 3,
+  paragraph 2, in force since 26 November 2025), reuse counts as free and without conditions if
+  the body's conditions were not available before the reuse. The law leaves out
+  documents, or the parts of them, that are covered by intellectual property rights of others
+  (article 3). Who holds any such rights in this study was not established. Read on December 31, 2026 in unofficial copies, because the official
+  journal's own site refuses automated readers:
+  https://etaamb.openjustice.be/fr/loi-du-25-decembre-2023_n2024000568.html and
+  https://refli.be/fr/lex/2025008782. This is our reading, not legal advice. Two sites have
+  terms of their own, and whether either covers this study is not settled. (1) INASTI's site
+  holds the file. INASTI says that, unless stated otherwise, the information published on its
+  site is free of rights and may be reused without condition, under a title that names Creative
+  Commons 0 (https://www.inasti.be/fr/conditions-de-reutilisation-licence-creative-commons-0);
+  it names no exception for this study. (2) FPS Social Security calls the texts, tables,
+  figures and statistics on its own site free of rights, but allows their use only for private
+  purposes and with the source named
   (https://socialsecurity.belgium.be/fr/conditions-dutilisation). The study was not found on
-  that site. The PDF is not in the repository; the CSV holds 12 figures typed from it, cited
-  with attribution.
-license_verified_at: '2026-12-26'
+  that site. The federal open-data portal could not be checked. The PDF is not in the
+  repository; the CSV holds 12 figures typed from it, cited with attribution.
+license_verified_at: '2026-12-31'
 attribution: >-
   Source: SPF Sécurité sociale, actuarial study of October 3, 2022, published on the site of
   INASTI/RSVZ.
