@@ -6478,7 +6478,11 @@ def test_docket_enrichment_is_planned_exactly_when_the_grammar_admits_it(
     row takes its key's binding or a UUID new to the registry.
     """
     tmp_path = tmp_path_factory.mktemp("docket-differential")
-    registry = _generated_registry(data)
+    force_reclaim = data.draw(st.integers(0, 4), label="scenario") == 0
+    registry = (
+        _registry(tmp_path, _b_handed_to_e())
+        if force_reclaim else _generated_registry(data)
+    )
     # A docket hop starts from the live geography-free placeholder. When
     # the history lacks one, sometimes mint it (a move the grammar checks).
     root = _docket_identity(None)
@@ -6501,7 +6505,9 @@ def test_docket_enrichment_is_planned_exactly_when_the_grammar_admits_it(
         key = _key(_docket_identity(option))
         weight = 9 if handed_over(key) else 2 if registry.is_live(key) else 4
         countries += [option] * weight
-    country = data.draw(st.sampled_from(countries), label="country")
+    country = "US" if force_reclaim else data.draw(
+        st.sampled_from(countries), label="country"
+    )
     target = _docket_identity(country)
     target_key = _key(target)
     row_concept = data.draw(
@@ -6525,6 +6531,8 @@ def test_docket_enrichment_is_planned_exactly_when_the_grammar_admits_it(
         + [(g, u) for g in (None, target["geography"]) for u in unused] * 4
         + [(g, u) for g in _PLACEHOLDER_GEOS for u in _GEN_UUIDS]
     )
+    if force_reclaim:
+        candidates = [(g, u) for g in (None, target["geography"]) for u in unused]
     geography, row_uuid = data.draw(st.sampled_from(candidates))
     placeholder = {"concept": row_concept, "geography": geography,
                    "entity": None}
@@ -6535,12 +6543,16 @@ def test_docket_enrichment_is_planned_exactly_when_the_grammar_admits_it(
         admitted = True
     except SystemExit:
         admitted = False
+    # Every generated row names the entry directly or through its sole
+    # alias. Only geography can prevent the placeholder from matching.
+    matches = _refines(geography, target["geography"])
+    must_reclaim = handed_over(target_key) and row_uuid in unused and matches
+    if force_reclaim:
+        assert must_reclaim
     if handed_over(target_key) and row_uuid != registry.binding(target_key):
-        hypothesis_event(
-            "entry key handed over; row uuid "
-            + ("unregistered" if _owner(registry, row_uuid) is None
-               else "registered")
-        )
+        ownership = "unregistered" if row_uuid in unused else "registered"
+        match = "matching" if matches else "nonmatching"
+        hypothesis_event(f"entry key handed over; {match} row uuid {ownership}")
     hypothesis_event(f"admitted={admitted}")
     row = _docket_row(row_concept, row_uuid, geography)
     if row_concept != _GEN_CONCEPT:
@@ -6555,6 +6567,7 @@ def test_docket_enrichment_is_planned_exactly_when_the_grammar_admits_it(
             docket={"series": [entry]},
         )
     except SystemExit as exc:
+        assert not must_reclaim, exc
         assert not admitted, exc
         assert any(
             diagnostic in str(exc)
@@ -6571,6 +6584,12 @@ def test_docket_enrichment_is_planned_exactly_when_the_grammar_admits_it(
     assert bool(hop) == admitted
     (built,) = catalog["series"]
     assert _key(built) == target_key
+    if must_reclaim:
+        assert built["uuid"] == row_uuid
+        (mint,) = plan["mints"]
+        assert (_key(mint), _event_kind(mint), mint["uuid"]) == (
+            target_key, "reclaimed", row_uuid
+        )
     if admitted:
         assert built["uuid"] == row_uuid
         assert [
