@@ -38,10 +38,10 @@ COSTS = (
     "Costs paid by or billed to the occupants, a welfare agency, relatives or "
     "friends count. Costs paid by the landlord or included in rent or the "
     "condominium fee don't count. Line 2 does not measure homes without service. "
-    "Electricity and gas costs are monthly. Water and sewer costs and other fuel "
-    "costs are annual. Other fuels include oil, coal, wood and kerosene. The "
-    "questions do not ask how fuel is used, so no line counts homes that pay "
-    "for heating"
+    "The 2024 ACS asks about the cost of electricity and gas last month and "
+    "the cost of water and sewer services and of oil, coal, kerosene, wood and "
+    "other fuels in the past 12 months. The questions do not ask how fuel is "
+    "used, so no line counts homes that pay for heating"
 )
 
 

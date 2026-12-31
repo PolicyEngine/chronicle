@@ -9,9 +9,10 @@ B25040 reports the fuel used most to heat the home. B25117 breaks that down
 by owner and renter occupancy. “No fuel used” includes homes without heating
 equipment. Neither table says who pays.
 
-B25132 and B25133 group monthly electricity and gas costs. B25134 and B25135
-group annual water and sewer costs and annual costs of other fuels such as
-oil, coal, wood and kerosene. Dollar amounts describe bands. For example,
+The 2024 ACS asks about the cost of electricity and gas last month
+(B25132 and B25133) and the cost of water and sewer services and of oil,
+coal, kerosene, wood and other fuels in the past 12 months (B25134 and
+B25135). Dollar amounts describe bands. For example,
 $50 to $99 means at least $50 and under $100. The lowest band has only an
 upper bound. Each band belongs to the charged subtotal.
 

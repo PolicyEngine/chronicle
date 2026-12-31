@@ -138,6 +138,11 @@ def test_notes(table, level):
             "or friends count. Costs paid by the landlord or included in rent or "
             "the condominium fee don't count." in notes
         )
+        assert (
+            "The 2024 ACS asks about the cost of electricity and gas last month and "
+            "the cost of water and sewer services and of oil, coal, kerosene, wood and "
+            "other fuels in the past 12 months." in notes
+        )
         assert "no line counts homes that pay for heating" in notes
 
 
