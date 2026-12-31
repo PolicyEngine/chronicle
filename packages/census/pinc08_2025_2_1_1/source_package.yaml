@@ -1,0 +1,2781 @@
+schema_version: ledger.source_package.v1
+package_id: census-pinc08-2025-2-1-1
+label: Census PINC-08 2025, Male, 15 Years and Over, All Races
+fixture: false
+generated_by: uv run python -m chronicle.sources.admin_packages
+notes: (Numbers in thousands. People 15 years old and over as of March of the following year. Social Security
+  income may include a small number of people who report Railroad Retirement Income as Social Security
+  Income. Retirement Income includes payments reported as survivor, disability, or retirement benefits.
+  Median income is calculated using $2,500 intervals. The Gini index is calculated using micro-sorted
+  data. Medians falling in the upper open-ended interval are plugged with "$250,000". Standard errors
+  calculated using replicate weights) The mean is per person with that income. Counts are in thousands
+  in the workbook. Income sources overlap, including retirement and pension income. Do not add rows or
+  population groups. Medians, means, Gini indices and standard errors are non-additive. No dollar totals
+  are published. Income bands C:AQ are excluded. (B) indicates too few respondents.
+unavailable_cells:
+- address: AR34
+  publisher_code: (B)
+- address: AS34
+  publisher_code: (B)
+- address: AT34
+  publisher_code: (B)
+- address: AU34
+  publisher_code: (B)
+- address: AV34
+  publisher_code: (B)
+- address: AW34
+  publisher_code: (B)
+- address: AR43
+  publisher_code: (B)
+- address: AS43
+  publisher_code: (B)
+- address: AT43
+  publisher_code: (B)
+- address: AU43
+  publisher_code: (B)
+- address: AV43
+  publisher_code: (B)
+- address: AW43
+  publisher_code: (B)
+- address: AR45
+  publisher_code: (B)
+- address: AS45
+  publisher_code: (B)
+- address: AT45
+  publisher_code: (B)
+- address: AU45
+  publisher_code: (B)
+- address: AV45
+  publisher_code: (B)
+- address: AW45
+  publisher_code: (B)
+dimension_labels:
+  age_band: Age band
+  sex: Sex
+  race: Race
+  income_source: Income source
+  statistic: Statistic
+dimension_value_labels:
+  age_band:
+    15_and_over: Age 15 and over
+  sex:
+    male: Male
+  race:
+    all: All races
+  statistic:
+    estimate: Estimate
+    standard_error: Standard error
+artifact:
+  source_name: census_cps_asec
+  source_table: PINC-08. Source of Income in 2025--People 15 Years Old and Over by Income of Specified
+    Type in 2025, Age, Race, Hispanic Origin, and Sex
+  resource_package: db
+  resource_directory: data/census/pinc08_source_of_income
+  manifest: manifest_2025_2_1_1.yaml
+  vintage: cps_asec_2026
+  extracted_at: '2026-12-29'
+  extraction_method: Full sheet parse with guarded summary columns.
+  parser: xlsx_used_range
+  artifact_year: 2025
+  sheet_name: pinc08
+  sheets:
+  - pinc08
+record_sets:
+- record_set_id: census_cps_asec.pinc08_2025_2_1_1.b_ar_as_at_au_av_aw
+  record_set_spec_id: census_cps_asec.pinc08_2025_2_1_1.b_ar_as_at_au_av_aw.v1
+  source_record_id_prefix: census_cps_asec.pinc08_2025_2_1_1.b_ar_as_at_au_av_aw
+  sheet_name: pinc08
+  provenance_class: survey_aggregate
+  survey_instrument: CPS ASEC
+  period_type: calendar_year
+  period: 2025
+  period_coverage:
+    basis: calendar
+    start_date: '2025-01-01'
+    end_date: '2025-12-31'
+    source_period_label: '2025'
+    notes: (Numbers in thousands. People 15 years old and over as of March of the following year. Social
+      Security income may include a small number of people who report Railroad Retirement Income as Social
+      Security Income. Retirement Income includes payments reported as survivor, disability, or retirement
+      benefits. Median income is calculated using $2,500 intervals. The Gini index is calculated using
+      micro-sorted data. Medians falling in the upper open-ended interval are plugged with "$250,000".
+      Standard errors calculated using replicate weights) The mean is per person with that income. Counts
+      are in thousands in the workbook. Income sources overlap, including retirement and pension income.
+      Do not add rows or population groups. Medians, means, Gini indices and standard errors are non-additive.
+      No dollar totals are published. Income bands C:AQ are excluded. (B) indicates too few respondents.
+  geography_id: 0100000US
+  geography_level: country
+  geography_name: United States
+  geography_vintage: current
+  entity: person
+  domain: income
+  groupby_dimension: income_source
+  shared_filters:
+    age_band: 15_and_over
+    sex: male
+    race: all
+  shared_constraints:
+  - variable: age_band
+    operator: ==
+    value: 15_and_over
+    label: Age band
+  - variable: sex
+    operator: ==
+    value: male
+    label: Sex
+  - variable: race
+    operator: ==
+    value: all
+    label: Race
+  rows:
+  - value_id: total
+    label: Total
+    ordinal: 0
+    row_number: 12
+    expected_row_header_column: A
+    expected_row_header: '....Total'
+    guard_cells:
+    - column: A
+      row: 2
+      expected_value: PINC-08. Source of Income in 2025--People 15 Years Old and Over by Income of Specified
+        Type in 2025, Age, Race, Hispanic Origin, and Sex
+    - column: A
+      row: 7
+      expected_value: Male
+    - column: A
+      row: 8
+      expected_value: 15 Years and Over
+    - column: A
+      row: 9
+      expected_value: All Races
+    - column: B
+      row: 10
+      expected_value: Total with income
+    - column: AR
+      row: 10
+      expected_value: Median income
+    - column: AR
+      row: 11
+      expected_value: Value   (Dol.)
+    - column: AS
+      row: 11
+      expected_value: Standard error (Dol.)
+    - column: AT
+      row: 10
+      expected_value: Mean income
+    - column: AT
+      row: 11
+      expected_value: Value   (Dol.)
+    - column: AU
+      row: 11
+      expected_value: Standard error (Dol.)
+    - column: AV
+      row: 10
+      expected_value: Gini index
+    - column: AV
+      row: 11
+      expected_value: Ratio
+    - column: AW
+      row: 11
+      expected_value: Standard error
+    - column: A
+      row: 12
+      expected_value: '....Total'
+    filters:
+      income_source: total
+    constraints:
+    - variable: income_source
+      operator: ==
+      value: total
+      label: Income source
+    table_record_kind: total
+  - value_id: earnings
+    label: Earnings
+    ordinal: 1
+    row_number: 13
+    expected_row_header_column: A
+    expected_row_header: Earnings
+    guard_cells:
+    - column: A
+      row: 2
+      expected_value: PINC-08. Source of Income in 2025--People 15 Years Old and Over by Income of Specified
+        Type in 2025, Age, Race, Hispanic Origin, and Sex
+    - column: A
+      row: 7
+      expected_value: Male
+    - column: A
+      row: 8
+      expected_value: 15 Years and Over
+    - column: A
+      row: 9
+      expected_value: All Races
+    - column: B
+      row: 10
+      expected_value: Total with income
+    - column: AR
+      row: 10
+      expected_value: Median income
+    - column: AR
+      row: 11
+      expected_value: Value   (Dol.)
+    - column: AS
+      row: 11
+      expected_value: Standard error (Dol.)
+    - column: AT
+      row: 10
+      expected_value: Mean income
+    - column: AT
+      row: 11
+      expected_value: Value   (Dol.)
+    - column: AU
+      row: 11
+      expected_value: Standard error (Dol.)
+    - column: AV
+      row: 10
+      expected_value: Gini index
+    - column: AV
+      row: 11
+      expected_value: Ratio
+    - column: AW
+      row: 11
+      expected_value: Standard error
+    - column: A
+      row: 13
+      expected_value: Earnings
+    filters:
+      income_source: earnings
+    constraints:
+    - variable: income_source
+      operator: ==
+      value: earnings
+      label: Income source
+    table_record_kind: total
+  - value_id: earnings_wages_and_salary
+    label: 'Earnings: Wages and salary'
+    ordinal: 2
+    row_number: 14
+    expected_row_header_column: A
+    expected_row_header: ..Wages and salary
+    guard_cells:
+    - column: A
+      row: 2
+      expected_value: PINC-08. Source of Income in 2025--People 15 Years Old and Over by Income of Specified
+        Type in 2025, Age, Race, Hispanic Origin, and Sex
+    - column: A
+      row: 7
+      expected_value: Male
+    - column: A
+      row: 8
+      expected_value: 15 Years and Over
+    - column: A
+      row: 9
+      expected_value: All Races
+    - column: B
+      row: 10
+      expected_value: Total with income
+    - column: AR
+      row: 10
+      expected_value: Median income
+    - column: AR
+      row: 11
+      expected_value: Value   (Dol.)
+    - column: AS
+      row: 11
+      expected_value: Standard error (Dol.)
+    - column: AT
+      row: 10
+      expected_value: Mean income
+    - column: AT
+      row: 11
+      expected_value: Value   (Dol.)
+    - column: AU
+      row: 11
+      expected_value: Standard error (Dol.)
+    - column: AV
+      row: 10
+      expected_value: Gini index
+    - column: AV
+      row: 11
+      expected_value: Ratio
+    - column: AW
+      row: 11
+      expected_value: Standard error
+    - column: A
+      row: 13
+      expected_value: Earnings
+    - column: A
+      row: 14
+      expected_value: ..Wages and salary
+    filters:
+      income_source: earnings_wages_and_salary
+    constraints:
+    - variable: income_source
+      operator: ==
+      value: earnings_wages_and_salary
+      label: Income source
+    table_record_kind: detail
+  - value_id: earnings_nonfarm_self_employment
+    label: 'Earnings: Nonfarm self-employment'
+    ordinal: 3
+    row_number: 15
+    expected_row_header_column: A
+    expected_row_header: ..Nonfarm self-employment
+    guard_cells:
+    - column: A
+      row: 2
+      expected_value: PINC-08. Source of Income in 2025--People 15 Years Old and Over by Income of Specified
+        Type in 2025, Age, Race, Hispanic Origin, and Sex
+    - column: A
+      row: 7
+      expected_value: Male
+    - column: A
+      row: 8
+      expected_value: 15 Years and Over
+    - column: A
+      row: 9
+      expected_value: All Races
+    - column: B
+      row: 10
+      expected_value: Total with income
+    - column: AR
+      row: 10
+      expected_value: Median income
+    - column: AR
+      row: 11
+      expected_value: Value   (Dol.)
+    - column: AS
+      row: 11
+      expected_value: Standard error (Dol.)
+    - column: AT
+      row: 10
+      expected_value: Mean income
+    - column: AT
+      row: 11
+      expected_value: Value   (Dol.)
+    - column: AU
+      row: 11
+      expected_value: Standard error (Dol.)
+    - column: AV
+      row: 10
+      expected_value: Gini index
+    - column: AV
+      row: 11
+      expected_value: Ratio
+    - column: AW
+      row: 11
+      expected_value: Standard error
+    - column: A
+      row: 13
+      expected_value: Earnings
+    - column: A
+      row: 15
+      expected_value: ..Nonfarm self-employment
+    filters:
+      income_source: earnings_nonfarm_self_employment
+    constraints:
+    - variable: income_source
+      operator: ==
+      value: earnings_nonfarm_self_employment
+      label: Income source
+    table_record_kind: detail
+  - value_id: earnings_farm_self_employment
+    label: 'Earnings: Farm self-employment'
+    ordinal: 4
+    row_number: 16
+    expected_row_header_column: A
+    expected_row_header: ..Farm self-employment
+    guard_cells:
+    - column: A
+      row: 2
+      expected_value: PINC-08. Source of Income in 2025--People 15 Years Old and Over by Income of Specified
+        Type in 2025, Age, Race, Hispanic Origin, and Sex
+    - column: A
+      row: 7
+      expected_value: Male
+    - column: A
+      row: 8
+      expected_value: 15 Years and Over
+    - column: A
+      row: 9
+      expected_value: All Races
+    - column: B
+      row: 10
+      expected_value: Total with income
+    - column: AR
+      row: 10
+      expected_value: Median income
+    - column: AR
+      row: 11
+      expected_value: Value   (Dol.)
+    - column: AS
+      row: 11
+      expected_value: Standard error (Dol.)
+    - column: AT
+      row: 10
+      expected_value: Mean income
+    - column: AT
+      row: 11
+      expected_value: Value   (Dol.)
+    - column: AU
+      row: 11
+      expected_value: Standard error (Dol.)
+    - column: AV
+      row: 10
+      expected_value: Gini index
+    - column: AV
+      row: 11
+      expected_value: Ratio
+    - column: AW
+      row: 11
+      expected_value: Standard error
+    - column: A
+      row: 13
+      expected_value: Earnings
+    - column: A
+      row: 16
+      expected_value: ..Farm self-employment
+    filters:
+      income_source: earnings_farm_self_employment
+    constraints:
+    - variable: income_source
+      operator: ==
+      value: earnings_farm_self_employment
+      label: Income source
+    table_record_kind: detail
+  - value_id: social_security
+    label: Social Security
+    ordinal: 5
+    row_number: 17
+    expected_row_header_column: A
+    expected_row_header: Social Security
+    guard_cells:
+    - column: A
+      row: 2
+      expected_value: PINC-08. Source of Income in 2025--People 15 Years Old and Over by Income of Specified
+        Type in 2025, Age, Race, Hispanic Origin, and Sex
+    - column: A
+      row: 7
+      expected_value: Male
+    - column: A
+      row: 8
+      expected_value: 15 Years and Over
+    - column: A
+      row: 9
+      expected_value: All Races
+    - column: B
+      row: 10
+      expected_value: Total with income
+    - column: AR
+      row: 10
+      expected_value: Median income
+    - column: AR
+      row: 11
+      expected_value: Value   (Dol.)
+    - column: AS
+      row: 11
+      expected_value: Standard error (Dol.)
+    - column: AT
+      row: 10
+      expected_value: Mean income
+    - column: AT
+      row: 11
+      expected_value: Value   (Dol.)
+    - column: AU
+      row: 11
+      expected_value: Standard error (Dol.)
+    - column: AV
+      row: 10
+      expected_value: Gini index
+    - column: AV
+      row: 11
+      expected_value: Ratio
+    - column: AW
+      row: 11
+      expected_value: Standard error
+    - column: A
+      row: 17
+      expected_value: Social Security
+    filters:
+      income_source: social_security
+    constraints:
+    - variable: income_source
+      operator: ==
+      value: social_security
+      label: Income source
+    table_record_kind: detail
+  - value_id: ssi_supplemental_security_income
+    label: SSI (Supplemental Security Income)
+    ordinal: 6
+    row_number: 18
+    expected_row_header_column: A
+    expected_row_header: SSI (Supplemental Security Income)
+    guard_cells:
+    - column: A
+      row: 2
+      expected_value: PINC-08. Source of Income in 2025--People 15 Years Old and Over by Income of Specified
+        Type in 2025, Age, Race, Hispanic Origin, and Sex
+    - column: A
+      row: 7
+      expected_value: Male
+    - column: A
+      row: 8
+      expected_value: 15 Years and Over
+    - column: A
+      row: 9
+      expected_value: All Races
+    - column: B
+      row: 10
+      expected_value: Total with income
+    - column: AR
+      row: 10
+      expected_value: Median income
+    - column: AR
+      row: 11
+      expected_value: Value   (Dol.)
+    - column: AS
+      row: 11
+      expected_value: Standard error (Dol.)
+    - column: AT
+      row: 10
+      expected_value: Mean income
+    - column: AT
+      row: 11
+      expected_value: Value   (Dol.)
+    - column: AU
+      row: 11
+      expected_value: Standard error (Dol.)
+    - column: AV
+      row: 10
+      expected_value: Gini index
+    - column: AV
+      row: 11
+      expected_value: Ratio
+    - column: AW
+      row: 11
+      expected_value: Standard error
+    - column: A
+      row: 18
+      expected_value: SSI (Supplemental Security Income)
+    filters:
+      income_source: ssi_supplemental_security_income
+    constraints:
+    - variable: income_source
+      operator: ==
+      value: ssi_supplemental_security_income
+      label: Income source
+    table_record_kind: detail
+  - value_id: public_assistance
+    label: Public assistance
+    ordinal: 7
+    row_number: 19
+    expected_row_header_column: A
+    expected_row_header: Public assistance
+    guard_cells:
+    - column: A
+      row: 2
+      expected_value: PINC-08. Source of Income in 2025--People 15 Years Old and Over by Income of Specified
+        Type in 2025, Age, Race, Hispanic Origin, and Sex
+    - column: A
+      row: 7
+      expected_value: Male
+    - column: A
+      row: 8
+      expected_value: 15 Years and Over
+    - column: A
+      row: 9
+      expected_value: All Races
+    - column: B
+      row: 10
+      expected_value: Total with income
+    - column: AR
+      row: 10
+      expected_value: Median income
+    - column: AR
+      row: 11
+      expected_value: Value   (Dol.)
+    - column: AS
+      row: 11
+      expected_value: Standard error (Dol.)
+    - column: AT
+      row: 10
+      expected_value: Mean income
+    - column: AT
+      row: 11
+      expected_value: Value   (Dol.)
+    - column: AU
+      row: 11
+      expected_value: Standard error (Dol.)
+    - column: AV
+      row: 10
+      expected_value: Gini index
+    - column: AV
+      row: 11
+      expected_value: Ratio
+    - column: AW
+      row: 11
+      expected_value: Standard error
+    - column: A
+      row: 19
+      expected_value: Public assistance
+    filters:
+      income_source: public_assistance
+    constraints:
+    - variable: income_source
+      operator: ==
+      value: public_assistance
+      label: Income source
+    table_record_kind: detail
+  - value_id: veterans_benefits
+    label: Veterans' benefits
+    ordinal: 8
+    row_number: 20
+    expected_row_header_column: A
+    expected_row_header: Veterans' benefits
+    guard_cells:
+    - column: A
+      row: 2
+      expected_value: PINC-08. Source of Income in 2025--People 15 Years Old and Over by Income of Specified
+        Type in 2025, Age, Race, Hispanic Origin, and Sex
+    - column: A
+      row: 7
+      expected_value: Male
+    - column: A
+      row: 8
+      expected_value: 15 Years and Over
+    - column: A
+      row: 9
+      expected_value: All Races
+    - column: B
+      row: 10
+      expected_value: Total with income
+    - column: AR
+      row: 10
+      expected_value: Median income
+    - column: AR
+      row: 11
+      expected_value: Value   (Dol.)
+    - column: AS
+      row: 11
+      expected_value: Standard error (Dol.)
+    - column: AT
+      row: 10
+      expected_value: Mean income
+    - column: AT
+      row: 11
+      expected_value: Value   (Dol.)
+    - column: AU
+      row: 11
+      expected_value: Standard error (Dol.)
+    - column: AV
+      row: 10
+      expected_value: Gini index
+    - column: AV
+      row: 11
+      expected_value: Ratio
+    - column: AW
+      row: 11
+      expected_value: Standard error
+    - column: A
+      row: 20
+      expected_value: Veterans' benefits
+    filters:
+      income_source: veterans_benefits
+    constraints:
+    - variable: income_source
+      operator: ==
+      value: veterans_benefits
+      label: Income source
+    table_record_kind: detail
+  - value_id: survivor_benefits
+    label: Survivor benefits
+    ordinal: 9
+    row_number: 21
+    expected_row_header_column: A
+    expected_row_header: Survivor benefits
+    guard_cells:
+    - column: A
+      row: 2
+      expected_value: PINC-08. Source of Income in 2025--People 15 Years Old and Over by Income of Specified
+        Type in 2025, Age, Race, Hispanic Origin, and Sex
+    - column: A
+      row: 7
+      expected_value: Male
+    - column: A
+      row: 8
+      expected_value: 15 Years and Over
+    - column: A
+      row: 9
+      expected_value: All Races
+    - column: B
+      row: 10
+      expected_value: Total with income
+    - column: AR
+      row: 10
+      expected_value: Median income
+    - column: AR
+      row: 11
+      expected_value: Value   (Dol.)
+    - column: AS
+      row: 11
+      expected_value: Standard error (Dol.)
+    - column: AT
+      row: 10
+      expected_value: Mean income
+    - column: AT
+      row: 11
+      expected_value: Value   (Dol.)
+    - column: AU
+      row: 11
+      expected_value: Standard error (Dol.)
+    - column: AV
+      row: 10
+      expected_value: Gini index
+    - column: AV
+      row: 11
+      expected_value: Ratio
+    - column: AW
+      row: 11
+      expected_value: Standard error
+    - column: A
+      row: 21
+      expected_value: Survivor benefits
+    filters:
+      income_source: survivor_benefits
+    constraints:
+    - variable: income_source
+      operator: ==
+      value: survivor_benefits
+      label: Income source
+    table_record_kind: detail
+  - value_id: disability_benefits
+    label: Disability benefits
+    ordinal: 10
+    row_number: 22
+    expected_row_header_column: A
+    expected_row_header: Disability benefits
+    guard_cells:
+    - column: A
+      row: 2
+      expected_value: PINC-08. Source of Income in 2025--People 15 Years Old and Over by Income of Specified
+        Type in 2025, Age, Race, Hispanic Origin, and Sex
+    - column: A
+      row: 7
+      expected_value: Male
+    - column: A
+      row: 8
+      expected_value: 15 Years and Over
+    - column: A
+      row: 9
+      expected_value: All Races
+    - column: B
+      row: 10
+      expected_value: Total with income
+    - column: AR
+      row: 10
+      expected_value: Median income
+    - column: AR
+      row: 11
+      expected_value: Value   (Dol.)
+    - column: AS
+      row: 11
+      expected_value: Standard error (Dol.)
+    - column: AT
+      row: 10
+      expected_value: Mean income
+    - column: AT
+      row: 11
+      expected_value: Value   (Dol.)
+    - column: AU
+      row: 11
+      expected_value: Standard error (Dol.)
+    - column: AV
+      row: 10
+      expected_value: Gini index
+    - column: AV
+      row: 11
+      expected_value: Ratio
+    - column: AW
+      row: 11
+      expected_value: Standard error
+    - column: A
+      row: 22
+      expected_value: Disability benefits
+    filters:
+      income_source: disability_benefits
+    constraints:
+    - variable: income_source
+      operator: ==
+      value: disability_benefits
+      label: Income source
+    table_record_kind: detail
+  - value_id: unemployment_compensation
+    label: Unemployment compensation
+    ordinal: 11
+    row_number: 23
+    expected_row_header_column: A
+    expected_row_header: Unemployment compensation
+    guard_cells:
+    - column: A
+      row: 2
+      expected_value: PINC-08. Source of Income in 2025--People 15 Years Old and Over by Income of Specified
+        Type in 2025, Age, Race, Hispanic Origin, and Sex
+    - column: A
+      row: 7
+      expected_value: Male
+    - column: A
+      row: 8
+      expected_value: 15 Years and Over
+    - column: A
+      row: 9
+      expected_value: All Races
+    - column: B
+      row: 10
+      expected_value: Total with income
+    - column: AR
+      row: 10
+      expected_value: Median income
+    - column: AR
+      row: 11
+      expected_value: Value   (Dol.)
+    - column: AS
+      row: 11
+      expected_value: Standard error (Dol.)
+    - column: AT
+      row: 10
+      expected_value: Mean income
+    - column: AT
+      row: 11
+      expected_value: Value   (Dol.)
+    - column: AU
+      row: 11
+      expected_value: Standard error (Dol.)
+    - column: AV
+      row: 10
+      expected_value: Gini index
+    - column: AV
+      row: 11
+      expected_value: Ratio
+    - column: AW
+      row: 11
+      expected_value: Standard error
+    - column: A
+      row: 23
+      expected_value: Unemployment compensation
+    filters:
+      income_source: unemployment_compensation
+    constraints:
+    - variable: income_source
+      operator: ==
+      value: unemployment_compensation
+      label: Income source
+    table_record_kind: detail
+  - value_id: workers_compensation
+    label: Workers' compensation
+    ordinal: 12
+    row_number: 24
+    expected_row_header_column: A
+    expected_row_header: Workers' compensation
+    guard_cells:
+    - column: A
+      row: 2
+      expected_value: PINC-08. Source of Income in 2025--People 15 Years Old and Over by Income of Specified
+        Type in 2025, Age, Race, Hispanic Origin, and Sex
+    - column: A
+      row: 7
+      expected_value: Male
+    - column: A
+      row: 8
+      expected_value: 15 Years and Over
+    - column: A
+      row: 9
+      expected_value: All Races
+    - column: B
+      row: 10
+      expected_value: Total with income
+    - column: AR
+      row: 10
+      expected_value: Median income
+    - column: AR
+      row: 11
+      expected_value: Value   (Dol.)
+    - column: AS
+      row: 11
+      expected_value: Standard error (Dol.)
+    - column: AT
+      row: 10
+      expected_value: Mean income
+    - column: AT
+      row: 11
+      expected_value: Value   (Dol.)
+    - column: AU
+      row: 11
+      expected_value: Standard error (Dol.)
+    - column: AV
+      row: 10
+      expected_value: Gini index
+    - column: AV
+      row: 11
+      expected_value: Ratio
+    - column: AW
+      row: 11
+      expected_value: Standard error
+    - column: A
+      row: 24
+      expected_value: Workers' compensation
+    filters:
+      income_source: workers_compensation
+    constraints:
+    - variable: income_source
+      operator: ==
+      value: workers_compensation
+      label: Income source
+    table_record_kind: detail
+  - value_id: property_income
+    label: Property income
+    ordinal: 13
+    row_number: 25
+    expected_row_header_column: A
+    expected_row_header: Property income
+    guard_cells:
+    - column: A
+      row: 2
+      expected_value: PINC-08. Source of Income in 2025--People 15 Years Old and Over by Income of Specified
+        Type in 2025, Age, Race, Hispanic Origin, and Sex
+    - column: A
+      row: 7
+      expected_value: Male
+    - column: A
+      row: 8
+      expected_value: 15 Years and Over
+    - column: A
+      row: 9
+      expected_value: All Races
+    - column: B
+      row: 10
+      expected_value: Total with income
+    - column: AR
+      row: 10
+      expected_value: Median income
+    - column: AR
+      row: 11
+      expected_value: Value   (Dol.)
+    - column: AS
+      row: 11
+      expected_value: Standard error (Dol.)
+    - column: AT
+      row: 10
+      expected_value: Mean income
+    - column: AT
+      row: 11
+      expected_value: Value   (Dol.)
+    - column: AU
+      row: 11
+      expected_value: Standard error (Dol.)
+    - column: AV
+      row: 10
+      expected_value: Gini index
+    - column: AV
+      row: 11
+      expected_value: Ratio
+    - column: AW
+      row: 11
+      expected_value: Standard error
+    - column: A
+      row: 25
+      expected_value: Property income
+    filters:
+      income_source: property_income
+    constraints:
+    - variable: income_source
+      operator: ==
+      value: property_income
+      label: Income source
+    table_record_kind: total
+  - value_id: property_income_interest
+    label: 'Property income: Interest'
+    ordinal: 14
+    row_number: 26
+    expected_row_header_column: A
+    expected_row_header: ..Interest
+    guard_cells:
+    - column: A
+      row: 2
+      expected_value: PINC-08. Source of Income in 2025--People 15 Years Old and Over by Income of Specified
+        Type in 2025, Age, Race, Hispanic Origin, and Sex
+    - column: A
+      row: 7
+      expected_value: Male
+    - column: A
+      row: 8
+      expected_value: 15 Years and Over
+    - column: A
+      row: 9
+      expected_value: All Races
+    - column: B
+      row: 10
+      expected_value: Total with income
+    - column: AR
+      row: 10
+      expected_value: Median income
+    - column: AR
+      row: 11
+      expected_value: Value   (Dol.)
+    - column: AS
+      row: 11
+      expected_value: Standard error (Dol.)
+    - column: AT
+      row: 10
+      expected_value: Mean income
+    - column: AT
+      row: 11
+      expected_value: Value   (Dol.)
+    - column: AU
+      row: 11
+      expected_value: Standard error (Dol.)
+    - column: AV
+      row: 10
+      expected_value: Gini index
+    - column: AV
+      row: 11
+      expected_value: Ratio
+    - column: AW
+      row: 11
+      expected_value: Standard error
+    - column: A
+      row: 25
+      expected_value: Property income
+    - column: A
+      row: 26
+      expected_value: ..Interest
+    filters:
+      income_source: property_income_interest
+    constraints:
+    - variable: income_source
+      operator: ==
+      value: property_income_interest
+      label: Income source
+    table_record_kind: detail
+  - value_id: property_income_dividends
+    label: 'Property income: Dividends'
+    ordinal: 15
+    row_number: 27
+    expected_row_header_column: A
+    expected_row_header: ..Dividends
+    guard_cells:
+    - column: A
+      row: 2
+      expected_value: PINC-08. Source of Income in 2025--People 15 Years Old and Over by Income of Specified
+        Type in 2025, Age, Race, Hispanic Origin, and Sex
+    - column: A
+      row: 7
+      expected_value: Male
+    - column: A
+      row: 8
+      expected_value: 15 Years and Over
+    - column: A
+      row: 9
+      expected_value: All Races
+    - column: B
+      row: 10
+      expected_value: Total with income
+    - column: AR
+      row: 10
+      expected_value: Median income
+    - column: AR
+      row: 11
+      expected_value: Value   (Dol.)
+    - column: AS
+      row: 11
+      expected_value: Standard error (Dol.)
+    - column: AT
+      row: 10
+      expected_value: Mean income
+    - column: AT
+      row: 11
+      expected_value: Value   (Dol.)
+    - column: AU
+      row: 11
+      expected_value: Standard error (Dol.)
+    - column: AV
+      row: 10
+      expected_value: Gini index
+    - column: AV
+      row: 11
+      expected_value: Ratio
+    - column: AW
+      row: 11
+      expected_value: Standard error
+    - column: A
+      row: 25
+      expected_value: Property income
+    - column: A
+      row: 27
+      expected_value: ..Dividends
+    filters:
+      income_source: property_income_dividends
+    constraints:
+    - variable: income_source
+      operator: ==
+      value: property_income_dividends
+      label: Income source
+    table_record_kind: detail
+  - value_id: property_income_rents_royalties_estates_or_trusts
+    label: 'Property income: Rents, royalties, estates or trusts'
+    ordinal: 16
+    row_number: 28
+    expected_row_header_column: A
+    expected_row_header: ..Rents, royalties, estates or trusts
+    guard_cells:
+    - column: A
+      row: 2
+      expected_value: PINC-08. Source of Income in 2025--People 15 Years Old and Over by Income of Specified
+        Type in 2025, Age, Race, Hispanic Origin, and Sex
+    - column: A
+      row: 7
+      expected_value: Male
+    - column: A
+      row: 8
+      expected_value: 15 Years and Over
+    - column: A
+      row: 9
+      expected_value: All Races
+    - column: B
+      row: 10
+      expected_value: Total with income
+    - column: AR
+      row: 10
+      expected_value: Median income
+    - column: AR
+      row: 11
+      expected_value: Value   (Dol.)
+    - column: AS
+      row: 11
+      expected_value: Standard error (Dol.)
+    - column: AT
+      row: 10
+      expected_value: Mean income
+    - column: AT
+      row: 11
+      expected_value: Value   (Dol.)
+    - column: AU
+      row: 11
+      expected_value: Standard error (Dol.)
+    - column: AV
+      row: 10
+      expected_value: Gini index
+    - column: AV
+      row: 11
+      expected_value: Ratio
+    - column: AW
+      row: 11
+      expected_value: Standard error
+    - column: A
+      row: 25
+      expected_value: Property income
+    - column: A
+      row: 28
+      expected_value: ..Rents, royalties, estates or trusts
+    filters:
+      income_source: property_income_rents_royalties_estates_or_trusts
+    constraints:
+    - variable: income_source
+      operator: ==
+      value: property_income_rents_royalties_estates_or_trusts
+      label: Income source
+    table_record_kind: detail
+  - value_id: retirement_income
+    label: Retirement income
+    ordinal: 17
+    row_number: 29
+    expected_row_header_column: A
+    expected_row_header: Retirement income
+    guard_cells:
+    - column: A
+      row: 2
+      expected_value: PINC-08. Source of Income in 2025--People 15 Years Old and Over by Income of Specified
+        Type in 2025, Age, Race, Hispanic Origin, and Sex
+    - column: A
+      row: 7
+      expected_value: Male
+    - column: A
+      row: 8
+      expected_value: 15 Years and Over
+    - column: A
+      row: 9
+      expected_value: All Races
+    - column: B
+      row: 10
+      expected_value: Total with income
+    - column: AR
+      row: 10
+      expected_value: Median income
+    - column: AR
+      row: 11
+      expected_value: Value   (Dol.)
+    - column: AS
+      row: 11
+      expected_value: Standard error (Dol.)
+    - column: AT
+      row: 10
+      expected_value: Mean income
+    - column: AT
+      row: 11
+      expected_value: Value   (Dol.)
+    - column: AU
+      row: 11
+      expected_value: Standard error (Dol.)
+    - column: AV
+      row: 10
+      expected_value: Gini index
+    - column: AV
+      row: 11
+      expected_value: Ratio
+    - column: AW
+      row: 11
+      expected_value: Standard error
+    - column: A
+      row: 29
+      expected_value: Retirement income
+    filters:
+      income_source: retirement_income
+    constraints:
+    - variable: income_source
+      operator: ==
+      value: retirement_income
+      label: Income source
+    table_record_kind: total
+  - value_id: retirement_income_company_or_union_retirement
+    label: 'Retirement income: Company or union retirement'
+    ordinal: 18
+    row_number: 30
+    expected_row_header_column: A
+    expected_row_header: ..Company or union retirement
+    guard_cells:
+    - column: A
+      row: 2
+      expected_value: PINC-08. Source of Income in 2025--People 15 Years Old and Over by Income of Specified
+        Type in 2025, Age, Race, Hispanic Origin, and Sex
+    - column: A
+      row: 7
+      expected_value: Male
+    - column: A
+      row: 8
+      expected_value: 15 Years and Over
+    - column: A
+      row: 9
+      expected_value: All Races
+    - column: B
+      row: 10
+      expected_value: Total with income
+    - column: AR
+      row: 10
+      expected_value: Median income
+    - column: AR
+      row: 11
+      expected_value: Value   (Dol.)
+    - column: AS
+      row: 11
+      expected_value: Standard error (Dol.)
+    - column: AT
+      row: 10
+      expected_value: Mean income
+    - column: AT
+      row: 11
+      expected_value: Value   (Dol.)
+    - column: AU
+      row: 11
+      expected_value: Standard error (Dol.)
+    - column: AV
+      row: 10
+      expected_value: Gini index
+    - column: AV
+      row: 11
+      expected_value: Ratio
+    - column: AW
+      row: 11
+      expected_value: Standard error
+    - column: A
+      row: 29
+      expected_value: Retirement income
+    - column: A
+      row: 30
+      expected_value: ..Company or union retirement
+    filters:
+      income_source: retirement_income_company_or_union_retirement
+    constraints:
+    - variable: income_source
+      operator: ==
+      value: retirement_income_company_or_union_retirement
+      label: Income source
+    table_record_kind: detail
+  - value_id: retirement_income_federal_government_retirement
+    label: 'Retirement income: Federal government retirement'
+    ordinal: 19
+    row_number: 31
+    expected_row_header_column: A
+    expected_row_header: ..Federal government retirement
+    guard_cells:
+    - column: A
+      row: 2
+      expected_value: PINC-08. Source of Income in 2025--People 15 Years Old and Over by Income of Specified
+        Type in 2025, Age, Race, Hispanic Origin, and Sex
+    - column: A
+      row: 7
+      expected_value: Male
+    - column: A
+      row: 8
+      expected_value: 15 Years and Over
+    - column: A
+      row: 9
+      expected_value: All Races
+    - column: B
+      row: 10
+      expected_value: Total with income
+    - column: AR
+      row: 10
+      expected_value: Median income
+    - column: AR
+      row: 11
+      expected_value: Value   (Dol.)
+    - column: AS
+      row: 11
+      expected_value: Standard error (Dol.)
+    - column: AT
+      row: 10
+      expected_value: Mean income
+    - column: AT
+      row: 11
+      expected_value: Value   (Dol.)
+    - column: AU
+      row: 11
+      expected_value: Standard error (Dol.)
+    - column: AV
+      row: 10
+      expected_value: Gini index
+    - column: AV
+      row: 11
+      expected_value: Ratio
+    - column: AW
+      row: 11
+      expected_value: Standard error
+    - column: A
+      row: 29
+      expected_value: Retirement income
+    - column: A
+      row: 31
+      expected_value: ..Federal government retirement
+    filters:
+      income_source: retirement_income_federal_government_retirement
+    constraints:
+    - variable: income_source
+      operator: ==
+      value: retirement_income_federal_government_retirement
+      label: Income source
+    table_record_kind: detail
+  - value_id: retirement_income_military_retirement
+    label: 'Retirement income: Military retirement'
+    ordinal: 20
+    row_number: 32
+    expected_row_header_column: A
+    expected_row_header: ..Military retirement
+    guard_cells:
+    - column: A
+      row: 2
+      expected_value: PINC-08. Source of Income in 2025--People 15 Years Old and Over by Income of Specified
+        Type in 2025, Age, Race, Hispanic Origin, and Sex
+    - column: A
+      row: 7
+      expected_value: Male
+    - column: A
+      row: 8
+      expected_value: 15 Years and Over
+    - column: A
+      row: 9
+      expected_value: All Races
+    - column: B
+      row: 10
+      expected_value: Total with income
+    - column: AR
+      row: 10
+      expected_value: Median income
+    - column: AR
+      row: 11
+      expected_value: Value   (Dol.)
+    - column: AS
+      row: 11
+      expected_value: Standard error (Dol.)
+    - column: AT
+      row: 10
+      expected_value: Mean income
+    - column: AT
+      row: 11
+      expected_value: Value   (Dol.)
+    - column: AU
+      row: 11
+      expected_value: Standard error (Dol.)
+    - column: AV
+      row: 10
+      expected_value: Gini index
+    - column: AV
+      row: 11
+      expected_value: Ratio
+    - column: AW
+      row: 11
+      expected_value: Standard error
+    - column: A
+      row: 29
+      expected_value: Retirement income
+    - column: A
+      row: 32
+      expected_value: ..Military retirement
+    filters:
+      income_source: retirement_income_military_retirement
+    constraints:
+    - variable: income_source
+      operator: ==
+      value: retirement_income_military_retirement
+      label: Income source
+    table_record_kind: detail
+  - value_id: retirement_income_state_or_local_government_retirement
+    label: 'Retirement income: State or local government retirement'
+    ordinal: 21
+    row_number: 33
+    expected_row_header_column: A
+    expected_row_header: ..State or local government retirement
+    guard_cells:
+    - column: A
+      row: 2
+      expected_value: PINC-08. Source of Income in 2025--People 15 Years Old and Over by Income of Specified
+        Type in 2025, Age, Race, Hispanic Origin, and Sex
+    - column: A
+      row: 7
+      expected_value: Male
+    - column: A
+      row: 8
+      expected_value: 15 Years and Over
+    - column: A
+      row: 9
+      expected_value: All Races
+    - column: B
+      row: 10
+      expected_value: Total with income
+    - column: AR
+      row: 10
+      expected_value: Median income
+    - column: AR
+      row: 11
+      expected_value: Value   (Dol.)
+    - column: AS
+      row: 11
+      expected_value: Standard error (Dol.)
+    - column: AT
+      row: 10
+      expected_value: Mean income
+    - column: AT
+      row: 11
+      expected_value: Value   (Dol.)
+    - column: AU
+      row: 11
+      expected_value: Standard error (Dol.)
+    - column: AV
+      row: 10
+      expected_value: Gini index
+    - column: AV
+      row: 11
+      expected_value: Ratio
+    - column: AW
+      row: 11
+      expected_value: Standard error
+    - column: A
+      row: 29
+      expected_value: Retirement income
+    - column: A
+      row: 33
+      expected_value: ..State or local government retirement
+    filters:
+      income_source: retirement_income_state_or_local_government_retirement
+    constraints:
+    - variable: income_source
+      operator: ==
+      value: retirement_income_state_or_local_government_retirement
+      label: Income source
+    table_record_kind: detail
+  - value_id: retirement_income_annuities
+    label: 'Retirement income: Annuities'
+    ordinal: 22
+    row_number: 35
+    expected_row_header_column: A
+    expected_row_header: ..Annuities
+    guard_cells:
+    - column: A
+      row: 2
+      expected_value: PINC-08. Source of Income in 2025--People 15 Years Old and Over by Income of Specified
+        Type in 2025, Age, Race, Hispanic Origin, and Sex
+    - column: A
+      row: 7
+      expected_value: Male
+    - column: A
+      row: 8
+      expected_value: 15 Years and Over
+    - column: A
+      row: 9
+      expected_value: All Races
+    - column: B
+      row: 10
+      expected_value: Total with income
+    - column: AR
+      row: 10
+      expected_value: Median income
+    - column: AR
+      row: 11
+      expected_value: Value   (Dol.)
+    - column: AS
+      row: 11
+      expected_value: Standard error (Dol.)
+    - column: AT
+      row: 10
+      expected_value: Mean income
+    - column: AT
+      row: 11
+      expected_value: Value   (Dol.)
+    - column: AU
+      row: 11
+      expected_value: Standard error (Dol.)
+    - column: AV
+      row: 10
+      expected_value: Gini index
+    - column: AV
+      row: 11
+      expected_value: Ratio
+    - column: AW
+      row: 11
+      expected_value: Standard error
+    - column: A
+      row: 29
+      expected_value: Retirement income
+    - column: A
+      row: 35
+      expected_value: ..Annuities
+    filters:
+      income_source: retirement_income_annuities
+    constraints:
+    - variable: income_source
+      operator: ==
+      value: retirement_income_annuities
+      label: Income source
+    table_record_kind: detail
+  - value_id: retirement_income_401k_403b_ira_keogh_sep_other
+    label: 'Retirement income: 401K, 403b, IRA, Keogh, SEP, other'
+    ordinal: 23
+    row_number: 36
+    expected_row_header_column: A
+    expected_row_header: ..401K, 403b, IRA, Keogh, SEP, other
+    guard_cells:
+    - column: A
+      row: 2
+      expected_value: PINC-08. Source of Income in 2025--People 15 Years Old and Over by Income of Specified
+        Type in 2025, Age, Race, Hispanic Origin, and Sex
+    - column: A
+      row: 7
+      expected_value: Male
+    - column: A
+      row: 8
+      expected_value: 15 Years and Over
+    - column: A
+      row: 9
+      expected_value: All Races
+    - column: B
+      row: 10
+      expected_value: Total with income
+    - column: AR
+      row: 10
+      expected_value: Median income
+    - column: AR
+      row: 11
+      expected_value: Value   (Dol.)
+    - column: AS
+      row: 11
+      expected_value: Standard error (Dol.)
+    - column: AT
+      row: 10
+      expected_value: Mean income
+    - column: AT
+      row: 11
+      expected_value: Value   (Dol.)
+    - column: AU
+      row: 11
+      expected_value: Standard error (Dol.)
+    - column: AV
+      row: 10
+      expected_value: Gini index
+    - column: AV
+      row: 11
+      expected_value: Ratio
+    - column: AW
+      row: 11
+      expected_value: Standard error
+    - column: A
+      row: 29
+      expected_value: Retirement income
+    - column: A
+      row: 36
+      expected_value: ..401K, 403b, IRA, Keogh, SEP, other
+    filters:
+      income_source: retirement_income_401k_403b_ira_keogh_sep_other
+    constraints:
+    - variable: income_source
+      operator: ==
+      value: retirement_income_401k_403b_ira_keogh_sep_other
+      label: Income source
+    table_record_kind: detail
+  - value_id: retirement_income_other_or_don_t_know
+    label: 'Retirement income: Other or don''t know'
+    ordinal: 24
+    row_number: 37
+    expected_row_header_column: A
+    expected_row_header: ..Other or don't know
+    guard_cells:
+    - column: A
+      row: 2
+      expected_value: PINC-08. Source of Income in 2025--People 15 Years Old and Over by Income of Specified
+        Type in 2025, Age, Race, Hispanic Origin, and Sex
+    - column: A
+      row: 7
+      expected_value: Male
+    - column: A
+      row: 8
+      expected_value: 15 Years and Over
+    - column: A
+      row: 9
+      expected_value: All Races
+    - column: B
+      row: 10
+      expected_value: Total with income
+    - column: AR
+      row: 10
+      expected_value: Median income
+    - column: AR
+      row: 11
+      expected_value: Value   (Dol.)
+    - column: AS
+      row: 11
+      expected_value: Standard error (Dol.)
+    - column: AT
+      row: 10
+      expected_value: Mean income
+    - column: AT
+      row: 11
+      expected_value: Value   (Dol.)
+    - column: AU
+      row: 11
+      expected_value: Standard error (Dol.)
+    - column: AV
+      row: 10
+      expected_value: Gini index
+    - column: AV
+      row: 11
+      expected_value: Ratio
+    - column: AW
+      row: 11
+      expected_value: Standard error
+    - column: A
+      row: 29
+      expected_value: Retirement income
+    - column: A
+      row: 37
+      expected_value: ..Other or don't know
+    filters:
+      income_source: retirement_income_other_or_don_t_know
+    constraints:
+    - variable: income_source
+      operator: ==
+      value: retirement_income_other_or_don_t_know
+      label: Income source
+    table_record_kind: detail
+  - value_id: pension_income
+    label: Pension income
+    ordinal: 25
+    row_number: 38
+    expected_row_header_column: A
+    expected_row_header: Pension income
+    guard_cells:
+    - column: A
+      row: 2
+      expected_value: PINC-08. Source of Income in 2025--People 15 Years Old and Over by Income of Specified
+        Type in 2025, Age, Race, Hispanic Origin, and Sex
+    - column: A
+      row: 7
+      expected_value: Male
+    - column: A
+      row: 8
+      expected_value: 15 Years and Over
+    - column: A
+      row: 9
+      expected_value: All Races
+    - column: B
+      row: 10
+      expected_value: Total with income
+    - column: AR
+      row: 10
+      expected_value: Median income
+    - column: AR
+      row: 11
+      expected_value: Value   (Dol.)
+    - column: AS
+      row: 11
+      expected_value: Standard error (Dol.)
+    - column: AT
+      row: 10
+      expected_value: Mean income
+    - column: AT
+      row: 11
+      expected_value: Value   (Dol.)
+    - column: AU
+      row: 11
+      expected_value: Standard error (Dol.)
+    - column: AV
+      row: 10
+      expected_value: Gini index
+    - column: AV
+      row: 11
+      expected_value: Ratio
+    - column: AW
+      row: 11
+      expected_value: Standard error
+    - column: A
+      row: 38
+      expected_value: Pension income
+    filters:
+      income_source: pension_income
+    constraints:
+    - variable: income_source
+      operator: ==
+      value: pension_income
+      label: Income source
+    table_record_kind: total
+  - value_id: pension_income_company_or_union_retirement
+    label: 'Pension income: Company or union retirement'
+    ordinal: 26
+    row_number: 39
+    expected_row_header_column: A
+    expected_row_header: ..Company or union retirement
+    guard_cells:
+    - column: A
+      row: 2
+      expected_value: PINC-08. Source of Income in 2025--People 15 Years Old and Over by Income of Specified
+        Type in 2025, Age, Race, Hispanic Origin, and Sex
+    - column: A
+      row: 7
+      expected_value: Male
+    - column: A
+      row: 8
+      expected_value: 15 Years and Over
+    - column: A
+      row: 9
+      expected_value: All Races
+    - column: B
+      row: 10
+      expected_value: Total with income
+    - column: AR
+      row: 10
+      expected_value: Median income
+    - column: AR
+      row: 11
+      expected_value: Value   (Dol.)
+    - column: AS
+      row: 11
+      expected_value: Standard error (Dol.)
+    - column: AT
+      row: 10
+      expected_value: Mean income
+    - column: AT
+      row: 11
+      expected_value: Value   (Dol.)
+    - column: AU
+      row: 11
+      expected_value: Standard error (Dol.)
+    - column: AV
+      row: 10
+      expected_value: Gini index
+    - column: AV
+      row: 11
+      expected_value: Ratio
+    - column: AW
+      row: 11
+      expected_value: Standard error
+    - column: A
+      row: 38
+      expected_value: Pension income
+    - column: A
+      row: 39
+      expected_value: ..Company or union retirement
+    filters:
+      income_source: pension_income_company_or_union_retirement
+    constraints:
+    - variable: income_source
+      operator: ==
+      value: pension_income_company_or_union_retirement
+      label: Income source
+    table_record_kind: detail
+  - value_id: pension_income_federal_government_retirement
+    label: 'Pension income: Federal government retirement'
+    ordinal: 27
+    row_number: 40
+    expected_row_header_column: A
+    expected_row_header: ..Federal government retirement
+    guard_cells:
+    - column: A
+      row: 2
+      expected_value: PINC-08. Source of Income in 2025--People 15 Years Old and Over by Income of Specified
+        Type in 2025, Age, Race, Hispanic Origin, and Sex
+    - column: A
+      row: 7
+      expected_value: Male
+    - column: A
+      row: 8
+      expected_value: 15 Years and Over
+    - column: A
+      row: 9
+      expected_value: All Races
+    - column: B
+      row: 10
+      expected_value: Total with income
+    - column: AR
+      row: 10
+      expected_value: Median income
+    - column: AR
+      row: 11
+      expected_value: Value   (Dol.)
+    - column: AS
+      row: 11
+      expected_value: Standard error (Dol.)
+    - column: AT
+      row: 10
+      expected_value: Mean income
+    - column: AT
+      row: 11
+      expected_value: Value   (Dol.)
+    - column: AU
+      row: 11
+      expected_value: Standard error (Dol.)
+    - column: AV
+      row: 10
+      expected_value: Gini index
+    - column: AV
+      row: 11
+      expected_value: Ratio
+    - column: AW
+      row: 11
+      expected_value: Standard error
+    - column: A
+      row: 38
+      expected_value: Pension income
+    - column: A
+      row: 40
+      expected_value: ..Federal government retirement
+    filters:
+      income_source: pension_income_federal_government_retirement
+    constraints:
+    - variable: income_source
+      operator: ==
+      value: pension_income_federal_government_retirement
+      label: Income source
+    table_record_kind: detail
+  - value_id: pension_income_military_retirement
+    label: 'Pension income: Military retirement'
+    ordinal: 28
+    row_number: 41
+    expected_row_header_column: A
+    expected_row_header: ..Military retirement
+    guard_cells:
+    - column: A
+      row: 2
+      expected_value: PINC-08. Source of Income in 2025--People 15 Years Old and Over by Income of Specified
+        Type in 2025, Age, Race, Hispanic Origin, and Sex
+    - column: A
+      row: 7
+      expected_value: Male
+    - column: A
+      row: 8
+      expected_value: 15 Years and Over
+    - column: A
+      row: 9
+      expected_value: All Races
+    - column: B
+      row: 10
+      expected_value: Total with income
+    - column: AR
+      row: 10
+      expected_value: Median income
+    - column: AR
+      row: 11
+      expected_value: Value   (Dol.)
+    - column: AS
+      row: 11
+      expected_value: Standard error (Dol.)
+    - column: AT
+      row: 10
+      expected_value: Mean income
+    - column: AT
+      row: 11
+      expected_value: Value   (Dol.)
+    - column: AU
+      row: 11
+      expected_value: Standard error (Dol.)
+    - column: AV
+      row: 10
+      expected_value: Gini index
+    - column: AV
+      row: 11
+      expected_value: Ratio
+    - column: AW
+      row: 11
+      expected_value: Standard error
+    - column: A
+      row: 38
+      expected_value: Pension income
+    - column: A
+      row: 41
+      expected_value: ..Military retirement
+    filters:
+      income_source: pension_income_military_retirement
+    constraints:
+    - variable: income_source
+      operator: ==
+      value: pension_income_military_retirement
+      label: Income source
+    table_record_kind: detail
+  - value_id: pension_income_state_or_local_government_retirement
+    label: 'Pension income: State or local government retirement'
+    ordinal: 29
+    row_number: 42
+    expected_row_header_column: A
+    expected_row_header: ..State or local government retirement
+    guard_cells:
+    - column: A
+      row: 2
+      expected_value: PINC-08. Source of Income in 2025--People 15 Years Old and Over by Income of Specified
+        Type in 2025, Age, Race, Hispanic Origin, and Sex
+    - column: A
+      row: 7
+      expected_value: Male
+    - column: A
+      row: 8
+      expected_value: 15 Years and Over
+    - column: A
+      row: 9
+      expected_value: All Races
+    - column: B
+      row: 10
+      expected_value: Total with income
+    - column: AR
+      row: 10
+      expected_value: Median income
+    - column: AR
+      row: 11
+      expected_value: Value   (Dol.)
+    - column: AS
+      row: 11
+      expected_value: Standard error (Dol.)
+    - column: AT
+      row: 10
+      expected_value: Mean income
+    - column: AT
+      row: 11
+      expected_value: Value   (Dol.)
+    - column: AU
+      row: 11
+      expected_value: Standard error (Dol.)
+    - column: AV
+      row: 10
+      expected_value: Gini index
+    - column: AV
+      row: 11
+      expected_value: Ratio
+    - column: AW
+      row: 11
+      expected_value: Standard error
+    - column: A
+      row: 38
+      expected_value: Pension income
+    - column: A
+      row: 42
+      expected_value: ..State or local government retirement
+    filters:
+      income_source: pension_income_state_or_local_government_retirement
+    constraints:
+    - variable: income_source
+      operator: ==
+      value: pension_income_state_or_local_government_retirement
+      label: Income source
+    table_record_kind: detail
+  - value_id: pension_income_annuities
+    label: 'Pension income: Annuities'
+    ordinal: 30
+    row_number: 44
+    expected_row_header_column: A
+    expected_row_header: ..Annuities
+    guard_cells:
+    - column: A
+      row: 2
+      expected_value: PINC-08. Source of Income in 2025--People 15 Years Old and Over by Income of Specified
+        Type in 2025, Age, Race, Hispanic Origin, and Sex
+    - column: A
+      row: 7
+      expected_value: Male
+    - column: A
+      row: 8
+      expected_value: 15 Years and Over
+    - column: A
+      row: 9
+      expected_value: All Races
+    - column: B
+      row: 10
+      expected_value: Total with income
+    - column: AR
+      row: 10
+      expected_value: Median income
+    - column: AR
+      row: 11
+      expected_value: Value   (Dol.)
+    - column: AS
+      row: 11
+      expected_value: Standard error (Dol.)
+    - column: AT
+      row: 10
+      expected_value: Mean income
+    - column: AT
+      row: 11
+      expected_value: Value   (Dol.)
+    - column: AU
+      row: 11
+      expected_value: Standard error (Dol.)
+    - column: AV
+      row: 10
+      expected_value: Gini index
+    - column: AV
+      row: 11
+      expected_value: Ratio
+    - column: AW
+      row: 11
+      expected_value: Standard error
+    - column: A
+      row: 38
+      expected_value: Pension income
+    - column: A
+      row: 44
+      expected_value: ..Annuities
+    filters:
+      income_source: pension_income_annuities
+    constraints:
+    - variable: income_source
+      operator: ==
+      value: pension_income_annuities
+      label: Income source
+    table_record_kind: detail
+  - value_id: child_support
+    label: Child support
+    ordinal: 31
+    row_number: 46
+    expected_row_header_column: A
+    expected_row_header: Child support
+    guard_cells:
+    - column: A
+      row: 2
+      expected_value: PINC-08. Source of Income in 2025--People 15 Years Old and Over by Income of Specified
+        Type in 2025, Age, Race, Hispanic Origin, and Sex
+    - column: A
+      row: 7
+      expected_value: Male
+    - column: A
+      row: 8
+      expected_value: 15 Years and Over
+    - column: A
+      row: 9
+      expected_value: All Races
+    - column: B
+      row: 10
+      expected_value: Total with income
+    - column: AR
+      row: 10
+      expected_value: Median income
+    - column: AR
+      row: 11
+      expected_value: Value   (Dol.)
+    - column: AS
+      row: 11
+      expected_value: Standard error (Dol.)
+    - column: AT
+      row: 10
+      expected_value: Mean income
+    - column: AT
+      row: 11
+      expected_value: Value   (Dol.)
+    - column: AU
+      row: 11
+      expected_value: Standard error (Dol.)
+    - column: AV
+      row: 10
+      expected_value: Gini index
+    - column: AV
+      row: 11
+      expected_value: Ratio
+    - column: AW
+      row: 11
+      expected_value: Standard error
+    - column: A
+      row: 46
+      expected_value: Child support
+    filters:
+      income_source: child_support
+    constraints:
+    - variable: income_source
+      operator: ==
+      value: child_support
+      label: Income source
+    table_record_kind: detail
+  - value_id: educational_assistance
+    label: Educational assistance
+    ordinal: 32
+    row_number: 47
+    expected_row_header_column: A
+    expected_row_header: Educational assistance
+    guard_cells:
+    - column: A
+      row: 2
+      expected_value: PINC-08. Source of Income in 2025--People 15 Years Old and Over by Income of Specified
+        Type in 2025, Age, Race, Hispanic Origin, and Sex
+    - column: A
+      row: 7
+      expected_value: Male
+    - column: A
+      row: 8
+      expected_value: 15 Years and Over
+    - column: A
+      row: 9
+      expected_value: All Races
+    - column: B
+      row: 10
+      expected_value: Total with income
+    - column: AR
+      row: 10
+      expected_value: Median income
+    - column: AR
+      row: 11
+      expected_value: Value   (Dol.)
+    - column: AS
+      row: 11
+      expected_value: Standard error (Dol.)
+    - column: AT
+      row: 10
+      expected_value: Mean income
+    - column: AT
+      row: 11
+      expected_value: Value   (Dol.)
+    - column: AU
+      row: 11
+      expected_value: Standard error (Dol.)
+    - column: AV
+      row: 10
+      expected_value: Gini index
+    - column: AV
+      row: 11
+      expected_value: Ratio
+    - column: AW
+      row: 11
+      expected_value: Standard error
+    - column: A
+      row: 47
+      expected_value: Educational assistance
+    filters:
+      income_source: educational_assistance
+    constraints:
+    - variable: income_source
+      operator: ==
+      value: educational_assistance
+      label: Income source
+    table_record_kind: detail
+  - value_id: financial_assistance_from_outside_the_household
+    label: Financial assistance from outside the household
+    ordinal: 33
+    row_number: 48
+    expected_row_header_column: A
+    expected_row_header: Financial assistance from outside the household
+    guard_cells:
+    - column: A
+      row: 2
+      expected_value: PINC-08. Source of Income in 2025--People 15 Years Old and Over by Income of Specified
+        Type in 2025, Age, Race, Hispanic Origin, and Sex
+    - column: A
+      row: 7
+      expected_value: Male
+    - column: A
+      row: 8
+      expected_value: 15 Years and Over
+    - column: A
+      row: 9
+      expected_value: All Races
+    - column: B
+      row: 10
+      expected_value: Total with income
+    - column: AR
+      row: 10
+      expected_value: Median income
+    - column: AR
+      row: 11
+      expected_value: Value   (Dol.)
+    - column: AS
+      row: 11
+      expected_value: Standard error (Dol.)
+    - column: AT
+      row: 10
+      expected_value: Mean income
+    - column: AT
+      row: 11
+      expected_value: Value   (Dol.)
+    - column: AU
+      row: 11
+      expected_value: Standard error (Dol.)
+    - column: AV
+      row: 10
+      expected_value: Gini index
+    - column: AV
+      row: 11
+      expected_value: Ratio
+    - column: AW
+      row: 11
+      expected_value: Standard error
+    - column: A
+      row: 48
+      expected_value: Financial assistance from outside the household
+    filters:
+      income_source: financial_assistance_from_outside_the_household
+    constraints:
+    - variable: income_source
+      operator: ==
+      value: financial_assistance_from_outside_the_household
+      label: Income source
+    table_record_kind: detail
+  - value_id: other_income_n_e_c
+    label: Other income, N.E.C.
+    ordinal: 34
+    row_number: 49
+    expected_row_header_column: A
+    expected_row_header: Other income, N.E.C.
+    guard_cells:
+    - column: A
+      row: 2
+      expected_value: PINC-08. Source of Income in 2025--People 15 Years Old and Over by Income of Specified
+        Type in 2025, Age, Race, Hispanic Origin, and Sex
+    - column: A
+      row: 7
+      expected_value: Male
+    - column: A
+      row: 8
+      expected_value: 15 Years and Over
+    - column: A
+      row: 9
+      expected_value: All Races
+    - column: B
+      row: 10
+      expected_value: Total with income
+    - column: AR
+      row: 10
+      expected_value: Median income
+    - column: AR
+      row: 11
+      expected_value: Value   (Dol.)
+    - column: AS
+      row: 11
+      expected_value: Standard error (Dol.)
+    - column: AT
+      row: 10
+      expected_value: Mean income
+    - column: AT
+      row: 11
+      expected_value: Value   (Dol.)
+    - column: AU
+      row: 11
+      expected_value: Standard error (Dol.)
+    - column: AV
+      row: 10
+      expected_value: Gini index
+    - column: AV
+      row: 11
+      expected_value: Ratio
+    - column: AW
+      row: 11
+      expected_value: Standard error
+    - column: A
+      row: 49
+      expected_value: Other income, N.E.C.
+    filters:
+      income_source: other_income_n_e_c
+    constraints:
+    - variable: income_source
+      operator: ==
+      value: other_income_n_e_c
+      label: Income source
+    table_record_kind: detail
+  measures:
+  - measure_id: people_with_income
+    label: People with income
+    ordinal: 0
+    column: B
+    source_column_id: B
+    expected_column_header_row: 10
+    expected_column_header: Total with income
+    concept: census_cps_asec.pinc08.people_with_income
+    source_concept: census_cps_asec.pinc08.people_with_income
+    concept_relation: source_label
+    concept_authority: census
+    concept_evidence_notes: The mean is per person with that income. Counts are in thousands in the workbook.
+      Income sources overlap, including retirement and pension income. Do not add rows or population groups.
+      Medians, means, Gini indices and standard errors are non-additive. No dollar totals are published.
+      Income bands C:AQ are excluded. (B) indicates too few respondents.
+    unit: count
+    aggregation: sum
+    value_scale: 1000
+    expected_cell_type: number
+    filters:
+      statistic: estimate
+    source_column_dimensions:
+      statistic: estimate
+    constraints:
+    - variable: statistic
+      operator: ==
+      value: estimate
+      label: Statistic
+  - measure_id: median_income
+    label: Median income
+    ordinal: 1
+    column: AR
+    source_column_id: AR
+    expected_column_header_row: 11
+    expected_column_header: Value   (Dol.)
+    concept: census_cps_asec.pinc08.median_income
+    source_concept: census_cps_asec.pinc08.median_income
+    concept_relation: source_label
+    concept_authority: census
+    concept_evidence_notes: The mean is per person with that income. Counts are in thousands in the workbook.
+      Income sources overlap, including retirement and pension income. Do not add rows or population groups.
+      Medians, means, Gini indices and standard errors are non-additive. No dollar totals are published.
+      Income bands C:AQ are excluded. (B) indicates too few respondents.
+    unit: USD
+    aggregation: median
+    value_scale: 1
+    expected_cell_type: number
+    filters:
+      statistic: estimate
+    source_column_dimensions:
+      statistic: estimate
+    constraints:
+    - variable: statistic
+      operator: ==
+      value: estimate
+      label: Statistic
+  - measure_id: median_income_standard_error
+    label: Median income standard error
+    ordinal: 2
+    column: AS
+    source_column_id: AS
+    expected_column_header_row: 11
+    expected_column_header: Standard error (Dol.)
+    concept: census_cps_asec.pinc08.median_income_standard_error
+    source_concept: census_cps_asec.pinc08.median_income_standard_error
+    concept_relation: source_label
+    concept_authority: census
+    concept_evidence_notes: The mean is per person with that income. Counts are in thousands in the workbook.
+      Income sources overlap, including retirement and pension income. Do not add rows or population groups.
+      Medians, means, Gini indices and standard errors are non-additive. No dollar totals are published.
+      Income bands C:AQ are excluded. (B) indicates too few respondents.
+    unit: USD
+    aggregation: median
+    value_scale: 1
+    expected_cell_type: number
+    filters:
+      statistic: standard_error
+    source_column_dimensions:
+      statistic: standard_error
+    constraints:
+    - variable: statistic
+      operator: ==
+      value: standard_error
+      label: Statistic
+  - measure_id: mean_income
+    label: Mean income
+    ordinal: 3
+    column: AT
+    source_column_id: AT
+    expected_column_header_row: 11
+    expected_column_header: Value   (Dol.)
+    concept: census_cps_asec.pinc08.mean_income
+    source_concept: census_cps_asec.pinc08.mean_income
+    concept_relation: source_label
+    concept_authority: census
+    concept_evidence_notes: The mean is per person with that income. Counts are in thousands in the workbook.
+      Income sources overlap, including retirement and pension income. Do not add rows or population groups.
+      Medians, means, Gini indices and standard errors are non-additive. No dollar totals are published.
+      Income bands C:AQ are excluded. (B) indicates too few respondents.
+    unit: USD
+    aggregation: mean
+    value_scale: 1
+    expected_cell_type: number
+    filters:
+      statistic: estimate
+    source_column_dimensions:
+      statistic: estimate
+    constraints:
+    - variable: statistic
+      operator: ==
+      value: estimate
+      label: Statistic
+  - measure_id: mean_income_standard_error
+    label: Mean income standard error
+    ordinal: 4
+    column: AU
+    source_column_id: AU
+    expected_column_header_row: 11
+    expected_column_header: Standard error (Dol.)
+    concept: census_cps_asec.pinc08.mean_income_standard_error
+    source_concept: census_cps_asec.pinc08.mean_income_standard_error
+    concept_relation: source_label
+    concept_authority: census
+    concept_evidence_notes: The mean is per person with that income. Counts are in thousands in the workbook.
+      Income sources overlap, including retirement and pension income. Do not add rows or population groups.
+      Medians, means, Gini indices and standard errors are non-additive. No dollar totals are published.
+      Income bands C:AQ are excluded. (B) indicates too few respondents.
+    unit: USD
+    aggregation: mean
+    value_scale: 1
+    expected_cell_type: number
+    filters:
+      statistic: standard_error
+    source_column_dimensions:
+      statistic: standard_error
+    constraints:
+    - variable: statistic
+      operator: ==
+      value: standard_error
+      label: Statistic
+  - measure_id: gini_index
+    label: Gini index
+    ordinal: 5
+    column: AV
+    source_column_id: AV
+    expected_column_header_row: 11
+    expected_column_header: Ratio
+    concept: census_cps_asec.pinc08.gini_index
+    source_concept: census_cps_asec.pinc08.gini_index
+    concept_relation: source_label
+    concept_authority: census
+    concept_evidence_notes: The mean is per person with that income. Counts are in thousands in the workbook.
+      Income sources overlap, including retirement and pension income. Do not add rows or population groups.
+      Medians, means, Gini indices and standard errors are non-additive. No dollar totals are published.
+      Income bands C:AQ are excluded. (B) indicates too few respondents.
+    unit: ratio
+    aggregation: ratio
+    value_scale: 1
+    expected_cell_type: number
+    filters:
+      statistic: estimate
+    source_column_dimensions:
+      statistic: estimate
+    constraints:
+    - variable: statistic
+      operator: ==
+      value: estimate
+      label: Statistic
+  - measure_id: gini_index_standard_error
+    label: Gini index standard error
+    ordinal: 6
+    column: AW
+    source_column_id: AW
+    expected_column_header_row: 11
+    expected_column_header: Standard error
+    concept: census_cps_asec.pinc08.gini_index_standard_error
+    source_concept: census_cps_asec.pinc08.gini_index_standard_error
+    concept_relation: source_label
+    concept_authority: census
+    concept_evidence_notes: The mean is per person with that income. Counts are in thousands in the workbook.
+      Income sources overlap, including retirement and pension income. Do not add rows or population groups.
+      Medians, means, Gini indices and standard errors are non-additive. No dollar totals are published.
+      Income bands C:AQ are excluded. (B) indicates too few respondents.
+    unit: ratio
+    aggregation: ratio
+    value_scale: 1
+    expected_cell_type: number
+    filters:
+      statistic: standard_error
+    source_column_dimensions:
+      statistic: standard_error
+    constraints:
+    - variable: statistic
+      operator: ==
+      value: standard_error
+      label: Statistic
+- record_set_id: census_cps_asec.pinc08_2025_2_1_1.b
+  record_set_spec_id: census_cps_asec.pinc08_2025_2_1_1.b.v1
+  source_record_id_prefix: census_cps_asec.pinc08_2025_2_1_1.b
+  sheet_name: pinc08
+  provenance_class: survey_aggregate
+  survey_instrument: CPS ASEC
+  period_type: calendar_year
+  period: 2025
+  period_coverage:
+    basis: calendar
+    start_date: '2025-01-01'
+    end_date: '2025-12-31'
+    source_period_label: '2025'
+    notes: (Numbers in thousands. People 15 years old and over as of March of the following year. Social
+      Security income may include a small number of people who report Railroad Retirement Income as Social
+      Security Income. Retirement Income includes payments reported as survivor, disability, or retirement
+      benefits. Median income is calculated using $2,500 intervals. The Gini index is calculated using
+      micro-sorted data. Medians falling in the upper open-ended interval are plugged with "$250,000".
+      Standard errors calculated using replicate weights) The mean is per person with that income. Counts
+      are in thousands in the workbook. Income sources overlap, including retirement and pension income.
+      Do not add rows or population groups. Medians, means, Gini indices and standard errors are non-additive.
+      No dollar totals are published. Income bands C:AQ are excluded. (B) indicates too few respondents.
+  geography_id: 0100000US
+  geography_level: country
+  geography_name: United States
+  geography_vintage: current
+  entity: person
+  domain: income
+  groupby_dimension: income_source
+  shared_filters:
+    age_band: 15_and_over
+    sex: male
+    race: all
+  shared_constraints:
+  - variable: age_band
+    operator: ==
+    value: 15_and_over
+    label: Age band
+  - variable: sex
+    operator: ==
+    value: male
+    label: Sex
+  - variable: race
+    operator: ==
+    value: all
+    label: Race
+  rows:
+  - value_id: retirement_income_railroad_retirement
+    label: 'Retirement income: Railroad retirement'
+    ordinal: 0
+    row_number: 34
+    expected_row_header_column: A
+    expected_row_header: ..Railroad retirement
+    guard_cells:
+    - column: A
+      row: 2
+      expected_value: PINC-08. Source of Income in 2025--People 15 Years Old and Over by Income of Specified
+        Type in 2025, Age, Race, Hispanic Origin, and Sex
+    - column: A
+      row: 7
+      expected_value: Male
+    - column: A
+      row: 8
+      expected_value: 15 Years and Over
+    - column: A
+      row: 9
+      expected_value: All Races
+    - column: B
+      row: 10
+      expected_value: Total with income
+    - column: AR
+      row: 10
+      expected_value: Median income
+    - column: AR
+      row: 11
+      expected_value: Value   (Dol.)
+    - column: AS
+      row: 11
+      expected_value: Standard error (Dol.)
+    - column: AT
+      row: 10
+      expected_value: Mean income
+    - column: AT
+      row: 11
+      expected_value: Value   (Dol.)
+    - column: AU
+      row: 11
+      expected_value: Standard error (Dol.)
+    - column: AV
+      row: 10
+      expected_value: Gini index
+    - column: AV
+      row: 11
+      expected_value: Ratio
+    - column: AW
+      row: 11
+      expected_value: Standard error
+    - column: A
+      row: 29
+      expected_value: Retirement income
+    - column: A
+      row: 34
+      expected_value: ..Railroad retirement
+    filters:
+      income_source: retirement_income_railroad_retirement
+    constraints:
+    - variable: income_source
+      operator: ==
+      value: retirement_income_railroad_retirement
+      label: Income source
+    table_record_kind: detail
+  - value_id: pension_income_railroad_retirement
+    label: 'Pension income: Railroad retirement'
+    ordinal: 1
+    row_number: 43
+    expected_row_header_column: A
+    expected_row_header: ..Railroad retirement
+    guard_cells:
+    - column: A
+      row: 2
+      expected_value: PINC-08. Source of Income in 2025--People 15 Years Old and Over by Income of Specified
+        Type in 2025, Age, Race, Hispanic Origin, and Sex
+    - column: A
+      row: 7
+      expected_value: Male
+    - column: A
+      row: 8
+      expected_value: 15 Years and Over
+    - column: A
+      row: 9
+      expected_value: All Races
+    - column: B
+      row: 10
+      expected_value: Total with income
+    - column: AR
+      row: 10
+      expected_value: Median income
+    - column: AR
+      row: 11
+      expected_value: Value   (Dol.)
+    - column: AS
+      row: 11
+      expected_value: Standard error (Dol.)
+    - column: AT
+      row: 10
+      expected_value: Mean income
+    - column: AT
+      row: 11
+      expected_value: Value   (Dol.)
+    - column: AU
+      row: 11
+      expected_value: Standard error (Dol.)
+    - column: AV
+      row: 10
+      expected_value: Gini index
+    - column: AV
+      row: 11
+      expected_value: Ratio
+    - column: AW
+      row: 11
+      expected_value: Standard error
+    - column: A
+      row: 38
+      expected_value: Pension income
+    - column: A
+      row: 43
+      expected_value: ..Railroad retirement
+    filters:
+      income_source: pension_income_railroad_retirement
+    constraints:
+    - variable: income_source
+      operator: ==
+      value: pension_income_railroad_retirement
+      label: Income source
+    table_record_kind: detail
+  - value_id: alimony
+    label: Alimony
+    ordinal: 2
+    row_number: 45
+    expected_row_header_column: A
+    expected_row_header: Alimony
+    guard_cells:
+    - column: A
+      row: 2
+      expected_value: PINC-08. Source of Income in 2025--People 15 Years Old and Over by Income of Specified
+        Type in 2025, Age, Race, Hispanic Origin, and Sex
+    - column: A
+      row: 7
+      expected_value: Male
+    - column: A
+      row: 8
+      expected_value: 15 Years and Over
+    - column: A
+      row: 9
+      expected_value: All Races
+    - column: B
+      row: 10
+      expected_value: Total with income
+    - column: AR
+      row: 10
+      expected_value: Median income
+    - column: AR
+      row: 11
+      expected_value: Value   (Dol.)
+    - column: AS
+      row: 11
+      expected_value: Standard error (Dol.)
+    - column: AT
+      row: 10
+      expected_value: Mean income
+    - column: AT
+      row: 11
+      expected_value: Value   (Dol.)
+    - column: AU
+      row: 11
+      expected_value: Standard error (Dol.)
+    - column: AV
+      row: 10
+      expected_value: Gini index
+    - column: AV
+      row: 11
+      expected_value: Ratio
+    - column: AW
+      row: 11
+      expected_value: Standard error
+    - column: A
+      row: 45
+      expected_value: Alimony
+    filters:
+      income_source: alimony
+    constraints:
+    - variable: income_source
+      operator: ==
+      value: alimony
+      label: Income source
+    table_record_kind: detail
+  measures:
+  - measure_id: people_with_income
+    label: People with income
+    ordinal: 0
+    column: B
+    source_column_id: B
+    expected_column_header_row: 10
+    expected_column_header: Total with income
+    concept: census_cps_asec.pinc08.people_with_income
+    source_concept: census_cps_asec.pinc08.people_with_income
+    concept_relation: source_label
+    concept_authority: census
+    concept_evidence_notes: The mean is per person with that income. Counts are in thousands in the workbook.
+      Income sources overlap, including retirement and pension income. Do not add rows or population groups.
+      Medians, means, Gini indices and standard errors are non-additive. No dollar totals are published.
+      Income bands C:AQ are excluded. (B) indicates too few respondents.
+    unit: count
+    aggregation: sum
+    value_scale: 1000
+    expected_cell_type: number
+    filters:
+      statistic: estimate
+    source_column_dimensions:
+      statistic: estimate
+    constraints:
+    - variable: statistic
+      operator: ==
+      value: estimate
+      label: Statistic

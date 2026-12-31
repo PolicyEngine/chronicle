@@ -3583,6 +3583,7 @@
       "wales": "Wales"
     },
     "age_band": {
+      "15_and_over": "Age 15 and over",
       "16 to 21": "16 to 21",
       "16_to_17": "Age 16 to 17",
       "16_to_24": "Age 16 to 24",
@@ -3592,6 +3593,7 @@
       "22 to 29": "22 to 29",
       "22_to_29": "Age 22 to 29",
       "25_to_34": "Age 25 to 34",
+      "25_to_64": "Age 25 to 64",
       "30 to 39": "30 to 39",
       "30_to_39": "Age 30 to 39",
       "40 to 49": "40 to 49",
@@ -8570,6 +8572,46 @@
       "under_1": "No adjusted gross income",
       "under_10000": "Less than $10,000"
     },
+    "income_source": {
+      "alimony": "Alimony",
+      "child_support": "Child support",
+      "disability_benefits": "Disability benefits",
+      "earnings": "Earnings",
+      "earnings_farm_self_employment": "Earnings: Farm self-employment",
+      "earnings_nonfarm_self_employment": "Earnings: Nonfarm self-employment",
+      "earnings_wages_and_salary": "Earnings: Wages and salary",
+      "educational_assistance": "Educational assistance",
+      "financial_assistance_from_outside_the_household": "Financial assistance from outside the household",
+      "other_income_n_e_c": "Other income, N.E.C.",
+      "pension_income": "Pension income",
+      "pension_income_annuities": "Pension income: Annuities",
+      "pension_income_company_or_union_retirement": "Pension income: Company or union retirement",
+      "pension_income_federal_government_retirement": "Pension income: Federal government retirement",
+      "pension_income_military_retirement": "Pension income: Military retirement",
+      "pension_income_railroad_retirement": "Pension income: Railroad retirement",
+      "pension_income_state_or_local_government_retirement": "Pension income: State or local government retirement",
+      "property_income": "Property income",
+      "property_income_dividends": "Property income: Dividends",
+      "property_income_interest": "Property income: Interest",
+      "property_income_rents_royalties_estates_or_trusts": "Property income: Rents, royalties, estates or trusts",
+      "public_assistance": "Public assistance",
+      "retirement_income": "Retirement income",
+      "retirement_income_401k_403b_ira_keogh_sep_other": "Retirement income: 401K, 403b, IRA, Keogh, SEP, other",
+      "retirement_income_annuities": "Retirement income: Annuities",
+      "retirement_income_company_or_union_retirement": "Retirement income: Company or union retirement",
+      "retirement_income_federal_government_retirement": "Retirement income: Federal government retirement",
+      "retirement_income_military_retirement": "Retirement income: Military retirement",
+      "retirement_income_other_or_don_t_know": "Retirement income: Other or don't know",
+      "retirement_income_railroad_retirement": "Retirement income: Railroad retirement",
+      "retirement_income_state_or_local_government_retirement": "Retirement income: State or local government retirement",
+      "social_security": "Social Security",
+      "ssi_supplemental_security_income": "SSI (Supplemental Security Income)",
+      "survivor_benefits": "Survivor benefits",
+      "total": "Total",
+      "unemployment_compensation": "Unemployment compensation",
+      "veterans_benefits": "Veterans' benefits",
+      "workers_compensation": "Workers' compensation"
+    },
     "interest_dividends_or_net_rental_income_status": {
       "all": "Total",
       "with_interest_dividends_or_net_rental_income": "With interest, dividends, or net rental income",
@@ -13347,6 +13389,9 @@
     "quarter": {
       "Q1": "Q1"
     },
+    "race": {
+      "all": "All races"
+    },
     "region": {
       "all_dwellings": "All dwellings",
       "east_midlands": "East Midlands",
@@ -13871,7 +13916,8 @@
       "estimate": "Estimate",
       "margin_of_error": "Margin of error",
       "mean": "Mean",
-      "median": "Median"
+      "median": "Median",
+      "standard_error": "Standard error"
     },
     "supplemental_security_income_status": {
       "all": "Total",

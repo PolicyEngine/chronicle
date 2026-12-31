@@ -811,8 +811,11 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         # that its earned income credit package does not read, each at the total
         # and 16 AGI classes. CBO's individual income tax details add 3. No new
         # geography or period key, duplicate key or warning.
+        # Census's PINC-08 workbooks add 2,510 person facts at the US: 1,246 for
+        # income year 2024 and 1,264 for 2025. No new source, geography, period
+        # or entity key, duplicate key or warning.
         # Eurostat adds nine Belgian counts by number of children.
-        "fact_count": 2493845,
+        "fact_count": 2496355,
         # The same change adds 82,064 geography keys: 46,363 Scottish 2022
         # output areas (UV404), 35,673 LSOA-level keys from the DESNZ LSOA
         # workbooks (Scotland's data zones already exist), the 26 Northern
@@ -1047,7 +1050,8 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         # and work.
         # The IRS filing-season tables of week 47 add two and CBO's individual
         # income tax details one.
-        "source_package_count": 616,
+        # Census's PINC-08 adds ten, one per workbook.
+        "source_package_count": 626,
         # 1 semantic-duplicate warning, plus the publisher wording Chronicle
         # keeps as published: values two packages word differently, groupby
         # rows that drift inside one package (chronicle#265, #266), and the
@@ -1101,14 +1105,14 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
             assert row["semantic_fact_key"].startswith("ledger.semantic_fact.v2:")
     # The same count as the summary's and the coverage's fact_count pins.
     # Historic Table 2 adds six US EITC totals per year for 2022 and 2023.
-    assert row_count == 2493845
+    assert row_count == 2496355
     assert provenance_classes <= {
         "administrative",
         "census",
         "model_output",
         "survey_aggregate",
     }
-    assert source_packages["source_package_count"] == 616
+    assert source_packages["source_package_count"] == 626
     # chronicle#449 adds jct-tax-expenditures-2025 (JCX-45-25, fiscal year
     # 2025), which has no artifact for 2023, like its predecessor. NY DTF's PIT
     # Summary Dataset 2 package has only a tax year 2024 artifact, and
@@ -1208,14 +1212,14 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         "usda-snap-household-characteristics-2024",
     ]
     # Historic Table 2 adds six US EITC totals per year for 2022 and 2023.
-    assert coverage["fact_count"] == 2493845
+    assert coverage["fact_count"] == 2496355
     assert coverage["counts"]["by_source"] == {
         "bea": 446,
         "bfp_economic_outlook": 5,
         "cbo": 10,
         "census": 488,
         "census_acs": 468,
-        "census_cps_asec": 823,
+        "census_cps_asec": 3333,
         "census_pep": 5836,
         "census_population_projections": 86,
         "census_sehsd": 216,
@@ -1334,7 +1338,8 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     # The National Bank's income tax split adds one, and Eurostat's November 2026
     # tax table one. RSZ's employment by residence adds one, and Eurostat's people by
     # household composition and work one.
-    assert len(table_counts) == 537
+    # Census's PINC-08 adds two, one per income year.
+    assert len(table_counts) == 539
     assert (
         table_counts[
             "hmrc:Benefits in kind statistics: July 2026, Tables 1 to 4: company car "
@@ -3667,6 +3672,9 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     # P60-283 2023, P60-287 2024 and P60-290 2025.
     for year, count in {2022: 216, 2023: 204, 2024: 208, 2025: 195}.items():
         expected_period_counts[f"calendar_year:{year}"] += count
+    # Census's PINC-08: five populations in each income year.
+    expected_period_counts["calendar_year:2024"] += 1246
+    expected_period_counts["calendar_year:2025"] += 1264
     # FNS's NSLP and SBP state cash payments, FY2021-FY2025 (58 rows a
     # year, less SBP's three DOD Marines "--" cells from FY2023), and the
     # national tables' FY2022-FY2025 summaries (seven measures each); and
@@ -3842,7 +3850,8 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     # Historic Table 2 adds six US EITC totals per year for 2022 and 2023.
     # The filing-season tables of week 47 add 3,910, and CBO's individual
     # income tax details 3.
-    assert coverage["counts"]["by_geography"]["country:0100000US"] == 18101
+    # Census's PINC-08 adds 2,510.
+    assert coverage["counts"]["by_geography"]["country:0100000US"] == 20611
     assert coverage["counts"]["by_geography"]["statistical_scope:ssa:all_areas"] == 4
     # HUD's Picture state file puts its XX rows ("XX Missing") at a scope.
     assert (
@@ -4035,6 +4044,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
     # Census's poverty thresholds add 488 families.
     # Census SEHSD's HIPM working papers add 216 people.
     # Census's P60 reports add 823 people.
+    # Census's PINC-08 adds 2,510 people.
     # FNS's NSLP and SBP tables: government +1,189 (meals, percents and
     # dollars) and people +102 (participation).
     # The Census PEP national age packages add 2 people: an age_0 row each
@@ -4059,7 +4069,7 @@ def test_build_bundle_writes_merged_consumer_contract(tmp_path):
         "household": 747082,
         "institutional_sector": 10118,
         "pension_plan": 2,
-        "person": 743212,
+        "person": 745722,
         "return": 19048,
         "social_protection_scheme": 36,
         # chronicle#447 adds 30,222 district-file tax units: 7,200 (item 2.2),
