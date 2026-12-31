@@ -238,6 +238,32 @@ def test_locked_selection_reports_one_read_error(tmp_path, pattern, filename):
     assert report.skipped_manifests == ("ird/ird-wff/manifest-other.yml",)
 
 
+@pytest.mark.skipif(os.geteuid() == 0, reason="Root can list a mode 0311 directory")
+@pytest.mark.parametrize("mode", [0o311, 0o111])
+def test_requested_manifest_in_a_folder_that_cannot_be_listed(manifests, mode):
+    root, _ = manifests
+    folder = root / "closed"
+    folder.mkdir()
+    (folder / "manifest.yaml").write_text("source_id: [")
+    folder.chmod(mode)
+    try:
+        report = inventory_source_artifacts(root)
+    finally:
+        folder.chmod(0o700)
+    # The file is broken on purpose: only a file that was read can say so.
+    (error,) = report.errors
+    assert error.startswith("Could not read ")
+    assert "/closed/manifest.yaml:" in error
+
+
+def test_requested_oversized_link_target_is_one_read_error(tmp_path):
+    (tmp_path / "manifest.yaml").symlink_to("x" * 256)
+    report = inventory_source_artifacts(tmp_path)
+    (error,) = report.errors
+    assert error.startswith("Could not read ")
+    assert report.skipped_manifests == ()
+
+
 def test_oversized_link_target_is_skipped(manifests):
     root, _ = manifests
     (root / "manifest-long.yaml").symlink_to("x" * 256)

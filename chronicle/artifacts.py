@@ -754,19 +754,19 @@ def publish_derived_artifacts(
 def _scan_manifests(root: Path, pattern: str) -> tuple[list[Path], tuple[str, ...]]:
     """Keep the selected scan intact and report other manifest YAML files."""
     name = Path(pattern).name
-    # Literal lookups can silently miss a file in a listable directory
-    # without search permission. Force a directory listing for the last
-    # component and let rglob handle the original directory pattern,
-    # including explicit links, ".." and "**".
+    selected = list(root.rglob(pattern))
+    # A literal lookup silently misses a file in a directory that can be listed
+    # but not searched, and a listing one in a directory that can be searched
+    # but not listed. Take both. rglob handles the directory part of the
+    # pattern, including explicit links, ".." and "**".
     if (
         name
         and name != ".."
         and pattern.endswith(name)
         and not any(char in name for char in "*?[")
     ):
-        selected = [path for path in root.rglob(pattern + "*") if path.match(name)]
-    else:
-        selected = list(root.rglob(pattern))
+        listed = (path for path in root.rglob(pattern + "*") if path.match(name))
+        selected = list(dict.fromkeys([*selected, *listed]))
 
     def unreadable_id(path: Path) -> Path:
         # A selected path may spell the same directory with "..".
@@ -798,6 +798,8 @@ def _scan_manifests(root: Path, pattern: str) -> tuple[list[Path], tuple[str, ..
                 continue
             if error.errno != errno.ENAMETOOLONG:
                 raise
+            if path in matched:
+                continue
         else:
             if not stat.S_ISREG(info.st_mode) or (info.st_dev, info.st_ino) in matched:
                 continue

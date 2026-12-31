@@ -266,6 +266,7 @@ def test_revision(built):
 
     records, facts = built[2025]
     blocks = _blocks(old)
+    earlier_ids = []
     numeric = revisions = prior = revised_prior = 0
     geographies, months = set(), set()
     for fact in facts:
@@ -282,10 +283,15 @@ def test_revision(built):
             months.add(period)
         if name != SUMMARY and concept != "usda_snap.monthly_benefits":
             prior += 1
+            earlier_ids.append(fact.source_record_id)
             if value != fact.value:
                 revised_prior += 1
                 geographies.add(name)
     assert (prior, revised_prior, len(geographies)) == (636, 55, 9)
+    # The IDs of the package before the monthly dollars and the US total came in.
+    assert hashlib.sha256("\n".join(sorted(earlier_ids)).encode()).hexdigest() == (
+        "0873d9069088288a0f867dceb2121a0832d2df3b81aab5a1a0808abed7dded78"
+    )
     assert (numeric, revisions) == (972, 160)
     assert months == {"2024-10", "2024-11", "2024-12", "2025-01", "2025-02", "2025-03"}
 
