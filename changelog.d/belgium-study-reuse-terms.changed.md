@@ -1,0 +1,1 @@
+The manifest of FPS Social Security's actuarial study on self-employed people (`actuarial_study_self_employed_2019`) now says on what its reuse rests: Belgium's law on reusing public documents, which makes reuse free unless the public body sets conditions beforehand. No figure changes.
