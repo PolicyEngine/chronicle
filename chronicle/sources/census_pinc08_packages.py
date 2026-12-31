@@ -84,7 +84,8 @@ NOTES = (
     "workbook. Income sources overlap, including retirement and pension income. "
     "Do not add rows or population groups. Medians, means, Gini indices and "
     "standard errors are non-additive. No dollar totals are published. "
-    "Income bands C:AQ are excluded. (B) indicates too few respondents."
+    "Income bands C:AQ are excluded. The Bureau marks a cell (B) where the "
+    "number of people is too small for it to publish a figure."
 )
 
 

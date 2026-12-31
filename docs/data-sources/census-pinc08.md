@@ -23,8 +23,9 @@ Chronicle retains the printed cell and multiplies it by 1,000 for the count.
 AR–AW give the median and mean in dollars and the Gini ratio, each followed
 by its standard error. The mean is per person with that income. The Bureau
 calculates standard errors using replicate weights. Each package lists cells
-marked `(B)` under `unavailable_cells`. These 150 cells have too few respondents
-and contribute no facts. The income bands in C–AQ are excluded.
+marked `(B)` under `unavailable_cells`. The Bureau marks a cell (B) where the
+number of people is too small for it to publish a figure. These 150 cells
+contribute no facts. The income bands in C–AQ are excluded.
 
 Use each published statistic directly. The table gives no dollar totals.
 People can receive several kinds of income. Never sum rows or overlapping

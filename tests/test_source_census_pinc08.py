@@ -74,7 +74,10 @@ def test_every_cell(year, code):
     assert "mean is per person with that income" in spec["notes"]
     assert "Do not add" in spec["notes"]
     assert "C:AQ" in spec["notes"]
-    assert "too few respondents" in spec["notes"]
+    assert (
+        "The Bureau marks a cell (B) where the number of people is too small "
+        "for it to publish a figure." in spec["notes"]
+    )
     assert sheet["A9"].value == "All Races"
     sex = {"Both Sexes": "all", "Male": "male", "Female": "female"}[sheet["A7"].value]
     age = {
