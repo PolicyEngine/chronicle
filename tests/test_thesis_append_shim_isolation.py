@@ -975,7 +975,6 @@ GATE_DECIDERS = (
     "scripts/__pycache__/receipt_pins.cpython-314.pyc",
     ".venv/lib/python3.14/site-packages/zz_injected.pth",
     ".gitattributes",
-    "releases/.gitattributes",
     "scripts/.gitattributes",
     ".github/.gitattributes",
     ".github/workflows/.gitattributes",
@@ -983,8 +982,8 @@ GATE_DECIDERS = (
 
 # A "dir/**" entry matches only paths below dir, so these directories are also
 # on the surface bare: a symlink committed in their place is a decider too.
-# (releases/anchors is listed bare as well; the chain checks refuse a symlink
-# there on their own.)
+# releases/anchors is not listed bare: off the surface, Receipt refuses a
+# change of it on every route (test_a_release_path_off_the_surface_is_refused).
 SURFACE_DIRECTORIES = (".venv", "scripts/__pycache__")
 
 
@@ -1113,15 +1112,88 @@ def test_an_append_beside_a_symlinked_surface_directory_is_refused_as_mixed(
     _assert_nothing_left_behind(clone, tmp_path / "tmp")
 
 
-def test_an_append_beside_unchanged_gate_deciders_still_passes(tmp_path):
-    """The resolver's shape: ledger and release files only, deciders untouched."""
+def _replace_the_anchors_with_a_symlink(root: pathlib.Path) -> None:
+    shutil.rmtree(root / "releases" / "anchors")
+    (root / "releases" / "anchors").symlink_to("manifests")
 
+
+def _replace_the_anchors_with_a_file(root: pathlib.Path) -> None:
+    shutil.rmtree(root / "releases" / "anchors")
+    (root / "releases" / "anchors").write_text("not a directory\n", encoding="utf-8")
+
+
+def _add_release_attributes(root: pathlib.Path) -> None:
+    (root / "releases" / ".gitattributes").write_text(
+        "anchors/* text eol=crlf\n", encoding="utf-8"
+    )
+
+
+@pytest.mark.parametrize("route", ["alone", "beside a gate change", "beside an append"])
+@pytest.mark.parametrize(
+    "change",
+    [
+        _replace_the_anchors_with_a_symlink,
+        _replace_the_anchors_with_a_file,
+        _add_release_attributes,
+    ],
+)
+def test_a_release_path_off_the_surface_is_refused(tmp_path, change, route):
+    """On the gate surface these would be named gate-only proposals, and pass.
+
+    A gate-only verdict skips the release checks, so listing a path under
+    releases/ there loosens the gate. Only the files in anchors/ are listed.
+    """
+
+    if route == "beside an append":
+        clone, base, candidate = _replay_latest_release(tmp_path, mutate=change)
+    else:
+        clone, base = _replay_current_state(tmp_path)
+        change(clone)
+        if route == "beside a gate change":
+            _change_gate_decider("pyproject.toml")(clone)
+        candidate = _commit(clone, "change a release path")
+
+    completed = _run_shim(
+        clone, commit=candidate, base_ref=base, temporary_root=tmp_path / "tmp"
+    )
+
+    assert completed.returncode == 1, completed.stdout + completed.stderr
+    assert completed.stdout == ""
+    assert completed.stderr.startswith(FAILED), completed.stderr
+    _assert_nothing_left_behind(clone, tmp_path / "tmp")
+
+
+def _touch(*relatives: str):
+    """Return a mutation that adds a blank line to files the gate doesn't parse."""
+
+    def mutate(root: pathlib.Path) -> None:
+        for relative in relatives:
+            path = root / relative
+            path.parent.mkdir(parents=True, exist_ok=True)
+            with path.open("a", encoding="utf-8") as handle:
+                handle.write("\n")
+
+    return mutate
+
+
+CATALOG = "ledger/series_catalog.json"
+REGISTRY = "ledger/series_uuid_registry.jsonl"
+
+
+def test_an_append_beside_unchanged_gate_deciders_still_passes(tmp_path):
+    """The resolver's shape: rows, catalog, registry, a curation fixture, a release."""
+
+    fixture = "tests/fixtures/series_catalog/curation.json"
     clone, base, candidate = _replay_latest_release(
-        tmp_path, prepare=_copy_existing_gate_deciders
+        tmp_path,
+        prepare=_copy_existing_gate_deciders,
+        mutate=_touch(CATALOG, REGISTRY, fixture),
     )
     changed = set(_git(clone, "diff", "--name-only", base, candidate).splitlines())
-    assert changed and all(
-        path.startswith(("ledger/", "releases/manifests/")) for path in changed
+    assert {LEDGER_RELATIVE, CATALOG, REGISTRY, fixture} <= changed, changed
+    assert all(
+        path.startswith(("ledger/", "releases/manifests/")) or path == fixture
+        for path in changed
     ), changed
 
     completed = _run_shim(
@@ -1151,10 +1223,10 @@ def test_an_append_beside_a_catalog_builder_change_is_still_data(tmp_path):
         shutil.copyfile(ROOT / builder, root / builder)
 
     clone, base, candidate = _replay_latest_release(
-        tmp_path, prepare=prepare, mutate=_change_gate_decider(builder)
+        tmp_path, prepare=prepare, mutate=_touch(builder, CATALOG)
     )
     changed = set(_git(clone, "diff", "--name-only", base, candidate).splitlines())
-    assert builder in changed, changed
+    assert {builder, CATALOG} <= changed, changed
 
     completed = _run_shim(
         clone, commit=candidate, base_ref=base, temporary_root=tmp_path / "tmp"
@@ -1269,7 +1341,8 @@ def test_the_gate_surface_covers_the_judges_import_path_and_environment():
     scripts/__pycache__ in place of its source. The judge's environment comes
     from the base's own uv project, built with hatchling, so its inputs are on
     the surface too, and so is every .gitattributes git applies to a surface
-    file when it checks the judge out. The rest of scripts/ is not: the
+    file when it checks the judge out, except the one in releases/, which
+    Receipt refuses on every route. The rest of scripts/ is not: the
     catalog builder ships with the catalog it generates.
     """
 
@@ -1306,16 +1379,17 @@ def test_the_gate_surface_covers_the_judges_import_path_and_environment():
         "hatch.toml",
         "hatch_build.py",
         ".gitattributes",
-        "releases/.gitattributes",
         "scripts/.gitattributes",
         ".github/.gitattributes",
         ".github/workflows/.gitattributes",
-        "releases/anchors",
         "releases/anchors/**",
     }
-    # Every "dir/**" entry is also listed bare, so dir itself is covered.
+    # Every "dir/**" entry outside releases/ is also listed bare, so dir itself
+    # is covered. Under releases/ nothing but the anchor files is listed.
     for pattern in APPEND_GATE_SPEC.gate_surface:
-        if pattern.endswith("/**"):
+        if pattern.startswith("releases"):
+            assert pattern == "releases/anchors/**"
+        elif pattern.endswith("/**"):
             assert pattern[: -len("/**")] in APPEND_GATE_SPEC.gate_surface, pattern
     # Every .gitattributes above a surface entry is on the surface; one inside
     # a "dir/**" entry is covered by that entry.
@@ -1323,6 +1397,8 @@ def test_the_gate_surface_covers_the_judges_import_path_and_environment():
         parts = pattern.removesuffix("/**").split("/")
         for depth in range(len(parts)):
             attributes = "/".join((*parts[:depth], ".gitattributes"))
+            if attributes == "releases/.gitattributes":
+                continue
             assert _matches_surface(attributes, APPEND_GATE_SPEC.gate_surface), (
                 pattern,
                 attributes,

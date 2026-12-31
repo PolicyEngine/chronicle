@@ -92,9 +92,16 @@ APPEND_GATE_SPEC = AppendGateSpec(
     # files git applies to any of them. A proposal that changes one of them
     # together with the ledger is refused as mixed, and a proposal that
     # changes only these is reported by name. A "dir/**" entry matches only
-    # paths below dir, so each one is also listed bare: otherwise a symlink or
-    # file committed at dir itself would be unclassified, and dropped on the
-    # data path.
+    # paths below dir, so each one outside releases/ is also listed bare:
+    # otherwise a symlink or file committed at dir itself would be
+    # unclassified, and dropped on the data path.
+    #
+    # Under releases/ only the files in anchors/ are listed. Apart from a new
+    # release's files in manifests/, Receipt refuses every other change there:
+    # a stray file or a replaced directory beside an append, on its own, and
+    # beside a gate change. An entry here would turn that refusal into a named
+    # gate-only proposal, which skips the release checks. So releases/anchors
+    # itself and releases/.gitattributes stay off this list.
     #
     # Not covered: modules on the judge's import path that this list cannot
     # name in advance.
@@ -111,7 +118,8 @@ APPEND_GATE_SPEC = AppendGateSpec(
     # a catalog-builder change shipped with its regenerated
     # ledger/series_catalog.json (as in #128), which the catalog tests require
     # to land together. The fix for both is in how the workflow runs the
-    # judge: isolated (python -I), without installing this project.
+    # judge: isolated (python -I), without installing this project, and with
+    # these pins handed to it, because it finds receipt_pins through scripts/.
     gate_surface=frozenset(
         {
             "scripts/check_thesis_facts_append.py",
@@ -145,20 +153,18 @@ APPEND_GATE_SPEC = AppendGateSpec(
             "hatch_build.py",
             # Git applies the .gitattributes in each directory above a file
             # when it checks out the judge, so every one above an entry here
-            # is listed. The root and releases/ files decide the bytes of the
-            # anchors the judge pins. The scripts/ file reaches the gate's
-            # Python, and the .github/ files reach no entry here but the
-            # workflow, which the judge does not read. Receipt refuses filter,
-            # ident and working-tree-encoding on every surface path, and
-            # Python reads either line ending, so these three cannot change a
-            # verdict today. They are listed so that this does not depend on
-            # the receipt version.
+            # is listed, except releases/.gitattributes (see above). The root
+            # file decides the bytes of the anchors the judge pins. The
+            # scripts/ file reaches the gate's Python, and the .github/ files
+            # reach no entry here but the workflow, which the judge does not
+            # read. Receipt refuses filter, ident and working-tree-encoding on
+            # every surface path, and Python reads either line ending, so
+            # these three cannot change a verdict today. They are listed so
+            # that this does not depend on the receipt version.
             ".gitattributes",
-            "releases/.gitattributes",
             "scripts/.gitattributes",
             ".github/.gitattributes",
             ".github/workflows/.gitattributes",
-            "releases/anchors",
             "releases/anchors/**",
         }
     ),

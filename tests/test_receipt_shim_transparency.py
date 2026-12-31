@@ -152,8 +152,9 @@ def test_the_shim_gate_surface_deliberately_widens_the_originals() -> None:
     judge's interpreter and environment or the .gitattributes git checks it
     out with. The shim's surface covers every original entry and adds exactly
     those, so a proposal that changes one of them is refused as mixed (with
-    rows) or named as gate-only (alone), where the original judged it as plain
-    data.
+    rows) or named as gate-only (alone). The original left them unclassified:
+    beside rows it did not name them. None of them is under releases/, where an
+    unclassified change is refused.
     No case in this file changes such a file, so the byte-identity asserted
     here is unaffected; tests/test_thesis_append_shim_isolation.py holds the
     shim to the wider surface.
@@ -187,15 +188,13 @@ def test_the_shim_gate_surface_deliberately_widens_the_originals() -> None:
         "hatch.toml",
         "hatch_build.py",
         ".gitattributes",
-        "releases/.gitattributes",
         "scripts/.gitattributes",
         ".github/.gitattributes",
         ".github/workflows/.gitattributes",
-        "releases/anchors",
     }
     assert shim_gate - original_gate == widened
     for entry in widened:
-        named = entry.removesuffix("/**")
+        named = entry.replace("/**", "/below")
         assert not _matches_surface(named, original_gate), entry
         assert _matches_surface(named, shim_gate), entry
 
