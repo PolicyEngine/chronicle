@@ -2340,6 +2340,10 @@ def build_catalog(
     ) -> str:
         binding = registry.binding(canon_key)
         prior_uuid = prior["uuid"] if prior else None
+        if prior is not None:
+            problem = canonical_uuid_problem(prior_uuid)
+            if problem:
+                raise SystemExit(f"identity {canon_key}: {problem}")
         # A retired, consumed binding cannot be revived. A key can also
         # be consumed and live if it later received another lineage.
         handed_over = (

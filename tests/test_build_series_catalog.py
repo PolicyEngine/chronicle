@@ -6751,3 +6751,13 @@ def test_first_print_under_former_name(tmp_path, regenerate, competing):
     else:
         assert catalog["series"] == [observed]
         assert observed["uuid"] == U2
+
+
+def test_reclaim_refuses_malformed_row_uuid(tmp_path: pathlib.Path) -> None:
+    row = _docket_row(LINEAGE, "bad-uuid", None)
+    with pytest.raises(SystemExit) as exc:
+        _build(
+            tmp_path, [], existing={"series": [row]},
+            registry_entries=_b_handed_to_e(), docket={"series": [_US_ENTRY]},
+        )
+    assert str(exc.value) == f"identity {_key(_B)}: uuid 'bad-uuid' does not parse"
