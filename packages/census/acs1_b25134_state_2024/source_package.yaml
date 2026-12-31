@@ -117,8 +117,8 @@ record_sets:
       count. Line 2 does not measure homes without service. The 2024 ACS asks about the cost
       of electricity and gas last month and the cost of water and sewer services and of oil,
       coal, kerosene, wood and other fuels in the past 12 months. The questions do not ask
-      how fuel is used, so no line counts homes that pay for heating; Puerto Rico''s estimate
-      is separate from the United States total.'
+      how fuel is used, so no line counts homes that pay for heating or cooling; Puerto Rico''s
+      estimate is separate from the United States total.'
   geography_id: 0100000US
   geography_level: country
   geography_name: United States

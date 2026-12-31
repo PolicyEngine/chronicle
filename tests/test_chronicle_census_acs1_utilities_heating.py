@@ -143,7 +143,7 @@ def test_notes(table, level):
             "the cost of water and sewer services and of oil, coal, kerosene, wood and "
             "other fuels in the past 12 months." in notes
         )
-        assert "no line counts homes that pay for heating" in notes
+        assert "no line counts homes that pay for heating or cooling" in notes
 
 
 @pytest.mark.parametrize("table,level", PACKAGES)

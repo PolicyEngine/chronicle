@@ -20,7 +20,7 @@ Costs paid by or billed to occupants, a welfare agency, relatives or friends
 count. Landlord payments and costs included in rent or condominium fees
 don't count. Line 2 combines several cases, so it cannot tell us how many
 homes lack electricity or gas. The cost questions do not ask how fuel is
-used. These counts cannot identify homes that pay for heating or cooling.
+used, so no line counts homes that pay for heating or cooling.
 
 See the 2024 ACS Subject Definitions, pages 23, 46 and 47, and the
 [API requests and file checksums](../../db/data/census/acs1_utilities_and_heating_2024/SOURCE.md).
