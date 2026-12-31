@@ -1,0 +1,21 @@
+source_id: census_acs
+package_id: census-acs1-b25040-national-2024
+dataset: census_acs1_b25040_national_2024
+table: B25040 House Heating Fuel
+notes: Fetched unchanged from the U.S. Census Bureau API with a key omitted from source_url.
+files:
+  2024:
+    filename: acs1_2024_B25040_us.json
+    source_url: https://api.census.gov/data/2024/acs/acs1?get=NAME,group(B25040)&for=us:1
+    sha256: 6b0cf81846ce629cf3226ab180159491bcd666c364e20341a6d7a3a31fff19b2
+    size_bytes: 943
+    fetched_at: '2026-12-29'
+    source_table: ACS 2024 1-year detailed table B25040 national estimates and margins
+      of error
+    year: 2024
+    storage:
+      r2:
+        provider: r2
+        bucket: ledger-raw
+        key: raw/census_acs/census-acs1-b25040-national-2024/2024/6b0cf81846ce629cf3226ab180159491bcd666c364e20341a6d7a3a31fff19b2/acs1_2024_B25040_us.json
+        uri: r2://ledger-raw/raw/census_acs/census-acs1-b25040-national-2024/2024/6b0cf81846ce629cf3226ab180159491bcd666c364e20341a6d7a3a31fff19b2/acs1_2024_B25040_us.json

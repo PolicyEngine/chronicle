@@ -2,6 +2,8 @@
 
 import re
 
+from chronicle.sources import census_acs1_utilities_heating as utilities
+
 COUNTS = {
     "B25003": 3,
     "B25081": 9,
@@ -9,13 +11,16 @@ COUNTS = {
     "B25102": 15,
     "B25141": 27,
     "B25142": 16,
+    **utilities.COUNTS,
 }
 AMOUNTS = {
     "B25102": "annual_real_estate_taxes",
     "B25141": "annual_homeowners_insurance",
     "B25142": "monthly_association_or_condominium_fee",
+    **utilities.AMOUNTS,
 }
 DIMENSIONS = {
+    **utilities.DIMENSIONS,
     "housing_tenure": "Housing tenure",
     "mortgage_status": "Mortgage status",
     "mortgage_type": "Mortgage type",
@@ -31,6 +36,10 @@ STATUS = {
     "without_mortgage": "Housing units without a mortgage",
 }
 NOTES = {
+    **{
+        table: utilities.COSTS if table in utilities.UTILITIES else utilities.HEATING
+        for table in utilities.COUNTS
+    },
     "B25090": (
         "The table says units with a mortgage and units without a mortgage; "
         "their mortgage_status values carry B25081's wording"
@@ -51,8 +60,10 @@ NOTES = {
 
 
 def category(table: str, label: str, depth: int) -> tuple[str, str]:
-    if table == "B25003":
+    if table in ("B25003", "B25117") and depth == 1:
         return "housing_tenure", label.lower().replace(" ", "_")
+    if table in utilities.COUNTS and (depth == 1 or table == "B25117"):
+        return utilities.category(table, label)
     if depth == 1:
         if table == "B25142":
             return "fee_requirement", "none" if "no fee" in label else "required"

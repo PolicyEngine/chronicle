@@ -1,0 +1,21 @@
+source_id: census_acs
+package_id: census-acs1-b25132-national-2024
+dataset: census_acs1_b25132_national_2024
+table: B25132 Monthly Electricity Costs
+notes: Fetched unchanged from the U.S. Census Bureau API with a key omitted from source_url.
+files:
+  2024:
+    filename: acs1_2024_B25132_us.json
+    source_url: https://api.census.gov/data/2024/acs/acs1?get=NAME,group(B25132)&for=us:1
+    sha256: 23bcf52c19452cd54e7bd46494e2e3af196d29871c6e0201748ddd956e323021
+    size_bytes: 868
+    fetched_at: '2026-12-29'
+    source_table: ACS 2024 1-year detailed table B25132 national estimates and margins
+      of error
+    year: 2024
+    storage:
+      r2:
+        provider: r2
+        bucket: ledger-raw
+        key: raw/census_acs/census-acs1-b25132-national-2024/2024/23bcf52c19452cd54e7bd46494e2e3af196d29871c6e0201748ddd956e323021/acs1_2024_B25132_us.json
+        uri: r2://ledger-raw/raw/census_acs/census-acs1-b25132-national-2024/2024/23bcf52c19452cd54e7bd46494e2e3af196d29871c6e0201748ddd956e323021/acs1_2024_B25132_us.json

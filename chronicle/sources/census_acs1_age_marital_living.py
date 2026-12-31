@@ -6,6 +6,7 @@ from pathlib import Path
 
 from chronicle.sources import census_acs1_income_types as income
 from chronicle.sources import census_acs1_owner_costs as owner
+from chronicle.sources import census_acs1_utilities_heating as utilities
 
 COUNTS = {"B09021": 28, "B11007": 11, "B12002": 187}
 DIMENSIONS = {
@@ -61,6 +62,8 @@ def lines(root: Path, table: str):
     housing = table in owner.COUNTS
     family = "owner_costs" if housing else "age_marital_living"
     counts = owner.COUNTS if housing else COUNTS
+    if table in utilities.COUNTS:
+        family = "utilities_and_heating"
     if table in income.COUNTS:
         family, counts = "income_types", income.COUNTS
     path = root / f"db/data/census/acs1_{family}_2024/table_labels.txt"

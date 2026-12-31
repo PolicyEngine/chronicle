@@ -58,12 +58,24 @@
       "census-acs1-b19069-state-2024": 2024,
       "census-acs1-b25003-national-2024": 2024,
       "census-acs1-b25003-state-2024": 2024,
+      "census-acs1-b25040-national-2024": 2024,
+      "census-acs1-b25040-state-2024": 2024,
       "census-acs1-b25081-national-2024": 2024,
       "census-acs1-b25081-state-2024": 2024,
       "census-acs1-b25090-national-2024": 2024,
       "census-acs1-b25090-state-2024": 2024,
       "census-acs1-b25102-national-2024": 2024,
       "census-acs1-b25102-state-2024": 2024,
+      "census-acs1-b25117-national-2024": 2024,
+      "census-acs1-b25117-state-2024": 2024,
+      "census-acs1-b25132-national-2024": 2024,
+      "census-acs1-b25132-state-2024": 2024,
+      "census-acs1-b25133-national-2024": 2024,
+      "census-acs1-b25133-state-2024": 2024,
+      "census-acs1-b25134-national-2024": 2024,
+      "census-acs1-b25134-state-2024": 2024,
+      "census-acs1-b25135-national-2024": 2024,
+      "census-acs1-b25135-state-2024": 2024,
       "census-acs1-b25141-national-2024": 2024,
       "census-acs1-b25141-state-2024": 2024,
       "census-acs1-b25142-national-2024": 2024,
@@ -3746,6 +3758,11 @@
       "800_to_999": "$800 to $999",
       "less_than_100": "Less than $100"
     },
+    "annual_other_fuel_cost_band": {
+      "250_to_749": "$250 to $749",
+      "750_or_more": "$750 or more",
+      "less_than_250": "Less than $250"
+    },
     "annual_real_estate_taxes_band": {
       "1500_to_1999": "$1,500 to $1,999",
       "2000_to_2999": "$2,000 to $2,999",
@@ -3753,6 +3770,14 @@
       "800_to_1499": "$800 to $1,499",
       "less_than_800": "Less than $800",
       "no_real_estate_taxes_paid": "No real estate taxes paid"
+    },
+    "annual_water_and_sewer_cost_band": {
+      "1000_or_more": "$1,000 or more",
+      "125_to_249": "$125 to $249",
+      "250_to_499": "$250 to $499",
+      "500_to_749": "$500 to $749",
+      "750_to_999": "$750 to $999",
+      "less_than_125": "Less than $125"
     },
     "benefit_expense_component": {
       "Accommodation Assistance": "Accommodation Assistance",
@@ -8122,6 +8147,10 @@
       "2": "2",
       "3plus": "Three or more qualifying children"
     },
+    "electricity_charge_status": {
+      "charged": "Charged for electricity",
+      "not_charged_not_used_or_in_other_fees": "Not charged, not used, or payment included in other fees"
+    },
     "employee_contribution_rate_band": {
       "0%": "0%",
       "2% to < 3%": "2% to < 3%",
@@ -8189,6 +8218,10 @@
     },
     "gambling_commission.gsgb_activity": {
       "national_lottery_draws_in_person": "Tickets for National Lottery draws bought in person"
+    },
+    "gas_charge_status": {
+      "charged": "Charged for gas",
+      "not_charged_not_used_or_in_other_fees": "Not charged, not used, or payment included in other fees"
     },
     "gender": {
       "Female": "Female",
@@ -8461,6 +8494,17 @@
       "band_15000_20000": "Total income from GBP 15 000 to GBP 20 000",
       "band_20000_30000": "Total income from GBP 20 000 to GBP 30 000",
       "band_500000_1000000": "Total income from GBP 500 000 to GBP 1 000 000"
+    },
+    "house_heating_fuel": {
+      "bottled_or_tank_gas_propane_butane_etc": "Bottled or tank gas (propane, butane, etc.)",
+      "coal_or_coke": "Coal or coke",
+      "electricity": "Electricity",
+      "fuel_oil_kerosene_etc": "Fuel oil, kerosene, etc.",
+      "no_fuel_used": "No fuel used",
+      "other_fuel": "Other fuel",
+      "solar_energy": "Solar energy",
+      "utility_gas": "Utility gas",
+      "wood": "Wood"
     },
     "household_income_band": {
       "all_dwellings": "All dwellings",
@@ -12712,6 +12756,22 @@
       "75_to_99": "$75 to $99",
       "less_than_25": "Less than $25"
     },
+    "monthly_electricity_cost_band": {
+      "100_to_149": "$100 to $149",
+      "150_to_199": "$150 to $199",
+      "200_to_249": "$200 to $249",
+      "250_or_more": "$250 or more",
+      "50_to_99": "$50 to $99",
+      "less_than_50": "Less than $50"
+    },
+    "monthly_gas_cost_band": {
+      "100_to_149": "$100 to $149",
+      "150_or_more": "$150 or more",
+      "25_to_49": "$25 to $49",
+      "50_to_74": "$50 to $74",
+      "75_to_99": "$75 to $99",
+      "less_than_25": "Less than $25"
+    },
     "mortgage_status": {
       "with_debt": "Housing units with a mortgage, contract to purchase, or similar debt",
       "without_mortgage": "Housing units without a mortgage"
@@ -13238,6 +13298,10 @@
       "cy2023": "2023",
       "cy2024": "2024",
       "cy2025": "2025"
+    },
+    "other_fuel_charge_status": {
+      "charged": "Charged for other fuels",
+      "not_charged_not_used_or_in_other_fees": "Not charged, not used, or payment included in other fees"
     },
     "own_children": {
       "all": "All families",
@@ -14299,6 +14363,10 @@
       "all": "Total",
       "with_wage_or_salary_income": "With wage or salary income",
       "without_wage_or_salary_income": "No wage or salary income"
+    },
+    "water_and_sewer_charge_status": {
+      "charged": "Charged for water and sewer",
+      "not_charged_or_in_other_fees": "Not charged or payment included in other fees"
     },
     "weekly_earnings_band": {
       "Less than £100": "Less than £100",
