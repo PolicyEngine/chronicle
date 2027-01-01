@@ -6,9 +6,11 @@ import errno
 import hashlib
 import json
 import mimetypes
+import os
 from contextlib import closing
 from dataclasses import dataclass
 from datetime import UTC, datetime
+from fnmatch import fnmatch
 from pathlib import Path
 import posixpath
 import re
@@ -751,26 +753,61 @@ def publish_derived_artifacts(
     return report
 
 
+def _select_manifests(root: Path, pattern: str) -> list[Path]:
+    """Find a file name, or a pattern for one, in every folder below ``root``.
+
+    rglob can lose such a file without an error, depending on the Python
+    version: one looks the name up, which fails in a folder that can be listed
+    but not searched, and another lists the folder, which fails in one that can
+    be searched but not listed. A pattern with a folder in it is left to rglob.
+    """
+    if Path(pattern).name != pattern or pattern in {"..", "**"}:
+        return list(root.rglob(pattern))
+
+    def listed(folder: Path) -> list[str]:
+        try:
+            return os.listdir(folder)
+        except OSError:
+            return []
+
+    selected = []
+    for folder in root.glob("**/"):
+        if any(char in pattern for char in "*?["):
+            selected += [
+                folder / name for name in listed(folder) if fnmatch(name, pattern)
+            ]
+            continue
+        try:
+            (folder / pattern).lstat()
+        except (FileNotFoundError, NotADirectoryError):
+            continue
+        except OSError:
+            # The folder can't be searched. Its listing may still show the name.
+            if pattern not in listed(folder):
+                continue
+        selected.append(folder / pattern)
+    return selected
+
+
 def _scan_manifests(root: Path, pattern: str) -> tuple[list[Path], tuple[str, ...]]:
     """Keep the selected scan intact and report other manifest YAML files."""
-    selected = list(root.rglob(pattern))
-    parts = Path(pattern).parts
-    # Path.match cannot reliably handle parent traversal or recursive globs.
-    # If the directory match is uncertain, err on the side of reading the file.
-    fallback = parts[-1] if ".." in parts or "**" in parts else pattern
+    selected = _select_manifests(root, pattern)
 
-    def unreadable_id(path: Path) -> Path:
-        # A selected path may spell the same directory with "..".
-        return path.parent.resolve() / path.name
+    def link_id(path: Path) -> tuple[int, int] | Path:
+        """Identify the entry itself, for a link that can't be followed."""
+        try:
+            info = path.lstat()
+        except OSError:
+            # A selected path may spell the same directory with "..".
+            return path.parent.resolve() / path.name
+        return info.st_dev, info.st_ino
 
     def file_id(path: Path) -> tuple[int, int] | Path:
         """Match alternate spellings without changing the paths callers read."""
         try:
             info = path.stat()
-        except PermissionError:
-            return unreadable_id(path)
         except OSError:
-            return path  # Leave read errors to the caller.
+            return link_id(path)  # The caller reports the read error.
         return info.st_dev, info.st_ino
 
     matched = {file_id(path) for path in selected}
@@ -782,16 +819,15 @@ def _scan_manifests(root: Path, pattern: str) -> tuple[list[Path], tuple[str, ..
         try:
             info = path.stat()
         except PermissionError:
-            if unreadable_id(path) in matched:
-                continue
-            # A literal rglob can miss entries in a listable directory.
-            if path.relative_to(root).match(fallback):
-                selected.append(path)
+            if link_id(path) in matched:
                 continue
         except OSError as error:
             if error.errno in {errno.ENOENT, errno.ENOTDIR, errno.EBADF, errno.ELOOP}:
                 continue
-            raise
+            if error.errno != errno.ENAMETOOLONG:
+                raise
+            if link_id(path) in matched:
+                continue
         else:
             if not stat.S_ISREG(info.st_mode) or (info.st_dev, info.st_ino) in matched:
                 continue

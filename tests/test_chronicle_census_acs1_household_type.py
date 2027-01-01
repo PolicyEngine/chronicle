@@ -80,6 +80,65 @@ SHA256 = {
     ),
 }
 CELL_COUNTS = {"B11001": 9, "B11003": 20, "B19001": 17}
+# Census variable order, shared by estimates and margins. B11003 repeats
+# the same six child categories for each of its three householder groups.
+CHILD_CATEGORIES = (
+    "all",
+    "with_own_children_under_18",
+    "own_children_under_6_only",
+    "own_children_under_6_and_6_to_17",
+    "own_children_6_to_17_only",
+    "no_own_children_under_18",
+)
+CATEGORIES = {
+    "B11001": [
+        {"household_type": kind}
+        for kind in (
+            "all",
+            "family",
+            "married_couple_family",
+            "other_family",
+            "male_householder_no_spouse",
+            "female_householder_no_spouse",
+            "nonfamily",
+            "householder_living_alone",
+            "householder_not_living_alone",
+        )
+    ],
+    "B11003": [
+        {"household_type": kind, "own_children": child}
+        for kind, children in (
+            ("family", ("all",)),
+            ("married_couple_family", CHILD_CATEGORIES),
+            ("other_family", ("all",)),
+            ("male_householder_no_spouse", CHILD_CATEGORIES),
+            ("female_householder_no_spouse", CHILD_CATEGORIES),
+        )
+        for child in children
+    ],
+    "B19001": [
+        {"income_range": bracket}
+        for bracket in (
+            "all",
+            "under_10000",
+            "10000_to_14999",
+            "15000_to_19999",
+            "20000_to_24999",
+            "25000_to_29999",
+            "30000_to_34999",
+            "35000_to_39999",
+            "40000_to_44999",
+            "45000_to_49999",
+            "50000_to_59999",
+            "60000_to_74999",
+            "75000_to_99999",
+            "100000_to_124999",
+            "125000_to_149999",
+            "150000_to_199999",
+            "200000_plus",
+        )
+    ],
+}
 #: The district endpoint returns the 435 districts, DC's and Puerto Rico's.
 GEOGRAPHY_COUNTS = {"national": 1, "state": 52, "district": 437}
 GEOGRAPHY_LEVELS = {
@@ -302,9 +361,7 @@ def test_every_fact_is_the_exact_publisher_cell_with_its_categories(
     publisher = {
         row["GEO_ID"]: row for row in _publisher_rows(bundle.table, bundle.geography)
     }
-    categories = {
-        index: filters for index, filters, _label in generator.cells(bundle.table)
-    }
+    categories = dict(enumerate(CATEGORIES[bundle.table], start=1))
     cells_by_key = {build_source_cell_key(cell): cell for cell in bundle.cells}
     rows_by_key = {build_source_row_key(row): row for row in bundle.rows}
     seen = set()

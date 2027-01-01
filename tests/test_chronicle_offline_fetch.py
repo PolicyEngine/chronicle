@@ -3,10 +3,12 @@
 from __future__ import annotations
 
 from copy import deepcopy
+from hashlib import sha256
 import json
 from pathlib import Path
 
 import pytest
+import yaml
 
 from chronicle.epoch import SCHEMA_IDS
 from chronicle.sources.offline_fetch import (
@@ -79,6 +81,15 @@ def test_existing_v1_fetch_manifest_remains_valid():
     assert manifest.artifacts[2].manifest_path.endswith(
         "manifest_fy2025_monthly_source_package.yaml"
     )
+    # The archived handoff identifies the six-month regression fixture.
+    snap = manifest.artifacts[2]
+    monthly = yaml.safe_load((REPO_ROOT / snap.manifest_path).read_text())
+    (fixture,) = monthly["regression_fixtures"]
+    assert fixture["filename"] == snap.expected_filename
+    assert fixture["sha256"] == snap.expected_sha256
+    archived = (REPO_ROOT / snap.destination_path).read_bytes()
+    assert sha256(archived).hexdigest() == fixture["sha256"]
+    assert monthly["files"][2025]["filename"] == "snap-zip-fy69tocurrent-11.zip"
 
 
 def test_accepts_chronicle_epoch_and_keeps_ledger_emit_default():

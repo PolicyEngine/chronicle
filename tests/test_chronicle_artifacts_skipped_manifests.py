@@ -6,6 +6,8 @@ import os
 import pytest
 
 from chronicle.artifacts import (
+    _scan_manifests,
+    _select_manifests,
     inventory_source_artifacts,
     publish_source_artifacts,
     verify_raw_artifacts,
@@ -162,7 +164,11 @@ def test_manifest_links_follow_their_targets(manifests):
 
 @pytest.mark.skipif(os.geteuid() == 0, reason="Root can enter a mode 0400 directory")
 @pytest.mark.parametrize(
-    "pattern", ["manifest.yaml", "manifest*.yaml", "ird/../ird/ird-wff/manifest.yaml"]
+    "pattern",
+    [
+        "manifest.yaml",
+        "manifest*.yaml",
+    ],
 )
 def test_requested_manifest_without_search_permission(tmp_path, pattern):
     root = tmp_path / "data"
@@ -209,3 +215,96 @@ def test_manifest_symlink_loop_is_ignored(manifests):
     assert report.valid
     assert report.counts["artifact_count"] == 1
     assert report.skipped_manifests == ("ird/ird-wff/manifest-nz.yaml",)
+
+
+@pytest.mark.skipif(os.geteuid() == 0, reason="Root can enter a mode 0400 directory")
+@pytest.mark.parametrize(
+    "pattern, filename",
+    [
+        ("source.yaml", "source.yaml"),
+        ("ird/../ird/ird-wff/manifest*.yaml", "manifest-nz.yaml"),
+    ],
+)
+def test_locked_selection_reports_one_read_error(tmp_path, pattern, filename):
+    folder = tmp_path / "ird/ird-wff"
+    folder.mkdir(parents=True)
+    (tmp_path / "link").symlink_to(folder, target_is_directory=True)
+    (folder / filename).touch()
+    (folder / "manifest-other.yml").touch()
+    folder.chmod(0o400)
+    try:
+        report = inventory_source_artifacts(tmp_path, manifest_filename=pattern)
+    finally:
+        folder.chmod(0o700)
+    (error,) = report.errors
+    assert error.startswith("Could not read ")
+    assert f"/{filename}:" in error
+    assert report.skipped_manifests == ("ird/ird-wff/manifest-other.yml",)
+
+
+@pytest.mark.skipif(os.geteuid() == 0, reason="Root can list a mode 0311 directory")
+@pytest.mark.parametrize("mode", [0o311, 0o111])
+def test_requested_manifest_in_a_folder_that_cannot_be_listed(manifests, mode):
+    root, _ = manifests
+    folder = root / "closed"
+    folder.mkdir()
+    (folder / "manifest.yaml").write_text("source_id: [")
+    folder.chmod(mode)
+    try:
+        report = inventory_source_artifacts(root)
+    finally:
+        folder.chmod(0o700)
+    # The file is broken on purpose: only a file that was read can say so.
+    (error,) = report.errors
+    assert error.startswith("Could not read ")
+    assert "/closed/manifest.yaml:" in error
+
+
+@pytest.mark.parametrize(
+    "pattern", ["manifest.yaml", "manifest*.yaml", "d/../manifest.yaml", "d/../man*"]
+)
+def test_requested_oversized_link_target_is_one_read_error(tmp_path, pattern):
+    (tmp_path / "d").mkdir()
+    (tmp_path / "manifest.yaml").symlink_to("x" * 256)
+    report = inventory_source_artifacts(tmp_path, manifest_filename=pattern)
+    (error,) = report.errors
+    assert error.startswith("Could not read ")
+    assert report.skipped_manifests == ()
+
+
+def test_oversized_link_target_is_skipped(manifests):
+    root, _ = manifests
+    (root / "manifest-long.yaml").symlink_to("x" * 256)
+    report = inventory_source_artifacts(root)
+    assert report.valid
+    assert report.counts["artifact_count"] == 1
+    assert report.skipped_manifests == (
+        "ird/ird-wff/manifest-nz.yaml",
+        "manifest-long.yaml",
+    )
+
+
+def test_two_names_of_one_oversized_link_are_not_reported_twice(tmp_path):
+    link = tmp_path / "manifest.yaml"
+    link.symlink_to("x" * 256)
+    os.link(link, tmp_path / "manifest-second.yaml", follow_symlinks=False)
+    selected, skipped = _scan_manifests(tmp_path, "manifest.yaml")
+    assert selected == [link]
+    assert skipped == ()
+
+
+@pytest.mark.parametrize(
+    "pattern",
+    ["manifest.yaml", "manifest*.yaml", "*.yaml", "man*", "?anifest.yaml", "a", "*"]
+    + ["*/", "a/manifest.yaml", "a/**/manifest.yaml", "*/../manifest.yaml", ".", "**"],
+)
+def test_selection_equals_rglob_in_readable_folders(tmp_path, pattern):
+    for folder in ("a", "a/b", "a/b/a", "b", ".hidden", "c/a"):
+        (tmp_path / folder).mkdir(parents=True, exist_ok=True)
+        (tmp_path / folder / "manifest.yaml").write_text("x")
+    (tmp_path / "a/manifest-uk.yaml").write_text("x")
+    (tmp_path / "manifest.yaml").write_text("x")
+    (tmp_path / "b/manifest-gone.yaml").symlink_to("nowhere")
+    (tmp_path / "link").symlink_to(tmp_path / "a", target_is_directory=True)
+    selected = _select_manifests(tmp_path, pattern)
+    assert sorted(selected) == sorted(tmp_path.rglob(pattern))

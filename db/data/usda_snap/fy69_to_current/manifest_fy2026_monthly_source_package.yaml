@@ -1,0 +1,26 @@
+source_id: usda_snap
+package_id: usda-snap-fy2026-monthly-state-caseloads
+dataset: usda_snap_fy2026_monthly_state_caseloads
+source_page: https://www.fna.usda.gov/pd/supplemental-nutrition-assistance-program-snap
+vintage: Fiscal year 2026 data available through August 2026, sheets dated 11/13/2026
+table: SNAP Monthly State Participation and Benefit Summary FY69 to current
+notes: >-
+  FY26.xlsx reports households, persons and benefit costs from October 2025
+  through August 2026 for 50 states, DC, Guam, the Virgin Islands and
+  US Summary. September 2026 is unpublished. Exclude '--', regional-office
+  summaries and Total rows.
+files:
+  2026:
+    filename: snap-zip-fy69tocurrent-11.zip
+    source_url: https://www.fna.usda.gov/sites/default/files/resource-files/snap-zip-fy69tocurrent-11.zip
+    sha256: 3feaab40ff04c232351fb5cd4f74378cd071c061f87c5e71e4c2e0b1f601a611
+    size_bytes: 1662747
+    fetched_at: '2026-11-26T14:04:23+00:00'
+    source_table: SNAP FY2026 monthly state participation, October 2025 to August 2026
+    year: 2026
+    storage:
+      r2:
+        provider: r2
+        bucket: ledger-raw
+        key: raw/usda_snap/usda-snap-fy2026-monthly-state-caseloads/2026/3feaab40ff04c232351fb5cd4f74378cd071c061f87c5e71e4c2e0b1f601a611/snap-zip-fy69tocurrent-11.zip
+        uri: r2://ledger-raw/raw/usda_snap/usda-snap-fy2026-monthly-state-caseloads/2026/3feaab40ff04c232351fb5cd4f74378cd071c061f87c5e71e4c2e0b1f601a611/snap-zip-fy69tocurrent-11.zip

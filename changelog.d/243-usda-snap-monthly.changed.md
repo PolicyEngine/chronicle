@@ -1,0 +1,1 @@
+USDA's monthly SNAP package for fiscal year 2025 now covers all twelve months, with benefit costs and the US total, from the release dated November 13, 2026. A new package covers October 2025 to August 2026. USDA revised 55 of the 636 figures published before.
