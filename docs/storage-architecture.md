@@ -135,10 +135,12 @@ database's `build_artifacts` table empty.
 
 `fetch-artifact` checks the download against the year's entry and every
 `manifest*.yaml` or `manifest*.yml` in the folder before replacing or uploading
-the file. If the publisher changes the bytes or the year's filename changes,
-use `--new-version` after review. The report includes the previous version,
-and changed bytes lose stale storage links. If another entry records different
-bytes under that name, choose a different `--filename`.
+the file. It stops if the publisher has changed the bytes or the year's
+filename differs; after review, `--new-version` replaces the year's entry. The
+report includes the previous version, and the entry loses a storage link that
+describes the old file. It also stops if another entry names the same file with
+other bytes, or with other capitals: choose a different `--filename`, for a
+recorded year together with `--new-version`.
 
 The intended flow is:
 

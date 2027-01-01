@@ -18,9 +18,9 @@ import shlex
 import sqlite3
 import stat
 import subprocess
-from tempfile import NamedTemporaryFile
 from threading import Thread
 from typing import Any, BinaryIO, Iterator, Literal, get_args
+from unicodedata import normalize
 from urllib.parse import unquote, urlparse
 
 import httpx
@@ -567,8 +567,7 @@ def fetch_source_artifact(
     if _is_manifest(local_path):
         raise ValueError("--filename cannot be a manifest")
 
-    with NamedTemporaryFile(dir=output, delete=False) as download:
-        staged = Path(download.name)
+    staged = output / f".{artifact_filename}.{os.getpid()}.fetched"
     try:
         sha256, size_bytes = _read_artifact(source_url, staged)
         payload, errors = _check_fetch_manifests(
@@ -583,11 +582,9 @@ def fetch_source_artifact(
     files = payload.get("files", {})
     year_key = str(year) if str(year) in files else year
     previous = files.get(year_key, {})
-    old_hash = previous.get("sha256")
-    old_name = previous.get("filename")
-    replaced = (old_hash and old_hash != sha256) or (
-        old_name and old_name != artifact_filename
-    )
+    old = (previous.get("sha256"), previous.get("filename"))
+    new = (sha256, artifact_filename)
+    replaced = any(a and a != b for a, b in zip(old, new))
 
     r2_location = ArtifactStorageLocation(
         provider="r2",
@@ -1621,6 +1618,17 @@ def _is_manifest(path: Path) -> bool:
     return path.match("manifest*.yaml") or path.match("manifest*.yml")
 
 
+def _same_file(name: object, filename: str) -> bool:
+    """Whether two names can mean one file, as they do on a Mac or Windows.
+
+    There ``Table.csv`` and ``table.csv`` are the same file.
+    """
+    return (
+        normalize("NFC", str(Path(str(name)))).casefold()
+        == normalize("NFC", filename).casefold()
+    )
+
+
 def _check_fetch_manifests(
     primary: Path, year: int, filename: str, sha256: str, new_version: bool
 ) -> tuple[dict[str, Any], list[str]]:
@@ -1645,20 +1653,25 @@ def _check_fetch_manifests(
                 own = path == primary and key in (year, str(year))
                 name = entry.get("filename")
                 checksum = entry.get("sha256")
-                same_file = bool(name) and Path(str(name)) == Path(filename)
-                if not own and not same_file:
-                    continue
                 if own and new_version:
                     continue
-                if (own and name and name != filename) or (
-                    checksum and checksum != sha256
-                ):
+                if not own:
+                    if not name or not _same_file(name, filename):
+                        continue
+                    recorded = primary.parent / str(name)
+                    if not checksum and recorded.is_file():
+                        checksum = _hash_file(recorded)[0]
+                renamed = name and Path(str(name)) != Path(filename)
+                if renamed or (checksum and checksum != sha256):
                     advice = (
-                        "Use --new-version to replace this entry."
+                        "If the publisher has changed the file, use "
+                        "--new-version to replace this entry."
                         if own
-                        else "Use another --filename. --new-version cannot "
-                        "override another entry."
+                        else "Another entry needs that file: use another "
+                        "--filename. --new-version cannot override it."
                     )
+                    if own and renamed:
+                        advice += f" To keep its name, use --filename {name}."
                     errors.append(
                         f"{path} files[{key}] records {name or filename} "
                         f"(sha256 {checksum or 'missing'}), fetched {filename} "
@@ -1703,11 +1716,13 @@ def _upsert_manifest(
         "size_bytes": size_bytes,
         "fetched_at": fetched_at,
     }
-    if previous.get("sha256") and previous["sha256"] != sha256:
-        file_entry.pop("storage", None)
+    storage = previous.get("storage")
     if r2_location is not None:
-        storage = file_entry.get("storage") or {}
-        file_entry["storage"] = {**storage, "r2": r2_location.to_dict()}
+        kept = storage if isinstance(storage, dict) else {}
+        file_entry["storage"] = {**kept, "r2": r2_location.to_dict()}
+    elif (previous.get("sha256"), previous.get("filename")) != (sha256, filename):
+        # The address names the old bytes and the old file name.
+        file_entry.pop("storage", None)
     payload["files"][year] = file_entry
     manifest_path.write_text(
         yaml.safe_dump(payload, sort_keys=False),

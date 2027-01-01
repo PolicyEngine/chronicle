@@ -202,4 +202,97 @@ def test_new_bytes_get_only_fresh_storage(recorded, monkeypatch):
     report = fetch(recorded, new_version=True, upload_r2=True)
     assert report.valid
     assert report.previous_version["storage"] == entry["storage"]
-    assert files(folder)[2023]["storage"] == {"r2": report.r2_location.to_dict()}
+    assert files(folder)[2023]["storage"] == {
+        "local": False,
+        "r2": report.r2_location.to_dict(),
+    }
+
+
+@pytest.mark.parametrize("year,new_version", [(2024, False), (2024, True)])
+@pytest.mark.parametrize("name", ["Table.csv", "TABLE.CSV"])
+def test_names_in_other_capitals_are_one_file(recorded, name, year, new_version):
+    """A Mac would put the new bytes into the recorded file."""
+    source, folder, _ = recorded
+    before = snapshot(folder)
+    for content in (b"new", b"old"):
+        source.write_bytes(content)
+        report = fetch(recorded, year=year, filename=name, new_version=new_version)
+        assert not report.valid
+        assert "table.csv" in report.errors[0] and name in report.errors[0]
+        assert snapshot(folder) == before
+
+
+def test_a_file_of_the_same_name_in_a_subfolder_is_another_file(recorded):
+    source, folder, entry = recorded
+    entry["filename"] = "sub/table.csv"
+    (folder / "manifest.yaml").write_text(yaml.safe_dump({"files": {2023: entry}}))
+    source.write_bytes(b"new")
+    assert fetch(recorded, year=2024).valid
+    assert files(folder)[2023] == entry
+
+
+def test_accents_in_either_form_are_one_file(recorded):
+    source, folder, entry = recorded
+    entry["filename"] = "re\u0301gion.csv"
+    (folder / "manifest.yaml").write_text(yaml.safe_dump({"files": {2023: entry}}))
+    source.write_bytes(b"new")
+    before = snapshot(folder)
+    assert not fetch(recorded, year=2024, filename="r\u00e9gion.csv").valid
+    assert snapshot(folder) == before
+
+
+@pytest.mark.parametrize("new_version", [False, True])
+def test_another_entry_without_a_checksum_keeps_its_file(recorded, new_version):
+    source, folder, entry = recorded
+    del entry["sha256"]
+    (folder / "manifest.yaml").write_text(yaml.safe_dump({"files": {2023: entry}}))
+    before = snapshot(folder)
+    source.write_bytes(b"new")
+    report = fetch(recorded, year=2024, new_version=new_version)
+    assert not report.valid and "2023" in report.errors[0]
+    assert snapshot(folder) == before
+    source.write_bytes(b"old")
+    assert fetch(recorded, year=2024).valid
+
+
+@pytest.mark.parametrize("case", ["renamed", "no checksum"])
+def test_storage_goes_when_it_may_describe_another_file(recorded, case):
+    _, folder, entry = recorded
+    options = {"filename": "other.csv", "new_version": True}
+    if case == "no checksum":
+        del entry["sha256"]
+        (folder / "manifest.yaml").write_text(yaml.safe_dump({"files": {2023: entry}}))
+        options = {}
+    assert fetch(recorded, **options).valid
+    current = files(folder)[2023]
+    assert "storage" not in current and current["note"] == entry["note"]
+
+
+def test_a_recorded_name_is_offered(recorded):
+    report = fetch(recorded, filename="other.csv")
+    assert "--filename table.csv" in report.errors[0]
+
+
+@pytest.mark.parametrize("name", ["sub/table.csv", "..", "manifest-2.yaml"])
+def test_a_filename_stays_in_the_folder_and_is_no_manifest(recorded, name):
+    _, folder, _ = recorded
+    before = snapshot(folder)
+    with pytest.raises(ValueError, match="--filename"):
+        fetch(recorded, filename=name)
+    assert snapshot(folder) == before
+
+
+def test_a_year_recorded_twice_stops_the_fetch(recorded):
+    _, folder, entry = recorded
+    entries = {2023: entry, "2023": entry}
+    (folder / "manifest.yaml").write_text(yaml.safe_dump({"files": entries}))
+    before = snapshot(folder)
+    report = fetch(recorded)
+    assert not report.valid and "ambiguous entries for 2023" in report.errors[0]
+    assert snapshot(folder) == before
+
+
+def test_a_fetched_file_has_the_usual_mode(recorded):
+    source, folder, _ = recorded
+    assert fetch(recorded, year=2024, filename="other.csv").valid
+    assert (folder / "other.csv").stat().st_mode == source.stat().st_mode
