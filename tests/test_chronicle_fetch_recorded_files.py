@@ -231,6 +231,20 @@ def test_a_file_of_the_same_name_in_a_subfolder_is_another_file(recorded):
     assert files(folder)[2023] == entry
 
 
+@pytest.mark.parametrize("new_version", [False, True])
+def test_a_manifest_in_capitals_stops_the_fetch(recorded, new_version):
+    """A Mac would write the new manifest over it, and every entry would go."""
+    source, folder, _ = recorded
+    (folder / "manifest.yaml").rename(folder / "Manifest.yaml")
+    before = snapshot(folder)
+    source.write_bytes(b"new")
+    for year in (2023, 2024):
+        report = fetch(recorded, year=year, new_version=new_version)
+        assert not report.valid
+        assert "Rename" in report.errors[0] and "Manifest.yaml" in report.errors[0]
+        assert snapshot(folder) == before
+
+
 def test_accents_in_either_form_are_one_file(recorded):
     source, folder, entry = recorded
     entry["filename"] = "re\u0301gion.csv"
@@ -273,7 +287,9 @@ def test_a_recorded_name_is_offered(recorded):
     assert "--filename table.csv" in report.errors[0]
 
 
-@pytest.mark.parametrize("name", ["sub/table.csv", "..", "manifest-2.yaml"])
+@pytest.mark.parametrize(
+    "name", ["sub/table.csv", "..", "manifest-2.yaml", "Manifest_B.YML"]
+)
 def test_a_filename_stays_in_the_folder_and_is_no_manifest(recorded, name):
     _, folder, _ = recorded
     before = snapshot(folder)

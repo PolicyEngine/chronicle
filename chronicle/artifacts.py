@@ -567,7 +567,7 @@ def fetch_source_artifact(
     if _is_manifest(local_path):
         raise ValueError("--filename cannot be a manifest")
 
-    staged = output / f".{artifact_filename}.{os.getpid()}.fetched"
+    staged = output / f".fetched.{os.getpid()}"
     try:
         sha256, size_bytes = _read_artifact(source_url, staged)
         payload, errors = _check_fetch_manifests(
@@ -1615,7 +1615,8 @@ def _filename_from_url(source_url: str) -> str:
 
 
 def _is_manifest(path: Path) -> bool:
-    return path.match("manifest*.yaml") or path.match("manifest*.yml")
+    name = path.name.casefold()
+    return name.startswith("manifest") and name.endswith((".yaml", ".yml"))
 
 
 def _same_file(name: object, filename: str) -> bool:
@@ -1638,6 +1639,9 @@ def _check_fetch_manifests(
     for path in sorted(primary.parent.iterdir()):
         if not _is_manifest(path):
             continue
+        if path != primary and path.name.casefold() == primary.name:
+            # On a Mac this is the file that the fetch would write.
+            errors.append(f"Rename {path} to {primary.name} first.")
         try:
             manifest = safe_load_yaml(path.read_text(encoding="utf-8"))
             if not isinstance(manifest, dict):
@@ -1670,7 +1674,7 @@ def _check_fetch_manifests(
                         else "Another entry needs that file: use another "
                         "--filename. --new-version cannot override it."
                     )
-                    if own and renamed:
+                    if own and renamed and Path(str(name)).name == name:
                         advice += f" To keep its name, use --filename {name}."
                     errors.append(
                         f"{path} files[{key}] records {name or filename} "
