@@ -146,12 +146,19 @@ def test_failed_upload_does_not_reuse_old_storage(recorded, monkeypatch):
     assert (folder / source.name).read_bytes() == b"new"
 
 
-def test_unreadable_manifest_stops_fetch(recorded):
+@pytest.mark.parametrize("text", ["files: [", "[1]", "files: {2021: x}", None])
+def test_unreadable_manifest_stops_fetch(recorded, text):
+    """What it records isn't known. Without text it is a link to nothing."""
     source, folder, _ = recorded
-    (folder / "manifest-bad.yml").write_text("files: [")
     before = snapshot(folder)
+    bad = folder / "manifest-bad.yml"
+    if text is None:
+        bad.symlink_to(folder / "gone.yml")
+    else:
+        bad.write_text(text)
     report = fetch(recorded)
     assert not report.valid and "manifest-bad.yml" in report.errors[0]
+    bad.unlink()
     assert snapshot(folder) == before
 
 
@@ -346,5 +353,34 @@ def test_two_manifests_that_differ_in_capitals_are_both_kept(recorded):
         pytest.skip("this file system ignores capitals")
     before = snapshot(folder)
     report = fetch(recorded)
-    assert "Move the entries of" in report.errors[0]
+    assert "MANIFEST.yaml" in report.errors[0] and "remove" in report.errors[0]
     assert snapshot(folder) == before
+    (folder / "MANIFEST.yaml").unlink()
+    assert fetch(recorded).valid
+
+
+@pytest.mark.parametrize("text", ["", "files:", "files: {2024: }"])
+@pytest.mark.parametrize("name", ["manifest.yaml", "manifest-other.yaml"])
+def test_a_manifest_that_records_nothing_stops_no_fetch(recorded, name, text):
+    _, folder, _ = recorded
+    (folder / name).write_text(text)
+    assert fetch(recorded, year=2024).valid
+    assert files(folder)[2024]["filename"] == "table.csv"
+
+
+@pytest.mark.parametrize("name", ["manifest-backup.yaml", "MANIFEST.yml"])
+def test_a_folder_named_like_a_manifest_stops_no_fetch(recorded, name):
+    _, folder, _ = recorded
+    (folder / name).mkdir()
+    assert fetch(recorded, year=2024).valid
+    assert set(files(folder)) == {2023, 2024}
+
+
+def test_a_folder_in_the_manifests_place_stops_the_fetch(recorded):
+    _, folder, _ = recorded
+    (folder / "manifest.yaml").unlink()
+    (folder / "manifest.yaml").mkdir()
+    (folder / "table.csv").write_bytes(b"kept")
+    report = fetch(recorded)
+    assert not report.valid and "manifest.yaml" in report.errors[0]
+    assert (folder / "table.csv").read_bytes() == b"kept"

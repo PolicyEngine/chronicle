@@ -1634,23 +1634,29 @@ def _check_fetch_manifests(
     for path in sorted(primary.parent.iterdir()):
         if not _is_manifest(path):
             continue
+        is_primary = path.exists() and primary.exists() and path.samefile(primary)
+        if path.is_dir() and not is_primary:
+            continue
         if path != primary and path.name.casefold() == primary.name:
             # On a Mac this is the file that the fetch would write.
             errors.append(
-                f"Move the entries of {path} into {primary.name} first."
-                if primary.exists() and not path.samefile(primary)
+                f"Move any entries of {path} into {primary.name} and remove "
+                f"{path.name} first."
+                if primary.exists() and not is_primary
                 else f"Rename {path} to {primary.name} first."
             )
         try:
-            manifest = safe_load_yaml(path.read_text(encoding="utf-8"))
+            # An empty manifest, files list or entry records nothing.
+            manifest = safe_load_yaml(path.read_text(encoding="utf-8")) or {}
             if not isinstance(manifest, dict):
                 raise ValueError("expected a manifest mapping")
-            files = manifest.get("files", {})
+            files = manifest.get("files") or {}
             if not isinstance(files, dict):
                 raise ValueError("expected a files mapping")
             if path == primary and year in files and str(year) in files:
                 raise ValueError(f"ambiguous entries for {year}")
             for key, entry in files.items():
+                entry = entry or {}
                 if not isinstance(entry, dict):
                     raise ValueError(f"expected a mapping for files[{key}]")
                 own = path == primary and key in (year, str(year))
@@ -1689,9 +1695,9 @@ def _check_fetch_manifests(
 
 def _year_entry(payload: dict[str, Any], year: int) -> tuple[int | str, dict[str, Any]]:
     """The year's key as the manifest writes it, and its entry so far."""
-    files = payload.get("files", {})
+    files = payload.get("files") or {}
     key = str(year) if str(year) in files else year
-    return key, files.get(key, {})
+    return key, files.get(key) or {}
 
 
 def _upsert_manifest(
@@ -1720,7 +1726,7 @@ def _upsert_manifest(
     payload.setdefault("dataset", dataset)
     payload.setdefault("source_page", source_page)
     payload.setdefault("table", table)
-    payload.setdefault("files", {})
+    payload["files"] = payload.get("files") or {}
     file_entry: dict[str, Any] = {
         **previous,
         "filename": filename,
