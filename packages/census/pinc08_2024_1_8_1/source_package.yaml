@@ -11,7 +11,8 @@ notes: (Numbers in thousands. People 15 years old and over as of March of the fo
   calculated using replicate weights) The mean is per person with that income. Counts are in thousands
   in the workbook. Income sources overlap, including retirement and pension income. Do not add rows or
   population groups. Medians, means, Gini indices and standard errors are non-additive. No dollar totals
-  are published. Income bands C:AQ are excluded. (B) indicates too few respondents.
+  are published. Income bands C:AQ are excluded. The Bureau marks a cell (B) where the number of people
+  is too small for it to publish a figure.
 unavailable_cells:
 - address: AR34
   publisher_code: (B)
@@ -126,7 +127,8 @@ record_sets:
       Standard errors calculated using replicate weights) The mean is per person with that income. Counts
       are in thousands in the workbook. Income sources overlap, including retirement and pension income.
       Do not add rows or population groups. Medians, means, Gini indices and standard errors are non-additive.
-      No dollar totals are published. Income bands C:AQ are excluded. (B) indicates too few respondents.
+      No dollar totals are published. Income bands C:AQ are excluded. The Bureau marks a cell (B) where
+      the number of people is too small for it to publish a figure.
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -2234,7 +2236,8 @@ record_sets:
     concept_evidence_notes: The mean is per person with that income. Counts are in thousands in the workbook.
       Income sources overlap, including retirement and pension income. Do not add rows or population groups.
       Medians, means, Gini indices and standard errors are non-additive. No dollar totals are published.
-      Income bands C:AQ are excluded. (B) indicates too few respondents.
+      Income bands C:AQ are excluded. The Bureau marks a cell (B) where the number of people is too small
+      for it to publish a figure.
     unit: count
     aggregation: sum
     value_scale: 1000
@@ -2262,7 +2265,8 @@ record_sets:
     concept_evidence_notes: The mean is per person with that income. Counts are in thousands in the workbook.
       Income sources overlap, including retirement and pension income. Do not add rows or population groups.
       Medians, means, Gini indices and standard errors are non-additive. No dollar totals are published.
-      Income bands C:AQ are excluded. (B) indicates too few respondents.
+      Income bands C:AQ are excluded. The Bureau marks a cell (B) where the number of people is too small
+      for it to publish a figure.
     unit: USD
     aggregation: median
     value_scale: 1
@@ -2290,7 +2294,8 @@ record_sets:
     concept_evidence_notes: The mean is per person with that income. Counts are in thousands in the workbook.
       Income sources overlap, including retirement and pension income. Do not add rows or population groups.
       Medians, means, Gini indices and standard errors are non-additive. No dollar totals are published.
-      Income bands C:AQ are excluded. (B) indicates too few respondents.
+      Income bands C:AQ are excluded. The Bureau marks a cell (B) where the number of people is too small
+      for it to publish a figure.
     unit: USD
     aggregation: median
     value_scale: 1
@@ -2318,7 +2323,8 @@ record_sets:
     concept_evidence_notes: The mean is per person with that income. Counts are in thousands in the workbook.
       Income sources overlap, including retirement and pension income. Do not add rows or population groups.
       Medians, means, Gini indices and standard errors are non-additive. No dollar totals are published.
-      Income bands C:AQ are excluded. (B) indicates too few respondents.
+      Income bands C:AQ are excluded. The Bureau marks a cell (B) where the number of people is too small
+      for it to publish a figure.
     unit: USD
     aggregation: mean
     value_scale: 1
@@ -2346,7 +2352,8 @@ record_sets:
     concept_evidence_notes: The mean is per person with that income. Counts are in thousands in the workbook.
       Income sources overlap, including retirement and pension income. Do not add rows or population groups.
       Medians, means, Gini indices and standard errors are non-additive. No dollar totals are published.
-      Income bands C:AQ are excluded. (B) indicates too few respondents.
+      Income bands C:AQ are excluded. The Bureau marks a cell (B) where the number of people is too small
+      for it to publish a figure.
     unit: USD
     aggregation: mean
     value_scale: 1
@@ -2374,7 +2381,8 @@ record_sets:
     concept_evidence_notes: The mean is per person with that income. Counts are in thousands in the workbook.
       Income sources overlap, including retirement and pension income. Do not add rows or population groups.
       Medians, means, Gini indices and standard errors are non-additive. No dollar totals are published.
-      Income bands C:AQ are excluded. (B) indicates too few respondents.
+      Income bands C:AQ are excluded. The Bureau marks a cell (B) where the number of people is too small
+      for it to publish a figure.
     unit: ratio
     aggregation: ratio
     value_scale: 1
@@ -2402,7 +2410,8 @@ record_sets:
     concept_evidence_notes: The mean is per person with that income. Counts are in thousands in the workbook.
       Income sources overlap, including retirement and pension income. Do not add rows or population groups.
       Medians, means, Gini indices and standard errors are non-additive. No dollar totals are published.
-      Income bands C:AQ are excluded. (B) indicates too few respondents.
+      Income bands C:AQ are excluded. The Bureau marks a cell (B) where the number of people is too small
+      for it to publish a figure.
     unit: ratio
     aggregation: ratio
     value_scale: 1
@@ -2437,7 +2446,8 @@ record_sets:
       Standard errors calculated using replicate weights) The mean is per person with that income. Counts
       are in thousands in the workbook. Income sources overlap, including retirement and pension income.
       Do not add rows or population groups. Medians, means, Gini indices and standard errors are non-additive.
-      No dollar totals are published. Income bands C:AQ are excluded. (B) indicates too few respondents.
+      No dollar totals are published. Income bands C:AQ are excluded. The Bureau marks a cell (B) where
+      the number of people is too small for it to publish a figure.
   geography_id: 0100000US
   geography_level: country
   geography_name: United States
@@ -2789,7 +2799,8 @@ record_sets:
     concept_evidence_notes: The mean is per person with that income. Counts are in thousands in the workbook.
       Income sources overlap, including retirement and pension income. Do not add rows or population groups.
       Medians, means, Gini indices and standard errors are non-additive. No dollar totals are published.
-      Income bands C:AQ are excluded. (B) indicates too few respondents.
+      Income bands C:AQ are excluded. The Bureau marks a cell (B) where the number of people is too small
+      for it to publish a figure.
     unit: count
     aggregation: sum
     value_scale: 1000

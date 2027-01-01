@@ -1,6 +1,6 @@
 # Source files for Census table PINC-08, income years 2024 and 2025
 
-Fetched on 29 December 2026 from https://www2.census.gov/programs-surveys/cps/tables/pinc-08/, bytes unchanged. The folder's year is the year of the survey (Current Population Survey, Annual Social and Economic Supplement), one year after the income. Each file has one sheet, "pinc08", with 38 kinds of income in rows 12 to 49. The first folder of a file's address is part of its name here, because both years use the same file names.
+Fetched on 29 December 2026 from https://www2.census.gov/programs-surveys/cps/tables/pinc-08/, bytes unchanged. The folder's year is the year of the survey (Current Population Survey, Annual Social and Economic Supplement), one year after the income. Each file has one sheet, "pinc08". Its 38 rows (12 to 49) give the total and 37 kinds and groups of income. The first folder of a file's address is part of its name here, because both years use the same file names.
 
 | File here | Address | People | Income year | Bytes | SHA-256 |
 |---|---|---|---|---:|---|
