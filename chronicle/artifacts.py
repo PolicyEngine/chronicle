@@ -7,17 +7,18 @@ import hashlib
 import json
 import mimetypes
 import os
-from contextlib import closing
-from dataclasses import dataclass
-from datetime import UTC, datetime
-from fnmatch import fnmatch
-from pathlib import Path
 import posixpath
 import re
 import shlex
 import sqlite3
 import stat
 import subprocess
+from contextlib import closing
+from dataclasses import dataclass
+from datetime import UTC, datetime
+from fnmatch import fnmatch
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from threading import Thread
 from typing import Any, BinaryIO, Iterator, Literal, get_args
 from unicodedata import normalize
@@ -29,7 +30,6 @@ import yaml
 from chronicle import r2_s3
 from chronicle.epoch import EMIT_EPOCH, Epoch, canonicalize_key, hash_domain
 from chronicle.yaml_io import safe_load as safe_load_yaml
-
 
 DEFAULT_R2_RAW_BUCKET = "ledger-raw"
 DEFAULT_R2_DERIVED_BUCKET = "ledger-derived"
@@ -567,8 +567,9 @@ def fetch_source_artifact(
     if _is_manifest(local_path):
         raise ValueError("--filename cannot be a manifest")
 
-    staged = output / f".fetched.{os.getpid()}"
-    try:
+    # A folder of this fetch's own, so that no recorded file has its name.
+    with TemporaryDirectory(dir=output, prefix=".fetch-") as folder:
+        staged = Path(folder) / artifact_filename
         sha256, size_bytes = _read_artifact(source_url, staged)
         payload, errors = _check_fetch_manifests(
             manifest_path, year, artifact_filename, sha256, new_version
@@ -576,12 +577,8 @@ def fetch_source_artifact(
         accepted = not errors
         if accepted:
             staged.replace(local_path)
-    finally:
-        staged.unlink(missing_ok=True)
 
-    files = payload.get("files", {})
-    year_key = str(year) if str(year) in files else year
-    previous = files.get(year_key, {})
+    previous = _year_entry(payload, year)[1]
     old = (previous.get("sha256"), previous.get("filename"))
     new = (sha256, artifact_filename)
     replaced = any(a and a != b for a, b in zip(old, new))
@@ -620,14 +617,12 @@ def fetch_source_artifact(
             }
         _upsert_manifest(
             manifest_path,
-            payload=payload,
-            previous=previous,
             source_id=source_id,
             package_id=package_id,
             dataset=dataset or f"{source_id}_{package_id}",
             source_page=source_page or source_url,
             table=table or package_id,
-            year=year_key,
+            year=year,
             filename=artifact_filename,
             source_url=source_url,
             sha256=sha256,
@@ -1641,7 +1636,11 @@ def _check_fetch_manifests(
             continue
         if path != primary and path.name.casefold() == primary.name:
             # On a Mac this is the file that the fetch would write.
-            errors.append(f"Rename {path} to {primary.name} first.")
+            errors.append(
+                f"Move the entries of {path} into {primary.name} first."
+                if primary.exists() and not path.samefile(primary)
+                else f"Rename {path} to {primary.name} first."
+            )
         try:
             manifest = safe_load_yaml(path.read_text(encoding="utf-8"))
             if not isinstance(manifest, dict):
@@ -1688,17 +1687,22 @@ def _check_fetch_manifests(
     return payload, errors
 
 
+def _year_entry(payload: dict[str, Any], year: int) -> tuple[int | str, dict[str, Any]]:
+    """The year's key as the manifest writes it, and its entry so far."""
+    files = payload.get("files", {})
+    key = str(year) if str(year) in files else year
+    return key, files.get(key, {})
+
+
 def _upsert_manifest(
     manifest_path: Path,
     *,
-    payload: dict[str, Any],
-    previous: dict[str, Any],
     source_id: str,
     package_id: str,
     dataset: str,
     source_page: str,
     table: str,
-    year: int | str,
+    year: int,
     filename: str,
     source_url: str,
     sha256: str,
@@ -1706,6 +1710,11 @@ def _upsert_manifest(
     fetched_at: str,
     r2_location: ArtifactStorageLocation | None,
 ) -> None:
+    # Read again: another fetch may have added its entry since the check.
+    payload = {}
+    if manifest_path.exists():
+        payload = safe_load_yaml(manifest_path.read_text(encoding="utf-8")) or {}
+    key, previous = _year_entry(payload, year)
     payload.setdefault("source_id", source_id)
     payload.setdefault("package_id", package_id)
     payload.setdefault("dataset", dataset)
@@ -1727,7 +1736,7 @@ def _upsert_manifest(
     elif (previous.get("sha256"), previous.get("filename")) != (sha256, filename):
         # The address names the old bytes and the old file name.
         file_entry.pop("storage", None)
-    payload["files"][year] = file_entry
+    payload["files"][key] = file_entry
     manifest_path.write_text(
         yaml.safe_dump(payload, sort_keys=False),
         encoding="utf-8",

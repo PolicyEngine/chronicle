@@ -1,5 +1,6 @@
 import hashlib
 import json
+import os
 from unittest.mock import Mock
 
 import pytest
@@ -309,6 +310,41 @@ def test_a_year_recorded_twice_stops_the_fetch(recorded):
 
 
 def test_a_fetched_file_has_the_usual_mode(recorded):
-    source, folder, _ = recorded
-    assert fetch(recorded, year=2024, filename="other.csv").valid
-    assert (folder / "other.csv").stat().st_mode == source.stat().st_mode
+    _, folder, _ = recorded
+    usual = os.umask(0o022)
+    try:
+        assert fetch(recorded, year=2024, filename="other.csv").valid
+    finally:
+        os.umask(usual)
+    assert (folder / "other.csv").stat().st_mode & 0o777 == 0o644
+
+
+@pytest.mark.parametrize("step", ["_artifact_chunks", "build_r2_key"])
+def test_two_fetches_in_one_folder_keep_both_entries(recorded, monkeypatch, step):
+    """The second runs while the first downloads, or before it writes its entry."""
+    _, folder, entry = recorded
+    original, waiting = getattr(artifacts, step), [True]
+
+    def meanwhile(*args, **kwargs):
+        if waiting:
+            waiting.clear()
+            assert fetch(recorded, year=2025, filename="2025.csv").valid
+        return original(*args, **kwargs)
+
+    monkeypatch.setattr(artifacts, step, meanwhile)
+    assert fetch(recorded, year=2024, filename="2024.csv").valid
+    assert set(files(folder)) == {2023, 2024, 2025}
+    assert files(folder)[2023] == entry
+    names = {"manifest.yaml", "table.csv", "2024.csv", "2025.csv"}
+    assert set(snapshot(folder)) == names
+
+
+def test_two_manifests_that_differ_in_capitals_are_both_kept(recorded):
+    _, folder, _ = recorded
+    (folder / "MANIFEST.yaml").write_text("files: {}")
+    if (folder / "manifest.yaml").samefile(folder / "MANIFEST.yaml"):
+        pytest.skip("this file system ignores capitals")
+    before = snapshot(folder)
+    report = fetch(recorded)
+    assert "Move the entries of" in report.errors[0]
+    assert snapshot(folder) == before
