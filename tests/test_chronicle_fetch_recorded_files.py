@@ -146,20 +146,30 @@ def test_failed_upload_does_not_reuse_old_storage(recorded, monkeypatch):
     assert (folder / source.name).read_bytes() == b"new"
 
 
-@pytest.mark.parametrize("text", ["files: [", "[1]", "files: {2021: x}", None])
-def test_unreadable_manifest_stops_fetch(recorded, text):
-    """What it records isn't known. Without text it is a link to nothing."""
-    source, folder, _ = recorded
+UNREADABLE = ["files: [", "[1]", "[]", "false", "0", "files: 0", "files: []"]
+UNREADABLE += ["files: {2021: x}", "files: {2021: false}", "files: {2021: []}"]
+
+
+@pytest.mark.parametrize("name", ["manifest.yaml", "manifest-bad.yml"])
+@pytest.mark.parametrize("text", UNREADABLE)
+def test_unreadable_manifest_stops_fetch(recorded, name, text):
+    """What it records isn't known, so nothing may be written over it."""
+    _, folder, _ = recorded
+    (folder / name).write_text(text)
     before = snapshot(folder)
-    bad = folder / "manifest-bad.yml"
-    if text is None:
-        bad.symlink_to(folder / "gone.yml")
-    else:
-        bad.write_text(text)
+    for new_version in (False, True):
+        report = fetch(recorded, new_version=new_version)
+        assert not report.valid and name in report.errors[0]
+        assert snapshot(folder) == before
+
+
+@pytest.mark.parametrize("target", ["gone.yml", "x" * 300])
+def test_a_manifest_linked_to_nothing_stops_the_fetch(recorded, target):
+    _, folder, _ = recorded
+    (folder / "manifest-bad.yml").symlink_to(target)
     report = fetch(recorded)
     assert not report.valid and "manifest-bad.yml" in report.errors[0]
-    bad.unlink()
-    assert snapshot(folder) == before
+    assert set(files(folder)) == {2023}
 
 
 def test_interrupted_stream_keeps_recorded_files(recorded, monkeypatch):

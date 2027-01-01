@@ -1625,6 +1625,15 @@ def _same_file(name: object, filename: str) -> bool:
     )
 
 
+def _mapping(value: Any, name: str) -> dict[str, Any]:
+    """A mapping from a manifest, empty where the manifest leaves it blank."""
+    if value is None:
+        return {}
+    if not isinstance(value, dict):
+        raise ValueError(f"expected a mapping for {name}")
+    return value
+
+
 def _check_fetch_manifests(
     primary: Path, year: int, filename: str, sha256: str, new_version: bool
 ) -> tuple[dict[str, Any], list[str]]:
@@ -1634,31 +1643,26 @@ def _check_fetch_manifests(
     for path in sorted(primary.parent.iterdir()):
         if not _is_manifest(path):
             continue
-        is_primary = path.exists() and primary.exists() and path.samefile(primary)
-        if path.is_dir() and not is_primary:
-            continue
-        if path != primary and path.name.casefold() == primary.name:
-            # On a Mac this is the file that the fetch would write.
-            errors.append(
-                f"Move any entries of {path} into {primary.name} and remove "
-                f"{path.name} first."
-                if primary.exists() and not is_primary
-                else f"Rename {path} to {primary.name} first."
-            )
         try:
-            # An empty manifest, files list or entry records nothing.
-            manifest = safe_load_yaml(path.read_text(encoding="utf-8")) or {}
-            if not isinstance(manifest, dict):
-                raise ValueError("expected a manifest mapping")
-            files = manifest.get("files") or {}
-            if not isinstance(files, dict):
-                raise ValueError("expected a files mapping")
+            is_primary = primary.exists() and path.samefile(primary)
+            if path.is_dir() and not is_primary:
+                continue
+            if path != primary and path.name.casefold() == primary.name:
+                # On a Mac this is the file that the fetch would write.
+                errors.append(
+                    f"Move any entries of {path} into {primary.name} and remove "
+                    f"{path.name} first."
+                    if primary.exists() and not is_primary
+                    else f"Rename {path} to {primary.name} first."
+                )
+            manifest = _mapping(
+                safe_load_yaml(path.read_text(encoding="utf-8")), "the manifest"
+            )
+            files = _mapping(manifest.get("files"), "files")
             if path == primary and year in files and str(year) in files:
                 raise ValueError(f"ambiguous entries for {year}")
             for key, entry in files.items():
-                entry = entry or {}
-                if not isinstance(entry, dict):
-                    raise ValueError(f"expected a mapping for files[{key}]")
+                entry = _mapping(entry, f"files[{key}]")
                 own = path == primary and key in (year, str(year))
                 name = entry.get("filename")
                 checksum = entry.get("sha256")
@@ -1695,9 +1699,9 @@ def _check_fetch_manifests(
 
 def _year_entry(payload: dict[str, Any], year: int) -> tuple[int | str, dict[str, Any]]:
     """The year's key as the manifest writes it, and its entry so far."""
-    files = payload.get("files") or {}
+    files = _mapping(payload.get("files"), "files")
     key = str(year) if str(year) in files else year
-    return key, files.get(key) or {}
+    return key, _mapping(files.get(key), f"files[{key}]")
 
 
 def _upsert_manifest(
@@ -1719,14 +1723,16 @@ def _upsert_manifest(
     # Read again: another fetch may have added its entry since the check.
     payload = {}
     if manifest_path.exists():
-        payload = safe_load_yaml(manifest_path.read_text(encoding="utf-8")) or {}
+        payload = _mapping(
+            safe_load_yaml(manifest_path.read_text(encoding="utf-8")), "the manifest"
+        )
     key, previous = _year_entry(payload, year)
     payload.setdefault("source_id", source_id)
     payload.setdefault("package_id", package_id)
     payload.setdefault("dataset", dataset)
     payload.setdefault("source_page", source_page)
     payload.setdefault("table", table)
-    payload["files"] = payload.get("files") or {}
+    payload["files"] = _mapping(payload.get("files"), "files")
     file_entry: dict[str, Any] = {
         **previous,
         "filename": filename,
