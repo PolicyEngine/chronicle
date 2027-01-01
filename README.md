@@ -500,7 +500,15 @@ uv run chronicle fetch-artifact \
   --source-page https://www.irs.gov/statistics/soi-tax-stats-individual-income-tax-returns-complete-report-publication-1304-basic-tables-part-1 \
   --table "Publication 1304 Table 1.2" \
   --upload-r2
+```
 
+If the publisher changes the bytes or you change the year's filename,
+`fetch-artifact` stops before replacing or uploading the file. Review the
+checksums and use `--new-version` to replace that year's entry intentionally.
+If another entry in the folder needs the old bytes, choose a different
+`--filename` too.
+
+```bash
 # Audit local manifests and checksums:
 uv run chronicle inventory-artifacts --root db/data
 
