@@ -334,6 +334,7 @@ def fetch_artifact_file(
     source_page: str | None = None,
     table: str | None = None,
     filename: str | None = None,
+    new_version: bool = False,
     upload_r2: bool = False,
     r2_bucket: str = "ledger-raw",
     r2_prefix: str | None = None,
@@ -350,6 +351,7 @@ def fetch_artifact_file(
         source_page=source_page,
         table=table,
         filename=filename,
+        new_version=new_version,
         upload_r2=upload_r2,
         r2_bucket=r2_bucket,
         r2_prefix=r2_prefix,
@@ -893,6 +895,11 @@ def main(argv: list[str] | None = None) -> int:
         help="Override artifact filename inferred from URL/path.",
     )
     artifact_parser.add_argument(
+        "--new-version",
+        action="store_true",
+        help="Replace this year's recorded version if no other entry conflicts.",
+    )
+    artifact_parser.add_argument(
         "--upload-r2",
         action="store_true",
         help="Upload the artifact to R2 after local checksum capture.",
@@ -1350,12 +1357,13 @@ def main(argv: list[str] | None = None) -> int:
             source_page=args.source_page,
             table=args.table,
             filename=args.filename,
+            new_version=args.new_version,
             upload_r2=args.upload_r2,
             r2_bucket=args.r2_bucket,
             r2_prefix=args.r2_prefix,
             wrangler_command=args.wrangler_command,
         )
-        print(json.dumps(report.to_dict(), indent=2, sort_keys=True))
+        print(json.dumps(report.to_dict(), indent=2, sort_keys=True, default=str))
         return 0 if report.valid else 1
     if args.command == "inventory-artifacts":
         report = inventory_artifact_files(

@@ -7,19 +7,21 @@ import hashlib
 import json
 import mimetypes
 import os
-from contextlib import closing
-from dataclasses import dataclass
-from datetime import UTC, datetime
-from fnmatch import fnmatch
-from pathlib import Path
 import posixpath
 import re
 import shlex
 import sqlite3
 import stat
 import subprocess
+from contextlib import closing
+from dataclasses import dataclass
+from datetime import UTC, datetime
+from fnmatch import fnmatch
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from threading import Thread
 from typing import Any, BinaryIO, Iterator, Literal, get_args
+from unicodedata import normalize
 from urllib.parse import unquote, urlparse
 
 import httpx
@@ -28,7 +30,6 @@ import yaml
 from chronicle import r2_s3
 from chronicle.epoch import EMIT_EPOCH, Epoch, canonicalize_key, hash_domain
 from chronicle.yaml_io import safe_load as safe_load_yaml
-
 
 DEFAULT_R2_RAW_BUCKET = "ledger-raw"
 DEFAULT_R2_DERIVED_BUCKET = "ledger-derived"
@@ -137,6 +138,7 @@ class ArtifactFetchReport:
     r2_location: ArtifactStorageLocation | None
     r2_upload: ArtifactCommandResult | None
     errors: tuple[str, ...] = ()
+    previous_version: dict[str, Any] | None = None
 
     @property
     def valid(self) -> bool:
@@ -159,6 +161,7 @@ class ArtifactFetchReport:
             "fetched_at": self.fetched_at,
             "r2_location": (self.r2_location.to_dict() if self.r2_location else None),
             "r2_upload": self.r2_upload.to_dict() if self.r2_upload else None,
+            "previous_version": self.previous_version,
             "errors": list(self.errors),
         }
 
@@ -537,6 +540,7 @@ def fetch_source_artifact(
     source_page: str | None = None,
     table: str | None = None,
     filename: str | None = None,
+    new_version: bool = False,
     upload_r2: bool = False,
     r2_bucket: str = DEFAULT_R2_RAW_BUCKET,
     r2_prefix: str | None = None,
@@ -557,8 +561,27 @@ def fetch_source_artifact(
 
     output.mkdir(parents=True, exist_ok=True)
     local_path = output / artifact_filename
-    sha256, size_bytes = _read_artifact(source_url, local_path)
     manifest_path = output / "manifest.yaml"
+    if Path(artifact_filename).name != artifact_filename or artifact_filename == "..":
+        raise ValueError("--filename must be a file name in the output directory")
+    if _is_manifest(local_path):
+        raise ValueError("--filename cannot be a manifest")
+
+    # A folder of this fetch's own, so that no recorded file has its name.
+    with TemporaryDirectory(dir=output, prefix=".fetch-") as folder:
+        staged = Path(folder) / artifact_filename
+        sha256, size_bytes = _read_artifact(source_url, staged)
+        payload, errors = _check_fetch_manifests(
+            manifest_path, year, artifact_filename, sha256, new_version
+        )
+        accepted = not errors
+        if accepted:
+            staged.replace(local_path)
+
+    previous = _year_entry(payload, year)[1]
+    old = (previous.get("sha256"), previous.get("filename"))
+    new = (sha256, artifact_filename)
+    replaced = any(a and a != b for a, b in zip(old, new))
 
     r2_location = ArtifactStorageLocation(
         provider="r2",
@@ -574,8 +597,7 @@ def fetch_source_artifact(
         ),
     )
     r2_upload = None
-    errors: list[str] = []
-    if upload_r2:
+    if accepted and upload_r2:
         r2_upload = _upload_r2_object(
             r2_location,
             local_path,
@@ -585,21 +607,29 @@ def fetch_source_artifact(
         if not r2_upload.ok:
             errors.append("r2_upload_failed")
 
-    _upsert_manifest(
-        manifest_path,
-        source_id=source_id,
-        package_id=package_id,
-        dataset=dataset or f"{source_id}_{package_id}",
-        source_page=source_page or source_url,
-        table=table or package_id,
-        year=year,
-        filename=artifact_filename,
-        source_url=source_url,
-        sha256=sha256,
-        size_bytes=size_bytes,
-        fetched_at=fetched_at,
-        r2_location=(r2_location if upload_r2 and r2_upload and r2_upload.ok else None),
-    )
+    uploaded = r2_location if r2_upload and r2_upload.ok else None
+    previous_version = None
+    if accepted:
+        if replaced:
+            previous_version = {
+                key: previous.get(key)
+                for key in ("filename", "sha256", "size_bytes", "fetched_at", "storage")
+            }
+        _upsert_manifest(
+            manifest_path,
+            source_id=source_id,
+            package_id=package_id,
+            dataset=dataset or f"{source_id}_{package_id}",
+            source_page=source_page or source_url,
+            table=table or package_id,
+            year=year,
+            filename=artifact_filename,
+            source_url=source_url,
+            sha256=sha256,
+            size_bytes=size_bytes,
+            fetched_at=fetched_at,
+            r2_location=uploaded,
+        )
 
     return ArtifactFetchReport(
         source_id=source_id,
@@ -612,7 +642,8 @@ def fetch_source_artifact(
         sha256=sha256,
         size_bytes=size_bytes,
         fetched_at=fetched_at,
-        r2_location=r2_location if upload_r2 and r2_upload and r2_upload.ok else None,
+        r2_location=uploaded,
+        previous_version=previous_version,
         r2_upload=r2_upload,
         errors=tuple(errors),
     )
@@ -1545,27 +1576,17 @@ def infer_build_id(input_dir: str | Path) -> str | None:
 
 
 def _read_artifact(source_url: str, local_path: Path) -> tuple[str, int]:
-    """Copy a source artifact to ``local_path`` a chunk at a time, hashing it.
-
-    The bytes go to a ``.partial`` file that takes the final name only once the
-    copy is complete, so a failed download leaves any earlier copy in place.
-    """
+    """Stream to the caller's temporary file and hash each chunk."""
     parsed = urlparse(source_url)
     if parsed.scheme not in ("http", "https", "file", ""):
         raise ValueError(f"Unsupported source URL scheme: {parsed.scheme}")
-    partial_path = local_path.with_name(f"{local_path.name}.partial")
     digest = hashlib.sha256()
     size_bytes = 0
-    try:
-        with partial_path.open("wb") as output:
-            for chunk in _artifact_chunks(source_url):
-                output.write(chunk)
-                digest.update(chunk)
-                size_bytes += len(chunk)
-        partial_path.replace(local_path)
-    except BaseException:
-        partial_path.unlink(missing_ok=True)
-        raise
+    with local_path.open("wb") as output:
+        for chunk in _artifact_chunks(source_url):
+            output.write(chunk)
+            digest.update(chunk)
+            size_bytes += len(chunk)
     return digest.hexdigest(), size_bytes
 
 
@@ -1588,6 +1609,101 @@ def _filename_from_url(source_url: str) -> str:
     return Path(unquote(parsed.path)).name
 
 
+def _is_manifest(path: Path) -> bool:
+    name = path.name.casefold()
+    return name.startswith("manifest") and name.endswith((".yaml", ".yml"))
+
+
+def _same_file(name: object, filename: str) -> bool:
+    """Whether two names can mean one file, as they do on a Mac or Windows.
+
+    There ``Table.csv`` and ``table.csv`` are the same file.
+    """
+    return (
+        normalize("NFC", str(Path(str(name)))).casefold()
+        == normalize("NFC", filename).casefold()
+    )
+
+
+def _mapping(value: Any, name: str) -> dict[str, Any]:
+    """A mapping from a manifest, empty where the manifest leaves it blank."""
+    if value is None:
+        return {}
+    if not isinstance(value, dict):
+        raise ValueError(f"expected a mapping for {name}")
+    return value
+
+
+def _check_fetch_manifests(
+    primary: Path, year: int, filename: str, sha256: str, new_version: bool
+) -> tuple[dict[str, Any], list[str]]:
+    """Check every reference before installing or uploading the staged bytes."""
+    payload = {}
+    errors = []
+    for path in sorted(primary.parent.iterdir()):
+        if not _is_manifest(path):
+            continue
+        try:
+            is_primary = primary.exists() and path.samefile(primary)
+            if path.is_dir() and not is_primary:
+                continue
+            if path != primary and path.name.casefold() == primary.name:
+                # On a Mac this is the file that the fetch would write.
+                errors.append(
+                    f"Move any entries of {path} into {primary.name} and remove "
+                    f"{path.name} first."
+                    if primary.exists() and not is_primary
+                    else f"Rename {path} to {primary.name} first."
+                )
+            manifest = _mapping(
+                safe_load_yaml(path.read_text(encoding="utf-8")), "the manifest"
+            )
+            files = _mapping(manifest.get("files"), "files")
+            if path == primary and year in files and str(year) in files:
+                raise ValueError(f"ambiguous entries for {year}")
+            for key, entry in files.items():
+                entry = _mapping(entry, f"files[{key}]")
+                own = path == primary and key in (year, str(year))
+                name = entry.get("filename")
+                checksum = entry.get("sha256")
+                if own and new_version:
+                    continue
+                if not own:
+                    if not name or not _same_file(name, filename):
+                        continue
+                    recorded = primary.parent / str(name)
+                    if not checksum and recorded.is_file():
+                        checksum = _hash_file(recorded)[0]
+                renamed = name and Path(str(name)) != Path(filename)
+                if renamed or (checksum and checksum != sha256):
+                    advice = (
+                        "If the publisher has changed the file, use "
+                        "--new-version to replace this entry."
+                        if own
+                        else "Another entry needs that file: use another "
+                        "--filename. --new-version cannot override it."
+                    )
+                    if own and renamed and Path(str(name)).name == name:
+                        advice += f" To keep its name, use --filename {name}."
+                    errors.append(
+                        f"{path} files[{key}] records {name or filename} "
+                        f"(sha256 {checksum or 'missing'}), fetched {filename} "
+                        f"(sha256 {sha256}). {advice}"
+                    )
+            if path == primary:
+                payload = manifest
+        except (OSError, ValueError, yaml.YAMLError) as exc:
+            errors.append(f"Could not read {path}: {exc}")
+    return payload, errors
+
+
+def _year_entry(payload: dict[str, Any], year: int) -> tuple[int | str, dict[str, Any]]:
+    """The year's key as the manifest writes it, and its entry so far."""
+    files = _mapping(payload.get("files"), "files")
+    key = str(year) if str(year) in files else year
+    return key, _mapping(files.get(key), f"files[{key}]")
+
+
 def _upsert_manifest(
     manifest_path: Path,
     *,
@@ -1604,26 +1720,35 @@ def _upsert_manifest(
     fetched_at: str,
     r2_location: ArtifactStorageLocation | None,
 ) -> None:
+    # Read again: another fetch may have added its entry since the check.
+    payload = {}
     if manifest_path.exists():
-        payload = safe_load_yaml(manifest_path.read_text(encoding="utf-8")) or {}
-    else:
-        payload = {}
+        payload = _mapping(
+            safe_load_yaml(manifest_path.read_text(encoding="utf-8")), "the manifest"
+        )
+    key, previous = _year_entry(payload, year)
     payload.setdefault("source_id", source_id)
     payload.setdefault("package_id", package_id)
     payload.setdefault("dataset", dataset)
     payload.setdefault("source_page", source_page)
     payload.setdefault("table", table)
-    payload.setdefault("files", {})
+    payload["files"] = _mapping(payload.get("files"), "files")
     file_entry: dict[str, Any] = {
+        **previous,
         "filename": filename,
         "source_url": source_url,
         "sha256": sha256,
         "size_bytes": size_bytes,
         "fetched_at": fetched_at,
     }
+    storage = previous.get("storage")
     if r2_location is not None:
-        file_entry["storage"] = {"r2": r2_location.to_dict()}
-    payload["files"][year] = file_entry
+        kept = storage if isinstance(storage, dict) else {}
+        file_entry["storage"] = {**kept, "r2": r2_location.to_dict()}
+    elif (previous.get("sha256"), previous.get("filename")) != (sha256, filename):
+        # The address names the old bytes and the old file name.
+        file_entry.pop("storage", None)
+    payload["files"][key] = file_entry
     manifest_path.write_text(
         yaml.safe_dump(payload, sort_keys=False),
         encoding="utf-8",
