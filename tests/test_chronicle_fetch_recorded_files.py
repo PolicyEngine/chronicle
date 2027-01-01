@@ -175,3 +175,31 @@ def test_missing_checksum_and_quoted_year(recorded):
     assert fetch(recorded).valid
     assert list(files(folder)) == ["2023"]
     assert files(folder)["2023"]["sha256"] == checksum
+
+
+@pytest.mark.parametrize("upload_code", [None, 0, 1])
+def test_same_bytes_keep_metadata(recorded, monkeypatch, upload_code):
+    _, folder, entry = recorded
+    if upload_code is not None:
+        result = artifacts.ArtifactCommandResult((), upload_code, "", "")
+        monkeypatch.setattr(artifacts, "_upload_r2_object", Mock(return_value=result))
+    report = fetch(recorded, upload_r2=upload_code is not None)
+    assert report.valid == (upload_code != 1)
+    assert report.previous_version is None
+    current = files(folder)[2023]
+    assert current["note"] == entry["note"]
+    expected = entry["storage"].copy()
+    if upload_code == 0:
+        expected["r2"] = report.r2_location.to_dict()
+    assert current["storage"] == expected
+
+
+def test_new_bytes_get_only_fresh_storage(recorded, monkeypatch):
+    source, folder, entry = recorded
+    source.write_bytes(b"new")
+    result = artifacts.ArtifactCommandResult((), 0, "", "")
+    monkeypatch.setattr(artifacts, "_upload_r2_object", Mock(return_value=result))
+    report = fetch(recorded, new_version=True, upload_r2=True)
+    assert report.valid
+    assert report.previous_version["storage"] == entry["storage"]
+    assert files(folder)[2023]["storage"] == {"r2": report.r2_location.to_dict()}

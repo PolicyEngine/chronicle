@@ -1703,9 +1703,11 @@ def _upsert_manifest(
         "size_bytes": size_bytes,
         "fetched_at": fetched_at,
     }
-    file_entry.pop("storage", None)
+    if previous.get("sha256") and previous["sha256"] != sha256:
+        file_entry.pop("storage", None)
     if r2_location is not None:
-        file_entry["storage"] = {"r2": r2_location.to_dict()}
+        storage = file_entry.get("storage") or {}
+        file_entry["storage"] = {**storage, "r2": r2_location.to_dict()}
     payload["files"][year] = file_entry
     manifest_path.write_text(
         yaml.safe_dump(payload, sort_keys=False),
